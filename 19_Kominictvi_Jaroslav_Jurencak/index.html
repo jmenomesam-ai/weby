@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kominictví Jaroslav Juřenčák – kontroly, čištění a vložkování komínů | Vlčnov</title>
+<meta name="description" content="Frézování a vložkování komínů nerez vložkami, montáž nerezových třísložkových komínů, připojení spotřebičů, frézování dehtu, kontroly a čištění komínů podle vyhlášky 34/2016 Sb. Vlčnov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#d4e1ea;--soot:#131313;--brick:#b3372a;--paper:#f4f6f7;--ink:#131313;--grey:#5b6670}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.demo{background:var(--soot);color:#fff;font-size:13px;text-align:center;padding:6px 14px}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+
+/* HERO – plakát, rozdělený */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100svh - 31px)}
+.poster{background:var(--soot);color:#fff;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--brick)}
+.poster .top{display:flex;justify-content:space-between;gap:16px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;position:relative}
+.poster h1{font-size:clamp(60px,10vw,160px);line-height:1.04;position:relative}
+.poster h1 span{display:block;color:var(--brick)}
+.poster h1 small{display:block;font-size:.3em;line-height:1.15;color:#fff;letter-spacing:.03em;margin-top:.5em}
+.poster p.lead{max-width:440px;color:#cfd4d8;position:relative}
+.poster .cta{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:3px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn.red{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.red:hover{background:#fff;color:var(--brick);border-color:#fff}
+.btn.line:hover{background:#fff;color:var(--soot)}
+.sky{position:relative;background:linear-gradient(180deg,#a9c3d6 0%,var(--sky) 70%);overflow:hidden;min-height:420px}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;display:grid;place-items:end center}
+.fallback svg{width:100%;height:100%}
+.sky.ready .fallback{display:none}
+.stamp{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,36px);background:var(--paper);border:3px solid var(--soot);padding:12px 18px;font-size:14px;max-width:280px;z-index:2;transform:rotate(-2deg)}
+.stamp b{font:400 22px/1 Anton,sans-serif;display:block;text-transform:uppercase;color:var(--brick)}
+
+/* PÁS */
+.ticker{background:var(--brick);color:#fff;overflow:hidden;white-space:nowrap;border-block:3px solid var(--soot)}
+.ticker div{display:inline-block;padding:14px 0;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.04em;animation:tick 40s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* PROTOKOL – služby */
+.protocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,90px);padding:clamp(64px,9vw,130px) clamp(18px,4vw,56px)}
+.protocol h2{font-size:clamp(46px,6.4vw,96px)}
+.protocol h2 span{color:var(--brick)}
+.protocol .intro{margin-top:24px;max-width:460px;color:#2c3338}
+.law{margin-top:28px;display:inline-block;border:3px solid var(--soot);padding:10px 16px;font-weight:700}
+.sheet{background:#fff;border:3px solid var(--soot);box-shadow:12px 12px 0 var(--soot)}
+.sheet header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 22px;border-bottom:3px solid var(--soot);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.sheet ul{list-style:none}
+.sheet li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;padding:20px 22px;border-bottom:1px dashed #9aa3aa;font-size:clamp(18px,2vw,22px);font-weight:500}
+.sheet li:last-child{border-bottom:0}
+.box{width:34px;height:34px;border:3px solid var(--soot);display:grid;place-items:center}
+.box svg{width:22px;height:22px;stroke:var(--brick);stroke-width:4;fill:none}
+
+/* FOTO */
+.photo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;gap:0;padding:0 clamp(18px,4vw,56px) clamp(64px,9vw,120px)}
+.photo figure{border:3px solid var(--soot);background:var(--soot);aspect-ratio:4/3;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05)}
+.photo .cap{background:var(--sky);border:3px solid var(--soot);border-left:0;padding:clamp(20px,3vw,40px)}
+.photo .cap p.disp{font-size:clamp(34px,4.4vw,64px)}
+
+/* KONTAKT */
+.contact{background:var(--soot);color:#fff;padding:clamp(64px,9vw,130px) clamp(18px,4vw,56px)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.contact h2{font-size:clamp(28px,3vw,40px);color:var(--brick)}
+.bigtel{display:block;font:400 clamp(52px,9vw,140px)/.95 Anton,Impact,sans-serif;text-decoration:none;margin:18px 0 28px;letter-spacing:.01em}
+.bigtel:hover{color:var(--brick)}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;font-size:18px}
+.contact dt{color:#9aa3aa;text-transform:uppercase;font-size:13px;letter-spacing:.14em;padding-top:5px}
+.contact dd a{word-break:break-all}
+form{background:var(--paper);color:var(--ink);border:3px solid #fff;padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:12px 12px 0 var(--brick)}
+form h3{font:400 34px/1 Anton,sans-serif;text-transform:uppercase}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input,select,textarea{font:inherit;font-weight:400;border:2px solid var(--soot);background:#fff;padding:12px;min-height:48px;width:100%;color:var(--ink);border-radius:0}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%}
+form small{color:var(--grey)}
+footer{background:var(--soot);color:#9aa3aa;border-top:1px solid #333;padding:24px clamp(18px,4vw,56px) 96px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.fab{display:none}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .sky{min-height:62svh;order:-1}
+  .protocol,.contact .grid,.photo{grid-template-columns:minmax(0,1fr)}
+  .photo .cap{border-left:3px solid var(--soot);border-top:0}
+}
+@media (max-width:760px){
+  .fab{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:30;min-height:56px;align-items:center;justify-content:center;background:var(--brick);color:#fff;border:3px solid var(--soot);font:400 24px/1 Anton,sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:.04em}
+  .sheet{box-shadow:6px 6px 0 var(--soot)}
+  form{box-shadow:6px 6px 0 var(--brick)}
+}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu pro Kominictví Jaroslav Juřenčák – návrh k nezávaznému posouzení</div>
+<main>
+<section class="hero" aria-label="Úvod">
+  <div class="poster">
+    <div class="top"><span>Kominictví</span><span>Vlčnov</span></div>
+    <div>
+      <h1 class="disp">Jaroslav<span>Juřenčák</span><small>Kontroly · čištění · vložkování</small></h1>
+    </div>
+    <p class="lead">Frézování a vložkování komínů nerez vložkami pro tuhá paliva i plynové kondenzační kotle, montáž nerezových třísložkových komínů a připojení spotřebičů.</p>
+    <div class="cta">
+      <a class="btn red" href="tel:+420776246664">776 246 664</a>
+      <a class="btn line" href="#sluzby">Co dělám</a>
+    </div>
+  </div>
+  <div class="sky" id="sky">
+    <div id="scene" aria-hidden="true"></div>
+    <div class="fallback" aria-hidden="true">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMax slice">
+        <circle cx="340" cy="120" r="40" fill="#fff" opacity=".5"/><circle cx="380" cy="70" r="55" fill="#fff" opacity=".35"/><circle cx="430" cy="20" r="70" fill="#fff" opacity=".2"/>
+        <rect x="290" y="170" width="90" height="190" fill="#9b3b2c"/><rect x="280" y="160" width="110" height="20" fill="#2a2a2a"/>
+        <path d="M0 500 L0 400 L300 250 L600 400 L600 500 Z" fill="#7a2a20"/><path d="M0 400 L300 250 L600 400" stroke="#131313" stroke-width="10" fill="none"/>
+      </svg>
+    </div>
+    <div class="stamp"><b>Podle vyhlášky 34/2016 Sb.</b>Kontroly a čištění spalinových cest</div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>Kontroly a čištění komínů ✦ Vložkování nerez vložkami ✦ Frézování dehtu ✦ Nerezové třísložkové komíny ✦ Připojení spotřebičů ✦ Kontroly a čištění komínů ✦ Vložkování nerez vložkami ✦ Frézování dehtu ✦ Nerezové třísložkové komíny ✦ Připojení spotřebičů ✦&nbsp;</div></div>
+
+<section class="protocol" id="sluzby" aria-labelledby="sl">
+  <div>
+    <h2 class="disp" id="sl">Co pro váš <span>komín</span> udělám</h2>
+    <p class="intro">Komíny pro tuhá paliva i pro plynové kondenzační kotle. Od pravidelné kontroly a čištění po frézování, vložkování a montáž nového nerezového komínu.</p>
+    <p class="law">Vyhláška 34/2016 Sb.</p>
+  </div>
+  <div class="sheet">
+    <header><span>Seznam prací</span><span>Kominictví Juřenčák</span></header>
+    <ul>
+      <li><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Kontroly a čištění komínů</li>
+      <li><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Frézování a vložkování nerez vložkami</li>
+      <li><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Frézování dehtu</li>
+      <li><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Nerezové třísložkové komíny</li>
+      <li><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Připojení spotřebičů</li>
+    </ul>
+  </div>
+</section>
+
+<section class="photo" aria-label="Fotografie">
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gS_t/lk0C7j.jpeg?fl=res,1200,,3" alt="Kominictví Jaroslav Juřenčák – fotografie" loading="lazy"></figure>
+  <div class="cap">
+    <p class="disp">Vlčnov<br>a okolí</p>
+    <p style="margin-top:12px">Vlčnov 379, 687 61 Vlčnov</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="kh">
+  <div class="grid">
+    <div>
+      <h2 class="disp" id="kh">Zavolejte</h2>
+      <a class="bigtel" href="tel:+420776246664">776 246 664</a>
+      <dl>
+        <dt>E-mail</dt><dd><a href="mailto:jurencakj1@seznam.cz">jurencakj1@seznam.cz</a></dd>
+        <dt>Adresa</dt><dd>Vlčnov 379, 687 61 Vlčnov</dd>
+      </dl>
+    </div>
+    <form id="poptavka" novalidate>
+      <h3>Poptávka</h3>
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+      <label>Obec<input name="obec" autocomplete="address-level2"></label>
+      <label>Služba
+        <select name="sluzba"><option>Kontrola a čištění komínu</option><option>Vložkování nerez vložkou</option><option>Frézování dehtu</option><option>Nerezový třísložkový komín</option><option>Připojení spotřebiče</option></select>
+      </label>
+      <label>Zpráva<textarea name="zprava" required></textarea></label>
+      <button class="btn red" type="submit">Odeslat poptávku</button>
+      <small>Po odeslání se otevře váš e-mailový program s vyplněnou zprávou.</small>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Kominictví Jaroslav Juřenčák · Vlčnov 379, 687 61 Vlčnov</span><a href="mailto:jurencakj1@seznam.cz">jurencakj1@seznam.cz</a></footer>
+<a class="fab" href="tel:+420776246664">Zavolat 776 246 664</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;if(!f.reportValidity())return;
+  var body='Jméno: '+f.jmeno.value+'\nTelefon: '+f.telefon.value+'\nObec: '+f.obec.value+'\nSlužba: '+f.sluzba.value+'\n\n'+f.zprava.value;
+  location.href='mailto:jurencakj1@seznam.cz?subject='+encodeURIComponent('Poptávka z webu – kominictví')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+function hasWebGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+
+function init(){
+  const host=document.getElementById('scene'), wrap=document.getElementById('sky');
+  if(!hasWebGL())return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile=matchMedia('(max-width: 760px)').matches;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+
+  scene.add(new THREE.HemisphereLight(0xdfefff,0x6b4a3a,1.4));
+  const sun=new THREE.DirectionalLight(0xfff1dd,2.4);sun.position.set(-5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});scene.add(sun);
+
+  // střecha s taškami
+  const tiles=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#8c2f22';g.fillRect(0,0,w,h);
+    for(let y=0;y<8;y++){for(let x=0;x<8;x++){const o=(y%2)*16;g.fillStyle=`hsl(${8+Math.random()*6},55%,${26+Math.random()*10}%)`;
+      g.beginPath();g.roundRect(x*32+o-14,y*32+2,30,28,[0,0,12,12]);g.fill();}
+      g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,y*32+28,w,4);}});
+  tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;tiles.repeat.set(4,3);
+  const roofM=new THREE.MeshStandardMaterial({map:tiles,roughness:.85});
+  const roof=new THREE.Group();scene.add(roof);
+  const slopeL=new THREE.Mesh(new THREE.BoxGeometry(12,.18,5.4),roofM);slopeL.rotation.x=.62;slopeL.position.set(0,-.45,2.2);slopeL.receiveShadow=true;roof.add(slopeL);
+  const slopeR=slopeL.clone();slopeR.rotation.x=-.62;slopeR.position.z=-2.2;roof.add(slopeR);
+  const ridge=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,12,10),new THREE.MeshStandardMaterial({color:0x5e1d15,roughness:.8}));ridge.rotation.z=Math.PI/2;ridge.position.y=1.15;roof.add(ridge);
+
+  // komín z cihel
+  const bricks=canvasTex(256,512,(g,w,h)=>{g.fillStyle='#d8cfc4';g.fillRect(0,0,w,h);
+    for(let y=0;y<16;y++)for(let x=-1;x<5;x++){const o=(y%2)*32;g.fillStyle=`hsl(${6+Math.random()*10},${45+Math.random()*15}%,${32+Math.random()*12}%)`;g.fillRect(x*64+o+3,y*32+3,58,26);}});
+  const brickM=new THREE.MeshStandardMaterial({map:bricks,roughness:.9});
+  const chim=new THREE.Mesh(new THREE.BoxGeometry(1.1,3.2,1.1),brickM);chim.position.set(1.2,1.9,.6);chim.castShadow=true;scene.add(chim);
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(1.36,.16,1.36),new THREE.MeshStandardMaterial({color:0x3a3a3a,roughness:.6}));cap.position.set(1.2,3.56,.6);cap.castShadow=true;scene.add(cap);
+  const liner=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.7,24,1,true),new THREE.MeshStandardMaterial({color:0xc9ced4,metalness:.35,roughness:.3,side:THREE.DoubleSide}));
+  liner.position.set(1.2,3.95,.6);scene.add(liner);
+
+  // kouř
+  const puff=canvasTex(128,128,(g,w,h)=>{const r=g.createRadialGradient(64,64,4,64,64,62);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.5,'rgba(235,238,242,.55)');r.addColorStop(1,'rgba(235,238,242,0)');g.fillStyle=r;g.fillRect(0,0,w,h);});
+  const N=mobile?40:70, puffs=[];
+  for(let i=0;i<N;i++){
+    const m=new THREE.SpriteMaterial({map:puff,color:0xc9ced4,transparent:true,depthWrite:false,opacity:0});
+    const s=new THREE.Sprite(m);scene.add(s);
+    puffs.push({s,life:i/N*6,seed:Math.random()*10});
+  }
+  const origin=new THREE.Vector3(1.2,4.3,.6);
+  let wind=.35;
+
+  const mouse={x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1;},{passive:true});
+
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+
+  let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting;}).observe(wrap);
+  function frame(dt){
+    mouse.x+=(mouse.tx-mouse.x)*.04;mouse.y+=(mouse.ty-mouse.y)*.04;
+    const sc=Math.min(scrollY/innerHeight,1);
+    wind=.35+mouse.x*.5;
+    const narrow=camera.aspect<.9;
+    camera.position.set(6.5+mouse.x*1.2,3.4-mouse.y*.6+sc*1.5,9.5+(narrow?5:0));
+    camera.lookAt(1.2,narrow?3.4:2.7+sc*.6,0);
+    puffs.forEach(p=>{
+      p.life+=dt;const L=6;if(p.life>L)p.life-=L;
+      const k=p.life/L;
+      p.s.position.set(origin.x+wind*k*4+Math.sin(p.seed+p.life*1.3)*.15*k*3,origin.y+k*4.6,origin.z+Math.cos(p.seed+p.life)*.2*k*3);
+      const sz=.5+k*2.6;p.s.scale.set(sz,sz,1);
+      p.s.material.opacity=Math.min(k*6,1)*(1-k)*.75;
+      p.s.material.rotation=p.seed+k*1.5;
+    });
+    renderer.render(scene,camera);
+  }
+  frame(0);wrap.classList.add('ready');
+  if(reduce){puffs.forEach((p,i)=>{p.life=i/N*6;});frame(0);return;}
+  let last=performance.now();
+  renderer.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(visible)frame(dt);});
+}
+try{init();}catch(e){console.warn('3D scéna se nenačetla',e);}
+</script>
+</body>
+</html>

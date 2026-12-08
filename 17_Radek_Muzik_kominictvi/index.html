@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radek Mužík – kominictví | Nový Hrozenkov</title>
+<meta name="description" content="Revize, vložkování, čištění i frézování komínů, kouřovodů a spotřebičů paliv. Radek Mužík, Nový Hrozenkov.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,700;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#c9dcec;--sky2:#eef3f8;--soot:#1c1f24;--soot2:#3a3f47;--brick:#a8392b;--snow:#ffffff;--slate:#5b6b7c;--gold:#e7b75f}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 "Work Sans",system-ui,sans-serif;color:var(--soot);background:var(--sky2);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;line-height:1.02}
+.demo{background:var(--soot);color:#fff;font-size:.82rem;text-align:center;padding:7px 14px}
+/* hero */
+.hero{position:relative;height:min(96vh,900px);min-height:600px;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 72%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;left:0;bottom:0;width:70%;height:75%}
+.has3d .fallback{display:none}
+.bar{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px clamp(16px,4vw,52px)}
+.sign{display:flex;align-items:center;gap:12px;text-decoration:none}
+.sign svg{width:40px;height:40px}
+.sign b{font:700 1.25rem/1 "Zilla Slab",serif;display:block}
+.sign small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font-weight:500;border-radius:2px}
+.bar nav a:hover{background:rgba(255,255,255,.6)}
+.hero-copy{position:absolute;z-index:3;right:clamp(16px,5vw,72px);top:clamp(96px,14vh,150px);width:min(480px,calc(100% - 32px));text-align:right}
+.hero-copy .over{font:italic 500 1.15rem "Zilla Slab",serif;color:var(--brick)}
+h1{font-size:clamp(2.8rem,6vw,5.4rem);margin:10px 0 18px;letter-spacing:-.01em}
+.hero-copy p{font-size:1.08rem;color:#34404d;margin-left:auto;max-width:26em}
+.acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:2px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:background .2s,transform .2s}
+.btn-brick{background:var(--brick);color:#fff}
+.btn-brick:hover{background:#8e2e22;transform:translateY(-2px)}
+.btn-soot{background:var(--soot);color:#fff}
+.btn-soot:hover{background:var(--soot2)}
+.rating{position:absolute;z-index:3;left:clamp(16px,4vw,52px);top:clamp(96px,14vh,150px);display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);padding:10px 16px;border-left:4px solid var(--gold)}
+.rating b{font:700 1.8rem/1 "Zilla Slab",serif}
+.rating span{font-size:.85rem;color:var(--slate);line-height:1.3}
+/* services zigzag */
+.svc{max-width:1100px;margin:0 auto;padding:clamp(70px,10vw,130px) clamp(16px,4vw,40px)}
+.svc-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:end;margin-bottom:56px}
+.svc-head h2{font-size:clamp(2.4rem,5vw,4rem)}
+.svc-head p{color:var(--slate);max-width:30em;justify-self:end;text-align:right}
+.zig{list-style:none;position:relative}
+.zig::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:repeating-linear-gradient(var(--soot) 0 8px,transparent 8px 16px);transform:translateX(-1px)}
+.zig li{width:50%;position:relative;padding:0 52px 46px 0;text-align:right}
+.zig li:nth-child(even){margin-left:50%;padding:0 0 46px 52px;text-align:left}
+.zig li::after{content:"";position:absolute;top:10px;right:-11px;width:22px;height:22px;background:var(--brick);border:4px solid var(--sky2);box-shadow:0 0 0 2px var(--brick)}
+.zig li:nth-child(even)::after{right:auto;left:-11px}
+.zig h3{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.zig p{color:var(--slate);margin-top:6px}
+/* night band */
+.night{background:var(--soot);color:#e7ebf0;padding:clamp(60px,9vw,110px) clamp(16px,4vw,52px);position:relative;overflow:hidden}
+.night::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 30%,#fff,transparent),radial-gradient(1px 1px at 80% 60%,#fff,transparent),radial-gradient(1px 1px at 92% 18%,#fff,transparent);opacity:.6}
+.night-in{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.night blockquote{font:italic 500 clamp(1.7rem,3.6vw,2.8rem)/1.2 "Zilla Slab",serif}
+.night p{color:#aab4c0}
+.night .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.night .chips span{border:1px solid #4a515b;padding:6px 12px;font-size:.88rem}
+/* contact */
+.contact{max-width:1100px;margin:0 auto;padding:clamp(70px,10vw,120px) clamp(16px,4vw,40px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px)}
+.contact h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.tel{display:inline-block;margin:22px 0 26px;font:700 clamp(2.3rem,5.6vw,4.2rem)/1 "Zilla Slab",serif;text-decoration:none;color:var(--brick);border-bottom:4px solid var(--soot)}
+.tel:hover{color:var(--soot)}
+dl{display:grid;gap:16px}
+dt{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:600}
+dd a{display:inline-flex;min-height:44px;align-items:center;word-break:break-word}
+form{background:var(--snow);padding:clamp(22px,3vw,36px);display:grid;gap:14px;border-top:6px solid var(--brick);box-shadow:0 30px 60px -40px rgba(28,31,36,.5)}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+input,textarea,select{font:inherit;font-weight:400;border:0;border-bottom:2px solid #c7d0da;background:var(--sky2);padding:12px 14px;min-height:50px;width:100%;color:var(--soot);border-radius:0}
+input:focus,textarea:focus,select:focus{border-bottom-color:var(--brick)}
+textarea{min-height:120px;resize:vertical}
+.fine{font-size:.82rem;color:var(--slate)}
+footer{background:var(--soot);color:#aab4c0;padding:22px clamp(16px,4vw,52px);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fab{display:none}
+@media (max-width:860px){
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .bar{position:relative}
+  .hero-copy{position:relative;right:auto;top:auto;width:auto;text-align:left;padding:10px 16px 0}
+  .hero-copy p{margin-left:0}
+  .acts{justify-content:flex-start}
+  .rating{position:relative;left:auto;top:auto;margin:20px 16px 0;align-self:flex-start}
+  #scene,.fallback{position:relative;inset:auto;width:100%;height:min(64vh,460px)}
+  .svc-head{grid-template-columns:1fr}
+  .svc-head p{justify-self:start;text-align:left}
+  .zig::before{left:11px}
+  .zig li,.zig li:nth-child(even){width:auto;margin-left:0;padding:0 0 38px 46px;text-align:left}
+  .zig li::after,.zig li:nth-child(even)::after{left:0;right:auto}
+  .night-in,.contact{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .bar nav{display:none}
+  .fab{display:flex;position:fixed;z-index:60;right:16px;bottom:16px;min-height:56px;padding:0 24px;align-items:center;background:var(--brick);color:#fff;font-weight:600;text-decoration:none;border-radius:2px;box-shadow:0 14px 30px -8px rgba(0,0,0,.45)}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu pro Radek Mužík – kominictví – návrh k nezávaznému posouzení</div>
+
+<main>
+<section class="hero" aria-labelledby="h">
+  <div class="bar">
+    <a class="sign" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 20 20l16 16z" fill="#1c1f24"/><rect x="24" y="12" width="7" height="14" fill="#a8392b"/><circle cx="30" cy="6" r="3" fill="#c9d3dc"/></svg><span><b>Radek Mužík</b><small>Kominictví</small></span></a>
+    <nav aria-label="Hlavní navigace"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <svg class="fallback" viewBox="0 0 600 400" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+    <path d="M0 400V250L260 110 560 250v150z" fill="#2d3239"/>
+    <path d="M0 250 260 110 560 250 545 262 260 128 0 268z" fill="#fff"/>
+    <rect x="340" y="90" width="64" height="130" fill="#a8392b"/><rect x="332" y="80" width="80" height="18" fill="#7d2a20"/>
+    <g fill="#d6dee6"><circle cx="372" cy="58" r="20"/><circle cx="392" cy="32" r="26" opacity=".8"/><circle cx="420" cy="6" r="30" opacity=".6"/></g>
+  </svg>
+  <div id="scene" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <span class="over">Nový Hrozenkov a okolí</span>
+    <h1 id="h">Komín v&nbsp;pořádku, doma v&nbsp;teple</h1>
+    <p>Revize, vložkování, čištění i frézování komínů, kouřovodů a spotřebičů paliv.</p>
+    <div class="acts">
+      <a class="btn btn-brick" href="tel:+420608751312">Zavolat 608 751 312</a>
+      <a class="btn btn-soot" href="#kontakt">Objednat kominíka</a>
+    </div>
+  </div>
+  <div class="rating"><b>4,9</b><span>z 5 hvězd<br>4 hodnocení</span></div>
+</section>
+
+<section class="svc" id="sluzby" aria-labelledby="sl">
+  <div class="svc-head">
+    <h2 id="sl">Služby</h2>
+    <p>Komíny, kouřovody i spotřebiče paliv – od pravidelné kontroly až po úpravy komínového průduchu.</p>
+  </div>
+  <ul class="zig">
+    <li><h3>Revize komínů</h3><p>Revize komínů, kouřovodů a spotřebičů paliv.</p></li>
+    <li><h3>Čištění komínů a kouřovodů</h3><p>Čištění komínů, kouřovodů a spotřebičů paliv.</p></li>
+    <li><h3>Vložkování</h3><p>Vložkování komínových průduchů.</p></li>
+    <li><h3>Frézování</h3><p>Frézování komínů.</p></li>
+  </ul>
+</section>
+
+<section class="night" aria-label="O kominictví">
+  <div class="night-in">
+    <blockquote>„Revize, vložkování, čištění i&nbsp;frézování komínů, kouřovodů a&nbsp;spotřebičů paliv.“</blockquote>
+    <div>
+      <p>Radek Mužík – kominictví, Nový Hrozenkov 786. Hodnocení zákazníků 4,9 z 5 (4 hodnocení).</p>
+      <div class="chips"><span>Komíny</span><span>Kouřovody</span><span>Spotřebiče paliv</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="ko">
+  <div>
+    <h2 id="ko">Objednejte si kominíka</h2>
+    <a class="tel" href="tel:+420608751312">608 751 312</a>
+    <dl>
+      <div><dt>Telefon</dt><dd><a href="tel:+420608751312">+420 608 751 312</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:radek.muzik786@seznam.cz">radek.muzik786@seznam.cz</a></dd></div>
+      <div><dt>Adresa</dt><dd>Nový Hrozenkov 786, 756 04 Nový Hrozenkov</dd></div>
+    </dl>
+  </div>
+  <form id="poptavka" novalidate>
+    <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+    <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+    <label>Služba
+      <select name="sluzba"><option>Revize komínu</option><option>Čištění komínu a kouřovodu</option><option>Vložkování</option><option>Frézování</option><option>Jiné</option></select>
+    </label>
+    <label>Zpráva<textarea name="zprava" required placeholder="Adresa, typ spotřebiče, vhodný termín…"></textarea></label>
+    <button class="btn btn-brick" type="submit">Odeslat objednávku</button>
+    <p class="fine">Po odeslání se otevře váš e-mailový program s vyplněnou zprávou.</p>
+  </form>
+</section>
+</main>
+<footer><span>Radek Mužík – kominictví · Nový Hrozenkov 786, 756 04 Nový Hrozenkov</span><a href="tel:+420608751312">+420 608 751 312</a></footer>
+<a class="fab" href="tel:+420608751312">Zavolat</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!this.reportValidity()) return;
+  var d = new FormData(this);
+  var body = 'Jméno: ' + d.get('jmeno') + '\nTelefon: ' + d.get('telefon') + '\nE-mail: ' + (d.get('email') || '-') + '\nSlužba: ' + d.get('sluzba') + '\n\n' + d.get('zprava');
+  location.href = 'mailto:radek.muzik786@seznam.cz?subject=' + encodeURIComponent('Objednávka z webu – ' + d.get('sluzba')) + '&body=' + encodeURIComponent(body);
+});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) {}
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 860 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 80);
+  const house = new THREE.Group(); scene.add(house);
+  const std = (c, r = .8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+
+  // walls
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(6, 2.4, 4), std('#e9e4dc', .95)); walls.position.y = 1.2; house.add(walls);
+  // roof: two slanted slabs
+  const pitch = .62, half = 2.35, len = 6.6;
+  const roofMat = std('#2d3239', .7), snowMat = std('#ffffff', .6);
+  for (const s of [1, -1]) {
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(len, .14, half * 1.18), roofMat);
+    slab.position.set(0, 2.4 + Math.sin(pitch) * half * .55, s * Math.cos(pitch) * half * .55);
+    slab.rotation.x = s * pitch; house.add(slab);
+    const snow = new THREE.Mesh(new THREE.BoxGeometry(len - .1, .08, half * 1.1), snowMat);
+    snow.position.copy(slab.position).add(new THREE.Vector3(0, .1 * Math.cos(pitch), s * .1 * Math.sin(pitch)));
+    snow.rotation.x = s * pitch; house.add(snow);
+  }
+  const gable = new THREE.Shape(); gable.moveTo(-2, 0); gable.lineTo(0, 1.4); gable.lineTo(2, 0); gable.lineTo(-2, 0);
+  for (const x of [-3, 3]) { const gm = new THREE.Mesh(new THREE.ExtrudeGeometry(gable, { depth: .02, bevelEnabled: false }), std('#e9e4dc', .95)); gm.rotation.y = Math.PI / 2; gm.position.set(x, 2.4, 0); house.add(gm); }
+  // windows (warm)
+  const win = new THREE.MeshStandardMaterial({ color: '#ffd994', emissive: '#ffb84d', emissiveIntensity: .7 });
+  for (const x of [-1.8, 0, 1.8]) { const w = new THREE.Mesh(new THREE.BoxGeometry(.7, .8, .05), win); w.position.set(x, 1.3, 2.01); house.add(w);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(.82, .92, .03), std('#3a3f47')); fr.position.set(x, 1.3, 2.0); house.add(fr); }
+  // chimney from bricks
+  const chim = new THREE.Group(); house.add(chim);
+  const bw = .34, bh = .14, bd = .17;
+  const bGeo = new THREE.BoxGeometry(bw, bh, bd);
+  const bMats = ['#a8392b', '#963125', '#b44535', '#8e2e22'].map(c => std(c, .9));
+  const CW = .72, rows = 20;
+  for (let r = 0; r < rows; r++) {
+    const off = r % 2 ? bw / 2 : 0;
+    for (let side = 0; side < 4; side++) {
+      for (let i = 0; i < 2; i++) {
+        const b = new THREE.Mesh(bGeo, bMats[(r + i + side) % 4]);
+        const along = -CW / 2 + bw / 2 + i * (bw + .02) + (off ? .04 : 0);
+        const ang = side * Math.PI / 2;
+        b.position.set(Math.cos(ang) * (CW / 2 - bd / 2) - Math.sin(ang) * along, r * (bh + .015), Math.sin(ang) * (CW / 2 - bd / 2) + Math.cos(ang) * along);
+        b.rotation.y = -ang + Math.PI / 2;
+        b.castShadow = true; chim.add(b);
+      }
+    }
+  }
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(CW + .2, .1, CW + .2), std('#5b6068', .6)); cap.position.y = rows * (bh + .015); chim.add(cap);
+  const capSnow = new THREE.Mesh(new THREE.BoxGeometry(CW + .22, .06, CW + .22), snowMat); capSnow.position.y = rows * (bh + .015) + .08; chim.add(capSnow);
+  const flue = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .3, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#9aa3ad', metalness: .8, roughness: .3, side: THREE.DoubleSide })); flue.position.y = rows * (bh + .015) + .2; chim.add(flue);
+  chim.position.set(1.4, 1.9, -.4);
+  const chimTop = new THREE.Vector3(1.4, 1.9 + rows * (bh + .015) + .35, -.4);
+  house.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  // ground with snow
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 64), std('#f4f7fa', .9)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  // fir trees
+  const fir = std('#2f4a3e', .9);
+  for (const [x, z, s] of [[-5.5, -3, 1.3], [-7, .6, .9], [4.6, -5, 1.5], [7.2, -4, 1.1]]) {
+    const t = new THREE.Group();
+    for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(.9 - i * .22, 1.1, 8), fir); c.position.y = .7 + i * .55; c.castShadow = true; t.add(c);
+      const sn = new THREE.Mesh(new THREE.ConeGeometry(.5 - i * .12, .4, 8), snowMat); sn.position.y = 1.15 + i * .55; t.add(sn); }
+    t.position.set(x, 0, z); t.scale.setScalar(s); scene.add(t);
+  }
+
+  // smoke puffs (soft sprites)
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const sg = sc.getContext('2d'); const gr = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.5, 'rgba(235,240,245,.55)'); gr.addColorStop(1, 'rgba(235,240,245,0)');
+  sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
+  const smokeTex = new THREE.CanvasTexture(sc);
+  const puffs = [];
+  for (let i = 0; i < 36; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: '#c3ccd6', transparent: true, depthWrite: false }));
+    sp.userData = { age: i / 36 * 6, life: 6, rot: Math.random() * 6, dx: (Math.random() - .5) * .4 };
+    scene.add(sp); puffs.push(sp);
+  }
+
+  scene.add(new THREE.HemisphereLight('#e6f0ff', '#d7dbe0', 1.2));
+  const sun = new THREE.DirectionalLight('#fff3dc', 2.0); sun.position.set(-6, 9, 6); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 8;
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); scene.add(sun);
+
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - .5; m.ty = e.clientY / innerHeight - .5; }, { passive: true });
+  let sk = 0; addEventListener('scroll', () => { sk = Math.min(scrollY / innerHeight, 1); }, { passive: true });
+  let wide = true, dist = 16;
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    wide = camera.aspect > 1.2;
+    const tv = Math.tan(THREE.MathUtils.degToRad(15));
+    dist = wide ? 21 : Math.max(13, 5.2 / (tv * camera.aspect));
+  }
+  new ResizeObserver(resize).observe(host); resize();
+  let vis = true; new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(host);
+  const clock = new THREE.Clock(); let t = 0;
+  const wp = new THREE.Vector3();
+  function frame(dt) {
+    t += dt;
+    m.x += (m.tx - m.x) * .04; m.y += (m.ty - m.y) * .04;
+    house.rotation.y = -.55 + m.x * .35 + sk * .4;
+    scene.updateMatrixWorld();
+    wp.copy(chimTop); house.localToWorld(wp.set(chimTop.x, chimTop.y, chimTop.z));
+    const wind = .35 + m.x * .9;
+    puffs.forEach(p => {
+      const u = p.userData; u.age += dt; if (u.age > u.life) { u.age -= u.life; u.dx = (Math.random() - .5) * .4; }
+      const k = u.age / u.life;
+      p.position.set(wp.x + k * k * 3 * wind + u.dx * k, wp.y + k * 4.2, wp.z + Math.sin(u.rot + t * .5) * .3 * k);
+      const s = .5 + k * 2.8; p.scale.set(s, s, 1);
+      p.material.opacity = Math.min(1, k * 6) * (1 - k) * .9;
+      p.material.rotation = u.rot + k;
+    });
+    const fx = wide ? 4.4 : 0;
+    camera.position.set(fx + m.x * 1.5, 4.2 - m.y * 1.5 - sk * 1.5, dist);
+    camera.lookAt(fx + (wide ? 0 : .3), wide ? 3.6 : 3.4, 0);
+    renderer.render(scene, camera);
+  }
+  if (reduce) { for (let i = 0; i < 4; i++) frame(1); addEventListener('resize', () => frame(0)); }
+  else (function loop() { requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), .05); if (vis) frame(dt); })();
+  document.documentElement.classList.add('has3d');
+}
+</script>
+</body>
+</html>

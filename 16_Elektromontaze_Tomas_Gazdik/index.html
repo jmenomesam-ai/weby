@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektromontáže Tomáš Gazdík | Bánov</title>
+<meta name="description" content="Elektroinstalace silnoproudých rozvodů, údržba a úpravy v domácnosti, opravy elektroinstalací a výměna osvětlení. Po práci finální úklid. Bánov.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d1a;--panel:#0f1729;--grid:#17223a;--line:#243453;--lime:#c6ff3d;--cyan:#47e5ff;--text:#e9eef8;--muted:#8d9ab5}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "Space Grotesk",system-ui,sans-serif;color:var(--text);background:var(--bg);overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.demo{background:var(--lime);color:#0b1200;font-size:.8rem;text-align:center;padding:7px 14px;font-weight:500}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px clamp(16px,4vw,48px);background:rgba(8,13,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px}
+.logo small{display:block;font:400 .68rem "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+header nav{display:flex;gap:4px}
+header nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font:400 .82rem "JetBrains Mono",monospace;color:var(--muted)}
+header nav a:hover{color:var(--lime)}
+/* hero: asymmetric, 3D bleeding */
+.hero{position:relative;min-height:min(92vh,820px);display:grid;grid-template-columns:repeat(12,1fr);align-items:center;padding:0 clamp(16px,4vw,48px);overflow:hidden}
+#scene{position:absolute;inset:0 0 0 30%}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0 0 0 35%;display:grid;place-items:center}
+.has3d .fallback{display:none}
+.hero-copy{grid-column:1 / span 6;position:relative;z-index:2;padding:60px 0}
+.status{display:inline-flex;align-items:center;gap:10px;font:400 .78rem "JetBrains Mono",monospace;color:var(--lime);border:1px solid var(--line);padding:6px 12px;border-radius:4px;background:rgba(15,23,41,.8)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+h1{font-size:clamp(2.8rem,6.6vw,6rem);line-height:.92;letter-spacing:-.04em;font-weight:700;margin:22px 0 22px}
+h1 .glow{color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.35)}
+.hero-copy p{color:var(--muted);font-size:1.1rem;max-width:32em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:4px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;font-size:1rem;transition:box-shadow .2s,transform .2s}
+.btn-lime{background:var(--lime);color:#0b1200}
+.btn-lime:hover{box-shadow:0 0 0 4px rgba(198,255,61,.2),0 0 40px rgba(198,255,61,.4)}
+.btn-out{border-color:var(--line);color:var(--text);background:rgba(15,23,41,.7)}
+.btn-out:hover{border-color:var(--cyan);color:var(--cyan)}
+.meter{position:absolute;z-index:2;right:clamp(16px,4vw,48px);bottom:32px;background:rgba(15,23,41,.85);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-family:"JetBrains Mono",monospace;backdrop-filter:blur(6px)}
+.meter b{display:block;font:700 2rem/1 "Space Grotesk",sans-serif;color:var(--lime)}
+.meter span{font-size:.72rem;color:var(--muted);letter-spacing:.08em}
+/* circuit services */
+section{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px)}
+.kicker{font:400 .8rem "JetBrains Mono",monospace;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1;letter-spacing:-.03em;margin:12px 0 0}
+.circuit{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,70px);max-width:1200px;margin:0 auto}
+.circuit .intro p{color:var(--muted);margin-top:20px;max-width:26em}
+.nodes{list-style:none;position:relative;padding-left:40px}
+.nodes::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--lime),var(--cyan));box-shadow:0 0 12px rgba(71,229,255,.5)}
+.nodes li{position:relative;padding:18px 20px;margin-bottom:12px;border:1px solid var(--line);background:rgba(15,23,41,.85);border-radius:6px;transition:border-color .2s,transform .2s}
+.nodes li::before{content:"";position:absolute;left:-35px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--lime);box-shadow:0 0 10px rgba(198,255,61,.6)}
+.nodes li::after{content:"";position:absolute;left:-21px;top:50%;width:21px;height:2px;background:var(--line)}
+.nodes li:hover{border-color:var(--lime);transform:translateX(6px)}
+.nodes h3{font-size:1.3rem;letter-spacing:-.01em}
+.nodes span{font:400 .75rem "JetBrains Mono",monospace;color:var(--muted)}
+.nodes li:nth-child(even){margin-left:28px}
+/* clean-up callout */
+.callout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--lime);background:var(--panel);padding:clamp(22px,4vw,40px);border-radius:6px}
+.callout b{font:700 clamp(3rem,8vw,6rem)/1 "Space Grotesk",sans-serif;color:var(--lime)}
+.callout p{font-size:clamp(1.1rem,2vw,1.4rem)}
+.callout small{display:block;color:var(--muted);font-size:.95rem;margin-top:8px}
+/* contact as terminal */
+.contact{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,50px)}
+.term{background:#050913;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.term-bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term-bar i:first-child{background:var(--lime)}
+.term-body{padding:clamp(20px,3vw,30px);font-family:"JetBrains Mono",monospace;font-size:.92rem}
+.term-body p{color:var(--muted);margin-bottom:6px}
+.term-body p::before{content:"> ";color:var(--cyan)}
+.bigtel{display:block;font:700 clamp(2.2rem,5vw,3.8rem)/1.05 "Space Grotesk",sans-serif;color:var(--lime);text-decoration:none;margin:10px 0 24px;letter-spacing:-.02em}
+.bigtel:hover{text-shadow:0 0 24px rgba(198,255,61,.5)}
+.term-body a.l{display:inline-flex;min-height:44px;align-items:center;color:var(--text);word-break:break-word}
+form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,30px)}
+label{display:grid;gap:6px;font:400 .78rem "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+input,textarea{font:400 1rem "Space Grotesk",sans-serif;border:1px solid var(--line);background:#0a1122;color:var(--text);border-radius:4px;padding:12px 14px;min-height:50px;width:100%}
+input:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(198,255,61,.15);outline:none}
+textarea{min-height:120px;resize:vertical}
+.fine{font-size:.8rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,48px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:400 .8rem "JetBrains Mono",monospace;color:var(--muted)}
+.fab{display:none}
+@media (max-width:900px){
+  .hero{display:flex;flex-direction:column;min-height:0;padding-bottom:30px}
+  #scene,.fallback{position:relative;inset:auto;height:min(60vh,440px);width:100%;order:-1}
+  .hero-copy{padding:10px 0 10px}
+  .meter{position:static;align-self:flex-start;margin-top:20px}
+  .circuit,.contact{grid-template-columns:1fr}
+  .callout{grid-template-columns:1fr;gap:10px}
+  .nodes li:nth-child(even){margin-left:0}
+}
+@media (max-width:600px){
+  header nav{display:none}
+  .fab{display:flex;position:fixed;z-index:60;right:16px;bottom:16px;min-height:56px;padding:0 22px;align-items:center;gap:8px;border-radius:999px;background:var(--lime);color:#0b1200;font-weight:700;text-decoration:none;box-shadow:0 0 30px rgba(198,255,61,.45)}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu pro Elektromontáže Tomáš Gazdík – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#c6ff3d"/></svg><span>Tomáš Gazdík<small>Elektromontáže · Bánov</small></span></a>
+  <nav aria-label="Hlavní navigace"><a href="#sluzby">/služby</a><a href="#kontakt">/kontakt</a></nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h" style="padding-top:0;padding-bottom:0">
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 240 300" width="min(320px,70%)">
+      <defs><radialGradient id="gl"><stop offset="0" stop-color="#c6ff3d" stop-opacity=".8"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="120" cy="110" r="110" fill="url(#gl)"/>
+      <circle cx="120" cy="110" r="70" fill="none" stroke="#e9eef8" stroke-width="3"/>
+      <path d="M100 150v30h40v-30M95 185h50M98 197h44M102 209h36" stroke="#8d9ab5" stroke-width="6" fill="none"/>
+      <path d="M105 140l5-40 10 20 10-20 5 40" stroke="#c6ff3d" stroke-width="4" fill="none"/>
+      <path d="M0 270h80v-40h80v40h80" stroke="#47e5ff" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <div id="scene" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <span class="status mono"><i></i>Bánov a okolí</span>
+    <h1 id="h">Elektřina <span class="glow">pod kontrolou.</span></h1>
+    <p>Elektroinstalace silnoproudých rozvodů, údržba a úpravy v domácnosti, opravy elektroinstalací a výměna osvětlení. Po práci finální úklid.</p>
+    <div class="btns">
+      <a class="btn btn-lime" href="tel:+420770604387">Zavolat 770 604 387</a>
+      <a class="btn btn-out" href="#kontakt">Poslat poptávku</a>
+    </div>
+  </div>
+  <div class="meter"><b>5,0 / 5</b><span>7 hodnocení zákazníků</span></div>
+</section>
+
+<section id="sluzby" aria-labelledby="sl">
+  <div class="circuit">
+    <div class="intro">
+      <span class="kicker">// služby</span>
+      <h2 id="sl">Od rozvodů po&nbsp;nové světlo</h2>
+      <p>Elektromontáže pro domácnosti v Bánově a okolí. Opravy, úpravy i nové silnoproudé rozvody.</p>
+    </div>
+    <ul class="nodes">
+      <li><h3>Silnoproudé rozvody</h3><span>elektroinstalace</span></li>
+      <li><h3>Opravy elektroinstalace</h3><span>údržba a úpravy</span></li>
+      <li><h3>Výměna osvětlení</h3><span>svítidla</span></li>
+      <li><h3>Montáže v domácnosti</h3><span>úpravy v bytě i domě</span></li>
+      <li><h3>Úklid po práci</h3><span>finální úklid</span></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-label="Úklid po práci" style="padding-top:0">
+  <div class="callout">
+    <b>✓</b>
+    <p>Po práci finální úklid.<small>Elektrikář odejde a doma je čisto – úklid je součástí práce.</small></p>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="ko">
+  <div style="max-width:1200px;margin:0 auto 34px"><span class="kicker">// kontakt</span><h2 id="ko">Zapojíme se</h2></div>
+  <div class="contact">
+    <div class="term">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="term-body">
+        <p>telefon</p>
+        <a class="bigtel" href="tel:+420770604387">+420 770 604 387</a>
+        <p>e-mail</p>
+        <a class="l" href="mailto:tomasgazdig@seznam.cz">tomasgazdig@seznam.cz</a>
+        <p style="margin-top:14px">adresa</p>
+        <span style="display:block;color:var(--text)">Bánov 79, 687 54 Bánov</span>
+      </div>
+    </div>
+    <form id="poptavka" novalidate>
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label>Co je potřeba<textarea name="zprava" required placeholder="Např. výměna světel v obýváku, nefunkční zásuvka…"></textarea></label>
+      <button class="btn btn-lime" type="submit">Odeslat poptávku</button>
+      <p class="fine">Po odeslání se otevře váš e-mailový program s vyplněnou zprávou.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Elektromontáže Tomáš Gazdík · Bánov 79, 687 54 Bánov</span><a href="tel:+420770604387">+420 770 604 387</a></footer>
+<a class="fab" href="tel:+420770604387">Zavolat</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!this.reportValidity()) return;
+  var d = new FormData(this);
+  var body = 'Jméno: ' + d.get('jmeno') + '\nTelefon: ' + d.get('telefon') + '\nE-mail: ' + (d.get('email') || '-') + '\n\n' + d.get('zprava');
+  location.href = 'mailto:tomasgazdig@seznam.cz?subject=' + encodeURIComponent('Poptávka z webu – ' + d.get('jmeno')) + '&body=' + encodeURIComponent(body);
+});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) {}
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 900 ? 1.5 : 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog('#080d1a', 10, 19);
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 60);
+
+  // --- bulb ---
+  const bulb = new THREE.Group(); scene.add(bulb);
+  const glassPts = [[.4,-.25],[.42,0],[.5,.25],[.7,.5],[.9,.8],[.98,1.1],[.95,1.4],[.82,1.7],[.6,1.92],[.32,2.05],[.001,2.1]].map(([r,y]) => new THREE.Vector2(r, y));
+  const glassSmooth = new THREE.SplineCurve(glassPts).getPoints(60);
+  const glassGeo = new THREE.LatheGeometry(glassSmooth, 72);
+  const glass = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .05, transmission: .9, thickness: .2, transparent: true, opacity: .32, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }));
+  bulb.add(glass);
+  // screw base with threads
+  const baseMat = new THREE.MeshStandardMaterial({ color: '#b7c0cf', metalness: 1, roughness: .28 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.38, .36, .7, 40), baseMat); base.position.y = -.6; bulb.add(base);
+  for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.385, .035, 10, 48), baseMat); r.rotation.x = Math.PI / 2; r.position.y = -.35 - i * .12; bulb.add(r); }
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(.16, .1, .14, 24), new THREE.MeshStandardMaterial({ color: '#1b2233', roughness: .6 })); tip.position.y = -1.0; bulb.add(tip);
+  // stem + filament
+  const wireMat = new THREE.MeshStandardMaterial({ color: '#8b93a3', metalness: .8, roughness: .4 });
+  for (const x of [-.18, .18]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1.1, 8), wireMat); w.position.set(x, .45, 0); bulb.add(w); }
+  const pts = [];
+  for (let i = 0; i <= 200; i++) { const t = i / 200; const x = -.18 + t * .36; const a = t * Math.PI * 2 * 9; pts.push(new THREE.Vector3(x, 1.0 + Math.sin(t * Math.PI) * .12 + Math.sin(a) * .05, Math.cos(a) * .05)); }
+  const filMat = new THREE.MeshStandardMaterial({ color: '#fff7c2', emissive: '#d8ff6a', emissiveIntensity: 3 });
+  const fil = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, .012, 6), filMat); bulb.add(fil);
+  // halo sprite
+  const hc = document.createElement('canvas'); hc.width = hc.height = 128;
+  const hg = hc.getContext('2d'); const grd = hg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(220,255,120,.9)'); grd.addColorStop(.3, 'rgba(198,255,61,.35)'); grd.addColorStop(1, 'rgba(198,255,61,0)');
+  hg.fillStyle = grd; hg.fillRect(0, 0, 128, 128);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hc), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  halo.scale.set(3.6, 3.6, 1); halo.position.y = 1.0; bulb.add(halo);
+  const bulbLight = new THREE.PointLight('#d9ff7a', 14, 9, 1.6); bulbLight.position.y = 1; bulb.add(bulbLight);
+  bulb.position.y = .4;
+
+  // --- circuit board below ---
+  const board = new THREE.Mesh(new THREE.BoxGeometry(40, .12, 30), new THREE.MeshStandardMaterial({ color: '#0e2a24', roughness: .55, metalness: .2 }));
+  board.position.y = -1.0; scene.add(board);
+  const traceMat = new THREE.MeshStandardMaterial({ color: '#c9a44c', metalness: 1, roughness: .35 });
+  const paths = [];
+  const P = (arr) => arr.map(([x, z]) => new THREE.Vector3(x, -.93, z));
+  [
+    P([[0, 0], [0, 1.2], [1.5, 1.2], [1.5, 2.4], [3.8, 2.4]]),
+    P([[0, 0], [0, -1.2], [-1.6, -1.2], [-1.6, -2.4], [-4, -2.4]]),
+    P([[0, 0], [1.4, 0], [1.4, -1.6], [3.0, -1.6], [3.0, -2.6]]),
+    P([[0, 0], [-1.3, 0], [-1.3, 1.6], [-3.2, 1.6], [-3.2, 2.6]]),
+    P([[0, 0], [2.6, 0], [2.6, .8], [4.2, .8]]),
+    P([[0, 0], [-2.6, 0], [-2.6, -.8], [-4.2, -.8]])
+  ].forEach(pp => {
+    for (let i = 0; i < pp.length - 1; i++) {
+      const a = pp[i], b = pp[i + 1], len = a.distanceTo(b);
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(len + .06, .02, .06), traceMat);
+      seg.position.copy(a).add(b).multiplyScalar(.5);
+      seg.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x);
+      scene.add(seg);
+    }
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .03, 20), traceMat); pad.position.copy(pp[pp.length - 1]); scene.add(pad);
+    paths.push(pp);
+  });
+  const socket = new THREE.Mesh(new THREE.CylinderGeometry(.55, .6, .25, 40), new THREE.MeshStandardMaterial({ color: '#1b2233', roughness: .4 })); socket.position.y = -.85; scene.add(socket);
+  // chips
+  for (const [x, z] of [[2.2, 1.9], [-2.3, -1.9], [3.4, -.6], [-3.3, .9]]) {
+    const chip = new THREE.Mesh(new THREE.BoxGeometry(.7, .14, .5), new THREE.MeshStandardMaterial({ color: '#141a26', roughness: .35 }));
+    chip.position.set(x, -.87, z); scene.add(chip);
+  }
+  // current pulses
+  const pulseMat = new THREE.MeshBasicMaterial({ color: '#47e5ff' });
+  const pulses = [];
+  paths.forEach((pp, i) => {
+    const curve = new THREE.CurvePath(); for (let k = 0; k < pp.length - 1; k++) curve.add(new THREE.LineCurve3(pp[k + 1], pp[k]));
+    for (let j = 0; j < 2; j++) {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 12), pulseMat);
+      const glow = halo.clone(); glow.material = halo.material.clone(); glow.material.color = new THREE.Color('#47e5ff'); glow.scale.set(.6, .6, 1); glow.position.set(0, 0, 0);
+      s.add(glow); scene.add(s);
+      pulses.push({ s, curve, off: (i * .17 + j * .5) % 1 });
+    }
+  });
+
+  scene.add(new THREE.AmbientLight('#4a5f8a', .6));
+  const rim = new THREE.DirectionalLight('#47e5ff', 1.2); rim.position.set(-4, 3, -3); scene.add(rim);
+  const key = new THREE.DirectionalLight('#ffffff', .7); key.position.set(3, 4, 5); scene.add(key);
+
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - .5; m.ty = e.clientY / innerHeight - .5; }, { passive: true });
+  let sk = 0; addEventListener('scroll', () => { sk = Math.min(scrollY / innerHeight, 1); }, { passive: true });
+  let dist = 9;
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const tv = Math.tan(THREE.MathUtils.degToRad(16));
+    dist = Math.max(2.4 / tv, 2.9 / (tv * camera.aspect));
+  }
+  new ResizeObserver(resize).observe(host); resize();
+  let vis = true; new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(host);
+  const clock = new THREE.Clock(); let t = 0;
+  function frame(dt) {
+    t += dt;
+    m.x += (m.tx - m.x) * .05; m.y += (m.ty - m.y) * .05;
+    const flick = 1 + Math.sin(t * 13) * .03 + Math.sin(t * 7.3) * .03;
+    const near = 1 - Math.min(1, Math.hypot(m.x - .2, m.y) * 1.2);
+    filMat.emissiveIntensity = (2.4 + near * 1.6) * flick * (1 - sk * .5);
+    bulbLight.intensity = (11 + near * 8) * flick;
+    halo.material.opacity = .75 + near * .25;
+    bulb.rotation.z = -m.x * .25; bulb.rotation.x = m.y * .2;
+    bulb.position.y = .4 + Math.sin(t * 1.1) * .06;
+    pulses.forEach(p => { const u = (t * .22 + p.off) % 1; p.s.position.copy(p.curve.getPointAt(u)); });
+    camera.position.set(m.x * 2.2, 2.6 - m.y * 1.4 + sk * 1.5, dist);
+    camera.lookAt(0, .3, 0);
+    renderer.render(scene, camera);
+  }
+  if (reduce) { frame(.5); addEventListener('resize', () => frame(0)); }
+  else (function loop() { requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), .05); if (vis) frame(dt); })();
+  document.documentElement.classList.add('has3d');
+}
+</script>
+</body>
+</html>

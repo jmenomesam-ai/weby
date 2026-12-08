@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robert Štěrba – instalatér | Mistřice</title>
+<meta name="description" content="Monitoring kamerou a čištění odpadů, potrubí a kanalizace. Montáž a opravy vodo-topo-elektro-plyn a vytápění v domech a bytech. Mistřice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#050d18;--navy:#0a1a2e;--steel:#14283f;--cyan:#38e1ff;--cyan-d:#0fb3d4;--white:#eef6fb;--muted:#8ea6bb;--rule:rgba(56,225,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font:400 17px/1.65 "Red Hat Text",system-ui,sans-serif;color:var(--white);background:var(--abyss);overflow-x:clip}
+h1,h2,h3,.hud{font-family:"Chakra Petch",sans-serif}
+h1,h2,h3{font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.demo{background:var(--cyan);color:var(--abyss);text-align:center;font:600 .8rem/1.4 "Chakra Petch",sans-serif;padding:6px 14px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.label{font:600 .76rem "Chakra Petch",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+
+/* hero – pohled kamery */
+.hero{position:relative;height:calc(100svh - 30px);min-height:600px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#1a3550 0%,#050d18 70%)}
+#scene,.fallback{position:absolute;inset:0;width:100%;height:100%}
+.fallback{display:flex;align-items:center;justify-content:center;transition:opacity .8s}
+.gl-ok .fallback{display:none}
+.fallback svg{width:100%;height:100%}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(5,13,24,.85) 100%);pointer-events:none}
+.hud{position:absolute;inset:18px;pointer-events:none;color:var(--cyan);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.hud .c{position:absolute;width:34px;height:34px;border:2px solid var(--cyan);opacity:.75}
+.hud .tl{left:0;top:0;border-right:0;border-bottom:0}.hud .tr{right:0;top:0;border-left:0;border-bottom:0}
+.hud .bl{left:0;bottom:0;border-right:0;border-top:0}.hud .br{right:0;bottom:0;border-left:0;border-top:0}
+.hud .rec{position:absolute;top:10px;left:48px;display:flex;align-items:center;gap:8px}
+.hud .rec i{width:10px;height:10px;border-radius:50%;background:#ff4d5e;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.hud .meta{position:absolute;bottom:10px;right:48px;text-align:right}
+.hud .cross{position:absolute;left:50%;top:50%;width:70px;height:70px;transform:translate(-50%,-50%);opacity:.45}
+.hud .cross::before,.hud .cross::after{content:"";position:absolute;background:var(--cyan)}
+.hud .cross::before{left:50%;top:0;bottom:0;width:1px}.hud .cross::after{top:50%;left:0;right:0;height:1px}
+.topbar{position:absolute;z-index:3;left:0;right:0;top:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 54px}
+.logo{font:700 1.15rem "Chakra Petch",sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:.06em;line-height:44px}
+.logo span{color:var(--cyan)}
+.topbar nav{display:flex;gap:4px}
+.topbar nav a{text-decoration:none;font:600 .82rem "Chakra Petch",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border:1px solid transparent}
+.topbar nav a:hover{border-color:var(--rule);background:rgba(56,225,255,.08)}
+.hero-copy{position:absolute;z-index:3;left:54px;bottom:64px;max-width:640px}
+.hero-copy h1{font-size:clamp(2.4rem,6vw,5rem);margin:14px 0 18px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero-copy h1 em{font-style:normal;color:var(--cyan)}
+.hero-copy p{color:#c4d6e4;max-width:520px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;font:700 .95rem "Chakra Petch",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid var(--cyan);cursor:pointer;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:background .2s,color .2s}
+.btn-c{background:var(--cyan);color:var(--abyss)}
+.btn-c:hover{background:var(--white);border-color:var(--white)}
+.btn-o{background:rgba(5,13,24,.6);color:var(--cyan)}
+.btn-o:hover{background:rgba(56,225,255,.15)}
+
+/* potrubní schéma služeb */
+.pipeline{padding:clamp(80px,10vw,140px) 0;background:linear-gradient(180deg,var(--abyss),var(--navy))}
+.pipeline .head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:60px}
+.pipeline h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+.pipeline .head p{color:var(--muted)}
+.flow{position:relative;list-style:none;padding-left:70px}
+.flow::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:14px;border-radius:7px;background:linear-gradient(180deg,var(--steel),#1d3a58);box-shadow:inset 0 0 0 2px #22476b}
+.flow::after{content:"";position:absolute;left:29px;top:0;width:4px;height:100%;background:repeating-linear-gradient(180deg,var(--cyan) 0 14px,transparent 14px 40px);opacity:.8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{background-position:0 40px}}
+.flow li{position:relative;padding:24px 0 24px 30px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.flow li::before{content:"";position:absolute;left:-58px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--navy);border:3px solid var(--cyan);box-shadow:0 0 18px rgba(56,225,255,.5)}
+.flow li::after{content:"";position:absolute;left:-32px;top:50%;width:56px;height:2px;background:var(--rule)}
+.flow h3{font-size:clamp(1.3rem,3vw,2.2rem)}
+.flow .label{color:var(--muted)}
+.flow li:hover h3{color:var(--cyan)}
+
+/* zkušenosti */
+.exp{background:var(--cyan);color:var(--abyss);padding:clamp(60px,8vw,100px) 0}
+.exp .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.exp strong{font:700 clamp(3rem,10vw,8rem)/.9 "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.exp p{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:500;max-width:560px}
+
+/* fotky – monitory */
+.monitors{padding:clamp(80px,10vw,130px) 0;background:var(--navy)}
+.monitors h2{font-size:clamp(2rem,4.6vw,3.6rem);margin:12px 0 40px}
+.screens{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+.screen{position:relative;border:2px solid #22476b;background:#02060c;padding:10px}
+.screen:nth-child(2){margin-top:70px}
+.screen img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.screen figcaption{display:flex;justify-content:space-between;padding:8px 2px 0;font:600 .72rem "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+
+/* kontakt */
+.contact{padding:clamp(80px,10vw,130px) 0 130px;background:var(--abyss);border-top:1px solid var(--rule)}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.contact h2{font-size:clamp(2.2rem,5vw,4rem);margin:12px 0 18px}
+.bigtel{display:inline-block;font:700 clamp(2.4rem,7vw,5rem)/1.1 "Chakra Petch",sans-serif;color:var(--cyan);text-decoration:none;padding:4px 0}
+.bigtel:hover{color:var(--white)}
+.contact dl{margin-top:34px;display:grid;gap:18px}
+.contact dt{font:600 .72rem "Chakra Petch",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.contact dd{font-size:1.15rem;font-weight:500}
+.contact dd a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center;word-break:break-word}
+form{background:var(--navy);border:1px solid var(--rule);padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+label{display:grid;gap:6px;font:600 .74rem "Chakra Petch",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+input,textarea,select{font:400 1rem "Red Hat Text",sans-serif;color:var(--white);background:var(--abyss);border:1px solid #22476b;padding:12px 14px;min-height:50px;width:100%;border-radius:0}
+select option{color:#111;background:#fff}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.note{font-size:.82rem;color:var(--muted)}
+footer{background:#02060c;color:var(--muted);padding:26px 0 90px;font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.float-call{position:fixed;right:14px;bottom:14px;z-index:50;display:none;align-items:center;min-height:54px;padding:14px 24px;background:var(--cyan);color:var(--abyss);font:700 .95rem "Chakra Petch",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 0 3px var(--abyss),0 10px 30px -6px rgba(56,225,255,.6)}
+@media (max-width:860px){
+  .topbar nav{display:none}
+  .topbar{padding:0 40px}
+  .hero-copy{left:28px;right:28px;bottom:48px}
+  .pipeline .head,.contact .grid,.screens{grid-template-columns:1fr}
+  .screen:nth-child(2){margin-top:0}
+  .exp .wrap{grid-template-columns:1fr}
+  .hud .meta{display:none}
+  .float-call{display:inline-flex}
+}
+@media (max-width:480px){
+  .flow{padding-left:52px}
+  .flow::before{left:14px}.flow::after{left:19px}
+  .flow li{grid-template-columns:1fr;gap:4px;padding-left:16px}
+  .flow li::before{left:-46px}.flow li::after{left:-20px;width:30px}
+  .hud{inset:10px}
+  .topbar{top:34px;padding:0 24px}
+  .hero-copy{left:20px;right:20px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu pro Robert Štěrba – instalatér – návrh k nezávaznému posouzení</div>
+
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="t" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#000"/><stop offset=".25" stop-color="#0b1a2b"/><stop offset="1" stop-color="#3b5068"/></radialGradient></defs>
+      <rect width="1000" height="700" fill="url(#t)"/>
+      <g fill="none" stroke="#5b7590" stroke-opacity=".7"><circle cx="500" cy="350" r="80"/><circle cx="500" cy="350" r="150"/><circle cx="500" cy="350" r="250"/><circle cx="500" cy="350" r="380"/></g>
+      <path d="M260 560 Q500 640 740 560 L640 440 Q500 480 360 440z" fill="#38e1ff" fill-opacity=".25"/>
+    </svg>
+  </div>
+  <div class="vignette"></div>
+  <div class="hud" aria-hidden="true">
+    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+    <span class="rec"><i></i>Kamera · inspekce potrubí</span>
+    <span class="meta">Simulace<br><b id="dist">0,0</b> m</span>
+    <span class="cross"></span>
+  </div>
+  <div class="topbar">
+    <a class="logo" href="#top">Robert <span>Štěrba</span></a>
+    <nav aria-label="Hlavní navigace"><a href="#sluzby">Služby</a><a href="#foto">Fotky</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="hero-copy">
+    <p class="label">Instalatér · Mistřice</p>
+    <h1>Vidím do <em>potrubí</em>.<br>A vyčistím ho.</h1>
+    <p>Monitoring kamerou a čištění odpadů, potrubí a kanalizace. Montáž a opravy vodo-topo-elektro-plyn a vytápění v domech a bytech.</p>
+    <div class="btns">
+      <a class="btn btn-c" href="tel:+420737578678">Zavolat 737 578 678</a>
+      <a class="btn btn-o" href="#kontakt">Poptávka</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="pipeline" id="sluzby" aria-labelledby="h-sluzby">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="label">Služby</p><h2 id="h-sluzby">Od kamery po zapravení</h2></div>
+        <p>Kompletní vodo-topo servis i se zednickým zapravením – v domech i v bytech.</p>
+      </div>
+      <ul class="flow">
+        <li><h3>Kamerový monitoring potrubí</h3><span class="label">diagnostika</span></li>
+        <li><h3>Čištění odpadů a kanalizace</h3><span class="label">průchodnost</span></li>
+        <li><h3>Vodo-topo-plyn montáž a opravy</h3><span class="label">instalace</span></li>
+        <li><h3>Rekonstrukce potrubí</h3><span class="label">obnova</span></li>
+        <li><h3>Zednické zapravení</h3><span class="label">dokončení</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="exp" aria-label="Zkušenosti">
+    <div class="wrap">
+      <strong>20 let</strong>
+      <p>Kompletní vodo-topo servis i se zednickým zapravením – dvacet let zkušeností.</p>
+    </div>
+  </section>
+
+  <section class="monitors" id="foto" aria-labelledby="h-foto">
+    <div class="wrap">
+      <p class="label">Z práce</p>
+      <h2 id="h-foto">Fotky z realizací</h2>
+      <div class="screens">
+        <figure class="screen"><img src="https://d48-a.sdn.cz/d_48/c_img_E_G/HuQXGv.jpeg?fl=res,1200,,3" alt="Robert Štěrba – instalatérská práce" loading="lazy"><figcaption><span>CAM 01</span><span>Robert Štěrba</span></figcaption></figure>
+        <figure class="screen"><img src="https://d48-a.sdn.cz/d_48/c_img_H_H/B9JBgh7.jpeg?fl=res,1200,,3" alt="Robert Štěrba – instalatérská práce" loading="lazy"><figcaption><span>CAM 02</span><span>Robert Štěrba</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt" aria-labelledby="h-kontakt">
+    <div class="wrap grid">
+      <div>
+        <p class="label">Kontakt</p>
+        <h2 id="h-kontakt">Ucpaný odpad? Volejte.</h2>
+        <a class="bigtel" href="tel:+420737578678">737 578 678</a>
+        <dl>
+          <div><dt>E-mail</dt><dd><a href="mailto:sterbarobin@seznam.cz">sterbarobin@seznam.cz</a></dd></div>
+          <div><dt>Místo</dt><dd>Mistřice</dd></div>
+        </dl>
+      </div>
+      <form id="poptavka" novalidate>
+        <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+        <label>Služba
+          <select name="sluzba"><option>Kamerový monitoring potrubí</option><option>Čištění odpadů a kanalizace</option><option>Vodo-topo-plyn montáž a opravy</option><option>Rekonstrukce potrubí</option><option>Zednické zapravení</option></select>
+        </label>
+        <label>Popis problému<textarea name="zprava" placeholder="Co se děje a kde (obec, dům / byt)?"></textarea></label>
+        <button class="btn btn-c" type="submit">Odeslat poptávku</button>
+        <p class="note">Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Robert Štěrba – instalatér · Mistřice</span><a href="mailto:sterbarobin@seznam.cz">sterbarobin@seznam.cz</a></div></footer>
+<a class="float-call" href="tel:+420737578678" aria-label="Zavolat na 737 578 678">Zavolat</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,j=f.jmeno.value.trim(),t=f.telefon.value.trim();
+  if(!j||!t){(j?f.telefon:f.jmeno).focus();return;}
+  var body='Jméno: '+j+'\nTelefon: '+t+'\nSlužba: '+f.sluzba.value+'\n\n'+f.zprava.value.trim();
+  location.href='mailto:sterbarobin@seznam.cz?subject='+encodeURIComponent('Poptávka – '+f.sluzba.value)+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+const hero=document.querySelector('.hero'),canvas=document.getElementById('scene'),distEl=document.getElementById('dist');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=matchMedia('(max-width: 768px)').matches;
+let r=null;try{r=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){}
+if(r){
+  r.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x02060c);scene.fog=new THREE.FogExp2(0x02060c,.11);
+  const cam=new THREE.PerspectiveCamera(70,1,.05,60);
+  // trasa potrubí – uzavřená smyčka s ohyby
+  const pts=[];for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const rr=16+Math.sin(a*3)*4;pts.push(new THREE.Vector3(Math.cos(a)*rr,Math.sin(a*2)*1.2,Math.sin(a)*rr));}
+  const curve=new THREE.CatmullRomCurve3(pts,true,'catmullrom',.5);
+  const LEN=curve.getLength(),R=1;
+  // textura stěny
+  const cv=document.createElement('canvas');cv.width=256;cv.height=256;const g=cv.getContext('2d');
+  g.fillStyle='#55626e';g.fillRect(0,0,256,256);
+  for(let i=0;i<2600;i++){const v=70+Math.random()*60|0;g.fillStyle=`rgba(${v},${v+8},${v+16},.35)`;g.fillRect(Math.random()*256,Math.random()*256,2,2);}
+  g.fillStyle='#2a333c';g.fillRect(0,0,10,256);g.fillStyle='#8b98a4';g.fillRect(10,0,3,256);
+  const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(Math.round(LEN/2.2),1);tex.colorSpace=THREE.SRGBColorSpace;
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,mobile?500:800,R,mobile?24:40,true),new THREE.MeshStandardMaterial({map:tex,side:THREE.BackSide,roughness:.55,metalness:.35}));
+  scene.add(tube);
+  // proud vody u dna – pás z vlastní geometrie
+  const SEG=mobile?500:900,W=7,pos=[],uv=[],idx=[];const up=new THREE.Vector3(0,1,0),side=new THREE.Vector3(),p=new THREE.Vector3(),tg=new THREE.Vector3();
+  for(let i=0;i<=SEG;i++){const u=i/SEG;curve.getPointAt(u%1,p);curve.getTangentAt(u%1,tg);side.crossVectors(tg,up).normalize();
+    for(let j=0;j<W;j++){const s=(j/(W-1)-.5)*1.4;const y=-Math.sqrt(Math.max(R*R-s*s,0))*.93+.02;pos.push(p.x+side.x*s,p.y+y,p.z+side.z*s);uv.push(u*LEN/3,j/(W-1));}}
+  for(let i=0;i<SEG;i++)for(let j=0;j<W-1;j++){const a=i*W+j,b=a+W;idx.push(a,b,a+1,b,b+1,a+1);}
+  const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));wg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));wg.setIndex(idx);wg.computeVertexNormals();
+  const wc=document.createElement('canvas');wc.width=256;wc.height=64;const w2=wc.getContext('2d');
+  const grd=w2.createLinearGradient(0,0,0,64);grd.addColorStop(0,'#0a6f86');grd.addColorStop(.5,'#38e1ff');grd.addColorStop(1,'#0a6f86');w2.fillStyle=grd;w2.fillRect(0,0,256,64);
+  for(let i=0;i<60;i++){w2.strokeStyle=`rgba(230,252,255,${.15+Math.random()*.4})`;w2.lineWidth=1+Math.random()*2;const y=Math.random()*64,x=Math.random()*256;w2.beginPath();w2.moveTo(x,y);w2.lineTo(x+20+Math.random()*60,y+(Math.random()-.5)*4);w2.stroke();}
+  const wtex=new THREE.CanvasTexture(wc);wtex.wrapS=wtex.wrapT=THREE.RepeatWrapping;wtex.colorSpace=THREE.SRGBColorSpace;
+  const water=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({map:wtex,transparent:true,opacity:.85,roughness:.1,metalness:.2,emissive:0x0a7a92,emissiveIntensity:.6,side:THREE.DoubleSide}));
+  scene.add(water);
+  // spoje – prstence
+  const ringG=new THREE.TorusGeometry(R*.985,.05,8,48),ringM=new THREE.MeshStandardMaterial({color:0x9fb3c4,roughness:.35,metalness:.8});
+  const NR=Math.round(LEN/4.4);for(let i=0;i<NR;i++){const u=i/NR;const m=new THREE.Mesh(ringG,ringM);curve.getPointAt(u,m.position);curve.getTangentAt(u,tg);m.lookAt(m.position.clone().add(tg));scene.add(m);}
+  // kapky / bublinky ve vodě
+  const ND=mobile?60:120;const drops=new THREE.InstancedMesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:0xbff6ff}),ND);scene.add(drops);
+  const dd=[];for(let i=0;i<ND;i++)dd.push({u:Math.random(),s:(Math.random()-.5)*1.1,h:Math.random()*.12,sp:.004+Math.random()*.004});
+  // světlo kamery
+  const lamp=new THREE.SpotLight(0xe6f6ff,60,18,.9,.5,1.6);cam.add(lamp);lamp.position.set(0,0,0);lamp.target.position.set(0,0,-1);cam.add(lamp.target);
+  const fill=new THREE.PointLight(0x38e1ff,6,6);cam.add(fill);scene.add(cam);
+  scene.add(new THREE.AmbientLight(0x223344,.6));
+  const mouse={x:0,y:0},sm={x:0,y:0};
+  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1;},{passive:true});
+  function resize(){const w=hero.clientWidth,h=hero.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?85:70;cam.updateProjectionMatrix();}
+  addEventListener('resize',resize);resize();
+  const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+  let prog=0,last=0;const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1),look=new THREE.Vector3(),v=new THREE.Vector3();
+  function frame(){const t=clock.getElapsedTime(),dt=Math.min(t-last,.05);last=t;
+    sm.x+=(mouse.x-sm.x)*.05;sm.y+=(mouse.y-sm.y)*.05;
+    const boost=1+Math.min(scrollY/innerHeight,1)*2.5;
+    prog=(prog+dt*.012*boost)%1;
+    curve.getPointAt(prog,cam.position);cam.position.y+=.12+Math.sin(t*1.7)*.02;
+    curve.getPointAt((prog+.012)%1,look);look.y+=.05-sm.y*.25;
+    curve.getTangentAt(prog,tg);side.crossVectors(tg,up).normalize();look.addScaledVector(side,sm.x*.35);
+    cam.lookAt(look);cam.rotateZ(Math.sin(t*.5)*.03);
+    wtex.offset.x-=dt*.9;
+    for(let i=0;i<ND;i++){const d=dd[i];d.u=(d.u+d.sp*dt*6)%1;curve.getPointAt(d.u,v);curve.getTangentAt(d.u,tg);side.crossVectors(tg,up).normalize();v.addScaledVector(side,d.s);v.y+=-R*.86+d.h+Math.sin(t*4+i)*.02;m4.compose(v,q,one);drops.setMatrixAt(i,m4);}
+    drops.instanceMatrix.needsUpdate=true;
+    distEl.textContent=(prog*LEN).toFixed(1).replace('.',',');
+    r.render(scene,cam);}
+  function loop(){requestAnimationFrame(loop);if(vis)frame();}
+  prog=.05;frame();document.documentElement.classList.add('gl-ok');
+  if(!reduce)loop();else addEventListener('resize',frame);
+}
+</script>
+</body>
+</html>
