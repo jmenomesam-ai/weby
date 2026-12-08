@@ -48,6 +48,33 @@ h1 em{font-style:normal;-webkit-text-stroke:1.5px var(--text);color:transparent}
 .btn.sec{border-color:#ffffff40}
 .btn.sec:hover{border-color:var(--ice);color:var(--ice)}
 .hint{position:absolute;z-index:2;top:50%;right:clamp(18px,4vw,56px);writing-mode:vertical-rl;font:600 11px/1 Unbounded,sans-serif;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+/* interiér + hotspoty */
+.btn-int{display:none}
+.hero.ready .btn-int{display:inline-flex}
+.hero-copy{transition:opacity .5s,visibility .5s}
+.hero::after{transition:opacity .6s}
+.hero.inside .hero-copy{opacity:0;visibility:hidden;pointer-events:none}
+.hero.inside::after{opacity:.3}
+.hero.inside .hint{display:none}
+.hero.inside #scene{touch-action:none;cursor:grab}
+.hero.inside #scene:active{cursor:grabbing}
+.inside-ui{position:absolute;z-index:4;left:50%;bottom:clamp(20px,5vh,44px);transform:translateX(-50%);display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px)}
+.inside-ui[hidden]{display:none}
+.inside-ui span{font-size:13px;color:#c4cfdf;background:#06080cb3;padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.hs-layer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.hs-layer[hidden]{display:none}
+.hs{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+.hs.off{visibility:hidden}
+.hs-b{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #7cf3ff66;background:#06080cc4;color:var(--text);font:600 13px/1.1 Unbounded,sans-serif;cursor:pointer;backdrop-filter:blur(8px);transform:translate(-22px,-22px);white-space:nowrap}
+.hs-b:hover,.hs-b[aria-expanded="true"]{border-color:var(--ice);color:var(--ice)}
+.hs-dot{width:32px;height:32px;border-radius:50%;background:var(--ice);color:#04131a;display:grid;place-items:center;font:800 18px/1 Manrope,sans-serif;flex:none;box-shadow:0 0 0 0 #7cf3ff88;animation:hsp 2.2s infinite}
+.hs-b[aria-expanded="true"] .hs-dot{background:#fff}
+@keyframes hsp{0%{box-shadow:0 0 0 0 #7cf3ff88}70%{box-shadow:0 0 0 12px #7cf3ff00}100%{box-shadow:0 0 0 0 #7cf3ff00}}
+.hs-c{position:absolute;left:-22px;top:30px;width:min(250px,70vw);background:#0d1118f2;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:#c4cfdf;box-shadow:0 14px 40px #000a}
+.hs-c[hidden]{display:none}
+.hs.flip .hs-b{transform:translate(calc(-100% + 22px),-22px);flex-direction:row-reverse;padding:6px 6px 6px 16px}
+.hs.flip .hs-c{left:auto;right:-22px}
+@media (max-width:760px){.inside-ui{left:16px;transform:none;justify-content:flex-start}.inside-ui span{display:none}}
 
 /* SPEC SHEET */
 section{padding:clamp(72px,10vw,140px) clamp(18px,4vw,56px)}
@@ -104,7 +131,7 @@ footer{padding:32px clamp(18px,4vw,56px) 96px;color:var(--muted);font-size:14px;
   .rows li i{text-align:left}
   .fab{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:20;align-items:center;gap:8px;min-height:56px;padding:0 22px;border-radius:999px;background:var(--ice);color:#04131a;font:700 15px/1 Unbounded,sans-serif;text-decoration:none;box-shadow:0 10px 30px #0009}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hs-dot{animation:none}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -133,6 +160,16 @@ footer{padding:32px clamp(18px,4vw,56px) 96px;color:var(--muted);font-size:14px;
     </svg>
   </div>
   <span class="hint">Pohněte myší</span>
+  <div class="hs-layer" id="hsLayer" hidden>
+    <div class="hs" data-p="-0.08,0.6,0.36"><button class="hs-b" type="button" aria-expanded="false" aria-controls="hsc1"><span class="hs-dot" aria-hidden="true">+</span>Čištění interiéru</button><p class="hs-c" id="hsc1" hidden>Vysátí a vyčištění sedadel, koberců a čalounění, aby byl interiér zase příjemný.</p></div>
+    <div class="hs" data-p="0.05,0.8,0.74"><button class="hs-b" type="button" aria-expanded="false" aria-controls="hsc2"><span class="hs-dot" aria-hidden="true">+</span>Ošetření kůže a plastů</button><p class="hs-c" id="hsc2" hidden>Šetrné vyčištění a ošetření kožených i plastových povrchů v interiéru.</p></div>
+    <div class="hs" data-p="1.7,0.93,0.12"><button class="hs-b" type="button" aria-expanded="false" aria-controls="hsc3"><span class="hs-dot" aria-hidden="true">+</span>Ruční mytí</button><p class="hs-c" id="hsc3" hidden>Pečlivé ruční mytí karoserie, oken a kol.</p></div>
+    <div class="hs" data-p="1.25,0.96,0.62"><button class="hs-b" type="button" aria-expanded="false" aria-controls="hsc4"><span class="hs-dot" aria-hidden="true">+</span>Korekce laku</button><p class="hs-c" id="hsc4" hidden>Strojové rozleštění matného nebo poškozeného laku, aby zase odrážel světlo.</p></div>
+  </div>
+  <div class="inside-ui" id="insideUi" hidden>
+    <button class="btn pri" id="btnOut" type="button">Zpět ven</button>
+    <span>Rozhlédněte se tažením myši nebo prstem</span>
+  </div>
   <div class="hero-copy">
     <div>
       <p class="kicker">Ruční mytí · detailing · lak</p>
@@ -143,6 +180,7 @@ footer{padding:32px clamp(18px,4vw,56px) 96px;color:var(--muted);font-size:14px;
       <div class="btns">
         <a class="btn pri" href="#kontakt">Objednat termín</a>
         <a class="btn sec" href="#sluzby">Služby</a>
+        <button class="btn sec btn-int" id="btnIn" type="button">Pohled do interiéru</button>
       </div>
     </div>
   </div>
@@ -222,109 +260,548 @@ document.getElementById('poptavka').addEventListener('submit',function(e){
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 function hasWebGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
 
+/* ---------- pomocné funkce ---------- */
+const V3=THREE.Vector3;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ---------- rozměry vozu (m): +x dopředu, +y nahoru, +z vpravo ---------- */
+const XF=2.38, XR=-2.37, XC=(XF+XR)/2, HL=(XF-XR)/2, HW=0.925;
+const WF=1.43, WR=-1.42, WY=0.345, ARCH=0.405;
+const CROWN=0.03;
+
+function planHW(x){const u=(x-XC)/HL;const p=u>0?4.6:4.8;const v=1-Math.pow(Math.abs(u),p);return v<=0?0:HW*Math.pow(v,1/p);}
+function topY(x){
+  if(x>0.85){const t=clamp((XF-x)/(XF-0.85),0,1);return lerp(0.74,0.965,1-Math.pow(1-t,1.7));}
+  if(x>-1.55)return lerp(0.965,1.0,(0.85-x)/2.4);
+  if(x>-2.2)return lerp(1.0,1.035,Math.pow((-1.55-x)/0.65,1.5));
+  const t=clamp((-2.2-x)/(-2.2-XR),0,1);return lerp(1.035,0.93,t*t);
+}
+function botY(x){
+  let y=0.2;
+  if(x>1.9)y=lerp(0.2,0.245,(x-1.9)/(XF-1.9));
+  if(x<-1.9)y=lerp(0.2,0.3,(-1.9-x)/(-1.9-XR));
+  for(const w of [WF,WR]){const d=x-w;if(Math.abs(d)<ARCH)y=Math.max(y,WY+Math.sqrt(ARCH*ARCH-d*d));}
+  return y;
+}
+function bodyHW(x,y){
+  const base=planHW(x);const s=y-0.6;
+  const k=s>0?1-0.1*Math.pow(s/0.4,2):1-0.07*Math.pow(-s/0.4,2);
+  const fl=(0.042*Math.exp(-Math.pow((x-WF)/0.55,2))+0.05*Math.exp(-Math.pow((x-WR)/0.62,2)))*Math.exp(-Math.pow((y-0.64)/0.2,2));
+  const crease=0.006*Math.exp(-Math.pow((y-0.84)/0.02,2));
+  return Math.max(0,base*k+(fl+crease)*smooth(0,0.5,base));
+}
+function deformX(x,y){
+  if(x>1.95){const d=clamp((y-0.47)/0.28,-1.3,1.3);return 1.95+(x-1.95)*(1-0.15*d*d);}
+  if(x<-1.95){const d=clamp((y-0.62)/0.36,-1.3,1.3);return -1.95+(x+1.95)*(1-0.17*d*d);}
+  return x;
+}
+function edgeZ(x){const yt=topY(x),hw=bodyHW(x,yt-0.06);const rt=Math.min(0.075,hw*0.45,(yt-botY(x))*0.4);return Math.max(0,bodyHW(x,yt-CROWN-rt)-rt);}
+function domeY(x,z){return 0.02*Math.exp(-Math.pow(z/0.3,2))*smooth(0.95,1.25,x)*(1-smooth(1.75,2.15,x));}
+
+/* síť z prstenců: pos = nI*nJ bodů, faceMat(i,j) -> index materiálu nebo -1 */
+function buildGrid(pos,nI,nJ,faceMat,nMat,flip,col){
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  const lists=[];for(let m=0;m<nMat;m++)lists.push([]);
+  for(let i=0;i<nI-1;i++)for(let j=0;j<nJ-1;j++){
+    const m=faceMat(i,j);if(m<0)continue;
+    const a=i*nJ+j,b=(i+1)*nJ+j,c=(i+1)*nJ+j+1,d=i*nJ+j+1;
+    if(flip)lists[m].push(a,b,d,b,c,d);else lists[m].push(a,d,b,b,d,c);
+  }
+  const idx=[];lists.forEach((l,m)=>{if(l.length){g.addGroup(idx.length,l.length,m);for(const v of l)idx.push(v);}});
+  g.setIndex(idx);g.computeVertexNormals();return g;
+}
+function stations(a,b,n,extra){
+  const xs=[];for(let i=0;i<n;i++){const u=-Math.cos(Math.PI*i/(n-1));xs.push(lerp(a,b,(u+1)/2));}
+  (extra||[]).forEach(x=>{if(x>a&&x<b)xs.push(x);});
+  return xs.sort((p,q)=>p-q);
+}
+
+/* ---------- textury z canvasu ---------- */
+function canvasTex(w,h,draw,rep){
+  const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);}
+  return t;
+}
+const carbonTex=()=>canvasTex(64,64,(g)=>{
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+    const o=((x+y)%2===0);const gr=o?g.createLinearGradient(x*16,0,x*16+16,0):g.createLinearGradient(0,y*16,0,y*16+16);
+    gr.addColorStop(0,'#101114');gr.addColorStop(.5,'#3a3d44');gr.addColorStop(1,'#101114');
+    g.fillStyle=gr;g.fillRect(x*16,y*16,16,16);
+  }
+},[10,10]);
+const quiltTex=()=>canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle='#a8622d';g.fillRect(0,0,w,h);
+  const n=g.createRadialGradient(w/2,h/2,10,w/2,h/2,w*.7);n.addColorStop(0,'#ffffff10');n.addColorStop(1,'#00000030');g.fillStyle=n;g.fillRect(0,0,w,h);
+  g.lineCap='round';
+  for(let k=-4;k<=8;k++){
+    for(const dir of [1,-1]){
+      const x0=dir>0?k*64:w-k*64;
+      g.strokeStyle='#5c2f10';g.lineWidth=5;g.beginPath();g.moveTo(x0,0);g.lineTo(x0+dir*h,h);g.stroke();
+      g.strokeStyle='#f0cf9f';g.lineWidth=1.6;g.setLineDash([5,5]);
+      for(const o of [-6,6]){g.beginPath();g.moveTo(x0+o,0);g.lineTo(x0+o+dir*h,h);g.stroke();}
+      g.setLineDash([]);
+    }
+  }
+  g.fillStyle='#4a240b';for(let y=16;y<h;y+=32)for(let x=16;x<w;x+=32){g.beginPath();g.arc(x,y,1.6,0,7);g.fill();}
+},[1,1]);
+const screenTex=()=>canvasTex(1024,144,(g,w,h)=>{
+  const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0c1626');bg.addColorStop(1,'#03060b');g.fillStyle=bg;g.fillRect(0,0,w,h);
+  const arc=(cx,cy,r,p,col)=>{g.lineCap='round';g.lineWidth=7;g.strokeStyle='#1b2a3d';g.beginPath();g.arc(cx,cy,r,Math.PI*.8,Math.PI*2.2);g.stroke();
+    g.strokeStyle=col;g.beginPath();g.arc(cx,cy,r,Math.PI*.8,Math.PI*(.8+1.4*p));g.stroke();};
+  arc(92,92,56,.34,'#7cf3ff');arc(300,92,56,.22,'#2f6bff');
+  g.fillStyle='#e8eef6';g.font='700 40px sans-serif';g.textAlign='center';g.fillText('48',92,100);g.fillText('2.1',300,100);
+  g.font='600 14px sans-serif';g.fillStyle='#8e9bb0';g.fillText('km/h',92,124);g.fillText('×1000',300,124);
+  g.fillStyle='#16263c';g.fillRect(168,40,60,64);g.fillStyle='#7cf3ff';g.fillRect(176,84,44,12);g.fillRect(176,66,44,12);g.fillStyle='#2f6bff';g.fillRect(176,48,44,12);
+  // mapa
+  g.save();g.beginPath();g.roundRect(420,14,330,116,14);g.clip();g.fillStyle='#0f1d30';g.fillRect(420,14,330,116);
+  g.strokeStyle='#22364f';g.lineWidth=6;for(let i=0;i<6;i++){g.beginPath();g.moveTo(420+i*70,14);g.lineTo(380+i*70,130);g.stroke();}
+  g.beginPath();g.moveTo(420,60);g.lineTo(750,92);g.stroke();
+  g.strokeStyle='#7cf3ff';g.lineWidth=5;g.beginPath();g.moveTo(470,130);g.quadraticCurveTo(560,70,690,52);g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(560,94,7,0,7);g.fill();g.restore();
+  // dlaždice
+  for(let i=0;i<3;i++){g.fillStyle=i===0?'#1d4fd6':'#14233a';g.beginPath();g.roundRect(770+i*82,24,70,70,12);g.fill();}
+  g.fillStyle='#8e9bb0';g.fillRect(770,108,230,6);g.fillStyle='#7cf3ff';g.fillRect(770,108,90,6);
+},null);
+
+/* ---------- stavba vozu ---------- */
+function buildCar(M,lowQ){
+  const car=new THREE.Group();
+  const add=(m,p,parent)=>{if(p)m.position.set(p[0],p[1],p[2]);(parent||car).add(m);return m;};
+  const sym=(mesh,parent)=>{(parent||car).add(mesh);const c=mesh.clone();c.scale.z*=-1;c.position.z*=-1;(parent||car).add(c);return [mesh,c];};
+
+  /* --- spodní karoserie (loft z příčných řezů) --- */
+  const T=7,C=5,S=lowQ?12:16,B=4,BT=5,NJ=T+(C+1)+S+B+BT;
+  const xs=stations(XR,XF,lowQ?130:180,[WF-ARCH-.002,WF-ARCH+.002,WF+ARCH-.002,WF+ARCH+.002,WR-ARCH-.002,WR-ARCH+.002,WR+ARCH-.002,WR+ARCH+.002]);
+  const pos=[];
+  xs.forEach(x=>{
+    const yt=topY(x),yb=botY(x),hwT=bodyHW(x,yt-0.06);
+    const rt=Math.min(0.075,hwT*0.45,(yt-yb)*0.4),rb=Math.min(0.05,hwT*0.3,(yt-yb)*0.25);
+    const yE=yt-CROWN,zc=Math.max(0,bodyHW(x,yE-rt)-rt);
+    const P=[];
+    for(let j=0;j<T;j++){const z=zc*j/T;P.push([z,yt-CROWN*Math.pow(zc?z/zc:0,2)+domeY(x,z),1]);}
+    for(let k=0;k<=C;k++){const a=Math.PI/2*(1-k/C);P.push([zc+rt*Math.cos(a),yE-rt+rt*Math.sin(a),1]);}
+    for(let k=1;k<=S;k++){const y=lerp(yE-rt,yb+rb,k/S);P.push([bodyHW(x,y),y,y<0.27?0.16:1]);}
+    const zcb=Math.max(0,bodyHW(x,yb+rb)-rb);
+    for(let k=1;k<=B;k++){const a=-Math.PI/2*k/B;P.push([zcb+rb*Math.cos(a),yb+rb+rb*Math.sin(a),0.05]);}
+    for(let k=1;k<=BT;k++)P.push([zcb*(1-k/BT),yb,0.04]);
+    P.forEach(([z,y,c])=>{pos.push(deformX(x,y),y,z);});
+  });
+  const PY=(i,j)=>pos[(i*NJ+j)*3+1];
+  const bodyG=buildGrid(pos,xs.length,NJ,(i,j)=>{const x=(xs[i]+xs[i+1])/2;if(j<T-1&&x>-1.45&&x<0.78)return -1;if(j>=T+C+S)return 1;return (PY(i,j)+PY(i,j+1)+PY(i+1,j)+PY(i+1,j+1))/4<0.272?1:0;},2,false);
+  sym(new THREE.Mesh(bodyG,[M.paint,M.under])).forEach(m=>{m.castShadow=true;});
+  sym(new THREE.Mesh(bodyG,M.cabin));
+
+  /* --- prosklená kabina se střechou --- */
+  const roofY=x=>{
+    const belt=topY(x);if(x>=0.85||x<=-1.55)return belt;
+    const R=xx=>1.415-0.06*Math.pow((xx+0.35)/0.45,2);
+    if(x>0){const t=(0.85-x)/0.85;return lerp(belt,R(0),1-Math.pow(1-t,1.7));}
+    if(x>-0.8)return R(x);
+    const t=(-0.8-x)/0.75;return lerp(R(-0.8),belt,Math.pow(t,1.25));
+  };
+  const GS=10,GC=5,GT=7,GJ=GS+GC+GT;
+  const gx=stations(-1.55,0.85,lowQ?70:100,[-0.3,-0.2,-1.05,-0.82,-0.02]);
+  const gp=[];
+  gx.forEach(x=>{
+    const yb=topY(x)-CROWN*0.9-0.006,yt=Math.max(yb,roofY(x)),h=yt-yb;
+    const wb=edgeZ(x)*0.95,wt=Math.max(0.001,wb-h*0.45),rt=Math.min(0.07,h*0.35,wt*0.5);
+    const P=[];
+    for(let k=0;k<GS;k++){const s=k/(GS-1);P.push([lerp(wb,wt,s)+0.022*Math.sin(Math.PI*s)*(h/0.42),lerp(yb,yt-rt,s)]);}
+    const cz=wt-rt;
+    for(let k=1;k<=GC;k++){const a=Math.PI/2*k/GC;P.push([cz+rt*Math.cos(a),yt-rt+rt*Math.sin(a)]);}
+    for(let k=1;k<=GT;k++){const z=cz*(1-k/GT);P.push([z,yt+0.022*(h/0.42)*(1-Math.pow(z/Math.max(cz,1e-4),2))]);}
+    P.forEach(([z,y])=>gp.push(x,y,z));
+  });
+  const ghMat=(i,j)=>{
+    const x=(gx[i]+gx[i+1])/2;
+    if(j>=GS-1){ // roh a střecha
+      const corner=j<GS-1+GC;
+      if(x>-0.95&&x<0.1)return 0;
+      if(corner)return x>0?(j>=GS+1?2:1):0;
+      return 1;
+    }
+    const s=(j+0.5)/(GS-1);
+    if(x<-1.05)return 0;
+    if(s>0.86||s<0.07)return 2;
+    if(x>-0.31&&x<-0.19)return 2;
+    if(x>0.72)return 2;
+    return 1;
+  };
+  const ghG=buildGrid(gp,gx.length,GJ,ghMat,3,true);
+  sym(new THREE.Mesh(ghG,[M.paint,M.glass,M.gloss])).forEach(m=>{m.castShadow=true;});
+  sym(new THREE.Mesh(ghG,[M.headliner,M.hidden,M.trimIn]));
+
+  /* --- body na povrchu přídě/zádi --- */
+  const surfX=(front,z,y)=>{
+    let a=front?1.6:XR,b=front?XF:-1.6;
+    for(let k=0;k<26;k++){const m=(a+b)/2;const w=bodyHW(m,y);if(front?(w>z):(w<z))a=m;else b=m;}
+    return deformX((a+b)/2,y);
+  };
+  const surfP=(front,z,y,off)=>{
+    const e=0.004,x=surfX(front,z,y);
+    const fz=(surfX(front,z+e,y)-surfX(front,z-e,y))/(2*e),fy=(surfX(front,z,y+e)-surfX(front,z,y-e))/(2*e);
+    const n=new V3(1,-fy,-fz).normalize();if(!front)n.multiplyScalar(-1);
+    return {p:new V3(x,y,z).addScaledVector(n,off),n};
+  };
+  const strip=(front,z0,z1,y0,y1,off,mat,nz=16,ny=3)=>{
+    const P=[];
+    for(let i=0;i<=nz;i++){const z=lerp(z0,z1,i/nz);for(let j=0;j<=ny;j++){const y=lerp(y0(z),y1(z),j/ny);const {p}=surfP(front,z,y,off);P.push(p.x,p.y,p.z);}}
+    return new THREE.Mesh(buildGrid(P,nz+1,ny+1,()=>0,1,!front),mat);
+  };
+  const cst=v=>()=>v;
+  const place=(obj,front,z,y,off)=>{const {p,n}=surfP(front,z,y,off);obj.position.copy(p);obj.lookAt(p.clone().add(n));return obj;};
+
+  // světlomety
+  const hy0=z=>0.555+0.045*(z-0.4)/0.43, hy1=z=>0.622+0.032*(z-0.4)/0.43;
+  sym(strip(true,0.40,0.83,hy0,hy1,0.004,M.gloss));
+  sym(strip(true,0.44,0.80,z=>hy1(z)-0.024,z=>hy1(z)-0.011,0.0075,M.led));
+  sym(strip(true,0.425,0.44,z=>hy0(z)+0.012,z=>hy1(z)-0.011,0.0075,M.led,2,4));
+  [0.57,0.71].forEach(z=>{
+    const g=new THREE.Group();
+    const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.026,0.026,0.01,24).rotateX(Math.PI/2),M.chrome);g.add(ring);
+    const lens=new THREE.Mesh(new THREE.CircleGeometry(0.018,24),M.lens);lens.position.z=0.0055;g.add(lens);
+    place(g,true,z,(hy0(z)+hy1(z))/2-0.004,0.006);sym(g);
+  });
+  // dvojitá maska (obecný motiv, bez loga)
+  const rr=(w,h,r)=>{const s=new THREE.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return s;};
+  {
+    const g=new THREE.Group();
+    const fr=rr(0.21,0.25,0.07);fr.holes.push(rr(0.175,0.215,0.055));
+    g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(fr,{depth:0.02,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.005,bevelSegments:2,curveSegments:10}),M.chrome));
+    const back=new THREE.Mesh(new THREE.ShapeGeometry(rr(0.18,0.22,0.056),10),M.mesh);back.position.z=-0.01;g.add(back);
+    for(let k=-4;k<=4;k++){const sl=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.008,0.022),M.gloss);sl.position.set(0,k*0.023,0.006);g.add(sl);}
+    place(g,true,0.135,0.5,-0.004);g.rotateZ(0.04);sym(g);
+  }
+  // nárazník: přívody vzduchu, spoiler
+  car.add(strip(true,-0.36,0.36,cst(0.27),cst(0.385),0.004,M.mesh,20,2));
+  sym(strip(true,0.5,0.82,cst(0.27),z=>0.36+0.12*(z-0.5)/0.32,0.004,M.mesh,10,3));
+  car.add(strip(true,-0.7,0.7,cst(0.255),cst(0.272),0.008,M.carbon,30,1));
+  // zadní světla
+  sym(strip(false,0.42,0.86,cst(0.835),z=>0.905+0.012*(z-0.42)/0.44,0.004,M.tailBox));
+  sym(strip(false,0.46,0.84,z=>0.884+0.012*(z-0.42)/0.44,z=>0.895+0.012*(z-0.42)/0.44,0.007,M.tail));
+  sym(strip(false,0.822,0.84,cst(0.848),cst(0.9),0.007,M.tail,2,3));
+  sym(strip(false,0.5,0.8,cst(0.857),cst(0.863),0.007,M.tail,8,1));
+  // difuzor + 4 koncovky
+  car.add(strip(false,-0.8,0.8,cst(0.31),cst(0.48),0.005,M.gloss,30,3));
+  sym(strip(false,0.62,0.8,cst(0.53),cst(0.55),0.006,M.tailBox,6,1));
+  for(const z of [0.42,0.59]){
+    const g=new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.13,28,1,true).rotateX(Math.PI/2),M.chrome));
+    const inner=new THREE.Mesh(new THREE.CircleGeometry(0.045,24),M.black);inner.position.z=-0.02;g.add(inner);
+    place(g,false,z,0.37,0.01);sym(g);
+  }
+  
+  // spoiler na víku
+  {
+    const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(0.09,0);s.quadraticCurveTo(0.05,0.022,-0.004,0.03);s.closePath();
+    const sg=new THREE.ExtrudeGeometry(s,{depth:0.96,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.006,bevelSegments:2});sg.translate(0,0,-0.48);
+    const sp=new THREE.Mesh(sg,M.carbon);sp.rotation.y=Math.PI;sp.position.set(-2.12,topY(-2.2)-0.012,0);car.add(sp);
+  }
+  // spáry dveří, kliky
+  const lineMat=M.black;
+  const seam=(pts)=>sym(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x,y])=>new V3(x,y,bodyHW(x,y)+0.0015))),24,0.0032,4),lineMat));
+  const yl=x=>topY(x)-0.045;
+  seam([[0.92,0.33],[0.93,0.6],[0.91,yl(0.91)]]);
+  seam([[-0.24,0.3],[-0.24,0.62],[-0.25,yl(-0.25)]]);
+  seam([[-1.08,0.84],[-1.1,0.92],[-1.12,yl(-1.12)]]);
+  seam([[0.92,0.3],[0.4,0.29],[-0.3,0.29],[-0.98,0.3]]);
+  [0.26,-0.66].forEach(x=>{const h=new THREE.Mesh(new RoundedBoxGeometry(0.15,0.026,0.02,2,0.008),M.chromeD);h.position.set(x,0.865,bodyHW(x,0.865)+0.004);sym(h);});
+  // zrcátka
+  {
+    const g=new THREE.Group();
+    const hs=new THREE.Mesh(new RoundedBoxGeometry(0.12,0.1,0.21,3,0.045),M.paint);hs.position.set(0,0,0.06);g.add(hs);
+    const gl=new THREE.Mesh(new RoundedBoxGeometry(0.01,0.08,0.18,2,0.004),M.chrome);gl.position.set(-0.062,0,0.06);g.add(gl);
+    const st=new THREE.Mesh(new RoundedBoxGeometry(0.08,0.03,0.1,2,0.012),M.gloss);st.position.set(0.01,-0.03,-0.04);g.add(st);
+    g.position.set(0.66,1.04,edgeZ(0.66)+0.05);g.rotation.y=0.12;sym(g);
+  }
+  // podběhy
+  [[WF,0.73],[WR,0.75]].forEach(([x,z])=>{
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(ARCH+0.01,ARCH+0.01,0.38,28,1,true,Math.PI/2,Math.PI).rotateX(Math.PI/2),M.well);
+    m.position.set(x,WY,z-0.05);sym(m);
+  });
+
+  /* --- kola --- */
+  const tireG=new THREE.LatheGeometry([[0.24,-0.125],[0.29,-0.132],[0.326,-0.128],[0.342,-0.11],[0.346,-0.06],[0.346,0.06],[0.342,0.11],[0.326,0.128],[0.29,0.132],[0.24,0.125]].map(([r,h])=>new THREE.Vector2(r,h)),lowQ?36:56).rotateX(Math.PI/2);
+  const lipG=new THREE.LatheGeometry([[0.236,0.08],[0.237,0.104],[0.246,0.118],[0.256,0.114],[0.258,0.1]].map(([r,h])=>new THREE.Vector2(r,h)),lowQ?36:56).rotateX(Math.PI/2);
+  const barrelG=new THREE.CylinderGeometry(0.236,0.236,0.2,40,1,true).rotateX(Math.PI/2);
+  const sp=new THREE.Shape();sp.moveTo(0.05,-0.016);sp.lineTo(0.236,-0.0105);sp.lineTo(0.236,0.0105);sp.lineTo(0.05,0.016);sp.closePath();
+  const spokeG=new THREE.ExtrudeGeometry(sp,{depth:0.02,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.005,bevelSegments:2});
+  const cs=new THREE.Shape();cs.absarc(0,0,0.208,-0.5,0.5,false);cs.absarc(0,0,0.135,0.5,-0.5,true);
+  const calG=new THREE.ExtrudeGeometry(cs,{depth:0.06,bevelEnabled:true,bevelThickness:0.012,bevelSize:0.012,bevelSegments:3,curveSegments:16});
+  const discG=new THREE.CylinderGeometry(0.19,0.19,0.026,40).rotateX(Math.PI/2);
+  function wheel(){
+    const w=new THREE.Group();
+    const tire=new THREE.Mesh(tireG,M.tire);tire.castShadow=true;w.add(tire);
+    w.add(new THREE.Mesh(barrelG,M.barrel));
+    const lip=new THREE.Mesh(lipG,M.rim);w.add(lip);
+    for(let a=0;a<5;a++)for(const o of [-0.15,0.15]){
+      const piv=new THREE.Group();piv.rotation.z=a*Math.PI*2/5+o+0.3;
+      const s=new THREE.Mesh(spokeG,M.rim);s.position.z=0.05;s.rotation.y=-0.17;piv.add(s);w.add(piv);
+    }
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.066,0.07,0.03,32).rotateX(Math.PI/2),M.rim);hub.position.z=0.058;w.add(hub);
+    const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.012,28).rotateX(Math.PI/2),M.gloss);cap.position.z=0.076;w.add(cap);
+    for(let a=0;a<5;a++){const n=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.009,0.012,10).rotateX(Math.PI/2),M.chrome);n.position.set(Math.cos(a*1.2566)*0.046,Math.sin(a*1.2566)*0.046,0.075);w.add(n);}
+    const disc=new THREE.Mesh(discG,M.disc);disc.position.z=-0.035;w.add(disc);
+    const cal=new THREE.Mesh(calG,M.caliper);cal.position.z=-0.07;cal.rotation.z=2.3;w.add(cal);
+    return w;
+  }
+  [[WF,0.765],[WR,0.79]].forEach(([x,z])=>{for(const s of [1,-1]){const w=wheel();w.position.set(x,WY,z*s);if(s<0)w.scale.z=-1;car.add(w);}});
+
+  /* --- interiér --- */
+  const rb=(w,h,d,r,m,p,parent)=>add(new THREE.Mesh(new RoundedBoxGeometry(w,h,d,lowQ?2:3,r),m),p,parent);
+  // podlaha, odkládací plocha
+  add(new THREE.Mesh(new THREE.BoxGeometry(2.2,0.02,1.62),M.carpet),[-0.35,0.3,0]);
+  add(new THREE.Mesh(new THREE.BoxGeometry(0.3,0.015,1.5),M.trimIn),[-1.52,0.985,0]);
+  // palubní deska
+  {
+    const s=new THREE.Shape();s.moveTo(0.88,0.95);s.lineTo(0.62,0.978);s.quadraticCurveTo(0.42,0.99,0.37,0.93);s.lineTo(0.40,0.70);s.quadraticCurveTo(0.42,0.55,0.62,0.48);s.lineTo(0.88,0.5);s.closePath();
+    const g=new THREE.ExtrudeGeometry(s,{depth:1.6,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:3,curveSegments:10});g.translate(0,0,-0.8);
+    add(new THREE.Mesh(g,M.dash));
+    const cf=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.055,1.52),M.carbon);cf.position.set(0.36,0.85,0);cf.rotation.z=0.13;car.add(cf);
+    const amb=new THREE.Mesh(new THREE.BoxGeometry(0.006,0.006,1.5),M.ambient);amb.position.set(0.356,0.82,0);car.add(amb);
+    // výdechy
+    for(const z of [-0.68,-0.08,0.08,0.68]){for(let k=0;k<4;k++)rb(0.02,0.008,0.13,0.003,M.chromeD,[0.37,0.905-k*0.016,z]);}
+  }
+  // displej
+  {
+    const pg=new THREE.PlaneGeometry(0.7,0.098,24,1);pg.rotateY(-Math.PI/2);
+    const pa=pg.attributes.position;for(let i=0;i<pa.count;i++){const z=pa.getZ(i);pa.setX(i,pa.getX(i)-0.05*Math.pow(z/0.35,2));}
+    pg.rotateZ(-0.12);pg.translate(0.5,1.045,-0.28);pg.computeVertexNormals();
+    add(new THREE.Mesh(pg,M.screen));
+    const bk=new THREE.Mesh(new RoundedBoxGeometry(0.03,0.112,0.72,2,0.01),M.gloss);bk.position.set(0.52,1.045,-0.28);bk.rotation.z=-0.12;car.add(bk);
+  }
+  // středový tunel
+  rb(1.0,0.3,0.25,0.05,M.dash,[-0.14,0.47,0]);
+  rb(0.13,0.4,0.3,0.04,M.dash,[0.36,0.7,0]);
+  rb(0.52,0.014,0.2,0.006,M.carbon,[0.03,0.626,0]);
+  rb(0.06,0.06,0.05,0.02,M.leatherDark,[-0.02,0.66,0]);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.034,0.036,0.03,28),M.chrome),[-0.14,0.645,0]);
+  rb(0.32,0.08,0.22,0.035,M.leather,[-0.47,0.66,0]);
+  for(let k=0;k<3;k++)rb(0.014,0.022,0.04,0.005,M.chrome,[0.15-k*0.05,0.638,0.06]);
+  // dveřní výplně
+  for(const s of [1,-1]){
+    rb(1.95,0.52,0.05,0.02,M.dash,[-0.25,0.72,s*0.8]);
+    rb(0.95,0.15,0.02,0.01,M.quilt,[-0.12,0.8,s*0.772]);
+    rb(1.25,0.03,0.012,0.004,M.carbon,[-0.1,0.93,s*0.772]);
+    rb(0.5,0.05,0.1,0.02,M.leatherDark,[-0.12,0.68,s*0.755]);
+    add(new THREE.Mesh(new THREE.BoxGeometry(1.2,0.005,0.006),M.ambient),[-0.1,0.955,s*0.773]);
+  }
+  // sedadla
+  function seat(x,z){
+    const g=new THREE.Group();g.position.set(x,0,z);car.add(g);
+    rb(0.5,0.12,0.5,0.05,M.leatherDark,[0,0.42,0],g);
+    rb(0.42,0.05,0.27,0.02,M.quilt,[0.02,0.49,0],g);
+    for(const s of [1,-1])rb(0.46,0.11,0.1,0.045,M.leather,[0,0.5,s*0.195],g);
+    rb(0.06,0.1,0.42,0.03,M.leather,[0.24,0.47,0],g);
+    const b=new THREE.Group();b.position.set(-0.24,0.47,0);b.rotation.z=0.24;g.add(b);
+    rb(0.1,0.56,0.27,0.04,M.quilt,[0.03,0.33,0],b);
+    for(const s of [1,-1]){const m=rb(0.15,0.5,0.1,0.045,M.leather,[0.04,0.3,s*0.19],b);m.rotation.y=-s*0.3;}
+    rb(0.14,0.25,0.42,0.06,M.leather,[0.0,0.71,0],b);
+    rb(0.04,0.15,0.17,0.02,M.leatherDark,[0.072,0.71,0],b);
+    rb(0.04,0.86,0.47,0.02,M.carbon,[-0.065,0.42,0],b);
+    rb(0.4,0.03,0.04,0.01,M.trimIn,[0,0.34,0.2],g);rb(0.4,0.03,0.04,0.01,M.trimIn,[0,0.34,-0.2],g);
+  }
+  seat(-0.25,-0.37);seat(-0.25,0.37);
+  // zadní lavice
+  rb(0.46,0.14,1.3,0.06,M.leather,[-0.98,0.55,0]);
+  {const b=new THREE.Group();b.position.set(-1.2,0.6,0);b.rotation.z=0.3;car.add(b);
+    rb(0.13,0.44,1.26,0.06,M.leather,[0,0.21,0],b);for(const z of [-0.36,0.36])rb(0.03,0.32,0.3,0.015,M.quilt,[0.065,0.21,z],b);}
+  // volant
+  {
+    const g=new THREE.Group();g.position.set(0.1,0.95,-0.37);g.lookAt(new V3(-0.9,0.42,0).add(g.position));car.add(g);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(0.178,0.021,16,lowQ?48:72),M.wheelLeather);g.add(rim);
+    const mark=new THREE.Mesh(new THREE.TorusGeometry(0.178,0.0215,16,8,0.12),M.leather);mark.rotation.z=Math.PI/2-0.06;g.add(mark);
+    for(const s of [1,-1]){const sp=new THREE.Mesh(new RoundedBoxGeometry(0.13,0.045,0.024,2,0.01),M.gloss);sp.position.set(s*0.1,-0.01,0);g.add(sp);
+      for(let k=0;k<3;k++){const b=new THREE.Mesh(new RoundedBoxGeometry(0.022,0.016,0.01,2,0.004),M.chrome);b.position.set(s*(0.075+k*0.026),-0.004,0.016);g.add(b);}
+      const pad=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.008,16).rotateX(Math.PI/2),M.chrome);pad.position.set(s*0.1,-0.03,0.016);g.add(pad);
+      const pd=new THREE.Mesh(new RoundedBoxGeometry(0.06,0.09,0.008,2,0.004),M.carbon);pd.position.set(s*0.15,0.03,-0.05);g.add(pd);
+    }
+    const bs=new THREE.Mesh(new RoundedBoxGeometry(0.05,0.12,0.022,2,0.01),M.gloss);bs.position.set(0,-0.1,0);g.add(bs);
+    const hub=new THREE.Mesh(new RoundedBoxGeometry(0.1,0.085,0.045,3,0.02),M.leatherDark);g.add(hub);
+    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.05,0.3,16).rotateX(Math.PI/2),M.gloss);col.position.z=-0.17;g.add(col);
+  }
+  return car;
+}
+
+function makeMaterials(){
+  const ct=carbonTex(),qt=quiltTex();
+  const paint=new THREE.MeshPhysicalMaterial({color:0x0f2f80,metalness:0.7,roughness:0.24,clearcoat:1,clearcoatRoughness:0.02,envMapIntensity:1.35});
+  const std=(o)=>new THREE.MeshStandardMaterial(o);
+  return {
+    paint,
+    cabin:std({color:0x141518,roughness:0.85,side:THREE.BackSide}),
+    headliner:std({color:0x2b2c30,roughness:0.95,side:THREE.BackSide}),
+    trimIn:std({color:0x101113,roughness:0.6,side:THREE.DoubleSide}),
+    hidden:new THREE.MeshBasicMaterial({visible:false}),
+    glass:new THREE.MeshPhysicalMaterial({color:0x060a10,metalness:0.3,roughness:0.03,transparent:true,opacity:0.8,clearcoat:1,envMapIntensity:2.2}),
+    gloss:new THREE.MeshPhysicalMaterial({color:0x050608,metalness:0.2,roughness:0.12,clearcoat:1,clearcoatRoughness:0.05}),
+    black:std({color:0x020203,roughness:0.9}),
+    mesh:std({color:0x08090b,roughness:0.55,metalness:0.3}),
+    under:std({color:0x08090b,roughness:0.7,metalness:0.2}),
+    well:std({color:0x060708,roughness:0.95,side:THREE.DoubleSide}),
+    chrome:std({color:0xb8bec6,metalness:1,roughness:0.16}),
+    chromeD:std({color:0x3a3e45,metalness:1,roughness:0.22}),
+    carbon:new THREE.MeshPhysicalMaterial({map:ct,metalness:0.25,roughness:0.4,clearcoat:1,clearcoatRoughness:0.06}),
+    led:new THREE.MeshBasicMaterial({color:0xe9fbff}),
+    lens:std({color:0x0b0f14,emissive:0xbfeaff,emissiveIntensity:0.9,roughness:0.1,metalness:0.5}),
+    tail:new THREE.MeshBasicMaterial({color:0xff2433}),
+    tailBox:new THREE.MeshPhysicalMaterial({color:0x2a0306,roughness:0.08,clearcoat:1,emissive:0x3a0006,emissiveIntensity:0.6}),
+    tire:std({color:0x121315,roughness:0.88}),
+    rim:std({color:0x8d939b,metalness:1,roughness:0.22}),
+    barrel:std({color:0x1b1d21,metalness:0.6,roughness:0.5,side:THREE.DoubleSide}),
+    disc:std({color:0x6d7177,metalness:1,roughness:0.42}),
+    caliper:new THREE.MeshPhysicalMaterial({color:0xb5121b,roughness:0.3,clearcoat:1}),
+    carpet:std({color:0x121214,roughness:1}),
+    dash:std({color:0x18191c,roughness:0.72,envMapIntensity:1.3}),
+    leather:new THREE.MeshPhysicalMaterial({color:0xa8622d,roughness:0.52,sheen:0.5,sheenColor:0xffc890,sheenRoughness:0.6,envMapIntensity:1.3}),
+    leatherDark:new THREE.MeshPhysicalMaterial({color:0x121214,roughness:0.5,clearcoat:0.3,clearcoatRoughness:0.4}),
+    wheelLeather:new THREE.MeshPhysicalMaterial({color:0x1a1a1c,roughness:0.6,sheen:0.3,sheenColor:0x777777}),
+    quilt:new THREE.MeshPhysicalMaterial({map:qt,roughness:0.55,sheen:0.4,sheenColor:0xffc890,envMapIntensity:1.3}),
+    screen:new THREE.MeshBasicMaterial({map:screenTex(),toneMapped:false}),
+    ambient:new THREE.MeshBasicMaterial({color:0x7cf3ff}),
+  };
+}
+
+/* ---------- scéna ---------- */
 function init(){
-  const host=document.getElementById('scene'), hero=document.getElementById('hero');
+  const host=document.getElementById('scene'),hero=document.getElementById('hero');
   if(!hasWebGL())return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile=matchMedia('(max-width: 760px)').matches;
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.05;
-  renderer.shadowMap.enabled=true;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
 
-  const scene=new THREE.Scene();
-  scene.fog=new THREE.Fog(0x06080c,9,22);
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x06080c,11,26);
   const pm=new THREE.PMREMGenerator(renderer);
-  scene.environment=pm.fromScene(new RoomEnvironment(renderer),0.04).texture;
+  scene.environment=pm.fromScene(new RoomEnvironment(renderer),0.04).texture;pm.dispose();
+  const camera=new THREE.PerspectiveCamera(32,1,0.03,80);
 
-  const camera=new THREE.PerspectiveCamera(32,1,0.1,60);
-
-  // podlaha studia
-  const floor=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshStandardMaterial({color:0x0a0d13,roughness:.35,metalness:.6}));
+  // podlaha studia + měkký stín
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(16,72),new THREE.MeshStandardMaterial({color:0x0b0e14,roughness:0.42,metalness:0.55}));
   floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(3.05,3.1,96),new THREE.MeshBasicMaterial({color:0x7cf3ff,transparent:true,opacity:.55}));
-  ring.rotation.x=-Math.PI/2;ring.position.y=.005;scene.add(ring);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(3.35,3.39,128),new THREE.MeshBasicMaterial({color:0x7cf3ff,transparent:true,opacity:.5}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=.004;scene.add(ring);
 
-  // auto
-  const car=new THREE.Group();scene.add(car);
-  const paint=new THREE.MeshPhysicalMaterial({color:0x1747c9,metalness:.55,roughness:.28,clearcoat:1,clearcoatRoughness:.04,flatShading:true});
-  const glass=new THREE.MeshPhysicalMaterial({color:0x02040a,metalness:.95,roughness:.04,clearcoat:1,flatShading:true});
-  const W=1.78;
-  const body=new THREE.Shape();
-  body.moveTo(-2.12,.36);body.lineTo(-2.18,.74);body.lineTo(-2.0,.96);body.lineTo(-1.1,1.02);
-  body.lineTo(1.0,1.0);body.lineTo(1.98,.86);body.lineTo(2.18,.64);body.lineTo(2.14,.36);
-  body.lineTo(1.82,.36);body.absarc(1.36,.36,.46,0,Math.PI,false);
-  body.lineTo(-.9,.36);body.absarc(-1.36,.36,.46,0,Math.PI,false);body.lineTo(-2.12,.36);
-  const ext={depth:W,bevelEnabled:true,bevelThickness:.08,bevelSize:.07,bevelSegments:2,curveSegments:8};
-  const bg=new THREE.ExtrudeGeometry(body,ext);bg.translate(0,0,-W/2);
-  const bm=new THREE.Mesh(bg,paint);bm.castShadow=true;car.add(bm);
-  const cab=new THREE.Shape();
-  cab.moveTo(-1.12,1.0);cab.lineTo(-.62,1.46);cab.lineTo(.42,1.48);cab.lineTo(1.02,1.0);cab.lineTo(-1.12,1.0);
-  const CW=1.5;const cg=new THREE.ExtrudeGeometry(cab,{depth:CW,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:1});
-  cg.translate(0,0,-CW/2);const cm=new THREE.Mesh(cg,glass);cm.castShadow=true;car.add(cm);
-  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.02,.06,CW+.06),paint);roof.position.set(-.1,1.52,0);car.add(roof);
-  // světla
-  const head=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xcff8ff,emissiveIntensity:2.2});
-  const tail=new THREE.MeshStandardMaterial({color:0x330000,emissive:0xff2a3a,emissiveIntensity:2});
-  [-.6,.6].forEach(z=>{
-    const h=new THREE.Mesh(new THREE.BoxGeometry(.06,.09,.42),head);h.position.set(2.24,.74,z);car.add(h);
-    const t=new THREE.Mesh(new THREE.BoxGeometry(.06,.08,.46),tail);t.position.set(-2.25,.82,z);car.add(t);
-  });
-  const strip=new THREE.Mesh(new THREE.BoxGeometry(.04,.03,1.4),tail);strip.position.set(-2.25,.92,0);car.add(strip);
-  // kola
-  const tire=new THREE.MeshStandardMaterial({color:0x0b0b0d,roughness:.85});
-  const rim=new THREE.MeshStandardMaterial({color:0xcfd6df,metalness:1,roughness:.18,flatShading:true});
-  const wheels=[];
-  [[1.36,.95],[1.36,-.95],[-1.36,.95],[-1.36,-.95]].forEach(([x,z])=>{
-    const w=new THREE.Group();
-    const t=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.28,24),tire);t.rotation.x=Math.PI/2;w.add(t);
-    const r=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.29,6),rim);r.rotation.x=Math.PI/2;w.add(r);
-    w.position.set(x,.37,z);w.castShadow=true;car.add(w);wheels.push(w);
-  });
-  car.position.y=.02;
+  const M=makeMaterials();
+  const car=buildCar(M,mobile);scene.add(car);
+  const shTex=canvasTex(256,256,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(.55,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+  const cshadow=new THREE.Mesh(new THREE.PlaneGeometry(5.6,2.6),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
+  cshadow.rotation.x=-Math.PI/2;cshadow.position.y=0.006;car.add(cshadow);
 
-  // světla studia + pohyblivý odlesk
-  scene.add(new THREE.HemisphereLight(0x9fc4ff,0x05070a,.5));
-  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(4,7,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-  const sweep=new THREE.PointLight(0x7cf3ff,40,9,1.6);scene.add(sweep);
-  const sweep2=new THREE.PointLight(0x2f6bff,30,10,1.6);scene.add(sweep2);
-  // světelné tubusy nad autem
-  const tubeM=new THREE.MeshBasicMaterial({color:0xdffcff});
-  for(let i=-1;i<=1;i++){const tb=new THREE.Mesh(new THREE.BoxGeometry(5,.04,.06),tubeM);tb.position.set(0,7.5,i*1.2);scene.add(tb);}
+  // světla studia
+  scene.add(new THREE.HemisphereLight(0xbcd4ff,0x05070a,0.18));
+  const key=new THREE.DirectionalLight(0xffffff,2.0);key.position.set(2.5,8,3.5);key.castShadow=true;
+  key.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});
+  key.shadow.radius=6;key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;scene.add(key);
+  const rim=new THREE.DirectionalLight(0x9fd8ff,1.1);rim.position.set(-6,3,-5);scene.add(rim);
+  const sweep=new THREE.PointLight(0x7cf3ff,22,9,1.6);scene.add(sweep);
+  const cabinL=new THREE.PointLight(0xffd7a8,0,2.2,1.5);cabinL.position.set(-0.2,1.3,0);car.add(cabinL);
 
+  /* ---------- ovládání ---------- */
+  const btnIn=document.getElementById('btnIn'),btnOut=document.getElementById('btnOut');
+  const ui=document.getElementById('insideUi'),layer=document.getElementById('hsLayer');
+  const spots=[...layer.querySelectorAll('.hs')].map(el=>({el,p:new V3(...el.dataset.p.split(',').map(Number))}));
+  spots.forEach(s=>{const b=s.el.querySelector('button'),c=s.el.querySelector('.hs-c');
+    b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';
+      spots.forEach(o=>{o.el.querySelector('button').setAttribute('aria-expanded','false');o.el.querySelector('.hs-c').hidden=true;});
+      b.setAttribute('aria-expanded',String(open));c.hidden=!open;});});
+
+  const EYE=new V3(-0.42,1.16,-0.37);
+  const look={yaw:0.32,pitch:-0.2,ty:0.32,tp:-0.2};
   const mouse={x:0,y:0,tx:0,ty:0};
-  addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1;},{passive:true});
+  let k=0,anim=null,inside=false,carAngle=-0.35,entrySide=1,t=0,dirty=true;
 
-  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-    camera.fov=w<700?46:32;camera.updateProjectionMatrix();}
-  new ResizeObserver(size).observe(host);size();
-
-  let t=0,visible=true;
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(hero);
-  function frame(dt){
-    t+=dt;
-    mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
-    const sc=Math.min(scrollY/innerHeight,1);
-    car.rotation.y=.45+Math.sin(t*.18)*.5+mouse.x*.45;
-    wheels.forEach(w=>w.children[1].rotation.y=t*.4);
-    const narrow=host.clientWidth<700;
-    const R=(narrow?13.5:11)-sc*1.6, el=.22+mouse.y*.06+sc*.2;
-    camera.position.set(Math.sin(.9)*R,1.2+R*Math.sin(el),Math.cos(.9)*R);
-    camera.lookAt(narrow?0:-.6,narrow?1.9:1.25,0);
-    sweep.position.set(Math.sin(t*.7)*3.4,2.6,Math.cos(t*.7)*3.4);
-    sweep2.position.set(Math.cos(t*.5)*-3.8,1.6,Math.sin(t*.5)*3.8);
-    ring.material.opacity=.35+.2*Math.sin(t*1.5);
-    renderer.render(scene,camera);
+  function setInside(v,instant){
+    if(v===inside)return;inside=v;
+    hero.classList.toggle('inside',v);ui.hidden=!v;
+    if(v){look.yaw=look.ty=0.5;look.pitch=look.tp=-0.26;
+      const lc=car.worldToLocal(camera.position.clone());entrySide=lc.z>=0?1:-1;}
+    else{layer.hidden=true;spots.forEach(o=>{o.el.querySelector('button').setAttribute('aria-expanded','false');o.el.querySelector('.hs-c').hidden=true;});}
+    anim={from:k,to:v?1:0,t0:performance.now(),dur:(reduce||instant)?0:1500};
+    (v?btnOut:btnIn).focus({preventScroll:true});
+    request();
   }
-  frame(0);hero.classList.add('ready');
+  btnIn.addEventListener('click',()=>setInside(true));
+  btnOut.addEventListener('click',()=>setInside(false));
+  addEventListener('keydown',e=>{
+    if(!inside)return;
+    if(e.key==='Escape'){setInside(false);return;}
+    const tag=(e.target.tagName||'');if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+    const st={ArrowLeft:[-0.12,0],ArrowRight:[0.12,0],ArrowUp:[0,0.08],ArrowDown:[0,-0.08]}[e.key];
+    if(st){e.preventDefault();look.ty=clamp(look.ty+st[0],-1.2,1.25);look.tp=clamp(look.tp+st[1],-0.55,0.35);request();}
+  });
+  addEventListener('pointermove',e=>{if(reduce)return;mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1;},{passive:true});
+  let drag=null;
+  host.addEventListener('pointerdown',e=>{if(!inside)return;drag={x:e.clientX,y:e.clientY};host.setPointerCapture(e.pointerId);});
+  host.addEventListener('pointermove',e=>{if(!drag)return;
+    look.ty=clamp(look.ty+(e.clientX-drag.x)*0.005,-1.2,1.25);look.tp=clamp(look.tp-(e.clientY-drag.y)*0.004,-0.55,0.35);
+    drag={x:e.clientX,y:e.clientY};request();});
+  const endDrag=()=>{drag=null;};host.addEventListener('pointerup',endDrag);host.addEventListener('pointercancel',endDrag);
+
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);request();}
+  new ResizeObserver(size).observe(host);size();
+  let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(hero);
+
+  const extPos=new V3(),extTgt=new V3(),inPos=new V3(),inTgt=new V3(),ctrl=new V3(),tmp=new V3(),tgt=new V3();
+  function frame(dt){
+    t+=dt;const now=performance.now();
+    if(anim){const p=anim.dur?clamp((now-anim.t0)/anim.dur,0,1):1;k=lerp(anim.from,anim.to,ease(p));if(p>=1){k=anim.to;anim=null;}}
+    mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
+    look.yaw+=(look.ty-look.yaw)*(reduce?1:.15);look.pitch+=(look.tp-look.pitch)*(reduce?1:.15);
+    if(!inside&&!anim&&!reduce)carAngle+=dt*0.09;
+    if(!inside){const target=carAngle+mouse.x*0.35;car.rotation.y+=(target-car.rotation.y)*(reduce?1:.06);}
+    car.updateMatrixWorld();
+    const w=host.clientWidth,narrow=w<700,sc=Math.min(scrollY/innerHeight,1);
+    const R=(narrow?11.8:10.2)-sc*1.6,el=.13+mouse.y*.05+sc*.2;
+    extPos.set(Math.sin(.9)*R,1.2+R*Math.sin(el),Math.cos(.9)*R);
+    extTgt.set(narrow?0.2:-0.6,narrow?-0.55:0.55,narrow?0:0.5);
+    const extFov=narrow?46:32,inFov=narrow?82:66;
+    let fov=extFov;
+    if(k>0){
+      car.localToWorld(inPos.copy(EYE));
+      const cp=Math.cos(look.pitch);tmp.set(cp*Math.cos(look.yaw),Math.sin(look.pitch),cp*Math.sin(look.yaw)).add(EYE);
+      car.localToWorld(inTgt.copy(tmp));
+      if(k>=1){camera.position.copy(inPos);tgt.copy(inTgt);fov=inFov;}
+      else{
+        car.localToWorld(ctrl.set(-0.3,1.3,entrySide*2.4));
+        const a=1-k;camera.position.set(0,0,0).addScaledVector(extPos,a*a).addScaledVector(ctrl,2*a*k).addScaledVector(inPos,k*k);
+        tgt.copy(extTgt).lerp(inTgt,smooth(0,0.85,k));fov=lerp(extFov,inFov,smooth(0.2,1,k));
+      }
+    }else{camera.position.copy(extPos);tgt.copy(extTgt);}
+    if(camera.fov!==fov){camera.fov=fov;}
+    camera.updateProjectionMatrix();camera.lookAt(tgt);camera.updateMatrixWorld();
+    cabinL.intensity=1.2*k;
+    sweep.position.set(Math.sin(t*.6)*3.6,2.8,Math.cos(t*.6)*3.6);
+    ring.material.opacity=reduce?.45:.32+.18*Math.sin(t*1.4);
+    renderer.render(scene,camera);
+    // hotspoty
+    const showHs=inside&&k>0.97;
+    if(layer.hidden===showHs)layer.hidden=!showHs;
+    if(showHs){const hh=host.clientHeight;spots.forEach(s=>{
+      car.localToWorld(tmp.copy(s.p));const camSpace=tmp.clone().applyMatrix4(camera.matrixWorldInverse);tmp.project(camera);
+      const x=(tmp.x+1)/2*w,y=(1-tmp.y)/2*hh,off=camSpace.z>0||x<10||x>w-10||y<10||y>hh-10;
+      s.el.classList.toggle('off',off);s.el.classList.toggle('flip',x>w-230);s.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;});}
+    dirty=false;
+  }
+  let pending=false;
+  function request(){dirty=true;if(reduce&&!pending){pending=true;requestAnimationFrame(()=>{pending=false;frame(0);});}}
+    frame(0);hero.classList.add('ready');
   if(reduce)return;
   let last=performance.now();
-  renderer.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(visible)frame(dt);});
+  renderer.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(visible||dirty)frame(dt);});
 }
 try{init();}catch(e){console.warn('3D scéna se nenačetla',e);}
 </script>
