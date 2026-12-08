@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaromír Dronek – zámečnictví | Hrobice u Zlína</title>
+<meta name="description" content="Zámečnické, soustružnické a svářecí práce. Brány, ozdobné ploty, balkonová zábradlí, mříže, schodiště a přístřešky. Hrobice.">
+<meta name="theme-color" content="#e4e5e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#e4e5e6; --plate:#d3d5d7; --ink:#0c0d0e; --steel:#5b636a; --signal:#ffd400;
+  --grid:rgba(12,13,14,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 15px/1.65 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);background:var(--concrete);overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+h1,h2,h3,.anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--signal)}
+.demo{background:var(--ink);color:var(--signal);font-size:.76rem;text-align:center;padding:7px 14px}
+.hazard{height:12px;background:repeating-linear-gradient(-45deg,var(--signal) 0 14px,var(--ink) 14px 28px)}
+
+header{display:flex;justify-content:space-between;align-items:stretch;border-bottom:2px solid var(--ink);background:var(--concrete)}
+.logo{display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,32px);text-decoration:none;min-height:60px}
+.logo b{font:400 1.5rem/1 Anton,sans-serif;text-transform:uppercase}
+.logo span{font-size:.7rem;color:var(--steel);text-transform:uppercase;letter-spacing:.1em}
+header nav{display:flex}
+header nav a{display:flex;align-items:center;padding:0 clamp(12px,2vw,26px);text-decoration:none;border-left:2px solid var(--ink);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;min-height:44px}
+header nav a:hover{background:var(--ink);color:var(--signal)}
+header nav .call{background:var(--signal);font-weight:700}
+
+/* poster hero */
+.poster{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:2px solid var(--ink);min-height:min(86vh,820px)}
+.type{padding:clamp(24px,4vw,56px) clamp(14px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;border-right:2px solid var(--ink);position:relative;z-index:2}
+.tag{display:inline-block;background:var(--ink);color:var(--signal);padding:6px 10px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;align-self:flex-start}
+.poster h1{font-size:clamp(3.6rem,10.5vw,10rem)}
+.poster h1 span{display:block}
+.poster h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.poster h1 .hi{background:var(--signal);display:inline-block;padding:0 .08em;margin-left:-.08em}
+.lede{max-width:36em;font-size:.95rem}
+.ctas{display:flex;flex-wrap:wrap;gap:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;font:700 .9rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:var(--concrete);color:var(--ink);transition:background .15s,color .15s}
+.btn+.btn{border-left:0}
+.btn.y{background:var(--signal)}
+.btn:hover{background:var(--ink);color:var(--signal)}
+.frame{position:relative;background:radial-gradient(90% 80% at 50% 40%,#f4f5f6 0%,#cfd2d5 70%,#b9bdc1 100%);overflow:hidden}
+.frame canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity 1s}
+.frame.gl-ok canvas{opacity:1}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s}
+.frame.gl-ok .fallback{opacity:0;visibility:hidden}
+.fallback svg{width:min(82%,520px);height:auto}
+.crop{position:absolute;width:26px;height:26px;border:0 solid var(--ink);z-index:2;pointer-events:none}
+.crop.a{top:14px;left:14px;border-top-width:2px;border-left-width:2px}
+.crop.b{top:14px;right:14px;border-top-width:2px;border-right-width:2px}
+.crop.c{bottom:14px;left:14px;border-bottom-width:2px;border-left-width:2px}
+.crop.d{bottom:14px;right:14px;border-bottom-width:2px;border-right-width:2px}
+.dim{position:absolute;z-index:2;left:24px;bottom:24px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;background:var(--concrete);border:2px solid var(--ink);padding:4px 8px}
+
+/* spec sheet */
+.sheet{padding:clamp(60px,9vw,120px) clamp(14px,3vw,40px)}
+.sheet-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:34px}
+.sheet h2{font-size:clamp(2.8rem,7vw,6rem)}
+.sheet-head p{max-width:34em}
+table{width:100%;border-collapse:collapse;border:2px solid var(--ink);background:var(--concrete)}
+th,td{text-align:left;padding:18px 16px;border-bottom:2px solid var(--ink);vertical-align:middle}
+th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--signal);font-weight:500}
+td.w{font:400 clamp(1.5rem,3.4vw,2.6rem)/1 Anton,sans-serif;text-transform:uppercase}
+td.k{font-size:.78rem;color:var(--steel);text-transform:uppercase;letter-spacing:.06em;width:28%}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--signal)}
+
+.strip{background:var(--ink);color:var(--concrete);padding:clamp(40px,6vw,80px) clamp(14px,3vw,40px);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px;align-items:center}
+.strip p.anton{font-size:clamp(2rem,4.6vw,4rem);color:var(--concrete)}
+.strip p.anton em{font-style:normal;color:var(--signal)}
+.strip small{color:#9aa1a7;font-size:.85rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-top:2px solid var(--ink)}
+.c-left{background:var(--signal);padding:clamp(30px,5vw,70px) clamp(14px,3vw,40px);border-right:2px solid var(--ink)}
+.c-left h2{font-size:clamp(2.4rem,5vw,4.4rem);margin-bottom:24px}
+.tel-big{display:inline-flex;align-items:center;min-height:60px;font:400 clamp(2.6rem,7.4vw,6.4rem)/1 Anton,sans-serif;text-decoration:none;letter-spacing:.01em}
+.tel-big:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.c-list{margin-top:30px;display:grid;gap:14px;border-top:2px solid var(--ink);padding-top:22px}
+.c-list dt{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.c-list dd{font-weight:700}
+.c-list a{display:inline-flex;min-height:44px;align-items:center;word-break:break-all}
+.c-right{padding:clamp(30px,5vw,70px) clamp(14px,3vw,40px);background:var(--concrete)}
+form{display:grid;gap:14px}
+form h3{font-size:2rem}
+label{display:grid;gap:6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+input,textarea{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);background:#f3f4f5;border:2px solid var(--ink);border-radius:0;padding:12px;min-height:50px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:none;box-shadow:6px 6px 0 var(--signal),6px 6px 0 2px var(--ink)}
+.small{font-size:.75rem;color:var(--steel)}
+footer{border-top:2px solid var(--ink);padding:18px clamp(14px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.fab{display:none}
+
+@media (max-width:900px){
+  .poster{grid-template-columns:1fr;min-height:0}
+  .type{border-right:0;border-bottom:2px solid var(--ink)}
+  .frame{height:min(80vw,460px);order:-1;border-bottom:2px solid var(--ink)}
+  .sheet-head,.strip,.contact{grid-template-columns:1fr}
+  .c-left{border-right:0;border-bottom:2px solid var(--ink)}
+  header nav a:not(.call){display:none}
+  .k{display:none}
+}
+@media (max-width:560px){
+  .btn{flex:1 1 100%}.btn+.btn{border-left:2px solid var(--ink);border-top:0}
+  footer{padding-bottom:96px}
+  .fab{display:inline-flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;justify-content:center;align-items:center;min-height:56px;background:var(--signal);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-weight:700;text-transform:uppercase;text-decoration:none;letter-spacing:.06em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu pro Jaromír Dronek – zámečnictví – návrh k nezávaznému posouzení</div>
+<div class="hazard" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#"><b>Dronek</b><span>Zámečnictví<br>Hrobice</span></a>
+  <nav aria-label="Hlavní navigace">
+    <a href="#prace">Práce</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="call" href="tel:+420577983222">577 983 222</a>
+  </nav>
+</header>
+
+<main>
+<section class="poster" aria-labelledby="h1">
+  <div class="type">
+    <span class="tag">Zámečnictví · soustružení · svařování</span>
+    <h1 id="h1"><span>Brány,</span><span class="out">ploty,</span><span><span class="hi">zábradlí</span></span></h1>
+    <div>
+      <p class="lede">Zámečnické, soustružnické a svářecí práce. Brány, ozdobné ploty, balkonová zábradlí, mříže, schodiště a přístřešky.</p>
+      <div class="ctas" style="margin-top:22px">
+        <a class="btn y" href="tel:+420577983222">Zavolat 577 983 222</a>
+        <a class="btn" href="#kontakt">Poptávka</a>
+      </div>
+    </div>
+  </div>
+  <div class="frame" id="stage">
+    <div class="fallback" aria-hidden="true">
+      <svg viewBox="0 0 400 300" fill="none" stroke="#1d2226" stroke-linecap="round">
+        <rect x="28" y="40" width="22" height="236" fill="#2c3338" stroke="none"/><rect x="350" y="40" width="22" height="236" fill="#2c3338" stroke="none"/>
+        <path d="M58 110h284M58 262h284" stroke-width="8"/>
+        <g stroke-width="5"><path d="M78 262V96M104 262V80M130 262V70M156 262V64M182 262V60M218 262V60M244 262V64M270 262V70M296 262V80M322 262V96"/></g>
+        <g fill="#1d2226" stroke="none"><path d="M78 86l-6 12h12zM104 70l-6 12h12zM130 60l-6 12h12zM156 54l-6 12h12zM182 50l-6 12h12zM218 50l-6 12h12zM244 54l-6 12h12zM270 60l-6 12h12zM296 70l-6 12h12zM322 86l-6 12h12z"/></g>
+        <g stroke-width="4"><path d="M91 160c-10-12 8-24 14-10 4 10-8 14-10 6M309 160c10-12-8-24-14-10-4 10 8 14 10 6"/><circle cx="200" cy="186" r="24"/><circle cx="200" cy="186" r="10"/></g>
+        <path d="M200 110v152" stroke-width="3"/>
+      </svg>
+    </div>
+    <i class="crop a" aria-hidden="true"></i><i class="crop b" aria-hidden="true"></i><i class="crop c" aria-hidden="true"></i><i class="crop d" aria-hidden="true"></i>
+    <span class="dim" aria-hidden="true">Ozdobná brána · 3D model</span>
+  </div>
+</section>
+
+<section class="sheet" id="prace" aria-labelledby="h-prace">
+  <div class="sheet-head">
+    <h2 id="h-prace">Co svaříme, vyrobíme a vysoustružíme</h2>
+    <p>Přehled zámečnických prací. Konkrétní rozměry, materiál a termín domluvíme po telefonu nebo e-mailem.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Práce</th><th scope="col" class="k">Obor</th></tr></thead>
+    <tbody>
+      <tr><td class="w">Brány a ozdobné ploty</td><td class="k">Zámečnictví</td></tr>
+      <tr><td class="w">Balkonová zábradlí</td><td class="k">Zámečnictví</td></tr>
+      <tr><td class="w">Mříže a schodiště</td><td class="k">Zámečnictví</td></tr>
+      <tr><td class="w">Přístřešky</td><td class="k">Zámečnictví</td></tr>
+      <tr><td class="w">Soustružení a svařování</td><td class="k">Soustružnické a svářecí práce</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="strip" aria-label="Kde nás najdete">
+  <p class="anton">Dílna v <em>Hrobicích</em> u Zlína</p>
+  <small>Hrobice 125, 763 15 Hrobice</small>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-k">
+  <div class="c-left">
+    <h2 id="h-k">Zavolejte, domluvíme se</h2>
+    <a class="tel-big" href="tel:+420577983222">577 983 222</a>
+    <dl class="c-list">
+      <div><dt>E-mail</dt><dd><a href="mailto:dronspol@seznam.cz">dronspol@seznam.cz</a></dd></div>
+      <div><dt>Adresa</dt><dd>Hrobice 125, 763 15 Hrobice</dd></div>
+    </dl>
+  </div>
+  <div class="c-right">
+    <form id="poptavka" novalidate>
+      <h3>Poptávka</h3>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label>Co potřebujete (brána, zábradlí, rozměry…)<textarea name="zprava" required></textarea></label>
+      <button class="btn y" type="submit">Připravit e-mail</button>
+      <p class="small">Po odeslání se otevře váš e-mailový program s vyplněnou zprávou.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Jaromír Dronek – zámečnictví</span><a href="tel:+420577983222">+420 577 983 222</a></footer>
+<a class="fab" href="tel:+420577983222">Zavolat zámečníkovi</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var f = ev.target;
+  if (!f.jmeno.value.trim() || !f.zprava.value.trim()) { f.reportValidity(); return; }
+  var body = 'Dobrý den,\n\n' + f.zprava.value.trim() + '\n\nJméno: ' + f.jmeno.value.trim() +
+    '\nTelefon: ' + f.telefon.value.trim() + '\nE-mail: ' + f.email.value.trim();
+  location.href = 'mailto:dronspol@seznam.cz?subject=' + encodeURIComponent('Poptávka z webu – ' + f.jmeno.value.trim()) +
+    '&body=' + encodeURIComponent(body);
+});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function init() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  stage.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(3, 8, 6); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.radius = 4;
+  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+  scene.add(key);
+  const warm = new THREE.PointLight(0xffd400, 6, 12); warm.position.set(-3, 1.5, 3); scene.add(warm);
+
+  const iron = new THREE.MeshStandardMaterial({ color: 0x2a2f33, metalness: 1, roughness: 0.32 });
+  const polished = new THREE.MeshStandardMaterial({ color: 0xbfc5ca, metalness: 1, roughness: 0.18 });
+  const brassy = new THREE.MeshStandardMaterial({ color: 0xffcf3a, metalness: 1, roughness: 0.3 });
+
+  const S = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+  const bar = (len, r, mat) => S(new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 20), mat));
+  const sq = (w, h, d, mat) => S(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat));
+
+  // scroll curl from a tube along a spiral
+  function curl(size, mat, flip) {
+    const pts = [];
+    for (let i = 0; i <= 60; i++) {
+      const t = i / 60, a = t * Math.PI * 3.2, r = size * (1 - t * 0.8);
+      pts.push(new THREE.Vector3((flip ? -1 : 1) * Math.cos(a) * r, Math.sin(a) * r, 0));
+    }
+    return S(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.022, 10), mat));
+  }
+
+  function leaf(side) {
+    const g = new THREE.Group();
+    const W = 1.5, H = 2.1;
+    const top = sq(W, 0.08, 0.06, iron); top.position.set(-side * W / 2, H, 0); g.add(top);
+    const mid = sq(W, 0.06, 0.06, iron); mid.position.set(-side * W / 2, 0.75, 0); g.add(mid);
+    const bot = sq(W, 0.08, 0.06, iron); bot.position.set(-side * W / 2, 0.12, 0); g.add(bot);
+    const stile = sq(0.09, H, 0.07, iron); stile.position.set(-side * 0.04, H / 2 + 0.08, 0); g.add(stile);
+    const stile2 = sq(0.07, H, 0.06, iron); stile2.position.set(-side * (W - 0.03), H / 2 + 0.08, 0); g.add(stile2);
+    for (let i = 1; i < 9; i++) {
+      const x = -side * (i * W / 9);
+
+      const L = H + 0.25 + (i / 9) * 0.3;
+      const b = bar(L, 0.022, iron);
+      b.position.set(x, L / 2 + 0.1, 0); g.add(b);
+      const tip = S(new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 4), brassy));
+      tip.position.set(x, L + 0.18, 0); tip.rotation.y = Math.PI / 4; g.add(tip);
+    }
+    // curls between rails
+    for (let i = 0; i < 2; i++) {
+      const c = curl(0.17, polished, i % 2 === 1); c.position.set(-side * (0.42 + i * 0.66), 0.44, 0.02); g.add(c);
+    }
+    const ring = S(new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 12, 48), polished));
+    ring.position.set(-side * 0.75, 1.45, 0.02); g.add(ring);
+    const ring2 = S(new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.02, 12, 36), brassy));
+    ring2.position.copy(ring.position); g.add(ring2);
+    return g;
+  }
+
+  const gate = new THREE.Group();
+  const leftPivot = new THREE.Group(); leftPivot.position.set(-1.58, 0, 0);
+  const rightPivot = new THREE.Group(); rightPivot.position.set(1.58, 0, 0);
+  const lLeaf = leaf(-1); lLeaf.position.x = 0; leftPivot.add(lLeaf);
+  const rLeaf = leaf(1); rightPivot.add(rLeaf);
+  gate.add(leftPivot, rightPivot);
+  [-1.72, 1.72].forEach((x) => {
+    const p = sq(0.24, 2.9, 0.24, iron); p.position.set(x, 1.45, 0); gate.add(p);
+    const cap = S(new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 16), polished)); cap.position.set(x, 3.0, 0); gate.add(cap);
+  });
+  // loose bars lying in front
+  const loose = new THREE.Group();
+  for (let i = 0; i < 5; i++) {
+    const b = sq(2.4, 0.05, 0.05, i % 2 ? polished : iron);
+    b.position.set(0.2 + i * 0.03, 0.025 + (i > 2 ? 0.05 : 0), 1.2 + i * 0.09); b.rotation.y = 0.12 - i * 0.03; loose.add(b);
+  }
+  const tube = bar(2.2, 0.06, polished); tube.rotation.z = Math.PI / 2; tube.rotation.y = -0.3; tube.position.set(-0.6, 0.06, 1.9); loose.add(tube);
+  gate.add(loose);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.32 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  scene.add(gate);
+
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = w / h < 0.9 ? 40 : 30;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+
+  const clock = new THREE.Clock();
+  function frame() {
+    const t = reduce ? 2 : clock.getElapsedTime();
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    const sc = Math.min(scrollY / innerHeight, 1);
+    // gate leaves swing open with time, mouse and scroll
+    const open = 0.15 + (Math.sin(t * 0.45) * 0.5 + 0.5) * 0.5 + sc * 0.6;
+    leftPivot.rotation.y = -open; rightPivot.rotation.y = open;
+    const ang = -0.45 + mx * 0.7 + Math.sin(t * 0.12) * 0.15;
+    camera.position.set(Math.sin(ang) * 10.5, 2.4 - my * 1.2, Math.cos(ang) * 10.5);
+    camera.lookAt(0, 1.4, 0.3);
+    renderer.render(scene, camera);
+  }
+  function loop() { if (visible) frame(); requestAnimationFrame(loop); }
+  if (reduce) { frame(); addEventListener('scroll', frame, { passive: true }); new ResizeObserver(frame).observe(stage); }
+  else loop();
+  stage.classList.add('gl-ok');
+}
+init();
+</script>
+</body>
+</html>
