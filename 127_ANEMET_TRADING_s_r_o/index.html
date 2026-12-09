@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANEMET TRADING, s.r.o. – sádrokartony a interiérové práce, Uherské Hradiště</title>
+<meta name="description" content="Montáž sádrokartonu, příčky, předsazené stěny, thermatexové stropy a podkroví. Protipožární atest ke kolaudaci. Uherské Hradiště.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ultra:#2a2fe0;
+  --ultra-deep:#1d21b0;
+  --ink:#101114;
+  --mute:#5d606b;
+  --rule:#d9dade;
+  --paper:#f5f5f2;
+  --white:#ffffff;
+  --gut:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Inter Tight",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ultra);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
+
+/* ukázkový pruh */
+.demo{background:var(--ink);color:#e9e9ee;font-size:13px;text-align:center;padding:7px 16px;line-height:1.4}
+
+/* hlavička */
+header.top{border-bottom:1px solid var(--rule);background:var(--paper)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:30px;height:30px;background:var(--ultra);border-radius:50%;position:relative;flex:none}
+.brand-mark::after{content:"";position:absolute;left:9px;top:7px;width:12px;height:16px;border:2.5px solid #fff;border-right:0;border-radius:2px 0 0 2px}
+.brand b{color:var(--ink);font-family:"Inter Tight";font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand span{display:block;font-size:12.5px;color:var(--mute);line-height:1.2}
+nav.main{display:flex;gap:28px;font-size:15px}
+nav.main a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav.main a:hover{color:var(--ink)}
+.hdr-tel{font-family:"Inter Tight";font-weight:600;text-decoration:none;color:var(--ultra);font-size:17px;padding:10px 0;white-space:nowrap}
+
+/* úvod */
+.hero{padding:clamp(36px,6vw,80px) 0 0}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:stretch}
+.hero-text{grid-column:1 / span 5;display:flex;flex-direction:column;padding-bottom:40px}
+.kicker{font-size:13.5px;font-weight:600;color:var(--ultra);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--ultra)}
+.hero h1{font-size:clamp(40px,5.2vw,74px);font-weight:600;margin-bottom:28px}
+.hero h1 em{font-style:normal;color:var(--ultra)}
+.lead{font-size:clamp(17px,1.4vw,19.5px);color:#2c2e35;max-width:34em;margin-bottom:36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s,border-color .2s;cursor:pointer;font-family:inherit}
+.btn-pri{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.btn-pri:hover{background:var(--ultra-deep);border-color:var(--ultra-deep)}
+.btn-sec{background:transparent;color:var(--ink)}
+.btn-sec:hover{background:var(--ink);color:#fff}
+.hero-stage{grid-column:6 / span 7;position:relative;min-height:600px;background:radial-gradient(120% 90% at 60% 30%,#f2f2f5 0%,#dcdde4 100%);border-radius:0 0 0 0;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.fallback svg{width:86%;height:auto}
+.no-webgl .fallback{display:flex}
+.no-webgl #scene,.no-webgl .tag{display:none}
+.tag{position:absolute;left:0;top:0;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;pointer-events:none;display:flex;align-items:center;gap:8px;transform:translate(-5px,-50%);opacity:0;transition:opacity .5s}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--ultra);box-shadow:0 0 0 4px rgba(42,47,224,.18);flex:none}
+.tag span{background:rgba(255,255,255,.9);padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.tag.on{opacity:1}
+.stage-cap{position:absolute;left:24px;top:20px;font-size:13px;color:var(--mute);max-width:280px;line-height:1.45}
+.hero-foot{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;border-top:1px solid var(--ink);padding-top:18px;margin-top:0}
+.hero-foot div{grid-column:span 4;font-size:14.5px;color:var(--mute);padding-bottom:6px}
+.hero-foot b{display:block;color:var(--ink);font-family:"Inter Tight";font-weight:600;font-size:16px}
+
+/* sekce */
+section{padding:clamp(72px,9vw,128px) 0}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-bottom:56px}
+.sec-head .no{grid-column:1 / span 2;font-family:"Inter Tight";font-weight:600;color:var(--ultra);font-size:15px;padding-top:10px}
+.sec-head h2{grid-column:3 / span 6;font-size:clamp(32px,3.8vw,52px);font-weight:600}
+.sec-head p{grid-column:9 / span 4;color:var(--mute);padding-top:10px}
+
+/* služby jako rejstřík */
+.index{list-style:none;border-top:1px solid var(--ink)}
+.index li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:26px 0;border-bottom:1px solid var(--rule);align-items:baseline;transition:background .25s}
+.index li:hover{background:#ecedf8}
+.index .n{grid-column:1 / span 2;font-family:"Inter Tight";font-weight:600;color:var(--ultra);font-size:15px;padding-left:4px}
+.index h3{grid-column:3 / span 5;font-size:clamp(22px,2.2vw,30px);font-weight:600}
+.index p{grid-column:8 / span 5;color:var(--mute)}
+
+/* atest */
+.atest{background:var(--ultra);color:#fff;padding:clamp(72px,9vw,120px) 0;position:relative;overflow:hidden}
+.atest .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;position:relative}
+.atest .lbl{grid-column:1 / span 2;font-weight:600;font-size:14px;opacity:.75;padding-top:12px}
+.atest h2{grid-column:3 / span 7;font-size:clamp(34px,4.6vw,66px);font-weight:600}
+.atest p{grid-column:3 / span 6;font-size:19px;margin-top:28px;opacity:.9}
+.atest .ring{position:absolute;right:-120px;top:50%;width:520px;height:520px;transform:translateY(-50%);border:1.5px solid rgba(255,255,255,.25);border-radius:50%}
+.atest .ring::after{content:"";position:absolute;inset:70px;border:1.5px solid rgba(255,255,255,.18);border-radius:50%}
+
+/* skladba */
+.layers{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}
+.layers figure{grid-column:1 / span 6}
+.layers figure svg{width:100%;height:auto;display:block}
+.steps{grid-column:8 / span 5;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:22px 0 22px 64px;border-top:1px solid var(--rule);position:relative}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:20px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ultra);color:var(--ultra);display:flex;align-items:center;justify-content:center;font-family:"Inter Tight";font-weight:600;font-size:15px}
+.steps h3{font-size:21px;font-weight:600;margin-bottom:4px}
+.steps p{color:var(--mute);font-size:16px}
+
+/* kontakt */
+.contact{background:var(--white);border-top:1px solid var(--rule)}
+.c-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:48px}
+.c-info{grid-column:1 / span 6}
+.c-info .big{display:inline-block;font-family:"Inter Tight";font-weight:600;font-size:clamp(36px,4.8vw,68px);color:var(--ultra);text-decoration:none;letter-spacing:-.02em;line-height:1.1;margin:8px 0 32px}
+.c-info .big:hover{color:var(--ultra-deep)}
+.c-rows{border-top:1px solid var(--ink)}
+.c-rows div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.c-rows dt{color:var(--mute);font-size:15px}
+.c-rows dd a{text-decoration-color:var(--ultra);text-underline-offset:4px}
+form{grid-column:8 / span 5;display:flex;flex-direction:column;gap:16px}
+form h3{font-size:24px;font-weight:600;margin-bottom:4px}
+label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+input,textarea,select{font:inherit;font-weight:400;font-size:16px;border:1.5px solid #c5c7cd;border-radius:10px;padding:13px 14px;background:var(--paper);color:var(--ink);min-height:50px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--ultra);outline:none;box-shadow:0 0 0 3px rgba(42,47,224,.2)}
+.f-note{font-size:13px;color:var(--mute)}
+
+footer{background:var(--ink);color:#b9bac2;font-size:14px;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:#fff;font-weight:600}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:10px;background:var(--ultra);color:#fff;text-decoration:none;font-weight:600;min-height:56px;padding:0 22px;border-radius:999px;box-shadow:0 10px 30px rgba(29,33,176,.35)}
+
+@media (max-width:980px){
+  nav.main{display:none}
+  .hero-text{grid-column:1 / -1;padding-bottom:32px}
+  .hero-stage{grid-column:1 / -1;min-height:440px;margin:0 calc(var(--gut)*-1)}
+  .hero-foot div{grid-column:span 12;padding:8px 0;border-bottom:1px solid var(--rule)}
+  .sec-head h2{grid-column:1 / -1;margin-top:8px}
+  .sec-head .no{grid-column:1 / -1}
+  .sec-head p{grid-column:1 / -1;margin-top:12px}
+  .index h3{grid-column:3 / -1}
+  .index p{grid-column:3 / -1;margin-top:6px}
+  .atest .lbl{grid-column:1 / -1;margin-bottom:12px}
+  .atest h2,.atest p{grid-column:1 / -1}
+  .layers figure,.steps{grid-column:1 / -1}
+  .steps{margin-top:40px}
+  .c-info,form{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hdr-tel{display:none}
+  .fab{display:inline-flex}
+  .hero-stage{min-height:360px}
+  .stage-cap{display:none}
+  .tag{font-size:11px}
+  .index .n{grid-column:1 / -1;margin-bottom:4px;padding-left:0}
+  .index h3,.index p{grid-column:1 / -1}
+  .c-rows div{grid-template-columns:1fr;gap:2px}
+  .btn{width:100%}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: ANEMET TRADING, s.r.o. – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#uvod" aria-label="ANEMET TRADING – úvod">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><b>ANEMET TRADING</b><span>sádrokartony · interiérové práce</span></span>
+    </a>
+    <nav class="main" aria-label="Hlavní navigace">
+      <a href="#sluzby">Služby</a>
+      <a href="#atest">Atest</a>
+      <a href="#postup">Postup</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="hdr-tel" href="tel:+420704334429">704 334 429</a>
+  </div>
+</header>
+
+<main id="uvod">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="kicker">Uherské Hradiště</p>
+          <h1>Příčky, podhledy a&nbsp;podkroví ze <em>sádrokartonu</em>.</h1>
+          <p class="lead">Provádíme montáž sádrokartonu a veškeré práce od příček, předsazených stěn a thermatexového stropu až po podkroví. Ke kolaudaci dodáme protipožární atest.</p>
+          <div class="cta">
+            <a class="btn btn-pri" href="tel:+420704334429">Zavolat 704 334 429</a>
+            <a class="btn btn-sec" href="#kontakt">Napsat poptávku</a>
+          </div>
+        </div>
+        <div class="hero-stage" id="stage" aria-label="Trojrozměrná ukázka montáže sádrokartonové příčky a kazetového podhledu">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div class="tag" data-tag="cw"><i></i><span>CW profil</span></div>
+          <div class="tag" data-tag="uw"><i></i><span>UW profil</span></div>
+          <div class="tag" data-tag="deska"><i></i><span>sádrokartonová deska</span></div>
+          <div class="tag" data-tag="kazeta"><i></i><span>thermatexová kazeta</span></div>
+          <p class="stage-cap">Kovová konstrukce, na kterou dosedají desky, a kazetový podhled nad ní.</p>
+          <div class="fallback" aria-hidden="true">
+            <svg viewBox="0 0 520 420" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke="#9aa0a8" stroke-width="6">
+                <path d="M60 360h400M60 92h400"/>
+                <path d="M80 92v268M160 92v268M240 92v268M320 92v268M400 92v268"/>
+              </g>
+              <rect x="80" y="96" width="160" height="262" fill="#fff" stroke="#c9cbd1" stroke-width="2"/>
+              <rect x="250" y="120" width="160" height="262" fill="#fff" stroke="#2a2fe0" stroke-width="2.5" transform="rotate(-4 330 250)"/>
+              <g stroke="#2a2fe0" stroke-width="2"><path d="M40 52h440M40 52l30-30h380l30 30"/><path d="M128 22l-14 30M206 22l-8 30M284 22v30M362 22l8 30M440 22l14 30"/></g>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div><b>Sádrokarton</b>příčky, předsazené stěny, podkroví</div>
+          <div><b>Thermatexové stropy</b>kazetové podhledy</div>
+          <div><b>A navíc</b>drobné zednické práce, podlahy, elektroinstalace</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="sluzby">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">01 — Služby</span>
+        <h2>Co pro vás postavíme</h2>
+        <p>Nabídka služeb a řemesel na jednom místě: od kovové konstrukce přes desky až po hotový interiér.</p>
+      </div>
+      <ol class="index">
+        <li><span class="n">01</span><h3>Montáž sádrokartonu</h3><p>Lehké suché konstrukce pro byty, domy i provozovny.</p></li>
+        <li><span class="n">02</span><h3>Příčky</h3><p>Dělicí stěny na kovové konstrukci z CW a UW profilů.</p></li>
+        <li><span class="n">03</span><h3>Předsazené stěny</h3><p>Srovnání nerovných zdí a prostor pro vedení instalací.</p></li>
+        <li><span class="n">04</span><h3>Thermatexové stropy</h3><p>Kazetové podhledy s rychlým přístupem nad strop.</p></li>
+        <li><span class="n">05</span><h3>Podkroví</h3><p>Sádrokartonové obklady šikmin a stropů v podkroví.</p></li>
+        <li><span class="n">06</span><h3>Drobné zednické práce</h3><p>Menší úpravy, které k interiéru patří.</p></li>
+        <li><span class="n">07</span><h3>Podlahy</h3><p>Položení podlah jako součást hotového interiéru.</p></li>
+        <li><span class="n">08</span><h3>Elektroinstalace</h3><p>Rozvody vedené rovnou v nových stěnách a podhledech.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="atest" id="atest">
+    <span class="ring" aria-hidden="true"></span>
+    <div class="wrap">
+      <span class="lbl">02 — Kolaudace</span>
+      <h2>Protipožární atest ke kolaudaci dodáme.</h2>
+      <p>Nemusíte shánět další firmu. Po dokončení prací od nás dostanete i protipožární atest, který ke kolaudaci potřebujete.</p>
+    </div>
+  </div>
+
+  <section id="postup">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">03 — Postup</span>
+        <h2>Jak vzniká sádrokartonová příčka</h2>
+        <p>Suchá výstavba je rychlá a čistá. Takhle vypadá cesta od prázdné místnosti k hotové stěně.</p>
+      </div>
+      <div class="layers">
+        <figure aria-label="Schéma skladby příčky: UW a CW profily, izolace a desky">
+          <svg viewBox="0 0 560 420" role="img">
+            <title>Skladba sádrokartonové příčky</title>
+            <defs>
+              <linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#b9bec6"/><stop offset=".5" stop-color="#e9ecef"/><stop offset="1" stop-color="#a7adb6"/></linearGradient>
+            </defs>
+            <g transform="translate(40 30)">
+              <rect x="0" y="330" width="460" height="16" rx="4" fill="url(#met)"/>
+              <rect x="0" y="0" width="460" height="16" rx="4" fill="url(#met)"/>
+              <g fill="url(#met)">
+                <rect x="30" y="16" width="18" height="314" rx="3"/>
+                <rect x="160" y="16" width="18" height="314" rx="3"/>
+                <rect x="290" y="16" width="18" height="314" rx="3"/>
+                <rect x="420" y="16" width="18" height="314" rx="3"/>
+              </g>
+              <g fill="#e7e8f9" stroke="#b9bbef" stroke-width="1.5">
+                <path d="M50 22c20 18 0 36 20 54s0 36 20 54 0 36 20 54-0 36 20 54 0 36 20 54v38H50z" opacity=".9"/>
+              </g>
+              <rect x="190" y="26" width="128" height="300" rx="4" fill="#fff" stroke="#2a2fe0" stroke-width="2.5"/>
+              <rect x="330" y="26" width="128" height="300" rx="4" fill="#fff" stroke="#c9cbd1" stroke-width="2" transform="translate(30 -12) rotate(3 394 176)"/>
+              <g fill="#2a2fe0">
+                <circle cx="199" cy="60" r="3.5"/><circle cx="199" cy="130" r="3.5"/><circle cx="199" cy="200" r="3.5"/><circle cx="199" cy="270" r="3.5"/>
+                <circle cx="309" cy="60" r="3.5"/><circle cx="309" cy="130" r="3.5"/><circle cx="309" cy="200" r="3.5"/><circle cx="309" cy="270" r="3.5"/>
+              </g>
+            </g>
+            <g font-family="Figtree, sans-serif" font-size="14" fill="#101114" font-weight="600">
+              <text x="40" y="405">UW profil</text>
+              <text x="150" y="405">CW profil</text>
+              <text x="250" y="405">deska</text>
+              <text x="70" y="20" fill="#5d606b" font-weight="500">izolace</text>
+            </g>
+          </svg>
+        </figure>
+        <ol class="steps">
+          <li><h3>Zaměření</h3><p>Domluvíme rozsah práce a projdeme místo stavby.</p></li>
+          <li><h3>Konstrukce</h3><p>Ke stropu a podlaze přijdou UW profily, do nich svislé CW profily.</p></li>
+          <li><h3>Opláštění</h3><p>Na profily dosednou desky a přišroubují se.</p></li>
+          <li><h3>Dokončení</h3><p>Spáry se zatmelí a stěna je připravená na malbu.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">04 — Kontakt</span>
+        <h2>Domluvme se na vaší stavbě</h2>
+        <p>Zavolejte, nebo nám pošlete krátký popis toho, co potřebujete.</p>
+      </div>
+      <div class="c-grid">
+        <div class="c-info">
+          <a class="big" href="tel:+420704334429">+420 704 334 429</a>
+          <dl class="c-rows">
+            <div><dt>E-mail</dt><dd><a href="mailto:anemet@email.cz">anemet@email.cz</a></dd></div>
+            <div><dt>Adresa</dt><dd>Tř. Maršála Malinovského 884<br>686 01 Uherské Hradiště, Sady</dd></div>
+            <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Tř.%20Maršála%20Malinovského%20884%2C%20686%2001%20Uherské%20Hradiště" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+          </dl>
+        </div>
+        <form id="f" novalidate>
+          <h3>Poptávka</h3>
+          <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+          <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+          <label>O jakou práci jde
+            <select name="prace">
+              <option>Příčka nebo předsazená stěna</option>
+              <option>Thermatexový strop</option>
+              <option>Podkroví</option>
+              <option>Zednické práce, podlahy nebo elektro</option>
+              <option>Něco jiného</option>
+            </select>
+          </label>
+          <label>Zpráva<textarea name="zprava" placeholder="Kde, jak velká místnost, kdy byste chtěli začít…"></textarea></label>
+          <button class="btn btn-pri" type="submit">Připravit e-mail</button>
+          <p class="f-note">Po odeslání se otevře váš e-mailový program s vyplněnou zprávou.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>ANEMET TRADING, s.r.o.</b> · sádrokartony, interiérové práce</span>
+    <span>Tř. Maršála Malinovského 884, Uherské Hradiště</span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+420704334429" aria-label="Zavolat ANEMET TRADING">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+  Zavolat
+</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(this);
+  var body='Dobrý den,\n\n'+(d.get('zprava')||'')+'\n\nTyp práce: '+d.get('prace')+'\nJméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'');
+  location.href='mailto:anemet@email.cz?subject='+encodeURIComponent('Poptávka – '+d.get('prace'))+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  if (!renderer.getContext()) throw new Error('no gl');
+} catch (err) {
+  stage.classList.add('no-webgl');
+  throw err;
+}
+const mobile = matchMedia('(max-width: 640px)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+const target = new THREE.Vector3(1.85, 1.35, 0.4);
+
+/* světla */
+scene.add(new THREE.HemisphereLight(0xffffff, 0xdadbe4, 0.5));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(4.5, 6, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -4; sun.shadow.camera.right = 6;
+sun.shadow.camera.top = 6; sun.shadow.camera.bottom = -3;
+sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+sun.target.position.set(1.8, 1, 0);
+scene.add(sun, sun.target);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.22 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const rig = new THREE.Group();
+scene.add(rig);
+
+/* materiály */
+const steel = new THREE.MeshPhysicalMaterial({ color: 0xc7ccd2, metalness: 1, roughness: 0.32, clearcoat: 0.3 });
+const boardMat = new THREE.MeshPhysicalMaterial({ color: 0xe9e8e2, roughness: 0.88, metalness: 0, sheen: 0.3 });
+const boardEdge = new THREE.MeshStandardMaterial({ color: 0xe2e2de, roughness: 0.9 });
+const screwMat = new THREE.MeshStandardMaterial({ color: 0x2a2c33, metalness: 0.9, roughness: 0.35 });
+const accent = new THREE.MeshPhysicalMaterial({ color: 0x2a2fe0, roughness: 0.35, metalness: 0.1, clearcoat: 0.6 });
+const gridMat = new THREE.MeshPhysicalMaterial({ color: 0xf6f6f4, metalness: 0.35, roughness: 0.38, clearcoat: 0.4 });
+
+/* profil CW: průřez C s ohyby, vytažený do výšky */
+const H = 2.6, D = 0.075, F = 0.05, T = 0.0045, L = 0.011;
+function cwShape() {
+  const s = new THREE.Shape();
+  const x0 = -F / 2, x1 = F / 2;
+  s.moveTo(x0, 0); s.lineTo(x1, 0); s.lineTo(x1, L); s.lineTo(x1 - T, L); s.lineTo(x1 - T, T);
+  s.lineTo(x0 + T, T); s.lineTo(x0 + T, D - T); s.lineTo(x1 - T, D - T); s.lineTo(x1 - T, D - L);
+  s.lineTo(x1, D - L); s.lineTo(x1, D); s.lineTo(x0, D); s.closePath();
+  return s;
+}
+const bev = { bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0012, bevelSegments: 2, curveSegments: 6 };
+const cwGeo = new THREE.ExtrudeGeometry(cwShape(), { depth: H - 0.03, ...bev });
+cwGeo.rotateX(-Math.PI / 2); // výška do osy Y, hloubka do -Z
+cwGeo.translate(0, 0.015, 0);
+
+/* profil UW: U průřez, vodorovně */
+const UD = D + 2 * T + 0.002, UH = 0.04, WALL_W = 3.75;
+function uwShape(up) {
+  const s = new THREE.Shape();
+  if (up) { s.moveTo(0, 0); s.lineTo(UD, 0); s.lineTo(UD, UH); s.lineTo(UD - T, UH); s.lineTo(UD - T, T); s.lineTo(T, T); s.lineTo(T, UH); s.lineTo(0, UH); }
+  else { s.moveTo(0, 0); s.lineTo(T, 0); s.lineTo(T, UH - T); s.lineTo(UD - T, UH - T); s.lineTo(UD - T, 0); s.lineTo(UD, 0); s.lineTo(UD, UH); s.lineTo(0, UH); }
+  s.closePath();
+  return s;
+}
+function uw(up, y) {
+  const g = new THREE.ExtrudeGeometry(uwShape(up), { depth: WALL_W + 0.1, ...bev });
+  g.rotateY(Math.PI / 2); // délka do osy X
+  const m = new THREE.Mesh(g, steel);
+  m.position.set(-0.05, y, T + 0.001);
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+const frame = new THREE.Group();
+frame.add(uw(true, 0), uw(false, H - UH));
+const studX = [];
+for (let i = 0; i <= 6; i++) {
+  const x = i * 0.625; studX.push(x);
+  const m = new THREE.Mesh(cwGeo, steel);
+  m.position.x = x; m.castShadow = m.receiveShadow = true;
+  frame.add(m);
+}
+rig.add(frame);
+
+/* deska: zaoblený obdélník s fazetou */
+const BW = 1.245, BH = H - 0.02, BT = 0.0125;
+function boardGeo() {
+  const r = 0.006, s = new THREE.Shape();
+  s.moveTo(r, 0); s.lineTo(BW - r, 0); s.quadraticCurveTo(BW, 0, BW, r); s.lineTo(BW, BH - r);
+  s.quadraticCurveTo(BW, BH, BW - r, BH); s.lineTo(r, BH); s.quadraticCurveTo(0, BH, 0, BH - r);
+  s.lineTo(0, r); s.quadraticCurveTo(0, 0, r, 0);
+  const g = new THREE.ExtrudeGeometry(s, { depth: BT, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.003, bevelSegments: 3 });
+  g.translate(-BW / 2, 0, 0);
+  return g;
+}
+const bGeo = boardGeo();
+function makeBoard() {
+  const m = new THREE.Mesh(bGeo, [boardMat, boardEdge]);
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+const boardA = makeBoard();
+boardA.position.set(0.625, 0.01, 0.003);
+rig.add(boardA);
+
+const boardB = makeBoard();
+const bHome = new THREE.Vector3(1.875, 0.01, 0.003);
+rig.add(boardB);
+
+/* šrouby */
+const screwGeo = new THREE.CylinderGeometry(0.0085, 0.0075, 0.004, 18);
+screwGeo.rotateX(Math.PI / 2);
+const ys = []; for (let y = 0.2; y < H - 0.1; y += 0.3) ys.push(y);
+function screwPositions(x0) {
+  const out = [];
+  [x0 - 0.6, x0, x0 + 0.6].forEach(x => ys.forEach(y => out.push(new THREE.Vector3(x, y, 0.0185))));
+  return out;
+}
+const sA = screwPositions(0.625);
+const screwsA = new THREE.InstancedMesh(screwGeo, screwMat, sA.length);
+const tmp = new THREE.Object3D();
+sA.forEach((p, i) => { tmp.position.copy(p); tmp.scale.setScalar(1); tmp.updateMatrix(); screwsA.setMatrixAt(i, tmp.matrix); });
+rig.add(screwsA);
+const sB = screwPositions(1.875).sort((a, b) => b.y - a.y || a.x - b.x);
+const screwsB = new THREE.InstancedMesh(screwGeo, screwMat, sB.length);
+screwsB.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+rig.add(screwsB);
+
+/* akumulátorový šroubovák jako jemný akcent: jen hrot (bit) nad deskou */
+const bit = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 16), accent);
+bit.rotation.x = Math.PI / 2;
+rig.add(bit);
+
+/* kazetový podhled */
+const ceil = new THREE.Group();
+const CY = 2.86, CELL = 0.6, NX = 5, NZ = 3, CX0 = 0.4, CZ0 = 0.25;
+const runLenX = NX * CELL + 0.04, runLenZ = NZ * CELL + 0.04;
+for (let k = 0; k <= NZ; k++) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(runLenX, 0.032, 0.024, 2, 0.006), gridMat);
+  m.position.set(CX0 + NX * CELL / 2, CY + 0.016, CZ0 + k * CELL);
+  ceil.add(m);
+}
+for (let k = 0; k <= NX; k++) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(0.024, 0.03, runLenZ, 2, 0.006), gridMat);
+  m.position.set(CX0 + k * CELL, CY + 0.015, CZ0 + NZ * CELL / 2);
+  ceil.add(m);
+}
+/* závěsy */
+const hangGeo = new THREE.CylinderGeometry(0.0025, 0.0025, 0.4, 8);
+for (let i = 0; i <= NX; i += 2) for (let k = 0; k <= NZ; k += 3) {
+  const h = new THREE.Mesh(hangGeo, steel);
+  h.position.set(CX0 + i * CELL, CY + 0.22, CZ0 + k * CELL);
+  ceil.add(h);
+}
+/* textura thermatexu: jemné nepravidelné vpichy */
+function tileTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f1f1ee'; g.fillRect(0, 0, 256, 256);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 1400; i++) {
+    g.fillStyle = `rgba(120,122,130,${0.18 + rnd() * 0.3})`;
+    const x = rnd() * 256, y = rnd() * 256, w = 0.8 + rnd() * 1.6;
+    g.beginPath(); g.ellipse(x, y, w, w * (0.5 + rnd()), rnd() * 3, 0, 7); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+const tileMat = new THREE.MeshStandardMaterial({ map: tileTexture(), roughness: 0.95, color: 0xffffff });
+const tileGeo = new RoundedBoxGeometry(CELL - 0.03, 0.018, CELL - 0.03, 2, 0.004);
+const ANIM_CELL = [3, 1];
+let movingTile = null;
+for (let i = 0; i < NX; i++) for (let k = 0; k < NZ; k++) {
+  const t = new THREE.Mesh(tileGeo, tileMat);
+  t.position.set(CX0 + (i + 0.5) * CELL, CY + 0.012, CZ0 + (k + 0.5) * CELL);
+  t.receiveShadow = true;
+  if (i === ANIM_CELL[0] && k === ANIM_CELL[1]) { movingTile = t; t.material = tileMat.clone(); t.material.color.set(0xe9eafd); }
+  ceil.add(t);
+}
+const tileHome = movingTile.position.clone();
+rig.add(ceil);
+
+/* štítky */
+const tags = {
+  cw: { el: document.querySelector('[data-tag="cw"]'), p: new THREE.Vector3(3.75, 2.05, -0.02) },
+  uw: { el: document.querySelector('[data-tag="uw"]'), p: new THREE.Vector3(3.45, 0.03, -0.03) },
+  deska: { el: document.querySelector('[data-tag="deska"]'), p: new THREE.Vector3(0.45, 1.05, 0.02) },
+  kazeta: { el: document.querySelector('[data-tag="kazeta"]'), p: new THREE.Vector3(CX0 + 1.5 * CELL, CY, CZ0 + 2.5 * CELL) }
+};
+const v = new THREE.Vector3();
+function placeTags(w, h) {
+  for (const k in tags) {
+    const t = tags[k]; v.copy(t.p); rig.localToWorld(v); v.project(camera);
+    const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
+    const inside = x > 10 && x < w - 60 && y > 14 && y < h - 14;
+    t.el.style.transform = `translate(${x - 5}px, ${y}px) translateY(-50%)`;
+    t.el.classList.toggle('on', inside);
+  }
+}
+
+/* velikost */
+let W = 0, Hh = 0;
+function resize() {
+  W = stage.clientWidth; Hh = stage.clientHeight;
+  renderer.setSize(W, Hh, false);
+  camera.aspect = W / Hh;
+  const narrow = camera.aspect < 0.95;
+  camera.fov = narrow ? 42 : 30;
+  camera.position.set(narrow ? 4.6 : 3.7, narrow ? 0.9 : 0.8, narrow ? 8.6 : 6.3);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+/* myš */
+let mx = 0, my = 0, sx = 0, sy = 0;
+stage.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5;
+});
+stage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clamp01 = t => Math.min(1, Math.max(0, t));
+const CYCLE = 11;
+
+function pose(time) {
+  const p = (time % CYCLE) / CYCLE;
+  // deska B: přilétá, dosedá, šroubuje se, drží, odjíždí
+  let k;
+  if (p < 0.22) k = ease(p / 0.22);
+  else if (p < 0.86) k = 1;
+  else k = 1 - ease((p - 0.86) / 0.14);
+  boardB.position.set(bHome.x + (1 - k) * 0.55, bHome.y + (1 - k) * 0.12, bHome.z + (1 - k) * 1.1);
+  boardB.rotation.set(0, (1 - k) * -0.55, (1 - k) * 0.04);
+  // šrouby postupně
+  const sp = clamp01((p - 0.24) / 0.36);
+  const shown = p < 0.86 ? sp * sB.length : 0;
+  sB.forEach((q, i) => {
+    const s = clamp01(shown - i);
+    tmp.position.copy(q); tmp.position.z += (1 - s) * 0.03; tmp.scale.setScalar(s < 0.02 ? 0.0001 : 1); tmp.updateMatrix();
+    screwsB.setMatrixAt(i, tmp.matrix);
+  });
+  screwsB.instanceMatrix.needsUpdate = true;
+  // hrot šroubováku jede k právě šroubovanému místu
+  const idx = Math.min(sB.length - 1, Math.floor(shown));
+  const active = p > 0.24 && p < 0.6;
+  bit.visible = active;
+  if (active) { const q = sB[idx]; bit.position.set(q.x, q.y, 0.08 - (shown % 1) * 0.04); }
+  // kazeta: zvedne se šikmo a dosedne do roštu
+  const tp = ((time + 4.5) % CYCLE) / CYCLE;
+  let tk;
+  if (tp < 0.25) tk = ease(tp / 0.25); else if (tp < 0.8) tk = 1; else tk = 1 - ease((tp - 0.8) / 0.2);
+  movingTile.position.set(tileHome.x, tileHome.y - (1 - tk) * 0.42, tileHome.z + (1 - tk) * 0.12);
+  movingTile.rotation.set((1 - tk) * 0.55, 0, (1 - tk) * 0.08);
+}
+
+function frameDraw(time) {
+  sx += (mx - sx) * 0.05; sy += (my - sy) * 0.05;
+  rig.rotation.y = 0.95 + sx * 0.22 + (reduce ? 0 : Math.sin(time * 0.15) * 0.04);
+  rig.rotation.x = sy * 0.05;
+  rig.position.set(-1.35, -0.25, 0.2);
+  camera.lookAt(-0.05, 1.5, -0.9);
+  pose(time);
+  renderer.render(scene, camera);
+  placeTags(W, Hh);
+}
+
+if (reduce) {
+  frameDraw(5.0); // statický snímek s usazenou deskou
+  addEventListener('resize', () => frameDraw(5.0));
+} else {
+  const clock = new THREE.Clock();
+  let visible = true;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(stage);
+  renderer.setAnimationLoop(() => { if (visible) frameDraw(clock.getElapsedTime() + 3.2); });
+}
+</script>
+</body>
+</html>

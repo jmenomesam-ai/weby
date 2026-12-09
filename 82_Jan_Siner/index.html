@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jan Siner – autoservis, pneuservis, klimatizace | Poličná</title>
+<meta name="description" content="Autoservis a pneuservis v Poličné. Diagnostika osobních vozů, plnění a servis klimatizací, prodej nových autodílů. Jan Siner, Poličná 423.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#27243b;--soft:#625e7a;--lav:#ece8ff;--lav2:#d9d1ff;--mint:#d6f4ea;--peach:#ffe4d8;--sky:#dcefff;--vio:#6a57e0;--vio2:#5443c4;--teal:#24a58f;--bg:#faf8ff}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+html{overflow-x:clip}
+body{font:500 17px/1.65 "Quicksand",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--vio);outline-offset:3px;border-radius:12px}
+h1,h2,h3{font-family:"Fredoka",sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.demo{position:relative;z-index:5;background:var(--ink);color:#fff;font-size:.8rem;text-align:center;padding:7px 14px}
+.blobs{position:absolute;left:0;right:0;top:0;height:760px;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;z-index:0;pointer-events:none}
+header.bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1240px;margin:16px auto 0;padding:10px 12px 10px 22px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 10px 30px -18px rgba(60,40,140,.35);width:calc(100% - 32px)}
+.logo{font:600 1.3rem "Fredoka",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,var(--vio),#8ad6ff,var(--teal),var(--vio))}
+.bar nav{display:flex;gap:4px;align-items:center}
+.bar nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600}
+.bar nav a:hover{background:var(--lav)}
+.bar nav a.call{background:var(--vio);color:#fff}
+.bar nav a.call:hover{background:var(--vio2)}
+/* úvod: scéna v kruhu */
+.hero{position:relative;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(18px,3vw,32px) clamp(60px,7vw,100px);display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,4vw,60px);align-items:center}
+.hero .t{position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 8px 24px -14px rgba(60,40,140,.4);font-weight:600;font-size:.92rem}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.8rem);margin:22px 0 20px}
+.hero h1 span{background:linear-gradient(90deg,var(--vio),#3fb6e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;color:var(--soft);max-width:28em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;font:600 1.02rem "Fredoka",sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-v{background:var(--vio);color:#fff;box-shadow:0 14px 30px -12px rgba(106,87,224,.7)}
+.btn-v:hover{transform:translateY(-2px);background:var(--vio2)}
+.btn-w{background:#fff;color:var(--ink);box-shadow:0 10px 26px -14px rgba(60,40,140,.45)}
+.btn-w:hover{transform:translateY(-2px)}
+.orb{position:relative;z-index:1;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.orb .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,var(--lav) 45%,#d7ecff 100%);box-shadow:inset 0 -30px 60px -20px rgba(106,87,224,.25),0 40px 80px -40px rgba(60,40,140,.5)}
+#scene{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+#scene canvas{display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity 1s}
+.has3d #scene canvas{opacity:1}
+.has3d .fallback{display:none}
+.fallback{position:absolute;inset:18%;width:64%;height:64%}
+.float{position:absolute;z-index:3;animation:bob 6s ease-in-out infinite}
+.f1{left:-4%;top:14%}.f2{right:-2%;top:46%;animation-delay:-2s}.f3{left:10%;bottom:4%;animation-delay:-4s}
+.f1 i{background:#3fb6e8}.f3 i{background:#ff9b7a}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* služby jako bubliny */
+.svc{position:relative;padding:clamp(60px,8vw,110px) clamp(18px,3vw,32px);max-width:1240px;margin:0 auto}
+.svc .head{text-align:center;max-width:640px;margin:0 auto}
+.svc h2,.ac h2,.contact h2{font-size:clamp(2.1rem,4vw,3.4rem)}
+.svc .head p{color:var(--soft);margin-top:12px}
+.bubbles{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:46px}
+.bub{border-radius:40px;padding:30px 34px;flex:1 1 260px;max-width:380px;position:relative;overflow:hidden}
+.bub h3{font-size:1.5rem}
+.bub p{color:var(--soft);margin-top:6px}
+.bub .ic{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center;margin-bottom:16px}
+.bub .ic svg{width:28px;height:28px}
+.b1{background:var(--lav)}.b2{background:var(--mint)}.b3{background:var(--sky)}.b4{background:var(--peach)}.b5{background:linear-gradient(135deg,var(--lav),var(--mint))}
+/* klimatizace */
+.ac{margin:0 clamp(12px,2vw,24px);border-radius:48px;background:linear-gradient(120deg,#dff1ff 0%,#ebe6ff 50%,#ffe9e0 100%);padding:clamp(50px,7vw,90px) clamp(22px,5vw,80px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.ac p{color:var(--soft);font-size:1.1rem;margin-top:16px;max-width:30em}
+.temps{display:flex;gap:16px;justify-content:center}
+.temp{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#fff;box-shadow:0 20px 40px -24px rgba(60,40,140,.5);font:600 1rem "Fredoka",sans-serif}
+.temp b{display:block;font-size:2.2rem;line-height:1}
+.temp.cold b{color:#3fb6e8}.temp.warm b{color:#ff8a65}
+/* kontakt */
+.contact{max-width:1240px;margin:0 auto;padding:clamp(70px,9vw,120px) clamp(18px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,50px)}
+.ccard{background:var(--ink);color:#fff;border-radius:40px;padding:clamp(28px,4vw,50px);position:relative;overflow:hidden}
+.ccard::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;bottom:-80px;background:radial-gradient(circle,#6a57e0,transparent 70%);opacity:.6}
+.phone{display:block;font:600 clamp(2.1rem,4.4vw,3.4rem)/1.1 "Fredoka",sans-serif;text-decoration:none;margin:18px 0 26px;color:#c9c0ff;white-space:nowrap}
+.phone:hover{color:#fff}
+.ccard p{margin:10px 0;position:relative;z-index:1}
+.ccard small{display:block;color:#a9a4c4;font-size:.82rem}
+.ccard a{text-underline-offset:4px}
+form{background:#fff;border-radius:40px;padding:clamp(28px,4vw,50px);display:grid;gap:14px;box-shadow:0 30px 60px -40px rgba(60,40,140,.5)}
+form h3{font-size:1.8rem}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+input,textarea{font:500 1rem "Quicksand",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--lav2);border-radius:20px;padding:12px 18px;min-height:52px}
+input:focus,textarea:focus{outline:none;border-color:var(--vio);box-shadow:0 0 0 4px rgba(106,87,224,.18)}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
+form small{color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:.88rem;padding:20px 16px 110px}
+.fab{position:fixed;z-index:50;right:16px;bottom:16px;display:none;align-items:center;min-height:58px;padding:0 26px;border-radius:999px;background:var(--vio);color:#fff;font:600 1.05rem "Fredoka",sans-serif;text-decoration:none;box-shadow:0 14px 30px -10px rgba(106,87,224,.8)}
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr}
+  .orb{max-width:440px}
+  .ac,.contact{grid-template-columns:1fr}
+  .bar nav a:not(.call){display:none}
+  .fab{display:inline-flex}
+}
+@media (max-width:480px){.temp{width:120px;height:120px}.temp b{font-size:1.8rem}.f1{left:0}.f2{right:0}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Jan Siner – návrh k nezávaznému posouzení</div>
+<div class="blobs" aria-hidden="true"><div class="blob" style="width:420px;height:420px;background:#d9d1ff;left:-120px;top:60px"></div>
+<div class="blob" style="width:380px;height:380px;background:#c9f0e4;right:-100px;top:240px"></div></div>
+<header class="bar">
+  <a class="logo" href="#"><i aria-hidden="true"></i>Jan Siner</a>
+  <nav aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#klima">Klimatizace</a><a href="#kontakt">Kontakt</a><a class="call" href="tel:+420603545735">Zavolat</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="t">
+    <span class="pill"><i></i>Autoservis a pneuservis · Poličná</span>
+    <h1>Auto v kondici, <span>klimatizace v&nbsp;pohodě</span></h1>
+    <p>Provozuji autoservis a pneuservis. Dělám diagnostiku osobních vozů, plním a servisuji klimatizace a prodávám nové autodíly.</p>
+    <div class="acts"><a class="btn btn-v" href="tel:+420603545735">Zavolat 603 545 735</a><a class="btn btn-w" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="orb" aria-hidden="true">
+    <div class="ring"></div>
+    <div id="scene"></div>
+    <svg class="fallback" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#2d2b38"/><circle cx="100" cy="100" r="58" fill="#d9dbe3"/><g fill="#b8bcc9"><path d="M100 46l8 40h-16z"/><path d="M100 46l8 40h-16z" transform="rotate(72 100 100)"/><path d="M100 46l8 40h-16z" transform="rotate(144 100 100)"/><path d="M100 46l8 40h-16z" transform="rotate(216 100 100)"/><path d="M100 46l8 40h-16z" transform="rotate(288 100 100)"/></g><circle cx="100" cy="100" r="14" fill="#6a57e0"/></svg>
+    <span class="pill float f1"><i></i>Klimatizace</span>
+    <span class="pill float f2"><i></i>Diagnostika</span>
+    <span class="pill float f3"><i></i>Pneuservis</span>
+  </div>
+</section>
+
+<section class="svc" id="sluzby">
+  <div class="head"><h2>Co pro vás udělám</h2><p>Všechno pro osobní auto na jednom místě v Poličné.</p></div>
+  <div class="bubbles">
+    <div class="bub b1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6a57e0" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Autoservis</h3><p>Opravy a servis osobních aut.</p></div>
+    <div class="bub b2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#24a58f" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>Pneuservis</h3><p>Pneumatiky a kola.</p></div>
+    <div class="bub b3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3fb6e8" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div><h3>Diagnostika</h3><p>Diagnostika osobních vozů.</p></div>
+    <div class="bub b4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a65" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11"/></svg></div><h3>Klimatizace</h3><p>Plnění i servis klimatizací.</p></div>
+    <div class="bub b5"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6a57e0" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></svg></div><h3>Nové autodíly</h3><p>Prodej nových dílů.</p></div>
+  </div>
+</section>
+
+<section class="ac" id="klima">
+  <div><h2>Klimatizace, která zase chladí</h2><p>Když z výdechů ventilace v létě fouká teplý vzduch, klimatizaci naplním a zkontroluji. Stačí zavolat a domluvit si termín.</p>
+  <div class="acts"><a class="btn btn-v" href="tel:+420603545735">Domluvit plnění klimatizace</a></div></div>
+  <div class="temps" aria-hidden="true"><div class="temp warm"><span><b>☀</b>venku</span></div><div class="temp cold"><span><b>❄</b>v autě</span></div></div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="ccard">
+    <h2>Kontakt</h2>
+    <a class="phone" href="tel:+420603545735">603 545 735</a>
+    <p><small>Telefon</small>+420 603 545 735</p>
+    <p><small>E-mail</small><a href="mailto:siner@tiscali.cz">siner@tiscali.cz</a></p>
+    <p><small>Adresa</small>Poličná 423, 757 01 · <a href="https://mapy.cz/zakladni?q=Poli%C4%8Dn%C3%A1%20423%2C%20757%2001" target="_blank" rel="noopener">Mapy.cz</a></p>
+  </div>
+  <form id="f">
+    <h3>Napište, co autu chybí</h3>
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+    <label>Auto a závada<textarea name="zprava" required placeholder="Např. Škoda Octavia, klimatizace nechladí…"></textarea></label>
+    <button class="btn btn-v" type="submit">Odeslat</button>
+    <small>Po odeslání se otevře váš e-mail s připravenou zprávou.</small>
+  </form>
+</section>
+</main>
+<footer>Jan Siner · autoservis a pneuservis · Poličná 423 · návrh webu k nezávaznému posouzení</footer>
+<a class="fab" href="tel:+420603545735">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:siner@tiscali.cz?subject='+encodeURIComponent('Dotaz z webu – autoservis')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+if(hasGL()){try{init();}catch(e){console.warn(e);}}
+function rr(r0,r1,w,rad,n){ // zaoblený obdélníkový průřez v (r,y)
+  const pts=[];const c=[[r1-rad,w/2-rad,0],[r0+rad,w/2-rad,Math.PI/2],[r0+rad,-w/2+rad,Math.PI],[r1-rad,-w/2+rad,Math.PI*1.5]];
+  c.forEach(([cx,cy,a0])=>{for(let i=0;i<=n;i++){const a=a0+i/n*Math.PI/2;pts.push(new THREE.Vector2(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad));}});
+  pts.push(pts[0].clone());return pts;
+}
+function init(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(r.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,0.1,60);cam.position.set(0,0.4,7.2);cam.lookAt(0,-0.05,0);
+  const L=new THREE.DirectionalLight(0xffffff,1.4);L.position.set(2,5,4);L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=10;Object.assign(L.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(L);
+  const fill=new THREE.DirectionalLight(0xb9a8ff,0.8);fill.position.set(-4,1,2);scene.add(fill);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.ShadowMaterial({opacity:0.14}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.3;sh.receiveShadow=true;scene.add(sh);
+
+  const wheel=new THREE.Group();scene.add(wheel);
+  const rubber=new THREE.MeshPhysicalMaterial({color:0x2b2a33,roughness:0.75,clearcoat:0.15});
+  const tire=new THREE.Mesh(new THREE.LatheGeometry(rr(0.66,1.08,0.62,0.18,10),96),rubber);tire.rotation.x=Math.PI/2;tire.castShadow=true;wheel.add(tire);
+  for(const z of [-0.12,0,0.12]){const g=new THREE.Mesh(new THREE.TorusGeometry(1.081,0.012,8,140),new THREE.MeshStandardMaterial({color:0x17161d,roughness:0.9}));g.position.z=z;wheel.add(g);}
+  const alu=new THREE.MeshPhysicalMaterial({color:0xdfe2ea,metalness:1,roughness:0.2,clearcoat:0.6});
+  const barrel=new THREE.Mesh(new THREE.LatheGeometry(rr(0.6,0.68,0.58,0.03,4),96),alu);barrel.rotation.x=Math.PI/2;wheel.add(barrel);
+  const dish=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,0.04,96,1,true),alu);dish.rotation.x=Math.PI/2;dish.position.z=0.18;wheel.add(dish);
+  const sp=new THREE.Shape();sp.moveTo(-0.07,0.14);sp.quadraticCurveTo(-0.05,0.4,-0.13,0.6);sp.lineTo(0.13,0.6);sp.quadraticCurveTo(0.05,0.4,0.07,0.14);sp.quadraticCurveTo(0,0.12,-0.07,0.14);
+  const spG=new THREE.ExtrudeGeometry(sp,{depth:0.06,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.025,bevelSegments:5,curveSegments:16});
+  for(let i=0;i<5;i++){const s=new THREE.Mesh(spG,alu);s.rotation.z=i/5*Math.PI*2;s.position.z=0.14;s.castShadow=true;wheel.add(s);}
+  const hub=new THREE.Mesh(new THREE.LatheGeometry([[0,0.1],[0.12,0.1],[0.17,0.06],[0.18,0],[0,0]].map(p=>new THREE.Vector2(p[0],p[1])),48),new THREE.MeshPhysicalMaterial({color:0x6a57e0,metalness:0.4,roughness:0.25,clearcoat:1}));hub.rotation.x=Math.PI/2;hub.position.z=0.2;wheel.add(hub);
+  wheel.position.set(-0.4,0.15,0);wheel.rotation.y=0.45;
+
+  // manometry klimatizace
+  function gauge(col){
+    const g=new THREE.Group();
+    const body=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[0.36,0],[0.4,0.03],[0.41,0.12],[0.38,0.16],[0,0.16]].map(p=>new THREE.Vector2(p[0],p[1])),64),new THREE.MeshPhysicalMaterial({color:col,roughness:0.3,clearcoat:1}));body.rotation.x=Math.PI/2;body.castShadow=true;g.add(body);
+    const face=new THREE.Mesh(new THREE.CircleGeometry(0.33,48),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.5}));face.position.z=0.161;g.add(face);
+    for(let i=0;i<9;i++){const a=-2.3+i/8*4.6;const t=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.05,0.005),new THREE.MeshBasicMaterial({color:0x27243b}));t.position.set(Math.sin(a)*0.27,Math.cos(a)*0.27,0.165);t.rotation.z=-a;g.add(t);}
+    const nd=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.25,0.01),new THREE.MeshBasicMaterial({color:col}));nd.geometry.translate(0,0.11,0);nd.position.z=0.17;g.add(nd);
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(0.035,16,12),new THREE.MeshStandardMaterial({color:0x27243b}));cap.position.z=0.17;g.add(cap);
+    const glass=new THREE.Mesh(new THREE.SphereGeometry(0.36,48,16,0,Math.PI*2,0,0.5),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:0.9,roughness:0.05,transparent:true,opacity:0.25}));glass.rotation.x=Math.PI/2;glass.position.z=0.06;g.add(glass);
+    g.userData.needle=nd;scene.add(g);return g;
+  }
+  const gb=gauge(0x3fa9e6),gr=gauge(0xff7f5c);
+  gb.position.set(0.85,-0.7,0.9);gr.position.set(1.45,-0.45,0.35);gb.rotation.y=-0.35;gr.rotation.y=-0.5;gb.scale.setScalar(0.85);gr.scale.setScalar(0.85);
+  const hose=(a,b,col)=>{const c=new THREE.CatmullRomCurve3([a,new THREE.Vector3((a.x+b.x)/2,-1.25,(a.z+b.z)/2+0.4),b]);const m=new THREE.Mesh(new THREE.TubeGeometry(c,40,0.035,12),new THREE.MeshPhysicalMaterial({color:col,roughness:0.35,clearcoat:0.8}));m.castShadow=true;scene.add(m);};
+  hose(new THREE.Vector3(0.85,-1.0,0.9),new THREE.Vector3(0.1,-0.75,0.5),0x3fa9e6);
+  hose(new THREE.Vector3(1.45,-0.75,0.35),new THREE.Vector3(0.2,-0.85,0.2),0xff7f5c);
+
+  // studený vzduch – měkké částice
+  const parts=[];const pm=new THREE.MeshPhysicalMaterial({color:0xbfe6ff,roughness:0.2,transmission:0.6,transparent:true,opacity:0.8});
+  for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.03+Math.random()*0.04,16,12),pm);m.userData={s:Math.random(),a:Math.random()*6.28,rr:1.3+Math.random()*0.6};scene.add(m);parts.push(m);}
+
+  let tx=0,ty=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?2:clock.getElapsedTime();mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    wheel.rotation.z=-t*0.35;wheel.rotation.y=0.45+mx*0.4;wheel.rotation.x=my*0.2;
+    wheel.position.y=0.15+Math.sin(t*0.8)*0.05;
+    gb.userData.needle.rotation.z=-0.6+Math.sin(t*0.9)*0.25;gr.userData.needle.rotation.z=0.9+Math.sin(t*0.7+1)*0.2;
+    parts.forEach(p=>{const u=(p.userData.s+t*0.05)%1;const a=p.userData.a+t*0.3;p.position.set(-0.55+Math.cos(a)*p.userData.rr,-0.9+u*2.6,Math.sin(a)*0.6+0.4);p.scale.setScalar(Math.sin(u*Math.PI));});
+    r.render(scene,cam);
+  }
+  if(reduce){frame();document.body.classList.add('has3d');return;}
+  r.setAnimationLoop(frame);requestAnimationFrame(()=>document.body.classList.add('has3d'));
+}
+</script>
+</body>
+</html>

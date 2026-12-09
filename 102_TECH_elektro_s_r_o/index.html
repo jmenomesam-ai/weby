@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TECH elektro, s.r.o. – silnoproud, slaboproud, chytré elektroinstalace | Kroměříž</title>
+<meta name="description" content="Komplexní řešení v oboru elektro: silnoproud, slaboproud, satelitní technika, automatizace a multimédia. Návrhy a realizace inteligentních elektroinstalací. Spáčilova 3640/31, Kroměříž.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2547;--ink2:#1b3a6b;--blue:#2f6fd6;--cyan:#55b4f0;--pale:#e6eff9;--pale2:#f4f8fc;--line:#b9cde6;--text:#203252;--soft:#56688a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.65 "Hanken Grotesk",system-ui,sans-serif;color:var(--text);background:var(--pale2);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:"Sora",sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.025em;color:var(--ink)}
+.demo{background:var(--ink);color:#cfe0f6;font-size:.8rem;text-align:center;padding:7px 14px}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(18px,4vw,56px);background:rgba(244,248,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.1rem "Sora",sans-serif;color:var(--ink)}
+.logo svg{width:28px;height:28px}
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font-weight:500;color:var(--soft)}
+.top nav a:hover{color:var(--blue)}
+.top nav a.call{background:var(--ink);color:#fff;border-radius:6px}
+.top nav a.call:hover{background:var(--blue)}
+/* vertikální příběh: lepkavá scéna vlevo */
+.story{display:grid;grid-template-columns:1.1fr 1fr;position:relative}
+.stick{position:sticky;top:61px;height:calc(100vh - 100px);max-height:860px;border-right:1px solid var(--line);background:radial-gradient(ellipse at 50% 45%,#fff 0%,var(--pale) 70%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity 1s}
+.has3d #scene canvas{opacity:1}
+.has3d .fallback{display:none}
+.fallback{position:absolute;inset:14%;width:72%;height:72%}
+.legend{position:absolute;left:24px;bottom:22px;right:24px;display:flex;gap:8px;flex-wrap:wrap;font-size:.8rem;font-weight:500}
+.legend span{padding:5px 12px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.7);color:var(--soft);transition:all .3s}
+.legend span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dim{position:absolute;left:24px;right:24px;top:22px;display:flex;align-items:center;gap:10px;font-size:.76rem;color:var(--soft);letter-spacing:.08em}
+.dim::before,.dim::after{content:"";flex:1;height:1px;background:var(--line)}
+.steps{padding:0 clamp(20px,4vw,64px)}
+.intro{min-height:min(calc(100vh - 100px),780px);display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.kicker{font:600 .78rem "Sora",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.intro h1{font-size:clamp(2.4rem,4.4vw,4rem);margin:18px 0 20px}
+.intro h1 span{color:var(--blue)}
+.intro p{font-size:1.12rem;color:var(--soft);max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:6px;font:600 1rem "Sora",sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn-i{background:var(--ink);color:#fff}
+.btn-i:hover{background:var(--blue);border-color:var(--blue)}
+.btn-o{background:transparent;color:var(--ink)}
+.btn-o:hover{background:#fff}
+.hint{margin-top:44px;font-size:.85rem;color:var(--soft);display:flex;align-items:center;gap:10px}
+.hint::before{content:"";width:34px;height:1px;background:var(--blue)}
+.step{min-height:min(72vh,600px);display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-top:1px solid var(--line);opacity:.55;transition:opacity .5s}
+.step.on{opacity:1}
+.step .n{font:300 .9rem "Sora",sans-serif;color:var(--blue);display:flex;align-items:center;gap:12px}
+.step .n::after{content:"";width:60px;height:1px;background:var(--blue)}
+.step h2{font-size:clamp(1.8rem,3vw,2.6rem);margin:14px 0 12px}
+.step p{color:var(--soft);max-width:28em;font-size:1.05rem}
+/* kontakt bez e-mailu */
+.contact{background:var(--ink);color:#d8e6f7;padding:clamp(70px,9vw,120px) clamp(18px,4vw,56px)}
+.contact .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.contact h2{color:#fff;font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.contact p{margin-top:14px;color:#a8bddb;max-width:28em}
+.bigcall{display:flex;flex-direction:column;gap:6px;padding:34px 36px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;transition:background .2s,transform .2s;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.bigcall:hover{background:#3b7fe8;transform:translateY(-3px)}
+.bigcall small{font:500 .85rem "Hanken Grotesk",sans-serif;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+.bigcall b{font:600 clamp(1.9rem,3.6vw,2.8rem) "Sora",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.addr{margin-top:22px;padding-top:18px;border-top:1px solid rgba(185,205,230,.25);font-size:1rem}
+.addr a{color:#fff;text-underline-offset:4px}
+footer{background:#0a1a33;color:#7d93b5;font-size:.85rem;padding:22px clamp(18px,4vw,56px) 100px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;z-index:50;right:16px;bottom:16px;display:none;align-items:center;min-height:56px;padding:0 26px;border-radius:8px;background:var(--blue);color:#fff;font:600 1rem "Sora",sans-serif;text-decoration:none;box-shadow:0 12px 26px -8px rgba(15,37,71,.6)}
+@media (max-width:900px){
+  .story{grid-template-columns:1fr}
+  .stick{position:sticky;top:61px;height:44vh;min-height:280px;max-height:420px;z-index:5;border-right:0;border-bottom:1px solid var(--line)}
+  .intro{min-height:0;padding:36px 0 30px}
+  .step{min-height:min(50vh,400px)}
+  .contact .in{grid-template-columns:1fr}
+  .top nav a:not(.call){display:none}
+  .legend{display:none}
+  .fab{display:inline-flex}
+}
+@media (max-width:420px){.bigcall{padding:26px 22px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: TECH elektro, s.r.o. – návrh k nezávaznému posouzení</div>
+<header class="top">
+  <a class="logo" href="#"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#0f2547"/><path d="M15.5 5 8 15.5h5.5L12 23l8-11h-5.5z" fill="#55b4f0"/></svg>TECH elektro</a>
+  <nav aria-label="Hlavní"><a href="#obory">Obory</a><a href="#kontakt">Kontakt</a><a class="call" href="tel:+420602880380">Zavolat</a></nav>
+</header>
+<main>
+<div class="story">
+  <div class="stick" aria-hidden="true">
+    <div id="scene"></div>
+    <svg class="fallback" viewBox="0 0 300 260"><path d="M30 200 150 250 270 200 150 150z" fill="#dce8f6"/><path d="M30 200V90l120-50v110zM150 40l120 50v110L150 150z" fill="#fff" stroke="#b9cde6"/><path d="M70 170V110h20v60M90 120h80l40 20" stroke="#2f6fd6" stroke-width="3" fill="none"/><circle cx="210" cy="140" r="8" fill="#55b4f0"/></svg>
+    <div class="dim">ELEKTROINSTALACE DOMU</div>
+    <div class="legend"><span data-k="0">Silnoproud</span><span data-k="1">Slaboproud</span><span data-k="2">Satelitní technika</span><span data-k="3">Automatizace</span><span data-k="4">Multimédia</span></div>
+  </div>
+  <div class="steps">
+    <section class="intro">
+      <div class="kicker">Kroměříž · elektro komplexně</div>
+      <h1>Elektroinstalace, která <span>přemýšlí</span> s&nbsp;vámi</h1>
+      <p>Poskytujeme komplexní řešení v oboru elektro – od silnoproudu a slaboproudu přes satelitní techniku až po automatizaci a multimédia. Navrhujeme a realizujeme inteligentní elektroinstalace.</p>
+      <div class="acts"><a class="btn btn-i" href="tel:+420602880380">Zavolat 602 880 380</a><a class="btn btn-o" href="#obory">Projít obory</a></div>
+      <div class="hint">Posouvejte dolů a sledujte model domu</div>
+    </section>
+    <div id="obory">
+      <section class="step" data-k="0"><div class="n">01</div><h2>Silnoproud</h2><p>Rozvody, zásuvky a světla – základ každé elektroinstalace v domě i v bytě.</p></section>
+      <section class="step" data-k="1"><div class="n">02</div><h2>Slaboproud</h2><p>Datové a signálové rozvody, které propojí techniku v celém domě.</p></section>
+      <section class="step" data-k="2"><div class="n">03</div><h2>Satelitní technika</h2><p>Satelitní příjem a jeho rozvod do místností.</p></section>
+      <section class="step" data-k="3"><div class="n">04</div><h2>Automatizace a chytrá elektroinstalace</h2><p>Návrhy a realizace systémů inteligentních elektroinstalací a automatizací.</p></section>
+      <section class="step" data-k="4"><div class="n">05</div><h2>Multimédia</h2><p>Technika pro obraz a zvuk zapojená tak, aby fungovala dohromady.</p></section>
+    </div>
+  </div>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="in">
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Kontakt</div>
+      <h2>Elektro od návrhu po realizaci. Začněte telefonátem.</h2>
+      <p>Popište nám, co plánujete, a domluvíme se na dalším postupu.</p>
+      <div class="addr">Spáčilova 3640/31, 767 01 Kroměříž<br><a href="https://mapy.cz/zakladni?q=Sp%C3%A1%C4%8Dilova%203640%2F31%2C%20767%2001%20Krom%C4%9B%C5%99%C3%AD%C5%BE" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></div>
+    </div>
+    <a class="bigcall" href="tel:+420602880380"><small>Zavolat</small><b>+420 602 880 380</b></a>
+  </div>
+</section>
+</main>
+<footer><span>TECH elektro, s.r.o. · Spáčilova 3640/31, Kroměříž</span><span>Návrh webu k nezávaznému posouzení</span></footer>
+<a class="fab" href="tel:+420602880380">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=-1;
+const steps=[...document.querySelectorAll('.step')];const chips=[...document.querySelectorAll('.legend span')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.toggle('on',s===e.target));active=+e.target.dataset.k;chips.forEach(c=>c.classList.toggle('on',+c.dataset.k===active));}});},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+if(hasGL()){try{init();}catch(e){console.warn(e);}}
+function init(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(r.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,0.1,60);
+  const L=new THREE.DirectionalLight(0xffffff,1.3);L.position.set(4,8,5);L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=8;Object.assign(L.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(L);
+  const H=new THREE.Group();scene.add(H);
+  const white=new THREE.MeshPhysicalMaterial({color:0xeef3fa,roughness:0.55,clearcoat:0.2});
+  const floorM=new THREE.MeshPhysicalMaterial({color:0xc4d7ef,roughness:0.4,clearcoat:0.5});
+  const ink=new THREE.MeshPhysicalMaterial({color:0x0f2547,roughness:0.35,clearcoat:0.6});
+  const add=(g,m,x,y,z,p=H)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o;};
+  add(new RoundedBoxGeometry(4.2,0.16,3.2,4,0.05),floorM,0,-0.08,0);
+  add(new RoundedBoxGeometry(4.2,1.7,0.1,3,0.03),white,0,0.85,-1.55);
+  add(new RoundedBoxGeometry(0.1,1.7,3.2,3,0.03),white,-2.05,0.85,0);
+  add(new RoundedBoxGeometry(0.08,1.7,1.4,3,0.03),white,0.4,0.85,-0.8);
+  // rozvaděč
+  const box=add(new RoundedBoxGeometry(0.5,0.72,0.12,3,0.04),ink,-1.2,1.0,-1.45);
+  for(let i=0;i<5;i++)add(new RoundedBoxGeometry(0.06,0.16,0.03,2,0.01),new THREE.MeshStandardMaterial({color:0x55b4f0,emissive:0x55b4f0,emissiveIntensity:0.6}),-1.36+i*0.08,1.12,-1.38);
+  const groups=[[],[],[],[],[]];const curves=[];
+  const glowMat=(c)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:0.35,roughness:0.4});
+  function cable(pts,k,col){const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'catmullrom',0.1);const m=glowMat(col);const t=new THREE.Mesh(new THREE.TubeGeometry(c,120,0.022,10),m);H.add(t);groups[k].push(m);curves.push({c,k,col});return t;}
+  // silnoproud – světla a zásuvky
+  cable([[-1.2,1.36,-1.47],[-1.2,1.62,-1.47],[1.2,1.62,-1.47],[1.2,1.62,-0.2]],0,0x2f6fd6);
+  cable([[-1.2,0.64,-1.47],[-1.2,0.25,-1.47],[-1.97,0.25,-1.2],[-1.97,0.25,0.9]],0,0x2f6fd6);
+  // slaboproud – data
+  cable([[-1.05,0.7,-1.47],[-0.6,0.4,-1.47],[0.3,0.4,-1.47],[0.36,0.4,-0.6]],1,0x55b4f0);
+  // satelit – koax ze střechy
+  cable([[1.55,1.85,-1.5],[1.55,1.3,-1.47],[1.55,0.75,-1.47],[1.1,0.62,-1.47]],2,0x7fd0ff);
+  // automatizace – čidla a panel
+  cable([[-1.2,1.36,-1.45],[-1.6,1.45,-1.45],[-1.97,1.4,-1.0],[-1.97,1.2,-0.2]],3,0x4f8cf0);
+  // multimédia – televize
+  cable([[0.3,0.4,-1.47],[0.9,0.4,-1.47],[1.1,0.62,-1.47]],4,0x9ad7ff);
+  // světlo
+  const lampM=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xcfe6ff,emissiveIntensity:0.4});groups[0].push(lampM);
+  add(new THREE.CylinderGeometry(0.008,0.008,0.4,6),ink,1.2,1.42,-0.2);
+  const shade=add(new THREE.LatheGeometry([[0,0.16],[0.06,0.15],[0.2,0.0],[0.19,-0.01],[0.05,0.13],[0,0.14]].map(p=>new THREE.Vector2(p[0],p[1])),48),ink,1.2,1.08,-0.2);
+  add(new THREE.SphereGeometry(0.07,24,16),lampM,1.2,1.08,-0.2);
+  // zásuvky
+  for(const z of [0.2,0.9]){add(new RoundedBoxGeometry(0.04,0.16,0.16,2,0.02),white,-1.98,0.25,z);}
+  // TV
+  const tvM=new THREE.MeshStandardMaterial({color:0x0b1b33,emissive:0x2f6fd6,emissiveIntensity:0.15,roughness:0.2});groups[4].push(tvM);
+  add(new RoundedBoxGeometry(1.0,0.58,0.05,3,0.02),tvM,1.4,0.85,-1.47);
+  // router
+  add(new RoundedBoxGeometry(0.3,0.06,0.18,2,0.02),ink,0.36,0.03,-0.5);
+  // chytrý panel a čidlo
+  const panM=new THREE.MeshStandardMaterial({color:0x0f2547,emissive:0x55b4f0,emissiveIntensity:0.2,roughness:0.3});groups[3].push(panM);
+  add(new RoundedBoxGeometry(0.04,0.28,0.2,2,0.02),panM,-1.98,1.0,-0.2);
+  const sens=add(new THREE.SphereGeometry(0.07,24,12,0,Math.PI*2,0,Math.PI/2),panM,-1.97,1.5,0.6);sens.rotation.z=Math.PI/2;
+  // satelitní parabola
+  const dishG=[];for(let i=0;i<=20;i++){const x=i/20*0.3;dishG.push(new THREE.Vector2(x,x*x*1.3));}
+  const dish=new THREE.Mesh(new THREE.LatheGeometry(dishG,64),new THREE.MeshPhysicalMaterial({color:0xeef3f9,roughness:0.35,clearcoat:0.8,side:THREE.DoubleSide}));
+  dish.castShadow=true;dish.position.set(1.55,2.08,-1.38);dish.rotation.set(1.2,0,-0.25);H.add(dish);
+  add(new THREE.CylinderGeometry(0.02,0.02,0.5,8),ink,1.55,1.85,-1.5);
+  const lnb=add(new THREE.CylinderGeometry(0.025,0.03,0.1,16),ink,1.55,2.2,-1.1);lnb.rotation.x=1.2;
+  // pulsy
+  const pulses=curves.map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(0.045,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));H.add(m);return {m,...o,off:Math.random()};});
+
+  let tx=0,ty=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const d=w/h<1?10.5/Math.max(0.75,w/h)*0.85:9;cam.position.set(5.2,4.6,d);cam.lookAt(0,0.7,0);cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?1:clock.getElapsedTime();mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    H.rotation.y=-0.55+Math.sin(t*0.15)*0.12+mx*0.35;
+    groups.forEach((g,k)=>{const on=active<0||active===k;g.forEach(m=>{const target=on?(active===k?1.6:0.5):0.08;m.emissiveIntensity+=(target-m.emissiveIntensity)*0.08;});});
+    pulses.forEach(p=>{const on=active<0||active===p.k;p.m.visible=on;const u=(p.off+t*0.25)%1;p.m.position.copy(p.c.getPoint(u));});
+    r.render(scene,cam);
+  }
+  if(reduce){active=-1;groups.forEach(g=>g.forEach(m=>m.emissiveIntensity=0.6));frame();document.body.classList.add('has3d');return;}
+  r.setAnimationLoop(frame);requestAnimationFrame(()=>document.body.classList.add('has3d'));
+}
+</script>
+</body>
+</html>

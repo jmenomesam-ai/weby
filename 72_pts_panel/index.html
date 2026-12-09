@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pts panel – zednické práce a rekonstrukce historických staveb | Věžky</title>
+<meta name="description" content="Zednické a obkladačské práce, výstavba nových domů, rekonstrukce domů a bytů i historických staveb – fasády, omítky, vyzdívky. Práce po celé ČR. pts panel, Věžky 95.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5ecdc;--cream2:#ecdfc8;--terra:#b9542f;--terra2:#9b4224;--olive:#5f6b3a;--olive2:#47512a;--ink:#2e2418;--soft:#6e604c}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.65 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02}
+.demo{background:var(--olive2);color:var(--cream);font-size:.82rem;text-align:center;padding:7px 14px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(18px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:1.5rem "DM Serif Display",serif}
+.brand svg{width:34px;height:40px}
+.nav nav{display:flex;gap:4px}
+.nav nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font-weight:500;border-radius:30px}
+.nav nav a:hover{background:var(--cream2)}
+/* úvod: scéna v oblouku */
+.hero{position:relative;display:grid;grid-template-columns:1fr minmax(320px,460px) 1fr;gap:clamp(20px,3vw,48px);align-items:end;padding:clamp(20px,3vw,40px) clamp(18px,4vw,56px) clamp(60px,7vw,90px)}
+.hero h1{grid-column:1/4;text-align:center;font-size:clamp(2.8rem,7vw,6.4rem);letter-spacing:-.01em;margin-bottom:clamp(-60px,-4vw,-20px);position:relative;z-index:2}
+.hero h1 em{color:var(--terra);font-style:italic}
+.arch{position:relative;aspect-ratio:46/60;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(180deg,#e9c9a4 0%,#f2dcc0 55%,#e8d6b6 100%);box-shadow:inset 0 0 0 10px var(--cream),inset 0 0 0 11px var(--terra)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity 1s}
+.has3d #scene canvas{opacity:1}
+.has3d .fallback{display:none}
+.fallback{position:absolute;left:10%;bottom:6%;width:80%}
+.side{padding-bottom:20px}
+.side p{font-size:1.15rem;color:var(--soft);max-width:20em}
+.side.r{justify-self:end;text-align:right}
+.side.r .btn{margin-top:12px}
+.lbl{font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:40px;font:700 1rem "Alegreya Sans",sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--terra);transition:background .2s,color .2s}
+.btn-t{background:var(--terra);color:#fff8ee}
+.btn-t:hover{background:var(--terra2);border-color:var(--terra2)}
+.btn-o{color:var(--terra2);background:transparent}
+.btn-o:hover{background:var(--terra);color:#fff}
+/* historické stavby */
+.hist{background:var(--olive);color:var(--cream);padding:clamp(70px,9vw,120px) clamp(18px,4vw,56px)}
+.hist .in{max-width:1180px;margin:0 auto}
+.hist h2{font-size:clamp(2.2rem,4.4vw,3.8rem);max-width:14ch}
+.hist .intro{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.hist .intro p{max-width:26em;color:#e6dcc3;font-size:1.1rem}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px);margin-top:50px}
+.trio figure{background:var(--olive2);border-radius:999px 999px 18px 18px;padding:40px 26px 28px;text-align:center}
+.trio svg{width:100%;max-width:200px;height:auto;margin:0 auto 14px;display:block}
+.trio h3{font-size:1.9rem}
+.trio p{color:#d9cfb5;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;justify-content:center}
+.chips span{border:1px solid rgba(245,236,220,.4);border-radius:30px;padding:8px 18px;font-weight:500}
+/* služby */
+.svc{padding:clamp(70px,9vw,120px) clamp(18px,4vw,56px)}
+.svc .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:4fr 7fr;gap:clamp(30px,5vw,80px)}
+.svc h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.svc h2 em{color:var(--terra);font-style:italic}
+.svc .stick{position:sticky;top:30px;align-self:start}
+.svc .stick p{color:var(--soft);margin-top:16px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.list div{background:#fbf5ea;border-radius:22px;padding:28px;border-bottom:4px solid var(--terra)}
+.list div:nth-child(2n){transform:translateY(34px)}
+.list h3{font-size:1.6rem;margin-bottom:6px}
+.list p{color:var(--soft)}
+/* kontakt */
+.contact{background:var(--terra);color:#fff8ee;padding:clamp(70px,9vw,120px) clamp(18px,4vw,56px);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:520px;border-radius:999px 999px 0 0;border:2px solid rgba(255,248,238,.25)}
+.contact .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);position:relative}
+.contact h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.phone{display:block;font:clamp(2.3rem,5vw,4rem)/1.1 "DM Serif Display",serif;text-decoration:none;margin:20px 0 24px}
+.phone:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.contact dl div{padding:12px 0;border-top:1px solid rgba(255,248,238,.3)}
+.contact dt{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.contact dd a{text-underline-offset:4px}
+form{background:var(--cream);color:var(--ink);border-radius:28px;padding:clamp(24px,3vw,40px);display:grid;gap:14px}
+form h3{font-size:2rem}
+label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+input,textarea{font:400 1rem "Alegreya Sans",sans-serif;background:#fffaf1;border:1.5px solid #dccbae;border-radius:14px;padding:12px 16px;min-height:50px;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(95,107,58,.25)}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
+form small{color:var(--soft)}
+footer{background:var(--olive2);color:#e6dcc3;padding:24px clamp(18px,4vw,56px) 100px;font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;z-index:50;right:16px;bottom:16px;display:none;align-items:center;min-height:56px;padding:0 24px;border-radius:40px;background:var(--olive2);color:var(--cream);font-weight:700;text-decoration:none;box-shadow:0 10px 26px -8px rgba(40,30,10,.55)}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .hero h1{grid-column:auto;margin-bottom:10px}
+  .arch{width:min(420px,100%);order:1}
+  .side{order:2;padding:0}.side.r{order:3;justify-self:center;text-align:center}
+  .side p{margin:0 auto}
+  .trio{gap:10px}
+  .trio figure{padding:26px 8px 16px}
+  .trio h3{font-size:1.2rem}
+  .svc .in,.contact .in{grid-template-columns:1fr}
+  .svc .stick{position:static}
+  .nav nav a:not(:last-child){display:none}
+  .fab{display:inline-flex}
+}
+@media (max-width:600px){.list{grid-template-columns:1fr}.list div:nth-child(2n){transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: pts panel – návrh k nezávaznému posouzení</div>
+<header class="nav">
+  <a class="brand" href="#"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M2 40V17a15 15 0 0 1 30 0v23" fill="none" stroke="#b9542f" stroke-width="3"/><path d="M11 40V22a6 6 0 0 1 12 0v18" fill="#5f6b3a"/></svg>pts panel</a>
+  <nav aria-label="Hlavní"><a href="#historie">Historické stavby</a><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Zdi, které mají <em>svůj příběh</em></h1>
+  <div class="side">
+    <div class="lbl">Věžky · práce po celé ČR</div>
+    <p>Zednické a obkladačské práce, nové domy, rekonstrukce domů a bytů i historických staveb – fasády, omítky a vyzdívky.</p>
+  </div>
+  <div class="arch" aria-hidden="true">
+    <div id="scene"></div>
+    <svg class="fallback" viewBox="0 0 300 260"><ellipse cx="150" cy="245" rx="140" ry="14" fill="#c7b48f"/><path d="M60 240V130h180v110z" fill="#f4ead6"/><path d="M50 132 150 50l100 82z" fill="#b9542f"/><rect x="128" y="20" width="44" height="60" rx="4" fill="#efe2c8"/><path d="M150 0a22 22 0 0 1 22 22h-44A22 22 0 0 1 150 0z" fill="#5f6b3a"/><path d="M132 240v-50a18 18 0 0 1 36 0v50z" fill="#5a4630"/></svg>
+  </div>
+  <div class="side r">
+    <a class="btn btn-t" href="tel:+420728187473">Zavolat 728 187 473</a><br>
+    <a class="btn btn-o" href="#kontakt">Poptat práci</a>
+  </div>
+</section>
+
+<section class="hist" id="historie">
+  <div class="in">
+    <div class="intro">
+      <h2>Rekonstrukce historických staveb</h2>
+      <p>Fasády, omítky a vyzdívky na stavbách, které si zaslouží šetrnou ruku. Zámky, kostely, kaple a další.</p>
+    </div>
+    <div class="trio">
+      <figure><svg viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#f5ecdc" stroke-width="2.5" stroke-linejoin="round"><path d="M20 130V60h40v70M140 130V60h40v70M60 130V80h80v50"/><path d="M14 60l26-26 26 26M134 60l26-26 26 26"/><path d="M90 130v-26a10 10 0 0 1 20 0v26"/><path d="M60 80h80"/></g></svg><h3>Zámky</h3></figure>
+      <figure><svg viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#f5ecdc" stroke-width="2.5" stroke-linejoin="round"><path d="M80 130V40h40v90M40 130V80h40M120 80h40v50"/><path d="M80 40l20-28 20 28M100 4v8"/><path d="M92 130v-22a8 8 0 0 1 16 0v22"/><circle cx="100" cy="62" r="8"/></g></svg><h3>Kostely</h3></figure>
+      <figure><svg viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#f5ecdc" stroke-width="2.5" stroke-linejoin="round"><path d="M60 130V70h80v60"/><path d="M54 70l46-36 46 36"/><path d="M100 34V14M92 22h16"/><path d="M88 130v-28a12 12 0 0 1 24 0v28"/></g></svg><h3>Kaple</h3></figure>
+    </div>
+    <div class="chips"><span>Fasády</span><span>Omítky</span><span>Vyzdívky</span></div>
+  </div>
+</section>
+
+<section class="svc" id="sluzby">
+  <div class="in">
+    <div class="stick"><div class="lbl">Služby</div><h2>Od základů <em>po fasádu</em></h2><p>Poskytujeme technické služby a pracujeme po celé České republice.</p></div>
+    <div class="list">
+      <div><h3>Zednické práce</h3><p>Zdění, omítky a vyzdívky.</p></div>
+      <div><h3>Obkladačské práce</h3><p>Obklady stěn i dlažby.</p></div>
+      <div><h3>Výstavba nových domů</h3><p>Nové rodinné domy.</p></div>
+      <div><h3>Rekonstrukce domů a bytů</h3><p>Celkové i dílčí opravy.</p></div>
+      <div><h3>Historické stavby</h3><p>Fasády, omítky a vyzdívky na zámcích, kostelech a kaplích.</p></div>
+      <div><h3>Po celé ČR</h3><p>Za prací dojedeme kamkoli v republice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="in">
+    <div>
+      <div class="lbl" style="color:#ffe7cc">Kontakt</div>
+      <h2>Řekněte nám, co stavíte nebo opravujete</h2>
+      <a class="phone" href="tel:+420728187473">+420 728 187 473</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:gazda7@seznam.cz">gazda7@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Věžky 95, 768 33 · <a href="https://mapy.cz/zakladni?q=V%C4%9B%C5%BEky%2095%2C%20768%2033" target="_blank" rel="noopener">Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f">
+      <h3>Poptávka</h3>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>O jakou stavbu jde<textarea name="zprava" required placeholder="Např. oprava fasády kaple, rekonstrukce bytu…"></textarea></label>
+      <button class="btn btn-t" type="submit">Odeslat poptávku</button>
+      <small>Po odeslání se otevře váš e-mail s připravenou zprávou.</small>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>pts panel · Věžky 95, 768 33</span><span>Návrh webu k nezávaznému posouzení</span></footer>
+<a class="fab" href="tel:+420728187473">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:gazda7@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+if(hasGL()){try{init();}catch(e){console.warn(e);}}
+function init(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(r.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r),0.04).texture;
+  scene.environmentIntensity=0.7;
+  const cam=new THREE.PerspectiveCamera(32,1,0.1,60);
+  const sun=new THREE.DirectionalLight(0xffe4c0,2.2);sun.position.set(4,6,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
+  const W=new THREE.Group();scene.add(W);
+  const plaster=new THREE.MeshStandardMaterial({color:0xf3e6cf,roughness:0.92});
+  const plaster2=new THREE.MeshStandardMaterial({color:0xe7d3ae,roughness:0.9});
+  const terra=new THREE.MeshStandardMaterial({color:0xb5532f,roughness:0.7});
+  const dark=new THREE.MeshStandardMaterial({color:0x4a3826,roughness:0.6});
+  const olive=new THREE.MeshPhysicalMaterial({color:0x5f6b3a,roughness:0.45,metalness:0.2,clearcoat:0.5});
+  const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;W.add(o);return o;};
+
+  // dlažba
+  const base=add(new THREE.CylinderGeometry(1.85,1.92,0.14,96),new THREE.MeshStandardMaterial({color:0xcf9a72,roughness:0.85}),0,-0.07,0);
+  // loď kaple
+  add(new RoundedBoxGeometry(1.6,1.5,2.2,5,0.05),plaster,0,0.75,0);
+  add(new RoundedBoxGeometry(1.74,0.16,2.34,4,0.05),plaster2,0,0.08,0);
+  add(new RoundedBoxGeometry(1.7,0.1,2.3,4,0.04),plaster2,0,1.5,0);
+  // štít s barokní křivkou
+  const gs=new THREE.Shape();gs.moveTo(-0.82,0);gs.lineTo(0.82,0);gs.lineTo(0.82,0.12);gs.quadraticCurveTo(0.5,0.18,0.42,0.42);gs.quadraticCurveTo(0.3,0.78,0,0.86);gs.quadraticCurveTo(-0.3,0.78,-0.42,0.42);gs.quadraticCurveTo(-0.5,0.18,-0.82,0.12);gs.lineTo(-0.82,0);
+  const ow=new THREE.Path();ow.absarc(0,0.38,0.13,0,Math.PI*2,true);gs.holes.push(ow);
+  const gable=add(new THREE.ExtrudeGeometry(gs,{depth:0.12,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.025,bevelSegments:4,curveSegments:32}),plaster,0,1.55,1.0);
+  add(new THREE.CircleGeometry(0.13,32),dark,0,1.93,1.07);
+  // střecha
+  const pitch=Math.atan2(0.72,0.85),len=Math.hypot(0.85,0.72)+0.1;
+  const roofG=new RoundedBoxGeometry(len,0.08,2.15,4,0.03);
+  const rl=add(roofG,terra,-0.42,1.92,-0.08);rl.rotation.z=pitch;
+  const rr=add(roofG,terra,0.42,1.92,-0.08);rr.rotation.z=-pitch;
+  // pilastry
+  for(const x of [-0.72,0.72]){add(new RoundedBoxGeometry(0.16,1.42,0.1,3,0.03),plaster2,x,0.75,1.12);}
+  // dveře s obloukem
+  const ds=new THREE.Shape();ds.moveTo(-0.22,0);ds.lineTo(0.22,0);ds.lineTo(0.22,0.5);ds.absarc(0,0.5,0.22,0,Math.PI,false);ds.lineTo(-0.22,0);
+  add(new THREE.ExtrudeGeometry(ds,{depth:0.03,bevelEnabled:true,bevelThickness:0.01,bevelSize:0.01,bevelSegments:2,curveSegments:24}),dark,0,0.16,1.1);
+  // boční okna
+  const ws=new THREE.Shape();ws.moveTo(-0.13,0);ws.lineTo(0.13,0);ws.lineTo(0.13,0.32);ws.absarc(0,0.32,0.13,0,Math.PI,false);ws.lineTo(-0.13,0);
+  const wg=new THREE.ExtrudeGeometry(ws,{depth:0.02,bevelEnabled:true,bevelThickness:0.01,bevelSize:0.008,bevelSegments:2,curveSegments:20});
+  for(const z of [-0.5,0.35]){for(const s of [-1,1]){const w=add(wg,dark,s*0.805,0.6,z);w.rotation.y=s*Math.PI/2;}}
+  // věžička s kopulí
+  add(new RoundedBoxGeometry(0.46,0.5,0.46,4,0.04),plaster,0,2.5,0.55);
+  const dome=[];for(let i=0;i<=24;i++){const t=i/24;const rad=0.27*Math.sin(Math.PI*Math.min(1,t*1.15))*(1-t*0.55)+0.02;dome.push(new THREE.Vector2(Math.max(0.005,rad),t*0.62));}
+  add(new THREE.LatheGeometry(dome,48),olive,0,2.75,0.55);
+  add(new THREE.CylinderGeometry(0.012,0.012,0.3,8),dark,0,3.5,0.55);
+  add(new THREE.BoxGeometry(0.14,0.012,0.012),dark,0,3.55,0.55);
+
+  // zednická lžíce
+  const trowel=new THREE.Group();scene.add(trowel);
+  const ts=new THREE.Shape();ts.moveTo(0,0);ts.quadraticCurveTo(0.28,0.05,0.26,0.3);ts.quadraticCurveTo(0.12,0.62,0,0.82);ts.quadraticCurveTo(-0.12,0.62,-0.26,0.3);ts.quadraticCurveTo(-0.28,0.05,0,0);
+  const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:0.01,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.008,bevelSegments:3,curveSegments:24}),new THREE.MeshPhysicalMaterial({color:0xc8cbcf,metalness:1,roughness:0.28}));blade.castShadow=true;blade.rotation.x=-Math.PI/2;trowel.add(blade);
+  const neck=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.01,0),new THREE.Vector3(0,0.12,0.06),new THREE.Vector3(0,0.18,0.18)]),20,0.015,10),blade.material);trowel.add(neck);
+  const hp=[];for(let i=0;i<=16;i++){const t=i/16;hp.push(new THREE.Vector2(0.035+Math.sin(t*Math.PI)*0.018,t*0.34));}
+  const handle=new THREE.Mesh(new THREE.LatheGeometry(hp,24),new THREE.MeshStandardMaterial({color:0x8a5a33,roughness:0.55}));handle.castShadow=true;handle.position.set(0,0.18,0.18);handle.rotation.x=Math.PI/2;trowel.add(handle);
+  trowel.scale.setScalar(1.25);
+
+  let tx=0,ty=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,3.2,9.4);cam.lookAt(0,1.45,0);cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?1.5:clock.getElapsedTime();mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    W.rotation.y=0.55+Math.sin(t*0.18)*0.45+mx*0.5;
+    const a=t*0.5;
+    trowel.position.set(Math.cos(a)*1.9+0.3,1.2+Math.sin(t*0.9)*0.25,Math.sin(a)*0.5+1.9);
+    trowel.rotation.set(-0.9+Math.sin(t*0.7)*0.15,a*0.3+0.6,0.5);
+    cam.position.y=3.2-my*0.5;cam.lookAt(0,1.45,0);
+    r.render(scene,cam);
+  }
+  if(reduce){frame();document.body.classList.add('has3d');return;}
+  r.setAnimationLoop(frame);requestAnimationFrame(()=>document.body.classList.add('has3d'));
+}
+</script>
+</body>
+</html>
