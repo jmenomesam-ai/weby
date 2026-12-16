@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiří Výchopeň – zemní práce | Bratřejov</title>
+<meta name="description" content="Jiří Výchopeň – zemní a výkopové práce, terénní úpravy a výkopy základů. Bratřejov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --moss:#2f4a2c; --leaf:#5f8a45; --sage:#a9c18e; --mint:#e6eedc; --cream:#f7f5ec; --soil:#7a5a3c; --clay:#c98d5a;
+  --ink:#1e2a1c; --mute:#55634f;
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'Nunito Sans',system-ui,sans-serif;
+  --pad:clamp(18px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+.strip{background:var(--moss);color:#dfe8d4;font-size:13px;text-align:center;padding:8px var(--pad);line-height:1.45}
+.strip b{color:#fff}
+header{position:absolute;left:0;right:0;top:37px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px var(--pad)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{flex:none}
+.logo b{font:800 19px/1.1 var(--head);letter-spacing:-.01em;white-space:nowrap}
+.logo small{display:block;font:600 12.5px var(--body);color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border-radius:999px;padding:0 18px;min-height:46px;text-decoration:none;font:700 15.5px var(--head);white-space:nowrap;box-shadow:0 4px 18px rgba(47,74,44,.12)}
+.pill:hover{background:#fff}
+
+.hero{position:relative;min-height:min(92vh,860px);background:
+  radial-gradient(60% 55% at 70% 38%,#f5f8ee 0%,rgba(245,248,238,0) 70%),
+  linear-gradient(180deg,#dfe9d2 0%,#cfdfbe 55%,#e9efdd 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;display:grid;place-items:center end;padding-right:6vw}
+.fallback svg{width:min(56vw,640px);height:auto}
+.hero-card{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,64px);z-index:5;max-width:540px;background:rgba(250,249,243,.9);backdrop-filter:blur(10px);border-radius:34px 34px 34px 8px;padding:clamp(26px,3.4vw,44px);box-shadow:0 30px 60px -30px rgba(30,50,25,.45)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--moss);border-radius:999px;padding:6px 14px;font:700 13px var(--body)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--leaf)}
+h1{font:800 clamp(36px,4.6vw,62px)/1.02 var(--head);letter-spacing:-.03em;margin:18px 0 16px;color:var(--moss)}
+h1 span{color:var(--soil)}
+.hero-card p{color:var(--mute);font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px var(--head);text-decoration:none;border:0;cursor:pointer;transition:transform .2s, background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-moss{background:var(--moss);color:#fff}
+.btn-moss:hover{background:#233a21}
+.btn-soft{background:var(--mint);color:var(--moss)}
+
+/* hlavní zaměření */
+.focus{position:relative;padding:clamp(70px,10vw,130px) var(--pad);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.blob{aspect-ratio:1/0.86;border-radius:58% 42% 52% 48% / 46% 56% 44% 54%;background:linear-gradient(150deg,#c7d9b1,#8fb171);position:relative;display:grid;place-items:center;overflow:hidden}
+.blob svg{width:78%;height:auto}
+.eyebrow{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
+h2{font:800 clamp(30px,3.6vw,50px)/1.08 var(--head);letter-spacing:-.025em;color:var(--moss);margin:12px 0 18px}
+.focus p{color:var(--mute);font-size:18px;max-width:32em}
+.quote{margin-top:26px;padding:20px 24px;border-radius:22px;background:#fff;border-left:5px solid var(--clay);font:600 18px/1.5 var(--head);color:var(--ink)}
+
+/* služby – organické vlny */
+.services{background:var(--moss);color:#eef3e6;padding:clamp(70px,9vw,120px) var(--pad);position:relative;border-radius:56px;margin:0 clamp(8px,1.6vw,24px)}
+.services h2{color:#fff}
+.services .eyebrow{color:var(--sage)}
+.svc-list{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:30px 28px 34px;transition:background .25s}
+.svc:hover{background:rgba(255,255,255,.1)}
+.svc .ico{width:62px;height:62px;border-radius:22px 22px 22px 6px;background:var(--sage);display:grid;place-items:center;margin-bottom:26px}
+.svc h3{font:700 23px/1.2 var(--head);color:#fff;margin-bottom:10px}
+.svc p{color:#c3d1b6;font-size:16px}
+.svc.main{background:#f2efe2;color:var(--ink);border-color:transparent}
+.svc.main h3{color:var(--moss)}
+.svc.main p{color:var(--mute)}
+.svc.main .ico{background:var(--clay)}
+
+/* kontakt */
+.contact{padding:clamp(70px,9vw,120px) var(--pad);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,70px)}
+.c-info{background:var(--mint);border-radius:36px;padding:clamp(28px,3.6vw,46px)}
+.bigtel{display:inline-block;margin:14px 0 22px;font:800 clamp(30px,4.2vw,52px)/1 var(--head);letter-spacing:-.03em;color:var(--moss);text-decoration:none;white-space:nowrap}
+.bigtel:hover{color:var(--soil)}
+.c-info ul{list-style:none;display:grid;gap:16px}
+.c-info li{display:flex;gap:14px;align-items:flex-start}
+.c-info li svg{flex:none;margin-top:3px}
+.c-info a.link{font-weight:700;color:var(--moss);text-underline-offset:3px;display:inline-flex;min-height:44px;align-items:center;word-break:break-word}
+form{background:#fff;border-radius:36px;padding:clamp(28px,3.6vw,46px);box-shadow:0 30px 60px -40px rgba(30,50,25,.4)}
+form h2{font-size:clamp(26px,2.8vw,36px);margin-top:0}
+label{display:block;font:700 14px var(--body);color:var(--moss);margin:16px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #d6dccb;background:#fbfbf7;border-radius:16px;padding:13px 16px;min-height:50px;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:1px;border-color:var(--leaf)}
+form .btn{margin-top:22px;width:100%}
+form small{display:block;margin-top:12px;color:var(--mute);font-size:13.5px}
+footer{padding:28px var(--pad) 100px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #e0e4d4}
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--clay);color:#fff;font:700 16px var(--head);text-decoration:none;min-height:56px;padding:0 24px;border-radius:999px;align-items:center;gap:10px;box-shadow:0 12px 28px rgba(60,40,20,.3)}
+
+@media (max-width:900px){
+  .hero{min-height:auto;padding-top:96px}
+  #scene,.fallback{position:relative;height:400px;inset:auto}
+  .fallback{place-items:center;padding:0}
+  .fallback svg{width:86%}
+  .hero-card{position:relative;left:auto;bottom:auto;margin:-70px var(--pad) 40px;max-width:none}
+  .focus{grid-template-columns:1fr}
+  .svc-list{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .logo small{display:none}
+  .logo b{font-size:16px}
+  .logo svg{width:34px;height:34px}
+  .pill{font-size:14px;padding:0 12px}
+  .pill svg{display:none}
+  #scene,.fallback{height:340px}
+  .hero-card{border-radius:28px 28px 28px 8px}
+  .fab{display:inline-flex}
+}
+@media (max-width:380px){.logo b{font-size:15px}.pill{font-size:13px;padding:0 10px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>Jiří Výchopeň – zemní práce</b> – návrh k nezávaznému posouzení</div>
+
+<header>
+  <a class="logo" href="#top" aria-label="Jiří Výchopeň – zemní práce, úvod">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26c6-10 12-14 16-14s10 4 16 14v6H4z" fill="#5f8a45"/><path d="M4 30h32v6H4z" fill="#7a5a3c"/><circle cx="29" cy="10" r="4" fill="#c98d5a"/></svg>
+    <span><b>Jiří Výchopeň</b><small>zemní práce · Bratřejov</small></span>
+  </a>
+  <a class="pill" href="tel:+420602715290"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2f4a2c" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>602 715 290</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Úvod">
+    <div id="scene" aria-hidden="true"></div>
+    <div class="fallback" id="fallback">
+      <svg viewBox="0 0 600 420" role="img" aria-label="Ilustrace pozemku s vykopanými základy domu">
+        <ellipse cx="300" cy="250" rx="270" ry="130" fill="#7a5a3c"/>
+        <ellipse cx="300" cy="225" rx="270" ry="130" fill="#7fa65e"/>
+        <path d="M190 200 l120 -50 l120 50 l-120 50z" fill="none" stroke="#4a3626" stroke-width="22" stroke-linejoin="round"/>
+        <path d="M250 200 l60 -25 l60 25" fill="none" stroke="#4a3626" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="140" cy="230" rx="50" ry="26" fill="#8a6644"/>
+        <circle cx="470" cy="160" r="30" fill="#4e7a3a"/><circle cx="500" cy="190" r="22" fill="#5f8a45"/>
+      </svg>
+    </div>
+    <div class="hero-card">
+      <span class="tag"><i></i>Zemní práce · Bratřejov</span>
+      <h1>Pevné základy začínají <span>dobrým výkopem.</span></h1>
+      <p>Provádím zemní a výkopové práce a terénní úpravy. Zaměřuji se na výkopy základů.</p>
+      <div class="row">
+        <a class="btn btn-moss" href="tel:+420602715290">Zavolat 602 715 290</a>
+        <a class="btn btn-soft" href="#poptavka">Napsat poptávku</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="focus" id="zakladni">
+    <div class="blob" aria-hidden="true">
+      <svg viewBox="0 0 300 240">
+        <path d="M30 190h240" stroke="#2f4a2c" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        <path d="M60 150h180v40H60z" fill="#7a5a3c" opacity=".85"/>
+        <path d="M60 150h180" stroke="#f7f5ec" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <path d="M70 150V60h160v90" fill="none" stroke="#f7f5ec" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 8"/>
+        <path d="M60 60 150 20l90 40" fill="none" stroke="#f7f5ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Hlavní zaměření</div>
+      <h2>Výkopy základů pro váš dům</h2>
+      <p>Každá stavba stojí na základech a ty začínají výkopem. Právě na výkopy základů se Jiří Výchopeň zaměřuje. Zavolejte a domluvte se, co je na vašem pozemku potřeba.</p>
+      <div class="quote">„Zaměřuji se na výkopy základů.“</div>
+    </div>
+  </section>
+
+  <section class="services" id="sluzby">
+    <div class="eyebrow">Co dělám</div>
+    <h2>Zemní práce od výkopu po úpravu terénu</h2>
+    <div class="svc-list">
+      <article class="svc main">
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 22h22M6 22V12h18v10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12l9-6 9 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Výkopy základů</h3>
+        <p>Hlavní zaměření. Výkop, na kterém se pak staví základy domu.</p>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 10c4 0 4 12 11 12s7-12 11-12" fill="none" stroke="#2f4a2c" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+        <h3>Zemní a výkopové práce</h3>
+        <p>Výkopy a další práce se zeminou podle toho, co stavba nebo pozemek potřebuje.</p>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 21c5-6 9-8 12-8s7 2 12 8" fill="none" stroke="#2f4a2c" stroke-width="2.6" stroke-linecap="round"/><path d="M3 25h24" stroke="#2f4a2c" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+        <h3>Terénní úpravy</h3>
+        <p>Úpravy terénu na pozemku, aby odpovídal tomu, jak ho chcete využívat.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="poptavka">
+    <div class="c-info">
+      <div class="eyebrow">Kontakt</div>
+      <h2>Domluvme se</h2>
+      <a class="bigtel" href="tel:+420602715290">602 715 290</a>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5f8a45" d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5zm2 .8v.3l8 5.3 8-5.3v-.3z"/></svg>
+          <a class="link" href="mailto:jirivychopen@seznam.cz">jirivychopen@seznam.cz</a></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5f8a45" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>Bratřejov 65, 763 12<br><a class="link" href="https://mapy.cz/zakladni?q=Brat%C5%99ejov%2065%2C%20763%2012" target="_blank" rel="noopener">Ukázat na Mapy.cz →</a></span></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <h2>Napište poptávku</h2>
+      <label for="f-name">Jméno</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-tel">Telefon</label>
+      <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+      <label for="f-msg">Co potřebujete vykopat nebo upravit?</label>
+      <textarea id="f-msg" name="msg" required></textarea>
+      <button class="btn btn-moss" type="submit">Odeslat e-mailem</button>
+      <small>Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</small>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>© Jiří Výchopeň – zemní práce</span>
+  <span>Bratřejov 65, 763 12</span>
+</footer>
+<a class="fab" href="tel:+420602715290" aria-label="Zavolat Jiřímu Výchopňovi">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+  Zavolat
+</a>
+
+<script>
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const body = `Dobrý den,\n\n${f.msg.value}\n\nJméno: ${f.name.value}\nTelefon: ${f.tel.value}`;
+  location.href = 'mailto:jirivychopen@seznam.cz?subject=' + encodeURIComponent('Poptávka zemních prací') + '&body=' + encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('scene');
+const fallback = document.getElementById('fallback');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+
+if (glOK()) {
+  const mobile = matchMedia('(max-width:900px)').matches;
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.4);
+  sun.position.set(-6, 10, 5); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera, {left:-8,right:8,top:8,bottom:-8});
+  sun.shadow.radius = 5; sun.shadow.bias = -0.0004;
+  scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xeef6e4, 0x6b5238, 0.5));
+
+  const land = new THREE.Group(); scene.add(land);
+  const M = (c,r=0.9,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const grass = M(0x7da55a, 0.95), topsoil = M(0x6c4f35, 0.97), soil = M(0x8d6a48, 0.95), trenchFloor = M(0x5a412c, 1);
+
+  // organický obrys ostrůvku pozemku
+  const blob = (r, n=72) => {
+    const s = new THREE.Shape();
+    for (let i=0;i<=n;i++){
+      const a = i/n*Math.PI*2;
+      const rr = r*(1 + 0.07*Math.sin(a*3+0.6) + 0.04*Math.sin(a*5+1.3));
+      const x = Math.cos(a)*rr*1.15, y = Math.sin(a)*rr*0.95;
+      i ? s.lineTo(x,y) : s.moveTo(x,y);
+    }
+    return s;
+  };
+  const toXZ = g => { g.rotateX(-Math.PI/2); return g; };
+  const R = 4.2;
+  // tělo zeminy
+  const bodyG = toXZ(new THREE.ExtrudeGeometry(blob(R), {depth:1.3, bevelEnabled:true, bevelThickness:0.12, bevelSize:0.12, bevelSegments:5, curveSegments:48}));
+  const body = new THREE.Mesh(bodyG, [trenchFloor, soil]);
+  body.position.y = -1.3; body.receiveShadow = true; body.castShadow = true; land.add(body);
+
+  // rýha základů – obdélník s vnitřní příčkou; vrchní vrstva má otvory
+  const ox = 1.7, oz = 1.25, tw = 0.32; // poloviční rozměry vnějšího obrysu, šířka rýhy
+  const top = blob(R);
+  const hole = new THREE.Path();
+  hole.moveTo(-ox, -oz); hole.lineTo(ox, -oz); hole.lineTo(ox, oz); hole.lineTo(-ox, oz); hole.closePath();
+  top.holes.push(hole);
+  const topG = toXZ(new THREE.ExtrudeGeometry(top, {depth:0.5, bevelEnabled:true, bevelThickness:0.06, bevelSize:0.06, bevelSegments:4, curveSegments:48}));
+  const topMesh = new THREE.Mesh(topG, [grass, topsoil]);
+  topMesh.position.y = 0.06; topMesh.receiveShadow = true; topMesh.castShadow = true; land.add(topMesh);
+
+  // vnitřní "ostrovy" uvnitř obrysu (dvě místnosti oddělené rýhou příčky)
+  const pad = (x0,z0,x1,z1) => {
+    const s = new THREE.Shape();
+    s.moveTo(x0,-z0); s.lineTo(x1,-z0); s.lineTo(x1,-z1); s.lineTo(x0,-z1); s.closePath();
+    const g = toXZ(new THREE.ExtrudeGeometry(s, {depth:0.44, bevelEnabled:true, bevelThickness:0.06, bevelSize:0.05, bevelSegments:4}));
+    const m = new THREE.Mesh(g, [M(0x9a7a55,0.97), topsoil]);
+    m.position.y = 0.06; m.castShadow = m.receiveShadow = true; land.add(m);
+  };
+  const ix = ox - tw, iz = oz - tw, wall = 0.25;
+  pad(-ix, -iz, wall - tw/2 - 0.0, iz);
+  pad(wall + tw/2, -iz, ix, iz);
+
+  // hromada vykopané zeminy
+  const hp = [];
+  for (let i=0;i<=18;i++){ const t=i/18; hp.push(new THREE.Vector2(Math.sin(t*Math.PI/2)*1, Math.pow(Math.cos(t*Math.PI/2),1.4)*0.75)); }
+  hp.reverse();
+  const heap = new THREE.Mesh(new THREE.LatheGeometry(hp, 56), M(0x7e5c3d, 1));
+  heap.scale.set(1.2,1,0.85); heap.position.set(-3.1, 0.55, 1.4);
+  heap.castShadow = heap.receiveShadow = true; land.add(heap);
+
+  // vytyčení: kolíky a šňůra
+  const pegM = M(0xf0e8d6, 0.6), cordM = new THREE.MeshStandardMaterial({color:0xd8572a, roughness:0.5});
+  const pegs = [[-ox-0.45,-oz-0.45],[ox+0.45,-oz-0.45],[ox+0.45,oz+0.45],[-ox-0.45,oz+0.45]];
+  pegs.forEach(([x,z])=>{
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.03,0.6,12), pegM);
+    p.position.set(x,0.85,z); p.castShadow = true; land.add(p);
+  });
+  for (let i=0;i<4;i++){
+    const a = new THREE.Vector3(pegs[i][0],1.05,pegs[i][1]), b = new THREE.Vector3(pegs[(i+1)%4][0],1.05,pegs[(i+1)%4][1]);
+    const len = a.distanceTo(b);
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,len,6), cordM);
+    c.position.copy(a).lerp(b,0.5); c.lookAt(b); c.rotateX(Math.PI/2); land.add(c);
+  }
+
+  // stromy a kopečky (Bratřejov – kopce)
+  const treeM = [M(0x4e7a3a,0.85), M(0x3f6a31,0.85), M(0x6a9a4a,0.85)];
+  const trunkM = M(0x6b4a30, 0.9);
+  const tree = (x,z,s,k) => {
+    const g = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.09,0.6,12), trunkM); trunk.position.y = 0.3; g.add(trunk);
+    const pts=[]; for(let i=0;i<=20;i++){const t=i/20; pts.push(new THREE.Vector2(Math.sin(t*Math.PI)*0.55*(1-t*0.35), t*1.6));}
+    const crown = new THREE.Mesh(new THREE.LatheGeometry(pts, 32), treeM[k%3]); crown.position.y = 0.45; g.add(crown);
+    g.traverse(o=>{o.castShadow=true;o.receiveShadow=true;});
+    g.position.set(x,0.56,z); g.scale.setScalar(s); land.add(g);
+  };
+  tree(3.4,-1.6,1.1,0); tree(3.9,-0.6,0.8,1); tree(2.9,-2.7,0.9,2); tree(-3.6,-1.8,0.95,1); tree(-2.6,-2.9,0.75,0);
+  const hill = (x,z,sx,sy,sz) => {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(1,48,24,0,Math.PI*2,0,Math.PI/2), grass);
+    h.scale.set(sx,sy,sz); h.position.set(x,0.5,z); h.receiveShadow = h.castShadow = true; land.add(h);
+  };
+  hill(3.2,1.9,1.1,0.35,0.9); hill(-1.2,-3.1,1.3,0.3,0.6);
+
+  // měkký stín pod ostrovem
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(7,64), new THREE.ShadowMaterial({opacity:0.12}));
+  sh.rotation.x = -Math.PI/2; sh.position.y = -1.48; sh.receiveShadow = true; scene.add(sh);
+
+  land.rotation.y = 0.55;
+
+  const mouse={x:0,y:0}, sm={x:0,y:0};
+  addEventListener('pointermove', e=>{mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5;},{passive:true});
+  function resize(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w,h,false); camera.aspect = w/h;
+    if (w > 900) { camera.fov = 30; camera.setViewOffset(w, h, -w*0.17, 0, w, h); }
+    else { camera.fov = 30; camera.clearViewOffset(); }
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  const clock = new THREE.Clock();
+  function frame(){
+    const t = reduce ? 0 : clock.getElapsedTime();
+    sm.x += (mouse.x-sm.x)*0.04; sm.y += (mouse.y-sm.y)*0.04;
+    land.rotation.y = 0.55 + Math.sin(t*0.12)*0.18 + sm.x*0.3;
+    land.position.y = Math.sin(t*0.6)*0.06;
+    camera.position.set(0, 10.6 - sm.y*1.2, 16.5);
+    camera.lookAt(0, -0.2, 0);
+    renderer.render(scene, camera);
+  }
+  frame();
+  fallback.style.display = 'none';
+  if (!reduce) renderer.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

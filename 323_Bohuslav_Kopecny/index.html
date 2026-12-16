@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohuslav Kopečný – autoservis, karosárna a pneuservis, Napajedla</title>
+<meta name="description" content="Mechanické a karosářské práce, pneuservis, prodej náhradních dílů a pneumatik, příprava a zajištění STK. Pod Kalvárií 363, Napajedla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2a4a; --ink2:#18406b; --blue:#2f6fb3; --sky:#dcebf8; --sky2:#eef5fc; --line:#b9d3ec; --white:#fff; --mute:#4d6684;
+  --hf:'Sora',system-ui,sans-serif; --bf:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--bf);background:var(--sky2);color:var(--ink);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.strip{background:var(--ink);color:#cfe0f3;font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.4}
+.strip b{color:#fff;font-weight:600}
+
+/* hlavička přes scénu */
+header{position:absolute;left:0;right:0;z-index:5}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px}
+.brand .ring{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+.brand .ring i{width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.brand strong{font-family:var(--hf);font-weight:700;font-size:18px;letter-spacing:-.01em;display:block;line-height:1.15}
+.brand small{display:block;font-size:13px;color:var(--mute)}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.hphone{font-family:var(--hf);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.6)}
+.hphone:hover{background:var(--ink);color:#fff}
+
+/* úvod: scéna přes celou šířku + plovoucí karta */
+.hero{position:relative;min-height:720px;background:
+  linear-gradient(180deg,#f3f8fd 0%,#dcebf8 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(47,111,179,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,179,.09) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 70% at 65% 50%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 65% 50%,#000 20%,transparent 75%)}
+.scenebox{position:absolute;inset:0}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:flex-end;padding-right:6%}
+.fallback svg{width:min(520px,48vw);height:auto}
+.hero.nogl .fallback{display:flex}
+.card{position:absolute;z-index:3;left:max(32px,calc((100vw - 1200px)/2 + 32px));top:170px;width:min(500px,calc(100% - 64px));background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:38px 38px 30px;box-shadow:0 30px 60px -30px rgba(15,42,74,.35)}
+.kicker{font-size:14px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1.5px;background:var(--blue)}
+h1{font-family:var(--hf);font-weight:700;font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 18px}
+h1 span{color:var(--blue)}
+.lead{color:var(--mute);font-size:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;font-family:var(--bf);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-blue{background:var(--ink);color:#fff}
+.btn-blue:hover{background:var(--blue)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--sky)}
+.rate{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.rate b{color:var(--blue);letter-spacing:2px;font-weight:400}
+.dim{position:absolute;z-index:2;right:6%;bottom:42px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px;pointer-events:none}
+.dim::before{content:"";width:60px;height:1px;background:var(--mute)}
+
+/* služby – vodorovný pás */
+section{padding:100px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sec-h h2{font-family:var(--hf);font-weight:700;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;max-width:16ch}
+.sec-h p{color:var(--mute);max-width:44ch}
+.services{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lanes{display:grid;grid-template-columns:repeat(5,1fr);border-top:1.5px solid var(--ink)}
+.lane{padding:26px 22px 30px;border-right:1px solid var(--line);position:relative;transition:background .25s}
+.lane:last-child{border-right:0}
+.lane:hover{background:var(--sky2)}
+.lane svg{width:44px;height:44px;margin:6px 0 22px;display:block}
+.lane .num{font-size:13px;color:var(--blue);font-weight:600}
+.lane h3{font-family:var(--hf);font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em;margin-top:4px}
+.quote{margin-top:46px;font-size:15px;color:var(--mute)}
+
+/* STK pás */
+.stk{background:var(--ink);color:#e6eff9;position:relative;overflow:hidden}
+.stk .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.stk h2{font-family:var(--hf);font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;line-height:1.1;color:#fff}
+.stk p{color:#a9c3e0;margin-top:18px;max-width:46ch}
+.gauge{width:100%;max-width:440px;justify-self:end}
+
+/* kontakt */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.bigtel{display:inline-block;font-family:var(--hf);font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-.03em;line-height:1;text-decoration:none;white-space:nowrap;margin:18px 0 28px;color:var(--ink)}
+.bigtel:hover{color:var(--blue)}
+.info{display:grid;gap:18px;border-top:1.5px solid var(--ink);padding-top:22px}
+.info dt{font-size:13px;color:var(--mute)}
+.info dd{font-size:18px}
+.info a{text-underline-offset:4px}
+form{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:32px}
+form h3{font-family:var(--hf);font-size:22px;letter-spacing:-.02em;margin-bottom:18px}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--sky2);min-height:48px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);background:#fff}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%;margin-top:20px}
+form small{display:block;color:var(--mute);font-size:13px;margin-top:12px}
+
+footer{background:var(--ink);color:#8fb0d3;font-size:14px;padding:26px 0 96px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;min-height:56px;padding:0 22px;border-radius:999px;box-shadow:0 12px 30px rgba(15,42,74,.35)}
+.fab svg{width:20px;height:20px}
+
+@media (max-width:1020px){
+  nav{display:none}
+  .lanes{grid-template-columns:repeat(2,1fr)}
+  .lane{border-bottom:1px solid var(--line)}
+  .lane:nth-child(2n){border-right:0}
+  .lane:last-child{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  .hero{min-height:0;display:flex;flex-direction:column}
+  .hero .scenebox{position:relative;height:380px;order:2}
+  .card{position:relative;left:auto;top:auto;width:auto;margin:110px 20px 0;order:1}
+  .dim{display:none}
+  .fallback{justify-content:center;padding:0}
+  .fallback svg{width:70%}
+  .stk .wrap,.contact .wrap{grid-template-columns:1fr}
+  .gauge{justify-self:start;max-width:340px}
+  section{padding:72px 0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .brand small{display:none}
+  .brand strong{font-size:16px}
+  .hphone{font-size:15px;padding:0 14px}
+  .card{padding:28px 22px 24px}
+  .lanes{grid-template-columns:1fr}
+  .lane{border-right:0}
+  .lane:last-child{grid-column:auto}
+  form{padding:24px 18px}
+  .fab{display:inline-flex}
+}
+@media (max-width:400px){ .brand .ring{display:none} .hphone{font-size:14px;padding:0 12px} .head{gap:8px} }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>Bohuslav Kopečný</b> – návrh k nezávaznému posouzení</div>
+
+<div class="hero" id="hero">
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="#top" aria-label="Bohuslav Kopečný – úvod"><span class="ring" aria-hidden="true"><i></i></span><span><strong>Bohuslav Kopečný</strong><small>Autoservis · Napajedla</small></span></a>
+      <nav aria-label="Hlavní navigace"><a href="#sluzby">Služby</a><a href="#stk">STK</a><a href="#kontakt">Kontakt</a></nav>
+      <a class="hphone" href="tel:+420608750463">608 750 463</a>
+    </div>
+  </header>
+  <div class="scenebox">
+    <div id="scene" aria-hidden="true"></div>
+    <div class="fallback" aria-hidden="true">
+      <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="130" fill="#1b2430"/><circle cx="150" cy="150" r="88" fill="#c9d4df"/><circle cx="150" cy="150" r="26" fill="#8796a6"/><g stroke="#8796a6" stroke-width="16" stroke-linecap="round"><path d="M150 124V72"/><path d="M175 142l48-16"/><path d="M166 171l30 41"/><path d="M134 171l-30 41"/><path d="M125 142l-48-16"/></g></svg>
+    </div>
+  </div>
+  <div class="card" id="top">
+    <div class="kicker">Servis aut v Napajedlích</div>
+    <h1>Mechanika, karoserie i&nbsp;pneu <span>na jednom místě.</span></h1>
+    <p class="lead">Bohuslav Kopečný nabízí mechanické a karosářské práce, pneuservis, prodej náhradních dílů a pneumatik a připraví vám auto na STK.</p>
+    <div class="ctas">
+      <a class="btn btn-blue" href="tel:+420608750463">Zavolat 608 750 463</a>
+      <a class="btn btn-line" href="#kontakt">Napsat zprávu</a>
+    </div>
+    <div class="rate"><b aria-hidden="true">★★★★★</b>100 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+  </div>
+  <div class="dim">3D ilustrace · kolo s brzdou</div>
+</div>
+
+<main>
+  <section class="services" id="sluzby">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Pět věcí, se kterými vám pomůže</h2>
+        <p>Od výměny pneumatik po přípravu na technickou kontrolu – s autem nemusíte jezdit po několika dílnách.</p>
+      </div>
+      <div class="lanes">
+        <div class="lane"><svg viewBox="0 0 44 44" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="22" r="7"/><path d="M22 5v6M22 33v6M5 22h6M33 22h6M10 10l4 4M30 30l4 4M10 34l4-4M30 14l4-4"/></svg><div class="num">01</div><h3>Mechanické práce</h3></div>
+        <div class="lane"><svg viewBox="0 0 44 44" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linecap="round"><path d="M4 30c3-9 10-14 22-14h8c4 0 6 3 6 6v8"/><path d="M4 30h36"/><circle cx="13" cy="32" r="4" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg><div class="num">02</div><h3>Karosářské práce</h3></div>
+        <div class="lane"><svg viewBox="0 0 44 44" fill="none" stroke="#0f2a4a" stroke-width="2"><circle cx="22" cy="22" r="17"/><circle cx="22" cy="22" r="9"/><path d="M22 5v4M22 35v4M5 22h4M35 22h4" stroke-linecap="round"/></svg><div class="num">03</div><h3>Pneuservis</h3></div>
+        <div class="lane"><svg viewBox="0 0 44 44" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linejoin="round"><path d="M6 14l16-8 16 8v16l-16 8-16-8z"/><path d="M6 14l16 8 16-8M22 22v16"/></svg><div class="num">04</div><h3>Prodej náhradních dílů a&nbsp;pneumatik</h3></div>
+        <div class="lane"><svg viewBox="0 0 44 44" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="28" height="32" rx="4"/><path d="M15 22l5 5 9-10"/></svg><div class="num">05</div><h3>Příprava a&nbsp;zajištění STK</h3></div>
+      </div>
+      <p class="quote">Výčet služeb podle údajů firmy na Firmy.cz.</p>
+    </div>
+  </section>
+
+  <section class="stk" id="stk">
+    <div class="wrap">
+      <div>
+        <h2>Na technickou kontrolu s&nbsp;klidnou hlavou</h2>
+        <p>Auto vám před STK připraví a kontrolu zajistí. Co je potřeba udělat, domluvíte přímo s Bohuslavem Kopečným po telefonu.</p>
+        <div class="ctas"><a class="btn" style="background:#fff;color:#0f2a4a" href="tel:+420608750463">Domluvit přípravu na STK</a></div>
+      </div>
+      <svg class="gauge" viewBox="0 0 400 240" aria-hidden="true">
+        <path d="M40 210 A160 160 0 0 1 360 210" fill="none" stroke="#244d7c" stroke-width="18" stroke-linecap="round"/>
+        <path d="M40 210 A160 160 0 0 1 313 97" fill="none" stroke="#7fb3e6" stroke-width="18" stroke-linecap="round"/>
+        <g stroke="#a9c3e0" stroke-width="2">
+          <path d="M70 210h-14M83 148l-12-7M122 102l-7-12M200 72V58M278 102l7-12M317 148l12-7M330 210h14"/>
+        </g>
+        <path d="M200 210 L298 116" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="200" cy="210" r="16" fill="#fff"/><circle cx="200" cy="210" r="6" fill="#2f6fb3"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Kontakt</div>
+        <a class="bigtel" href="tel:+420608750463">608 750 463</a>
+        <dl class="info">
+          <div><dt>E-mail</dt><dd><a href="mailto:auto-bob@seznam.cz">auto-bob@seznam.cz</a></dd></div>
+          <div><dt>Adresa</dt><dd>Pod Kalvárií 363, 763 61 Napajedla<br><a href="https://mapy.cz/zakladni?q=Pod%20Kalv%C3%A1ri%C3%AD%20363%2C%20763%2061%20Napajedla" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+        </dl>
+      </div>
+      <form id="form" novalidate>
+        <h3>Napište, co autu chybí</h3>
+        <label for="f-name">Jméno</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-tel">Telefon</label>
+        <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+        <label for="f-what">Čeho se to týká</label>
+        <select id="f-what" name="what">
+          <option>Mechanické práce</option><option>Karosářské práce</option><option>Pneuservis</option><option>Náhradní díly a pneumatiky</option><option>Příprava na STK</option>
+        </select>
+        <label for="f-msg">Zpráva</label>
+        <textarea id="f-msg" name="msg" placeholder="Značka a model auta, co je potřeba…"></textarea>
+        <button class="btn btn-blue" type="submit">Odeslat e-mailem</button>
+        <small>Formulář otevře váš e-mailový program s připravenou zprávou.</small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© Bohuslav Kopečný · Pod Kalvárií 363, Napajedla</span><span>Ukázkový návrh webu</span></div></footer>
+
+<a class="fab" href="tel:+420608750463" aria-label="Zavolat 608 750 463"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var body = 'Jméno: ' + f.name.value + '\nTelefon: ' + f.tel.value + '\nTýká se: ' + f.what.value + '\n\n' + f.msg.value;
+  location.href = 'mailto:auto-bob@seznam.cz?subject=' + encodeURIComponent('Dotaz z webu – ' + f.what.value) + '&body=' + encodeURIComponent(body);
+});
+window.__glTimer = setTimeout(function(){ if(!window.__glOK) document.getElementById('hero').classList.add('nogl'); }, 9000);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const hero = document.getElementById('hero');
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  if (!renderer.getContext()) throw new Error('no gl');
+} catch (e) { hero.classList.add('nogl'); throw e; }
+const mobile = innerWidth < 768;
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+const key = new THREE.DirectionalLight(0xffffff, 1.5);
+key.position.set(-3, 6, 5); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 7; key.shadow.bias = -0.0005;
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 });
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xeaf3ff, 0xb9d3ec, 0.4));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.16, color: 0x0f2a4a }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -1.6; ground.receiveShadow = true;
+scene.add(ground);
+
+const rig = new THREE.Group(); scene.add(rig);
+const wheel = new THREE.Group(); rig.add(wheel);
+
+/* pneumatika – profil otočený kolem osy */
+const R = 1.5, W = 0.62, rimR = 1.02;
+const tp = [];
+const N = 40;
+for (let i = 0; i <= N; i++) {
+  const a = -Math.PI / 2 + Math.PI * i / N;
+  tp.push(new THREE.Vector2(rimR + 0.02 + (R - rimR - 0.02) * Math.pow(Math.cos(a), 0.35), W / 2 * Math.sin(a)));
+}
+const tireGeo = new THREE.LatheGeometry(tp, 160);
+const tireMat = new THREE.MeshPhysicalMaterial({ color: 0x17191c, roughness: 0.78, metalness: 0, clearcoat: 0.15, clearcoatRoughness: 0.8 });
+const tire = new THREE.Mesh(tireGeo, tireMat);
+tire.rotation.x = Math.PI / 2; tire.castShadow = true; wheel.add(tire);
+/* drážky dezénu */
+const grooveMat = new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: 0.9 });
+for (const z of [-0.14, 0, 0.14]) {
+  const g = new THREE.Mesh(new THREE.TorusGeometry(R - 0.004, 0.018, 8, 200), grooveMat);
+  g.position.z = z; wheel.add(g);
+}
+/* disk kola */
+const alu = new THREE.MeshPhysicalMaterial({ color: 0xd5dbe2, metalness: 1, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.1 });
+const lip = new THREE.Mesh(new THREE.TorusGeometry(rimR, 0.05, 20, 120), alu);
+lip.position.z = 0.24; wheel.add(lip);
+const barrel = new THREE.Mesh(new THREE.CylinderGeometry(rimR - 0.02, rimR - 0.02, 0.5, 96, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x9aa4ae, metalness: 1, roughness: 0.4, side: THREE.DoubleSide }));
+barrel.rotation.x = Math.PI / 2; wheel.add(barrel);
+const spokeShape = new THREE.Shape();
+spokeShape.moveTo(-0.09, 0.2); spokeShape.lineTo(-0.15, 0.96); spokeShape.quadraticCurveTo(0, 1.0, 0.15, 0.96); spokeShape.lineTo(0.09, 0.2); spokeShape.quadraticCurveTo(0, 0.17, -0.09, 0.2);
+const spokeGeo = new THREE.ExtrudeGeometry(spokeShape, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 5, curveSegments: 16 });
+for (let i = 0; i < 5; i++) {
+  const s = new THREE.Mesh(spokeGeo, alu);
+  s.rotation.z = i * Math.PI * 2 / 5; s.position.z = 0.12; s.castShadow = true; wheel.add(s);
+}
+const hubProfile = [new THREE.Vector2(0, 0.26), new THREE.Vector2(0.18, 0.25), new THREE.Vector2(0.25, 0.2), new THREE.Vector2(0.27, 0.1), new THREE.Vector2(0.27, 0.05)];
+const hub = new THREE.Mesh(new THREE.LatheGeometry(hubProfile, 64), alu);
+hub.rotation.x = Math.PI / 2; hub.scale.y = -1; wheel.add(hub);
+const nutMat = new THREE.MeshPhysicalMaterial({ color: 0x5c6670, metalness: 1, roughness: 0.3 });
+for (let i = 0; i < 5; i++) {
+  const a = i * Math.PI * 2 / 5 + Math.PI / 5;
+  const n = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.08, 6), nutMat);
+  n.rotation.x = Math.PI / 2; n.position.set(Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0.29); wheel.add(n);
+}
+/* brzdový kotouč + třmen (nerotují) */
+const brake = new THREE.Group(); rig.add(brake);
+const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.07, 96), new THREE.MeshPhysicalMaterial({ color: 0x8d949b, metalness: 1, roughness: 0.35 }));
+disc.rotation.x = Math.PI / 2; disc.position.z = -0.12; brake.add(disc);
+const calShape = new THREE.Shape();
+calShape.absarc(0, 0, 0.82, Math.PI * 0.08, Math.PI * 0.42, false);
+calShape.absarc(0, 0, 0.55, Math.PI * 0.42, Math.PI * 0.08, true);
+const caliper = new THREE.Mesh(new THREE.ExtrudeGeometry(calShape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 6, curveSegments: 24 }),
+  new THREE.MeshPhysicalMaterial({ color: 0x2f6fb3, metalness: 0.2, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.08 }));
+caliper.position.z = -0.08; caliper.castShadow = true; brake.add(caliper);
+
+/* klíč na matice */
+const wrench = new THREE.Group();
+const shaft = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 1.6, 8, 24), new THREE.MeshPhysicalMaterial({ color: 0xc7ced5, metalness: 1, roughness: 0.25 }));
+shaft.rotation.z = Math.PI / 2; wrench.add(shaft);
+const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.22, 32), new THREE.MeshPhysicalMaterial({ color: 0xc7ced5, metalness: 1, roughness: 0.25 }));
+sock.position.x = -0.85; sock.rotation.x = Math.PI / 2; wrench.add(sock);
+const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.5, 8, 24), new THREE.MeshPhysicalMaterial({ color: 0x0f2a4a, roughness: 0.6 }));
+grip.rotation.z = Math.PI / 2; grip.position.x = 0.62; wrench.add(grip);
+wrench.position.set(1.0, -1.52, 1.4); wrench.rotation.y = -0.6; wrench.traverse(o => o.castShadow = true);
+scene.add(wrench);
+
+rig.position.y = 0.0;
+rig.rotation.y = -0.55;
+
+function layout() {
+  const w = host.clientWidth, h = host.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const narrow = w < 860;
+  camera.fov = narrow ? 36 : 30;
+  camera.position.set(0, 0.5, narrow ? 8.6 : 9.2);
+  camera.lookAt(0, -0.2, 0);
+  const shift = narrow ? 0 : Math.min(2.4, camera.aspect * 1.3);
+  rig.position.x = shift; wrench.position.x = shift + 0.6;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(layout).observe(host); layout();
+
+let mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+const ok = () => { window.__glOK = true; clearTimeout(window.__glTimer); hero.classList.remove('nogl'); };
+if (reduce) { renderer.render(scene, camera); ok(); }
+else {
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const t = clock.getElapsedTime();
+    wheel.rotation.z = -t * 0.35;
+    rig.rotation.y += ((-0.55 + mx * 0.2) - rig.rotation.y) * 0.04;
+    rig.rotation.x += ((my * 0.08) - rig.rotation.x) * 0.04;
+    rig.position.y = Math.sin(t * 0.7) * 0.05;
+    renderer.render(scene, camera);
+    if (!window.__glOK) ok();
+  });
+}
+</script>
+</body>
+</html>

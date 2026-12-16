@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michal Gajdůšek – polepy nábytku | Prakšice</title>
+<meta name="description" content="Polepy nábytku, kuchyní, skříní a dveří bez nutnosti bourání. Praha, Brno, Zlínský kraj i celá Česká republika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f2ee; --white:#fff; --ink:#151515; --muted:#5d5b57; --line:#d9d6cf;
+  --red:#d2381f; --red-d:#a92814;
+  --f-head:"Familjen Grotesk",system-ui,sans-serif; --f-body:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+.demo{background:var(--ink);color:#e9e6df;font-size:13px;text-align:center;padding:7px 14px;line-height:1.4}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(243,242,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--f-head);font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;min-width:0}
+.brand i{width:14px;height:14px;background:var(--red);display:inline-block;flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-weight:500;color:var(--muted)}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a{text-decoration:none;font-size:15px;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.top .tel{font-family:var(--f-head);font-weight:600;color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+/* HERO */
+.hero{padding:56px 0 72px}
+.hero .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:stretch}
+.hero .txt{grid-column:1/7;display:flex;flex-direction:column;justify-content:space-between;padding-right:12px}
+.kicker{font-size:14px;font-weight:600;color:var(--red);letter-spacing:.04em;margin:0 0 22px;display:flex;gap:12px;align-items:center}
+.kicker::before{content:"";width:36px;height:2px;background:var(--red)}
+h1{font-family:var(--f-head);font-weight:700;font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-.03em;margin:0 0 26px}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font-family:var(--f-head);font-weight:600;font-size:17px;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:.2s}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn:not(.solid):hover{background:var(--ink);color:var(--paper)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin-top:48px}
+.facts div{padding:16px 16px 0 0}
+.facts b{display:block;font-family:var(--f-head);font-size:17px}
+.facts span{font-size:14px;color:var(--muted)}
+.stage{grid-column:7/13;position:relative;min-height:600px;background:#e7e4dd;overflow:hidden}
+.stage::after{content:"";position:absolute;left:0;top:0;width:38%;height:100%;background:var(--red);z-index:0}
+#scene{position:absolute;inset:0;z-index:1}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center}
+.fallback svg{width:78%;height:auto}
+.stage.ok .fallback{display:none}
+.stage .tag{position:absolute;z-index:2;right:18px;bottom:18px;background:var(--white);padding:10px 14px;font-size:13px;line-height:1.35;max-width:220px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.stage .tag b{font-family:var(--f-head);display:block;font-size:14px}
+/* SECTIONS */
+section{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:48px}
+.sec-head .num{grid-column:1/3;font-family:var(--f-head);font-weight:600;color:var(--red);font-size:15px;padding-top:12px}
+.sec-head h2{grid-column:3/9;font-family:var(--f-head);font-weight:700;font-size:clamp(32px,3.8vw,50px);line-height:1.06;letter-spacing:-.02em;margin:0}
+.sec-head p{grid-column:9/13;color:var(--muted);margin:8px 0 0}
+.what{background:var(--white)}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.item{padding:26px 22px 30px 0;border-right:1px solid var(--line);margin-right:22px}
+.item:last-child{border-right:0;margin-right:0}
+.item .ico{width:46px;height:46px;margin-bottom:22px;color:var(--red)}
+.item h3{font-family:var(--f-head);font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+.item p{margin:0;color:var(--muted);font-size:16px}
+.quote{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:72px;align-items:end}
+.quote p{grid-column:3/11;font-family:var(--f-head);font-weight:500;font-size:clamp(24px,2.6vw,34px);line-height:1.25;margin:0;letter-spacing:-.01em}
+.quote p strong{color:var(--red);font-weight:600}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#ddd}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--white);font-size:13px;padding:6px 12px;font-weight:500}
+.g1{grid-column:1/6;grid-row:span 4}
+.g2{grid-column:6/10;grid-row:span 2}
+.g3{grid-column:10/13;grid-row:span 3}
+.g4{grid-column:6/10;grid-row:span 2}
+.g5{grid-column:10/13;grid-row:span 1;background:var(--red)!important;color:#fff;display:flex;align-items:center;padding:0 20px;font-family:var(--f-head);font-weight:600;font-size:18px;line-height:1.2}
+.g6{grid-column:1/13;grid-row:span 3}
+.g6 img{object-position:center 40%}
+/* area */
+.area{background:var(--ink);color:#f0ede6}
+.area .sec-head p{color:#b9b5ac}
+.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #444}
+.cities div{padding:28px 20px 10px 0;font-family:var(--f-head);font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.01em}
+.cities div span{display:block;font-family:var(--f-body);font-size:14px;font-weight:400;color:#a7a39a;margin-top:6px}
+.cities div:first-child{color:#ff7a62}
+/* contact */
+.contact .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.c-info{grid-column:1/6}
+.c-form{grid-column:7/13;background:var(--white);padding:36px;border-top:4px solid var(--red)}
+.bigtel{display:inline-block;font-family:var(--f-head);font-weight:700;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;margin:4px 0 26px;border-bottom:3px solid var(--red);line-height:1.15}
+.c-row{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:16px}
+.c-row span{color:var(--muted);font-size:14px;padding-top:2px}
+.c-row a{word-break:break-word}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #c9c5bc;background:var(--paper);color:var(--ink);border-radius:0;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+.f{margin-bottom:18px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+footer{border-top:1px solid var(--line);padding:30px 0 110px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fab{display:none}
+@media (max-width:980px){
+  .hero .txt,.stage{grid-column:1/13}
+  .hero .txt{padding:0;margin-bottom:36px}
+  .stage{min-height:460px}
+  .sec-head h2,.sec-head p{grid-column:1/13}
+  .sec-head .num{grid-column:1/13;padding:0}
+  .items{grid-template-columns:1fr 1fr}
+  .item:nth-child(2){border-right:0;margin-right:0}
+  .item{border-bottom:1px solid var(--line)}
+  .quote p{grid-column:1/13}
+  .c-info,.c-form{grid-column:1/13}
+  .cities{grid-template-columns:1fr 1fr}
+  .top nav a.l{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  body{font-size:16px}
+  .top .wrap{height:60px}
+  .brand small{display:none}
+  .brand{font-size:17px}
+  .top .tel{font-size:15px}
+  .hero{padding:34px 0 48px}
+  .lead{font-size:17px}
+  .facts{grid-template-columns:1fr;margin-top:32px}
+  .facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+  .stage{min-height:380px}
+  .stage .tag{left:14px;right:14px;max-width:none}
+  section{padding:64px 0}
+  .items{grid-template-columns:1fr}
+  .item{border-right:0;margin-right:0}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:120px;gap:10px}
+  .g1{grid-column:1/3;grid-row:span 3}
+  .g2,.g4{grid-column:1/2;grid-row:span 2}
+  .g3{grid-column:2/3;grid-row:span 4}
+  .g5{grid-column:1/3;grid-row:span 1;font-size:16px}
+  .g6{grid-column:1/3;grid-row:span 2}
+  .cities{grid-template-columns:1fr}
+  .c-form{padding:24px 18px}
+  .f2{grid-template-columns:1fr}
+  .c-row{grid-template-columns:1fr;gap:2px}
+  .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:40;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-family:var(--f-head);font-weight:600;padding:0 22px;min-height:56px;box-shadow:0 10px 30px rgba(160,40,20,.35)}
+}
+@media (max-width:380px){ .brand span{max-width:150px} .top .tel{font-size:14px} }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Michal Gajdůšek – polepy nábytku – návrh k nezávaznému posouzení</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><i></i><span>Michal Gajdůšek <small>· polepy nábytku</small></span></a>
+    <nav>
+      <a class="l" href="#co">Co polepujeme</a>
+      <a class="l" href="#prace">Ukázky</a>
+      <a class="l" href="#kontakt">Kontakt</a>
+      <a class="tel" href="tel:+420731375587">731 375 587</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:56px">
+  <div class="wrap grid">
+    <div class="txt">
+      <div>
+        <p class="kicker">Polepy nábytku · Prakšice</p>
+        <h1>Nový vzhled nábytku. <em>Bez bourání.</em></h1>
+        <p class="lead">Specializujeme se na polepy nábytku, kuchyní, skříní a dveří. Kuchyň ani skříně nemusíte vyhazovat – stačí jim dát nový povrch.</p>
+        <div class="cta">
+          <a class="btn solid" href="tel:+420731375587">Zavolat 731 375 587</a>
+          <a class="btn" href="#kontakt">Napsat poptávku</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>Kuchyně a skříně</b><span>nový povrch dvířek</span></div>
+        <div><b>Dveře</b><span>bez výměny</span></div>
+        <div><b>Celá ČR</b><span>Praha, Brno, Zlínský kraj</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div id="scene" aria-hidden="true"></div>
+      <div class="fallback" aria-hidden="true">
+        <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="30" width="220" height="270" rx="10" fill="#efe9dc"/><rect x="56" y="46" width="90" height="238" rx="6" fill="#7a5233"/><rect x="154" y="46" width="90" height="140" rx="6" fill="#7a5233"/><rect x="154" y="186" width="90" height="98" rx="6" fill="#ddd6c7"/><rect x="148" y="176" width="102" height="18" rx="9" fill="#5e3d24"/><rect x="132" y="150" width="6" height="40" rx="3" fill="#cfcfcf"/><rect x="162" y="150" width="6" height="40" rx="3" fill="#cfcfcf"/></svg>
+      </div>
+      <div class="tag"><b>Fólie místo nové kuchyně</b>Dvířka, korpusy i dveře dostanou nový dekor přímo na místě.</div>
+    </div>
+  </div>
+</section>
+
+<section class="what" id="co">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">01 — Co polepujeme</div>
+      <h2>Nábytek, kuchyně, skříně i dveře</h2>
+      <p>Polep promění povrch bez bourání a bez stavebního nepořádku. Stávající nábytek zůstane na svém místě.</p>
+    </div>
+    <div class="items">
+      <div class="item">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="8" y="6" width="32" height="36" rx="3"/><path d="M8 22h32M20 14h8M20 31h8"/></svg>
+        <h3>Nábytek</h3><p>Komody, stoly a další kusy, které si zaslouží druhou šanci.</p>
+      </div>
+      <div class="item">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="18" width="38" height="24" rx="3"/><path d="M5 26h38M24 18v24M8 10h32"/></svg>
+        <h3>Kuchyně</h3><p>Nový vzhled kuchyňských dvířek a linky bez výměny celé sestavy.</p>
+      </div>
+      <div class="item">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="8" y="5" width="32" height="38" rx="3"/><path d="M24 5v38M20 22v6M28 22v6"/></svg>
+        <h3>Skříně</h3><p>Vestavěné i volně stojící skříně v jednotném novém dekoru.</p>
+      </div>
+      <div class="item">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="12" y="4" width="24" height="40" rx="2"/><circle cx="30" cy="25" r="2"/></svg>
+        <h3>Dveře</h3><p>Interiérové dveře s novým povrchem, bez vybourání zárubní.</p>
+      </div>
+    </div>
+    <div class="quote"><p>Kuchyně, skříně a dveře v novém dekoru – <strong>bez nutnosti bourání.</strong></p></div>
+  </div>
+</section>
+
+<section id="prace">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">02 — Ukázky</div>
+      <h2>Z realizovaných zakázek</h2>
+      <p>Recepce, dveře, skříně i skleněné plochy. Fotografie z naší práce.</p>
+    </div>
+    <div class="gal">
+      <figure class="g1"><img src="https://d48-a.sdn.cz/d_48/c_img_qA_A/kcHp2YdDtBRc2UBpOGOVfla/1157.jpeg?fl=res,1200,,3" alt="Recepční pult s novým povrchem v dekoru betonu" loading="lazy"><figcaption>Recepční pult</figcaption></figure>
+      <figure class="g2"><img src="https://d48-a.sdn.cz/d_48/c_img_oY_A/nsLxLojIBcrvYUUC9yFNK/9e06.jpeg?fl=res,1200,,3" alt="Bílé posuvné dveře se skly" loading="lazy" style="object-position:center 35%"><figcaption>Dveře</figcaption></figure>
+      <figure class="g3"><img src="https://d48-a.sdn.cz/d_48/c_img_oW_A/kObgaqJNMnujDqikCRmR6o/ea52.jpeg?fl=res,1200,,3" alt="Bílé vestavěné skříně u okna" loading="lazy"><figcaption>Skříně</figcaption></figure>
+      <figure class="g4"><img src="https://d48-a.sdn.cz/d_48/c_img_oW_A/kObgaqJNMnDMhdnopCRmRxD/08d3.jpeg?fl=res,1200,,3" alt="Prosklené dveře s polepem s motivem listů" loading="lazy" style="object-position:center 45%"><figcaption>Polep skla</figcaption></figure>
+      <div class="g5">Praha · Brno · Zlínský kraj · celá ČR</div>
+      <figure class="g6"><img src="https://d48-a.sdn.cz/d_48/c_img_od_A/nPXN5fAIwL0sVOBcrEWe6ib/2946.jpeg?fl=res,1200,,3" alt="Velkoplošný polep s horkovzdušným balonem v atriu" loading="lazy"><figcaption>Velkoplošný polep</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="area">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num" style="color:#ff7a62">03 — Kde pracujeme</div>
+      <h2>Přijedeme za vámi</h2>
+      <p>Zakázky provádíme v Praze, Brně, ve Zlínském kraji i po celé České republice.</p>
+    </div>
+    <div class="cities">
+      <div>Zlínský kraj<span>domovský region</span></div>
+      <div>Brno<span>a okolí</span></div>
+      <div>Praha<span>a okolí</span></div>
+      <div>Celá ČR<span>podle domluvy</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">04 — Kontakt</div>
+      <h2>Pošlete fotku nábytku, ozveme se</h2>
+      <p>Nejrychleji po telefonu. Poptávku můžete poslat i e-mailem.</p>
+    </div>
+    <div class="grid">
+      <div class="c-info">
+        <a class="bigtel" href="tel:+420731375587">+420 731 375 587</a>
+        <div class="c-row"><span>E-mail</span><a href="mailto:michal.gajdusek@seznam.cz">michal.gajdusek@seznam.cz</a></div>
+        <div class="c-row"><span>Adresa</span><div>Prakšice 188, 687 56<br><a href="https://mapy.cz/zakladni?q=Prak%C5%A1ice%20188%2C%20687%2056" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></div></div>
+        <div class="c-row"><span>Působnost</span><div>Praha, Brno, Zlínský kraj, celá ČR</div></div>
+      </div>
+      <form class="c-form" id="form">
+        <div class="f2">
+          <div class="f"><label for="jm">Jméno</label><input id="jm" name="jm" autocomplete="name" required></div>
+          <div class="f"><label for="kt">Telefon nebo e-mail</label><input id="kt" name="kt" required></div>
+        </div>
+        <div class="f"><label for="co">Co chcete polepit?</label><input id="co" name="co" placeholder="kuchyň, skříň, dveře…"></div>
+        <div class="f"><label for="zp">Zpráva</label><textarea id="zp" name="zp" placeholder="Rozměry, místo, představa o dekoru…"></textarea></div>
+        <button class="btn solid" type="submit" style="width:100%">Odeslat poptávku</button>
+        <p class="note">Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Michal Gajdůšek – polepy nábytku · Prakšice 188, 687 56</span><a href="tel:+420731375587">+420 731 375 587</a></div></footer>
+<a class="fab" href="tel:+420731375587" aria-label="Zavolat +420 731 375 587"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target, b='Jméno: '+f.jm.value+'\nKontakt: '+f.kt.value+'\nCo polepit: '+f.co.value+'\n\n'+f.zp.value;
+  location.href='mailto:michal.gajdusek@seznam.cz?subject='+encodeURIComponent('Poptávka – polep nábytku')+'&body='+encodeURIComponent(b);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host=document.getElementById('scene'), stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<760;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,0.1,100);
+
+  // wood foil texture
+  function woodTex(base,dark,seed){
+    const c=document.createElement('canvas');c.width=512;c.height=1024;const g=c.getContext('2d');
+    g.fillStyle=base;g.fillRect(0,0,512,1024);
+    let s=seed;const r=()=>((s=Math.sin(s*9301+49297)*233280)-Math.floor(s));
+    for(let i=0;i<140;i++){const x=r()*512,w=1+r()*5;g.strokeStyle=dark;g.globalAlpha=.05+r()*.18;g.lineWidth=w;g.beginPath();g.moveTo(x,0);
+      for(let y=0;y<=1024;y+=64)g.lineTo(x+Math.sin(y/180+i)*8*r(),y);g.stroke();}
+    g.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+  }
+  const walnut=woodTex('#8a5a36','#3d2312',7);
+  const mOld=new THREE.MeshPhysicalMaterial({color:0xe9e2d3,roughness:.55,clearcoat:.2});
+  const mBody=new THREE.MeshPhysicalMaterial({color:0xf2efe8,roughness:.6});
+  const mFoil=new THREE.MeshPhysicalMaterial({map:walnut,roughness:.42,clearcoat:.55,clearcoatRoughness:.3});
+  const mSteel=new THREE.MeshStandardMaterial({color:0xcfd2d4,metalness:1,roughness:.25});
+  const mRed=new THREE.MeshPhysicalMaterial({color:0xd2381f,roughness:.35,clearcoat:.6});
+
+  const cab=new THREE.Group();scene.add(cab);
+  const body=new THREE.Mesh(new RoundedBoxGeometry(2.2,2.6,1.0,5,.05),mBody);body.position.set(0,1.3,-.52);body.castShadow=body.receiveShadow=true;cab.add(body);
+  const plinth=new THREE.Mesh(new RoundedBoxGeometry(2.1,.14,.9,3,.03),new THREE.MeshStandardMaterial({color:0x333333,roughness:.6}));plinth.position.set(0,.07,-.5);cab.add(plinth);
+  const top=new THREE.Mesh(new RoundedBoxGeometry(2.34,.08,1.12,4,.03),mFoil);top.position.set(0,2.64,-.48);top.castShadow=true;cab.add(top);
+  // doors
+  const dW=1.04,dH=2.34;
+  function door(x,mat){const m=new THREE.Mesh(new RoundedBoxGeometry(dW,dH,.06,5,.025),mat);m.position.set(x,1.38,.0);m.castShadow=m.receiveShadow=true;cab.add(m);return m;}
+  door(-.545,mFoil); const right=door(.545,mOld);
+  function handle(x){const h=new THREE.Mesh(new THREE.CapsuleGeometry(.022,.42,6,16),mSteel);h.position.set(x,1.5,.075);cab.add(h);
+    [-.18,.18].forEach(o=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.05,12),mSteel);p.rotation.x=Math.PI/2;p.position.set(x,1.5+o,.05);cab.add(p);});}
+  handle(-.1);handle(.1);
+  // foil being applied on right door: flat sheet from top down to roll
+  const foilTex=walnut.clone();foilTex.needsUpdate=true;foilTex.wrapT=THREE.RepeatWrapping;
+  const foilMat=new THREE.MeshPhysicalMaterial({map:foilTex,roughness:.42,clearcoat:.55,clearcoatRoughness:.3});
+  const sheet=new THREE.Mesh(new THREE.PlaneGeometry(dW-.01,1),foilMat);sheet.position.z=.034;sheet.castShadow=true;cab.add(sheet);
+  const rollTex=walnut.clone();rollTex.needsUpdate=true;rollTex.rotation=Math.PI/2;rollTex.center.set(.5,.5);
+  const roll=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,dW+.06,40),new THREE.MeshPhysicalMaterial({map:rollTex,roughness:.45,clearcoat:.5}));roll.rotation.z=Math.PI/2;roll.castShadow=true;cab.add(roll);
+  const core=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,dW+.16,20),new THREE.MeshStandardMaterial({color:0xeeeeee,roughness:.8}));core.rotation.z=Math.PI/2;cab.add(core);
+  // squeegee
+  const sq=new THREE.Group();cab.add(sq);
+  const sqShape=new THREE.Shape();sqShape.moveTo(-.22,0);sqShape.lineTo(.22,0);sqShape.quadraticCurveTo(.24,.12,.12,.16);sqShape.lineTo(-.12,.16);sqShape.quadraticCurveTo(-.24,.12,-.22,0);
+  const sqm=new THREE.Mesh(new THREE.ExtrudeGeometry(sqShape,{depth:.05,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:4,curveSegments:16}),mRed);
+  sqm.rotation.x=-Math.PI/2.4;sqm.castShadow=true;sq.add(sqm);
+  // swatch fan
+  const fan=new THREE.Group();fan.position.set(1.85,0.02,.55);scene.add(fan);
+  const cols=[0xf4f1ea,0xbfc7b4,0x8c8c88,0x2c2c2c,0xd2381f];
+  const sw=[walnut,null,null,null,null];
+  cols.forEach((c,i)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(.24,.012,1.0,3,.006),i===0?mFoil:new THREE.MeshPhysicalMaterial({color:c,roughness:.4,clearcoat:.5}));
+    m.geometry.translate(0,0,-.45);m.position.y=.012*i+.008;m.rotation.y=-.2-i*.24;m.castShadow=true;fan.add(m);});
+  const pin=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.09,20),mSteel);pin.position.y=.04;fan.add(pin);
+  // floor
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-3,6,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-2,near:1,far:20});sun.shadow.bias=-.0005;scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xe7e4dd,.35));
+
+  let mx=0,my=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+    cam.position.set(2.2,2.3,7.6*(w/h<.8?1.35:1));cam.updateProjectionMatrix();}
+  size();addEventListener('resize',size);
+  const topY=1.38+dH/2-.005;
+  function frame(t){
+    const p=reduce?.62:.12+.8*(.5-.5*Math.cos(t*.00035));
+    const len=dH*p, y=topY-len;
+    sheet.scale.y=len;sheet.position.set(.545,topY-len/2,.034);
+    foilTex.repeat.set(1,p);foilTex.offset.set(0,1-p);
+    roll.position.set(.545,y,.1);core.position.copy(roll.position);roll.rotation.x=-y*6;
+    sq.position.set(.545+Math.sin(t*.002)*.2,y+.1,.16);
+    const a=reduce?0:Math.sin(t*.0002)*.08;
+    cab.rotation.y=-.22+a+mx*.18;fan.rotation.y=a*.5;
+    cam.position.x+=((2.2+mx*.8)-cam.position.x)*.05;cam.position.y+=((2.3-my*.5)-cam.position.y)*.05;
+    cam.lookAt(.35,1.25,0);
+    renderer.render(scene,cam);
+  }
+  stage.classList.add('ok');
+  if(reduce){frame(0);addEventListener('resize',()=>frame(0));}
+  else renderer.setAnimationLoop(frame);
+}catch(e){console.warn('WebGL nedostupné',e);}
+</script>
+</body>
+</html>

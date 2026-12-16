@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vladislav Holub – kovář | umělecké kování, Rožnov pod Radhoštěm</title>
+<meta name="description" content="Vladislav Holub – kovář z Rožnova pod Radhoštěm. Zabývá se uměleckým kováním.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coal:#121112; --coal2:#1b191a; --coal3:#262223; --brass:#c9a46a; --brass-l:#e6cb98; --ember:#ff7a2e;
+  --text:#ece6dc; --mute:#a69d90; --line:rgba(201,164,106,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--coal);color:var(--text);font-family:"Jost",system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass-l);outline-offset:4px}
+.demo{background:#000;color:var(--brass-l);font-size:13px;letter-spacing:.02em;text-align:center;padding:7px 14px;line-height:1.4;border-bottom:1px solid var(--line)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* Hlavička přes scénu */
+.nav{position:absolute;left:0;right:0;top:0;z-index:5}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:26px}
+.mono{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.mono-sign{width:44px;height:44px;border:1px solid var(--brass);display:grid;place-items:center;font-family:"Bodoni Moda";font-size:20px;color:var(--brass-l);flex:none;transform:rotate(45deg)}
+.mono-sign span{transform:rotate(-45deg)}
+.mono-name{font-family:"Bodoni Moda";font-size:20px;white-space:nowrap;line-height:1.1}
+.mono-name small{display:block;font-family:"Jost";font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.nav-tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);color:var(--brass-l);text-decoration:none;font-weight:500;letter-spacing:.04em;white-space:nowrap;font-size:15px;transition:background .3s,border-color .3s}
+.nav-tel:hover{background:rgba(201,164,106,.12);border-color:var(--brass)}
+
+/* Úvod – scéna přes celou šířku, plovoucí panel */
+.hero{position:relative;height:min(100vh,920px);min-height:640px;overflow:hidden;background:radial-gradient(ellipse at 62% 62%,#3a2217 0,#1a1415 42%,#0d0c0d 80%)}
+#forge{position:absolute;inset:0}
+#forge canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;inset:0;display:none;width:100%;height:100%}
+.no-gl .fb{display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,13,.82) 0,rgba(13,12,13,.25) 48%,transparent 70%),linear-gradient(0deg,var(--coal) 0,transparent 22%);pointer-events:none}
+.panel{position:absolute;z-index:4;left:max(32px,calc((100vw - 1200px)/2 + 32px));bottom:90px;max-width:520px}
+.kicker{display:flex;align-items:center;gap:14px;color:var(--brass);font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
+.kicker::before{content:"";width:46px;height:1px;background:var(--brass)}
+.panel h1{font-size:clamp(48px,6.4vw,92px);margin:22px 0 20px;letter-spacing:-.01em}
+.panel h1 i{color:var(--brass-l)}
+.panel p{font-size:19px;color:#d6cec2;margin:0 0 32px;max-width:36ch}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;text-decoration:none;font-weight:500;letter-spacing:.06em;font-size:15px;transition:all .3s}
+.btn-brass{background:linear-gradient(135deg,#d9b77c,#a88247);color:#1a1410}
+.btn-brass:hover{filter:brightness(1.1)}
+.btn-line{border:1px solid var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--brass);color:var(--brass-l)}
+.scroll-hint{position:absolute;right:40px;bottom:40px;z-index:4;writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+
+/* Řemeslo */
+.craft{padding:120px 0 100px}
+.craft-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+.craft h2{font-size:clamp(38px,4.6vw,64px)}
+.craft h2 i{color:var(--brass-l)}
+.craft-text p{font-size:19px;color:#cfc7ba;margin:0 0 22px}
+.craft-text p.big{font-family:"Bodoni Moda";font-size:28px;line-height:1.35;color:var(--text);font-style:italic}
+.rule{height:1px;background:linear-gradient(90deg,var(--brass),transparent);margin:34px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:30px 26px 10px 0}
+.step + .step{padding-left:26px;border-left:1px solid var(--line)}
+.step b{display:block;font-family:"Bodoni Moda";font-size:40px;color:var(--brass);font-weight:400;line-height:1}
+.step h3{font-size:24px;margin:14px 0 8px}
+.step p{margin:0;color:var(--mute);font-size:16px}
+
+/* Místo */
+.place{padding:40px 0 110px}
+.place-grid{display:grid;grid-template-columns:7fr 5fr;gap:0;align-items:stretch;background:var(--coal2);border:1px solid var(--line)}
+.place figure{margin:0;position:relative;min-height:380px}
+.place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05)}
+.place figcaption{position:absolute;left:18px;bottom:16px;background:rgba(18,17,18,.82);padding:6px 12px;font-size:13px;color:var(--brass-l);letter-spacing:.04em}
+.place-text{padding:52px 46px;display:flex;flex-direction:column;justify-content:center}
+.place-text h2{font-size:40px;margin-bottom:16px}
+.place-text p{color:#cfc7ba;margin:0 0 26px;font-size:17px}
+
+/* Kontakt */
+.contact{padding:110px 0 120px;background:linear-gradient(180deg,var(--coal) 0,#1a1512 100%);border-top:1px solid var(--line);text-align:center}
+.contact .kicker{justify-content:center}
+.contact .kicker::after{content:"";width:46px;height:1px;background:var(--brass)}
+.contact h2{font-size:clamp(36px,4.4vw,60px);margin:22px 0 28px}
+.big-tel{display:inline-block;font-family:"Bodoni Moda";font-size:clamp(34px,6vw,76px);color:var(--brass-l);text-decoration:none;white-space:nowrap;letter-spacing:.01em;line-height:1.1;border-bottom:1px solid var(--line);padding-bottom:10px;transition:color .3s,border-color .3s}
+.big-tel:hover{color:#fff;border-color:var(--brass)}
+.call-btn{margin:36px auto 0;min-width:280px;min-height:62px;font-size:17px}
+.addr{margin-top:46px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;color:var(--mute)}
+.addr span{display:block;color:var(--text);font-size:18px}
+.addr a{color:var(--brass-l)}
+footer{border-top:1px solid var(--line);padding:30px 0 110px;color:var(--mute);font-size:13px;text-align:center;letter-spacing:.04em}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:8px;min-height:56px;padding:0 24px;background:linear-gradient(135deg,#d9b77c,#a88247);color:#1a1410;font-weight:600;text-decoration:none;letter-spacing:.05em;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+
+@media (max-width:900px){
+  .craft-grid,.place-grid{grid-template-columns:1fr;gap:40px}
+  .steps{grid-template-columns:1fr}
+  .step + .step{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .place-grid{gap:0}
+  .place figure{min-height:260px}
+  .hero::after{background:linear-gradient(0deg,rgba(13,12,13,.95) 0,rgba(13,12,13,.55) 45%,transparent 75%)}
+  .scroll-hint{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .mono-sign{width:34px;height:34px;font-size:16px}
+  .mono-name{font-size:16px}
+  .mono-name small{display:none}
+  .nav-tel{padding:0 12px;font-size:14px}
+  .panel{left:18px;right:18px;bottom:60px}
+  .panel h1{font-size:46px}
+  .panel p{font-size:17px}
+  .craft{padding:80px 0 60px}
+  .place-text{padding:34px 22px}
+  .big-tel{font-size:32px}
+  .call-btn{min-width:0;width:100%}
+  .fab{display:inline-flex}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Vladislav Holub – kovář – návrh k nezávaznému posouzení</div>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Hlavní">
+    <div class="wrap">
+      <a class="mono" href="#top"><span class="mono-sign"><span>H</span></span><span class="mono-name">Vladislav Holub<small>kovář · Rožnov p. R.</small></span></a>
+      <a class="nav-tel" href="tel:+420571654715">571 654 715</a>
+    </div>
+  </nav>
+  <div id="forge">
+    <svg class="fb" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="800" cy="430" r="260" fill="url(#gl)"/>
+      <path d="M560 470 L1040 470 Q1060 470 1060 490 L1040 520 L930 530 L960 640 L700 640 L730 530 L620 520 Q560 500 560 470z" fill="#2c2829" stroke="#5a4a3a" stroke-width="2"/>
+      <path d="M700 460 c40 -90 160 -90 150 -10 c-8 50 -80 50 -70 5 c6 -25 40 -22 38 0" fill="none" stroke="#ff8c3a" stroke-width="12" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="panel">
+    <div class="kicker">Umělecké kování</div>
+    <h1>Železo, které <i>má tvar</i></h1>
+    <p>Vladislav Holub z Rožnova pod Radhoštěm se zabývá uměleckým kováním.</p>
+    <div class="actions">
+      <a class="btn btn-brass" href="tel:+420571654715">Zavolat kováři</a>
+      <a class="btn btn-line" href="#remeslo">O řemesle</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Rožnov pod Radhoštěm</div>
+</header>
+
+<main>
+<section class="craft" id="remeslo">
+  <div class="wrap craft-grid">
+    <h2>Kovářské řemeslo <i>ručně</i>, kus po kuse</h2>
+    <div class="craft-text">
+      <p class="big">Umělecké kování je řemeslo, ve kterém má každý kus svůj vlastní tvar.</p>
+      <p>Vladislav Holub se uměleckému kování věnuje v Rožnově pod Radhoštěm. Pokud máte představu o kované věci, zavolejte a probereme, co je možné.</p>
+      <div class="rule"></div>
+      <div class="steps">
+        <div class="step"><b>I</b><h3>Zavoláte</h3><p>Popíšete, co si představujete.</p></div>
+        <div class="step"><b>II</b><h3>Domluvíme se</h3><p>Probereme možnosti a další postup.</p></div>
+        <div class="step"><b>III</b><h3>Kování</h3><p>Ruční práce u výhně a na kovadlině.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="place">
+  <div class="wrap">
+    <div class="place-grid">
+      <figure>
+        <img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavDe8LZaAxofs/97c8.jpeg?fl=res,1200,,3" alt="Dům Sokolská 462 v Rožnově pod Radhoštěm" width="1200" height="800" loading="lazy">
+        <figcaption>Sokolská 462</figcaption>
+      </figure>
+      <div class="place-text">
+        <div class="kicker">Kde nás najdete</div>
+        <h2 style="margin-top:18px">Sokolská 462, Rožnov pod Radhoštěm</h2>
+        <p>Než přijedete, zavolejte prosím předem, ať se domluvíme na čase.</p>
+        <a class="btn btn-line" href="https://mapy.cz/zakladni?q=Sokolsk%C3%A1%20462%2C%20756%2061%20Ro%C5%BEnov%20pod%20Radho%C5%A1t%C4%9Bm" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="kicker">Kontakt</div>
+    <h2>Domluvte se přímo s kovářem</h2>
+    <a class="big-tel" href="tel:+420571654715">+420 571 654 715</a><br>
+    <a class="btn btn-brass call-btn" href="tel:+420571654715">Zavolat</a>
+    <div class="addr">
+      <div>Adresa<span>Sokolská 462, 756 61 Rožnov pod Radhoštěm</span></div>
+      <div>Mapa<span><a href="https://mapy.cz/zakladni?q=Sokolsk%C3%A1%20462%2C%20756%2061%20Ro%C5%BEnov%20pod%20Radho%C5%A1t%C4%9Bm" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© Vladislav Holub – kovář · Sokolská 462, Rožnov pod Radhoštěm</footer>
+<a class="fab" href="tel:+420571654715">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('forge');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  if (!renderer.getContext()) throw new Error('no gl');
+} catch (e) { host.classList.add('no-gl'); throw e; }
+const mobile = matchMedia('(max-width: 900px)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+scene.environmentIntensity = 0.35;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const rig = new THREE.Group(); scene.add(rig);
+
+const key = new THREE.DirectionalLight(0xffe2c0, 1.4); key.position.set(-4, 7, 5); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 8; Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+scene.add(key);
+const glow = new THREE.PointLight(0xff6a1f, 18, 9, 1.6); glow.position.set(0.2, 1.9, 0.9); scene.add(glow);
+const rim = new THREE.DirectionalLight(0xc9a46a, 1.2); rim.position.set(5, 3, -5); scene.add(rim);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.5 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// Kovadlina – bokorys vytažený s úkosem
+const s = new THREE.Shape();
+s.moveTo(-1.05, 0); s.lineTo(1.05, 0); s.lineTo(1.05, 0.18); s.quadraticCurveTo(0.62, 0.3, 0.55, 0.62);
+s.lineTo(0.6, 1.02); s.lineTo(1.55, 1.08); s.lineTo(1.62, 1.42); s.lineTo(-0.9, 1.42);
+s.quadraticCurveTo(-1.9, 1.38, -2.55, 1.16); s.quadraticCurveTo(-1.6, 1.0, -0.8, 0.98);
+s.lineTo(-0.55, 0.62); s.quadraticCurveTo(-0.62, 0.3, -1.05, 0.18); s.closePath();
+const anvilGeo = new THREE.ExtrudeGeometry(s, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 6, curveSegments: 40 });
+anvilGeo.translate(0, 0, -0.45);
+const steel = new THREE.MeshPhysicalMaterial({ color: 0x2c2b2d, metalness: 0.92, roughness: 0.36, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+const anvil = new THREE.Mesh(anvilGeo, steel); anvil.castShadow = true; anvil.receiveShadow = true; anvil.position.y = 0.9;
+rig.add(anvil);
+// Dřevěný špalek
+const stump = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.9, 64, 1), new THREE.MeshPhysicalMaterial({ color: 0x4a2f1f, roughness: 0.8, sheen: 0.4 }));
+stump.position.y = 0.45; stump.castShadow = true; stump.receiveShadow = true; rig.add(stump);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.17, 0.035, 16, 96), new THREE.MeshStandardMaterial({ color: 0x1d1c1d, metalness: 0.9, roughness: 0.4 }));
+ring.rotation.x = Math.PI / 2; ring.position.y = 0.72; rig.add(ring);
+
+// Rozžhavená spirála (volutu) na kovadlině
+const pts = [];
+for (let i = 0; i <= 160; i++) {
+  const t = i / 160; const a = t * Math.PI * 3.4; const r = 0.08 + (1 - t) * 0.0 + t * 0.62;
+  pts.push(new THREE.Vector3(-0.2 + Math.cos(a) * r * 0.9, 2.42 + Math.sin(a) * r * 0.55 * 0 + 0.02, Math.sin(a) * r * 0.9));
+}
+pts.push(new THREE.Vector3(1.6, 2.44, 0.2), new THREE.Vector3(2.6, 2.46, 0.35));
+const curve = new THREE.CatmullRomCurve3(pts);
+const hotMat = new THREE.MeshPhysicalMaterial({ color: 0x3a1a0c, emissive: 0xff5a12, emissiveIntensity: 2.2, roughness: 0.5, metalness: 0.4 });
+const scroll = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.055, 16, false), hotMat);
+scroll.castShadow = true; rig.add(scroll);
+
+// Kladivo
+const hammer = new THREE.Group();
+const hHead = new THREE.Shape();
+hHead.moveTo(-0.45, -0.14); hHead.lineTo(0.38, -0.14); hHead.quadraticCurveTo(0.52, -0.14, 0.52, 0); hHead.quadraticCurveTo(0.52, 0.14, 0.38, 0.14); hHead.lineTo(-0.45, 0.14); hHead.lineTo(-0.5, 0); hHead.closePath();
+const headGeo = new THREE.ExtrudeGeometry(hHead, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 5 });
+headGeo.translate(0, 0, -0.11);
+const head = new THREE.Mesh(headGeo, new THREE.MeshPhysicalMaterial({ color: 0x5c5a5c, metalness: 1, roughness: 0.28 }));
+hammer.add(head);
+const handleProf = [];
+for (let i = 0; i <= 20; i++) { const t = i / 20; handleProf.push(new THREE.Vector2(0.055 + Math.sin(t * Math.PI) * 0.018 - t * 0.008, -t * 1.5)); }
+handleProf.push(new THREE.Vector2(0, -1.5));
+const handle = new THREE.Mesh(new THREE.LatheGeometry(handleProf, 32), new THREE.MeshPhysicalMaterial({ color: 0x8a5a33, roughness: 0.55, clearcoat: 0.4 }));
+handle.position.y = 0.05; hammer.add(handle);
+hammer.traverse(o => o.castShadow = true);
+hammer.position.set(1.95, 1.2, 1.25); hammer.rotation.set(0.2, -0.6, -0.55);
+rig.add(hammer);
+
+// Jiskry
+const N = 140, sp = new Float32Array(N * 3), vel = [];
+for (let i = 0; i < N; i++) { vel.push({ x: (Math.random() - .5) * 0.9, y: 0.6 + Math.random() * 1.5, z: (Math.random() - .5) * 0.9, life: Math.random() }); }
+const sparkGeo = new THREE.BufferGeometry(); sparkGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ color: 0xffb35a, size: 0.05, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+rig.add(sparks);
+
+function layout() {
+  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const narrow = w < 900;
+  camera.position.set(narrow ? 0.2 : -1.2, narrow ? 5.2 : 4.2, narrow ? 11 : 9);
+  camera.lookAt(narrow ? 0 : -1.9, narrow ? 2.4 : 1.7, 0);
+  rig.position.set(narrow ? 0 : 0.6, 0, 0);
+  camera.updateProjectionMatrix();
+}
+layout(); addEventListener('resize', layout);
+const m = { x: 0, y: 0 };
+addEventListener('pointermove', e => { m.x = e.clientX / innerWidth - .5; m.y = e.clientY / innerHeight - .5; });
+
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  rig.rotation.y += ((-0.35 + m.x * 0.35 + Math.sin(t * 0.2) * 0.08) - rig.rotation.y) * 0.03;
+  rig.rotation.x += ((m.y * 0.06) - rig.rotation.x) * 0.03;
+  const pulse = 1.9 + Math.sin(t * 2.1) * 0.35 + Math.sin(t * 5.3) * 0.12;
+  hotMat.emissiveIntensity = pulse; glow.intensity = 14 + pulse * 3;
+  for (let i = 0; i < N; i++) {
+    const v = vel[i]; v.life += dt * 0.6;
+    if (v.life > 1) { v.life = 0; v.x = (Math.random() - .5) * 0.9; v.z = (Math.random() - .5) * 0.9; v.y = 0.6 + Math.random() * 1.5; }
+    const L = v.life; sp[i * 3] = -0.2 + v.x * L * 2; sp[i * 3 + 1] = 2.45 + v.y * L * 1.6 - L * L * 1.4; sp[i * 3 + 2] = v.z * L * 2;
+  }
+  sparkGeo.attributes.position.needsUpdate = true;
+  renderer.render(scene, camera);
+}
+if (reduce) { rig.rotation.y = -0.35; for (let i = 0; i < N; i++) { const v = vel[i]; sp[i*3] = -0.2 + v.x * v.life; sp[i*3+1] = 2.45 + v.y * v.life; sp[i*3+2] = v.z * v.life; } renderer.render(scene, camera); }
+else renderer.setAnimationLoop(tick);
+</script>
+</body>
+</html>

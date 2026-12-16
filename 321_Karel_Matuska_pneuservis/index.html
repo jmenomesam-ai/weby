@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karel Matuška – pneuservis a opravy karoserií · Racková</title>
+<meta name="description" content="Karel Matuška, Racková: pneuservis a opravy karoserií. Telefon +420 604 956 551.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--inkoust:#0f2a4a;--inkoust2:#173a63;--modra:#2f6fb3;--svetla:#dcebf8;--svetla2:#eef5fc;--bila:#fbfdff;--text:#13243a;--tlum:#52657d;--linka:#b9d0e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bila);color:var(--text);font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--modra);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.logo{font-family:Sora,sans-serif}
+.pruh{background:var(--inkoust);color:#cfe0f2;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:19px;color:var(--inkoust)}
+.logo small{display:block;font-family:Figtree,sans-serif;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--modra)}
+nav{display:flex;align-items:center;gap:26px}
+nav a{text-decoration:none;font-size:15px;color:var(--tlum);padding:10px 0}
+nav a:hover{color:var(--modra)}
+.htel{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1.5px solid var(--inkoust);border-radius:10px;color:var(--inkoust)!important;font-weight:600;white-space:nowrap}
+.htel:hover{background:var(--inkoust);color:#fff!important}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bila) 0%,var(--svetla2) 100%);border-bottom:1px solid var(--linka)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--linka) 1px,transparent 1px),linear-gradient(90deg,var(--linka) 1px,transparent 1px);background-size:56px 56px;opacity:.28;mask-image:radial-gradient(70% 80% at 70% 45%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(70% 80% at 70% 45%,#000 30%,transparent 80%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(24px,4vw,60px);padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(50px,7vw,90px)}
+.stitek{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--modra);background:#fff;border:1px solid var(--linka);border-radius:999px;padding:6px 14px 6px 8px}
+.stitek i{width:20px;height:20px;border-radius:50%;border:4px solid var(--modra)}
+h1{font-size:clamp(38px,4.6vw,62px);line-height:1.06;letter-spacing:-.025em;font-weight:600;color:var(--inkoust);margin:22px 0 18px}
+h1 span{color:var(--modra)}
+.lead{font-size:19px;color:var(--tlum);max-width:40ch}
+.akce{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:10px;text-decoration:none;font-weight:600;font-size:16px;font-family:inherit;border:0;cursor:pointer}
+.btn.plny{background:var(--inkoust);color:#fff}
+.btn.plny:hover{background:var(--modra)}
+.btn.svetly{background:#fff;color:var(--inkoust);border:1.5px solid var(--linka)}
+.btn.svetly:hover{border-color:var(--modra)}
+.kruh{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:end}
+.kruh .disk{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#ffffff 0%,#dfeaf6 55%,#c7daee 100%);box-shadow:inset 0 0 0 1px var(--linka),0 40px 80px -40px rgba(15,42,74,.45)}
+.kruh svg.ryska{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);pointer-events:none}
+#scena{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nahrada{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.nahrada svg{width:70%}
+.kotva{position:absolute;right:4%;bottom:6%;background:#fff;border:1px solid var(--linka);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--tlum);box-shadow:0 14px 30px -18px rgba(15,42,74,.5)}
+.kotva b{display:block;font-family:Sora,sans-serif;color:var(--inkoust);font-size:16px}
+section{padding:clamp(64px,9vw,116px) 0}
+.pas{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--linka);border-radius:22px;overflow:hidden;background:#fff}
+.pas article{padding:clamp(28px,4vw,48px);position:relative}
+.pas article+article{border-left:1px solid var(--linka);background:var(--svetla2)}
+.pas .ikona{width:64px;height:64px;margin-bottom:26px}
+.pas h3{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.02em;color:var(--inkoust);margin-bottom:10px}
+.pas p{color:var(--tlum);max-width:42ch}
+.nadpis{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.nadpis h2{font-size:clamp(30px,3.4vw,46px);line-height:1.1;letter-spacing:-.02em;font-weight:600;color:var(--inkoust);max-width:20ch}
+.nadpis p{color:var(--tlum);max-width:42ch}
+.provoz{background:var(--inkoust);color:#e3eef9}
+.provoz .nadpis h2{color:#fff}
+.provoz .nadpis p{color:#a9c2dc}
+.provoz-mrizka{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:stretch}
+figure{margin:0;border-radius:22px;overflow:hidden;position:relative}
+figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;aspect-ratio:16/10}
+figcaption{position:absolute;left:16px;bottom:16px;background:rgba(15,42,74,.82);color:#fff;font-size:14px;padding:8px 14px;border-radius:10px}
+.info{border:1px solid rgba(185,208,230,.3);border-radius:22px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.info h3{font-size:24px;color:#fff;font-weight:600}
+.info p{color:#a9c2dc}
+.info .adr{font-family:Sora,sans-serif;font-size:22px;color:#fff;line-height:1.35}
+.info a.mapa{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#9cc8f2;font-weight:600;text-underline-offset:4px}
+.kontakt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.velky-tel{display:inline-block;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(34px,4.8vw,60px);letter-spacing:-.03em;line-height:1.05;color:var(--inkoust);text-decoration:none;margin:20px 0 26px;white-space:nowrap;border-bottom:3px solid var(--modra);padding-bottom:6px}
+.velky-tel:hover{color:var(--modra)}
+.radky{display:grid;gap:14px}
+.radky div{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--linka);border-radius:14px;background:#fff}
+.radky span{flex:none;width:72px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--modra);padding-top:3px}
+.radky a{overflow-wrap:anywhere;text-underline-offset:4px;text-decoration-color:var(--linka)}
+form{display:grid;gap:16px;background:#fff;border:1px solid var(--linka);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -40px rgba(15,42,74,.4)}
+form h3{font-size:24px;font-weight:600;color:var(--inkoust)}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--inkoust)}
+input,textarea{font:inherit;font-weight:400;color:var(--text);border:1px solid var(--linka);background:var(--svetla2);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--modra);outline-offset:0}
+footer{border-top:1px solid var(--linka);padding:28px 0 100px;font-size:14px;color:var(--tlum)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.plovouci{position:fixed;right:16px;bottom:16px;z-index:20;display:none;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:14px;background:var(--inkoust);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 14px 30px rgba(15,42,74,.35)}
+@media (max-width:920px){
+ nav a:not(.htel){display:none}
+ .hero .wrap{grid-template-columns:1fr}
+ .kruh{justify-self:center;max-width:440px;order:-1}
+ .pas,.provoz-mrizka,.kontakt{grid-template-columns:1fr}
+ .pas article+article{border-left:0;border-top:1px solid var(--linka)}
+ .plovouci{display:inline-flex}
+}
+@media (max-width:560px){
+ .logo{font-size:16px}
+ .htel{padding:0 13px;font-size:14px}
+ .htel .ttx{display:none}
+ .kruh{max-width:300px}
+ .kruh svg.ryska{display:none}
+ .kotva{right:-4px;bottom:-6px;padding:9px 12px;font-size:13px}
+ .velky-tel{font-size:clamp(30px,9.6vw,42px)}
+ .radky div{flex-direction:column;gap:2px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Karel Matuška – pneuservis – návrh k nezávaznému posouzení</div>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="Karel Matuška – pneuservis, úvod">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0f2a4a"/><circle cx="20" cy="20" r="11" fill="none" stroke="#dcebf8" stroke-width="2"/><circle cx="20" cy="20" r="3.5" fill="#2f6fb3"/><g stroke="#dcebf8" stroke-width="1.6"><path d="M20 9v7M20 24v7M9 20h7M24 20h7"/></g></svg>
+   <span>Karel Matuška<small>Pneuservis · Racková</small></span>
+  </a>
+  <nav>
+   <a href="#sluzby">Služby</a>
+   <a href="#provozovna">Provozovna</a>
+   <a href="#kontakt">Kontakt</a>
+   <a class="htel" href="tel:+420604956551" aria-label="Zavolat +420 604 956 551"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span class="ttx">604 956 551</span></a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0" aria-label="Úvod">
+ <div class="wrap">
+  <div>
+   <div class="stitek"><i></i>Pneuservis a karoserie v Rackové</div>
+   <h1>Pneumatiky i karoserie <span>na jednom místě.</span></h1>
+   <p class="lead">Provozuji pneuservis a nabízím také opravy karoserií. Zavolejte a domluvíme se, kdy můžete přijet.</p>
+   <div class="akce">
+    <a class="btn plny" href="tel:+420604956551">Zavolat 604 956 551</a>
+    <a class="btn svetly" href="#kontakt">Napsat zprávu</a>
+   </div>
+  </div>
+  <div class="kruh">
+   <svg class="ryska" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.4" fill="none" stroke="#b9d0e6" stroke-width=".25" stroke-dasharray=".6 1.4"/><path d="M50 .6v3M50 96.4v3M.6 50h3M96.4 50h3" stroke="#2f6fb3" stroke-width=".4"/></svg>
+   <div class="disk">
+    <canvas id="scena" aria-hidden="true"></canvas>
+    <div class="nahrada" id="nahrada" aria-hidden="true">
+     <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#16181b"/><circle cx="100" cy="100" r="52" fill="#c9d3de"/><circle cx="100" cy="100" r="14" fill="#2f6fb3"/><g stroke="#8a97a6" stroke-width="9" stroke-linecap="round"><path d="M100 86V54M113 96l30-10M108 112l19 26M92 112l-19 26M87 96l-30-10"/></g></svg>
+    </div>
+   </div>
+   <div class="kotva"><b>Racková 40</b>760 01</div>
+  </div>
+ </div>
+</section>
+
+<section id="sluzby">
+ <div class="wrap">
+  <div class="nadpis"><h2>Dvě věci, se kterými vám pomůžu</h2><p>Krátce a jasně: pneuservis a opravy karoserií. Podrobnosti rád probere Karel Matuška po telefonu.</p></div>
+  <div class="pas">
+   <article>
+    <svg class="ikona" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#0f2a4a" stroke-width="6"/><circle cx="32" cy="32" r="14" fill="none" stroke="#2f6fb3" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="#2f6fb3"/></svg>
+    <h3>Pneuservis</h3>
+    <p>Provoz pneuservisu přímo v Rackové. S čím přijedete a kdy, domluvíme předem po telefonu.</p>
+   </article>
+   <article>
+    <svg class="ikona" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40c0-6 4-9 11-10l10-2c5-6 10-9 19-9 6 0 10 3 13 9l1 2v10z" fill="none" stroke="#0f2a4a" stroke-width="3.5" stroke-linejoin="round"/><circle cx="18" cy="42" r="6" fill="#fff" stroke="#2f6fb3" stroke-width="3.5"/><circle cx="48" cy="42" r="6" fill="#fff" stroke="#2f6fb3" stroke-width="3.5"/></svg>
+    <h3>Opravy karoserií</h3>
+    <p>Kromě pneumatik nabízím i opravy karoserií. Popište, co se s vozem stalo, a domluvíme další postup.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="provoz" id="provozovna">
+ <div class="wrap">
+  <div class="nadpis"><h2>Provozovna v Rackové</h2><p>Pneuservis najdete v Rackové u Zlína, na adrese Racková 40.</p></div>
+  <div class="provoz-mrizka">
+   <figure><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/XVIBKAQ.jpeg?fl=res,1200,,3" alt="Vstup do pneuservisu s nápisem PNEUSERVIS ve výloze" loading="lazy" width="1200" height="750"><figcaption>Vstup do pneuservisu</figcaption></figure>
+   <div class="info">
+    <div><h3>Kde nás najdete</h3><p style="margin-top:8px">Před příjezdem raději zavolejte, ať na vás máme čas.</p></div>
+    <div><div class="adr">Racková 40<br>760 01 Racková</div><a class="mapa" href="https://mapy.cz/zakladni?q=Rackov%C3%A1%2040%2C%20760%2001%20Rackov%C3%A1" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wrap kontakt">
+  <div>
+   <h2 style="font-size:clamp(30px,3.4vw,46px);line-height:1.1;letter-spacing:-.02em;font-weight:600;color:var(--inkoust)">Zavolejte, domluvíme termín</h2>
+   <a class="velky-tel" href="tel:+420604956551">604 956 551</a>
+   <div class="radky">
+    <div><span>E-mail</span><a href="mailto:karel.hospoda@seznam.cz">karel.hospoda@seznam.cz</a></div>
+    <div><span>Adresa</span><a href="https://mapy.cz/zakladni?q=Rackov%C3%A1%2040%2C%20760%2001%20Rackov%C3%A1" target="_blank" rel="noopener">Racková 40, 760 01 Racková – Mapy.cz</a></div>
+   </div>
+  </div>
+  <form id="formular" novalidate>
+   <h3>Napište zprávu</h3>
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete<textarea name="zprava" required placeholder="Např. přezutí, rozměr pneumatik, oprava karoserie…"></textarea></label>
+   <button class="btn plny" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© Karel Matuška – pneuservis · Racková 40, 760 01</span><a href="tel:+420604956551">+420 604 956 551</a></div></footer>
+<a class="plovouci" href="tel:+420604956551"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('formular').addEventListener('submit',function(e){
+ e.preventDefault();
+ var f=e.target,t='Jméno: '+f.jmeno.value+'\nTelefon: '+f.telefon.value+'\n\n'+f.zprava.value;
+ location.href='mailto:karel.hospoda@seznam.cz?subject='+encodeURIComponent('Dotaz z webu – pneuservis')+'&body='+encodeURIComponent(t);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const cv=document.getElementById('scena');
+const nahrada=()=>{cv.style.display='none';document.getElementById('nahrada').style.display='flex';};
+let r=null;
+try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){nahrada();}
+if(r){
+const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobil=innerWidth<700;
+r.setPixelRatio(Math.min(devicePixelRatio,mobil?1.5:2));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+const sc=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(r);
+sc.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+
+const podl=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.25}));
+podl.rotation.x=-Math.PI/2;podl.receiveShadow=true;sc.add(podl);
+
+const guma=new THREE.MeshPhysicalMaterial({color:0x17191c,roughness:.82,metalness:0,sheen:.4,sheenColor:0x3a4656});
+const alu=new THREE.MeshPhysicalMaterial({color:0xd6dde6,metalness:1,roughness:.18,clearcoat:.8,clearcoatRoughness:.08});
+const modra=new THREE.MeshPhysicalMaterial({color:0x2f6fb3,metalness:.3,roughness:.32,clearcoat:.9});
+const inkoust=new THREE.MeshPhysicalMaterial({color:0x0f2a4a,metalness:.35,roughness:.4,clearcoat:.6});
+
+function pneu(R,sirka,dezen){
+ const g=new THREE.Group();
+ const p=[];const vnit=R*.64;
+ for(let i=0;i<=40;i++){const a=-Math.PI/2+Math.PI*i/40;const bok=Math.cos(a);p.push(new THREE.Vector2(vnit+(R-vnit)*(.5+.5*bok)*1.0+(bok>0?0:0),sirka/2*Math.sin(a)*(0.92+0.08*bok)));}
+ const t=new THREE.Mesh(new THREE.LatheGeometry(p,96),guma);t.castShadow=true;t.receiveShadow=true;g.add(t);
+ if(dezen){
+  const blok=new RoundedBoxGeometry(.11,.06,sirka*.36,2,.02);
+  for(let i=0;i<48;i++){const a=i/48*Math.PI*2;for(const s of [-1,1]){const b=new THREE.Mesh(blok,guma);b.position.set(Math.cos(a)*(R+.005),Math.sin(a)*(R+.005)*0,0);
+   b.position.set(Math.cos(a+(s>0?0:.065))*(R-.01),s*sirka*.2,Math.sin(a+(s>0?0:.065))*(R-.01));b.rotation.y=-a;b.rotation.z=Math.PI/2;g.add(b);}}
+ }
+ return g;
+}
+function disk(R){
+ const g=new THREE.Group();
+ const prof=[new THREE.Vector2(.0,.1),new THREE.Vector2(R*.18,.1),new THREE.Vector2(R*.24,.06),new THREE.Vector2(R*.9,.12),new THREE.Vector2(R,.16),new THREE.Vector2(R*1.02,.1),new THREE.Vector2(R*1.02,-.12),new THREE.Vector2(R*.9,-.14),new THREE.Vector2(0,-.08)];
+ const m=new THREE.Mesh(new THREE.LatheGeometry(prof,80),alu);m.castShadow=true;g.add(m);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(R*.14,R*.16,.06,40),inkoust);hub.position.y=.13;g.add(hub);
+ for(let i=0;i<5;i++){
+  const sh=new THREE.Shape();sh.moveTo(-.05,0);sh.lineTo(-.11,R*.82);sh.lineTo(.11,R*.82);sh.lineTo(.05,0);sh.lineTo(-.05,0);
+  const sg=new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelThickness:.03,bevelSize:.025,bevelSegments:5});
+  const s=new THREE.Mesh(sg,alu);s.rotation.x=-Math.PI/2;s.rotation.z=0;
+  const piv=new THREE.Group();piv.rotation.y=i*Math.PI*2/5;s.position.y=.1;piv.add(s);g.add(piv);
+ }
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5+Math.PI/5;const sr=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.05,16),inkoust);sr.position.set(Math.cos(a)*R*.2,.15,Math.sin(a)*R*.2);g.add(sr);}
+ return g;
+}
+// vyvažovačka
+const stroj=new THREE.Group();sc.add(stroj);
+const skrin=new THREE.Mesh(new RoundedBoxGeometry(1.5,1.25,1.1,6,.14),modra);skrin.position.set(-.95,.63,0);skrin.castShadow=true;skrin.receiveShadow=true;stroj.add(skrin);
+const deska=new THREE.Mesh(new RoundedBoxGeometry(1.6,.08,1.2,4,.03),inkoust);deska.position.set(-.95,1.29,0);stroj.add(deska);
+const hridel=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.1,32),alu);hridel.rotation.z=Math.PI/2;hridel.position.set(.2,.95,0);stroj.add(hridel);
+const kryt=new THREE.Mesh(new THREE.TorusGeometry(.9,.04,12,80,Math.PI),inkoust);kryt.position.set(.55,.95,0);kryt.rotation.y=Math.PI/2;kryt.rotation.x=-.25;stroj.add(kryt);
+// kolo na hřídeli
+const kolo=new THREE.Group();kolo.position.set(.62,.95,0);stroj.add(kolo);
+const k1=new THREE.Group();k1.add(pneu(.78,.5,true));const d1=disk(.5);d1.position.y=0;k1.add(d1);
+k1.rotation.z=Math.PI/2;kolo.add(k1);
+// stoh pneumatik vzadu
+const stoh=new THREE.Group();stoh.position.set(-1.6,0,-1.9);sc.add(stoh);
+for(let i=0;i<4;i++){const t=pneu(.7,.42,false);t.position.y=.21+i*.43;t.rotation.y=i*.7;stoh.add(t);}
+const stoh2=new THREE.Group();stoh2.position.set(1.7,0,-1.6);sc.add(stoh2);
+for(let i=0;i<2;i++){const t=pneu(.7,.42,false);t.position.y=.21+i*.43;stoh2.add(t);}
+// světla
+const klic=new THREE.DirectionalLight(0xffffff,2.3);klic.position.set(4,8,6);klic.castShadow=true;
+klic.shadow.mapSize.set(mobil?1024:2048,mobil?1024:2048);klic.shadow.radius=7;klic.shadow.bias=-.0005;
+Object.assign(klic.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:25});sc.add(klic);
+sc.add(new THREE.HemisphereLight(0xeaf3ff,0xb9cde2,.55));
+const modreSv=new THREE.PointLight(0x7fb4ff,8,9);modreSv.position.set(2.5,2,2);sc.add(modreSv);
+
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+function rozmer(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',rozmer);rozmer();
+function snimek(t){
+ mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+ kolo.rotation.x=klid?.4:t*.0012;
+ sc.rotation.y=-.5+mx*.35+(klid?0:Math.sin(t*.0002)*.08);
+ cam.position.set(.4,2.6-my*.7,6.6);
+ cam.lookAt(-.2,.85,-.3);
+ r.render(sc,cam);
+}
+if(klid){snimek(0);addEventListener('resize',()=>snimek(0));}
+else{r.setAnimationLoop(snimek);}
+}
+</script>
+</body>
+</html>

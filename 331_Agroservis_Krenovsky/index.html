@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agroservis Křenovský – mobilní servis zemědělské techniky a zahradní služby</title>
+<meta name="description" content="Mobilní servis zemědělské techniky ve Zlínském kraji: opravy traktorů a zemědělských strojů přímo u zákazníka. Zahradní služby, rizikové kácení, sečení a frézování náletů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --ink:#10284d; --ink2:#1c4683; --blue:#2f6fd0; --sky:#dce9f8; --paper:#f4f8fd; --line:rgba(16,40,77,.18);
+  --field:#5f8f4e; --white:#fff;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.demo{background:var(--ink);color:#cfe0f7;font-size:13px;text-align:center;padding:7px 14px;line-height:1.4}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,248,253,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand svg{flex:none}
+.brand b{font-family:var(--head);font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--ink2);font-weight:500;letter-spacing:.02em}
+.htel{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);font-size:15px}
+.htel:hover{background:var(--ink);color:#fff}
+
+/* HERO */
+.hero{position:relative;height:min(88vh,820px);min-height:600px;background:linear-gradient(180deg,#e6f0fb 0%,#f4f8fd 70%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.fallback svg{width:min(70%,620px);height:auto}
+.no3d .fallback{display:flex}
+.marks{position:absolute;inset:0;pointer-events:none}
+.marks .h{position:absolute;left:24px;right:24px;top:22%;border-top:1px dashed rgba(16,40,77,.16)}
+.marks .v{position:absolute;top:0;bottom:0;right:16%;border-left:1px dashed rgba(16,40,77,.12)}
+.marks span{position:absolute;font-size:12px;color:var(--ink2);letter-spacing:.06em;background:var(--paper);padding:2px 8px;border-radius:4px}
+.card{position:absolute;left:max(24px,calc((100vw - 1180px)/2 + 24px));bottom:56px;width:min(520px,calc(100% - 48px));background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:30px 32px;box-shadow:0 30px 60px -30px rgba(16,40,77,.35)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--blue)}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-.025em;margin:12px 0 14px}
+.lead{font-size:18px;color:#2b4166}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:1.5px solid var(--ink);cursor:pointer;font-family:var(--body)}
+.btn.p{background:var(--ink);color:#fff}
+.btn.p:hover{background:var(--ink2)}
+.btn.s{background:transparent;color:var(--ink)}
+.btn.s:hover{background:var(--sky)}
+
+section{padding:96px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sh h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;max-width:640px}
+.sh p{max-width:420px;color:#3a5079}
+.num{font-family:var(--head);font-size:14px;color:var(--blue);font-weight:700;letter-spacing:.06em;display:block;margin-bottom:10px}
+
+/* two fields */
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+.pane{border-radius:26px;padding:38px;position:relative;overflow:hidden}
+.pane.a{background:var(--ink);color:#e6effb}
+.pane.b{background:#fff;border:1px solid var(--line)}
+.pane h3{font-family:var(--head);font-size:28px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.pane p.k{opacity:.85;margin-bottom:22px}
+.pane ul{list-style:none;display:grid;gap:12px}
+.pane li{display:flex;gap:14px;align-items:flex-start;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.pane.b li{border-top-color:var(--line)}
+.pane li i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:12px;margin-top:3px;opacity:.8}
+.pane .deco{position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;opacity:.12}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.brands span{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:600;font-size:15px}
+
+/* route */
+.route{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:31px;border-top:2px dashed rgba(47,111,208,.35)}
+.step{padding:0 26px;position:relative;text-align:center}
+.step .dot{width:62px;height:62px;border-radius:50%;background:var(--paper);border:2px solid var(--blue);display:grid;place-items:center;margin:0 auto 20px;position:relative;font-family:var(--head);font-weight:800;font-size:22px;color:var(--blue)}
+.step h3{font-family:var(--head);font-size:22px;margin-bottom:6px}
+.step p{color:#3a5079;max-width:300px;margin:0 auto}
+
+/* quote band */
+.band{padding:84px 0;background:linear-gradient(120deg,#16386b,#10284d);color:#e9f1fc;position:relative;overflow:hidden}
+.band p{font-family:var(--head);font-size:clamp(26px,3.6vw,42px);font-weight:600;line-height:1.18;letter-spacing:-.015em;max-width:900px}
+.band p em{font-style:normal;color:#8fbaf3}
+.band svg{position:absolute;right:-60px;top:-60px;width:360px;opacity:.12}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.bigtel{display:inline-block;font-family:var(--head);font-weight:800;font-size:clamp(30px,5vw,52px);letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1.1;margin:6px 0 20px}
+.bigtel:hover{color:var(--blue)}
+.cl{list-style:none;display:grid;gap:14px}
+.cl li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.cl small{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.cl a{font-weight:600;word-break:break-word}
+.cl .ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sky);display:grid;place-items:center}
+form{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px}
+form h3{font-family:var(--head);font-size:26px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:13px 15px;border-radius:12px;border:1.5px solid rgba(16,40,77,.22);background:var(--paper);margin-bottom:16px;min-height:48px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,208,.2)}
+textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .note{font-size:13px;color:#56698c;margin-top:12px}
+footer{padding:36px 0 110px;border-top:1px solid var(--line);font-size:14px;color:#4a5f84}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:0 22px;min-height:54px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(16,40,77,.6)}
+
+@media (max-width:900px){
+  .two,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:34px}
+  .steps:before{display:none}
+  .marks .v{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:68px 0}
+  .wrap{padding:0 18px}
+  .brand small{display:none}
+  .brand b{font-size:16px}
+  .htel{padding:0 12px;font-size:14px}
+  .htel svg{display:none}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  #scene{position:relative;height:58vh;min-height:330px;inset:auto}
+  .fallback{height:58vh}
+  .marks{display:none}
+  .card{position:relative;left:auto;bottom:auto;width:auto;margin:-50px 14px 22px;padding:24px 22px}
+  .pane{padding:28px 22px}
+  form{padding:24px 18px}
+  .row2{grid-template-columns:1fr;gap:0}
+  .fab{display:inline-flex}
+  .bigtel{font-size:clamp(26px,8.4vw,40px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Agroservis Křenovský – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Agroservis Křenovský – úvod">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="#10284d" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="#2f6fd0"/><g stroke="#10284d" stroke-width="2.4" stroke-linecap="round"><path d="M19 4v6M19 28v6M4 19h6M28 19h6M8.4 8.4l4.2 4.2M25.4 25.4l4.2 4.2M29.6 8.4l-4.2 4.2M12.6 25.4l-4.2 4.2"/></g></svg>
+      <span><b>Agroservis Křenovský</b><small>Servis techniky · zahrada a terén</small></span>
+    </a>
+    <a class="htel" href="tel:+420604128069"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>604 128 069</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0" aria-label="Úvod">
+  <div id="scene" role="img" aria-label="3D model traktoru na posečené louce"></div>
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 600 340"><ellipse cx="300" cy="300" rx="270" ry="30" fill="#c9dccb"/><rect x="170" y="150" width="210" height="80" rx="24" fill="#1d4f9a"/><rect x="300" y="70" width="110" height="110" rx="14" fill="none" stroke="#10284d" stroke-width="10"/><circle cx="370" cy="240" r="68" fill="#1b2433"/><circle cx="370" cy="240" r="32" fill="#e7eef8"/><circle cx="200" cy="262" r="40" fill="#1b2433"/><circle cx="200" cy="262" r="18" fill="#e7eef8"/></svg>
+  </div>
+  <div class="marks" aria-hidden="true"><div class="h"><span style="left:0;top:-12px">ZETOR · KUBOTA · VALTRA · PÖTTINGER</span></div><div class="v"></div></div>
+  <div class="card">
+    <span class="eyebrow">Mobilní servis · Zlínský kraj</span>
+    <h1>Agroservis Křenovský</h1>
+    <p class="lead">Opravy traktorů a zemědělských strojů přímo u vás. K tomu zahradní služby a práce v náročném terénu.</p>
+    <div class="btns">
+      <a class="btn p" href="tel:+420604128069">Zavolat 604 128 069</a>
+      <a class="btn s" href="#kontakt">Napsat poptávku</a>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="num">01 — Co dělám</span><h2>Stroje i zahrada. Tam, kde je potřeba.</h2></div>
+      <p>Za zákazníkem přijedu: traktor ani stroj nemusíte nikam převážet. A když je třeba uklidit pozemek nebo zvládnout práci ve svahu, poradím si i s tím.</p>
+    </div>
+    <div class="two">
+      <article class="pane a">
+        <h3>Servis zemědělské techniky</h3>
+        <p class="k">Mobilní servis po celém Zlínském kraji.</p>
+        <ul>
+          <li><i>✓</i><span>Opravy traktorů přímo u zákazníka</span></li>
+          <li><i>✓</i><span>Opravy zemědělských strojů na místě</span></li>
+          <li><i>✓</i><span>Zkušenosti se stroji běžných značek</span></li>
+        </ul>
+        <div class="brands" aria-label="Značky"><span>Zetor</span><span>Kubota</span><span>Valtra</span><span>Pöttinger</span><span>a další</span></div>
+        <svg class="deco" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="14" fill="#fff"/></svg>
+      </article>
+      <article class="pane b">
+        <h3>Zahradní služby a terén</h3>
+        <p class="k">Profesionální práce i tam, kde je to náročné.</p>
+        <ul>
+          <li><i>✓</i><span>Rizikové kácení stromů</span></li>
+          <li><i>✓</i><span>Sečení travních ploch</span></li>
+          <li><i>✓</i><span>Frézování náletů</span></li>
+          <li><i>✓</i><span>Práce v náročném terénu</span></li>
+        </ul>
+        <svg class="deco" viewBox="0 0 100 100" aria-hidden="true" style="opacity:.08"><path d="M50 8c22 10 30 34 22 52-6 13-16 18-22 18s-16-5-22-18C20 42 28 18 50 8z" fill="#5f8f4e"/><rect x="47" y="70" width="6" height="26" fill="#5f8f4e"/></svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="route">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="num">02 — Jak to probíhá</span><h2>Bez převážení a zbytečných cest</h2></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="dot">1</div><h3>Zavoláte</h3><p>Popíšete, o jaký stroj jde a co se děje, nebo jakou práci na pozemku potřebujete.</p></div>
+      <div class="step"><div class="dot">2</div><h3>Domluvíme se</h3><p>Dohodneme termín a místo, kam mám přijet.</p></div>
+      <div class="step"><div class="dot">3</div><h3>Práce na místě</h3><p>Oprava proběhne přímo u vás, na dvoře, v areálu nebo na poli.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/></svg>
+  <div class="wrap"><p>Stroj stojí a práce čeká? <em>Servis přijede za vámi</em> – ať jste v Březnici, nebo kdekoli ve Zlínském kraji.</p></div>
+</div>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <span class="num">03 — Kontakt</span>
+      <h2 style="font-family:var(--head);font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;margin-bottom:10px">Zavolejte, domluvíme se</h2>
+      <a class="bigtel" href="tel:+420604128069">+420 604 128 069</a>
+      <ul class="cl">
+        <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10284d" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>E-mail</small><a href="mailto:agroserviskrenovsky@gmail.com">agroserviskrenovsky@gmail.com</a></span></li>
+        <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10284d" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Adresa</small>Březnice 299, 760 01<br><a href="https://mapy.cz/zakladni?q=B%C5%99eznice%20299%2C%20760%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></span></li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <h3>Poptávka</h3>
+      <div class="row2">
+        <div><label for="jm">Jméno</label><input id="jm" name="jm" autocomplete="name" required></div>
+        <div><label for="tl">Telefon</label><input id="tl" name="tl" type="tel" autocomplete="tel"></div>
+      </div>
+      <label for="co">O co jde</label>
+      <select id="co" name="co"><option>Oprava traktoru</option><option>Oprava zemědělského stroje</option><option>Rizikové kácení</option><option>Sečení travních ploch</option><option>Frézování náletů</option><option>Něco jiného</option></select>
+      <label for="zp">Zpráva</label>
+      <textarea id="zp" name="zp" placeholder="Typ stroje, závada nebo popis práce a místo"></textarea>
+      <button class="btn p" type="submit" style="width:100%">Odeslat e-mailem</button>
+      <p class="note">Odesláním se otevře váš e-mailový program s předvyplněnou zprávou.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Agroservis Křenovský · Březnice 299, 760 01</span><span>Mobilní servis zemědělské techniky a zahradní služby</span></div></footer>
+<a class="fab" href="tel:+420604128069"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var g=function(i){return document.getElementById(i).value.trim()};
+  var body='Jméno: '+g('jm')+'\nTelefon: '+g('tl')+'\nO co jde: '+g('co')+'\n\n'+g('zp');
+  location.href='mailto:agroserviskrenovsky@gmail.com?subject='+encodeURIComponent('Poptávka z webu – '+g('co'))+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host=document.getElementById('scene');
+const hero=document.querySelector('.hero');
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  if(!renderer.getContext()) throw new Error('no gl');
+}catch(e){hero.classList.add('no3d');throw e;}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=innerWidth<640;
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+host.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,0.1,100);
+
+const sun=new THREE.DirectionalLight(0xfff4e2,2.2);
+sun.position.set(6,9,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});sun.shadow.radius=6;sun.shadow.bias=-0.0004;
+scene.add(sun);scene.add(new THREE.HemisphereLight(0xdfeaff,0x6b8a5a,0.6));
+
+/* ground: mown stripes */
+const cv=document.createElement('canvas');cv.width=512;cv.height=512;const cx=cv.getContext('2d');
+for(let i=0;i<8;i++){cx.fillStyle=i%2?'#7fa86a':'#93ba7c';cx.fillRect(i*64,0,64,512);}
+for(let k=0;k<2600;k++){cx.fillStyle=`rgba(${40+Math.random()*40},${90+Math.random()*50},40,${Math.random()*.25})`;cx.fillRect(Math.random()*512,Math.random()*512,1.5,4);}
+const gtex=new THREE.CanvasTexture(cv);gtex.colorSpace=THREE.SRGBColorSpace;gtex.wrapS=gtex.wrapT=THREE.RepeatWrapping;gtex.repeat.set(2,2);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshStandardMaterial({map:gtex,roughness:.95}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const rim=new THREE.Mesh(new THREE.RingGeometry(9,9.06,128),new THREE.MeshBasicMaterial({color:0x2f6fd0,transparent:true,opacity:.5}));
+rim.rotation.x=-Math.PI/2;rim.position.y=.005;scene.add(rim);
+
+/* materials */
+const paint=new THREE.MeshPhysicalMaterial({color:0x1d4f9a,roughness:.32,metalness:.15,clearcoat:1,clearcoatRoughness:.12});
+const cream=new THREE.MeshPhysicalMaterial({color:0xeef2f6,roughness:.35,metalness:.2,clearcoat:.6});
+const rubber=new THREE.MeshStandardMaterial({color:0x1a1d22,roughness:.85});
+const steel=new THREE.MeshStandardMaterial({color:0x9aa3ad,roughness:.28,metalness:1});
+const dark=new THREE.MeshStandardMaterial({color:0x22262d,roughness:.5,metalness:.5});
+const glass=new THREE.MeshPhysicalMaterial({color:0xcfe3f7,roughness:.04,transmission:.85,thickness:.05,transparent:true,opacity:.55,ior:1.4});
+const seatM=new THREE.MeshStandardMaterial({color:0x2a2a2e,roughness:.7});
+
+const tractor=new THREE.Group();scene.add(tractor);
+function sh(m){m.castShadow=true;m.receiveShadow=true;return m;}
+
+/* wheels via lathe */
+function wheel(R,W){
+  const g=new THREE.Group();
+  const pts=[];const t=R*0.36;
+  for(let i=0;i<=24;i++){const a=-Math.PI/2+Math.PI*i/24;pts.push(new THREE.Vector2(R-t+Math.cos(a)*t*.9+t*.1,Math.sin(a)*W/2));}
+  const tire=sh(new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(R-t,-W/2),...pts,new THREE.Vector2(R-t,W/2)],64),rubber));
+  tire.rotation.x=Math.PI/2;g.add(tire);
+  const lug=new RoundedBoxGeometry(W*.42,R*.09,R*.16,2,.02);
+  const n=Math.round(R*30);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;for(const s of[-1,1]){const m=sh(new THREE.Mesh(lug,rubber));m.position.set(Math.cos(a)*(R-.01),Math.sin(a)*(R-.01),s*W*.22);m.rotation.z=a;m.rotation.y=s*.35;m.rotation.order='ZYX';g.add(m);}}
+  const rp=[new THREE.Vector2(0,-W*.32),new THREE.Vector2(R*.5,-W*.32),new THREE.Vector2(R*.62,-W*.2),new THREE.Vector2(R*.64,W*.1),new THREE.Vector2(R*.3,W*.14),new THREE.Vector2(R*.18,W*.3),new THREE.Vector2(0,W*.3)];
+  const rimM=sh(new THREE.Mesh(new THREE.LatheGeometry(rp,48),cream));rimM.rotation.x=Math.PI/2;g.add(rimM);
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const b=sh(new THREE.Mesh(new THREE.CylinderGeometry(R*.035,R*.035,.04,12),steel));b.rotation.x=Math.PI/2;b.position.set(Math.cos(a)*R*.14,Math.sin(a)*R*.14,W*.31);g.add(b);}
+  return g;
+}
+const RR=.82,FR=.46,TW=1.62;
+const wheels=[];
+for(const s of[-1,1]){
+  const r=wheel(RR,.5);r.position.set(-.85,RR,s*(TW/2));if(s<0)r.rotation.y=Math.PI;tractor.add(r);wheels.push([r,RR]);
+  const f=wheel(FR,.3);f.position.set(1.55,FR,s*(TW/2-.1));if(s<0)f.rotation.y=Math.PI;tractor.add(f);wheels.push([f,FR]);
+}
+
+/* hood: side profile extruded */
+const hp=new THREE.Shape();
+hp.moveTo(-.45,.72);hp.lineTo(1.95,.72);hp.quadraticCurveTo(2.12,.72,2.12,.9);hp.lineTo(2.12,1.32);hp.quadraticCurveTo(2.1,1.46,1.94,1.48);hp.lineTo(-.25,1.62);hp.quadraticCurveTo(-.45,1.62,-.45,1.45);hp.closePath();
+const hood=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(hp,{depth:.62,bevelEnabled:true,bevelThickness:.09,bevelSize:.08,bevelSegments:6,curveSegments:24}),paint));
+hood.position.z=-.31;tractor.add(hood);
+/* grille */
+const gr=new THREE.Group();
+for(let i=0;i<7;i++){const b=sh(new THREE.Mesh(new RoundedBoxGeometry(.04,.5,.06,2,.015),dark));b.position.set(2.215,1.1,-.27+i*.09);gr.add(b);}
+tractor.add(gr);
+for(const s of[-1,1]){const l=new THREE.Mesh(new THREE.SphereGeometry(.07,24,16),new THREE.MeshStandardMaterial({color:0xfff6d8,emissive:0xffe9a8,emissiveIntensity:.7,roughness:.2}));l.position.set(2.18,1.38,s*.24);tractor.add(l);}
+/* chassis under */
+const ch=sh(new THREE.Mesh(new RoundedBoxGeometry(2.6,.36,.56,4,.1),dark));ch.position.set(.55,.62,0);tractor.add(ch);
+/* rear fenders */
+for(const s of[-1,1]){
+  const fg=new THREE.TorusGeometry(RR+.13,.07,16,64,Math.PI*.85);
+  const fe=sh(new THREE.Mesh(fg,paint));fe.position.set(-.85,RR,s*(TW/2));fe.rotation.z=Math.PI*.08;fe.scale.set(1,1,3.4);tractor.add(fe);
+}
+/* cab */
+const cab=new THREE.Group();cab.position.set(-.85,1.55,0);tractor.add(cab);
+const fl=sh(new THREE.Mesh(new RoundedBoxGeometry(1.3,.14,1.3,4,.05),dark));cab.add(fl);
+const posts=[[.58,.58],[.58,-.58],[-.58,.58],[-.58,-.58]];
+for(const [x,z] of posts){const p=sh(new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,1.45,16),paint));p.position.set(x,.78,z);cab.add(p);}
+const roof=sh(new THREE.Mesh(new RoundedBoxGeometry(1.5,.16,1.5,5,.07),cream));roof.position.y=1.55;cab.add(roof);
+const gF=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.25),glass);gF.position.set(.585,.8,0);gF.rotation.y=Math.PI/2;cab.add(gF);
+for(const s of[-1,1]){const g=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.25),glass);g.position.set(0,.8,s*.585);cab.add(g);}
+const seat=sh(new THREE.Mesh(new RoundedBoxGeometry(.42,.12,.42,4,.05),seatM));seat.position.set(-.15,.35,0);cab.add(seat);
+const back=sh(new THREE.Mesh(new RoundedBoxGeometry(.1,.42,.4,4,.04),seatM));back.position.set(-.36,.56,0);cab.add(back);
+const sw=sh(new THREE.Mesh(new THREE.TorusGeometry(.16,.025,10,32),dark));sw.position.set(.3,.72,0);sw.rotation.y=Math.PI/2;sw.rotation.x=.5;cab.add(sw);
+/* exhaust */
+const ex=sh(new THREE.Mesh(new THREE.CylinderGeometry(.055,.06,1.1,20),steel));ex.position.set(1.05,2.05,-.3);tractor.add(ex);
+const exc=sh(new THREE.Mesh(new THREE.CylinderGeometry(.075,.06,.12,20),dark));exc.position.set(1.05,2.62,-.3);tractor.add(exc);
+
+tractor.position.set(-.35,0,0);tractor.rotation.y=-.55;
+
+/* trees for garden services */
+const leaf=new THREE.MeshStandardMaterial({color:0x5b8f4a,roughness:.8});
+const bark=new THREE.MeshStandardMaterial({color:0x6b4c35,roughness:.9});
+function tree(x,z,s){
+  const t=new THREE.Group();
+  const tr=sh(new THREE.Mesh(new THREE.CylinderGeometry(.08*s,.12*s,1.1*s,12),bark));tr.position.y=.55*s;t.add(tr);
+  [[0,1.45,0,.62],[.3,1.25,.15,.45],[-.28,1.2,-.1,.48],[.05,1.85,0,.42]].forEach(([a,b,c,r])=>{const m=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(r*s,4),leaf));m.position.set(a*s,b*s,c*s);t.add(m);});
+  t.position.set(x,0,z);scene.add(t);return t;
+}
+const trees=[tree(-4.4,-2.6,1.25),tree(-3.1,-3.6,.95),tree(3.9,-3.2,1.1)];
+/* felled log */
+const log=sh(new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,1.5,24),bark));log.rotation.z=Math.PI/2;log.rotation.y=.4;log.position.set(2.9,.19,1.8);scene.add(log);
+const cut=new THREE.Mesh(new THREE.CircleGeometry(.18,24),new THREE.MeshStandardMaterial({color:0xd9b98a,roughness:.8}));cut.position.set(3.6,.19,1.5);cut.rotation.y=Math.PI/2+.4;scene.add(cut);
+/* wrench lying */
+const wr=new THREE.Group();
+const sh1=sh(new THREE.Mesh(new RoundedBoxGeometry(.9,.03,.1,3,.012),steel));wr.add(sh1);
+const hd=sh(new THREE.Mesh(new THREE.TorusGeometry(.1,.035,12,24,Math.PI*1.4),steel));hd.rotation.x=-Math.PI/2;hd.rotation.z=Math.PI*.8;hd.position.x=.5;wr.add(hd);
+wr.position.set(1.4,.03,2.3);wr.rotation.y=.7;scene.add(wr);
+
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const narrow=w/h<1;cam.fov=narrow?44:30;cam.updateProjectionMatrix();}
+resize();addEventListener('resize',resize);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+const look=new THREE.Vector3();
+function frame(t){
+  const s=t*.001;const narrow=cam.aspect<1;
+  const ang=.35+(reduce?0:Math.sin(s*.18)*.18)+mx*.25;
+  const R=narrow?13:11.5;
+  cam.position.set(Math.sin(ang)*R,3.6-my*1.2+(narrow?1:0),Math.cos(ang)*R);
+  look.set(narrow?.3:-1.6,1.05,0);cam.lookAt(look);
+  if(!reduce){trees.forEach((tr,i)=>{tr.rotation.z=Math.sin(s*.8+i)*.015;});}
+  renderer.render(scene,cam);
+}
+if(reduce){frame(0);}else{renderer.setAnimationLoop(frame);}
+</script>
+</body>
+</html>
