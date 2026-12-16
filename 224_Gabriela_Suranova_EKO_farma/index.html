@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKO farma Gabriela Šuráňová · Štítná nad Vláří</title>
+<meta name="description" content="Ekofarma v CHKO Bílé Karpaty: BIO jehňata plemene Suffolk, jehněčí a skopové maso, jablečný mošt, sezonně BIO ovoce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#2f5a34;--moss:#557a3c;--sprout:#9cbf6b;--cream:#f5f2e6;--soil:#4a3826;--ink:#1f2a1d;--apple:#b8352a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.62;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--apple);outline-offset:3px;border-radius:6px}
+.topbar{background:var(--leaf);color:#eef3e2;font-size:.82rem;text-align:center;padding:.45rem 1rem}
+.hero{position:relative;height:min(92vh,820px);min-height:600px;background:linear-gradient(180deg,#cfe3e8 0%,#e8efd9 55%,#dfe8c8 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+#scene.gl .fb{display:none}
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,4vw,3rem)}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:Literata,serif;font-weight:700;font-size:1.15rem;line-height:1.1}
+.logo small{display:block;font-family:Figtree,sans-serif;font-weight:500;font-size:.78rem;color:var(--moss)}
+.leafmark{width:40px;height:40px;border-radius:60% 40% 55% 45%/55% 45% 55% 45%;background:var(--leaf);display:grid;place-items:center;flex:none}
+.hphone{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);text-decoration:none;font-weight:600;padding:.6rem 1.1rem;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid rgba(47,90,52,.25)}
+.hphone:hover{background:#fff}
+.blob{position:absolute;z-index:4;left:clamp(1rem,4vw,3rem);bottom:clamp(1.5rem,5vw,3.5rem);max-width:560px;background:rgba(245,242,230,.9);backdrop-filter:blur(8px);padding:clamp(1.6rem,3.5vw,2.6rem);border-radius:48% 52% 44% 56%/22% 26% 74% 78%;border-radius:64px 120px 72px 140px;box-shadow:0 30px 60px -35px rgba(31,42,29,.5)}
+.eyebrow{display:inline-block;font-weight:600;font-size:.85rem;color:var(--moss);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4rem}
+h1{font-family:Literata,serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.05;margin:0 0 .8rem;color:var(--leaf)}
+.blob p{margin:0 0 1.3rem;font-size:1.06rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--leaf);cursor:pointer;font:600 1rem Figtree,sans-serif}
+.btn.p{background:var(--leaf);color:#fff}
+.btn.p:hover{background:var(--moss);border-color:var(--moss)}
+.btn.o{color:var(--leaf);background:transparent}
+.btn.o:hover{background:rgba(47,90,52,.08)}
+.wave{display:block;width:100%;height:70px;margin-top:-1px}
+section{padding:clamp(3.5rem,8vw,6rem) clamp(1rem,4vw,3rem);max-width:1200px;margin:0 auto}
+h2{font-family:Literata,serif;font-weight:700;font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.12;color:var(--leaf);margin:0 0 1rem}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.story p{font-size:1.08rem}
+.pebble{border-radius:58% 42% 50% 50%/45% 55% 45% 55%;overflow:hidden;aspect-ratio:1/1;box-shadow:0 30px 60px -35px rgba(31,42,29,.6)}
+.pebble img{width:100%;height:100%;object-fit:cover;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.chips span{background:#e4ecd2;color:var(--leaf);font-weight:600;font-size:.9rem;padding:.4rem .9rem;border-radius:999px}
+.offer{background:var(--leaf);color:#eef3e2;border-radius:80px 24px 80px 24px;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem}
+.offer h2{color:#fff}
+.offer ul{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.offer li{display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:24px;padding:1rem 1.2rem}
+.offer li b{display:block;font-size:1.08rem;color:#fff}
+.dot{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sprout);display:grid;place-items:center}
+.season{color:#cfe0b0;font-size:.95rem}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.gal figure{margin:0;overflow:hidden;border-radius:32px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.g1{grid-column:span 4;aspect-ratio:16/9}.g2{grid-column:span 2}.g3{grid-column:span 3;aspect-ratio:16/10}.g4{grid-column:span 3;aspect-ratio:16/10}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.bigtel{display:inline-block;font-family:Literata,serif;font-weight:700;font-size:clamp(1.9rem,4.6vw,3rem);color:var(--leaf);text-decoration:none;white-space:nowrap;line-height:1.1;margin:.3rem 0 .8rem}
+.contact address{font-style:normal;margin:.6rem 0 1.2rem}
+.mail{font-weight:600;color:var(--moss);word-break:break-all}
+form{background:#fff;border-radius:36px;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:0 24px 50px -36px rgba(31,42,29,.5);display:grid;gap:.9rem}
+label{font-weight:600;font-size:.92rem;display:grid;gap:.3rem}
+input,textarea,select{font:inherit;padding:.75rem .95rem;border:1.5px solid #cdd8bb;border-radius:16px;background:#fbfaf4;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--leaf);outline:2px solid rgba(47,90,52,.25)}
+footer{background:var(--soil);color:#e9e1cf;text-align:center;padding:2rem 1rem 6rem;font-size:.9rem}
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:.5rem;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;padding:.9rem 1.3rem;border-radius:999px;box-shadow:0 12px 26px -10px rgba(0,0,0,.5);min-height:52px}
+@media (max-width:860px){.story,.offer,.contact{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.g1{grid-column:span 2}.g2,.g3,.g4{grid-column:span 1;aspect-ratio:1}.g4{grid-column:span 2;aspect-ratio:16/10}.fab{display:inline-flex}
+ .hero{height:auto;min-height:0;padding-top:min(44vh,380px)}#scene{bottom:auto;height:min(50vh,420px)}.blob{position:relative;left:auto;bottom:auto;margin:0 1rem 1.5rem;border-radius:40px 70px 40px 70px}}
+@media (max-width:480px){.hphone{font-size:.85rem;padding:.4rem .75rem}.logo small{display:none}.leafmark{width:34px;height:34px}header{padding:.8rem}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="topbar">Ukázka nového webu: Gabriela Šuráňová – EKO farma – návrh k nezávaznému posouzení</div>
+<div class="hero">
+  <div id="scene" role="img" aria-label="3D scéna: pastvina s ovcemi a jabloní">
+    <div class="fb"><svg viewBox="0 0 800 400" width="100%" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300C200 220 400 240 800 280V400H0z" fill="#7da452"/><path d="M0 340C250 290 520 300 800 330V400H0z" fill="#5d8a3e"/><g fill="#f4efe2"><ellipse cx="300" cy="300" rx="34" ry="22"/><ellipse cx="420" cy="310" rx="30" ry="20"/><ellipse cx="530" cy="296" rx="32" ry="21"/></g><g fill="#222"><circle cx="268" cy="294" r="10"/><circle cx="392" cy="304" r="9"/><circle cx="500" cy="290" r="9"/></g><rect x="620" y="200" width="12" height="90" rx="5" fill="#6b4a2c"/><circle cx="626" cy="190" r="55" fill="#4f7d36"/><g fill="#b8352a"><circle cx="600" cy="190" r="7"/><circle cx="645" cy="175" r="7"/><circle cx="630" cy="215" r="7"/></g></svg></div>
+  </div>
+  <header>
+    <a class="logo" href="#"><span class="leafmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e4ecd2" stroke-width="2" stroke-linecap="round"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15"/><path d="M5 19l8-8"/></svg></span><span>EKO farma<small>Gabriela Šuráňová</small></span></a>
+    <a class="hphone" href="tel:+420775908461">+420 775 908 461</a>
+  </header>
+  <div class="blob">
+    <span class="eyebrow">Ekofarma · CHKO Bílé Karpaty</span>
+    <h1>Ovce na pastvinách pod Bílými Karpaty</h1>
+    <p>BIO jehňata plemene Suffolk, jehněčí a skopové maso, jablečný mošt a sezonně BIO ovoce z naší farmy ve Štítné nad Vláří.</p>
+    <div class="btns"><a class="btn p" href="tel:+420775908461">Zavolat na farmu</a><a class="btn o" href="#nabidka">Co nabízíme</a></div>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v20c-240 50-480 50-720 20S240-10 0 30z" fill="#dfe8c8"/></svg>
+<main>
+<section id="farma">
+  <div class="story">
+    <div>
+      <span class="eyebrow">O farmě</span>
+      <h2>Dlouholetá tradice pastevectví ovcí</h2>
+      <p>Naše ekofarma navazuje na dlouholetou zemědělskou tradici regionu – pastevectví ovcí v podhorské oblasti CHKO Bílé Karpaty.</p>
+      <p>Chováme ovce plemene Suffolk a jejich křížence. Kromě jehňat a masa nabízíme i jablečný mošt a v sezoně BIO ovoce.</p>
+      <div class="chips"><span>BIO</span><span>plemeno Suffolk</span><span>CHKO Bílé Karpaty</span></div>
+    </div>
+    <div class="pebble"><img src="https://d48-a.sdn.cz/d_48/c_img_H_H/FUrehQ.jpeg?fl=res,1200,,3" alt="Jehňata plemene Suffolk na pastvině" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="nabidka">
+  <div class="offer">
+    <div>
+      <span class="eyebrow" style="color:#cfe0b0">Nabídka</span>
+      <h2>Nabízíme k prodeji</h2>
+      <p>Na dostupnost se nejlépe zeptejte telefonem nebo e-mailem.</p>
+    </div>
+    <ul>
+      <li><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2f5a34"><circle cx="12" cy="12" r="7"/></svg></span><div><b>BIO jehňata</b>plemene Suffolk nebo kříženci plemene Suffolk na chov</div></li>
+      <li><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2f5a34"><path d="M5 14c0-5 4-8 9-8 3 0 5 2 5 5 0 5-4 8-9 8-3 0-5-2-5-5z"/></svg></span><div><b>Jehněčí a skopové maso</b>včetně drobů</div></li>
+      <li><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2f5a34"><path d="M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3z"/></svg></span><div><b>Jablečný mošt</b></div></li>
+      <li><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="#b8352a"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1-3 3-3" stroke="#2f5a34" stroke-width="2" fill="none"/></svg></span><div><b>BIO jablka, trnky, hrušky</b><span class="season">sezonně</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fotky">
+  <span class="eyebrow">Z farmy</span>
+  <h2>Život na pastvině</h2>
+  <div class="gal">
+    <figure class="g1"><img src="https://d48-a.sdn.cz/d_48/c_img_H_H/xlZehR.jpeg?fl=res,1200,,3" alt="Stádo ovcí na pastvině s výhledem na kopce Bílých Karpat" loading="lazy"></figure>
+    <figure class="g2"><img src="https://d48-a.sdn.cz/d_48/c_img_H_H/S7DehO.jpeg?fl=res,1200,,3" alt="Ovce s jehnětem na pastvině" loading="lazy"></figure>
+    <figure class="g3"><img src="https://d48-a.sdn.cz/d_48/c_img_H_H/ySEehP.jpeg?fl=res,1200,,3" alt="Krmení ovcí u dřevěného koryta" loading="lazy"></figure>
+    <figure class="g4"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavCseKFZ7xh0Q/0668.jpeg?fl=res,1200,,3" alt="Dům ekofarmy ve Štítné nad Vláří" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="contact">
+    <div>
+      <span class="eyebrow">Kontakt</span>
+      <h2>Ozvěte se nám</h2>
+      <a class="bigtel" href="tel:+420775908461">775 908 461</a><br>
+      <a class="mail" href="mailto:info@ekofarmastitna.cz">info@ekofarmastitna.cz</a>
+      <address>Gabriela Šuráňová – EKO farma<br>Štítná nad Vláří 564, 763 33<br>Štítná nad Vláří-Popov</address>
+      <a class="btn o" href="https://mapy.cz/zakladni?q=%C5%A0t%C3%ADtn%C3%A1%20nad%20Vl%C3%A1%C5%99%C3%AD%20564%2C%20763%2033" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Mám zájem o<select name="zajem"><option>jehňata na chov</option><option>jehněčí a skopové maso</option><option>jablečný mošt</option><option>BIO ovoce</option><option>jiné</option></select></label>
+      <label>Zpráva<textarea name="zprava" required></textarea></label>
+      <button class="btn p" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Gabriela Šuráňová – EKO farma · Štítná nad Vláří 564, 763 33</footer>
+<a class="fab" href="tel:+420775908461" aria-label="Zavolat na farmu"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg> Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\nZájem: '+d.get('zajem')+'\n\n'+d.get('zprava');
+location.href='mailto:info@ekofarmastitna.cz?subject='+encodeURIComponent('Dotaz z webu – '+d.get('zajem'))+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(R.domElement);host.classList.add('gl');
+const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(R),0.04).texture;
+S.fog=new THREE.Fog(0xe6eed8,26,50);
+const cam=new THREE.PerspectiveCamera(34,1,0.1,100);
+S.add(new THREE.HemisphereLight(0xdff0ff,0x5d7a3a,0.7));
+const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.position.set(-6,10,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});S.add(sun);
+const world=new THREE.Group();S.add(world);
+// kopec – lathe
+const prof=[];for(let i=0;i<=40;i++){const r=i/40*6.2;let h=0.9*Math.pow(Math.cos(Math.min(r/6,1)*Math.PI/2),1.4);if(r>6)h-=(r-6)*3;prof.push(new THREE.Vector2(r,h));}
+prof.push(new THREE.Vector2(5.6,-1.2),new THREE.Vector2(0,-1.4));
+const hillGeo=new THREE.LatheGeometry(prof.slice().reverse().reverse(),96);
+// barevné odstíny trávy přes vertex colors
+const pos=hillGeo.attributes.position;const col=[];const c1=new THREE.Color(0x4f7a2c),c2=new THREE.Color(0x6e9a3c),soil=new THREE.Color(0x5a4430);
+for(let i=0;i<pos.count;i++){const y=pos.getY(i),x=pos.getX(i),z=pos.getZ(i);const n=(Math.sin(x*1.7)+Math.cos(z*2.1))*0.25+0.5;const c=y<-0.2?soil:c1.clone().lerp(c2,n);col.push(c.r,c.g,c.b);}
+hillGeo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+const hill=new THREE.Mesh(hillGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.95,side:THREE.DoubleSide}));hill.receiveShadow=true;world.add(hill);
+const hAt=(x,z)=>{const r=Math.hypot(x,z);return 0.9*Math.pow(Math.cos(Math.min(r/6,1)*Math.PI/2),1.4);};
+// ovce
+const wool=new THREE.MeshPhysicalMaterial({color:0xf3eee0,roughness:1,sheen:1,sheenColor:new THREE.Color(0xffffff),sheenRoughness:0.8});
+const black=new THREE.MeshPhysicalMaterial({color:0x1d1a18,roughness:0.6,clearcoat:0.2});
+const pink=new THREE.MeshStandardMaterial({color:0x8a4a44,roughness:.7});
+const sheep=[];
+function makeSheep(x,z,rot,s){
+ const g=new THREE.Group();
+ const body=new THREE.Group();
+ const core=new THREE.Mesh(new THREE.SphereGeometry(0.5,32,24),wool);core.scale.set(1.35,0.95,0.95);core.castShadow=true;body.add(core);
+ for(let i=0;i<34;i++){const u=Math.random()*Math.PI*2,v=Math.random()*Math.PI*0.75;const b=new THREE.Mesh(new THREE.SphereGeometry(0.17+Math.random()*0.07,16,12),wool);
+   b.position.set(Math.cos(u)*Math.sin(v)*0.62,Math.cos(v)*0.43,Math.sin(u)*Math.sin(v)*0.44);b.castShadow=true;body.add(b);}
+ body.position.y=0.78;g.add(body);
+ const head=new THREE.Group();const hd=new THREE.Mesh(new THREE.SphereGeometry(0.2,24,18),black);hd.scale.set(1.25,1,0.95);head.add(hd);
+ const muzzle=new THREE.Mesh(new THREE.SphereGeometry(0.13,20,14),black);muzzle.position.set(0.2,-0.06,0);head.add(muzzle);
+ [-1,1].forEach(sd=>{const ear=new THREE.Mesh(new THREE.SphereGeometry(0.09,14,10),black);ear.scale.set(0.6,0.35,1.6);ear.position.set(-0.02,0.08,sd*0.2);ear.rotation.x=sd*0.5;head.add(ear);
+   const eye=new THREE.Mesh(new THREE.SphereGeometry(0.025,10,8),new THREE.MeshStandardMaterial({color:0x0,roughness:.1}));eye.position.set(0.15,0.05,sd*0.13);head.add(eye);});
+ const tuft=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,12),wool);tuft.position.set(-0.08,0.15,0);head.add(tuft);
+ head.position.set(0.78,1.0,0);head.castShadow=true;head.traverse(o=>o.castShadow=true);g.add(head);
+ [[0.4,0.22],[0.4,-0.22],[-0.42,0.22],[-0.42,-0.22]].forEach(([lx,lz])=>{const l=new THREE.Mesh(new THREE.CapsuleGeometry(0.06,0.42,6,12),black);l.position.set(lx,0.3,lz);l.castShadow=true;g.add(l);});
+ g.scale.setScalar(s);g.position.set(x,hAt(x,z)-0.02,z);g.rotation.y=rot;world.add(g);sheep.push({g,head,ph:Math.random()*6});
+}
+makeSheep(-1.6,1.2,0.4,1);makeSheep(0.6,2.2,-0.5,0.9);makeSheep(-0.2,-0.6,2.6,1.05);makeSheep(2.0,0.4,-1.9,0.62);makeSheep(-3.0,-0.8,1.2,0.6);
+// jabloň
+const bark=new THREE.MeshStandardMaterial({color:0x5d432b,roughness:.9});
+const trunkCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0.15,0.9,0),new THREE.Vector3(-0.1,1.7,0.1),new THREE.Vector3(0.05,2.3,0)]);
+const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.TubeGeometry(trunkCurve,32,0.16,16,false),bark);trunk.castShadow=true;tree.add(trunk);
+const leafM=new THREE.MeshStandardMaterial({color:0x4f7d36,roughness:.85,flatShading:false});
+[[0,2.7,0,1.1],[0.8,2.4,0.3,0.8],[-0.8,2.5,-0.2,0.85],[0.2,3.3,0.2,0.75],[-0.3,2.3,0.7,0.7],[0.3,2.2,-0.7,0.75]].forEach(([x,y,z,r])=>{const geo=new THREE.IcosahedronGeometry(r,4);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);v.multiplyScalar(1+Math.sin(v.x*5)*0.04+Math.cos(v.y*6)*0.04);p.setXYZ(i,v.x,v.y,v.z);}geo.computeVertexNormals();const m=new THREE.Mesh(geo,leafM);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;tree.add(m);});
+const appleM=new THREE.MeshPhysicalMaterial({color:0xc0392b,roughness:.35,clearcoat:.7});
+for(let i=0;i<16;i++){const a=Math.random()*Math.PI*2,y=2.1+Math.random()*1.3;const r=0.95+Math.random()*0.15;const ap=new THREE.Mesh(new THREE.SphereGeometry(0.11,18,14),appleM);ap.position.set(Math.cos(a)*r,y,Math.sin(a)*r);ap.castShadow=true;tree.add(ap);}
+tree.position.set(2.7,hAt(2.7,-1.6),-1.6);world.add(tree);
+// bedýnka jablek
+const crate=new THREE.Group();const woodM=new THREE.MeshStandardMaterial({color:0xb08a5a,roughness:.8});
+const slat=(w,h,d,x,y,z)=>{const geo=new THREE.CapsuleGeometry(Math.min(h,d)/2,w-Math.min(h,d),4,8);const m=new THREE.Mesh(geo,woodM);m.rotation.z=Math.PI/2;m.position.set(x,y,z);m.castShadow=true;crate.add(m);};
+for(let y=0;y<3;y++){slat(0.9,0.08,0.08,0,0.06+y*0.13,0.3);slat(0.9,0.08,0.08,0,0.06+y*0.13,-0.3);}
+const fl=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.6,6),woodM);
+for(let i=0;i<9;i++){const ap=new THREE.Mesh(new THREE.SphereGeometry(0.12,18,14),appleM);ap.position.set(-0.3+(i%3)*0.3,0.32+Math.random()*0.04,-0.2+Math.floor(i/3)*0.2);ap.castShadow=true;crate.add(ap);}
+const base=new THREE.Mesh(new THREE.CapsuleGeometry(0.03,0.85,4,8),woodM);base.rotation.z=Math.PI/2;base.position.y=0.02;crate.add(base);
+crate.position.set(1.2,hAt(1.2,-0.2),-0.2);crate.rotation.y=0.5;world.add(crate);
+// trsy trávy
+const grassM=new THREE.MeshStandardMaterial({color:0x5f8c38,roughness:.9});
+for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,r=Math.random()*5.3;const x=Math.cos(a)*r,z=Math.sin(a)*r;const t=new THREE.Mesh(new THREE.ConeGeometry(0.04,0.28+Math.random()*0.2,5),grassM);t.position.set(x,hAt(x,z)+0.1,z);t.rotation.z=(Math.random()-.5)*0.5;world.add(t);}
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+const mobile=()=>innerWidth<860;
+function resize(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ world.position.x=mobile()?0:3.2;}
+addEventListener('resize',resize);resize();
+const clk=new THREE.Clock();
+function frame(){const t=clk.getElapsedTime();
+ world.rotation.y=reduce?-0.3:-0.3+Math.sin(t*0.12)*0.25+mx*0.25;
+ sheep.forEach((o,i)=>{o.head.rotation.z=-0.35+Math.sin(t*0.9+o.ph)*0.25;o.head.position.y=0.95+Math.sin(t*0.9+o.ph)*0.04;});
+ const d=mobile()?Math.max(18,5.6/(Math.tan(THREE.MathUtils.degToRad(17))*cam.aspect)):18;cam.position.set(0,6-my*1.2,d);cam.lookAt(mobile()?0:1.6,mobile()?1.4:1.0,0);
+ R.render(S,cam);}
+if(reduce)frame();else R.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>
