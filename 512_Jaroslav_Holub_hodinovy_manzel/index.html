@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaroslav Holub – hodinový manžel – zámky, kamery, alarmy a podlahy, Lukov</title>
+<meta name="description" content="Služby hodinového manžela: montáže bezpečnostních zámků a kování, kamer a alarmů, podlahové a pokládací práce. Lukov.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e4572e);outline-offset:3px}
+.demo-bar{background:#14171c;color:#fff;font:500 13px/1.35 system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.01em}
+#scene{position:relative;overflow:hidden}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.fb svg{width:72%;max-height:80%}
+.gl .fb{display:none}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 24px;align-items:center;justify-content:center;border-radius:999px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font:700 17px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+@media (max-width:820px){.fab{display:flex}body{padding-bottom:78px}}
+.form label{display:block}
+.form input,.form textarea{width:100%;min-height:44px;font:inherit;max-width:100%}
+.btn,button{min-height:44px;cursor:pointer;font:inherit}
+.tel{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+:root{--ink:#27303a;--white:#fcfbf8;--birch:#eadcc3;--birch2:#d8c4a0;--blue:#5f84a0;--blue2:#3f6079;--focus:#3f6079;--fab-bg:#3f6079}
+body{background:var(--white);color:var(--ink);font:400 18px/1.65 'DM Sans',system-ui,sans-serif}
+.demo-bar{background:var(--blue2);color:#f2f6f9;font-family:'DM Sans',sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:min(86vh,780px)}
+.split .l{display:flex;flex-direction:column;padding:0 clamp(28px,5vw,72px) 40px max(28px,calc((100vw - 1200px)/2 + 28px))}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0}
+.logo{font:400 24px/1 'Gloock',serif;text-decoration:none}
+a.tel{font-weight:700;text-decoration:none;font-size:18px;color:var(--blue2)}
+.split h1{font:400 clamp(40px,5vw,72px)/1.04 'Gloock',serif;margin:auto 0 20px;letter-spacing:-.01em}
+.split h1 em{font-style:normal;color:var(--blue2)}
+.split .lead{font-size:20px;max-width:32ch;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 28px;min-height:52px;border-radius:6px;background:var(--blue2);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border:2px solid var(--blue2);transition:background .2s,transform .2s;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.alt:hover{background:var(--ink);color:#fff}
+.split .r{position:relative;background:repeating-linear-gradient(90deg,var(--birch) 0 58px,#e2d1b2 58px 60px);overflow:hidden}
+.split .r::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(255,255,255,.35),transparent 70%)}
+#scene{position:absolute;inset:0;z-index:1}
+.led{position:absolute;z-index:2;left:28px;bottom:26px;background:var(--white);padding:9px 16px;border-radius:99px;font:600 14px/1 'DM Sans',sans-serif;display:flex;gap:9px;align-items:center}
+.led i{width:10px;height:10px;border-radius:50%;background:#46b36a;box-shadow:0 0 0 4px rgba(70,179,106,.25)}
+.svc{padding:90px 0 40px}
+.svc h2{font:400 clamp(32px,4vw,52px)/1.08 'Gloock',serif;margin:0 0 44px;max-width:18ch}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.three>div{padding:28px 30px 10px 0}.three>div+div{padding-left:30px;border-left:1px solid #d6d2c7}
+.three .ic{width:54px;height:54px;border-radius:14px;background:var(--birch);display:grid;place-items:center;margin-bottom:16px}
+.three .ic svg{width:30px;height:30px;stroke:var(--blue2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.three h3{font:400 26px/1.15 'Gloock',serif;margin:0 0 8px}
+.three p{margin:0}
+.wood{background:var(--birch);margin:70px 0 0;padding:64px 0}
+.wood p{font:400 clamp(26px,3.6vw,46px)/1.15 'Gloock',serif;margin:0;max-width:24ch}
+.contact{display:grid;grid-template-columns:5fr 6fr;gap:60px;padding:80px 0 90px}
+.contact h2{font:400 clamp(34px,4.2vw,52px)/1.05 'Gloock',serif;margin:0 0 24px}
+.contact .tel{display:block;font:400 clamp(30px,4.2vw,52px)/1.1 'Gloock',serif;text-decoration:none;color:var(--blue2);margin-bottom:16px}
+.contact p{margin:6px 0}.contact a.mail,.contact a.map{font-weight:700;color:var(--blue2)}
+.form{display:grid;gap:14px}
+.form label{font-weight:600;font-size:15px}
+.form input,.form textarea{margin-top:6px;padding:12px 15px;border:2px solid var(--birch2);border-radius:6px;background:#fff;color:var(--ink)}
+.form input:focus,.form textarea:focus{border-color:var(--blue2);outline:none}
+.form .btn{justify-self:start}
+footer{border-top:1px solid #d6d2c7;padding:22px 0 40px;font-size:14px;color:#66707a}
+@media(max-width:900px){.split{grid-template-columns:1fr;min-height:0}.split .l{padding:0 20px 34px}.split h1{margin-top:26px}.split .r{height:360px}.three{grid-template-columns:1fr}.three>div+div{padding-left:0;border-left:0;border-top:1px solid #d6d2c7;margin-top:22px;padding-top:22px}.contact{grid-template-columns:1fr;gap:36px;padding:56px 0 60px}.svc{padding-top:60px}}
+@media(max-width:560px){.wrap{padding:0 20px}a.tel{font-size:15px}.logo{font-size:20px}}
+</style></head><body>
+<div class="demo-bar" role="note">Ukázka nového webu: Jaroslav Holub – hodinový manžel – návrh k nezávaznému posouzení</div>
+<section class="split">
+<div class="l">
+<header class="top"><a class="logo" href="#">Jaroslav Holub</a><a class="tel" href="tel:+420608539872">+420 608 539 872</a></header>
+<h1>Doma všechno <em>funguje a zamyká se.</em></h1>
+<p class="lead">Hodinový manžel: bezpečnostní zámky, kamery a alarm, podlahy a pokládací práce. Lukov.</p>
+<div class="btns"><a class="btn" href="tel:+420608539872">Zavolat</a><a class="btn alt" href="#kontakt">Napsat poptávku</a></div>
+</div>
+<div class="r"><div id="scene"><div class="fb"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="46" fill="#d9b25f" stroke="#27303a" stroke-width="3"/><rect x="94" y="80" width="12" height="40" rx="5" fill="#27303a"/></svg></div></div><div class="led"><i></i>zabezpečení domácnosti</div></div>
+</section>
+<main class="wrap">
+<section class="svc">
+<h2>Drobné práce, které doma chybí</h2>
+<div class="three">
+<div><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Zámky a kování</h3><p>Montáže bezpečnostních zámků i kování.</p></div>
+<div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9h12l5-3v12l-5-3H3z"/></svg></div><h3>Kamery a alarm</h3><p>Montáže zabezpečovacích prvků domácnosti, kamer a alarmu.</p></div>
+<div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 16 12 20l9-4M3 12l9 4 9-4M3 8l9 4 9-4-9-4z"/></svg></div><h3>Podlahy</h3><p>Podlahové a pokládací práce.</p></div>
+</div>
+</section>
+</main>
+<section class="wood"><div class="wrap"><p>Služby hodinového manžela, ať vám doma nic nechybí.</p></div></section>
+<div class="wrap">
+<section class="contact" id="kontakt">
+<div><h2>Ozvěte se</h2><a class="tel" href="tel:+420608539872">+420 608 539 872</a><p><a class="mail" href="mailto:holubjarda@tiscali.cz">holubjarda@tiscali.cz</a></p><p>Hradská 213, 763 17 Lukov</p><p><a class="map" href="https://mapy.cz/zakladni?q=Hradsk%C3%A1%20213%2C%20763%2017%20Lukov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+<div><form class="form" data-mail="holubjarda@tiscali.cz" autocomplete="on"><label>Jméno<input name="jmeno" type="text" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>Zpráva<textarea name="zprava" rows="4" required></textarea></label><button class="btn" type="submit">Odeslat poptávku</button></form></div>
+</section>
+<footer>© Jaroslav Holub · Lukov · Ukázkový návrh webu</footer>
+</div>
+<a class="fab" href="tel:+420608539872" aria-label="Zavolat +420 608 539 872">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+function boot(build,o={}){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let r;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return;}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure||1;
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(r.domElement);host.classList.add('gl');
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(o.fov||35,1,0.1,200);
+  const key=new THREE.DirectionalLight(o.keyColor||0xffffff,o.key==null?1.6:o.key);
+  key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  const sc=key.shadow.camera;sc.left=-7;sc.right=7;sc.top=7;sc.bottom=-7;sc.near=1;sc.far=30;key.shadow.radius=5;key.shadow.bias=-0.0004;
+  scene.add(key);
+  const api={THREE:THREE,scene:scene,cam:cam,key:key,R:RoundedBoxGeometry,
+    ground:function(y,op){const m=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:op==null?0.25:op}));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}};
+  const upd=build(api);
+  const m={x:0,y:0},tm={x:0,y:0};
+  addEventListener('pointermove',function(e){tm.x=(e.clientX/innerWidth-.5)*2;tm.y=(e.clientY/innerHeight-.5)*2;});
+  const t0=o.t0||0;
+  function frame(t){upd(t+t0,m);r.render(scene,cam);}
+  function size(){const w=host.clientWidth||300,h=host.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.zoom=Math.min(1,(w/h)/(o.aspect||1));cam.updateProjectionMatrix();if(reduce)frame(0);}
+  size();new ResizeObserver(size).observe(host);
+  if(reduce){frame(0);return;}
+  const clock=new THREE.Clock();let vis=true;
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(host);
+  r.setAnimationLoop(function(){if(!vis)return;m.x+=(tm.x-m.x)*.05;m.y+=(tm.y-m.y)*.05;frame(clock.getElapsedTime());});
+}
+
+
+boot(function(a){
+ const T=a.THREE,scene=a.scene,cam=a.cam;
+ cam.position.set(0,0,13.5);cam.lookAt(0,0,0);a.key.position.set(-3,4,9);
+ const g=new T.Group();scene.add(g);
+ const brass=new T.MeshPhysicalMaterial({color:0xd9b25f,metalness:1,roughness:.24,clearcoat:.5});
+ const steel=new T.MeshPhysicalMaterial({color:0xcfd5db,metalness:1,roughness:.22});
+ const door=new T.Mesh(new a.R(4.6,6.4,.5,4,.12),new T.MeshStandardMaterial({color:0xf6f2ea,roughness:.55}));door.position.z=-.3;door.receiveShadow=true;g.add(door);
+ // štít
+ const plate=new T.Mesh(new a.R(1.6,3.0,.14,4,.07),steel);plate.position.set(0,.2,.0);plate.castShadow=true;g.add(plate);
+ const rose=new T.Mesh(new T.LatheGeometry([[0,0],[.9,0],[.95,.05],[.9,.12],[.62,.18],[.5,.2],[0,.2]].map(function(p){return new T.Vector2(p[0],p[1])}),48),brass);rose.rotation.x=Math.PI/2;rose.position.set(0,.55,.07);rose.castShadow=true;g.add(rose);
+ const slot=new T.Mesh(new a.R(.16,.6,.1,2,.04),new T.MeshStandardMaterial({color:0x151a1f,roughness:.7}));slot.position.set(0,.55,.3);g.add(slot);
+ // klika
+ const hs=new T.Shape();hs.moveTo(0,0);hs.lineTo(1.8,0);hs.absarc(1.8,.12,.12,-Math.PI/2,Math.PI/2,false);hs.lineTo(0,.24);hs.closePath();
+ const handle=new T.Mesh(new T.ExtrudeGeometry(hs,{depth:.16,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:4}),steel);handle.position.set(-.1,-.7,.3);handle.castShadow=true;g.add(handle);
+ const hroz=new T.Mesh(new T.CylinderGeometry(.22,.22,.3,28),steel);hroz.rotation.x=Math.PI/2;hroz.position.set(-.1,-.58,.12);g.add(hroz);
+ // klíč
+ const key=new T.Group();
+ const bow=new T.Mesh(new T.TorusGeometry(.38,.1,16,36),brass);bow.position.set(.0,.0,0);key.add(bow);
+ const blade=new T.Mesh(new a.R(.2,1.5,.06,2,.02),brass);blade.position.set(0,-1.0,0);key.add(blade);
+ for(let i=0;i<4;i++){const tooth=new T.Mesh(new a.R(.16,.1,.06,2,.015),brass);tooth.position.set(.14+(i%2)*.0,-.55-i*.28,0);key.add(tooth)}
+ key.traverse(function(o){if(o.isMesh)o.castShadow=true});
+ const kw=new T.Group();key.rotation.x=Math.PI/2;kw.add(key);kw.position.set(0,.55,.3);g.add(kw);
+ // senzor alarmu
+ const sens=new T.Mesh(new a.R(.7,.42,.2,3,.08),new T.MeshStandardMaterial({color:0xffffff,roughness:.4}));sens.position.set(1.75,2.2,.0);sens.castShadow=true;g.add(sens);
+ const led=new T.Mesh(new T.SphereGeometry(.05,12,12),new T.MeshBasicMaterial({color:0x46b36a}));led.position.set(1.95,2.3,.12);g.add(led);
+ a.ground(-3.2,.0);
+ const ease=function(x){return x*x*(3-2*x)};
+ return function(t,m){
+  const c=(t%7);
+  const ins=ease(Math.min(1,c/1.6));const turn=ease(Math.min(1,Math.max(0,(c-2)/1.4)));const out=ease(Math.min(1,Math.max(0,(c-4.6)/1.4)));
+  const z=1.6-ins*1.28+out*1.28;
+  kw.position.set(0,.55,.35+(1-ins+out)*1.3);kw.rotation.z=turn*(1-out)*Math.PI/2;
+  led.material.color.set(c>3.4&&c<5.4?0x46b36a:0xff8a5b);
+  led.scale.setScalar(1+.25*Math.sin(t*5));
+  g.rotation.y=-.5+m.x*.25+Math.sin(t*.4)*.05;g.rotation.x=.3-m.y*.08;
+ };
+},{fov:30,aspect:.9,t0:3});
+</script>
+<script>
+document.querySelectorAll('form[data-mail]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (f.elements[n]&&f.elements[n].value||'').trim()};var body='Dobrý den,\n\n'+g('zprava')+'\n\nJméno: '+g('jmeno')+'\nTelefon: '+g('telefon');location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});});
+if(location.hash==='#chk'){addEventListener('load',function(){setTimeout(function(){var W=document.documentElement.clientWidth;var bad=[].slice.call(document.querySelectorAll('body *')).filter(function(e){return e.getBoundingClientRect().right>W+1}).slice(0,8).map(function(e){return e.tagName+'.'+e.className});var d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:30px;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:4px;max-width:100%';d.textContent='sw='+document.documentElement.scrollWidth+' cw='+W+' bad='+bad.join(',');document.body.appendChild(d)},2500)})}
+
+
+</script>
+</body></html>

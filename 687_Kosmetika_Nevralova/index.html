@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kosmetika Nevřalová – kosmetický salon Holešov</title>
+<meta name="description" content="Kosmetické služby a prodej švédské přírodní kosmetiky v Holešově, Bezručova 1202/11.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--leaf:#2f5d3a;--moss:#7a9a5a;--cream:#f4f1e6;--sand:#e3dcc3;--bark:#3b3225}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mulish',system-ui,sans-serif;font-size:18px;line-height:1.7;color:var(--bark);background:var(--cream);overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.bar{background:var(--leaf);color:#eef4e4;text-align:center;font-size:13px;padding:7px 12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,60px);gap:12px}
+.logo{font-family:'Literata',serif;font-weight:600;font-size:21px;color:var(--leaf);text-decoration:none}
+header a.t{min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:30px;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;padding:20px clamp(18px,5vw,60px) 70px}
+.hero h1{font-family:'Literata',serif;font-weight:400;font-size:clamp(38px,5.2vw,74px);line-height:1.08;margin-bottom:20px;color:var(--leaf)}
+.hero h1 em{color:var(--moss)}
+.hero p{max-width:30em;margin-bottom:26px}
+.blob{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;margin-left:auto;background:radial-gradient(circle at 40% 35%,#d5e5bd,#8fb06c 75%);border-radius:62% 38% 55% 45%/50% 58% 42% 50%;overflow:hidden;animation:morph 14s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:40% 60% 44% 56%/58% 44% 56% 42%}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
+#scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;width:100%;height:100%}.nogl .fb{display:block}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:52px;padding:0 28px;display:inline-flex;align-items:center;border-radius:30px;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;border:2px solid var(--leaf);font:inherit;font-weight:700;cursor:pointer}
+.btn.l{background:transparent;color:var(--leaf)}
+.mag{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;max-width:1150px;margin:0 auto;padding:40px 22px 70px}
+.mag .a{grid-column:1/6}.mag .b{grid-column:6/13;columns:2;column-gap:30px}
+.mag h2{font-family:'Literata',serif;font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.1;color:var(--leaf)}
+.mag h2 em{color:var(--moss)}
+.mag .b p{margin-bottom:14px;break-inside:avoid}
+.leafrow{display:flex;gap:18px;flex-wrap:wrap;max-width:1150px;margin:0 auto 20px;padding:0 22px}
+.pill{flex:1 1 240px;background:var(--sand);padding:22px 26px;border-radius:50px 14px 50px 14px}
+.pill b{display:block;font-family:'Literata',serif;font-size:22px;color:var(--leaf)}
+.kon{background:var(--leaf);color:#eef4e4;margin-top:50px;border-radius:70px 70px 0 0;padding:70px clamp(20px,6vw,80px) 100px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.kon h2{font-family:'Literata',serif;font-weight:400;font-size:clamp(30px,4.2vw,52px);margin-bottom:10px}
+.tel{font-family:'Literata',serif;font-size:clamp(32px,5vw,64px);color:#fff;text-decoration:none;display:block;line-height:1.1;margin:8px 0 16px;white-space:nowrap}
+.kon a{text-decoration-color:var(--moss)}
+form{display:grid;gap:10px}
+label{font-size:14px;font-weight:700}
+input,textarea{font:inherit;width:100%;padding:12px 16px;border-radius:16px;border:0;background:#f4f1e6;color:var(--bark);min-height:48px}
+textarea{min-height:110px}
+.kon .btn{background:#f4f1e6;color:var(--leaf);border-color:#f4f1e6}
+footer{background:#244a2e;color:#cfe0c3;text-align:center;font-size:14px;padding:18px 16px 90px}
+.call{position:fixed;right:14px;bottom:14px;z-index:9;display:none;min-height:52px;padding:0 26px;border-radius:30px;background:var(--leaf);color:#fff;align-items:center;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.blob{margin:0 auto;max-width:460px}.mag{display:block}.mag .b{columns:1;margin-top:16px}.kon{grid-template-columns:1fr;border-radius:40px 40px 0 0;gap:30px}.call{display:inline-flex}}
+@media(max-width:400px){.tel{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Kosmetika Nevřalová – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Kosmetika Nevřalová</a><a class="t" href="tel:+420573397108">573 397 108</a></header>
+<section class="hero">
+  <div>
+    <h1>Přírodní kosmetika ze <em>Švédska</em></h1>
+    <p>Zabývám se distribucí a prodejem švédské přírodní kosmetiky. Zajišťujeme kosmetické služby v Holešově.</p>
+    <div class="btns"><a class="btn" href="tel:+420573397108">Zavolat</a><a class="btn l" href="#kontakt">Napsat</a></div>
+  </div>
+  <div class="blob" id="blob">
+    <div id="scene" aria-label="Trojrozměrný kosmetický krém a obíhající březové listy"></div>
+    <svg class="fb" viewBox="0 0 400 400" aria-hidden="true"><rect x="120" y="170" width="160" height="130" rx="30" fill="#f4f1e6"/><rect x="115" y="140" width="170" height="45" rx="18" fill="#a8855a"/><path d="M70 120q40-60 60 0q-30 30-60 0M290 100q40-50 55 10q-30 25-55-10" fill="#2f5d3a"/></svg>
+  </div>
+</section>
+<main>
+<div class="mag">
+  <div class="a"><h2>Čistě, <em>jednoduše</em> a z přírody</h2></div>
+  <div class="b"><p>Zabývám se distribucí a prodejem švédské přírodní kosmetiky.</p><p>Zajišťujeme kosmetické služby. Podrobnosti rádi sdělíme po telefonu nebo e-mailem.</p><p>Najdete nás v Holešově na Bezručově ulici.</p></div>
+</div>
+<div class="leafrow">
+  <div class="pill"><b>Prodej</b>švédské přírodní kosmetiky</div>
+  <div class="pill"><b>Distribuce</b>přírodní kosmetiky ze Švédska</div>
+  <div class="pill"><b>Služby</b>kosmetické ošetření v salonu</div>
+</div>
+<section class="kon" id="kontakt">
+  <div>
+    <h2>Ozvěte se</h2>
+    <a class="tel" href="tel:+420573397108">+420 573 397 108</a>
+    <p><a href="mailto:jitkanevralova@seznam.cz">jitkanevralova@seznam.cz</a></p>
+    <p>Bezručova 1202/11, 769 01 Holešov</p>
+    <p><a href="https://mapy.cz/zakladni?q=Bezru%C4%8Dova%201202/11%2C%20769%2001%20Hole%C5%A1ov" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p>
+  </div>
+  <form id="f">
+    <div><label for="j">Jméno</label><input id="j" name="jmeno" required autocomplete="name"></div>
+    <div><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+    <div><label for="m">Zpráva</label><textarea id="m" name="zprava" required></textarea></div>
+    <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+</section>
+</main>
+<footer>Kosmetika Nevřalová · Bezručova 1202/11, Holešov · +420 573 397 108</footer>
+<a class="call" href="tel:+420573397108">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+location.href='mailto:jitkanevralova@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+f.jmeno.value+'\nTelefon: '+f.tel.value+'\n\n'+f.zprava.value);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene'),blob=document.getElementById('blob');
+function gl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(!gl()){blob.classList.add('nogl')}else{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,80);cam.position.set(0,2.2,15);cam.lookAt(0,.2,0);
+const sun=new THREE.DirectionalLight(0xfff4de,2.2);sun.position.set(4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=8;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});scene.add(sun);
+const jar=new THREE.Group();
+const glass=new THREE.MeshPhysicalMaterial({color:0xf8f6ee,roughness:.12,transmission:.5,thickness:1.5,ior:1.45,clearcoat:1});
+const body=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[1.5,0],[1.65,.1],[1.7,.4],[1.7,1.9],[1.6,2.1],[1.45,2.15],[0,2.15]].map(p=>new THREE.Vector2(p[0],p[1])),64),glass);body.castShadow=true;jar.add(body);
+const cream=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.1,48),new THREE.MeshPhysicalMaterial({color:0xfff7e6,roughness:.5}));cream.position.y=1.95;jar.add(cream);
+const wood=new THREE.MeshPhysicalMaterial({color:0xb08655,roughness:.5,clearcoat:.3});
+const lid=new THREE.Mesh(new THREE.LatheGeometry([[0,2.3],[1.62,2.3],[1.72,2.4],[1.72,3],[1.6,3.12],[0,3.12]].map(p=>new THREE.Vector2(p[0],p[1])),64),wood);lid.castShadow=true;jar.add(lid);
+jar.position.y=-1.8;scene.add(jar);
+// březové listy
+const ls=new THREE.Shape();ls.moveTo(0,0);ls.bezierCurveTo(.5,.4,.75,1.1,0,1.9);ls.bezierCurveTo(-.75,1.1,-.5,.4,0,0);
+const leafGeo=new THREE.ExtrudeGeometry(ls,{depth:.02,bevelEnabled:true,bevelSize:.03,bevelThickness:.02,bevelSegments:3,curveSegments:20});
+const leaves=[];const greens=[0x3f7a45,0x6fa05a,0x9fc16f,0x2f5d3a];
+for(let i=0;i<16;i++){const m=new THREE.Mesh(leafGeo,new THREE.MeshPhysicalMaterial({color:greens[i%4],roughness:.5,clearcoat:.3,side:THREE.DoubleSide}));
+ m.castShadow=true;m.scale.setScalar(.6+Math.random()*.5);m.userData={a:i/16*Math.PI*2,r:2.8+Math.random()*1.4,y:Math.random()*5-2.2,s:.15+Math.random()*.2,t:Math.random()*6};leaves.push(m);scene.add(m)}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.8;floor.receiveShadow=true;scene.add(floor);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function set(t){jar.rotation.y=t*.3+mx;
+ leaves.forEach(m=>{const u=m.userData,a=u.a+t*u.s;m.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.8+u.t)*.3,Math.sin(a)*u.r*.8-1);m.rotation.set(Math.sin(t+u.t)*.8,a,Math.cos(t*.7+u.t)*.9)});}
+function frame(){const t=clock.getElapsedTime();if(!reduce)set(t);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+set(1.2);frame();
+}
+</script>
+</body>
+</html>

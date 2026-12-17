@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaroslav Vybíral – odtahová služba, vyprošťování a asistence, Kroměříž</title>
+<meta name="description" content="Jaroslav Vybíral z Kroměříže: odtahy nákladních i osobních vozů, vyprošťování, přeprava vozidel po havárii a asistenční služby.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.bigcall{white-space:normal;text-align:center;padding:12px 20px;line-height:1.25;max-width:100%}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--navy:#0d2a5e;--blue:#2a63d4;--sky:#e6effc;--line:#a9c1ea;--amber:#ff9f1c;--ink:#0b1c3d;--focus:#2a63d4;--strip-bg:#0d2a5e;--strip-fg:#d6e4fb;--fab-bg:#0d2a5e;--fab-fg:#fff}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#fff;color:var(--ink);font-size:17px}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.ser{font-family:'Literata',Georgia,serif;font-style:italic;font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,4vw,56px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:21px;text-decoration:none;display:flex;gap:10px;align-items:center;color:var(--navy);letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;flex:none}
+.tel{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;white-space:nowrap}
+.tel:hover{background:var(--blue)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;min-height:min(80vh,740px)}
+.hero>*{min-width:0}
+.bp{position:relative;background:var(--sky);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;border-right:1px solid var(--line);overflow:hidden}
+.bp:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,transparent 30%,#e6effcd0 80%);z-index:1;pointer-events:none}
+.bp .stage{position:absolute;inset:0}
+.dim{position:absolute;left:5%;right:5%;bottom:56px;height:0;border-top:1.5px solid var(--blue);z-index:2}
+.dim:before,.dim:after{content:"";position:absolute;top:-8px;width:1.5px;height:16px;background:var(--blue)}.dim:before{left:0}.dim:after{right:0}
+.dim span{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:var(--sky);padding:0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;white-space:nowrap}
+.pol{position:absolute;z-index:3;right:clamp(10px,3vw,40px);top:clamp(10px,3vw,30px);width:min(220px,40%);background:#fff;padding:8px 8px 30px;box-shadow:0 14px 30px -10px rgba(13,42,94,.5);transform:rotate(3deg)}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover}
+.pol span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-family:'Literata';font-style:italic;font-size:13px}
+.txt{padding:clamp(32px,6vw,90px) clamp(18px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
+.kick{display:flex;gap:10px;align-items:center;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:20px}
+.kick i{width:10px;height:10px;background:var(--amber);border-radius:50%;display:block;box-shadow:0 0 0 4px #ff9f1c33}
+.txt h1{font-size:clamp(40px,5.2vw,78px);color:var(--navy)}
+.txt h1 em{color:var(--blue)}
+.lead{margin:22px 0 28px;max-width:500px;font-size:19px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--navy);color:#fff;border-radius:8px}.btn:hover{background:var(--blue)}
+.btn.o{background:transparent;color:var(--navy);border-color:var(--navy)}.btn.o:hover{background:var(--navy);color:#fff}
+.rate{margin-top:26px;font-size:14px;color:#44597f;display:flex;gap:10px;align-items:center}
+.rate b{font-size:28px;color:var(--navy);font-family:'Literata';font-weight:400}
+section{padding:clamp(52px,7vw,100px) 0}
+.head{padding:0 clamp(16px,4vw,56px);max-width:1400px;margin:0 auto 34px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.head h2{font-size:clamp(32px,4.4vw,60px);color:var(--navy)}
+.head p{color:#44597f;font-size:15px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(16px,4vw,56px) 26px;scrollbar-color:var(--blue) var(--sky)}
+.item{flex:0 0 min(320px,80vw);scroll-snap-align:start;border:1.5px solid var(--line);border-radius:14px;padding:26px 24px;background:linear-gradient(#fff,var(--sky));min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.item .n{font-family:'Literata';font-style:italic;color:var(--blue);font-size:30px}
+.item h3{font-size:23px;color:var(--navy)}
+.contact{background:var(--navy);color:#fff}
+.cg{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px);max-width:1400px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}.cg>*{min-width:0}
+.contact h2{font-size:clamp(34px,4.6vw,64px)}
+.bigtel{display:block;font-weight:800;font-size:clamp(34px,6.2vw,92px);letter-spacing:-.04em;line-height:1;text-decoration:none;color:#fff;margin:22px 0 26px;white-space:nowrap}
+.bigtel:hover{color:#ffc671}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:26px}.facts b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9db8e6;font-weight:600}
+.facts a{overflow-wrap:anywhere}
+.contact .btn{background:#fff;color:var(--navy)}.contact .btn.o{background:transparent;color:#fff;border-color:#9db8e6}
+.form{display:grid;gap:14px;align-content:start;background:#12357a;padding:28px;border-radius:16px}.form h3{font-size:28px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#bcd0f3}
+input,textarea{padding:12px 14px;border:1.5px solid #3d63ad;border-radius:8px;background:#0d2a5e;color:#fff;font-size:17px}
+input:focus,textarea:focus{outline:none;border-color:#ffc671}
+.contact :focus-visible{outline-color:#ffc671}
+footer{padding:20px clamp(16px,4vw,56px);font-size:14px;color:#9db8e6;background:#081d44}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.bp{height:380px;border-right:0;border-bottom:1px solid var(--line)}.cg{grid-template-columns:1fr}.pol{width:130px}.dim{bottom:36px}}
+@media(max-width:480px){.logo{font-size:15.5px;white-space:nowrap;gap:6px}.logo svg{width:24px;height:24px}.tel{padding:0 12px;font-size:14px}.bigtel{font-size:8.4vw}.pol{width:110px}.pol span{font-size:11px}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jaroslav Vybíral – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#top" aria-label="Jaroslav Vybíral"><svg viewBox="0 0 30 30" fill="none" stroke="#0d2a5e" stroke-width="2.4" stroke-linejoin="round"><path d="M3 20h5l3-7h9l3 7h4v5H3z"/><circle cx="9" cy="25" r="2.6" fill="#fff"/><circle cx="22" cy="25" r="2.6" fill="#fff"/></svg>Jaroslav Vybíral</a><a class="tel" href="tel:+420603819392">+420 603 819 392</a></header>
+<main id="top">
+<div class="hero">
+ <div class="bp"><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 400 300"><rect x="40" y="180" width="260" height="14" fill="#3b4250"/><rect x="250" y="130" width="90" height="60" rx="10" fill="#f4f6fb"/><rect x="60" y="140" width="120" height="40" rx="14" fill="#5f8f86"/></svg></div><canvas id="c" aria-hidden="true"></canvas></div><div class="dim"><span>3D odtahový vůz · pohněte myší</span></div>
+  <div class="pol"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/rF1BqfS.jpeg?fl=res,1200,,3" alt="Osobní vůz s nápisy Odtahová služba a Assist odtah" loading="eager"><span>Odtah a asistence</span></div></div>
+ <div class="txt"><div class="kick"><i></i>Kroměříž · odtahová služba</div><h1>Odtah, vyproštění <em>a převoz.</em></h1>
+  <p class="lead">Zajišťujeme odtahy nákladních i osobních vozů, vyprošťování a přepravu vozidel po havárii. Nabízíme také asistenční služby.</p>
+  <div class="btns"><a class="btn" href="tel:+420603819392">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  <div class="rate"><span>100 % spokojenosti · 1 hodnocení na Firmy.cz</span></div></div>
+</div>
+<section id="sluzby"><div class="head"><h2>S čím vám pomůžeme</h2><p>Posuňte do strany &rarr;</p></div>
+ <div class="rail" tabindex="0" aria-label="Seznam služeb">
+  <div class="item"><span class="n">01</span><h3>Odtahy nákladních i osobních vozů</h3></div>
+  <div class="item"><span class="n">02</span><h3>Vyprošťování</h3></div>
+  <div class="item"><span class="n">03</span><h3>Přeprava vozidel po havárii a nepojízdných vozidel</h3></div>
+  <div class="item"><span class="n">04</span><h3>Parkování a odstavení bouraného vozidla</h3></div>
+  <div class="item"><span class="n">05</span><h3>Asistenční služby</h3></div>
+  <div class="item"><span class="n">06</span><h3>Přeprava malých nákladů</h3></div>
+  <div class="item"><span class="n">07</span><h3>Přeprava stavebního materiálu a drobné zemědělské techniky</h3></div>
+ </div></section>
+<section class="contact" id="kontakt"><div class="cg">
+ <div><h2>Potřebujete odtah?</h2><a class="bigtel" href="tel:+420603819392">+420 603 819 392</a><ul class="facts"><li><b>E-mail</b><a href="mailto:jaroslav.vybiralll@seznam.cz">jaroslav.vybiralll@seznam.cz</a></li><li><b>Adresa</b>Josefa Obadala 3418/47, 767 01 Kroměříž</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Josefa%20Obadala%203418/47%2C%20767%2001%20Krom%C4%9B%C5%99%C3%AD%C5%BE">Otevřít na Mapy.cz</a></div>
+ <form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form>
+</div></section>
+</main>
+<footer>Jaroslav Vybíral · Josefa Obadala 3418/47, 767 01 Kroměříž · <a href="tel:+420603819392">+420 603 819 392</a></footer>
+<a class="fab" href="tel:+420603819392" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:jaroslav.vybiralll@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[3,3.6,19.5];CFG.camN=[3,3.8,21];CFG.look=[.4,1.3,0];CFG.fov=34;CFG.fovN=36;CFG.rot=-.3;CFG.sway=.3;CFG.nAsp=.9;CFG.tilt=.4;
+sun.position.set(-4,9,7);
+const navy=M(0x0d2a5e,{roughness:.35,clearcoat:.9}),white=M(0xf4f6fb,{roughness:.35,clearcoat:.8}),dark=M(0x1a1d24,{roughness:.6}),glass=M(0x2b4766,{roughness:.05,metalness:.3,clearcoat:1}),steel=M(0xb4bac4,{metalness:.9,roughness:.3}),tire=M(0x0e0e10,{roughness:.8,clearcoat:0}),amber=M(0xffa71c,{emissive:0xff9a00,emissiveIntensity:2}),orange=M(0xff7a1a,{roughness:.4,clearcoat:.6});
+const ground=sh(new THREE.Mesh(new THREE.CylinderGeometry(10,10.3,.3,72),M(0x7d8794,{roughness:.95,clearcoat:0})));ground.position.y=-.15;world.add(ground);
+for(let i=0;i<7;i++){const d=rbox(1.3,.02,.2,.02,M(0xf4f6fb,{roughness:.7,clearcoat:0}),.005);d.position.set(-6+i*2,.01,3.2);world.add(d)}
+const T=new THREE.Group();world.add(T);
+const ch=rbox(7.4,.3,1.6,.05,dark,.03);ch.position.set(-.2,.78,0);T.add(ch);
+const cab=rbox(1.7,1.5,1.7,.32,white,.06);cab.position.set(3.0,1.72,0);T.add(cab);
+const stripe=rbox(1.72,.22,1.72,.05,navy,.02);stripe.position.set(3.0,1.35,0);T.add(stripe);
+const hood=rbox(1.0,.75,1.65,.24,white,.05);hood.position.set(4.25,1.22,0);T.add(hood);
+const ws=rbox(.06,.75,1.35,.1,glass,.02);ws.position.set(3.85,1.95,0);ws.rotation.z=-.25;T.add(ws);
+for(const z of[-.86,.86]){const w=rbox(1.0,.65,.04,.08,glass,.01);w.position.set(3.0,2.0,z);T.add(w)}
+const bar=rbox(.12,.22,1.65,.05,steel,.02);bar.position.set(4.82,.85,0);T.add(bar);
+for(const z of[-.55,.55]){const h=rbox(.08,.18,.32,.04,M(0xfff5d0,{emissive:0xfff0b0,emissiveIntensity:1.2}),.02);h.position.set(4.78,1.12,z);T.add(h)}
+const bea=rbox(.8,.16,.28,.06,amber,.02);bea.position.set(3.0,2.58,0);T.add(bea);
+const wh=[];for(const [x,z] of[[4.0,-.82],[4.0,.82],[-.2,-.82],[-.2,.82],[-1.6,-.82],[-1.6,.82]]){const w=wheel(.48,.32,tire,steel);w.position.set(x,.48,z);T.add(w);wh.push(w)}
+// tilt bed
+const bed=new THREE.Group();bed.position.set(.9,.98,0);T.add(bed);
+const plate=rbox(6.0,.18,1.9,.04,M(0x3b4250,{roughness:.45,metalness:.6}),.03);plate.position.set(-.8,.0,0);bed.add(plate);
+for(const z of[-.95,.95]){const r=rbox(6.0,.22,.1,.03,orange,.02);r.position.set(-.8,.14,z);bed.add(r)}
+for(let k=0;k<7;k++){const r=rbox(.1,.04,1.7,.01,steel,.01);r.position.set(-3.4+k*.85,.11,0);bed.add(r)}
+const wb=cyl(.2,.2,.8,steel,20);wb.rotation.x=Math.PI/2;wb.position.set(1.9,.34,0);bed.add(wb);
+// wrecked car
+const car=new THREE.Group();bed.add(car);
+const gr=M(0x5f8f86,{roughness:.4,clearcoat:.7}),gr2=M(0x4c776e,{roughness:.5,clearcoat:.4});
+const cb=rbox(2.1,.62,1.4,.28,gr,.06);cb.position.set(.0,.72,0);car.add(cb);
+const cabn=rbox(1.5,.6,1.28,.24,gr,.05);cabn.position.set(.05,1.28,0);car.add(cabn);
+const cgl=rbox(1.3,.4,1.3,.14,glass,.02);cgl.position.set(.05,1.3,0);car.add(cgl);
+const hd=rbox(1.1,.12,1.38,.06,gr2,.03);hd.position.set(1.4,1.0,0);hd.rotation.z=.4;car.add(hd);
+const hood2=rbox(.9,.5,1.3,.2,gr2,.04);hood2.position.set(1.05,.75,0);hood2.rotation.z=-.1;hood2.scale.set(1,1,.92);car.add(hood2);
+const cw=[];for(const [x,z] of[[.8,-.74],[.8,.74],[-.8,-.74],[-.8,.74]]){const w=wheel(.3,.2,tire,steel);w.position.set(x,.3,z);if(x>0&&z>0)w.rotation.x=.1;car.add(w);cw.push(w)}
+const cable=cyl(.025,.025,1,steel,8);bed.add(cable);
+const sign=new THREE.Group();sign.position.set(-2.2,0,3.0);world.add(sign);
+const tri=new THREE.Shape();tri.moveTo(0,.95);tri.lineTo(.85,-.5);tri.lineTo(-.85,-.5);tri.closePath();const hole=new THREE.Path();hole.moveTo(0,.62);hole.lineTo(.55,-.3);hole.lineTo(-.55,-.3);hole.closePath();tri.holes.push(hole);
+const tg=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:.05,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2}),M(0xd62a1f,{roughness:.4,clearcoat:.6})));tg.position.set(0,.65,0);tg.rotation.x=-.12;sign.add(tg);
+const sleg=rbox(.05,.2,.4,.02,dark,.01);sleg.position.set(0,.1,-.05);sign.add(sleg);
+const smoothstep=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
+const A=new THREE.Vector3(1.9,.34,0);
+pose=function(t){const p=(Math.sin(t*.45-1.57)+1)/2;
+ const tilt=.25*(1-smoothstep(.82,1,p)),trav=smoothstep(.05,.8,p);
+ bed.rotation.z=tilt;
+ const cx=-4.1+trav*3.4;car.position.set(cx,.26,0);cw.forEach(w=>w.rotation.z=-cx*3);
+ const a=A,b=new THREE.Vector3(cx+1.9,.62,0);cable.scale.y=b.distanceTo(a);cable.position.copy(a).add(b).multiplyScalar(.5);cable.rotation.z=Math.atan2(b.y-a.y,b.x-a.x)-Math.PI/2;
+ bea.material.emissiveIntensity=1.2+Math.sin(t*9)*1.1;
+};
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

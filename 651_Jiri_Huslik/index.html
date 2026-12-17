@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiří Huslík – zednické práce a solné jeskyně, Bystřice pod Hostýnem</title>
+<meta name="description" content="Drobné zednické práce a stavba solných jeskyní. Bystřice pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#14112b;--bg2:#1d1840;--glow:#ffb27a;--rose:#ff8f9c;--text:#ece8ff;--mut:#a9a3d0;--focus:#ffb27a;--strip-bg:#0b0a1a;--strip-fg:#cfc9f5;--fab-bg:#ffb27a;--fab-fg:#1a1330}
+body{font-family:'Jost',system-ui,sans-serif;font-size:19px;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-family:'Marcellus',Georgia,serif;font-weight:400;line-height:1.12}
+.hero{position:relative;min-height:min(100vh,860px);overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#3a2150,#14112b 70%)}
+.hero .stage{position:absolute;inset:0}
+.nav{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,56px);gap:12px}
+.brand{font-family:'Marcellus';font-size:24px;text-decoration:none;letter-spacing:.04em;text-shadow:0 2px 14px #000a}
+.tel{color:#1a1330;background:var(--glow);text-decoration:none;font-weight:600;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;border-radius:99px;white-space:nowrap}
+.card{position:absolute;z-index:5;left:clamp(16px,5vw,80px);bottom:clamp(24px,8vh,80px);width:min(520px,calc(100% - 32px));padding:clamp(24px,3vw,40px);border-radius:28px;background:rgba(28,22,58,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff22;box-shadow:0 30px 80px -30px #000}
+.card h1{font-size:clamp(34px,4.6vw,60px)}
+.card h1 em{font-style:normal;color:var(--glow)}
+.card p{margin:16px 0 22px;color:var(--mut);font-size:20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--glow);color:#1a1330;border-radius:99px;font-size:18px}
+.btn.o{background:transparent;color:var(--text);border-color:#ffffff55}
+section{padding:clamp(54px,7vw,100px) clamp(16px,4vw,56px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(32px,4.4vw,56px);margin-bottom:12px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.pane{border-radius:30px;padding:clamp(26px,3vw,44px);background:linear-gradient(160deg,#2a2060,#1d1840);border:1px solid #ffffff1a}
+.pane.salt{background:linear-gradient(160deg,#5a2f55,#2a1a4a);box-shadow:0 0 80px -30px #ff8f6a}
+.pane h3{font-size:32px;margin-bottom:10px}.pane p{color:var(--mut)}
+.pane .dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--glow);box-shadow:0 0 24px 6px #ffb27a88;margin-bottom:18px}
+.shop{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.shop img{width:100%;border-radius:200px 200px 28px 28px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 0 0 8px #ffffff10,0 30px 70px -30px #000}
+.shop p{color:var(--mut)}
+.contact{background:linear-gradient(180deg,var(--bg),#0d0b20)}
+.cg{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;max-width:1180px;margin:0 auto}.cg>*{min-width:0}
+.bigtel{display:block;font-family:'Marcellus';font-size:clamp(34px,7.4vw,92px);line-height:1;text-decoration:none;color:var(--glow);white-space:nowrap;margin:20px 0 24px;text-shadow:0 0 40px #ff8f6a55}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:22px}.facts b{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;align-content:start;padding:28px;border-radius:28px;background:#ffffff0d;border:1px solid #ffffff1f}
+label{display:grid;gap:6px;font-size:15px;color:var(--mut)}
+input,textarea{background:#0d0b20;border:1px solid #ffffff33;color:var(--text);padding:10px 14px;border-radius:12px;font-size:18px}
+.contact .btn.o{color:var(--text)}
+footer{padding:20px clamp(16px,4vw,56px) 26px;color:#8b85b8;font-size:15px;background:#0d0b20}
+@media(max-width:860px){.duo,.shop,.cg{grid-template-columns:1fr}.hero{min-height:0;display:flex;flex-direction:column}.hero .stage{position:relative;height:56vh;min-height:340px;order:0}.nav{background:linear-gradient(#14112bee,transparent)}.card{position:relative;left:auto;bottom:auto;width:auto;margin:-60px 16px 30px}}
+@media(max-width:480px){.brand{font-size:19px}.tel{padding:0 14px;font-size:16px}.bigtel{font-size:8.6vw}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jiří Huslík – návrh k nezávaznému posouzení</div>
+<header class="hero" id="top"><div class="nav"><a class="brand" href="#top">Jiří Huslík</a><a class="tel" href="tel:+420732847395">+420 732 847 395</a></div>
+<div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 300 300"><path d="M40 260V140a110 110 0 0 1 220 0v120z" fill="#ff9f78"/><path d="M80 260V145a70 70 0 0 1 140 0v115z" fill="#ffd9bf"/><circle cx="150" cy="190" r="30" fill="#ffb27a"/></svg></div><canvas id="c" aria-hidden="true"></canvas></div>
+<div class="card"><h1>Zdivo i <em>solné jeskyně.</em></h1><p>Nabízíme drobné zednické práce. Zabýváme se stavbou solných jeskyní.</p><div class="btns"><a class="btn" href="tel:+420732847395">Zavolat</a><a class="btn o" href="#kontakt">Napsat</a></div></div></header>
+<main><section><div class="wrap"><h2>Dvě oblasti, jedna firma</h2>
+<div class="duo"><div class="pane"><i class="dot" style="background:#9fb4ff;box-shadow:0 0 24px 6px #9fb4ff66"></i><h3>Drobné zednické práce</h3><p>Menší zakázky, které je potřeba udělat pořádně.</p></div>
+<div class="pane salt"><i class="dot"></i><h3>Stavba solných jeskyní</h3><p>Zabýváme se stavbou solných jeskyní, tedy teplým světlem a solí v interiéru.</p></div></div></div></section>
+<section><div class="wrap shop"><div><h2>Provozovna v Bystřici pod Hostýnem</h2><p>Na Havlíčkově ulici najdete dílnu s cedulí Jiří Huslík – zednické práce. Zastavit se můžete po telefonické domluvě.</p></div><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/4xxFpH.jpeg?fl=res,1200,,3" alt="Provozovna Jiřího Huslíka s dřevěnými vraty a cedulí" loading="lazy"></div></section>
+<section class="contact" id="kontakt"><div class="cg"><div><h2>Ozvěte se nám.</h2><a class="bigtel" href="tel:+420732847395">+420 732 847 395</a><ul class="facts"><li><b>E-mail</b><a href="mailto:jiri.huslik@centrum.cz">jiri.huslik@centrum.cz</a></li><li><b>Adresa</b>Havlíčkova 287, 768 61 Bystřice pod Hostýnem</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Havl%C3%AD%C4%8Dkova%20287%2C%20768%2061%20Byst%C5%99ice%20pod%20Host%C3%BDnem">Otevřít na Mapy.cz</a></div><form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></div></section></main>
+<footer>Jiří Huslík · zednické práce a solné jeskyně · Havlíčkova 287, 768 61 Bystřice pod Hostýnem</footer>
+<a class="fab" href="tel:+420732847395" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:jiri.huslik@centrum.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[0,1.7,9.6];CFG.camN=[0,1.9,11.5];CFG.look=[0,1.5,-1];CFG.fov=40;CFG.fovN=46;CFG.rot=0;CFG.sway=.22;CFG.nAsp=1;CFG.tilt=.5;
+renderer.toneMappingExposure=1.05;sun.intensity=.5;sun.color.set(0x8a96ff);sun.position.set(-4,8,8);
+const tints=[0xffc79a,0xff9f78,0xf7ddca,0xffb59a,0xe88a7a];
+const salt=c=>M(c,{roughness:.35,clearcoat:.5,emissive:c,emissiveIntensity:.32,envMapIntensity:.4});
+const lights=[];
+const gnd=sh(new THREE.Mesh(new THREE.CircleGeometry(9,64),M(0x2a1f4a,{roughness:.6,clearcoat:.3,envMapIntensity:.3})));gnd.rotation.x=-Math.PI/2;world.add(gnd);
+const R=2.4;
+for(let ring=0;ring<4;ring++){const z=-ring*1.0;const n=14;
+ for(let i=0;i<=n;i++){const a=Math.PI*i/n+(ring%2?Math.PI/n/2:0);if(a>Math.PI+.01)continue;
+  const b=rbox(.85,.62,1.0,.12,salt(tints[(i+ring*2)%tints.length]),.05);b.position.set(Math.cos(a)*R,Math.sin(a)*R+.3,z);b.rotation.z=a-Math.PI/2;b.scale.set(1,1+((i*7+ring)%3)*.12,1);world.add(b)}
+ for(let k=0;k<3;k++)for(const s of[-1,1]){const b=rbox(.85,.62,1.0,.12,salt(tints[(k+ring+(s>0?1:0))%tints.length]),.05);b.position.set(s*R,.3-k*.62-.0,z);b.position.y=.3-(k+1)*.58+.3;b.rotation.y=0;world.add(b)}}
+// back wall glow
+const back=sh(new THREE.Mesh(new THREE.CircleGeometry(R,48),new THREE.MeshBasicMaterial({color:0xffb27a})));back.position.set(0,1.6,-4.6);world.add(back);
+const bl=new THREE.PointLight(0xff9a60,60,14,1.6);bl.position.set(0,1.4,-2.5);world.add(bl);lights.push(bl);
+const fl2=new THREE.PointLight(0xff7aa0,18,10,1.8);fl2.position.set(0,2.8,.2);world.add(fl2);lights.push(fl2);
+// crystals
+const cm=new THREE.MeshPhysicalMaterial({color:0xffd9bf,emissive:0xff9a70,emissiveIntensity:.5,roughness:.15,clearcoat:1,flatShading:true,envMapIntensity:.6});
+for(let i=0;i<26;i++){const a=i*2.4,r=.4+((i*37)%17)/17*1.7,h=.3+((i*13)%7)*.12;
+ const c=sh(new THREE.Mesh(new THREE.ConeGeometry(.12+((i*5)%4)*.04,h,6),cm));c.position.set(Math.cos(a)*r*.9,h/2,Math.sin(a)*r-1.4);c.rotation.set((Math.sin(i)*.3),0,Math.cos(i*2)*.3);world.add(c)}
+// salt lamp
+const lamp=sh(new THREE.Mesh(new THREE.IcosahedronGeometry(.5,1),new THREE.MeshPhysicalMaterial({color:0xffa86a,emissive:0xff7a30,emissiveIntensity:.9,roughness:.4,flatShading:true})));lamp.position.set(-1.4,.45,1.3);lamp.scale.set(1,1.3,1);world.add(lamp);
+const ll=new THREE.PointLight(0xff9050,8,5,2);ll.position.set(-1.4,.9,1.3);world.add(ll);
+pose=function(t){bl.intensity=55+Math.sin(t*1.7)*8;fl2.intensity=16+Math.sin(t*1.1+1)*4;ll.intensity=7+Math.sin(t*2.3)*1.5;world.position.y=Math.sin(t*.6)*.04}
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milan Šiller – zedník, Uherský Brod</title>
+<meta name="description" content="Zednické práce. Uherský Brod.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#fff;--ink:#101010;--acc:#e0361f;--g:#ededed;--focus:#e0361f;--strip-bg:#101010;--strip-fg:#fff;--fab-bg:#e0361f;--fab-fg:#fff}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:19px;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Instrument Sans',sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.02em}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);gap:12px}
+.logo{font-family:'Instrument Sans';font-weight:700;font-size:20px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:22px;height:22px;background:var(--acc);display:block}
+.tel{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:min(76vh,700px);border-top:1px solid var(--ink)}
+.hero .l{padding:clamp(20px,4vw,56px) clamp(16px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.hero .idx{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#555}
+.hero h1{font-size:clamp(42px,5.6vw,88px)}
+.hero h1 b{color:var(--acc)}
+.hero p{font-size:21px;max-width:420px;margin:18px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--acc);color:#fff;font-size:18px}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hero .r{position:relative;background:linear-gradient(180deg,#f4f4f4,#e1e1e1);border-left:1px solid var(--ink);min-height:420px}
+.hero .stage{position:absolute;inset:0}
+section.s{padding:clamp(48px,7vw,100px) clamp(16px,4vw,48px)}
+.g{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,72px);max-width:1280px;margin:0 auto}
+.g h2{font-size:clamp(34px,4.6vw,64px)}
+.list{list-style:none;border-top:1px solid var(--ink)}
+.list li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--ink);font-size:22px;align-items:baseline}
+.list b{color:var(--acc);font-family:'Instrument Sans';font-size:18px}
+.list span{display:block;font-size:17px;color:#555;margin-top:4px}
+.contact{background:var(--ink);color:#fff}
+.contact h2{color:#fff}
+.bigtel{display:block;font-family:'Instrument Sans';font-weight:700;font-size:clamp(36px,7.6vw,104px);line-height:1;color:var(--acc);text-decoration:none;white-space:nowrap;margin:22px 0 24px;letter-spacing:-.03em}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:22px}.facts b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#aaa}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;align-content:start;background:#fff;color:var(--ink);padding:30px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,textarea{border:2px solid var(--ink);padding:10px 12px;background:#fff;font-size:18px}
+.contact .btn.o{color:#fff;border-color:#fff}
+.contact :focus-visible{outline-color:#fff}
+footer{background:#000;color:#aaa;padding:20px clamp(16px,4vw,48px);font-size:15px}
+@media(max-width:900px){.hero,.g{grid-template-columns:1fr}.hero .r{order:-1;border-left:0;border-bottom:1px solid var(--ink);min-height:360px}.hero{min-height:0}}
+@media(max-width:480px){.logo{font-size:17px}.tel{padding:0 14px;font-size:16px}.bigtel{font-size:9.4vw}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Milan Šiller – návrh k nezávaznému posouzení</div>
+<header id="top"><a class="logo" href="#top"><i></i>Milan Šiller</a><a class="tel" href="tel:+420608421272">+420 608 421 272</a></header>
+<div class="hero"><div class="l"><div class="idx">Zedník · Uherský Brod</div><div><h1>Cihla po cihle. <b>Pevně.</b></h1><p>Provádím zednické práce.</p><div class="btns"><a class="btn" href="tel:+420608421272">Zavolat</a><a class="btn o" href="#kontakt">Napsat</a></div></div></div>
+<div class="r"><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 300 300"><g fill="#c2512f"><rect x="40" y="200" width="100" height="40" rx="5"/><rect x="146" y="200" width="100" height="40" rx="5"/><rect x="90" y="154" width="100" height="40" rx="5"/><rect x="196" y="154" width="50" height="40" rx="5"/><rect x="40" y="154" width="44" height="40" rx="5"/><rect x="40" y="108" width="100" height="40" rx="5"/></g></svg></div><canvas id="c" aria-hidden="true"></canvas></div></div></div>
+<main><section class="s"><div class="g"><h2>Na čem záleží.</h2><ul class="list"><li><b>01</b><div>Zdivo<span>Základ každé stavby, ať nová, nebo opravovaná.</span></div></li><li><b>02</b><div>Rovná práce<span>Vodováha a provázek, na kterých se nešetří.</span></div></li><li><b>03</b><div>Domluva na telefonu<span>Zavolejte, probereme, co potřebujete.</span></div></li></ul></div></section>
+<section class="s contact" id="kontakt"><div class="g"><div><h2>Zavolejte nebo napište.</h2><a class="bigtel" href="tel:+420608421272">+420 608 421 272</a><ul class="facts"><li><b>E-mail</b><a href="mailto:silas81@seznam.cz">silas81@seznam.cz</a></li><li><b>Adresa</b>Polní 1125, 688 01 Uherský Brod</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Poln%C3%AD%201125%2C%20688%2001%20Uhersk%C3%BD%20Brod">Otevřít na Mapy.cz</a></div><form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></div></section></main>
+<footer>Milan Šiller · zedník · Polní 1125, 688 01 Uherský Brod</footer>
+<a class="fab" href="tel:+420608421272" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:silas81@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[1.2,3.6,9];CFG.camN=[1.4,3.4,13.5];CFG.look=[.2,1.1,0];CFG.fov=32;CFG.fovN=38;CFG.rot=-.1;CFG.sway=.25;CFG.nAsp=.95;CFG.tilt=.5;
+renderer.toneMappingExposure=.95;sun.position.set(-4,8,7);
+const base=sh(new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.7,.3,72),M(0x9a9a98,{roughness:.9,clearcoat:0})));base.position.y=-.15;world.add(base);
+const NC=9,PX=.5,PY=.22;const courses=[];
+for(let c=0;c<NC;c++){const row=[];if(c%2===0){for(let i=0;i<10;i++)row.push([-2.25+i*PX,1])}else{row.push([-2.5+.125,.5]);for(let i=0;i<9;i++)row.push([-2+i*PX,1]);row.push([2.5-.125,.5])}courses.push(row)}
+const list=[];courses.forEach((r,c)=>r.forEach(([x,w])=>list.push({x,w,y:PY/2+c*PY,c})));
+const bg=rbox(1,1,1,.01,M(0xb8b3a8,{roughness:1,clearcoat:0}),.005).geometry;
+const mortar=sh(new THREE.Mesh(bg,M(0xb8b3a8,{roughness:1,clearcoat:0})));world.add(mortar);
+const bk=rbox(PX-.03,PY-.03,.34,.03,M(0xffffff,{roughness:.8,clearcoat:.1}),.015).geometry;
+const bm=new THREE.InstancedMesh(bk,M(0xffffff,{roughness:.85,clearcoat:.1}),list.length);bm.castShadow=bm.receiveShadow=true;world.add(bm);
+const tints=[0xc2512f,0xb4442a,0xcb5d38,0xa83d26,0xd0663f,0xb94c2c];
+list.forEach((b,i)=>bm.setColorAt(i,new THREE.Color(tints[(i*7+b.c*3)%tints.length])));
+// trowel
+const tr=new THREE.Group();world.add(tr);
+const ts=new THREE.Shape();ts.moveTo(0,0);ts.lineTo(.5,.14);ts.quadraticCurveTo(.78,.0,.5,-.14);ts.closePath();
+const blade=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:.015,bevelEnabled:true,bevelSize:.012,bevelThickness:.008,bevelSegments:2}),M(0xd7dadd,{metalness:1,roughness:.25,clearcoat:0})));blade.rotation.x=-Math.PI/2;blade.position.x=-.0;
+const neck=cyl(.018,.018,.34,M(0xaaaaaa,{metalness:1,roughness:.3}),10);neck.rotation.z=1.16;neck.position.set(-.16,.07,0);
+const hnd=lathe([[0,0],[.05,0],[.07,.15],[.07,.55],[.05,.65],[0,.68]],M(0xe0361f,{roughness:.4,clearcoat:.7}),28);hnd.rotation.z=Math.PI/2-.1;hnd.position.set(-.32,.14,0);
+tr.add(blade,neck,hnd);tr.scale.setScalar(1.3);
+const dummy=new THREE.Object3D(),N=list.length,DT=.14,TOT=N*DT;
+pose=function(t){const T=(t+1.5)%(TOT+3.6);let last=-1;
+ const clear=T>TOT+1.6?Math.min(1,(T-TOT-1.6)/1.6):0;
+ let top=0;
+ list.forEach((b,i)=>{const s=i*DT,u=Math.max(0,Math.min(1,(T-s)/.5));const e=1-Math.pow(1-u,3);
+  const sc=Math.max(.0001,(u>0?1:0)*(1-clear));if(u>0&&u<1)last=i;if(u>0)top=Math.max(top,b.c+1);
+  dummy.position.set(b.x,b.y+(1-e)*1.4-clear*.0,0);dummy.scale.set(b.w*sc,sc,sc);dummy.rotation.set(0,0,(1-e)*.3*(b.c%2?1:-1));dummy.updateMatrix();bm.setMatrixAt(i,dummy.matrix)});
+ bm.instanceMatrix.needsUpdate=true;
+ const mh=Math.max(.001,top*PY*(1-clear));mortar.scale.set(5,mh-.02,.24);mortar.position.set(0,mh/2,-.02);
+ const b=list[Math.max(0,last<0?(T>=TOT?N-1:0):last)];
+ tr.position.set(b.x+.1,b.y+.78+Math.sin(t*3)*.04,.9);tr.rotation.set(0,-.5+Math.sin(t*1.5)*.15,.1);
+ tr.visible=clear<.5;rig.position.y=-.3}
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

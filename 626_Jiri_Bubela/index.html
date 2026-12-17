@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiří Bůbela – tesařské, pokrývačské a sádrokartonářské práce</title>
+<meta name="description" content="Jiří Bůbela, Nedašova Lhota: tesařské, pokrývačské a sádrokartonářské práce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--white:#fbfaf6;--oat:#efe9dd;--wood:#d6b98f;--sage:#7f9a86;--sage-d:#4f6755;--ink:#25302a;--mute:#66706a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--white);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:4px}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.topbar{background:var(--sage-d);color:#f3f6f1;text-align:center;font-size:14px;padding:7px 12px;line-height:1.3}
+/* scena přes celou šířku */
+.hero{position:relative;height:min(92vh,820px);min-height:560px;background:linear-gradient(#f3efe5,#e5ded0 70%,#d9d0bd);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{width:100%;height:100%;display:block}
+#stage .fb{position:absolute;inset:0;display:grid;place-items:center}
+#stage.gl .fb{display:none}
+.nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px);gap:12px}
+.brand{font-family:'Instrument Serif',serif;font-size:1.9rem;text-decoration:none;line-height:1;letter-spacing:.01em}
+.nav a.pill{background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border-radius:999px;padding:0 20px;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
+.card{position:absolute;z-index:2;left:clamp(16px,4vw,56px);bottom:clamp(20px,5vh,56px);width:min(520px,calc(100% - 32px));background:rgba(251,250,246,.92);backdrop-filter:blur(10px);padding:clamp(22px,3vw,38px);border-radius:26px;box-shadow:0 24px 60px -18px rgba(40,50,40,.35)}
+.card .eyebrow{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);font-weight:700}
+.card h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.4rem,5vw,4rem);line-height:1;margin:8px 0 14px}
+.card h1 i{color:var(--sage-d)}
+.card p{color:var(--mute);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;font-family:inherit;font-size:1rem;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.main{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.btn.main:hover{background:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+/* sekce: vertikální příběh po řádcích */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.story{padding:clamp(60px,9vw,120px) 0}
+.step{display:grid;grid-template-columns:90px 1fr 1.1fr;gap:clamp(16px,3vw,48px);align-items:start;padding:34px 0;border-top:1px solid #d9d4c6}
+.step:last-child{border-bottom:1px solid #d9d4c6}
+.step .n{font-family:'Instrument Serif',serif;font-size:4.2rem;line-height:.9;color:var(--wood)}
+.step h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.05}
+.step p{color:var(--mute);font-size:1.1rem;padding-top:6px}
+.lead{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.1;max-width:18em;margin-bottom:44px}
+.lead i{color:var(--sage-d)}
+.place{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding-bottom:clamp(60px,9vw,110px)}
+.place figure{border-radius:28px;overflow:hidden;background:var(--oat);box-shadow:0 30px 60px -30px rgba(40,50,40,.4)}
+.place img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.place figcaption{padding:12px 20px;color:var(--mute);font-size:.95rem}
+.place h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2rem,3.6vw,3rem);line-height:1.05;margin-bottom:14px}
+.place p{color:var(--mute)}
+.contact{background:var(--oat);padding:clamp(56px,8vw,100px) 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.contact h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;margin-bottom:14px}
+.bigphone{display:block;font-family:'Instrument Serif',serif;font-size:clamp(2.1rem,9.4vw,4rem);line-height:1.05;text-decoration:none;white-space:nowrap;color:var(--sage-d);margin:6px 0 20px;width:max-content;max-width:100%}
+.bigphone:hover{color:var(--ink)}
+.row{margin:8px 0;word-break:break-word}.row b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+form{background:var(--white);padding:clamp(20px,3vw,34px);border-radius:26px;display:grid;gap:12px;box-shadow:0 20px 50px -24px rgba(40,50,40,.35)}
+label{font-weight:700;font-size:.9rem;display:grid;gap:5px}
+input,textarea{font:inherit;padding:13px 15px;border:1.5px solid #cfc9ba;border-radius:14px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+footer{padding:22px 16px 96px;text-align:center;color:var(--mute);font-size:.9rem}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--sage-d);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;min-height:54px;padding:0 24px;align-items:center;box-shadow:0 10px 24px rgba(30,40,30,.35)}
+@media (max-width:860px){
+ .step{grid-template-columns:60px 1fr}.step p{grid-column:2}.step .n{font-size:3rem}
+ .place,.contact .wrap{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ #stage{position:relative;height:56vh;min-height:320px;inset:auto}
+ .nav{position:absolute}
+ .card{position:relative;left:auto;bottom:auto;margin:-40px auto 28px;width:calc(100% - 32px)}
+ .hero{background:#e5ded0}
+}
+@media (max-width:420px){.brand{font-size:1.5rem}.nav a.pill{padding:0 14px}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar">Ukázka nového webu: Jiří Bůbela – návrh k nezávaznému posouzení</div>
+<header class="hero" id="top">
+ <div id="stage" aria-label="Trojrozměrný model domu, kterému se staví krov, střecha a sádrokartonové stěny">
+  <div class="fb"><svg viewBox="0 0 400 260" width="70%" role="img" aria-label="Kresba domu se střechou"><path d="M50 130 200 40l150 90v100H50z" fill="#efe9dd" stroke="#4f6755" stroke-width="6" stroke-linejoin="round"/><path d="M50 130 200 40l150 90" fill="#7f9a86" stroke="#4f6755" stroke-width="6"/></svg></div>
+ </div>
+ <div class="nav">
+  <a class="brand" href="#top" aria-label="Jiří Bůbela, domů">Jiří Bůbela</a>
+  <a class="pill" href="tel:+420736675937">Zavolat 736 675 937</a>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Nedašova Lhota</div>
+  <h1>Dům od <i>trámu</i> po stěnu</h1>
+  <p>Tesařské, pokrývačské a sádrokartonářské práce. Zavolejte, napište a domluvte se, co potřebujete.</p>
+  <div class="btns"><a class="btn main" href="tel:+420736675937">Zavolat 736 675 937</a><a class="btn line" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</header>
+
+<main>
+<section class="story"><div class="wrap">
+ <h2 class="lead">Tři řemesla, která dům potřebuje <i>od základů střechy</i> až po vnitřní stěny.</h2>
+ <div class="step"><div class="n">01</div><h3>Tesařské práce</h3><p>Dřevěné konstrukce a krovy. Základ, na kterém střecha stojí.</p></div>
+ <div class="step"><div class="n">02</div><h3>Pokrývačské práce</h3><p>Krytina, která dům chrání před deštěm, sněhem i sluncem.</p></div>
+ <div class="step"><div class="n">03</div><h3>Sádrokartonářské práce</h3><p>Rovné stěny, podhledy a půdní vestavby uvnitř domu.</p></div>
+</div></section>
+
+<section class="wrap place">
+ <figure>
+  <img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavBV8CDY2xlaT/2180.jpeg?fl=res,1200,,3" alt="Dům v Nedašově Lhotě na adrese firmy" loading="lazy" width="1200" height="800">
+  <figcaption>Nedašova Lhota 6</figcaption>
+ </figure>
+ <div>
+  <h2>Z jedné obce, pro vaši střechu</h2>
+  <p>Firma sídlí v Nedašově Lhotě. Stačí zavolat, popsat, o co jde, a dohodnout další postup.</p>
+ </div>
+</section>
+
+<section class="contact" id="kontakt"><div class="wrap">
+ <div>
+  <h2>Ozvěte se</h2>
+  <a class="bigphone" href="tel:+420736675937">+420 736 675 937</a>
+  <div class="row"><b>E-mail</b><a href="mailto:bubelici@seznam.cz">bubelici@seznam.cz</a></div>
+  <div class="row"><b>Adresa</b>Nedašova Lhota 6, 763 32</div>
+  <p style="margin-top:16px"><a class="btn line" href="https://mapy.cz/zakladni?q=Neda%C5%A1ova%20Lhota%206%2C%20763%2032" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Zpráva<textarea name="zprava" required placeholder="Například: krov, střešní krytina, sádrokartonové příčky…"></textarea></label>
+  <button class="btn main" type="submit">Odeslat e-mailem</button>
+ </form>
+</div></section>
+</main>
+<footer>© Jiří Bůbela, Nedašova Lhota · ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420736675937" aria-label="Zavolat Jiřímu Bůbelovi">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();var d=new FormData(e.target);
+ var body='Dobrý den,\n\n'+d.get('zprava')+'\n\nJméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel');
+ location.href='mailto:bubelici@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ stage.insertBefore(renderer.domElement,stage.firstChild);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=.6;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const sun=new THREE.DirectionalLight(0xfff6e6,2.2);sun.position.set(-6,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});sun.shadow.bias=-.0004;sun.shadow.radius=6;
+ scene.add(sun,new THREE.HemisphereLight(0xffffff,0xd8cfb8,.5));
+
+ const lightWood=new THREE.MeshStandardMaterial({color:0xdcc096,roughness:.65});
+ const wood2=new THREE.MeshStandardMaterial({color:0xcaa874,roughness:.7});
+ const boardMat=new THREE.MeshStandardMaterial({color:0xf6f4ee,roughness:.92});
+ const slate=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.5,clearcoat:.2});
+ const floorMat=new THREE.MeshStandardMaterial({color:0xf0ebe0,roughness:.9});
+ const up=new THREE.Vector3(0,1,0);
+ function beam(a,b,w,h,mat){a=new THREE.Vector3(...a);b=new THREE.Vector3(...b);const d=b.clone().sub(a),L=d.length();
+  const m=new THREE.Mesh(new RoundedBoxGeometry(w,L,h,3,Math.min(w,h)*.22),mat);
+  m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,d.normalize());m.castShadow=m.receiveShadow=true;return m;}
+ const root=new THREE.Group();scene.add(root);
+
+ // zaoblená deska základu
+ const slab=new THREE.Mesh(new RoundedBoxGeometry(6.6,.3,5.2,5,.12),floorMat);slab.position.y=-.15;slab.receiveShadow=slab.castShadow=true;root.add(slab);
+ const gnd=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.ShadowMaterial({opacity:.18}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.3;gnd.receiveShadow=true;root.add(gnd);
+
+ const W=3,D=2.2,WH=2.0,RH=1.6; // poloviční šířka, polovina délky, výška stěny, výška střechy
+ const parts=[];function add(g,delay,from){g.userData={delay,from};parts.push(g);root.add(g);}
+ // stěny z profilů: dlouhé stěny (x=±W), štítové (z=±D)
+ let k=0;
+ for(const sz of[-1,1]){const g=new THREE.Group();
+  g.add(beam([-W,0,sz*D],[W,0,sz*D],.12,.2,wood2));g.add(beam([-W,WH,sz*D],[W,WH,sz*D],.12,.2,wood2));
+  for(let x=-W;x<=W+.01;x+=.6)g.add(beam([x,0,sz*D],[x,WH,sz*D],.08,.14,lightWood));
+  add(g,.2+k*.3,[0,3,0]);k++;}
+ for(const sx of[-1,1]){const g=new THREE.Group();
+  g.add(beam([sx*W,0,-D],[sx*W,0,D],.2,.12,wood2));g.add(beam([sx*W,WH,-D],[sx*W,WH,D],.2,.12,wood2));
+  for(let z=-D+.6;z<D-.1;z+=.6)g.add(beam([sx*W,0,z],[sx*W,WH,z],.14,.08,lightWood));
+  add(g,.8+k*.2,[0,3,0]);k++;}
+ // sádrokartonové desky na čelní stěně (z=+D): 5 desek, postupně
+ const nb=5,bw=2*W/nb;
+ for(let i=0;i<nb;i++){const g=new THREE.Group();
+  const b=new THREE.Mesh(new RoundedBoxGeometry(bw-.04,WH-.06,.06,2,.015),boardMat);b.position.set(-W+bw*(i+.5),WH/2,D+.09);b.castShadow=b.receiveShadow=true;g.add(b);
+  add(g,4.6+i*.5,[0,0,4]);}
+ // krov: vazby nad stěnami, sklon v ose z (hřeben podél x)
+ const NR=6;
+ for(let i=0;i<NR;i++){const x=-W+i*(2*W/(NR-1));const g=new THREE.Group();
+  g.add(beam([x,WH,-D-.2],[x,WH+RH,0],.1,.14,lightWood));g.add(beam([x,WH,D+.2],[x,WH+RH,0],.1,.14,lightWood));
+  g.add(beam([x,WH+RH*.5,-D*.5],[x,WH+RH*.5,D*.5],.08,.12,wood2));
+  add(g,1.6+i*.3,[0,4,0]);}
+ const rg=new THREE.Group();rg.add(beam([-W-.3,WH+RH+.03,0],[W+.3,WH+RH+.03,0],.14,.16,wood2));add(rg,3.6,[0,4,0]);
+ // krytina (instanced) na zadní svah z=-...
+ const th=Math.atan2(RH,D+.2),Ls=Math.hypot(D+.2,RH),ROWS=8,COLS=12,TW=.5;
+ const inst=new THREE.InstancedMesh(new RoundedBoxGeometry(TW*.95,.045,.4,2,.02),slate,ROWS*COLS*2);inst.castShadow=inst.receiveShadow=true;root.add(inst);
+ const col=new THREE.Color(),dum=new THREE.Object3D(),tl=[];
+ for(let s=0;s<2;s++)for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  const f=1-(r+.5)/ROWS; // 1 u okapu
+  const sz=s?1:-1;
+  tl.push({y:WH+RH*(1-f)+.1+.03,z:sz*(D+.2)*f,x:-W-.1+c*TW+(r%2)*.25+.25,sz,r,s});
+  inst.setColorAt(tl.length-1,col.setHSL(.36+Math.random()*.03,.12+Math.random()*.06,.40+Math.random()*.05));}
+ function tiles(t){tl.forEach((q,i)=>{
+   const row=q.s?0:99; // jen zadní svah (s=0) skládáme, přední (s=1) zůstane otevřený
+   let p=1;
+   if(q.s===1){p=0;}else{p=reduce?1:Math.min(1,Math.max(0,(t-6.2-(ROWS-1-q.r)*.35-(i%COLS)*.015)/.7));}
+   const e=1-Math.pow(1-p,3);
+   dum.position.set(q.x,q.y+(1-e)*1.0,q.z);
+   dum.rotation.set(q.sz>0?th:-th,0,0);
+   dum.scale.setScalar(Math.max(e,.0001));dum.updateMatrix();inst.setMatrixAt(i,dum.matrix);});
+  inst.instanceMatrix.needsUpdate=true;}
+ const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?42:30;if(w/h>1.2)cam.setViewOffset(w,h,-w*.17,-h*.03,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();}
+ resize();addEventListener('resize',resize);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+ function frame(t){
+  parts.forEach(g=>{const p=ease(reduce?1:(t-g.userData.delay)/1);const f=g.userData.from;g.position.set(f[0]*(1-p),f[1]*(1-p),f[2]*(1-p));g.visible=p>0;});
+  tiles(t);
+  const wide=cam.aspect>1.2;
+  const a=reduce?.6:.6+Math.sin(t*.12)*.35+mx*.4;
+  const R=wide?18:16;
+  cam.position.set(Math.sin(a)*R,6.2-my*1,Math.cos(a)*R);
+  cam.lookAt(0,1.5,0);
+  renderer.render(scene,cam);}
+ stage.classList.add('gl');
+ if(reduce)frame(99);else{const c=new THREE.Clock();(function loop(){frame(c.getElapsedTime());requestAnimationFrame(loop);})();}
+}catch(e){console.warn('WebGL nedostupné',e);}
+</script>
+</body>
+</html>

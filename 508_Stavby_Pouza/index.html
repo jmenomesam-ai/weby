@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stavby-Pouza – obklady, zednické práce a rekonstrukce bytových jader, Holešov</title>
+<meta name="description" content="Stavební, zednické a obkladačské práce, izolace folií Fatrafol, sádrokartony a rekonstrukce bytových jader. Holešov.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e4572e);outline-offset:3px}
+.demo-bar{background:#14171c;color:#fff;font:500 13px/1.35 system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.01em}
+#scene{position:relative;overflow:hidden}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.fb svg{width:72%;max-height:80%}
+.gl .fb{display:none}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 24px;align-items:center;justify-content:center;border-radius:999px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font:700 17px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+@media (max-width:820px){.fab{display:flex}body{padding-bottom:78px}}
+.form label{display:block}
+.form input,.form textarea{width:100%;min-height:44px;font:inherit;max-width:100%}
+.btn,button{min-height:44px;cursor:pointer;font:inherit}
+.tel{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--ink:#16181d;--paper:#f6f4f0;--acc:#e8421f;--focus:#e8421f;--fab-bg:#e8421f}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif}
+.demo-bar{background:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.logo i{display:inline-block;width:14px;height:14px;background:var(--acc);border-radius:50%;margin-right:10px}
+header.top a.tel{font-weight:600;text-decoration:none;font-size:18px}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center;padding:30px 0 70px}
+.hero h1{font-size:clamp(46px,6.6vw,92px);line-height:.96;letter-spacing:-.045em;margin:0 0 26px;font-weight:700}
+.hero h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--acc);letter-spacing:-.02em}
+.hero p.lead{font-size:20px;max-width:34ch;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 28px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:17px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--acc);border-color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{color:#fff}
+.stage{position:relative;aspect-ratio:1/1.05}
+.stage::before{content:"";position:absolute;inset:6% 4% 8% 8%;background:var(--acc);border-radius:50%}
+#scene{position:absolute;inset:0;overflow:visible}
+.services{background:var(--ink);color:#fff;padding:80px 0}
+.services h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.035em;line-height:1;margin:0 0 50px;max-width:16ch}
+.services h2 em{font-family:'Instrument Serif',serif;font-weight:400;color:#ff8a6b}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.cols div b{display:block;font:italic 400 44px/1 'Instrument Serif',serif;color:#ff8a6b;margin-bottom:14px}
+.cols h3{margin:0 0 8px;font-size:21px;letter-spacing:-.01em}
+.cols p{margin:0;color:#c9ccd3;font-size:16px}
+.band{background:var(--acc);color:#fff;padding:70px 0}
+.band p{font-size:clamp(26px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;margin:0;max-width:26ch;font-weight:600}
+.band p em{font-family:'Instrument Serif',serif;font-weight:400}
+.contact{display:grid;grid-template-columns:5fr 6fr;gap:60px;padding:90px 0}
+.contact h2{font-size:clamp(34px,4.4vw,58px);letter-spacing:-.035em;line-height:1;margin:0 0 26px}
+.contact .tel{display:block;font-size:clamp(30px,4.2vw,52px);font-weight:700;letter-spacing:-.03em;text-decoration:none;color:var(--acc);margin-bottom:14px}
+.contact p{margin:6px 0}.contact a.mail,.contact a.map{font-weight:600}
+.form{display:grid;gap:14px}
+.form label{font-weight:600;font-size:14px}
+.form input,.form textarea{margin-top:6px;padding:12px 16px;border:2px solid #d8d3ca;border-radius:14px;background:#fff}
+.form input:focus,.form textarea:focus{border-color:var(--acc);outline:none}
+.form .btn{justify-self:start;background:var(--acc);border-color:var(--acc)}
+footer{padding:26px 0 40px;font-size:14px;color:#6b6f78}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:10px}.stage{max-width:520px;width:100%;margin:0 auto}.cols{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr;gap:36px;padding:60px 0}}
+@media(max-width:560px){.wrap{padding:0 20px}.cols{grid-template-columns:1fr}header.top a.tel{font-size:16px}}
+</style></head><body>
+<div class="demo-bar" role="note">Ukázka nového webu: Stavby-Pouza – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header class="top"><a class="logo" href="#"><i></i>Stavby-Pouza</a><a class="tel" href="tel:+420722706226">+420 722 706 226</a></header>
+<section class="hero">
+<div>
+<h1>Rovné stěny, <em>čisté spáry.</em></h1>
+<p class="lead">Stavební, zednické a obkladačské práce. K tomu izolace, sádrokartony a rekonstrukce bytových jader. Holešov.</p>
+<div class="btns"><a class="btn" href="tel:+420722706226">Zavolat</a><a class="btn ghost" href="#kontakt">Napsat poptávku</a></div>
+</div>
+<div class="stage"><div id="scene"><div class="fb"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="#fff" stroke="#16181d" stroke-width="3"><rect x="30" y="40" width="40" height="40" rx="6"/><rect x="80" y="40" width="40" height="40" rx="6"/><rect x="130" y="40" width="40" height="40" rx="6"/><rect x="30" y="90" width="40" height="40" rx="6"/><rect x="80" y="90" width="40" height="40" rx="6"/><rect x="130" y="90" width="40" height="40" rx="6"/></g></svg></div></div></div>
+</section></div>
+<section class="services"><div class="wrap">
+<h2>Od základu <em>až po hotové jádro.</em></h2>
+<div class="cols">
+<div><b>01</b><h3>Zednické práce</h3><p>Stavební a zednické práce při stavbách i úpravách.</p></div>
+<div><b>02</b><h3>Obklady</h3><p>Obkladačské práce v koupelnách, kuchyních i jinde v domě.</p></div>
+<div><b>03</b><h3>Izolace a sádrokartony</h3><p>Izolace folií Fatrafol a sádrokartonové konstrukce.</p></div>
+<div><b>04</b><h3>Bytová jádra</h3><p>Rekonstrukce bytových jader z jedné ruky.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap"><p>Rekonstrukce bytových jader, <em>do posledního obkladu.</em></p></div></section>
+<div class="wrap">
+<section class="contact" id="kontakt">
+<div><h2>Ozvěte se.</h2><a class="tel" href="tel:+420722706226">+420 722 706 226</a><p><a class="mail" href="mailto:stavby.pouza@seznam.cz">stavby.pouza@seznam.cz</a></p><p>U Letiště 1256/65, 769 01 Holešov</p><p><a class="map" href="https://mapy.cz/zakladni?q=U%20Leti%C5%A1t%C4%9B%201256/65%2C%20769%2001%20Hole%C5%A1ov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+<div><form class="form" data-mail="stavby.pouza@seznam.cz" autocomplete="on"><label>Jméno<input name="jmeno" type="text" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>Zpráva<textarea name="zprava" rows="4" required></textarea></label><button class="btn" type="submit">Odeslat poptávku</button></form></div>
+</section>
+<footer>© Stavby-Pouza · Holešov · Ukázkový návrh webu</footer>
+</div>
+<a class="fab" href="tel:+420722706226" aria-label="Zavolat +420 722 706 226">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+function boot(build,o={}){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let r;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return;}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure||1;
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(r.domElement);host.classList.add('gl');
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(o.fov||35,1,0.1,200);
+  const key=new THREE.DirectionalLight(o.keyColor||0xffffff,o.key==null?1.6:o.key);
+  key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  const sc=key.shadow.camera;sc.left=-7;sc.right=7;sc.top=7;sc.bottom=-7;sc.near=1;sc.far=30;key.shadow.radius=5;key.shadow.bias=-0.0004;
+  scene.add(key);
+  const api={THREE:THREE,scene:scene,cam:cam,key:key,R:RoundedBoxGeometry,
+    ground:function(y,op){const m=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:op==null?0.25:op}));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}};
+  const upd=build(api);
+  const m={x:0,y:0},tm={x:0,y:0};
+  addEventListener('pointermove',function(e){tm.x=(e.clientX/innerWidth-.5)*2;tm.y=(e.clientY/innerHeight-.5)*2;});
+  const t0=o.t0||0;
+  function frame(t){upd(t+t0,m);r.render(scene,cam);}
+  function size(){const w=host.clientWidth||300,h=host.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.zoom=Math.min(1,(w/h)/(o.aspect||1));cam.updateProjectionMatrix();if(reduce)frame(0);}
+  size();new ResizeObserver(size).observe(host);
+  if(reduce){frame(0);return;}
+  const clock=new THREE.Clock();let vis=true;
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(host);
+  r.setAnimationLoop(function(){if(!vis)return;m.x+=(tm.x-m.x)*.05;m.y+=(tm.y-m.y)*.05;frame(clock.getElapsedTime());});
+}
+
+boot(function(a){
+ const T=a.THREE,scene=a.scene,cam=a.cam;
+ cam.position.set(0,0.2,15.5);cam.lookAt(0,0,0);a.key.position.set(3,6,8);
+ const W=6,H=4,gap=1.08;
+ const wall=new T.Group();scene.add(wall);
+ const back=new T.Mesh(new T.PlaneGeometry(W*gap+.2,H*gap+.2),new T.MeshStandardMaterial({color:0xd9d3c8,roughness:.9}));back.position.z=-.12;back.receiveShadow=true;wall.add(back);
+ const geo=new a.R(1,1,.16,4,.06);
+ const tiles=[];
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const acc=(i+j*2)%7===3;
+  const m=new T.MeshPhysicalMaterial({color:acc?0xe8421f:0xf7f4ee,roughness:.22,clearcoat:1,clearcoatRoughness:.08});
+  const t=new T.Mesh(geo,m);t.castShadow=true;t.receiveShadow=true;
+  const k=j*W+i;
+  tiles.push({m:t,x:(i-(W-1)/2)*gap,y:((H-1)/2-j)*gap,k:k,rx:(Math.sin(k*7.1)),ry:Math.cos(k*3.3)});wall.add(t);
+ }
+ const level=new T.Group();
+ const body=new T.Mesh(new a.R(5.6,.5,.4,4,.1),new T.MeshPhysicalMaterial({color:0x16181d,roughness:.4,metalness:.3,clearcoat:.6}));body.castShadow=true;
+ const win=new T.Mesh(new T.CylinderGeometry(.16,.16,.42,32),new T.MeshPhysicalMaterial({color:0xcfe9d0,transmission:.6,roughness:.1,transparent:true,opacity:.9}));win.rotation.x=Math.PI/2;
+ const bub=new T.Mesh(new T.SphereGeometry(.09,16,16),new T.MeshStandardMaterial({color:0xe8421f}));bub.position.z=.0;
+ level.add(body,win,bub);level.position.set(0,2.95,.5);scene.add(level);
+ const ease=x=>x*x*(3-2*x);
+ return function(t,m){
+  const u=((t*0.16)%1)*2,time=u<1?u:2-u;
+  const span=W*H*.04+1;
+  tiles.forEach(function(o){
+   const p=ease(Math.min(1,Math.max(0,(time*(span+.6)*1.25-o.k*.04)/.55)));
+   o.m.position.set(o.x+(1-p)*o.rx*1.2,o.y+(1-p)*(1.6+o.ry*.5),(1-p)*3);
+   o.m.rotation.set((1-p)*o.rx*.5,(1-p)*o.ry*.6,(1-p)*o.rx*.3);
+  });
+  wall.rotation.y=m.x*.22+Math.sin(t*.4)*.05;wall.rotation.x=m.y*.12;
+  level.rotation.z=Math.sin(t*.8)*.025;level.position.x=Math.sin(t*.5)*.2;
+  bub.position.x=Math.sin(t*.8)*.5;
+ };
+},{fov:32,aspect:1,t0:3.1});
+</script>
+<script>
+document.querySelectorAll('form[data-mail]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (f.elements[n]&&f.elements[n].value||'').trim()};var body='Dobrý den,\n\n'+g('zprava')+'\n\nJméno: '+g('jmeno')+'\nTelefon: '+g('telefon');location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});});
+if(location.hash==='#chk'){addEventListener('load',function(){setTimeout(function(){var W=document.documentElement.clientWidth;var bad=[].slice.call(document.querySelectorAll('body *')).filter(function(e){return e.getBoundingClientRect().right>W+1}).slice(0,8).map(function(e){return e.tagName+'.'+e.className});var d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:30px;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:4px;max-width:100%';d.textContent='sw='+document.documentElement.scrollWidth+' cw='+W+' bad='+bad.join(',');document.body.appendChild(d)},2500)})}
+
+</script>
+</body></html>

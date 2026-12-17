@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaroslava Mrnuštíková – Krejčovství, Vsetín</title>
+<meta name="description" content="Zakázkové šití oděvů, veškeré opravy a začištění metráže ve Vsetíně.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f4ecdd;--paper2:#ece1cc;--ink:#26201c;--muted:#6b5f55;--wine:#7a2434;--thread:#b8392b;--rule:#cdbfa6}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 'Figtree',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:3px}
+.strip{background:var(--ink);color:#efe4cf;font-size:13px;text-align:center;padding:7px 12px;line-height:1.35}
+.mast{max-width:1180px;margin:0 auto;padding:22px 24px 0;text-align:center}
+.mast .kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.mast h2{font:400 clamp(26px,4vw,40px)/1.1 'DM Serif Display',serif;margin:6px 0 14px}
+.rules{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.rules a{text-decoration:none;font-weight:600}
+.rules a:hover{color:var(--wine)}
+.hero{max-width:1180px;margin:0 auto;padding:34px 24px 20px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font:400 clamp(44px,7.4vw,96px)/.98 'DM Serif Display',serif;letter-spacing:-.01em}
+.hero h1 em{color:var(--wine);font-style:italic}
+.hero p.lead{font-size:20px;max-width:30em;margin:22px 0 28px;color:#3b312a}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--wine);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:17px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+#scene{position:relative;aspect-ratio:4/5;max-height:640px;width:100%;border-radius:999px 999px 18px 18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 25%,#fbf6ea 0,#e4d5b8 70%);box-shadow:0 0 0 1px var(--rule),0 30px 60px -30px rgba(70,40,20,.45)}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+#scene .fallback{display:none;position:absolute;inset:0;place-items:center}
+#scene.nogl .fallback{display:grid}
+section{max-width:1180px;margin:0 auto;padding:56px 24px}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:34px}
+.sec-head span{font:italic 400 22px 'DM Serif Display',serif;color:var(--wine)}
+.sec-head h2{font:400 clamp(32px,4.6vw,52px)/1.05 'DM Serif Display',serif}
+.cols{columns:2 320px;column-gap:48px;column-rule:1px solid var(--rule)}
+.cols p{break-inside:avoid;margin-bottom:1em}
+.cols p:first-child::first-letter{font:400 4.6em/.8 'DM Serif Display',serif;float:left;padding:.06em .1em 0 0;color:var(--wine)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px}
+.svc article{padding:6px 28px;border-left:1px solid var(--rule)}
+.svc article:first-child{border-left:0;padding-left:0}
+.svc b{font:400 54px/1 'DM Serif Display',serif;color:var(--thread)}
+.svc h3{font:400 26px/1.15 'DM Serif Display',serif;margin:8px 0}
+.svc p{color:var(--muted);font-size:16px}
+.band{background:var(--paper2);border-block:1px solid var(--rule)}
+.pull{max-width:880px;margin:0 auto;text-align:center;font:italic 400 clamp(26px,3.6vw,42px)/1.25 'DM Serif Display',serif}
+.pull small{display:block;margin-top:16px;font:500 13px 'Figtree',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.tel{display:block;font:400 clamp(34px,5vw,60px)/1.05 'DM Serif Display',serif;text-decoration:none;color:var(--wine);margin:8px 0 18px;white-space:nowrap}
+.contact dl{display:grid;gap:14px}
+.contact dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.contact dd{font-size:18px}
+.contact dd a{overflow-wrap:anywhere}
+form{display:grid;gap:14px;background:#fbf6ea;border:1px solid var(--rule);padding:26px;border-radius:18px}
+label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border:1px solid #b9a98c;border-radius:10px;background:#fff;min-height:46px;color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+footer{border-top:3px double var(--ink);max-width:1180px;margin:30px auto 0;padding:18px 24px 90px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 24px;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 26px rgba(40,10,15,.4)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:22px;padding-top:22px}#scene{aspect-ratio:1/1.05;max-height:520px;order:-1;border-radius:999px 999px 16px 16px}.svc{grid-template-columns:1fr}.svc article{border-left:0;border-top:1px solid var(--rule);padding:20px 0}.svc article:first-child{border-top:0}.contact{grid-template-columns:1fr;gap:30px}.fab{display:inline-flex}.rules{justify-content:center}}
+@media(max-width:420px){.tel{font-size:clamp(26px,8.6vw,34px)}.sec-head{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jaroslava Mrnuštíková – Krejčovství – návrh k nezávaznému posouzení</div>
+<header class="mast">
+  <div class="kicker">Vsetín · zakázkové šití</div>
+  <h2>Jaroslava Mrnuštíková – Krejčovství</h2>
+  <nav class="rules" aria-label="Hlavní nabídka">
+    <a href="#sluzby">Služby</a><a href="#o-nas">O krejčovství</a><a href="#kontakt">Kontakt</a><a href="tel:+420603330293">603 330 293</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Šití na míru, opravy <em>s péčí</em></h1>
+    <p class="lead">Zakázkové šití oděvů, veškeré opravy a začištění metráže. Přijďte do krejčovství ve Vsetíně na Příkopě.</p>
+    <div class="btns"><a class="btn" href="tel:+420603330293">Zavolat 603 330 293</a><a class="btn alt" href="#kontakt">Napsat</a></div>
+  </div>
+  <div id="scene" role="img" aria-label="Trojrozměrná krejčovská figurína s plynoucí látkou, cívkou nitě a krejčovským metrem">
+    <div class="fallback"><svg viewBox="0 0 200 260" width="62%" aria-hidden="true"><path d="M100 30c-8 0-12 6-12 14l-34 20c-8 5-8 14 0 20l20 12c0 30-6 60-18 100h88c-12-40-18-70-18-100l20-12c8-6 8-15 0-20l-34-20c0-8-4-14-12-14z" fill="#d9c9a8" stroke="#7a2434" stroke-width="3"/><rect x="96" y="190" width="8" height="46" fill="#7a2434"/><ellipse cx="100" cy="240" rx="40" ry="8" fill="#5a3a2a"/></svg></div>
+    <div class="cap">Krejčovská figurína · potáhněte myší</div>
+  </div>
+</div>
+
+<div class="band"><section style="padding-block:44px"><p class="pull">„Šití na míru nezačíná nůžkami, ale pořádným změřením.“<small>Zakázkové šití · opravy · metráž</small></p></section></div>
+
+<section id="sluzby">
+  <div class="sec-head"><span>№ 1</span><h2>Co šijeme a opravujeme</h2></div>
+  <div class="svc">
+    <article><b>01</b><h3>Zakázkové šití oděvů</h3><p>Oděv ušitý podle vaší postavy a představy, ne podle konfekčních velikostí.</p></article>
+    <article><b>02</b><h3>Veškeré opravy</h3><p>Zkrácení, zúžení, výměna zipu i drobné záplaty. Provádíme veškeré opravy oděvů.</p></article>
+    <article><b>03</b><h3>Začištění metráže</h3><p>Přinesete látku z metru, my ji začistíme, aby se netřepila a vydržela.</p></article>
+  </div>
+</section>
+
+<section id="o-nas">
+  <div class="sec-head"><span>№ 2</span><h2>O krejčovství</h2></div>
+  <div class="cols">
+    <p>Krejčovství Jaroslavy Mrnuštíkové sídlí ve Vsetíně na Příkopě. Nabízí zakázkové šití oděvů a provádí veškeré opravy a začištění metráže.</p>
+    <p>Pokud potřebujete ušít oděv na míru, opravit oblíbený kus nebo dát do pořádku látku koupenou na metry, stačí zavolat nebo napsat. Domluvíte se přímo s krejčovou.</p>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="sec-head"><span>№ 3</span><h2>Kontakt</h2></div>
+  <div class="contact">
+    <div>
+      <a class="tel" href="tel:+420603330293">+420 603 330 293</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:hnizdazvalasska@seznam.cz">hnizdazvalasska@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Na Příkopě 797, 755 01 Vsetín<br><a href="https://mapy.cz/zakladni?q=Na%20P%C5%99%C3%ADkop%C4%9B%20797%2C%20755%2001%20Vset%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" aria-label="Poptávka">
+      <label>Jméno<input name="jm" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete ušít nebo opravit<textarea name="zp" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+<footer><span>Jaroslava Mrnuštíková – Krejčovství · Vsetín</span><span>Ukázkový návrh webu</span></footer>
+<a class="fab" href="tel:+420603330293" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+location.href='mailto:hnizdazvalasska@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const host=document.getElementById('scene');
+Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')])
+.then(([T,E])=>{try{start(T,E.RoomEnvironment)}catch(err){console.error(err);host.classList.add('nogl')}})
+.catch(()=>host.classList.add('nogl'));
+
+function start(THREE,RoomEnvironment){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.prepend(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,50);
+  const key=new THREE.DirectionalLight(0xfff0dc,2.1);key.position.set(2.5,4,3);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;key.shadow.camera.left=-3;key.shadow.camera.right=3;key.shadow.camera.top=3;key.shadow.camera.bottom=-1;
+  scene.add(key);
+
+  const g=new THREE.Group();scene.add(g);
+  // podlaha pro měkký stín
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.ShadowMaterial({opacity:.22}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;g.add(floor);
+
+  // figurína
+  const linen=new THREE.MeshPhysicalMaterial({color:0xdccdb0,roughness:.92,sheen:1,sheenColor:new THREE.Color(0xfff2d6),sheenRoughness:.6});
+  const prof=[[.001,.92],[.2,.94],[.27,1.02],[.3,1.14],[.27,1.28],[.215,1.42],[.235,1.54],[.3,1.67],[.3,1.76],[.22,1.85],[.09,1.9],[.001,1.93]]
+    .map(p=>new THREE.Vector3(p[0],p[1],0));
+  const curve=new THREE.CatmullRomCurve3(prof);
+  const pts=curve.getPoints(60).map(v=>new THREE.Vector2(Math.max(v.x,.001),v.y));
+  const torso=new THREE.Mesh(new THREE.LatheGeometry(pts,64),linen);
+  torso.scale.z=.68;torso.castShadow=true;g.add(torso);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,.16,24),new THREE.MeshStandardMaterial({color:0x5a3a2a,roughness:.5,metalness:.1}));
+  neck.position.y=1.98;neck.castShadow=true;g.add(neck);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(.07,32,24),new THREE.MeshStandardMaterial({color:0xb8924a,metalness:.9,roughness:.25}));
+  knob.position.y=2.1;g.add(knob);
+  const wood=new THREE.MeshStandardMaterial({color:0x4a2f22,roughness:.45,metalness:.05});
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.032,.04,.95,24),wood);pole.position.y=.47;pole.castShadow=true;g.add(pole);
+  const baseP=[[0,0],[.42,0],[.45,.015],[.45,.04],[.4,.06],[.12,.1],[.04,.2],[.04,.3]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const base=new THREE.Mesh(new THREE.LatheGeometry(baseP,48),wood);base.castShadow=true;base.receiveShadow=true;g.add(base);
+
+  // krejčovský metr kolem pasu
+  const tape=new THREE.Mesh(new THREE.CylinderGeometry(.228,.228,.07,64,1,true),new THREE.MeshStandardMaterial({color:0xf2cf6b,roughness:.6,side:THREE.DoubleSide}));
+  tape.position.y=1.42;tape.scale.z=.68;g.add(tape);
+
+  // cívka s nití
+  const spool=new THREE.Group();
+  const sp=[[0,0],[.17,0],[.19,.015],[.19,.04],[.07,.05],[.07,.26],[.19,.27],[.19,.295],[.17,.31],[0,.31]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const spm=new THREE.Mesh(new THREE.LatheGeometry(sp,40),new THREE.MeshStandardMaterial({color:0xcaa36b,roughness:.5}));spm.castShadow=true;spool.add(spm);
+  const th=new THREE.Mesh(new THREE.CylinderGeometry(.135,.135,.22,40),new THREE.MeshPhysicalMaterial({color:0xb8392b,roughness:.55,sheen:1,sheenColor:new THREE.Color(0xff9b8a)}));
+  th.position.y=.155;th.castShadow=true;spool.add(th);
+  spool.position.set(.85,.0,.55);spool.rotation.z=0;g.add(spool);
+  const tcurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.85,.28,.55),new THREE.Vector3(.6,.02,.75),new THREE.Vector3(.2,.01,.95),new THREE.Vector3(-.2,.012,.8),new THREE.Vector3(-.5,.01,.6)]);
+  const thread=new THREE.Mesh(new THREE.TubeGeometry(tcurve,60,.007,6,false),new THREE.MeshStandardMaterial({color:0xb8392b,roughness:.6}));
+  thread.castShadow=true;g.add(thread);
+
+  // plynoucí látka
+  const W=1.5,H=2.3,sx=40,sy=60;
+  const cg=new THREE.PlaneGeometry(W,H,sx,sy);
+  const cloth=new THREE.Mesh(cg,new THREE.MeshPhysicalMaterial({color:0x7a2434,roughness:.7,sheen:1,sheenColor:new THREE.Color(0xe8a0aa),sheenRoughness:.5,side:THREE.DoubleSide}));
+  cloth.position.set(-1.0,1.25,-.5);cloth.castShadow=true;g.add(cloth);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,W+.2,16),new THREE.MeshStandardMaterial({color:0xb8924a,metalness:.9,roughness:.3}));
+  rod.rotation.z=Math.PI/2;rod.position.set(-1.0,2.42,-.5);g.add(rod);
+  const base0=cg.attributes.position.array.slice();
+  function drape(t){
+    const p=cg.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const x=base0[i*3],y=base0[i*3+1];
+      const k=(H/2-y)/H; // 0 nahoře, 1 dole
+      const folds=Math.sin(x*9+t*.8)*.07*k+Math.sin(x*17-t*.6+y*2)*.025*k;
+      p.setZ(i,folds+Math.sin(t*.7+y*1.4)*.05*k);
+      p.setX(i,x*(1-.12*Math.sin(k*Math.PI)));
+    }
+    p.needsUpdate=true;cg.computeVertexNormals();
+  }
+  const ptr={x:0,y:0};
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width-.5)*2;ptr.y=((e.clientY-r.top)/r.height-.5)*2;},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,1.45,h>w?5.6:4.7);cam.fov=h>w?36:32;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  let t0=performance.now(),vis=true,raf=0;
+  function frame(now){
+    const t=reduce?1.2:(now-t0)/1000;
+    g.rotation.y=Math.sin(t*.25)*.5+ptr.x*.25-.2;
+    cam.position.y=1.45-ptr.y*.2;cam.lookAt(0,1.05,0);
+    knob.position.y=2.1+Math.sin(t*1.2)*.01;
+    drape(t);
+    renderer.render(scene,cam);
+    if(!reduce&&vis)raf=requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}}).observe(host);
+  raf=requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

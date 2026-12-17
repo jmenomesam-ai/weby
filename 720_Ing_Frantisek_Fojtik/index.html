@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ing. František Fojtík – svářečské práce a výroba z drátů | Slavičín</title>
+<meta name="description" content="Ing. František Fojtík, Slavičín: nabídka svářečských prací a výroby z drátů. Spokojenost 100 % na Firmy.cz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --bg:#0d0e12; --char:#17181e; --brass:#c9a45c; --brass2:#ecd29a; --ivory:#f3eee3; --mute:#aba596;
+  --hair:rgba(201,164,92,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Jost,system-ui,sans-serif;font-weight:400;background:var(--bg);color:var(--ivory);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+em{font-style:italic;color:var(--brass2)}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.fb{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 50% at 72% 45%,#2a2417 0%,var(--bg) 70%);display:grid;place-items:center}
+.fb svg{width:min(420px,60vw);margin-left:30vw;opacity:.8}
+body.gl .fb{display:none}
+.demo{position:relative;z-index:5;background:#050507;color:#cfc7b4;font-size:.8rem;text-align:center;padding:7px 14px;line-height:1.35;border-bottom:1px solid var(--hair)}
+.demo b{color:var(--brass2);font-weight:500}
+
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(20px,calc((100% - 1240px)/2));background:linear-gradient(rgba(13,14,18,.92),rgba(13,14,18,0))}
+.mono{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.mono i{width:42px;height:42px;border-radius:50%;border:1px solid var(--brass);display:grid;place-items:center;font:italic 500 1.15rem 'Bodoni Moda',serif;color:var(--brass2);flex:none}
+.mono span{font-family:'Bodoni Moda',serif;font-size:1.05rem;letter-spacing:.01em;white-space:nowrap}
+.tel{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--brass);color:var(--brass2)!important;text-decoration:none;font-weight:500;letter-spacing:.06em;padding:0 22px;min-height:46px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
+.tel:hover{background:var(--brass);color:#14120d!important}
+.tel svg{width:15px;height:15px}
+
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:4px}
+.dots a{display:grid;place-items:center;width:30px;height:30px;text-decoration:none}
+.dots a::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--brass);transition:background .3s,transform .3s}
+.dots a.on::before{background:var(--brass);transform:scale(1.4)}
+
+main{position:relative;z-index:2}
+.s{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:60px max(20px,calc((100% - 1240px)/2))}
+.s.right{justify-content:flex-end}
+.hero{min-height:calc(100svh - 120px)}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--brass)}
+.hero-txt{max-width:600px}
+.hero-txt h1{font-size:clamp(2.6rem,6.2vw,5.2rem);margin:20px 0 22px}
+.hero-txt p{color:#d9d3c4;font-size:1.12rem;max-width:44ch;font-weight:300}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;font:500 .98rem Jost,sans-serif;letter-spacing:.07em;text-decoration:none;border:1px solid var(--brass);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn.main{background:linear-gradient(180deg,var(--brass2),var(--brass));color:#15120b}
+.btn.main:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn.line{background:transparent;color:var(--brass2)}
+.btn.line:hover{background:rgba(201,164,92,.14)}
+.scroll{position:absolute;left:max(20px,calc((100% - 1240px)/2));bottom:26px;color:var(--mute);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.scroll::after{content:"";width:1px;height:38px;background:linear-gradient(var(--brass),transparent)}
+.hero{position:relative}
+
+.panel{width:min(560px,100%);background:rgba(16,17,22,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--hair);padding:46px 44px 44px;position:relative}
+.panel::before{content:"";position:absolute;left:44px;top:-1px;width:90px;height:2px;background:var(--brass)}
+.panel h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:16px 0 18px}
+.panel p{color:#d3cdbf;font-weight:300;font-size:1.05rem}
+.duo{display:grid;gap:26px;margin-top:28px}
+.duo div{display:grid;grid-template-columns:54px 1fr;gap:6px 18px;align-items:start}
+.duo b{grid-row:span 2;font:italic 500 2.4rem 'Bodoni Moda',serif;color:var(--brass);line-height:1}
+.duo h3{font-size:1.4rem}
+.duo p{font-size:.98rem}
+.rate{display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid var(--hair)}
+.rate b{font:500 3rem 'Bodoni Moda',serif;color:var(--brass2);line-height:1}
+.rate span{font-size:.95rem;color:#d3cdbf}
+.rate small{display:block;font-size:.78rem;color:var(--mute);margin-top:2px}
+
+.contact .panel{width:min(1000px,100%);display:grid;grid-template-columns:1fr 1fr;gap:44px;background:rgba(14,15,19,.82)}
+.big-tel{display:block;font:500 clamp(1.6rem,4.4vw,3.1rem) 'Bodoni Moda',serif;color:var(--brass2);text-decoration:none;margin:18px 0 8px;white-space:nowrap}
+.big-tel:hover{color:#fff}
+.rows{list-style:none;display:grid;gap:14px;margin-top:20px}
+.rows li{display:flex;gap:14px;align-items:flex-start}
+.rows svg{width:22px;height:22px;flex:none;margin-top:3px}
+.rows span,.rows a{overflow-wrap:anywhere}
+.rows a{text-decoration-color:var(--brass);text-underline-offset:4px}
+form{display:grid;gap:14px;align-content:start}
+label{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);display:grid;gap:7px;font-weight:500}
+input,textarea{font:400 1rem Jost,sans-serif;padding:13px 14px;background:rgba(255,255,255,.05);border:1px solid var(--hair);color:var(--ivory);width:100%;min-height:48px;border-radius:2px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--brass2);outline-offset:0;border-color:var(--brass)}
+.note{font-size:.8rem;color:var(--mute);letter-spacing:.02em}
+footer{position:relative;z-index:2;background:#050507;color:#8f8a7d;font-size:.85rem;padding:26px max(20px,calc((100% - 1240px)/2)) 96px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--hair)}
+
+.float-call{display:none;position:fixed;right:14px;bottom:14px;z-index:60;align-items:center;gap:10px;background:linear-gradient(180deg,var(--brass2),var(--brass));color:#15120b;text-decoration:none;font-weight:600;letter-spacing:.06em;padding:0 22px;min-height:52px;border-radius:999px;box-shadow:0 14px 30px -8px rgba(0,0,0,.7)}
+.float-call svg{width:18px;height:18px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .contact .panel{grid-template-columns:1fr;gap:34px}
+  .dots{display:none}
+}
+@media (max-width:700px){
+  .tel{display:none}
+  .float-call{display:inline-flex}
+  .s{align-items:flex-end;padding-top:40px;padding-bottom:40px}
+  .s.right,.s.left{justify-content:flex-start}
+  .hero{align-items:flex-end}
+  .hero-txt{padding-top:44vh}
+  .panel{padding:34px 22px 30px;margin-top:42vh}
+  .panel::before{left:22px}
+  .contact .panel{margin-top:6vh}
+  .scroll{display:none}
+  .mono span{font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: <b>Ing. František Fojtík</b> – návrh k nezávaznému posouzení</div>
+<div class="fb" aria-hidden="true"><svg viewBox="0 0 200 300" fill="none" stroke="#c9a45c" stroke-width="1.4"><ellipse cx="100" cy="60" rx="50" ry="12"/><ellipse cx="100" cy="240" rx="50" ry="12"/><path d="M50 60C80 120 80 180 50 240M150 60c-30 60-30 120 0 180M100 48v204M70 52c15 70 15 130 0 190M130 52c-15 70-15 130 0 190" /></svg></div>
+<canvas id="scene" aria-label="Trojrozměrné drátěné objekty z mosazi: váza, koule, spirála a košík"></canvas>
+
+<header class="top">
+  <a class="mono" href="#uvod" aria-label="Ing. František Fojtík – nahoru"><i>F</i><span>Ing. František Fojtík</span></a>
+  <a class="tel" href="tel:+420577341124"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg>577 341 124</a>
+</header>
+
+<nav class="dots" aria-label="Sekce stránky">
+  <a href="#uvod" class="on" aria-label="Úvod"></a><a href="#nabidka" aria-label="Nabídka"></a><a href="#o-nas" aria-label="O nás"></a><a href="#kontakt" aria-label="Kontakt"></a>
+</nav>
+
+<main>
+<section class="s hero" id="uvod" data-st>
+  <div class="hero-txt">
+    <span class="eyebrow">Slavičín</span>
+    <h1>Svářečské práce a výroba <em>z drátů</em></h1>
+    <p>Ing. František Fojtík nabízí svářečské práce a výrobu z drátů.</p>
+    <div class="cta">
+      <a class="btn main" href="tel:+420577341124">Zavolat</a>
+      <a class="btn line" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+  <span class="scroll">Posuňte dolů</span>
+</section>
+
+<section class="s right" id="nabidka" data-st>
+  <div class="panel rv">
+    <span class="eyebrow">Nabídka</span>
+    <h2>Dvě řemesla, <em>jeden kov</em></h2>
+    <div class="duo">
+      <div><b>I</b><h3>Svářečské práce</h3><p>Spojování kovových dílů svařováním podle vašeho zadání.</p></div>
+      <div><b>II</b><h3>Výroba z drátů</h3><p>Výrobky tvarované z drátu podle vašeho zadání.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s left" id="o-nas" data-st>
+  <div class="panel rv">
+    <span class="eyebrow">Ing. František Fojtík</span>
+    <h2>Drát v rukou, <em>svár na míru</em></h2>
+    <p>Nabídka svářečských prací a výroby z drátů. Napište nebo zavolejte a probereme, co potřebujete vyrobit.</p>
+    <div class="rate"><b>100 %</b><span>spokojenosti<small>1 hodnocení na Firmy.cz</small></span></div>
+  </div>
+</section>
+
+<section class="s right contact" id="kontakt" data-st>
+  <div class="panel rv">
+    <div>
+      <span class="eyebrow">Kontakt</span>
+      <h2>Ozvěte se <em>přímo</em></h2>
+      <a class="big-tel" href="tel:+420577341124">+420 577 341 124</a>
+      <ul class="rows">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg><span><a href="mailto:f.iron@seznam.cz">f.iron@seznam.cz</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg><span>Ing. František Fojtík<br>K Parku ev.č. 879, 763 21 Slavičín<br><a href="https://mapy.cz/zakladni?q=K%20Parku%20ev.%C4%8D.%20879%2C%20763%2021%20Slavi%C4%8D%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></span></li>
+      </ul>
+    </div>
+    <form id="poptavka" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="zprava" placeholder="Co potřebujete svařit nebo vyrobit z drátu?" required></textarea></label>
+      <button class="btn main" type="submit">Odeslat e-mailem</button>
+      <p class="note">Po kliknutí se otevře váš e-mailový program s předvyplněnou zprávou.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><span>© Ing. František Fojtík, Slavičín</span><span>Ukázkový návrh webu k nezávaznému posouzení</span></footer>
+
+<a class="float-call" href="tel:+420577341124" aria-label="Zavolat 577 341 124"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,v=function(n){return f.elements[n].value.trim()};
+  var body='Jméno: '+v('jmeno')+'\nTelefon: '+v('telefon')+'\n\n'+v('zprava');
+  location.href='mailto:f.iron@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(x){x.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+  els.forEach(function(x){io.observe(x)});
+  var secs=[].slice.call(document.querySelectorAll('[data-st]')),dots=document.querySelectorAll('.dots a');
+  function upd(){var m=innerHeight/2,b=0;secs.forEach(function(s,i){var r=s.getBoundingClientRect();if(r.top<=m)b=i});dots.forEach(function(d,i){d.classList.toggle('on',i===b)})}
+  addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){}
+if(renderer){try{init()}catch(e){console.error(e)}}
+
+function init(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x0d0e12);
+  scene.fog=new THREE.Fog(0x0d0e12,9,26);
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
+  const camera=new THREE.PerspectiveCamera(32,1,.1,60);
+
+  const brass=new THREE.MeshStandardMaterial({color:0xcfa95e,metalness:1,roughness:.24});
+  const brassSoft=new THREE.MeshStandardMaterial({color:0xb9934a,metalness:1,roughness:.38});
+  const plinthMat=new THREE.MeshStandardMaterial({color:0x1a1b21,metalness:.6,roughness:.35});
+  const STEP=10;
+  const stations=[];
+
+  // světla
+  const spot=new THREE.SpotLight(0xffe6b8,90,40,.5,.6,1.4);spot.position.set(-3,5,5);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.bias=-.0004;
+  scene.add(spot);scene.add(spot.target);
+  const rim=new THREE.DirectionalLight(0x8fb4ff,.9);rim.position.set(4,3,-5);scene.add(rim);
+  const warm=new THREE.PointLight(0xffb36b,0,5,2);scene.add(warm);
+
+  function plinth(y){
+    const g=new THREE.Group();
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.25,.5,64),plinthMat);b.position.y=-.25;b.receiveShadow=b.castShadow=true;g.add(b);
+    const r=new THREE.Mesh(new THREE.TorusGeometry(1.15,.014,10,96),brass);r.rotation.x=Math.PI/2;g.add(r);
+    g.position.y=y;scene.add(g);return g}
+  function wires(pairs,r,mat){
+    const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(r,r,1,8),mat,pairs.length);
+    const o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0);
+    pairs.forEach((p,i)=>{const a=p[0],b=p[1];o.position.copy(a).add(b).multiplyScalar(.5);const d=b.clone().sub(a);o.scale.set(1,d.length(),1);o.quaternion.setFromUnitVectors(up,d.normalize());o.updateMatrix();im.setMatrixAt(i,o.matrix)});
+    im.castShadow=true;return im}
+  function ring(R,y,t){const m=new THREE.Mesh(new THREE.TorusGeometry(R,t||.016,10,96),brass);m.rotation.x=Math.PI/2;m.position.y=y;m.castShadow=true;return m}
+
+  // 0 – hyperboloidní váza z drátu
+  const vase=new THREE.Group();
+  {
+    const N=44,H=1.9,R=.62,tw=1.25,pairs=[];
+    for(let i=0;i<N;i++){const a=i/N*Math.PI*2;
+      [1,-1].forEach(s=>pairs.push([new THREE.Vector3(Math.cos(a)*R,0,Math.sin(a)*R),new THREE.Vector3(Math.cos(a+s*tw)*R,H,Math.sin(a+s*tw)*R)]))}
+    vase.add(wires(pairs,.0085,brass));
+    vase.add(ring(R,0,.02),ring(R,H,.02),ring(R*Math.cos(tw),H/2,.014));
+    vase.position.y=0;
+  }
+  // 1 – drátěná koule se světlem
+  const globe=new THREE.Group();
+  {
+    const r=.95;
+    for(let i=1;i<=6;i++){const ph=i/7*Math.PI;const m=new THREE.Mesh(new THREE.TorusGeometry(r*Math.sin(ph),.011,8,80),brass);m.rotation.x=Math.PI/2;m.position.y=r*Math.cos(ph)+r;m.castShadow=true;globe.add(m)}
+    for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(r,.011,8,96),brass);m.rotation.y=i/10*Math.PI;m.position.y=r;m.castShadow=true;globe.add(m)}
+    const core=new THREE.Mesh(new THREE.SphereGeometry(.2,32,24),new THREE.MeshStandardMaterial({color:0xffc27a,emissive:0xffa24a,emissiveIntensity:3,roughness:.4}));core.position.y=r;globe.add(core);
+    const foot=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,.1,32),brassSoft);foot.position.y=.05;globe.add(foot);
+    globe.userData.core=core;
+  }
+  // 2 – spirála (pružina) kolem tyče
+  const spiral=new THREE.Group();
+  {
+    class Helix extends THREE.Curve{constructor(r0,r1,h,turns,ph){super();this.r0=r0;this.r1=r1;this.h=h;this.turns=turns;this.ph=ph||0}
+      getPoint(t,v){const a=t*this.turns*Math.PI*2+this.ph,r=this.r0+(this.r1-this.r0)*t;return(v||new THREE.Vector3()).set(Math.cos(a)*r,.12+t*this.h,Math.sin(a)*r)}}
+    [0,Math.PI].forEach(ph=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new Helix(.62,.2,1.8,6,ph),420,.02,10),brass);m.castShadow=true;spiral.add(m)});
+    const rod=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,2.1,12),brassSoft);rod.position.y=1.08;rod.castShadow=true;spiral.add(rod);
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(.07,20,14),brass);ball.position.y=2.15;spiral.add(ball);
+    spiral.add(ring(.62,.12,.022));
+  }
+  // 3 – drátěný košík s ouškem
+  const basket=new THREE.Group();
+  {
+    const rb=.42,rt=.78,h=.95,N=32,pairs=[];
+    for(let i=0;i<N;i++){const a=i/N*Math.PI*2;pairs.push([new THREE.Vector3(Math.cos(a)*rb,0,Math.sin(a)*rb),new THREE.Vector3(Math.cos(a)*rt,h,Math.sin(a)*rt)])}
+    for(let i=0;i<8;i++){const a=i/8*Math.PI;pairs.push([new THREE.Vector3(Math.cos(a)*rb,0,Math.sin(a)*rb),new THREE.Vector3(-Math.cos(a)*rb,0,-Math.sin(a)*rb)])}
+    basket.add(wires(pairs,.0085,brass));
+    for(let i=0;i<=4;i++){const t=i/4;basket.add(ring(rb+(rt-rb)*t,.02+t*(h-.02),i===4?.02:.012))}
+    basket.add(ring(rb*.5,0,.01));
+    const hd=new THREE.Mesh(new THREE.TorusGeometry(rt,.018,10,64,Math.PI),brass);hd.position.y=h;hd.rotation.y=0;hd.castShadow=true;basket.add(hd);
+  }
+  [vase,globe,spiral,basket].forEach((o,i)=>{const p=plinth(-i*STEP);o.position.y=-i*STEP;o.position.y+=0;scene.add(o);stations.push({obj:o,y:-i*STEP})});
+
+  // jiskry svařování u vázy
+  const NS=90,pos=new Float32Array(NS*3),vel=new Float32Array(NS*3),life=new Float32Array(NS);
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const sp=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffa24d,size:.035,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sp.frustumCulled=false;scene.add(sp);
+  const weld=new THREE.Vector3(.62,1.9,0);
+  function respawn(i){life[i]=Math.random();const a=Math.random()*6.28,s=.3+Math.random()*1.1;pos.set([weld.x,weld.y,weld.z],i*3);vel.set([Math.cos(a)*s+.3,.6+Math.random()*1.4,Math.sin(a)*s],i*3)}
+  for(let i=0;i<NS;i++)respawn(i);
+  // prach
+  const ND=260,dp=new Float32Array(ND*3);for(let i=0;i<ND;i++){dp[i*3]=(Math.random()-.5)*10;dp[i*3+1]=2-Math.random()*34;dp[i*3+2]=-4+Math.random()*7}
+  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+  const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xe3c98f,size:.022,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
+
+  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+  addEventListener('resize',resize);resize();
+
+  const secs=[].slice.call(document.querySelectorAll('[data-st]'));
+  let mx=0,my=0,tmx=0,tmy=0,u=0;
+  addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5});
+  function station(){
+    const m=scrollY+innerHeight/2,c=secs.map(s=>s.offsetTop+s.offsetHeight/2);
+    if(m<=c[0])return 0;
+    for(let i=0;i<c.length-1;i++){if(m<c[i+1]){const t=(m-c[i])/(c[i+1]-c[i]);const e=t*t*(3-2*t);return i+e}}
+    return c.length-1}
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?0:clock.getElapsedTime(),dt=reduce?0:Math.min(.05,clock.getDelta?0.016:0.016);
+    mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+    const target=reduce?0:station();u+=(target-u)*(reduce?1:.08);
+    const wide=camera.aspect>.9;
+    const i0=Math.floor(u),f=u-i0;
+    // x: lichá/sudá sekce – objekt vpravo/vlevo od textu
+    const off=a=>wide?(a%2===0?-1.7:1.7):0;
+    const cx=off(i0)*(1-f)+off(Math.min(i0+1,3))*f;
+    const zc=wide?7.4:Math.max(9,Math.min(22,4.3/(.5735*camera.aspect)));
+    const half=zc*Math.tan(16*Math.PI/180);
+    const cy=-u*STEP+(wide?1.0:.95-half*.24);
+    camera.position.set(cx+mx*.8,cy+(wide?.9:0)-my*.5,zc);
+    camera.lookAt(cx,cy,0);
+    spot.position.set(cx-3,cy+5,5);spot.target.position.set(cx*0,cy-.4,0);
+    stations.forEach((s,i)=>{s.obj.rotation.y=t*(i%2?-.25:.3)+i});
+    const core=globe.userData.core;
+    const fl=.85+.15*Math.sin(t*3)+.05*Math.sin(t*17);
+    core.material.emissiveIntensity=3*fl;
+    warm.position.set(0,-STEP+.95,0);warm.intensity=4*fl;
+    if(!reduce){
+      for(let i=0;i<NS;i++){life[i]-=.016*1.3;if(life[i]<=0){respawn(i);life[i]=.4+Math.random()*.6}
+        vel[i*3+1]-=5*.016;pos[i*3]+=vel[i*3]*.016;pos[i*3+1]+=vel[i*3+1]*.016;pos[i*3+2]+=vel[i*3+2]*.016}
+      sg.attributes.position.needsUpdate=true;
+      // jiskry se otáčejí s vázou
+      sp.rotation.y=vase.rotation.y;
+      dust.rotation.y=t*.01;
+    }
+    renderer.render(scene,camera);
+  }
+  function loop(){frame();if(!reduce)requestAnimationFrame(loop)}
+  loop();
+  document.body.classList.add('gl');
+}
+</script>
+</body>
+</html>

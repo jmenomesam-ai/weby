@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlastislav Drga – autoservis a pneuservis, Újezd</title>
+<meta name="description" content="Vlastislav Drga, Újezd 267: provoz autoservisu i pneuservisu, opravy a údržba motorových vozidel, prodej náhradních dílů a autodoplňků. Tel. +420 577 350 269.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f3f1ee;--ink:#141414;--red:#e5391d;--mute:#6b6862;--rule:#d8d4cd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#eee;font-size:13px;text-align:center;padding:8px 14px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px);position:relative;z-index:6}
+.brand{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--red)}
+.navtel{font-family:'Familjen Grotesk',sans-serif;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:4px;white-space:nowrap;transition:background .2s,color .2s}
+.navtel:hover{background:var(--ink);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(20px,4vw,64px);padding:0 clamp(16px,4vw,56px);max-width:1500px;margin:0 auto}
+.rail{position:sticky;top:0;height:calc(100svh - 80px);grid-column:2;grid-row:1/span 6;align-self:start;margin-right:calc(-1 * clamp(0px,1vw,16px))}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:12% 6%;display:grid;place-items:center}
+.gl .fb{display:none}
+.rail::before{content:"";position:absolute;left:12%;right:0;top:22%;bottom:12%;background:var(--red);border-radius:0 0 0 220px;opacity:.1}
+.col{grid-column:1}
+.blk{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-top:1px solid var(--rule)}
+.blk:first-child{border-top:0;min-height:calc(100svh - 120px)}
+.num{font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--red);margin-bottom:16px;display:flex;gap:12px;align-items:center}
+.num::after{content:"";width:60px;height:2px;background:var(--red)}
+h1{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(46px,7.4vw,112px);line-height:.98;letter-spacing:-.035em;margin-bottom:26px}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,68px);line-height:1.02;letter-spacing:-.03em;margin-bottom:20px}
+p.t{max-width:520px;font-size:clamp(17px,1.5vw,21px);color:#2b2a27}
+.lead{font-size:clamp(19px,1.8vw,24px);max-width:560px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--red);color:#fff;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:18px;text-decoration:none;border-radius:4px;transition:transform .2s,background .2s}
+.btn:hover{background:var(--ink);transform:translateX(4px)}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.o:hover{color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{font-size:14px;padding:6px 14px;border:1px solid var(--ink);border-radius:99px}
+.bigtel{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5.6vw,84px);letter-spacing:-.03em;text-decoration:none;line-height:1.05;display:block;margin:6px 0 24px}
+.bigtel:hover{color:var(--red)}
+dl{display:grid;grid-template-columns:110px 1fr;gap:10px 18px;margin-top:30px;max-width:540px}
+dt{color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.1em;padding-top:4px}
+dd a{text-underline-offset:4px}
+footer{padding:28px clamp(16px,4vw,56px) 100px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);max-width:1500px;margin:0 auto}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:56px;padding:0 24px;background:var(--red);color:#fff;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:18px;text-decoration:none;border-radius:4px;box-shadow:0 12px 24px -8px rgba(0,0,0,.4)}
+@media(max-width:860px){
+ .layout{display:block}
+ .rail{position:relative;height:52svh;min-height:320px;margin:0 -16px}
+ .rail::before{left:8%;top:10%;bottom:6%}
+ .blk,.blk:first-child{min-height:0;padding:36px 0}
+ .fab{display:inline-flex}
+ dl{grid-template-columns:1fr;gap:2px}
+ dt{margin-top:12px}
+ nav .brand{font-size:17px}
+}
+@media(max-width:400px){.navtel{padding:0 12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Vlastislav Drga – návrh k nezávaznému posouzení</div>
+<nav>
+  <a class="brand" href="#">Vlastislav <span>Drga</span></a>
+  <a class="navtel" href="tel:+420577350269">577 350 269</a>
+</nav>
+
+<div class="layout" id="top">
+  <div class="rail" id="rail" aria-hidden="true">
+    <div id="scene"></div>
+    <div class="fb"><svg viewBox="0 0 300 300" width="80%" fill="none"><circle cx="150" cy="150" r="130" fill="#1b1b1d"/><circle cx="150" cy="150" r="86" fill="#cfcac2"/><circle cx="150" cy="150" r="70" fill="#e9e6e0"/><g stroke="#141414" stroke-width="10" stroke-linecap="round"><path d="M150 150L150 90M150 150L207 132M150 150L185 198M150 150L115 198M150 150L93 132"/></g><circle cx="150" cy="150" r="15" fill="#e5391d"/></svg></div>
+  </div>
+
+  <div class="col">
+    <section class="blk">
+      <div class="num">Újezd 267</div>
+      <h1>Vlastislav <em>Drga</em></h1>
+      <p class="lead">Provoz autoservisu i pneuservisu. Opravy, údržba a prodej náhradních dílů pro vaše auto.</p>
+      <div class="row">
+        <a class="btn" href="tel:+420577350269">Zavolat 577 350 269</a>
+        <a class="btn o" href="#kontakt">Jak nás najdete</a>
+      </div>
+    </section>
+
+    <section class="blk" id="autoservis">
+      <div class="num">01 Autoservis</div>
+      <h2>Opravy a údržba vozidel</h2>
+      <p class="t">Nabízíme opravy a údržbu motorových vozidel. Co přesně vaše auto potřebuje, rádi probereme po telefonu.</p>
+    </section>
+
+    <section class="blk" id="pneuservis">
+      <div class="num">02 Pneuservis</div>
+      <h2>Pneuservis pod jednou střechou</h2>
+      <p class="t">Vedle autoservisu provozujeme také pneuservis, takže se s autem nemusíte vozit dvakrát jinam.</p>
+    </section>
+
+    <section class="blk" id="dily">
+      <div class="num">03 Prodej</div>
+      <h2>Náhradní díly a autodoplňky</h2>
+      <p class="t">Prodáváme náhradní díly a autodoplňky. Ptejte se přímo na to, co hledáte.</p>
+      <div class="chips"><span>Autoservis</span><span>Pneuservis</span><span>Náhradní díly</span><span>Autodoplňky</span></div>
+    </section>
+
+    <section class="blk" id="kontakt">
+      <div class="num">04 Kontakt</div>
+      <h2>Stačí zavolat</h2>
+      <a class="bigtel" href="tel:+420577350269">+420 577 350 269</a>
+      <a class="btn" href="tel:+420577350269" style="align-self:flex-start;min-height:64px;font-size:22px;padding:0 40px">Zavolat</a>
+      <dl>
+        <dt>Adresa</dt><dd>Újezd 267<br>763 25</dd>
+        <dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=%C3%9Ajezd%20267%2C%20763%2025" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+      </dl>
+    </section>
+  </div>
+</div>
+<footer>Vlastislav Drga · Újezd 267, 763 25 · +420 577 350 269</footer>
+<a class="fab" href="tel:+420577350269">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const rail=document.getElementById('rail'), mount=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  mount.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,60);
+  const key=new THREE.DirectionalLight(0xffffff,1.5); key.position.set(-3,5,5); scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd9d2c8,.9));
+
+  const rubber=new THREE.MeshPhysicalMaterial({color:0x232325,roughness:.82,metalness:0});
+  const alloy=new THREE.MeshPhysicalMaterial({color:0xe2dfd9,metalness:.9,roughness:.3,envMapIntensity:1.5,clearcoat:.4});
+  const red=new THREE.MeshPhysicalMaterial({color:0xe5391d,metalness:.2,roughness:.3,clearcoat:1});
+  const wheel=new THREE.Group();
+  // pneumatika - rotační profil
+  const sp=new THREE.SplineCurve([[.78,-.27],[1.0,-.33],[1.3,-.33],[1.46,-.27],[1.54,-.13],[1.56,0],[1.54,.13],[1.46,.27],[1.3,.33],[1.0,.33],[.78,.27]].map(p=>new THREE.Vector2(...p)));
+  const tire=new THREE.Mesh(new THREE.LatheGeometry(sp.getPoints(48),128),rubber); tire.rotation.x=Math.PI/2; wheel.add(tire);
+  // dezén
+  const N=96, blk=new THREE.InstancedMesh(new RoundedBoxGeometry(.14,.42,.06,3,.025),rubber,N), m=new THREE.Matrix4(), q=new THREE.Quaternion(), e=new THREE.Euler();
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2; e.set(0,0,a); q.setFromEuler(e); const slant=new THREE.Quaternion().setFromEuler(new THREE.Euler(.35*(i%2?1:-1),0,0)); q.multiply(slant); m.compose(new THREE.Vector3(Math.cos(a)*1.56,Math.sin(a)*1.56,((i%2)?.1:-.1)),q,new THREE.Vector3(1,1,1)); blk.setMatrixAt(i,m)}
+  wheel.add(blk);
+  // ráfek
+  const rp=[[.55,-.2],[.78,-.3],[.84,-.22],[.78,-.02],[.74,.14],[.8,.24],[.84,.3],[.7,.3],[.55,.24]].map(p=>new THREE.Vector2(...p));
+  const rim=new THREE.Mesh(new THREE.LatheGeometry(rp,96),alloy); rim.rotation.x=Math.PI/2; wheel.add(rim);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.06,64),alloy); disc.rotation.x=Math.PI/2; disc.position.z=.16; wheel.add(disc);
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2+Math.PI/2; for(const o of[-.09,.09]){const s=new THREE.Mesh(new RoundedBoxGeometry(.7,.13,.12,4,.05),alloy); const r=.42; s.position.set(Math.cos(a+o)*r,Math.sin(a+o)*r,.2); s.rotation.z=a+o*.4; s.castShadow=true; wheel.add(s)}}
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.18,48),alloy); hub.rotation.x=Math.PI/2; hub.position.z=.22; wheel.add(hub);
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2; const b=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.08,6),rubber); b.rotation.x=Math.PI/2; b.position.set(Math.cos(a)*.14,Math.sin(a)*.14,.31); wheel.add(b)}
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.06,32),red); cap.rotation.x=Math.PI/2; cap.position.z=.33; wheel.add(cap);
+  const stripe=new THREE.Mesh(new THREE.TorusGeometry(.8,.012,12,96),red); stripe.position.z=.31; wheel.add(stripe);
+  const holder=new THREE.Group(); holder.add(wheel); scene.add(holder);
+  // stín
+  const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const gr=x.createRadialGradient(64,64,2,64,64,62); gr.addColorStop(0,'rgba(20,20,20,.35)'); gr.addColorStop(1,'rgba(20,20,20,0)'); x.fillStyle=gr; x.fillRect(0,0,128,128);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false})); sh.rotation.x=-Math.PI/2; sh.position.y=-2.1; scene.add(sh);
+
+  let mx=0,my=0;
+  function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.position.set(0,.2,w/h<.9?12.5:11.5);camera.updateProjectionMatrix()}
+  resize(); new ResizeObserver(resize).observe(mount);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?0:clock.getElapsedTime();
+    const sc=(window.scrollY/Math.max(1,document.body.scrollHeight-innerHeight));
+    wheel.rotation.z=-t*.6-sc*6;
+    holder.rotation.y=-.7+mx*.4+Math.sin(t*.35)*.08;
+    holder.rotation.x=.12+my*.2;
+    holder.position.y=Math.sin(t*.8)*.06;
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame(); rail.classList.add('gl'); document.querySelector('.rail').parentElement.classList.add('gl');
+}catch(err){console.warn('3D se nespustilo',err)}
+</script>
+</body>
+</html>

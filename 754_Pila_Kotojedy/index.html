@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pila Kotojedy – dřevostavby, schodiště, pergoly a palubky</title>
+<meta name="description" content="Pila Kotojedy u Kroměříže: výroba, prodej a montáž dřevostaveb, oken z masivu, stropů, stěn a schodišť. Realizace pergol, dřevěné obaly, palubky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<style>
+:root{
+  --paper:#efe3cc; --paper2:#e6d6b8; --ink:#2b1d12; --oak:#8a5a2b; --brown:#3a2616; --rust:#a4472a; --cream:#fbf4e4;
+  --serif:'Alegreya',Georgia,serif; --hand:'Caveat','Segoe Script',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);font-size:1.15rem;line-height:1.55;color:var(--ink);background:var(--paper);overflow-x:hidden;min-width:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:4px}
+.hand{font-family:var(--hand);font-weight:700;color:var(--rust);line-height:1}
+
+/* pruh */
+.bar{background:var(--brown);color:#f3e6cc;text-align:center;font-size:.88rem;padding:7px 14px;line-height:1.3;letter-spacing:.01em}
+
+/* hlavička */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(16px,4vw,56px);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.4rem;letter-spacing:.01em;min-width:0}
+.brand svg{flex:none}
+.top nav{display:flex;gap:26px;margin-left:auto;margin-right:14px}
+.top nav a{text-decoration:none;font-size:1.05rem;padding:10px 2px;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--rust)}
+.tel-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rust);color:#fff6e6;text-decoration:none;font-weight:700;white-space:nowrap;box-shadow:0 3px 0 #6f2c18}
+.tel-pill:hover{background:#b9532f}
+.tel-pill .long{display:inline}.tel-pill .short{display:none}
+
+/* úvod */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(16px,3vw,40px) clamp(16px,4vw,56px) clamp(40px,6vw,80px);max-width:1360px;margin:0 auto}
+.hero-text .hand{font-size:1.9rem;transform:rotate(-2deg);display:inline-block;margin-bottom:10px}
+h1{font-weight:800;font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:.98;letter-spacing:-.015em;color:var(--brown)}
+h1 em{font-style:italic;font-weight:500;color:var(--oak)}
+.lede{max-width:34em;margin-top:22px;font-size:1.28rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:10px;font-weight:700;font-size:1.1rem;text-decoration:none;border:2px solid var(--brown);color:var(--brown);background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--brown);color:var(--cream)}
+.btn.solid{background:var(--brown);color:var(--cream);box-shadow:4px 4px 0 var(--rust)}
+.btn.solid:hover{background:#51361f}
+
+.arch-wrap{position:relative;justify-self:center;width:100%;max-width:560px}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;padding:14px;
+  background:linear-gradient(135deg,#9a6a38,#6b4423 40%,#845529 60%,#5a3819);box-shadow:0 22px 40px -18px rgba(58,38,22,.6), inset 0 0 0 2px rgba(255,230,190,.25)}
+.stage{position:relative;width:100%;height:100%;border-radius:999px 999px 10px 10px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 20%,#fff3d9 0%,#f0dfbd 55%,#d9c49b 100%);box-shadow:inset 0 0 40px rgba(90,56,25,.35)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fallback{position:absolute;inset:0;display:grid;place-items:center}
+.stage .fallback svg{width:70%;height:auto}
+.stage.live .fallback{display:none}
+.arch-note{position:absolute;right:-6px;bottom:8%;font-size:1.7rem;transform:rotate(-6deg);background:var(--cream);padding:8px 16px;border-radius:6px;box-shadow:0 4px 0 rgba(58,38,22,.25);z-index:2;max-width:70%}
+
+/* nabídka */
+.sec{padding:clamp(44px,7vw,96px) clamp(16px,4vw,56px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:34px}
+h2{font-weight:800;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.05;color:var(--brown)}
+.sec-head .hand{font-size:1.8rem}
+.list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;counter-reset:n}
+.list li{counter-increment:n;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-bottom:2px dashed rgba(58,38,22,.35)}
+.list li::before{content:counter(n);font-family:var(--hand);font-weight:700;font-size:3.1rem;color:var(--rust);line-height:.9;grid-row:span 2;text-align:center;transform:rotate(-5deg)}
+.list h3{font-size:1.5rem;font-weight:700;line-height:1.15;color:var(--brown)}
+.list p{font-size:1.08rem;opacity:.88}
+
+/* palubky */
+.pal{background:var(--paper2);position:relative}
+.pal::before,.pal::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,var(--paper2) 0 18px,transparent 18px 36px);opacity:.0}
+.pal-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pal-grid p{margin-top:16px;font-size:1.22rem;max-width:30em}
+.boards{display:flex;flex-direction:column;gap:4px;padding:14px;background:#4a3020;border-radius:14px;box-shadow:0 18px 30px -16px rgba(40,24,10,.7);transform:rotate(1.2deg)}
+.row{display:flex;gap:3px;height:34px}
+.row i{display:block;height:100%;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.12)),repeating-linear-gradient(90deg,var(--c) 0 7px,color-mix(in srgb,var(--c),#000 9%) 7px 9px,var(--c) 9px 15px);box-shadow:inset 0 0 0 1px rgba(60,35,12,.28);flex:none}
+.boards-note{margin-top:14px;font-size:1.65rem;text-align:right;transform:rotate(-2deg)}
+
+/* kontakt */
+.contact{background:var(--brown);color:var(--cream);position:relative}
+.contact::before{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.35) 46px 48px)}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact h2{color:#fff1d6}
+.contact .hand{color:#e8a27f;font-size:1.8rem;display:block;margin-bottom:8px}
+.big-tel{display:block;margin:22px 0 14px;font-size:clamp(1.85rem,5.4vw,3.6rem);font-weight:800;text-decoration:none;color:#fff1d6;letter-spacing:.01em;line-height:1.1;white-space:nowrap;border-bottom:3px dashed #e8a27f;padding-bottom:6px;width:fit-content;max-width:100%}
+.big-tel:hover{color:#ffd2b0}
+.facts{list-style:none;display:grid;gap:12px;margin-top:20px;font-size:1.18rem}
+.facts a{text-underline-offset:4px}
+.facts li{overflow-wrap:anywhere}
+.facts b{display:block;font-family:var(--hand);font-size:1.5rem;color:#e8a27f;font-weight:700;line-height:1}
+.form{background:var(--cream);color:var(--ink);padding:clamp(20px,3vw,34px);border-radius:16px;box-shadow:8px 8px 0 var(--rust);position:relative}
+.form::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(58,38,22,.35);border-radius:10px;pointer-events:none}
+.form h3{font-size:1.7rem;font-weight:800;margin-bottom:12px;position:relative}
+label{display:block;margin-top:12px;font-weight:700;font-size:1rem;position:relative}
+input,textarea{width:100%;margin-top:4px;padding:12px 14px;min-height:46px;font:inherit;border:2px solid rgba(58,38,22,.5);background:#fffaf0;border-radius:8px;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.form .btn{margin-top:18px;width:100%;position:relative}
+footer{background:#2a1a0e;color:#cdb690;padding:22px clamp(16px,4vw,56px) 96px;font-size:.95rem;text-align:center}
+
+/* plovoucí zavolat */
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--rust);color:#fff6e6;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #6f2c18,0 14px 26px rgba(0,0,0,.35)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .arch-wrap{max-width:440px}
+  .list{grid-template-columns:minmax(0,1fr)}
+  .pal-grid,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .top nav{display:none}
+  .top .tel-pill{margin-left:auto}
+  .fab{display:inline-flex}
+  .arch-note{right:0}
+}
+@media (max-width:520px){
+  .tel-pill .long{display:none}.tel-pill .short{display:inline}
+  .brand{font-size:1.2rem}
+  .list li{grid-template-columns:48px minmax(0,1fr)}
+  .list li::before{font-size:2.5rem}
+  .row{height:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Pila Kotojedy – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Pila Kotojedy – úvod">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#c58f55" stroke="#3a2616" stroke-width="2"/><circle cx="20" cy="20" r="13" fill="none" stroke="#7a4a22" stroke-width="1.6"/><circle cx="20" cy="20" r="8" fill="none" stroke="#7a4a22" stroke-width="1.6"/><circle cx="20" cy="20" r="3.4" fill="#7a4a22"/><path d="M20 20 L36 14" stroke="#7a4a22" stroke-width="1.2" opacity=".6"/></svg>
+    <span>Pila Kotojedy</span>
+  </a>
+  <nav aria-label="Hlavní navigace">
+    <a href="#nabidka">Co děláme</a>
+    <a href="#palubky">Palubky</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="tel-pill" href="tel:+420573342383"><span class="long">573 342 383</span><span class="short">Zavolat</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <span class="hand">Kotojedy u Kroměříže</span>
+    <h1>Od prken <em>po schodiště</em></h1>
+    <p class="lede">Výroba, prodej a montáž dřevostaveb, vnitřního vybavení a oken z masivu, stropů, stěn a schodišť. Realizujeme také pergoly.</p>
+    <div class="cta">
+      <a class="btn solid" href="tel:+420573342383">Zavolat do pily</a>
+      <a class="btn" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+  <div class="arch-wrap">
+    <div class="arch">
+      <div class="stage" id="stage" role="img" aria-label="Otáčející se dřevěné točité schodiště na kulatém špalku">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 200 260"><ellipse cx="100" cy="236" rx="78" ry="14" fill="#7a4a22"/><ellipse cx="100" cy="230" rx="78" ry="14" fill="#c58f55"/><ellipse cx="100" cy="230" rx="52" ry="8" fill="none" stroke="#7a4a22" opacity=".5"/>
+          <rect x="92" y="30" width="16" height="200" rx="7" fill="#8a5a2b"/>
+          <g fill="#d6a468" stroke="#7a4a22" stroke-width="2"><rect x="100" y="206" width="66" height="10" rx="5"/><rect x="34" y="188" width="66" height="10" rx="5"/><rect x="100" y="170" width="66" height="10" rx="5"/><rect x="34" y="152" width="66" height="10" rx="5"/><rect x="100" y="134" width="66" height="10" rx="5"/><rect x="34" y="116" width="66" height="10" rx="5"/><rect x="100" y="98" width="66" height="10" rx="5"/><rect x="34" y="80" width="66" height="10" rx="5"/><rect x="100" y="62" width="66" height="10" rx="5"/></g></svg>
+        </div>
+      </div>
+    </div>
+    <span class="arch-note hand">schodiště, okna, stropy…</span>
+  </div>
+</section>
+
+<section class="sec" id="nabidka">
+  <div class="wrap">
+    <div class="sec-head"><h2>Co pro vás uděláme</h2><span class="hand">všechno ze dřeva</span></div>
+    <ol class="list">
+      <li><h3>Dřevostavby</h3><p>Výroba, prodej a montáž dřevostaveb.</p></li>
+      <li><h3>Okna a vnitřní vybavení</h3><p>Výroba vnitřního vybavení a oken z masivu.</p></li>
+      <li><h3>Stropy, stěny a schodiště</h3><p>Dřevěné stropy, stěny i schodiště vyrobíme a namontujeme.</p></li>
+      <li><h3>Pergoly</h3><p>Realizace pergol k domu i na zahradu.</p></li>
+      <li><h3>Dřevěné obaly</h3><p>Výroba dřevěných obalů.</p></li>
+      <li><h3>Palubky</h3><p>Prodej podlahových a obkladových palubek v různých délkách.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec pal" id="palubky">
+  <div class="wrap pal-grid">
+    <div>
+      <div class="sec-head"><h2>Palubky podle délky</h2></div>
+      <p>Prodáváme podlahové a obkladové palubky v různých délkách. Zavolejte, co potřebujete obložit nebo pokrýt.</p>
+      <div class="cta"><a class="btn solid" href="tel:+420573342383">Zeptat se na palubky</a></div>
+    </div>
+    <div>
+      <div class="boards" id="boards" aria-hidden="true"></div>
+      <p class="boards-note hand">ptejte se na délky</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <span class="hand">Ozvěte se</span>
+      <h2>Zavolejte nebo napište</h2>
+      <a class="big-tel" href="tel:+420573342383" aria-label="Zavolat na číslo 573 342 383">573 342 383</a>
+      <ul class="facts">
+        <li><b>E-mail</b><a href="mailto:oak.kotojedy@volny.cz">oak.kotojedy@volny.cz</a></li>
+        <li><b>Adresa</b>Kroměříž, Kotojedy 110, 767 01</li>
+        <li><a href="https://mapy.cz/zakladni?q=Krom%C4%9B%C5%99%C3%AD%C5%BE%2C%20Kotojedy%20110%2C%20767%2001" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></li>
+      </ul>
+    </div>
+    <form class="form" id="form" novalidate>
+      <h3>Napište nám</h3>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon nebo e-mail<input name="kontakt" autocomplete="tel" required></label>
+      <label>Co potřebujete<textarea name="zprava" required></textarea></label>
+      <button class="btn solid" type="submit">Připravit e-mail</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>Pila Kotojedy · Kroměříž, Kotojedy 110, 767 01 · 573 342 383</footer>
+<a class="fab" href="tel:+420573342383" aria-label="Zavolat do pily">&#9742; Zavolat</a>
+
+<script>
+/* palubky z CSS */
+(function(){
+  var tones=['#d9b078','#cf9f62','#e2bd8a','#c98f55','#d6a96d','#bf8650'];
+  var plan=[[5,3,6,2,4],[3,6,2,5,4],[6,2,4,5,3],[4,5,3,6,2],[2,6,5,3,4],[5,4,2,6,3]];
+  var host=document.getElementById('boards');
+  plan.forEach(function(row,ri){
+    var r=document.createElement('div');r.className='row';
+    row.forEach(function(w,ci){
+      var i=document.createElement('i');
+      i.style.width='calc('+(w*5.2)+'% - 3px)';
+      i.style.setProperty('--c',tones[(ri*2+ci)%tones.length]);
+      r.appendChild(i);
+    });
+    host.appendChild(r);
+  });
+})();
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target;
+  var body='Dobrý den,\n\n'+f.zprava.value+'\n\nJméno: '+f.jmeno.value+'\nKontakt: '+f.kontakt.value;
+  location.href='mailto:oak.kotojedy@volny.cz?subject='+encodeURIComponent('Poptávka z webu – Pila Kotojedy')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+function plankTex(base, dark, seed){
+  const r = rng(seed), c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0,0,512,512);
+  for (let i=0;i<170;i++){
+    const x = r()*512, w = .6 + r()*2.6, ph = r()*6, am = 2 + r()*5;
+    g.strokeStyle = dark; g.globalAlpha = .05 + r()*.2; g.lineWidth = w; g.beginPath();
+    for (let y=0;y<=512;y+=16) g.lineTo(x + Math.sin(y*.02+ph)*am, y);
+    g.stroke();
+  }
+  for (let k=0;k<2;k++){
+    const x = 80 + r()*350, y = 60 + r()*390;
+    for (let j=4;j>0;j--){ g.globalAlpha = .12; g.strokeStyle = dark; g.lineWidth = 2; g.beginPath(); g.ellipse(x,y,j*5,j*13,0,0,7); g.stroke(); }
+    g.globalAlpha = .45; g.fillStyle = dark; g.beginPath(); g.ellipse(x,y,4,9,0,0,7); g.fill();
+  }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+function ringTex(base, dark, seed){
+  const r = rng(seed), c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0,0,512,512);
+  const cx = 256 + (r()-.5)*30, cy = 256 + (r()-.5)*30;
+  for (let rad=250; rad>4; rad -= 3 + r()*6){
+    g.strokeStyle = dark; g.globalAlpha = .12 + r()*.3; g.lineWidth = .7 + r()*1.8;
+    g.beginPath();
+    for (let a=0;a<=6.4;a+=.15){ const rr = rad + Math.sin(a*3+rad)*2.2; g.lineTo(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr*.97); }
+    g.closePath(); g.stroke();
+  }
+  g.globalAlpha = .35; g.strokeStyle = dark; g.lineWidth = 1.4;
+  for (let i=0;i<7;i++){ const a = r()*6.28, l = 60+r()*140; g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx+Math.cos(a)*l, cy+Math.sin(a)*l); g.stroke(); }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function barkTex(){
+  const r = rng(9), c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d'); g.fillStyle = '#5b3d25'; g.fillRect(0,0,256,128);
+  for (let i=0;i<260;i++){ g.globalAlpha = .2 + r()*.4; g.fillStyle = r()>.5 ? '#2f1d10' : '#7a5636'; g.fillRect(r()*256, 0, 1 + r()*3, 128); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
+}
+
+try {
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'low-power' });
+  const small = matchMedia('(max-width: 900px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 60);
+  const target = new THREE.Vector3(0, 2.15, 0);
+
+  const sun = new THREE.DirectionalLight(0xfff0d8, 2.4);
+  sun.position.set(5, 9, 5); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+  Object.assign(sun.shadow.camera, { left:-6, right:6, top:7, bottom:-4, near:1, far:24 });
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xbfd2ff, .5); fill.position.set(-6, 3, -2); scene.add(fill);
+
+  const oak = plankTex('#c98f55', '#6b3f1a', 3), oak2 = plankTex('#d4a06a', '#7a4a22', 11);
+  const matTread = new THREE.MeshPhysicalMaterial({ map:oak, roughness:.55, clearcoat:.25, clearcoatRoughness:.5 });
+  const matDark = new THREE.MeshPhysicalMaterial({ map:oak2, color:0xd8b48a, roughness:.5, clearcoat:.3 });
+
+  const world = new THREE.Group(); scene.add(world);
+  const stairs = new THREE.Group(); world.add(stairs);
+
+  /* špalek – základna */
+  const R = 1.75, baseH = .24;
+  const disc = new THREE.Shape(); disc.absarc(0,0,R,0,Math.PI*2,false);
+  const baseGeo = new THREE.ExtrudeGeometry(disc, { depth:baseH, bevelEnabled:true, bevelSize:.06, bevelThickness:.05, bevelSegments:4, curveSegments:72 });
+  baseGeo.rotateX(-Math.PI/2);
+  const rt = ringTex('#d3a46b', '#7a4a22', 5); rt.repeat.set(1/(2*R), 1/(2*R)); rt.offset.set(.5, .5);
+  const bark = barkTex(); bark.repeat.set(6, 1);
+  const log = new THREE.Mesh(baseGeo, [
+    new THREE.MeshStandardMaterial({ map:rt, roughness:.7 }),
+    new THREE.MeshStandardMaterial({ map:bark, roughness:.95 })
+  ]);
+  log.castShadow = log.receiveShadow = true; stairs.add(log);
+  const top = baseH + .05;
+
+  /* střední sloup – soustružený */
+  const H = 13*.27 + 1.2;
+  const prof = [[0,0],[.26,0],[.26,.12],[.2,.2],[.2,.5],[.26,.62],[.2,.74],[.15,.9],[.15,H-.7],[.2,H-.55],[.23,H-.45],[.2,H-.35],[.14,H-.25],[.0,H-.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const post = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), matDark);
+  post.position.y = top; post.castShadow = true; post.receiveShadow = true; stairs.add(post);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(.2, 32, 24), matDark);
+  ball.position.y = top + H - .08; ball.castShadow = true; stairs.add(ball);
+
+  /* stupně */
+  const N = 13, rise = .27, step = THREE.MathUtils.degToRad(29), span = step*1.02;
+  const sh = new THREE.Shape();
+  sh.absarc(0,0,1.45,-span/2,span/2,false); sh.absarc(0,0,.12,span/2,-span/2,true); sh.closePath();
+  const treadGeo = new THREE.ExtrudeGeometry(sh, { depth:.07, bevelEnabled:true, bevelSize:.025, bevelThickness:.02, bevelSegments:3, curveSegments:10 });
+  treadGeo.rotateX(-Math.PI/2);
+  const balGeo = new THREE.CylinderGeometry(.022, .022, .95, 12);
+  const rail = [];
+  for (let i=0;i<N;i++){
+    const a = -i*step, y = top + .02 + i*rise;
+    const m = new THREE.Mesh(treadGeo, matTread);
+    m.position.y = y; m.rotation.y = a; m.castShadow = m.receiveShadow = true; stairs.add(m);
+    const bx = Math.cos(a)*1.36, bz = -Math.sin(a)*1.36;
+    const b = new THREE.Mesh(balGeo, matDark);
+    b.position.set(bx, y + .12 + .475, bz); b.castShadow = true; stairs.add(b);
+  }
+  for (let i=0;i<=N*8;i++){
+    const f = i/8, a = -f*step, y = top + .02 + f*rise + .12 + .95;
+    rail.push(new THREE.Vector3(Math.cos(a)*1.36, y, -Math.sin(a)*1.36));
+  }
+  const handrail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rail), 260, .04, 12), new THREE.MeshPhysicalMaterial({ map:oak2, color:0xc79a66, roughness:.35, clearcoat:.5 }));
+  handrail.castShadow = true; stairs.add(handrail);
+
+  /* hromádka palubek vedle */
+  const planks = new THREE.Group();
+  const tones = [0xe1b887, 0xd2a46c, 0xe8c597, 0xc9965c];
+  for (let k=0;k<6;k++){
+    const len = 1.9 + (k%3)*.35;
+    const p = new THREE.Mesh(new RoundedBoxGeometry(len, .075, .32, 3, .02), new THREE.MeshPhysicalMaterial({ map:oak2, color:tones[k%4], roughness:.6 }));
+    p.position.set((k%2?.06:-.05)*(k%3), .0375 + k*.077, 0); p.rotation.y = (k%2 ? .02 : -.015)*k;
+    p.castShadow = p.receiveShadow = true; planks.add(p);
+  }
+  planks.position.set(-2.2, 0, 1.7); planks.rotation.y = .4; scene.add(planks);
+
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.ShadowMaterial({ opacity:.26 }));
+  ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+  let mx = 0, my = 0, cx = 0, cy = 0, spin = .6;
+  stage.addEventListener('pointermove', e => {
+    const b = stage.getBoundingClientRect();
+    mx = ((e.clientX - b.left)/b.width - .5)*2; my = ((e.clientY - b.top)/b.height - .5)*2;
+  });
+  stage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+
+  function size(){
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w/h;
+    camera.userData.dist = 11.2 * Math.max(1, .8/camera.aspect); camera.updateProjectionMatrix();
+  }
+  function place(){
+    const d = camera.userData.dist || 11, ax = .42 + cx*.35, ay = .2 - cy*.12;
+    camera.position.set(target.x + Math.sin(ax)*d, target.y + 1.1 + ay*d*.3, target.z + Math.cos(ax)*d);
+    camera.lookAt(target);
+  }
+  size(); stage.classList.add('live');
+  new ResizeObserver(() => { size(); place(); renderer.render(scene, camera); }).observe(stage);
+
+  let visible = true, last = performance.now();
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!visible) { last = now; return; }
+    const dt = Math.min(.05, (now - last)/1000); last = now;
+    stairs.rotation.y += dt*.28;
+    cx += (mx - cx)*.05; cy += (my - cy)*.05;
+    place(); renderer.render(scene, camera);
+  }
+  place(); stairs.rotation.y = .5; renderer.render(scene, camera);
+  if (!reduce) requestAnimationFrame(frame);
+} catch (err) {
+  console.warn('3D není k dispozici', err);
+}
+</script>
+</body>
+</html>

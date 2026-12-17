@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umělecké kovářství Filip Černý – Kunovice</title>
+<meta name="description" content="Umělecké kovářství Filip Černý z Kunovic: kované ploty, mříže, brány, plastiky a dekorativní předměty. Starobylé i moderní metody. Tel. +420 774 980 650.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");--paper:#efe2c8;--paper2:#e6d5b3;--ink:#2a1d14;--rust:#a8482a;--ember:#e8741f;--char:#17110d;--mute:#6d5a45}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Alegreya,Georgia,serif;font-size:19px;line-height:1.6;color:var(--ink);overflow-x:hidden;background-color:var(--paper);
+ background-image:var(--noise)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:4px}
+.strip{background:var(--char);color:#e8d9bf;text-align:center;font-size:14px;padding:7px 14px;font-family:Alegreya,serif}
+.hero{position:relative;min-height:max(680px,calc(100svh - 32px));background:radial-gradient(900px 600px at 65% 55%,#4a2412 0,#24160e 45%,var(--char) 100%);color:#f3e6cf;overflow:hidden;display:flex;align-items:flex-end}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;right:8%;top:22%;width:min(46vw,520px)}
+.gl .fb{display:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,rgba(0,0,0,.35));pointer-events:none}
+nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px)}
+.logo{font-family:Caveat,cursive;font-weight:700;font-size:30px;text-decoration:none;color:#f3e6cf;line-height:1}
+.logo small{display:block;font-family:Alegreya,serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#d9b98a;font-weight:500}
+.ntel{font-weight:700;text-decoration:none;color:#f3e6cf;border:2px solid #d9b98a;border-radius:40px;min-height:44px;display:inline-flex;align-items:center;padding:0 20px;white-space:nowrap;transition:background .2s,color .2s}
+.ntel:hover{background:#d9b98a;color:var(--char)}
+.note{position:relative;z-index:3;margin:0 0 clamp(24px,5vw,64px) clamp(16px,5vw,80px);max-width:520px;background:var(--paper) var(--noise);color:var(--ink);padding:34px clamp(24px,3vw,40px) 36px;transform:rotate(-1.4deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.7);clip-path:polygon(0 2%,6% 0,14% 1.5%,24% 0,35% 1.2%,48% 0,60% 1.4%,72% 0,84% 1.3%,94% 0,100% 2%,100% 98%,92% 100%,80% 98.6%,66% 100%,52% 98.8%,38% 100%,25% 98.6%,12% 100%,0 98.5%)}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--rust);font-size:28px;line-height:1;transform:rotate(-2deg);display:inline-block;margin-bottom:6px}
+h1{font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em;margin-bottom:14px}
+.lead{font-size:20px;color:#463527;margin-bottom:22px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;font-family:Alegreya,serif;font-weight:700;font-size:18px;text-decoration:none;border-radius:4px;transition:transform .2s,background .2s}
+.btn.p{background:var(--rust);color:#fff6e6;box-shadow:0 6px 0 #6b2c18}
+.btn.p:hover{transform:translateY(2px);box-shadow:0 4px 0 #6b2c18}
+.btn.o{border:2px solid var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+section{padding:clamp(60px,8vw,110px) 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+h2{font-weight:700;font-size:clamp(30px,4vw,50px);line-height:1.1;margin-bottom:10px}
+.sub{color:var(--mute);max-width:620px;margin-bottom:34px;font-size:20px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sheet{background:var(--paper2);padding:28px 26px;border:1.5px solid rgba(42,29,20,.35);position:relative}
+.sheet:nth-child(2){transform:rotate(.8deg)}.sheet:nth-child(3){transform:rotate(-.6deg)}.sheet:nth-child(1){transform:rotate(-.4deg)}
+.sheet::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;background:rgba(168,72,42,.55);transform:translateX(-50%) rotate(-3deg)}
+.sheet h3{font-size:24px;line-height:1.2;margin-bottom:8px}
+.sheet p{color:#4a392b;font-size:18px}
+.gal-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.hint{font-family:Caveat,cursive;font-weight:700;font-size:26px;color:var(--rust)}
+.gallery{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px clamp(16px,4vw,48px) 40px;scrollbar-width:thin;scrollbar-color:var(--rust) transparent;max-width:1500px;margin:0 auto}
+.pol{flex:0 0 auto;scroll-snap-align:center;background:#fbf3e2;padding:14px 14px 18px;box-shadow:0 18px 30px -16px rgba(42,29,20,.7);transition:transform .3s;width:min(76vw,320px)}
+.pol.w{width:min(84vw,430px)}
+.pol:nth-child(odd){transform:rotate(-1.6deg)}.pol:nth-child(even){transform:rotate(1.4deg)}
+.pol:hover{transform:rotate(0) translateY(-6px)}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--paper2)}
+.pol.w img{aspect-ratio:4/3}
+.pol figcaption{font-family:Caveat,cursive;font-weight:700;font-size:25px;text-align:center;margin-top:10px;color:var(--ink)}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px)}
+.mcol{border-top:4px double var(--ink);padding-top:16px}
+.mcol h3{font-size:26px;margin-bottom:6px}
+.mcol ul{list-style:none}
+.mcol li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed rgba(42,29,20,.3)}
+.mcol li::before{content:"";position:absolute;left:4px;top:17px;width:9px;height:9px;background:var(--rust);transform:rotate(45deg)}
+.contact{background:var(--char);color:#f3e6cf;position:relative}
+.contact::before{content:"";position:absolute;left:0;right:0;top:-14px;height:28px;background:var(--char);clip-path:polygon(0 100%,4% 20%,9% 80%,15% 10%,22% 90%,30% 25%,38% 85%,46% 15%,54% 90%,62% 20%,70% 80%,78% 10%,86% 90%,93% 25%,100% 80%,100% 100%)}
+.cgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,70px)}
+.contact h2{color:#fff}
+.bigtel{display:block;font-weight:700;font-size:clamp(34px,6.6vw,84px);line-height:1.05;text-decoration:none;color:var(--ember);margin:4px 0 22px;white-space:nowrap}
+.bigtel:hover{color:#ff9a4a}
+.callbig{display:flex;align-items:center;justify-content:center;min-height:78px;background:var(--rust);color:#fff6e6;font-weight:700;font-size:28px;text-decoration:none;border-radius:4px;box-shadow:0 7px 0 #5e2615;max-width:480px;transition:transform .15s}
+.callbig:hover{transform:translateY(3px);box-shadow:0 4px 0 #5e2615}
+.facts{display:grid;gap:18px;align-content:start}
+.facts small{display:block;font-family:Caveat,cursive;font-size:24px;color:#d9b98a;line-height:1}
+.facts a{text-underline-offset:4px;color:#fff}
+footer{background:#0f0a07;color:#a69273;text-align:center;font-size:15px;padding:24px 16px 100px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:56px;padding:0 26px;background:var(--rust);color:#fff6e6;font-weight:700;font-size:20px;text-decoration:none;border-radius:4px;box-shadow:0 5px 0 #5e2615,0 12px 24px -4px #000}
+@media(max-width:860px){
+ .hero{display:block;min-height:0;padding-top:76px}
+ #scene{position:relative;height:56svh;min-height:330px;inset:auto}
+ .fb{position:absolute;top:80px;right:50%;transform:translateX(50%);width:min(70vw,300px)}
+ .note{margin:-60px 14px 40px;max-width:none}
+ .hero::after{display:none}
+ .three{grid-template-columns:1fr}
+ .methods{grid-template-columns:1fr}
+ .cgrid{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+}
+@media(max-width:400px){.logo{font-size:24px}.ntel{padding:0 12px;font-size:16px}h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Umělecké kovářství Filip Černý – návrh k nezávaznému posouzení</div>
+
+<header class="hero" id="top">
+  <div id="scene" aria-hidden="true">
+    <svg class="fb" viewBox="0 0 300 200" fill="none"><path d="M20 110h160l20-10h70l-20 20h-30l-10 20v20h-90v-20l-10-20H20z" fill="#3b2f2a" stroke="#d9b98a" stroke-width="3"/><rect x="60" y="92" width="110" height="10" rx="5" fill="#ff7a22"/></svg>
+  </div>
+  <nav>
+    <a class="logo" href="#top">Filip Černý<small>Umělecké kovářství</small></a>
+    <a class="ntel" href="tel:+420774980650">774 980 650</a>
+  </nav>
+  <div class="note">
+    <span class="hand">Kunovice</span>
+    <h1>Umělecké kovářství Filip Černý</h1>
+    <p class="lead">Kované ploty, mříže, brány, plastiky a dekorativní předměty. Starobylými i moderními metodami.</p>
+    <div class="row"><a class="btn p" href="tel:+420774980650">Zavolat 774 980 650</a><a class="btn o" href="#kontakt">Kontakt</a></div>
+  </div>
+</header>
+
+<main>
+<section id="vyroba">
+  <div class="wrap">
+    <h2>Co v kovárně vzniká</h2>
+    <p class="sub">Od plotů a bran po plastiky a drobné dekorace.</p>
+    <div class="three">
+      <article class="sheet"><h3>Kované ploty, mříže a brány</h3><p>Vyrábíme kované ploty, mříže a brány.</p></article>
+      <article class="sheet"><h3>Plastiky</h3><p>Zhotovujeme kované plastiky.</p></article>
+      <article class="sheet"><h3>Dekorativní předměty</h3><p>Vyrábíme i dekorativní předměty z kovu.</p></article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap gal-h"><div><h2>Z naší dílny</h2><p class="sub" style="margin-bottom:0">Vybrané práce.</p></div><span class="hint">posuňte do strany →</span></div>
+  <div class="gallery" tabindex="0" aria-label="Galerie prací">
+    <figure class="pol"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/JE6BsjQ.jpeg?fl=res,1200,,3" alt="Kovaná sada ke krbu" width="600" height="800" loading="lazy"><figcaption>Sada ke krbu</figcaption></figure>
+    <figure class="pol"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/M80Bs8T.jpeg?fl=res,1200,,3" alt="Kovaný drak jako stojan na krbové náčiní" width="600" height="800" loading="lazy"><figcaption>Kovaný drak</figcaption></figure>
+    <figure class="pol w"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/hpoBs8R.jpeg?fl=res,1200,,3" alt="Kovaná brána s hroty" width="800" height="600" loading="lazy"><figcaption>Kovaná brána</figcaption></figure>
+    <figure class="pol"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/X1bBsjR.jpeg?fl=res,1200,,3" alt="Kovaný kříž" width="600" height="800" loading="lazy"><figcaption>Kovaný kříž</figcaption></figure>
+    <figure class="pol"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/HeABs8S.jpeg?fl=res,1200,,3" alt="Kovaný gril s ohněm" width="600" height="800" loading="lazy"><figcaption>Kovaný gril</figcaption></figure>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>Staré i nové postupy</h2>
+    <p class="sub">Výrobky vznikají starobylými i moderními metodami.</p>
+    <div class="methods">
+      <div class="mcol"><h3>Starobylé</h3><ul><li>pěchování</li><li>damascénská ocel</li></ul></div>
+      <div class="mcol"><h3>Moderní</h3><ul><li>svařování</li><li>pozinkování</li><li>šopování</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap cgrid">
+    <div>
+      <span class="hand" style="color:var(--ember)">Ozvěte se</span>
+      <h2>Zavolejte do kovárny</h2>
+      <a class="bigtel" href="tel:+420774980650">+420 774 980 650</a>
+      <a class="callbig" href="tel:+420774980650">Zavolat</a>
+    </div>
+    <div class="facts">
+      <div><small>Adresa</small>Lidická 415<br>686 04 Kunovice</div>
+      <div><small>Mapa</small><a href="https://mapy.cz/zakladni?q=Lidick%C3%A1%20415%2C%20686%2004%20Kunovice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Umělecké kovářství Filip Černý · Lidická 415, 686 04 Kunovice · +420 774 980 650</footer>
+<a class="fab" href="tel:+420774980650">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const hero=document.getElementById('top'), mount=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+  mount.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,60);
+  const key=new THREE.DirectionalLight(0xffd9b0,1.2); key.position.set(-3,6,5); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.radius=6;
+  key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5; scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xffd2a8,0x1a0e08,.55));
+  const hot=new THREE.PointLight(0xff6a1a,10,9,2); hot.position.set(.2,1.9,.3); scene.add(hot);
+
+  const iron=new THREE.MeshPhysicalMaterial({color:0x8c8c96,metalness:.8,roughness:.42,envMapIntensity:1.6});
+  const face=new THREE.MeshPhysicalMaterial({color:0xc4c4cc,metalness:1,roughness:.2,envMapIntensity:1.6});
+  const wood=new THREE.MeshPhysicalMaterial({color:0x7a4a26,roughness:.7});
+  const stump=new THREE.MeshPhysicalMaterial({color:0x5a3a22,roughness:.85});
+
+  // kovadlina
+  const sh=new THREE.Shape();
+  sh.moveTo(-2.6,1.0); sh.lineTo(-1.2,1.1); sh.lineTo(1.5,1.1); sh.lineTo(1.5,.9); sh.lineTo(1.0,.85); sh.quadraticCurveTo(.5,.7,.5,.4); sh.lineTo(.6,.2); sh.lineTo(1.3,.12); sh.lineTo(1.4,0); sh.lineTo(-1.4,0); sh.lineTo(-1.3,.12); sh.lineTo(-.6,.2); sh.lineTo(-.5,.4); sh.quadraticCurveTo(-.55,.7,-1.2,.85); sh.quadraticCurveTo(-2,.9,-2.6,1.0);
+  const ag=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:4,curveSegments:24}); ag.translate(0,0,-.45);
+  const anvil=new THREE.Mesh(ag,iron); anvil.castShadow=true; anvil.receiveShadow=true; anvil.position.y=.9;
+  const fc=new THREE.Mesh(new RoundedBoxGeometry(2.7,.07,.86,3,.03),face); fc.position.set(.1,2.03,0); fc.castShadow=true;
+  const grp=new THREE.Group(); scene.add(grp); grp.add(anvil,fc);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.3,.95,48),stump); st.position.y=.45; st.castShadow=true; st.receiveShadow=true; grp.add(st);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.24,.04,8,64),iron); ring.rotation.x=Math.PI/2; ring.position.y=.8; grp.add(ring);
+  // rozžhavená tyč
+  const gc=document.createElement('canvas'); gc.width=8; gc.height=256; const gx=gc.getContext('2d'); const lg=gx.createLinearGradient(0,0,0,256);
+  lg.addColorStop(0,'#401008'); lg.addColorStop(.2,'#ff5a14'); lg.addColorStop(.5,'#ffd070'); lg.addColorStop(.8,'#ff6a1a'); lg.addColorStop(1,'#5a1a0a'); gx.fillStyle=lg; gx.fillRect(0,0,8,256);
+  const gt=new THREE.CanvasTexture(gc); gt.colorSpace=THREE.SRGBColorSpace;
+  const barM=new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffffff,emissiveMap:gt,emissiveIntensity:1.8,roughness:.5});
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,2.5,24),barM); bar.rotation.z=Math.PI/2; bar.position.set(.1,2.2,0); grp.add(bar);
+  const glowC=document.createElement('canvas'); glowC.width=glowC.height=64; const g2=glowC.getContext('2d'); const rg=g2.createRadialGradient(32,32,0,32,32,32); rg.addColorStop(0,'rgba(255,170,70,.9)'); rg.addColorStop(1,'rgba(255,100,20,0)'); g2.fillStyle=rg; g2.fillRect(0,0,64,64);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(glowC),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); glow.scale.set(4,2,1); glow.position.set(.1,2.3,0); grp.add(glow);
+  // kladivo
+  const ham=new THREE.Group(); ham.position.set(2.4,3.85,0); grp.add(ham);
+  const hd=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,2.5,16),wood); hd.rotation.z=Math.PI/2; hd.position.x=-1.2; hd.castShadow=true; ham.add(hd);
+  const hh=new THREE.Mesh(new RoundedBoxGeometry(.42,.6,.42,5,.07),face); hh.position.set(-2.55,-.02,0); hh.castShadow=true; ham.add(hh);
+  const hb=new THREE.Mesh(new RoundedBoxGeometry(.3,.28,.3,4,.05),face); hb.position.set(-2.55,0,.4); ham.add(hb);
+  // jiskry
+  const N=90, pos=new Float32Array(N*3), vel=new Float32Array(N*3), life=new Float32Array(N);
+  for(let i=0;i<N;i++){pos[i*3+1]=-50}
+  const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const sparks=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffb54a,size:.09,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false})); sparks.frustumCulled=false; scene.add(sparks);
+  let sp=0;
+  function burst(){for(let k=0;k<28;k++){const i=sp++%N;pos[i*3]=.1+(Math.random()-.5)*.5;pos[i*3+1]=2.3;pos[i*3+2]=(Math.random()-.5)*.3;vel[i*3]=(Math.random()-.5)*3.5;vel[i*3+1]=1+Math.random()*3.2;vel[i*3+2]=(Math.random()-.5)*2;life[i]=1}}
+  // podlaha-stín
+  const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const gr=x.createRadialGradient(64,64,2,64,64,62); gr.addColorStop(0,'rgba(0,0,0,.7)'); gr.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=gr; x.fillRect(0,0,128,128);
+  const sd=new THREE.Mesh(new THREE.PlaneGeometry(8,6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false})); sd.rotation.x=-Math.PI/2; sd.position.y=-.02; scene.add(sd);
+
+  let mx=0,my=0,wide=true;
+  function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;wide=w>860;
+    if(wide){camera.position.set(1.0,4.6,14);camera.lookAt(1.2,2.4,0);camera.setViewOffset(w,h,-w*.17,0,w,h)}
+    else{camera.clearViewOffset();camera.position.set(.8,4.6,w/h<.9?19:16);camera.lookAt(.8,2.4,0)}
+    camera.updateProjectionMatrix()}
+  resize(); new ResizeObserver(resize).observe(mount);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const clock=new THREE.Clock(); let prev=0,struck=false;
+  function frame(){
+    const t=reduce?1.75:clock.getElapsedTime(), dt=Math.min(.05,t-prev); prev=t;
+    const T=1.8, p=((t%T)/T);
+    let a; if(p<.72){const q=p/.72; a=.5-(q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2)} else{const q=(p-.72)/.28; a=-.5+q*q}
+    a=Math.max(-.5,Math.min(.5,a)); ham.rotation.z=a;
+    if(p>.985&&!struck){struck=true;burst()} if(p<.5)struck=false;
+    const strike=p>.9?(p-.9)*10:Math.max(0,1-(p)*3);
+    barM.emissiveIntensity=1.6+strike*.8+Math.sin(t*3)*.1; hot.intensity=9+strike*10; glow.material.opacity=.7+strike*.3;
+    for(let i=0;i<N;i++){if(life[i]>0){vel[i*3+1]-=9*dt;pos[i*3]+=vel[i*3]*dt;pos[i*3+1]+=vel[i*3+1]*dt;pos[i*3+2]+=vel[i*3+2]*dt;life[i]-=dt*.9;if(life[i]<=0||pos[i*3+1]<0)pos[i*3+1]=-50,life[i]=0}}
+    pg.attributes.position.needsUpdate=true;
+    grp.rotation.y=-.35+mx*.25;
+    camera.position.y=4.6-my*.5;
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame(); hero.classList.add('gl');
+}catch(err){console.warn('3D se nespustilo',err)}
+</script>
+</body>
+</html>

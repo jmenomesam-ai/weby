@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiří Hrbáček – zedník, Liptál</title>
+<meta name="description" content="Veškeré zednické práce, vnitřní i venkovní: zdění, omítky, obklady a dlažby, fasády. Liptál.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#101012;--bg2:#17171a;--brass:#c9a45e;--ivory:#f1ead9;--mut:#a69f8d;--focus:#c9a45e;--strip-bg:#000;--strip-fg:#c9a45e;--fab-bg:#c9a45e;--fab-fg:#101012}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:19px;font-weight:300;color:var(--ivory);background:var(--bg)}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.08}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px clamp(16px,4vw,56px);border-bottom:1px solid #c9a45e44}
+.brand{font-family:'Bodoni Moda';font-size:24px;text-decoration:none;letter-spacing:.06em}
+.brand i{color:var(--brass);font-style:normal}
+.tel{color:var(--brass);border:1px solid var(--brass);text-decoration:none;font-weight:500;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
+.head{text-align:center;padding:clamp(24px,4vw,48px) 20px 6px}
+.head small{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--brass)}
+.head h1{font-size:clamp(38px,6vw,92px);margin:12px auto 0;max-width:1100px}
+.head h1 em{color:var(--brass)}
+.band{position:relative;height:min(50vh,470px);min-height:330px;border-top:1px solid #c9a45e44;border-bottom:1px solid #c9a45e44;background:radial-gradient(ellipse at 50% 70%,#2b2519,#101012 70%);margin-top:20px}
+.band .stage{position:absolute;inset:0}
+.below{text-align:center;padding:36px 20px 70px}
+.below p{max-width:560px;margin:0 auto 26px;font-size:21px;color:#d6cfbd}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{background:var(--brass);color:#101012;font-weight:600;font-size:18px}
+.btn.o{background:transparent;color:var(--brass);border-color:var(--brass)}
+.rate{margin-top:22px;color:var(--mut);font-size:15px;letter-spacing:.06em}
+section{padding:clamp(54px,7vw,100px) clamp(16px,4vw,56px)}
+.wrap{max-width:1000px;margin:0 auto}
+h2{font-size:clamp(32px,4.6vw,58px);margin-bottom:10px}
+.vl{position:relative;margin-top:44px;padding-left:44px;border-left:1px solid var(--brass)}
+.ch{position:relative;padding:0 0 46px}
+.ch::before{content:"";position:absolute;left:-50px;top:10px;width:11px;height:11px;border:1px solid var(--brass);background:var(--bg);transform:rotate(45deg)}
+.ch b{font-family:'Bodoni Moda';font-style:italic;color:var(--brass);font-size:20px;font-weight:500}
+.ch h3{font-size:clamp(28px,3.6vw,44px);margin:2px 0 8px}
+.ch p{color:#c5bfae;max-width:560px}
+.contact{background:var(--bg2);border-top:1px solid #c9a45e44}
+.cg{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;max-width:1100px;margin:0 auto}.cg>*{min-width:0}
+.bigtel{display:block;font-family:'Bodoni Moda';font-size:clamp(34px,7.2vw,88px);line-height:1;color:var(--brass);text-decoration:none;white-space:nowrap;margin:20px 0 24px}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:22px}.facts b{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;align-content:start;padding:28px;border:1px solid #c9a45e66}
+label{display:grid;gap:6px;font-size:15px;color:var(--mut)}
+input,textarea{background:#0c0c0e;border:1px solid #c9a45e66;color:var(--ivory);padding:10px 14px;font-size:18px}
+footer{padding:20px clamp(16px,4vw,56px);color:var(--mut);font-size:15px;border-top:1px solid #c9a45e33}
+@media(max-width:860px){.cg{grid-template-columns:1fr}.vl{padding-left:30px}.ch::before{left:-36px}}
+@media(max-width:480px){.brand{font-size:19px}.tel{padding:0 12px;font-size:16px}.bigtel{font-size:8.4vw}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jiří Hrbáček – návrh k nezávaznému posouzení</div>
+<div class="nav" id="top"><a class="brand" href="#top">Jiří <i>Hrbáček</i></a><a class="tel" href="tel:+420603350908">+420 603 350 908</a></div>
+<header><div class="head"><small>Zedník · Liptál</small><h1>Zdivo, které stojí <em>napořád.</em></h1></div>
+<div class="band"><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 300 300"><rect x="30" y="120" width="240" height="40" rx="8" fill="#c9a45e"/><rect x="120" y="128" width="60" height="24" rx="12" fill="#9bc26a"/></svg></div><canvas id="c" aria-hidden="true"></canvas></div></div>
+<div class="below"><p>Provádím veškeré zednické práce, vnitřní i venkovní: zdění, omítky, obklady a dlažby, fasády a jiné.</p><div class="btns"><a class="btn" href="tel:+420603350908">Zavolat</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div><div class="rate">100 % spokojenosti · 1 hodnocení na Firmy.cz</div></div></header>
+<main><section><div class="wrap"><h2>Řemeslo od základu</h2>
+<div class="vl"><div class="ch"><b>I.</b><h3>Zdění</h3><p>Nosné i příčné zdivo, vnitřní i venkovní.</p></div><div class="ch"><b>II.</b><h3>Omítky</h3><p>Hladké povrchy uvnitř i vně domu.</p></div><div class="ch"><b>III.</b><h3>Obklady a dlažby</h3><p>Koupelny, kuchyně, terasy a chodníky.</p></div><div class="ch"><b>IV.</b><h3>Fasády a jiné práce</h3><p>Fasády a další zednické práce podle domluvy.</p></div></div></div></section>
+<section class="contact" id="kontakt"><div class="cg"><div><h2>Domluvme se.</h2><a class="bigtel" href="tel:+420603350908">+420 603 350 908</a><ul class="facts"><li><b>E-mail</b><a href="mailto:hrbacek38@seznam.cz">hrbacek38@seznam.cz</a></li><li><b>Adresa</b>Liptál 537, 756 31</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Lipt%C3%A1l%20537%2C%20756%2031">Otevřít na Mapy.cz</a></div><form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></div></section></main>
+<footer>Jiří Hrbáček · zedník · Liptál 537, 756 31</footer>
+<a class="fab" href="tel:+420603350908" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:hrbacek38@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[0,2.6,7.6];CFG.camN=[0,2.6,8.6];CFG.look=[0,.3,0];CFG.fov=32;CFG.fovN=44;CFG.rot=0;CFG.sway=.12;CFG.nAsp=1.6;CFG.tilt=.4;
+renderer.toneMappingExposure=1.25;sun.intensity=3.2;sun.color.set(0xffe6b8);sun.position.set(-3,7,6);
+const brass=M(0xe6c985,{metalness:1,roughness:.22,clearcoat:.5,emissive:0x3a2a08,emissiveIntensity:.5}),slate=M(0x26262a,{roughness:.55,clearcoat:.4}),wood=M(0x5a3a22,{roughness:.5,clearcoat:.4});
+const slab=rbox(11,.4,3.8,.1,slate,.05);slab.position.y=-.2;world.add(slab);
+// level
+const lv=new THREE.Group();world.add(lv);lv.position.y=.5;
+const body=rbox(6.4,.62,.5,.12,brass,.06);lv.add(body);
+const win=sh(new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.55,36),M(0xdfe9c0,{roughness:.1,transmission:0,clearcoat:1,emissive:0x8aa04a,emissiveIntensity:.3})));win.rotation.x=Math.PI/2;win.position.set(0,0,0);lv.add(win);
+const vial=sh(new THREE.Mesh(new THREE.CapsuleGeometry(.14,1.0,6,24),M(0x9bc26a,{roughness:.1,clearcoat:1,emissive:0x4a6a22,emissiveIntensity:.5,transparent:true,opacity:.92})));vial.rotation.z=Math.PI/2;vial.position.z=.255;lv.add(vial);
+const bubble=sh(new THREE.Mesh(new THREE.SphereGeometry(.12,24,16),M(0xf4ffe0,{roughness:.1,clearcoat:1})));bubble.position.z=.3;lv.add(bubble);
+for(const x of[-.48,.48]){const mk=rbox(.02,.34,.02,.005,slate,.003);mk.position.set(x,0,.27);lv.add(mk)}
+for(const x of[-2.5,-1.7,1.7,2.5]){const h=cyl(.18,.18,.54,slate,24);h.rotation.x=Math.PI/2;h.position.set(x,0,0);lv.add(h)}
+// trowel
+const tr=new THREE.Group();world.add(tr);
+const ts=new THREE.Shape();ts.moveTo(0,0);ts.lineTo(1.3,.34);ts.quadraticCurveTo(1.95,0,1.3,-.34);ts.closePath();
+const bl=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:.03,bevelEnabled:true,bevelSize:.02,bevelThickness:.01,bevelSegments:2}),brass));bl.rotation.x=-Math.PI/2;tr.add(bl);
+const nk=cyl(.03,.03,.6,brass,10);nk.rotation.z=1.25;nk.position.set(-.18,.18,0);tr.add(nk);
+const hd=lathe([[0,0],[.09,0],[.12,.2],[.12,1.0],[.09,1.15],[0,1.2]],wood,28);hd.rotation.z=Math.PI/2+.1;hd.position.set(-.45,.35,0);tr.add(hd);
+tr.position.set(-3.8,.1,1.0);tr.rotation.y=.5;tr.scale.setScalar(.95);
+// bricks
+for(let i=0;i<3;i++){const b=rbox(1.1,.5,.55,.06,M(0x3a3a3e,{roughness:.8,clearcoat:.1}),.03);b.position.set(3.7+(i%2)*.08,.25+i*.52,.2);b.rotation.y=.2+(i%2)*.15;world.add(b);const e=rbox(1.12,.04,.57,.01,brass,.005);e.position.copy(b.position);e.position.y+=.27;e.rotation.y=b.rotation.y;world.add(e)}
+const fl=sh(new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.ShadowMaterial({opacity:.35})));fl.rotation.x=-Math.PI/2;fl.position.y=-.4;world.add(fl);
+pose=function(t){const ang=Math.sin(t*.6)*.045+(typeof mx==='number'?mx*.08:0);lv.rotation.z=ang;lv.position.y=.5;
+ bubble.position.x=Math.max(-.46,Math.min(.46,-ang*7))+Math.sin(t*1.7)*.01;rig.position.y=0}
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

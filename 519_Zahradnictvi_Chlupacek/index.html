@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahradnictví Chlupáček – Brumov-Bylnice</title>
+<meta name="description" content="Zahradnictví Chlupáček v Brumově-Bylnici: okrasné jehličnaté a listnaté stromky v květináči nebo v juta balu, rašelina, hnojiva, substráty a mulčovací kůra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--forest:#1d3a2b;--moss:#5f8a45;--leaf:#a9c98a;--mist:#eef3e3;--sand:#dccb9d;--bark:#9a6238;--ink:#1c2b21}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bark);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1}
+.demo{background:var(--forest);color:#e6f0d6;text-align:center;font-size:13px;line-height:1.35;padding:7px 12px}
+.pill{position:sticky;top:10px;z-index:30;margin:14px auto 0;width:min(94%,760px);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:99px;padding:8px 8px 8px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 28px rgba(29,58,43,.18)}
+.pill b{font-family:"Young Serif",serif;font-weight:400;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill a.t{background:var(--forest);color:#fff;text-decoration:none;font-weight:700;min-height:44px;padding:0 22px;border-radius:99px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{position:relative;text-align:center;padding:clamp(20px,3vw,36px) 16px 0;overflow:hidden}
+.blob{position:absolute;z-index:0;border-radius:58% 42% 61% 39% / 44% 57% 43% 56%;filter:blur(2px)}
+.b1{width:min(70vw,560px);aspect-ratio:1;left:-12%;top:6%;background:#d9e8bf}
+.b2{width:min(60vw,480px);aspect-ratio:1;right:-10%;top:30%;background:#efe2bd}
+.hero>*:not(.blob){position:relative;z-index:1}
+.eyebrow{display:inline-block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--bark);margin-bottom:14px}
+h1{font-size:clamp(36px,5vw,66px);max-width:960px;margin:0 auto;letter-spacing:-.01em}
+h1 i{color:var(--moss);font-style:normal}
+.lead{max-width:600px;margin:16px auto 0;font-size:18px}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:99px;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid var(--forest);cursor:pointer;background:transparent;color:var(--forest)}
+.btn.fill{background:var(--forest);color:#fff}
+.btn:hover{background:var(--moss);border-color:var(--moss);color:#fff}
+.orb{position:relative;width:min(88vw,600px);aspect-ratio:1;margin:34px auto -40px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fbfdf4,#cfe3b4 70%,#a9c98a);box-shadow:0 0 0 14px rgba(255,255,255,.65),0 40px 70px rgba(29,58,43,.28)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fallback{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center}
+.fallback svg{width:70%;margin-bottom:10%}
+.story{background:var(--forest);color:#eaf2dc;padding:clamp(80px,12vw,150px) clamp(16px,4vw,56px) clamp(50px,8vw,90px);border-radius:60px 60px 0 0;position:relative}
+.ch{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:120px 1fr;gap:clamp(14px,4vw,50px);padding:clamp(28px,5vw,56px) 0;border-bottom:1px solid rgba(169,201,138,.25)}
+.ch:last-of-type{border:0}
+.num{font-family:"Young Serif",serif;font-size:clamp(56px,9vw,110px);line-height:.9;color:var(--leaf);opacity:.9}
+.ch h2{font-size:clamp(26px,3.6vw,44px);margin-bottom:12px;color:#fff}
+.ch p{max-width:620px;color:#cfdfbb}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{background:rgba(169,201,138,.15);border:1px solid rgba(169,201,138,.4);padding:6px 16px;border-radius:99px;font-weight:500;color:#eaf2dc}
+.visit{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(60px,9vw,120px) clamp(16px,4vw,56px)}
+.leafimg{border-radius:62% 38% 46% 54% / 46% 55% 45% 54%;overflow:hidden;box-shadow:0 24px 50px rgba(29,58,43,.3);aspect-ratio:1/1}
+.leafimg img{display:block;width:100%;height:100%;object-fit:cover;background:#8aa}
+.visit h2{font-size:clamp(30px,4vw,50px);margin-bottom:16px}
+.contact{background:var(--sand);padding:clamp(50px,8vw,100px) clamp(16px,4vw,56px);border-radius:60px 60px 0 0}
+.cg{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px)}
+.contact h2{font-size:clamp(30px,4vw,50px);margin-bottom:12px}
+.tel{display:block;font-family:"Young Serif",serif;font-size:clamp(28px,4.8vw,50px);text-decoration:none;color:var(--forest);line-height:1.15;margin:6px 0 20px;white-space:nowrap}
+.cl{list-style:none}
+.cl li{padding:9px 0;border-bottom:1px solid rgba(29,58,43,.2);overflow-wrap:anywhere}
+.cl small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bark);font-weight:700}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:700;color:var(--forest)}
+input,textarea{display:block;width:100%;margin-top:5px;background:#fffdf5;border:1.5px solid rgba(29,58,43,.35);border-radius:14px;padding:12px 14px;font:inherit;min-height:48px;color:var(--ink)}
+textarea{min-height:120px}
+footer{background:var(--forest);color:#bcd0a6;text-align:center;font-size:14px;padding:26px 16px 92px}
+.float{display:none}
+@media(max-width:820px){
+ .visit,.cg{grid-template-columns:1fr}
+ .ch{grid-template-columns:62px 1fr;gap:12px}
+ .story,.contact{border-radius:34px 34px 0 0}
+ .leafimg{max-width:420px;margin:0 auto}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:40;min-height:56px;padding:0 24px;border-radius:99px;background:var(--bark);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+ .pill a.t{display:none}
+ .pill{justify-content:center;padding:10px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.cl a{display:inline-block;padding:10px 0;min-height:44px}.brand{min-height:44px}</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Zahradnictví Chlupáček – návrh k nezávaznému posouzení</div>
+<nav class="pill" aria-label="Hlavička"><b>Zahradnictví Chlupáček</b><a class="t" href="tel:+420777036774">+420 777 036 774</a></nav>
+<main>
+<section class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <span class="eyebrow">Brumov-Bylnice</span>
+  <h1>Stromky, které <i>zakořeníte</i> u sebe doma.</h1>
+  <p class="lead">Okrasné jehličnaté a listnaté stromky v květináči nebo v juta balu. K tomu rašelina, hnojiva, substráty i mulčovací kůra.</p>
+  <div class="cta"><a class="btn fill" href="tel:+420777036774">Zavolat +420 777 036 774</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+  <div class="orb" aria-hidden="true">
+    <div id="stage"></div>
+    <div class="fallback" id="fb"><svg viewBox="0 0 200 200" fill="none"><path d="M100 10l40 60h-24l34 50h-30l30 46H50l30-46H50l34-50H60z" fill="#2f6a3f"/><rect x="92" y="166" width="16" height="24" fill="#6a4a2a"/></svg></div>
+  </div>
+</section>
+
+<div class="story">
+  <div class="ch"><div class="num">01</div><div><h2>Květináč nebo juta bal</h2><p>Okrasné jehličnaté a listnaté stromky prodáváme v květináči nebo v juta balu. Vyberte si podle toho, kdy a kam budete sázet.</p></div></div>
+  <div class="ch"><div class="num">02</div><div><h2>Smrky, jedle, jalovce, borovice</h2><p>Nabízíme jehličnany různých druhů a další okrasné stromky. Co je právě skladem, vám řekneme po telefonu.</p><div class="chips"><span>smrky</span><span>jedle</span><span>jalovce</span><span>borovice</span><span>a další</span></div></div></div>
+  <div class="ch"><div class="num">03</div><div><h2>Vše na výsadbu</h2><p>Kromě stromků u nás koupíte i to, co potřebují k dobrému startu.</p><div class="chips"><span>rašelina</span><span>hnojiva</span><span>substráty</span><span>mulčovací kůra</span></div></div></div>
+</div>
+
+<div class="visit" style="background:var(--mist)">
+  <div class="leafimg"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54DQRrJTMxi5f/a02a.jpeg?fl=res,1200,,3" alt="Jehličnany a keře u Zahradnictví Chlupáček" loading="lazy" width="1200" height="800"></div>
+  <div>
+    <h2>Přijďte si vybrat osobně.</h2>
+    <p>Najdete nás na Klobucké ulici v Brumově-Bylnici. Nejdřív ale zavolejte, ať víte, co máme právě k mání.</p>
+  </div>
+</div>
+
+<section class="contact" id="kontakt"><div class="cg">
+  <div>
+    <h2>Spojte se s námi</h2>
+    <a class="tel" href="tel:+420777036774">+420 777 036 774</a>
+    <ul class="cl">
+      <li><small>E-mail</small><a href="mailto:p.chlupacek@seznam.cz">p.chlupacek@seznam.cz</a></li>
+      <li><small>Adresa</small>Kloboucká, 763 31 Brumov-Bylnice</li>
+      <li><small>Mapa</small><a href="https://mapy.cz/zakladni?q=Kloboucká%2C%20763%2031%20Brumov-Bylnice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></li>
+    </ul>
+  </div>
+  <form id="f">
+    <div><label for="n">Jméno</label><input id="n" required autocomplete="name"></div>
+    <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+    <div><label for="m">Jaké stromky hledáte?</label><textarea id="m" required></textarea></div>
+    <button class="btn fill" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+</main>
+<footer>Zahradnictví Chlupáček · Kloboucká, 763 31 Brumov-Bylnice</footer>
+<a class="float" href="tel:+420777036774">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),t=document.getElementById('t').value.trim(),m=document.getElementById('m').value.trim();
+  var body='Dobrý den,\n\n'+m+'\n\nJméno: '+n+(t?'\nTelefon: '+t:'')+'\n';
+  location.href='mailto:p.chlupacek@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<820?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,100);
+  const sun=new THREE.DirectionalLight(0xfff3d8,2.3);sun.position.set(4,7,4);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;sun.shadow.bias=-.0004;
+  Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:25});
+  scene.add(sun);
+  const root=new THREE.Group();scene.add(root);
+
+  // rašelinová půda
+  const mound=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.5,.25,80),new THREE.MeshStandardMaterial({color:0x3b2a1e,roughness:1}));
+  mound.position.y=-.125;mound.receiveShadow=true;root.add(mound);
+  // kousky mulčovací kůry
+  const bark=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.07,1),new THREE.MeshStandardMaterial({color:0x8a5530,roughness:.9}),260);
+  const dm=new THREE.Object3D();
+  for(let i=0;i<260;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*3.15;dm.position.set(Math.cos(a)*r,.02,Math.sin(a)*r);dm.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);dm.scale.set(1+Math.random()*1.2,.4+Math.random()*.5,.8+Math.random()*.8);dm.updateMatrix();bark.setMatrixAt(i,dm.matrix);}
+  bark.receiveShadow=true;root.add(bark);
+
+  function conifer(h,r,tiers,col,droop){
+    const g=new THREE.Group();
+    for(let i=0;i<tiers;i++){
+      const k=i/(tiers-1);const rr=r*(1-k*.82),th=h/tiers*1.9,y=h*k*.86;
+      const pts=[];
+      for(let j=0;j<=14;j++){const u=j/14;const rad=rr*Math.pow(u,.8);const yy=th*(1-u)-(droop?Math.sin(u*Math.PI)*0:0);pts.push(new THREE.Vector2(rad+.001,yy));}
+      pts.push(new THREE.Vector2(.001,0));pts.reverse();
+      const geo=new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p.x,p.y-th*.5)),72);
+      const pos=geo.attributes.position,v=new THREE.Vector3();
+      for(let n=0;n<pos.count;n++){v.fromBufferAttribute(pos,n);const ang=Math.atan2(v.z,v.x);const f=1+.09*Math.sin(ang*9+i)*Math.min(1,Math.hypot(v.x,v.z)/rr)+.04*Math.sin(ang*17+i*2);pos.setXYZ(n,v.x*f,v.y-.12*Math.min(1,Math.hypot(v.x,v.z)/rr),v.z*f);}
+      geo.computeVertexNormals();
+      const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(col).offsetHSL(0,0,(i%2?.025:-.015)),roughness:.78}));
+      m.position.y=y+th*.5;m.castShadow=true;g.add(m);
+    }
+    return g;
+  }
+  const terra=new THREE.MeshStandardMaterial({color:0x2f2f33,roughness:.6});
+  const jute=new THREE.MeshStandardMaterial({color:0xb99763,roughness:1});
+  const trunkM=new THREE.MeshStandardMaterial({color:0x5a3d28,roughness:.9});
+  function trunk(h){const t=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,h,16),trunkM);t.position.y=h/2;t.castShadow=true;return t}
+
+  // 1) smrk v květináči
+  const A=new THREE.Group();
+  const potPts=[[0,0],[.42,0],[.46,.03],[.6,.55],[.64,.6],[.66,.64],[.62,.66],[.56,.62]].map(a=>new THREE.Vector2(a[0],a[1]));
+  const pot=new THREE.Mesh(new THREE.LatheGeometry(potPts,64),terra);pot.castShadow=pot.receiveShadow=true;A.add(pot);
+  const soil=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.03,40),new THREE.MeshStandardMaterial({color:0x3a2a1c,roughness:1}));soil.position.y=.58;A.add(soil);
+  const t1=trunk(.4);t1.position.y=.7;A.add(t1);
+  const c1=conifer(2.5,.85,7,0x1f5a38);c1.position.y=.75;A.add(c1);
+  A.position.set(-1.25,0,-.2);root.add(A);
+
+  // 2) jalovec sloupovitý v jutě
+  const B=new THREE.Group();
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),jute);ball.scale.set(1,.8,1);ball.position.y=.4;ball.castShadow=true;B.add(ball);
+  const knot=new THREE.Mesh(new THREE.TorusGeometry(.5,.025,12,60),new THREE.MeshStandardMaterial({color:0x7a5a30,roughness:1}));knot.rotation.x=Math.PI/2;knot.position.y=.62;B.add(knot);
+  const knot2=knot.clone();knot2.position.y=.2;knot2.scale.set(1.05,1.05,1.05);B.add(knot2);
+  const c2=conifer(2.2,.5,9,0x4f7f6c);c2.position.y=.7;B.add(c2);
+  B.position.set(.55,0,-.95);root.add(B);
+
+  // 3) kulatá borovice v květináči
+  const C=new THREE.Group();
+  const pot3=new THREE.Mesh(new THREE.LatheGeometry(potPts.map(p=>new THREE.Vector2(p.x*.75,p.y*.75)),56),new THREE.MeshStandardMaterial({color:0xb9603a,roughness:.7}));pot3.castShadow=true;C.add(pot3);
+  const t3=trunk(.7);t3.position.y=.5;C.add(t3);
+  for(let i=0;i<5;i++){
+    const blob=new THREE.Mesh(new THREE.SphereGeometry(.34-.03*i,32,24),new THREE.MeshStandardMaterial({color:new THREE.Color(0x2f6b3d).offsetHSL(0,0,i*.012),roughness:.8}));
+    const a=i*2.1;blob.scale.set(1,.7,1);blob.position.set(Math.cos(a)*.22*(i>0),.95+i*.1,Math.sin(a)*.22*(i>0));blob.castShadow=true;C.add(blob);
+  }
+  C.position.set(1.4,0,.6);root.add(C);
+
+  // 4) menší mladý smrček v juta balu vpředu
+  const D=new THREE.Group();
+  const ball2=new THREE.Mesh(new THREE.SphereGeometry(.34,40,28),jute);ball2.scale.set(1,.8,1);ball2.position.y=.25;ball2.castShadow=true;D.add(ball2);
+  const c4=conifer(1.0,.4,5,0x2a6d45);c4.position.y=.4;D.add(c4);
+  D.position.set(-.35,0,1.35);root.add(D);
+
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  addEventListener('resize',resize);resize();
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2});
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?0:clock.getElapsedTime();
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    const a=t*.18+mx*.5+.35;
+    camera.position.set(Math.sin(a)*10.6,4.0+my*.6,Math.cos(a)*10.6);
+    camera.lookAt(0,1.0,0);
+    [c1,c2,c4].forEach((c,i)=>{c.rotation.z=Math.sin(t*.9+i)*.006});
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame();
+}catch(e){document.getElementById('fb').style.display='flex';}
+</script>
+</body>
+</html>

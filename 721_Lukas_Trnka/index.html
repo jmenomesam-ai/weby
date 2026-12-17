@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lukáš Trnka – svářečské práce a kovovýroba, Troubky</title>
+<meta name="description" content="Lukáš Trnka, Troubky-Zdislavice: nabídka svářečských prací a kovovýroby. Zavolejte na +420 605 923 289.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --paper:#f5f4f0; --ink:#121212; --mid:#5b5a57; --line:#d9d7d1; --red:#e4381b; --red-d:#b92a12; --white:#fff;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#e9e7e2;font-size:13px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--pad);border-bottom:1px solid var(--ink);background:var(--paper);position:relative;z-index:5}
+.brand{min-height:44px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:14px;height:14px;background:var(--red);display:inline-block;border-radius:50%}
+nav.main{display:flex;gap:28px;align-items:center}
+nav.main a{text-decoration:none;font-weight:500;font-size:15px}
+nav.main a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hd-tel{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
+
+/* HERO – dělený úvod */
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:calc(100vh - 110px);min-height:min(820px,calc(100vh - 110px))}
+.hero .txt{padding:clamp(28px,5vw,72px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;gap:12px;align-items:center}
+.eyebrow::before{content:"";width:34px;height:3px;background:var(--red)}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;margin:18px 0 22px}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:34ch;color:#2c2b29}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.facts div{padding:14px 0;font-size:14px;color:var(--mid)}
+.facts div b{display:block;color:var(--ink);font-size:15px}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stage{position:relative;background:var(--red);overflow:hidden;min-height:480px}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.22),transparent 62%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:10%}
+.stage.nogl .fb{display:flex}
+.stage .tag{position:absolute;left:18px;bottom:16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-weight:700;opacity:.9;pointer-events:none}
+.stage .tag span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px}
+
+/* SEKCE */
+section{padding:clamp(56px,9vw,120px) var(--pad)}
+.sec-head{display:grid;grid-template-columns:5fr 7fr;gap:var(--pad);margin-bottom:clamp(28px,4vw,56px);align-items:end}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,68px);line-height:1;letter-spacing:-.03em}
+.work{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.work article{padding:32px clamp(0px,3vw,40px) 40px 0;display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+.work article+article{padding-left:clamp(20px,3vw,40px);padding-right:0;border-left:1px solid var(--line)}
+.num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(64px,9vw,140px);line-height:.85;color:var(--red);letter-spacing:-.05em}
+.work h3{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.02em;line-height:1.05}
+.work p{color:#33322f;max-width:44ch}
+
+.band{background:var(--ink);color:#fff;display:grid;grid-template-columns:7fr 5fr;gap:var(--pad);align-items:center}
+.band h2{color:#fff}
+.band h2 em{font-style:normal;color:var(--red)}
+.band .rate{border-left:1px solid #444;padding-left:var(--pad)}
+.band .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(64px,8vw,120px);line-height:.9;letter-spacing:-.04em}
+.band .big small{font-size:.4em;color:var(--red);margin-left:4px}
+.band p{color:#cfcdc7;margin-top:10px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+.steps li{list-style:none;border-top:2px solid var(--ink);padding:22px 28px 10px 0;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;margin-bottom:16px}
+.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+.steps span{color:#3b3a37;max-width:30ch;display:block}
+
+.contact{background:var(--white);border-top:1px solid var(--ink)}
+.contact-grid{display:grid;grid-template-columns:6fr 6fr;gap:clamp(28px,5vw,80px)}
+.tel{display:block;min-height:44px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5.4vw,84px);letter-spacing:-.04em;line-height:1;text-decoration:none;color:var(--red);margin:14px 0 24px;white-space:nowrap}
+.tel:hover{color:var(--red-d)}
+.info{display:grid;gap:0;margin-top:8px}
+.info div{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.info div:last-child{border-bottom:1px solid var(--line)}
+.info small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);font-weight:700}
+.info a{font-weight:700;overflow-wrap:anywhere}
+form{display:grid;gap:14px;background:var(--paper);padding:clamp(20px,3vw,36px);border-radius:20px}
+form h3{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+input,textarea{font:inherit;font-weight:400;padding:13px 14px;border:1.5px solid #bdbab2;border-radius:12px;background:#fff;min-height:48px;width:100%;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.note{font-size:13px;color:var(--mid)}
+footer{background:var(--ink);color:#bdbab2;padding:26px var(--pad);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:#fff}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+
+@media (max-width:900px){
+  nav.main a:not(.hd-tel){display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .stage{order:-1;min-height:0;height:min(88vw,520px)}
+  .hero .txt{gap:28px}
+  .sec-head,.band,.contact-grid{grid-template-columns:1fr}
+  .band .rate{border-left:0;border-top:1px solid #444;padding:24px 0 0}
+  .work{grid-template-columns:1fr}
+  .work article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr}
+  .fab{display:inline-flex}
+  body{padding-bottom:76px}
+}
+@media (max-width:420px){
+  .brand{font-size:18px}
+  .hd-tel{display:none}
+  .tel{font-size:clamp(28px,9.2vw,40px)}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Lukáš Trnka – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Lukáš Trnka – úvod"><i></i>Lukáš Trnka</a>
+  <nav class="main" aria-label="Hlavní nabídka">
+    <a href="#prace">Co nabízí</a>
+    <a href="#postup">Jak začít</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="btn hd-tel" href="tel:+420605923289">605 923 289</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="txt">
+    <div>
+      <div class="eyebrow">Svářečské práce · Kovovýroba</div>
+      <h1>Pevné spoje.<br><em>Poctivý</em> kov.</h1>
+      <p class="lead">Lukáš Trnka z Troubek nabízí svářečské práce a kovovýrobu. Ozvěte se a řekněte, co potřebujete spojit, opravit nebo vyrobit.</p>
+      <div class="cta">
+        <a class="btn" href="tel:+420605923289">Zavolat +420 605 923 289</a>
+        <a class="btn ghost" href="#kontakt">Napsat zprávu</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Troubky-Zdislavice</b>Troubky 88, 768 02</div>
+      <div><b>100 % spokojenosti</b>1 hodnocení na Firmy.cz</div>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-label="Trojrozměrná scéna: svařování ocelového rámu">
+    <canvas id="gl"></canvas>
+    <div class="fb" aria-hidden="true">
+      <svg viewBox="0 0 400 300" width="100%" style="max-width:520px">
+        <ellipse cx="200" cy="262" rx="170" ry="20" fill="#121212" opacity=".35"/>
+        <g fill="none" stroke="#dfe3e8" stroke-width="14" stroke-linecap="round">
+          <path d="M70 250V60M330 250V60M70 80H330M70 210H330"/>
+          <path stroke-width="7" d="M120 80v130M170 80v130M220 80v130M270 80v130"/>
+        </g>
+        <circle cx="270" cy="80" r="16" fill="#ffd58a"/><circle cx="270" cy="80" r="34" fill="#fff" opacity=".25"/>
+      </svg>
+    </div>
+    <div class="tag"><span></span>Rám se právě svařuje</div>
+  </div>
+</div>
+
+<section id="prace">
+  <div class="sec-head">
+    <div><div class="kicker">Co nabízí</div></div>
+    <h2>Dvě věci, které umí poctivě.</h2>
+  </div>
+  <div class="work">
+    <article>
+      <div class="num">01</div>
+      <h3>Svářečské práce</h3>
+      <p>Spojování kovu tak, aby spoj vydržel. Ať jde o novou součást, nebo o opravu něčeho, co povolilo, stačí popsat, o co jde, a domluvíte se na dalším postupu.</p>
+    </article>
+    <article>
+      <div class="num">02</div>
+      <h3>Kovovýroba</h3>
+      <p>Výroba kovových dílů a konstrukcí. Nemusíte mít hotový výkres. Řekněte, k čemu věc má sloužit a kde bude stát, a společně najdete řešení.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band" aria-label="Hodnocení">
+  <h2>Co se svaří, <em>to drží.</em></h2>
+  <div class="rate">
+    <div class="big">100<small>%</small></div>
+    <p>100 % spokojenosti · 1 hodnocení na Firmy.cz</p>
+  </div>
+</section>
+
+<section id="postup">
+  <div class="sec-head">
+    <div><div class="kicker">Jak začít</div></div>
+    <h2>Od telefonátu k hotové věci.</h2>
+  </div>
+  <ol class="steps">
+    <li><b>Zavolejte</b><span>Stačí pár vět o tom, co potřebujete spojit, opravit nebo vyrobit.</span></li>
+    <li><b>Popište zakázku</b><span>Rozměry, materiál a místo použití. Fotka v e-mailu pomůže.</span></li>
+    <li><b>Domluvte se</b><span>Společně se shodnete na řešení i na tom, kdy bude hotovo.</span></li>
+  </ol>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="contact-grid">
+    <div>
+      <div class="kicker">Kontakt</div>
+      <a class="tel" href="tel:+420605923289" aria-label="Zavolat Lukáši Trnkovi">+420 605 923 289</a>
+      <div class="info">
+        <div><small>E-mail</small><a href="mailto:zamecnictvi.trnka@gmail.com">zamecnictvi.trnka@gmail.com</a></div>
+        <div><small>Adresa</small>Lukáš Trnka<br>Troubky-Zdislavice, Troubky 88, 768 02</div>
+        <div><small>Mapa</small><a id="map" href="#" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+        <div><small>Hodnocení</small>100 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <h3>Napište, co potřebujete</h3>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="zprava" placeholder="Co je potřeba spojit, opravit nebo vyrobit?" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+      <p class="note">Po kliknutí se otevře váš e-mailový program s předvyplněnou zprávou.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© Lukáš Trnka · svářečské práce a kovovýroba · Troubky 88, 768 02 Troubky-Zdislavice</span>
+  <a href="tel:+420605923289">+420 605 923 289</a>
+</footer>
+<a class="fab" href="tel:+420605923289" aria-label="Zavolat +420 605 923 289">&#9742; Zavolat</a>
+
+<script>
+(function(){
+  var addr='Troubky 88, 768 02 Troubky-Zdislavice';
+  document.getElementById('map').href='https://mapy.cz/zakladni?q='+encodeURIComponent(addr);
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(e.target);
+    var body='Dobrý den,\n\n'+(d.get('zprava')||'')+'\n\nJméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'');
+    location.href='mailto:zamecnictvi.trnka@gmail.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fail(){ stage.classList.add('nogl'); canvas.style.display='none'; }
+
+try {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  sun.position.set(-3, 6, 4);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left:-4, right:4, top:5, bottom:-3, near:1, far:16 });
+  sun.shadow.radius = 5; sun.shadow.bias = -0.0004;
+  scene.add(sun);
+
+  // materiály
+  const steel = new THREE.MeshPhysicalMaterial({ color:0xc9ced6, metalness:1, roughness:0.32, clearcoat:0.15, envMapIntensity:1.1 });
+  const darkSteel = new THREE.MeshPhysicalMaterial({ color:0x3a3d42, metalness:.9, roughness:.45 });
+  const plinthMat = new THREE.MeshStandardMaterial({ color:0x17181a, roughness:.55, metalness:.3 });
+
+  // podstavec (soustružený profil)
+  const pts = [[0,0],[3.1,0],[3.2,.03],[3.25,.1],[3.2,.17],[3.1,.2],[0,.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const plinth = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), plinthMat);
+  plinth.position.y = -0.2; plinth.receiveShadow = true; scene.add(plinth);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.12, .012, 8, 128), new THREE.MeshBasicMaterial({color:0xe4381b}));
+  ring.rotation.x = Math.PI/2; ring.position.y = .003; scene.add(ring);
+
+  // profil uzavřeného čtyřhranu se zaoblenými rohy a dutinou
+  function rr(s, x, y, w, h, r){
+    s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r);
+    s.lineTo(x+w, y+h-r); s.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    s.lineTo(x+r, y+h); s.quadraticCurveTo(x, y+h, x, y+h-r);
+    s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y);
+  }
+  function tubeGeo(len, w){
+    const s = new THREE.Shape(); rr(s, -w/2, -w/2, w, w, w*.22);
+    const h = new THREE.Path(); const k = w*.34; rr(h, -k, -k, 2*k, 2*k, k*.2);
+    s.holes.push(h);
+    const g = new THREE.ExtrudeGeometry(s, { depth:len, bevelEnabled:true, bevelThickness:.006, bevelSize:.006, bevelSegments:2, curveSegments:6 });
+    g.translate(0,0,-len/2);
+    return g;
+  }
+  function place(mesh, a, b){
+    const d = b.clone().sub(a); const L = d.length();
+    mesh.position.copy(a).add(b).multiplyScalar(.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), d.normalize());
+    return L;
+  }
+  const gate = new THREE.Group(); scene.add(gate);
+  function tube(a, b, w, mat){
+    const L = a.distanceTo(b);
+    const m = new THREE.Mesh(tubeGeo(L, w), mat || steel);
+    place(m, a, b); m.castShadow = m.receiveShadow = true; gate.add(m); return m;
+  }
+  function rod(a, b, r){
+    const L = a.distanceTo(b);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 28), steel);
+    m.position.copy(a).add(b).multiplyScalar(.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
+    m.castShadow = m.receiveShadow = true; gate.add(m); return m;
+  }
+  const V = (x,y,z=0)=>new THREE.Vector3(x,y,z);
+  const XL=-1.75, XR=1.75, YB=.62, YT=2.45;
+  tube(V(XL,0.0), V(XL,2.75), .2);
+  tube(V(XR,0.0), V(XR,2.75), .2);
+  tube(V(XL+.1,YT), V(XR-.1,YT), .16);
+  tube(V(XL+.1,YB), V(XR-.1,YB), .16);
+  const picketX = [-1.2,-.6,0,.6,1.2];
+  picketX.forEach(x => rod(V(x,YB+.08), V(x,YT-.08), .042));
+  // střední příčka
+  tube(V(XL+.1,1.5), V(XR-.1,1.5), .1, darkSteel);
+  // patní desky
+  [XL,XR].forEach(x=>{
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.34,.38,.07,48), darkSteel);
+    p.position.set(x,.035,0); p.castShadow = p.receiveShadow = true; scene.add(p);
+  });
+  // koule na vrcholu sloupků
+  [XL,XR].forEach(x=>{
+    const b = new THREE.Mesh(new THREE.SphereGeometry(.12,32,24), steel);
+    b.position.set(x,2.87,0); b.castShadow = true; gate.add(b);
+  });
+
+  // svary: pořadí obcházení
+  const joints = [];
+  const J = (p, axis, r)=>joints.push({p, axis, r});
+  [-1,1].forEach(s=>{ J(V(s*(1.75-.1),YT,0), 'x', .1); J(V(s*(1.75-.1),YB,0), 'x', .1); });
+  picketX.forEach(x=>{ J(V(x,YT-.08,0),'y',.07); J(V(x,YB+.08,0),'y',.07); });
+  // seřadit zleva doprava
+  joints.sort((a,b)=>a.p.x-b.p.x || b.p.y-a.p.y);
+  const beads = joints.map(j=>{
+    const m = new THREE.Mesh(new THREE.TorusGeometry(j.r, .022, 10, 40), new THREE.MeshStandardMaterial({ color:0x7a6a5e, metalness:.85, roughness:.4, emissive:0xff5a1a, emissiveIntensity:0 }));
+    m.position.copy(j.p);
+    if (j.axis==='y') m.rotation.x = Math.PI/2; else m.rotation.y = Math.PI/2;
+    m.scale.setScalar(.001); m.castShadow = true; gate.add(m); return m;
+  });
+
+  // hořák TIG
+  const torch = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.075,.06,.95,32), new THREE.MeshStandardMaterial({ color:0x1a1b1d, roughness:.55, metalness:.2 }));
+  body.position.y = .62; torch.add(body);
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(.082,.082,.12,32), new THREE.MeshStandardMaterial({ color:0xe4381b, roughness:.4 }));
+  grip.position.y = .35; torch.add(grip);
+  const cupPts = [[.0,0],[.03,0],[.05,.02],[.075,.2],[.095,.28],[.0,.28]].map(p=>new THREE.Vector2(p[0]+.0,p[1]));
+  const cup = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 32), new THREE.MeshPhysicalMaterial({ color:0xeadfce, roughness:.35, metalness:0 }));
+  cup.position.y = .1; torch.add(cup);
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(.012,.004,.2,12), new THREE.MeshStandardMaterial({ color:0x555, metalness:1, roughness:.3 }));
+  tip.position.y = .1; torch.add(tip);
+  torch.traverse(o=>{ if(o.isMesh) o.castShadow = true; });
+  scene.add(torch);
+  const torchDir = V(.55,.7,.75).normalize();
+  torch.quaternion.setFromUnitVectors(V(0,1,0), torchDir);
+
+  // záře oblouku
+  function glowTex(){
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(64,64,0,64,64,64);
+    gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.18,'rgba(255,226,160,.95)'); gr.addColorStop(.5,'rgba(255,120,40,.35)'); gr.addColorStop(1,'rgba(255,80,10,0)');
+    g.fillStyle = gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c);
+  }
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex(), blending:THREE.AdditiveBlending, depthWrite:false, transparent:true }));
+  glow.scale.setScalar(.7); scene.add(glow);
+  const arcLight = new THREE.PointLight(0xffa860, 0, 5, 1.6); scene.add(arcLight);
+
+  // jiskry
+  const N = 160;
+  const pos = new Float32Array(N*3), vel = new Float32Array(N*3), life = new Float32Array(N);
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const sparks = new THREE.Points(sg, new THREE.PointsMaterial({ color:0xffc880, size:.05, blending:THREE.AdditiveBlending, transparent:true, depthWrite:false, sizeAttenuation:true }));
+  sparks.frustumCulled = false; scene.add(sparks);
+  function emit(i, o){
+    pos[i*3]=o.x; pos[i*3+1]=o.y; pos[i*3+2]=o.z;
+    const a = Math.random()*Math.PI*2, s = .6+Math.random()*2.2;
+    vel[i*3]=Math.cos(a)*s*.6; vel[i*3+1]=.6+Math.random()*2.2; vel[i*3+2]=Math.sin(a)*s*.6+.3;
+    life[i] = .35+Math.random()*.7;
+  }
+  for(let i=0;i<N;i++){ life[i]=0; pos[i*3+1]=-9; }
+
+  // rozměry
+  const stageEl = stage;
+  function resize(){
+    const w = stageEl.clientWidth, h = stageEl.clientHeight;
+    if(!w||!h) return;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h;
+    const dist = Math.max(7.0, 6.2/(2*Math.tan(THREE.MathUtils.degToRad(17))*camera.aspect));
+    camera.userData.dist = dist;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stageEl); resize();
+
+  let mx = 0, my = 0, sx = 0, sy = 0;
+  addEventListener('pointermove', e=>{ const r = stageEl.getBoundingClientRect(); mx = ((e.clientX-r.left)/r.width-.5)*2; my = ((e.clientY-r.top)/r.height-.5)*2; });
+
+  const HOLD = 1.25;
+  const clock = new THREE.Clock();
+  let t = 0, idx = 0, tj = 0, running = true;
+  const hot = new THREE.Color(0xffd9a0), cold = new THREE.Color(0x6e6258);
+
+  function frame(){
+    const dt = Math.min(clock.getDelta(), .05); t += dt;
+    // oblouk
+    tj += dt;
+    if (tj > HOLD){ tj = 0; idx = (idx+1) % joints.length; if (idx===0) beads.forEach(b=>{ b.scale.setScalar(.001); b.material.emissiveIntensity=0; }); }
+    const j = joints[idx], b = beads[idx];
+    const k = Math.min(tj/.9, 1);
+    b.scale.setScalar(.001 + k);
+    b.material.emissiveIntensity = 2.2*(1-k*.4);
+    beads.forEach((o,i)=>{ if(i!==idx && o.material.emissiveIntensity>0){ o.material.emissiveIntensity = Math.max(0, o.material.emissiveIntensity - dt*1.2); } });
+    const ang = tj*7;
+    const a = j.p.clone().add(j.axis==='y' ? V(Math.cos(ang)*j.r, 0, Math.sin(ang)*j.r*.4+j.r*.3) : V(0, Math.cos(ang)*j.r*.6, j.r*.8+Math.sin(ang)*.05));
+    a.z += .08;
+    torch.position.copy(a);
+    glow.position.copy(a); glow.scale.setScalar(.55 + Math.random()*.25);
+    arcLight.position.copy(a).add(V(0,.25,.35)); arcLight.intensity = 14 + Math.random()*8;
+    for (let i=0;i<N;i++){
+      if (life[i] <= 0){ if (Math.random() < .42) emit(i, a); else { pos[i*3+1] = -9; continue; } }
+      life[i] -= dt;
+      vel[i*3+1] -= 6.2*dt;
+      pos[i*3]+=vel[i*3]*dt; pos[i*3+1]+=vel[i*3+1]*dt; pos[i*3+2]+=vel[i*3+2]*dt;
+      if (pos[i*3+1] < .02){ pos[i*3+1] = .02; vel[i*3+1] *= -.35; }
+    }
+    sg.attributes.position.needsUpdate = true;
+    // kamera
+    sx += (mx-sx)*.04; sy += (my-sy)*.04;
+    const az = Math.sin(t*.18)*.22 + sx*.28, el = .2 - sy*.08;
+    const d = camera.userData.dist;
+    camera.position.set(Math.sin(az)*d, 1.75 + el*d*.35, Math.cos(az)*d);
+    camera.lookAt(0, 1.2, 0);
+    renderer.render(scene, camera);
+    if (running) requestAnimationFrame(frame);
+  }
+
+  if (reduce){
+    running = false;
+    beads.forEach(b=>{ b.scale.setScalar(1); b.material.emissiveIntensity = 0; });
+    glow.visible = false; arcLight.intensity = 0; sparks.visible = false;
+    torch.position.set(1.4, 2.6, 1.1);
+    camera.position.set(Math.sin(.18)*camera.userData.dist, 2.0, Math.cos(.18)*camera.userData.dist); camera.lookAt(0,1.4,0);
+    renderer.render(scene, camera);
+    addEventListener('resize', ()=>renderer.render(scene,camera));
+  } else {
+    frame();
+  }
+} catch(err){ console.warn(err); fail(); }
+</script>
+</body>
+</html>

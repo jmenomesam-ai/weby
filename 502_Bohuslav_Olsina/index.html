@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bohuslav Olšina – zednické, obkladačské a instalatérské práce, Šelešovice</title>
+<meta name="description" content="Zednické, obkladačské i instalatérské práce. Bohuslav Olšina, Šelešovice 116.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e4572e);outline-offset:3px}
+.demo-bar{background:#14171c;color:#fff;font:500 13px/1.35 system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.01em}
+#scene{position:relative;overflow:hidden}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.fb svg{width:72%;max-height:80%}
+.gl .fb{display:none}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 24px;align-items:center;justify-content:center;border-radius:999px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font:700 17px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+@media (max-width:820px){.fab{display:flex}body{padding-bottom:78px}}
+.form label{display:block}
+.form input,.form textarea{width:100%;min-height:44px;font:inherit;max-width:100%}
+.btn,button{min-height:44px;cursor:pointer;font:inherit}
+.tel{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+:root{--ink:#3a291d;--paper:#f3e9d6;--paper2:#ead9bb;--brick:#a6432a;--moss:#5d6b3a;--focus:#a6432a;--fab-bg:#a6432a}
+body{background:var(--paper);color:var(--ink);font:400 19px/1.6 'Alegreya',Georgia,serif;
+ background-image:radial-gradient(rgba(120,80,40,.07) 1px,transparent 1.4px),radial-gradient(rgba(120,80,40,.05) 1px,transparent 1.4px);background-size:7px 7px,13px 13px;background-position:0 0,3px 5px}
+.demo-bar{background:var(--ink);color:#f3e9d6;font-family:'Alegreya',serif;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.hand{font-family:'Caveat',cursive;font-weight:700;color:var(--brick)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0 6px}
+.logo{font-weight:800;font-size:24px;text-decoration:none;letter-spacing:.01em}
+.logo small{display:block;font:500 22px/1 'Caveat',cursive;color:var(--brick);margin-top:-2px}
+a.tel{font-weight:700;text-decoration:none;font-size:20px;border-bottom:3px solid var(--brick)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:34px 0 60px}
+.hero h1{font-size:clamp(44px,6.2vw,88px);line-height:.98;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+.hero h1 span{display:block;font-family:'Caveat',cursive;font-weight:700;color:var(--brick);font-size:.8em;transform:rotate(-2deg);transform-origin:left;margin-top:6px}
+.hero p.lead{font-size:23px;line-height:1.45;max-width:31ch;margin:18px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 30px;border-radius:6px;background:var(--brick);color:#fff8ec;text-decoration:none;font-weight:700;font-size:20px;border:0;box-shadow:0 4px 0 #6d2716;transition:transform .15s,box-shadow .15s;min-height:50px}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 #6d2716}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:none;border:2px dashed var(--ink)}
+.arch{position:relative;aspect-ratio:1/1.12;width:100%;max-width:520px;justify-self:center}
+.arch::before{content:"";position:absolute;inset:0;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;background:linear-gradient(180deg,#f7d9a0 0%,#efc07f 55%,#c9a371 55.5%,#b88f5e 100%);box-shadow:0 0 0 8px var(--paper),0 0 0 11px var(--ink),0 24px 40px rgba(60,35,15,.25)}
+#scene{position:absolute;inset:0;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;overflow:hidden}
+.hero .stamp{position:absolute;right:-6px;bottom:22px;transform:rotate(7deg);background:var(--paper);border:2px solid var(--ink);padding:6px 16px;font:700 24px/1.1 'Caveat',cursive;color:var(--brick);z-index:2;text-align:center}
+.three{padding:60px 0 70px;background:var(--paper2);border-block:3px double var(--ink)}
+.three h2{font-size:clamp(34px,4.4vw,56px);margin:0 0 6px;line-height:1.05}
+.three .sub{font:700 30px/1 'Caveat',cursive;color:var(--brick);margin:0 0 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{background:var(--paper);padding:34px 28px 30px;position:relative;box-shadow:0 10px 0 -4px rgba(58,41,29,.12),0 1px 0 rgba(58,41,29,.4);border-radius:3px}
+.card:nth-child(1){transform:rotate(-1.2deg)}.card:nth-child(2){transform:rotate(.8deg) translateY(10px)}.card:nth-child(3){transform:rotate(-.6deg)}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;margin-left:-43px;background:rgba(190,150,80,.55);transform:rotate(-3deg)}
+.card .no{font:700 56px/1 'Caveat',cursive;color:var(--brick)}
+.card h3{margin:4px 0 8px;font-size:28px;line-height:1.1}
+.card p{margin:0}
+.note{padding:70px 0}
+.note p{font-size:clamp(28px,3.8vw,48px);line-height:1.2;margin:0 auto;max-width:24ch;text-align:center;font-weight:500}
+.note p em{font-style:normal;font-family:'Caveat',cursive;font-weight:700;color:var(--brick);font-size:1.15em}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:20px 0 90px;align-items:start}
+.contact h2{font-size:clamp(36px,4.6vw,60px);line-height:1;margin:0 0 20px}
+.contact .tel{display:block;font-size:clamp(32px,4.4vw,56px);font-weight:800;text-decoration:none;color:var(--brick);margin-bottom:12px;line-height:1.1}
+.contact p{margin:6px 0}
+.contact a.mail,.contact a.map{font-weight:700}
+.form{display:grid;gap:14px;background:var(--paper2);padding:30px;border:2px solid var(--ink);border-radius:4px;box-shadow:8px 8px 0 rgba(58,41,29,.18)}
+.form label{font-weight:700;font-size:17px}
+.form input,.form textarea{margin-top:6px;padding:10px 14px;border:2px solid #b89a6d;border-radius:4px;background:#fffaf0;color:var(--ink)}
+.form input:focus,.form textarea:focus{border-color:var(--brick);outline:none}
+.form .btn{justify-self:start}
+footer{padding:22px 0 40px;font-size:15px;border-top:2px solid var(--ink)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:10px}.arch{max-width:440px}.cards{grid-template-columns:1fr;gap:34px}.contact{grid-template-columns:1fr;gap:36px}.card:nth-child(n){transform:none}}
+@media(max-width:560px){.wrap{padding:0 18px}a.tel{font-size:17px}.logo{font-size:20px}body{font-size:18px}.hero .stamp{right:0;font-size:20px}}
+</style></head><body>
+<div class="demo-bar" role="note">Ukázka nového webu: Bohuslav Olšina – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header class="top"><a class="logo" href="#">Bohuslav Olšina<small>zedník · Šelešovice</small></a><a class="tel" href="tel:+420573361110">+420 573 361 110</a></header>
+<section class="hero">
+<div>
+<h1>Cihla k cihle<span>a dům stojí.</span></h1>
+<p class="lead">Zednické, obkladačské i instalatérské práce. Jeden člověk, který vám to postaví, obloží i zapojí.</p>
+<div class="btns"><a class="btn" href="tel:+420573361110">Zavolat</a><a class="btn alt" href="#kontakt">Napsat poptávku</a></div>
+</div>
+<div class="arch"><div id="scene"><div class="fb"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="#a6432a" stroke="#3a291d" stroke-width="3"><rect x="20" y="130" width="52" height="24" rx="4"/><rect x="76" y="130" width="52" height="24" rx="4"/><rect x="132" y="130" width="52" height="24" rx="4"/><rect x="48" y="102" width="52" height="24" rx="4"/><rect x="104" y="102" width="52" height="24" rx="4"/><rect x="76" y="74" width="52" height="24" rx="4"/></g></svg></div></div><div class="stamp">Šelešovice 116</div></div>
+</section>
+</div>
+<section class="three"><div class="wrap">
+<h2>Co všechno zvládnu</h2><p class="sub">tři řemesla, jedna ruka</p>
+<div class="cards">
+<div class="card"><div class="no">1</div><h3>Zednické práce</h3><p>Zdění, úpravy i stavba. Všechno, co dům potřebuje ze zdiva.</p></div>
+<div class="card"><div class="no">2</div><h3>Obkladačské práce</h3><p>Obklady a dlažby tam, kde mají být rovné a pěkné.</p></div>
+<div class="card"><div class="no">3</div><h3>Instalatérské práce</h3><p>Rozvody a instalace, které se hodí k zednické práci.</p></div>
+</div></div></section>
+<div class="wrap">
+<section class="note"><p>Zavolejte mi, <em>řekneme si, co potřebujete,</em> a domluvíme se.</p></section>
+<section class="contact" id="kontakt">
+<div><h2>Ozvěte se</h2><a class="tel" href="tel:+420573361110">+420 573 361 110</a><p><a class="mail" href="mailto:olsina@votopolsina.cz">olsina@votopolsina.cz</a></p><p>Šelešovice 116, 767 01</p><p><a class="map" href="https://mapy.cz/zakladni?q=%C5%A0ele%C5%A1ovice%20116%2C%20767%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+<div><form class="form" data-mail="olsina@votopolsina.cz" autocomplete="on"><label>Jméno<input name="jmeno" type="text" autocomplete="name" required></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>Zpráva<textarea name="zprava" rows="4" required></textarea></label><button class="btn" type="submit">Odeslat poptávku</button></form></div>
+</section>
+<footer>© Bohuslav Olšina · Šelešovice · Ukázkový návrh webu</footer>
+</div>
+<a class="fab" href="tel:+420573361110" aria-label="Zavolat +420 573 361 110">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+function boot(build,o={}){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let r;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return;}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure||1;
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(r.domElement);host.classList.add('gl');
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(o.fov||35,1,0.1,200);
+  const key=new THREE.DirectionalLight(o.keyColor||0xffffff,o.key==null?1.6:o.key);
+  key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  const sc=key.shadow.camera;sc.left=-7;sc.right=7;sc.top=7;sc.bottom=-7;sc.near=1;sc.far=30;key.shadow.radius=5;key.shadow.bias=-0.0004;
+  scene.add(key);
+  const api={THREE:THREE,scene:scene,cam:cam,key:key,R:RoundedBoxGeometry,
+    ground:function(y,op){const m=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:op==null?0.25:op}));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}};
+  const upd=build(api);
+  const m={x:0,y:0},tm={x:0,y:0};
+  addEventListener('pointermove',function(e){tm.x=(e.clientX/innerWidth-.5)*2;tm.y=(e.clientY/innerHeight-.5)*2;});
+  const t0=o.t0||0;
+  function frame(t){upd(t+t0,m);r.render(scene,cam);}
+  function size(){const w=host.clientWidth||300,h=host.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.zoom=Math.min(1,(w/h)/(o.aspect||1));cam.updateProjectionMatrix();if(reduce)frame(0);}
+  size();new ResizeObserver(size).observe(host);
+  if(reduce){frame(0);return;}
+  const clock=new THREE.Clock();let vis=true;
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(host);
+  r.setAnimationLoop(function(){if(!vis)return;m.x+=(tm.x-m.x)*.05;m.y+=(tm.y-m.y)*.05;frame(clock.getElapsedTime());});
+}
+
+
+boot(function(a){
+ const T=a.THREE,scene=a.scene,cam=a.cam;
+ cam.position.set(0,2.5,12.5);cam.lookAt(0,2.2,0);a.key.position.set(4,8,7);
+ a.ground(0,.3);
+ const COLS=5,ROWS=9,bw=1.05,bh=.5;
+ const wall=new T.Group();scene.add(wall);
+ const slab=new T.Mesh(new a.R(7.2,.35,1.5,3,.08),new T.MeshStandardMaterial({color:0x9a8a74,roughness:.95}));slab.position.y=-.18;slab.receiveShadow=true;wall.add(slab);
+ const geo=new a.R(1,.46,.62,3,.07);
+ const bricks=[];const mats=[0xb5472a,0xa83f26,0xc0502f,0xa03a22].map(function(c){return new T.MeshStandardMaterial({color:c,roughness:.82})});
+ const mortar=new T.MeshStandardMaterial({color:0xd9cdb6,roughness:1});
+ const cores=[];
+ for(let j=0;j<ROWS;j++){
+  const half=j%2;
+  const n=half?COLS-1:COLS;
+  const core=new T.Mesh(new T.BoxGeometry(n*bw,.1,.5),mortar);core.position.set(0,j*bh+.05,-.02);core.receiveShadow=true;core.scale.y=0;wall.add(core);cores.push(core);
+  for(let i=0;i<n;i++){
+   const m=new T.Mesh(geo,mats[(i*3+j*5)%4]);m.castShadow=true;m.receiveShadow=true;
+   const k=bricks.length;
+   bricks.push({m:m,x:(i-(n-1)/2)*bw,y:j*bh+.25,k:k,r:Math.sin(k*5.3),s:Math.cos(k*2.1),j:j});wall.add(m);
+  }
+ }
+ const total=bricks.length;
+ // zednická lžíce
+ const trowel=new T.Group();
+ const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(.55,.2);sh.lineTo(1.15,0);sh.lineTo(.55,-.2);sh.closePath();
+ const blade=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.03,bevelEnabled:true,bevelSize:.03,bevelThickness:.02,bevelSegments:3}),new T.MeshPhysicalMaterial({color:0xd8dde2,metalness:1,roughness:.22}));
+ blade.rotation.x=Math.PI/2;blade.position.set(0,0,-.015);
+ const hd=new T.Mesh(new T.LatheGeometry([new T.Vector2(.0,0),new T.Vector2(.08,.02),new T.Vector2(.1,.25),new T.Vector2(.09,.5),new T.Vector2(.0,.52)],20),new T.MeshStandardMaterial({color:0x8a5a33,roughness:.6}));
+ hd.rotation.z=-Math.PI/2;hd.position.set(-.5,.02,0);
+ const neck=new T.Mesh(new T.CylinderGeometry(.025,.025,.45,10),new T.MeshStandardMaterial({color:0xb8bec5,metalness:1,roughness:.3}));neck.rotation.z=Math.PI/2;neck.position.set(-.02,.02,0);
+ trowel.add(blade,hd,neck);trowel.traverse(function(o){if(o.isMesh)o.castShadow=true});scene.add(trowel);
+ // olovnice
+ const pl=new T.Group();pl.position.set(-3.7,5.6,.6);scene.add(pl);
+ const cord=new T.Mesh(new T.CylinderGeometry(.012,.012,3.2,6),new T.MeshStandardMaterial({color:0x3a291d}));cord.position.y=-1.6;pl.add(cord);
+ const bob=new T.Mesh(new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(.07,.0),new T.Vector2(.22,.5),new T.Vector2(.2,.6),new T.Vector2(.0,.62)].map(function(v){return new T.Vector2(v.x,-v.y*0.9)}),24),new T.MeshPhysicalMaterial({color:0xc9983a,metalness:1,roughness:.3,clearcoat:.4}));
+ bob.position.y=-3.2;bob.castShadow=true;pl.add(bob);
+ const bar=new T.Mesh(new a.R(.9,.14,.14,3,.04),new T.MeshStandardMaterial({color:0x7b5a38,roughness:.7}));bar.position.set(-3.5,5.62,.6);scene.add(bar);
+ const ease=function(x){return x*x*(3-2*x)};
+ const BUILD=total*.11+.5,HOLD=2.6,OUT=.9,CYC=BUILD+HOLD+OUT;
+ return function(t,m){
+  const c=t%CYC;
+  let last=0;
+  bricks.forEach(function(o){
+   const st=o.k*.11;let p=ease(Math.min(1,Math.max(0,(c-st)/.5)));
+   if(c>BUILD+HOLD){const q=ease(Math.min(1,(c-BUILD-HOLD)/OUT));o.m.scale.setScalar(Math.max(.001,1-q));p=1}else o.m.scale.setScalar(1);
+   o.m.position.set(o.x+(1-p)*o.r*1.2,o.y+(1-p)*(5+o.s),(1-p)*3.2);
+   o.m.rotation.set((1-p)*o.r*1.4,(1-p)*o.s*1.2,(1-p)*o.r*.8);
+   if(p>0&&p<1)last=o;
+  });
+  cores.forEach(function(k,j){const first=bricks.find(function(b){return b.j===j});const pp=ease(Math.min(1,Math.max(0,(c-first.k*.11-.35)/.5)));k.scale.y=c>BUILD+HOLD?Math.max(.001,1-(c-BUILD-HOLD)/OUT):Math.max(.001,pp);k.visible=k.scale.y>.02});
+  const prog=Math.min(1,c/BUILD);const row=Math.min(ROWS-1,Math.floor(prog*ROWS));
+  const tx=Math.sin(c*1.3)*2.0,ty=row*bh+1.1;
+  trowel.position.set(tx+1.2,Math.min(ty+.9,5.4)+Math.sin(c*3)*.06,1.4);trowel.rotation.set(0,-.3,-.35+Math.sin(c*2)*.08);
+  trowel.visible=c<BUILD+.4;
+  pl.rotation.z=Math.sin(t*1.1)*.07;
+  wall.rotation.y=m.x*.25+Math.sin(t*.35)*.05;wall.rotation.x=m.y*.05;
+ };
+},{fov:30,aspect:.9,t0:0});
+</script>
+<script>
+document.querySelectorAll('form[data-mail]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (f.elements[n]&&f.elements[n].value||'').trim()};var body='Dobrý den,\n\n'+g('zprava')+'\n\nJméno: '+g('jmeno')+'\nTelefon: '+g('telefon');location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});});
+if(location.hash==='#chk'){addEventListener('load',function(){setTimeout(function(){var W=document.documentElement.clientWidth;var bad=[].slice.call(document.querySelectorAll('body *')).filter(function(e){return e.getBoundingClientRect().right>W+1}).slice(0,8).map(function(e){return e.tagName+'.'+e.className});var d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:30px;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:4px;max-width:100%';d.textContent='sw='+document.documentElement.scrollWidth+' cw='+W+' bad='+bad.join(',');document.body.appendChild(d)},2500)})}
+
+
+</script>
+</body></html>

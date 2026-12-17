@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petr Veselý – tesařské, klempířské a pokrývačské práce, Bařice</title>
+<meta name="description" content="Petr Veselý, Bařice-Velké Těšany: tesařské, klempířské a pokrývačské práce s kompletní dodávkou materiálu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400&family=Alegreya+Sans:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f2e8d3;--paper2:#e8d9b8;--ink:#3b2a1c;--wood:#8a5a33;--brick:#b0502b;--moss:#5d6b3f;--line:#c9b48a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya Sans',sans-serif;font-size:19px;line-height:1.5;color:var(--ink);background:var(--paper);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .22 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:3px}
+.hand{font-family:'Kalam',cursive;color:var(--brick)}
+.topbar{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:7px 12px;line-height:1.3}
+header.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,5vw,64px)}
+.logo{font-family:'Alegreya',serif;font-weight:800;font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1}
+.logo svg{width:34px;height:34px;flex:none}
+.navphone{background:var(--brick);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 3px 0 #7d3418}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(8px,3vw,48px);align-items:center;padding:clamp(8px,3vw,32px) clamp(16px,5vw,64px) 56px;max-width:1380px;margin:0 auto}
+.hero h1{font-family:'Alegreya',serif;font-weight:800;font-size:clamp(2.5rem,5.6vw,4.8rem);line-height:1.02;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--brick)}
+.hero p.lead{font-size:1.25rem;margin:20px 0 26px;max-width:30em}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-size:1.05rem;cursor:pointer;font-family:inherit;background:transparent;color:var(--ink)}
+.btn.main{background:var(--brick);border-color:#7d3418;color:#fff;box-shadow:0 4px 0 #7d3418}
+.btn.main:active{transform:translateY(3px);box-shadow:0 1px 0 #7d3418}
+.stage{position:relative;aspect-ratio:1.05/1;min-height:340px;
+background:radial-gradient(ellipse at 50% 70%,#f8f0dc 0,#e6d4ae 100%);
+clip-path:polygon(2% 4%,18% 0,40% 3%,63% 0,86% 4%,100% 1%,98% 28%,100% 52%,97% 76%,100% 99%,74% 96%,48% 100%,24% 97%,0 100%,3% 72%,0 48%,3% 24%);
+filter:drop-shadow(0 10px 18px rgba(60,40,20,.25))}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fb{position:absolute;inset:0;display:grid;place-items:center}
+.stage.gl .fb{display:none}
+.stage .cap{position:absolute;left:9%;top:9%;font-size:1.15rem;transform:rotate(-3deg);z-index:2;max-width:60%;line-height:1.15}
+/* services */
+section{padding:56px clamp(16px,5vw,64px);max-width:1380px;margin:0 auto}
+h2{font-family:'Alegreya',serif;font-weight:800;font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;margin-bottom:10px}
+.sub{max-width:36em;font-size:1.15rem;margin-bottom:34px}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tag{position:relative;background:#fbf4e2;padding:34px 24px 26px;border:1.5px solid var(--line);border-radius:4px 14px 6px 16px;box-shadow:3px 5px 0 rgba(120,85,45,.18)}
+.tag:nth-child(1){transform:rotate(-1.2deg)}.tag:nth-child(2){transform:rotate(.8deg) translateY(10px)}.tag:nth-child(3){transform:rotate(-.5deg)}
+.tag::before{content:"";position:absolute;top:-13px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(190,150,90,.45);transform:rotate(-3deg);border-left:2px dotted rgba(120,85,45,.35);border-right:2px dotted rgba(120,85,45,.35)}
+.tag svg{width:62px;height:62px;margin-bottom:8px}
+.tag h3{font-family:'Alegreya',serif;font-size:1.55rem;line-height:1.1;margin-bottom:6px}
+.ribbon{margin-top:44px;padding:22px 28px;background:var(--moss);color:#f6f0dc;border-radius:6px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:1.25rem;font-family:'Alegreya',serif}
+.ribbon svg{width:44px;height:44px;flex:none}
+/* photo */
+.sidehow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.polaroid{background:#fff;padding:14px 14px 18px;transform:rotate(-2.2deg);box-shadow:0 12px 26px rgba(60,40,20,.28);max-width:560px;justify-self:center;width:100%}
+.polaroid img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#ddd}
+.polaroid figcaption{font-family:'Kalam',cursive;font-size:1.2rem;text-align:center;padding-top:12px;color:var(--ink)}
+.sidehow p{font-size:1.2rem;margin-bottom:14px}
+/* contact */
+.contact{background:#3b2a1c;color:#f2e8d3;max-width:none;border-top:6px double var(--brick)}
+.contact .in{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.contact h2{color:#f9efd8}
+.bigphone{display:block;font-family:'Alegreya',serif;font-weight:800;font-size:clamp(1.9rem,8.4vw,3.6rem);color:#fff;text-decoration:none;white-space:nowrap;line-height:1.1;margin:10px 0 18px;border-bottom:4px solid var(--brick);padding-bottom:4px;width:max-content;max-width:100%}
+.row{display:flex;gap:12px;align-items:flex-start;margin:10px 0;font-size:1.15rem;word-break:break-word}
+.row svg{width:24px;height:24px;flex:none;margin-top:3px}
+.row a{color:#f9efd8}
+form{background:#f2e8d3;color:var(--ink);padding:26px;border-radius:6px 18px 6px 18px;display:grid;gap:12px}
+form h3{font-family:'Alegreya',serif;font-size:1.6rem}
+label{font-weight:700;font-size:.95rem;display:grid;gap:4px}
+input,textarea{font:inherit;padding:12px 13px;border:2px solid var(--line);border-radius:6px;background:#fffaf0;color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:120px;resize:vertical}
+footer{background:#2a1d12;color:#c9b48a;text-align:center;padding:18px 16px 90px;font-size:.95rem}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--brick);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;min-height:52px;padding:0 22px;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+@media (max-width:900px){
+ .hero,.sidehow,.contact .in{grid-template-columns:1fr}
+ .tags{grid-template-columns:1fr;gap:34px}
+ .tag:nth-child(n){transform:none}
+ .stage{order:-1;aspect-ratio:1/.9}
+ .fab{display:inline-flex}
+}
+@media (max-width:420px){.logo span{display:none}.navphone{padding:10px 14px}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="topbar">Ukázka nového webu: Petr Veselý – návrh k nezávaznému posouzení</div>
+<header class="nav">
+ <a class="logo" href="#top" aria-label="Petr Veselý, domů">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 22 20 7l17 15" fill="none" stroke="#b0502b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v13h22V21M20 7v27M9 28l11-9 11 9" fill="none" stroke="#3b2a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Petr Veselý</span></a>
+ <a class="navphone" href="tel:+420777051339">Zavolat 777 051 339</a>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div>
+  <p class="hand" style="font-size:1.4rem;transform:rotate(-2deg);display:inline-block;margin-bottom:6px">Bařice-Velké Těšany</p>
+  <h1>Střecha od <em>trámu</em> po poslední tašku</h1>
+  <p class="lead">Tesařské, klempířské a pokrývačské práce s kompletní dodávkou materiálu. Stačí zavolat nebo napsat.</p>
+  <div class="btnrow">
+   <a class="btn main" href="tel:+420777051339">Zavolat 777 051 339</a>
+   <a class="btn" href="#kontakt">Napsat zprávu</a>
+  </div>
+ </div>
+ <div class="stage" id="stage" aria-label="Trojrozměrný model dřevěného krovu, který se skládá z trámů">
+  <div class="fb"><svg viewBox="0 0 400 320" width="86%" role="img" aria-label="Kresba dřevěného krovu"><path d="M30 250 200 60l170 190z" fill="#e8d9b8" stroke="#3b2a1c" stroke-width="7" stroke-linejoin="round"/><path d="M30 250h340M200 60v190M115 155h170M70 250 200 150l130 100" fill="none" stroke="#8a5a33" stroke-width="9" stroke-linecap="round"/></svg></div>
+  <div class="cap hand">dřevo, plech i krytina – vše s materiálem</div>
+ </div>
+</div>
+
+<section id="nabidka">
+ <h2>Co všechno se dá na střeše udělat</h2>
+ <p class="sub">Podle nabídky firmy jde o tři řemesla, která se na střeše potkávají. Napište, co potřebujete, a domluvíte se.</p>
+ <div class="tags">
+  <div class="tag">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52 32 12l26 40" fill="none" stroke="#b0502b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52h36M32 12v40M20 40l12-10 12 10" fill="none" stroke="#3b2a1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h3>Tesařské práce</h3><p>Dřevěné konstrukce, krovy a vše, co se dělá z trámů a latí.</p></div>
+  <div class="tag">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 24h52v10a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#f2e8d3" stroke="#3b2a1c" stroke-width="4" stroke-linejoin="round"/><path d="M50 42v12M44 54h12" stroke="#b0502b" stroke-width="4" stroke-linecap="round"/><path d="M14 30h36" stroke="#b0502b" stroke-width="4" stroke-linecap="round"/></svg>
+   <h3>Klempířské práce</h3><p>Plechové prvky střechy a odvod vody z ní.</p></div>
+  <div class="tag">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 46 32 14l28 32z" fill="#b0502b" stroke="#3b2a1c" stroke-width="4" stroke-linejoin="round"/><path d="M14 38h36M22 30h20M10 46h44" stroke="#3b2a1c" stroke-width="3" stroke-linecap="round"/></svg>
+   <h3>Pokrývačské práce</h3><p>Střešní krytina a její pokládka.</p></div>
+ </div>
+ <div class="ribbon">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 24 6l18 8v20L24 42 6 34z" fill="none" stroke="#f6f0dc" stroke-width="3" stroke-linejoin="round"/><path d="M6 14l18 8 18-8M24 22v20" fill="none" stroke="#f6f0dc" stroke-width="3" stroke-linejoin="round"/></svg>
+  <span>Kompletní dodávka materiálu je součástí nabídky.</span>
+ </div>
+</section>
+
+<section>
+ <div class="sidehow">
+  <figure class="polaroid">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54DQRrJTexm3b/ca1e.jpeg?fl=res,1200,,3" alt="Pohled na dům v Bařicích na adrese firmy" loading="lazy" width="1200" height="800">
+   <figcaption>Bařice 19 – sem se dá zajet i zavolat</figcaption>
+  </figure>
+  <div>
+   <h2>Řemeslo, které je vidět nad hlavou</h2>
+   <p>Střecha chrání všechno pod sebou. Když se pustíte do nové, opravy nebo klempířských prvků, má smysl mít jednoho řemeslníka, který zná dřevo, plech i krytinu.</p>
+   <p class="hand" style="font-size:1.35rem">Zavolejte a řekněte, co vás trápí.</p>
+  </div>
+ </div>
+</section>
+
+<div class="contact" id="kontakt">
+<section class="in" style="padding-left:clamp(16px,5vw,64px);padding-right:clamp(16px,5vw,64px)">
+ <div>
+  <h2>Ozvěte se</h2>
+  <a class="bigphone" href="tel:+420777051339">+420 777 051 339</a>
+  <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#e7a37f" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:vesely25@seznam.cz">vesely25@seznam.cz</a></div>
+  <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#e7a37f" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg><span>Petr Veselý<br>Bařice 19, 767 01 Bařice-Velké Těšany</span></div>
+  <a class="btn" style="color:#f2e8d3;border-color:#c9b48a;margin-top:8px" href="https://mapy.cz/zakladni?q=Ba%C5%99ice%2019%2C%20767%2001%20Ba%C5%99ice-Velk%C3%A9%20T%C4%9B%C5%A1any" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+ </div>
+ <form id="f" autocomplete="on">
+  <h3>Napište, co potřebujete</h3>
+  <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Zpráva<textarea name="zprava" required placeholder="Například: oprava střechy, klempířské prvky, nový krov…"></textarea></label>
+  <button class="btn main" type="submit">Odeslat e-mailem</button>
+ </form>
+</section>
+</div>
+</main>
+<footer>© Petr Veselý, Bařice-Velké Těšany · ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420777051339" aria-label="Zavolat Petru Veselému">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();var d=new FormData(e.target);
+ var body='Dobrý den,\n\n'+d.get('zprava')+'\n\nJméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel');
+ location.href='mailto:vesely25@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ stage.insertBefore(renderer.domElement,stage.firstChild);
+ const scene=new THREE.Scene();
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=.55;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xfff0d6,2.4);
+ sun.position.set(5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});sun.shadow.bias=-.0004;sun.shadow.radius=5;
+ scene.add(sun,new THREE.HemisphereLight(0xfff4e0,0x8a6a44,.5));
+
+ // dřevěná textura
+ function woodTex(base,dark){const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');
+  g.fillStyle=base;g.fillRect(0,0,256,256);
+  for(let i=0;i<70;i++){g.strokeStyle=dark;g.globalAlpha=.06+Math.random()*.14;g.lineWidth=.6+Math.random()*2.2;
+   const x=Math.random()*256;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+Math.random()*10-5,80,x+Math.random()*10-5,170,x+Math.random()*8-4,256);g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+ const wood=new THREE.MeshStandardMaterial({map:woodTex('#c8934f','#6b4020'),roughness:.72,metalness:0});
+ const woodDark=new THREE.MeshStandardMaterial({map:woodTex('#a8723a','#52301a'),roughness:.75});
+ const plaster=new THREE.MeshStandardMaterial({color:0xe6dcc6,roughness:.95});
+ const tileMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.55,clearcoat:.15});
+
+ const root=new THREE.Group();scene.add(root);
+
+ // pomocná funkce: trám mezi dvěma body
+ const up=new THREE.Vector3(0,1,0);
+ function beam(a,b,w,h,mat){a=new THREE.Vector3(...a);b=new THREE.Vector3(...b);
+  const d=b.clone().sub(a),L=d.length();
+  const m=new THREE.Mesh(new RoundedBoxGeometry(w,L,h,3,Math.min(w,h)*.22),mat);
+  m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,d.normalize());
+  m.castShadow=m.receiveShadow=true;return m;}
+
+ // podstavec
+ const prof=[[0,0],[4.6,0],[4.75,.05],[4.8,.12],[4.75,.2],[0,.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const base=new THREE.Mesh(new THREE.LatheGeometry(prof,72),new THREE.MeshStandardMaterial({map:woodTex('#6e4727','#2e1a0b'),roughness:.8}));
+ base.position.y=-.8;base.receiveShadow=true;base.castShadow=true;root.add(base);
+
+ const S=2.2,H=1.9,N=7,Z0=-3,DZ=1;
+ // zídky
+ for(const sx of[-1,1]){const w=new THREE.Mesh(new RoundedBoxGeometry(.5,.55,7.3,3,.06),plaster);w.position.set(sx*S,-.35,0);w.castShadow=w.receiveShadow=true;root.add(w);}
+ const parts=[];  // [skupina, zpoždění]
+ function add(g,delay){root.add(g);g.userData.delay=delay;g.userData.t0=reduce?1:0;parts.push(g);}
+ // pozednice
+ for(const sx of[-1,1]){const g=new THREE.Group();g.add(beam([sx*S,0,-3.5],[sx*S,0,3.5],.26,.2,woodDark));add(g,.1+(sx>0?.2:0));}
+ // vazby
+ for(let i=0;i<N;i++){
+  const g=new THREE.Group();g.position.z=Z0+i*DZ;
+  g.add(beam([-S-.1,.18,0],[S+.1,.18,0],.14,.2,wood));
+  for(const sx of[-1,1]){
+   g.add(beam([sx*S,.1,0],[0,H,0],.14,.2,wood));
+   g.add(beam([sx*S*.5,.18,0],[0,H*.52,0],.1,.14,wood));
+  }
+  g.add(beam([0,.18,0],[0,H,0],.14,.16,woodDark));
+  g.add(beam([-S*.5,H*.5,0],[S*.5,H*.5,0],.1,.18,wood));
+  add(g,.5+i*.32);
+ }
+ // hřeben a vaznice
+ const ridge=new THREE.Group();ridge.add(beam([0,H+.08,-3.4],[0,H+.08,3.4],.2,.24,woodDark));add(ridge,2.9);
+ const pur=new THREE.Group();for(const sx of[-1,1])pur.add(beam([sx*S*.5,H*.5+.02,-3.4],[sx*S*.5,H*.5+.02,3.4],.14,.2,woodDark));add(pur,3.1);
+
+ // krytina (instanced) – pokrývá zadní polovinu
+ const th=Math.atan2(H,S),Ls=Math.hypot(S,H),ROWS=11,COLS=8,TW=.46,TZ0=-3.35;
+ const inst=new THREE.InstancedMesh(new RoundedBoxGeometry(TW*.96,.05,.34,2,.02),tileMat,2*ROWS*COLS);
+ inst.castShadow=inst.receiveShadow=true;root.add(inst);
+ const col=new THREE.Color(),dum=new THREE.Object3D(),tiles=[];
+ for(let s=0;s<2;s++){const sx=s?1:-1;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  const d=Ls-.18-r*(Ls-.3)/ROWS;           // vzdálenost od hřebene
+  const x=sx*(d*S/Ls)*(d>0?1:1),y=H-d*H/Ls;
+  const nx=H/Ls*sx,ny=S/Ls;
+  const idx=(s*ROWS+r)*COLS+c;
+  tiles.push({x:x*(Ls-d>=0?1:1),y,z:TZ0+c*TW+(r%2)*.22,nx,ny,sx,r});
+  inst.setColorAt(idx,col.setHSL(.04+Math.random()*.025,.6+Math.random()*.1,.27+Math.random()*.06));
+ }}
+ // oprava: x = sx * (S * (1 - dFromEave...)) → přepočet přesně
+ tiles.forEach((t,i)=>{const s=t.sx,r=t.r;const f=(Ls-.18-r*(Ls-.3)/ROWS)/Ls;t.x=s*S*(1-f);t.y=.1+H*f-.02;});
+ const startT=3.6;
+ function placeTiles(time){
+  tiles.forEach((t,i)=>{
+   const p=reduce?1:Math.min(1,Math.max(0,(time-startT-(ROWS-1-t.r)*.28-(i%COLS)*.02)/.7));
+   const e=1-Math.pow(1-p,3);
+   dum.position.set(t.x+t.nx*(.07+(1-e)*1.2),t.y+t.ny*(.07+(1-e)*1.2),t.z);
+   dum.rotation.set(0,0,t.sx>0?-th:th);dum.scale.setScalar(Math.max(e,.0001));
+   dum.updateMatrix();inst.setMatrixAt(i,dum.matrix);});
+  inst.instanceMatrix.needsUpdate=true;
+ }
+
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?42:32;cam.updateProjectionMatrix();}
+ resize();addEventListener('resize',resize);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+ const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+ function frame(time){
+  parts.forEach(g=>{const p=ease(reduce?1:(time-g.userData.delay)/.9);g.position.y=(1-p)*5.5;g.visible=p>0;});
+  placeTiles(time);
+  const a=reduce?.7:.7+time*.09+mx*.6;
+  cam.position.set(Math.sin(a)*(cam.aspect<1.05?18:14.5),6.2-my*1.2,Math.cos(a)*(cam.aspect<1.05?18:14.5));cam.lookAt(0,.4,0);
+  renderer.render(scene,cam);
+ }
+ stage.classList.add('gl');
+ if(reduce){frame(99);}
+ else{const clock=new THREE.Clock();clock.start();(function loop(){frame(clock.getElapsedTime());requestAnimationFrame(loop);})();}
+}catch(err){console.warn('WebGL nedostupné',err);}
+</script>
+</body>
+</html>

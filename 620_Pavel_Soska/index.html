@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavel Soška – truhlářské práce | Hluk</title>
+<meta name="description" content="Pavel Soška, Hluk: nabídka truhlářských prací.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f3e6cf;--paper2:#ead9ba;--bark:#4a2f1c;--wood:#a9713e;--wood2:#7b4a24;--rust:#b4482a;--green:#58683c;--mute:#7b6249;--line:#d8c29a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Alegreya Sans",system-ui,sans-serif;background:var(--paper);color:var(--bark);line-height:1.6;font-size:20px;overflow-x:hidden}
+h1,h2,h3,.bigtel,.brand{font-family:"Alegreya",Georgia,serif;font-weight:700}
+.hand{font-family:"Kalam",cursive}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.strip{background:var(--bark);color:#f3e6cf;font-size:13px;text-align:center;padding:8px 16px}
+.planks{background:repeating-linear-gradient(180deg,#8a5a30 0 46px,#6b431f 46px 48px);box-shadow:inset 0 -10px 20px rgba(0,0,0,.25)}
+header{color:#fbeed6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:96px}
+.brand{text-decoration:none;font-size:30px;display:flex;align-items:center;gap:12px}
+.hphone{text-decoration:none;font-weight:700;min-height:48px;display:inline-flex;align-items:center;padding:0 24px;background:#fbeed6;color:var(--bark);border-radius:6px;white-space:nowrap;box-shadow:0 4px 0 #b99763}
+.hphone:hover{background:#fff}
+.hero{position:relative;height:min(540px,62vh);min-height:440px;background:radial-gradient(ellipse at 60% 40%,#f8ecd5,#e8d4ae);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .fb{position:absolute;left:40%;top:30%;width:50%;height:40%}
+#scene.ready .fb{display:none}
+.sign{position:relative;z-index:3;max-width:540px;margin:-110px 0 0 max(30px,calc((100vw - 1180px)/2 + 30px));background:#fbf1dc;border:3px solid var(--wood2);border-radius:10px;padding:34px 38px 34px;box-shadow:0 24px 40px -18px rgba(60,30,10,.55),6px 6px 0 var(--wood)}
+.sign::before,.sign::after{content:"";position:absolute;top:14px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9d0c0,#6e665a)}
+.sign::before{left:14px}.sign::after{right:14px}
+.tag{font-size:26px;color:var(--rust)}
+h1{font-size:clamp(40px,5vw,66px);line-height:1;margin:2px 0 12px}
+.sign p{color:var(--mute);margin-bottom:22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:6px;text-decoration:none;font-weight:700;font-size:19px;background:var(--rust);color:#fff;box-shadow:0 4px 0 #7f2e18}
+.btn:hover{background:#9c3a20}
+.btn-o{background:transparent;color:var(--bark);box-shadow:inset 0 0 0 2px var(--bark)}
+.btn-o:hover{background:var(--bark);color:#fff}
+section{padding:90px 0}
+.sh{margin-bottom:34px}
+.sh h2{font-size:clamp(32px,4vw,52px);line-height:1.05}
+.hs{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 30px 24px;margin:0 -30px}
+.card{flex:0 0 min(300px,76vw);scroll-snap-align:start;background:#fbf1dc;border:2px solid var(--line);border-radius:8px;padding:26px;box-shadow:5px 6px 0 rgba(120,80,40,.22);min-height:200px}
+.card .n{font-family:"Kalam";font-size:44px;color:var(--rust);line-height:1}
+.card h3{font-size:25px;line-height:1.15;margin:6px 0}
+.card p{color:var(--mute)}
+.note{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.note h2{font-size:clamp(30px,3.6vw,48px);line-height:1.05;margin-bottom:10px}
+.note p{color:var(--mute)}
+.note svg{width:100%;height:auto}
+.contact{text-align:center;color:#fbeed6}
+.contact .wrap{padding-top:80px;padding-bottom:90px}
+.contact .tag{color:#ffd9a8}
+.bigtel{display:inline-block;font-size:clamp(38px,7.4vw,100px);text-decoration:none;white-space:nowrap;line-height:1.05;margin:6px 0 22px;color:#fff3da}
+.bigtel:hover{color:#ffd9a8}
+.callbig{display:inline-flex;align-items:center;justify-content:center;min-height:66px;padding:0 54px;border-radius:8px;background:#fbeed6;color:var(--bark);text-decoration:none;font-weight:700;font-size:23px;box-shadow:0 5px 0 #b99763}
+.callbig:hover{background:#fff}
+.addr{margin-top:28px;color:#f1deb9}.addr a{color:#fff;font-weight:700}
+footer{background:var(--bark);color:#cdb893;padding:26px 0 110px;text-align:center;font-size:14px}
+.fab{display:none}
+@media (max-width:900px){.note{grid-template-columns:1fr;gap:30px}section{padding:64px 0}.sign{margin:-120px 20px 0}}
+@media (max-width:760px){.wrap{padding:0 20px}.hs{padding:8px 20px 24px;margin:0 -20px}.hero{height:400px;min-height:0}.sign{margin:-80px 14px 0;padding:28px 24px}
+ .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:50;background:var(--rust);color:#fff;text-decoration:none;font-weight:700;min-height:56px;padding:0 28px;border-radius:8px;align-items:center;box-shadow:0 4px 0 #7f2e18,0 10px 24px rgba(0,0,0,.35)}}
+@media (max-width:420px){.brand{font-size:22px}.brand svg{display:none}.hphone{padding:0 14px;font-size:17px}.callbig{padding:0 34px}}
+</style>
+</head>
+<body id="top">
+<div class="strip">Ukázka nového webu: Pavel Soška – návrh k nezávaznému posouzení</div>
+<div class="planks"><header><div class="wrap">
+ <a class="brand" href="#top"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M2 22h26l8-6H10z" fill="#fbeed6"/><path d="M8 22v-5h6v5" fill="#b4482a"/><circle cx="31" cy="9" r="3" fill="#fbeed6"/></svg>Pavel Soška</a>
+ <a class="hphone" href="tel:+420603837980">+420 603 837 980</a>
+</div></header></div>
+<div class="hero"><div id="scene"><svg class="fb" viewBox="0 0 160 60" aria-hidden="true"><rect x="10" y="30" width="140" height="18" fill="#a9713e"/><rect x="40" y="12" width="60" height="18" rx="4" fill="#7b4a24"/></svg></div></div>
+<div class="sign">
+ <span class="tag hand">dřevo, které slouží</span>
+ <h1>Truhlářské práce</h1>
+ <p>Nabídka truhlářských prací v Hluku. Zavolejte a domluvte se na tom, co potřebujete.</p>
+ <div class="btns"><a class="btn" href="tel:+420603837980">Zavolat</a><a class="btn btn-o" href="#kontakt">Kontakt</a></div>
+</div>
+<section>
+ <div class="wrap">
+  <div class="sh"><span class="tag hand">jak to probíhá</span><h2>Od telefonátu k hotové práci</h2></div>
+  <div class="hs" tabindex="0" aria-label="Postup">
+   <div class="card"><div class="n hand">1</div><h3>Zavoláte</h3><p>Řeknete, co potřebujete vyrobit nebo opravit.</p></div>
+   <div class="card"><div class="n hand">2</div><h3>Domluvíme se</h3><p>Probereme provedení, materiál a termín.</p></div>
+   <div class="card"><div class="n hand">3</div><h3>Pracujeme</h3><p>Truhlářskou práci provedeme podle dohody.</p></div>
+   <div class="card"><div class="n hand">4</div><h3>Předáváme</h3><p>Hotovou práci si převezmete.</p></div>
+  </div>
+ </div>
+</section>
+<section style="padding-top:0">
+ <div class="wrap note">
+  <div><span class="tag hand">tip</span><h2>Změřte si dvakrát, <br>řežte jednou</h2><p>Stará truhlářská zásada. Máte-li výkres, fotku nebo jen nápad, popište ho po telefonu.</p></div>
+  <svg viewBox="0 0 420 160" role="img" aria-label="Truhlářské metr a tužka"><g stroke="#4a2f1c" stroke-width="3" stroke-linejoin="round"><rect x="10" y="50" width="400" height="44" rx="4" fill="#e9c97e"/><g stroke-width="2.5"><path d="M40 50v18M80 50v26M120 50v18M160 50v26M200 50v18M240 50v26M280 50v18M320 50v26M360 50v18"/></g><path d="M30 130l210-14 24 4-4 14-228 6z" fill="#b4482a"/><path d="M264 120l32-2-2 12-30 4z" fill="#e8c9a0"/></g></svg>
+ </div>
+</section>
+<div class="planks contact" id="kontakt"><div class="wrap">
+ <span class="tag hand">ozvěte se</span>
+ <div><a class="bigtel" href="tel:+420603837980">+420 603 837 980</a></div>
+ <a class="callbig" href="tel:+420603837980">Zavolat</a>
+ <p class="addr">Novoveská 1043, 687 25 Hluk<br><a href="https://mapy.cz/zakladni?q=Novove%C5%A1k%C3%A1%201043%2C%20687%2025%20Hluk" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+</div></div>
+<footer>Pavel Soška · Novoveská 1043, Hluk · ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420603837980" aria-label="Zavolat">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mat=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.4,metalness:0,side:THREE.DoubleSide},o));
+const lathe=(pts,seg=72)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);
+function rbox(w,h,d,r=.04){const s=new THREE.Shape();const x=-w/2,y=-h/2,rr=Math.max(.002,Math.min(r,w/2-.002,h/2-.002));
+s.moveTo(x+rr,y);s.lineTo(x+w-rr,y);s.quadraticCurveTo(x+w,y,x+w,y+rr);s.lineTo(x+w,y+h-rr);s.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);s.lineTo(x+rr,y+h);s.quadraticCurveTo(x,y+h,x,y+h-rr);s.lineTo(x,y+rr);s.quadraticCurveTo(x,y,x+rr,y);
+const b=Math.min(rr*.6,d/4);const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);return g}
+function mesh(g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o}
+function sun(scene,x,y,z,i=2,col=0xffffff,ext=6){const l=new THREE.DirectionalLight(col,i);l.position.set(x,y,z);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.radius=6;l.shadow.bias=-.0005;const c=l.shadow.camera;c.left=c.bottom=-ext;c.right=c.top=ext;c.far=40;scene.add(l);return l}
+function floorShadow(scene,y=0,op=.25,col=0x000000,size=40){const f=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({color:col,opacity:op}));f.rotation.x=-Math.PI/2;f.position.y=y;f.receiveShadow=true;scene.add(f);return f}
+function boot(build,opt={}){
+  let r;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<760?1.5:2));
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=opt.exp||1;
+  host.appendChild(r.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  if(opt.envInt!==undefined)scene.environmentIntensity=opt.envInt;
+  const cam=new THREE.PerspectiveCamera(opt.fov||35,1,.1,200);
+  const upd=build(scene,cam);
+  const m={x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{m.tx=e.clientX/innerWidth*2-1;m.ty=e.clientY/innerHeight*2-1});
+  function size(){const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  let vis=true;try{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(host)}catch(e){}
+  const clock=new THREE.Clock();
+  function frame(){m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;upd(reduce?2.5:clock.getElapsedTime(),m,cam);r.render(scene,cam)}
+  frame();host.classList.add('ready');
+  if(!reduce)r.setAnimationLoop(()=>{if(vis)frame()});
+}
+const _f=document.getElementById('f');
+if(_f)_f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(_f);location.href='mailto:'+_f.dataset.to+'?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zpr'))});
+
+function woodTex(base,dark,w=1024,h=256){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,w,h);
+  for(let i=0;i<90;i++){const y=Math.random()*h;x.strokeStyle=dark;x.globalAlpha=.08+Math.random()*.16;x.lineWidth=.6+Math.random()*2;x.beginPath();x.moveTo(0,y);for(let k=0;k<=8;k++)x.lineTo(k*w/8,y+Math.sin(k*1.3+i)*3+(Math.random()-.5)*2);x.stroke()}
+  x.globalAlpha=.18;x.fillStyle=dark;for(let i=0;i<4;i++){const cx=Math.random()*w,cy=Math.random()*h;x.beginPath();x.ellipse(cx,cy,26,9,0,0,7);x.fill()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function curl(cx,cy,w,turns,r0,gr){const N=70,pos=[],idx=[];for(let i=0;i<=N;i++){const th=i/N*Math.PI*2*turns,r=r0+gr*th;const px=cx+Math.cos(th)*r,py=cy+Math.sin(th)*r;pos.push(px,py,-w/2,px,py,w/2);if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+boot((scene,cam)=>{
+  scene.add(new THREE.HemisphereLight(0xfff0d6,0x9a7440,.7));
+  sun(scene,-4,8,6,2.3,0xffe3b3,7);
+  const g=new THREE.Group();scene.add(g);
+  const tex=woodTex('#c68c52','#5c3414');const tex2=woodTex('#8f5a2c','#3b1f0b');
+  const bench=mesh(rbox(9,.6,3.6,.08),mat(0x7b4a24,{roughness:.7,map:tex2}),0,-.55,0);bench.rotation.y=0;g.add(bench);
+  const bm=mat(0xffffff,{roughness:.6,map:tex});
+  const board=mesh(rbox(7.2,.5,2.4,.05),bm,0,-.01,0);g.add(board);
+  // plane
+  const P=new THREE.Group();g.add(P);
+  const woodM=mat(0xd9a05a,{roughness:.45,map:woodTex('#e0a862','#7a4a1c'),clearcoat:.3});
+  P.add(mesh(rbox(2.7,.78,.88,.12),woodM,0,.62,0));
+  const front=mesh(rbox(1.1,.5,.84,.1),woodM,-.95,.4,0);P.add(front);
+  P.add(mesh(rbox(2.8,.08,.9,.02),mat(0x9aa3ab,{metalness:1,roughness:.25}),0,.28,0));
+  const mouth=mesh(rbox(.34,.8,.6,.02),mat(0x1a1008,{roughness:.9}),.15,.7,0);mouth.rotation.z=-.65;mouth.position.set(-.1,.85,0);P.add(mouth);
+  const blade=mesh(rbox(.06,1,.62,.01),mat(0xe8eef2,{metalness:1,roughness:.18}),.15,.82,0);blade.rotation.z=-.65;blade.position.set(.0,.9,0);P.add(blade);
+  const knob=mesh(new THREE.SphereGeometry(.2,24,18),mat(0x7a2e18,{roughness:.35,clearcoat:.8}),-1.0,1.15,0);P.add(knob);
+  const tote=mesh(new THREE.TorusGeometry(.5,.13,16,32,Math.PI*1.1),mat(0x7a2e18,{roughness:.35,clearcoat:.8}),1.05,1.1,0);tote.rotation.z=Math.PI*.2;P.add(tote);
+  // shavings
+  const sm=mat(0xf0c98a,{roughness:.75,side:THREE.DoubleSide});
+  const curls=[];[[0,0,.65,3.2,.09,.05],[0,0,.55,2.4,.07,.04],[0,0,.7,2.8,.1,.045],[0,0,.5,3.6,.06,.04],[0,0,.6,2.2,.08,.05]].forEach((a,i)=>{const c=mesh(curl(0,0,a[2],a[3],a[4],a[5]),sm);c.userData={i};g.add(c);curls.push(c)});
+  floorShadow(scene,-.86,.25,0x4a2a10);
+  g.position.set(0,-.2,0);
+  return (t,m,c)=>{
+    const px=Math.sin(t*.7)*1.5;P.position.set(px,.24,0);
+    curls.forEach((c,i)=>{const bx=[-2.6,-1.4,2.3,1.2,-.2][i],bz=[.7,-.5,-.6,.8,-.9][i];c.position.set(bx,.28+.0,bz);c.rotation.set(.0,i*1.3,Math.PI/2*0+.0);c.rotation.x=Math.PI/2*0;c.rotation.y=i*1.4+Math.sin(t*.4+i)*.1});
+    curls[4].position.set(px-.25,.55,0);curls[4].rotation.y=0;curls[4].rotation.z=Math.sin(t*3)*.1;
+    g.rotation.y=-.55+Math.sin(t*.25)*.1+m.x*.2;
+    const z=c.aspect<1.2?1.55:1;const W=1000*c.aspect;
+    if(c.aspect>1.4)c.setViewOffset(W,1000,W*.12,0,W,1000);else c.clearViewOffset();
+    c.position.set(1.5*z,5.2*z-m.y*.4,10*z);c.lookAt(0,.2,0);
+  };
+},{fov:32,exp:1.05});
+</script>
+</body>
+</html>

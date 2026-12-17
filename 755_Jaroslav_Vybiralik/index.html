@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaroslav Vybíralík – tesařské práce, pergoly a zahradní přístřešky</title>
+<meta name="description" content="Jaroslav Vybíralík, Mysločovice: tesařské práce. Navrhuji, vyrábím a montuji pergoly a zahradní přístřešky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<style>
+:root{
+  --forest:#1b3a28; --moss:#4f7f38; --leaf:#9cc26a; --mint:#e4f1d9; --cream:#f7f4e7; --wood:#b5834d; --sun:#f3c969; --ink:#17281d;
+  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:1.08rem;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:10px}
+.bar{position:relative;z-index:30;background:var(--forest);color:#dcebc9;text-align:center;font-size:.86rem;padding:7px 14px;line-height:1.3}
+
+/* plovoucí panel */
+.dock{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:20;width:min(920px,calc(100% - 28px));
+  display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(247,244,231,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(27,58,40,.45),inset 0 0 0 1px rgba(255,255,255,.6)}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:9px;min-width:0;white-space:nowrap}
+.dock nav{margin-left:auto;display:flex;gap:6px}
+.dock nav a{text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px}
+.dock nav a:hover{background:rgba(79,127,56,.16)}
+.dock .call{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--forest);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.dock .call:hover{background:var(--moss)}
+.call .s{display:none}
+
+/* úvod: scéna přes celou šířku */
+.hero{position:relative;min-height:max(640px,100svh);overflow:hidden;background:linear-gradient(180deg,#bfe0f0 0%,#e4f1d9 55%,#bddb8b 100%)}
+.hero .sun{position:absolute;right:12%;top:12%;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff6cf 0,#fbe39a 55%,rgba(251,227,154,0) 72%);filter:blur(2px)}
+.hero .hill{position:absolute;left:-10%;right:-10%;bottom:-2%;height:46%;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,#a8cf72,#6fa24a)}
+.hero .hill.b{height:34%;left:20%;right:-30%;background:linear-gradient(180deg,#8fbf5d,#4f7f38);opacity:.9}
+#stage{position:absolute;inset:0}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;padding-left:30%}
+.fb svg{width:min(480px,70%);height:auto}
+#stage.live .fb{display:none}
+.card{position:absolute;left:clamp(14px,5vw,72px);bottom:clamp(24px,7vh,80px);z-index:10;width:min(520px,calc(100% - 28px));padding:clamp(22px,3vw,38px);border-radius:46px 46px 46px 12px;background:rgba(247,244,231,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 50px -20px rgba(27,58,40,.55),inset 0 0 0 1px rgba(255,255,255,.7)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--moss);letter-spacing:.04em;text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:10px;border-radius:50% 0 50% 0;background:var(--moss)}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.04;letter-spacing:-.02em;margin:10px 0 14px;color:var(--forest);font-variation-settings:"SOFT" 100}
+.card p{font-size:1.14rem;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;border:2px solid var(--forest);color:var(--forest);background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--forest);color:#fff}
+.btn.solid{background:var(--forest);color:#fff}
+.btn.solid:hover{background:var(--moss);border-color:var(--moss)}
+
+/* tři kroky */
+.sec{padding:clamp(56px,9vw,120px) clamp(16px,4vw,56px)}
+.wrap{max-width:1160px;margin:0 auto}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.015em;color:var(--forest)}
+.lead{max-width:34em;margin-top:14px;font-size:1.2rem}
+.blobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:56px;align-items:start}
+.blob{position:relative;padding:44px 34px 48px;background:var(--mint);min-height:300px}
+.blob:nth-child(1){border-radius:62% 38% 55% 45%/48% 56% 44% 52%}
+.blob:nth-child(2){border-radius:40% 60% 38% 62%/58% 42% 58% 42%;background:#d3e8bd;margin-top:54px}
+.blob:nth-child(3){border-radius:55% 45% 62% 38%/42% 55% 45% 58%;background:#c3df9f;margin-top:16px}
+.blob svg{width:54px;height:54px;margin-bottom:14px}
+.blob h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--forest);line-height:1.1;margin-bottom:8px}
+.blob p{max-width:16em}
+
+/* pás tesařských prací */
+.band{position:relative;background:var(--forest);color:var(--cream);padding:clamp(80px,11vw,150px) clamp(16px,4vw,56px) clamp(70px,9vw,120px);margin-top:20px}
+.band::before{content:"";position:absolute;left:0;right:0;top:-1px;height:60px;background:var(--cream);clip-path:ellipse(60% 100% at 50% 0)}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--mint);clip-path:ellipse(60% 100% at 50% 100%)}
+.band h2{color:#f1f7e4;max-width:12em}
+.band .lead{color:#cfe1b9}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pills span{padding:12px 24px;border-radius:999px;background:rgba(156,194,106,.18);border:1px solid rgba(156,194,106,.5);font-weight:500;font-size:1.1rem}
+
+/* kontakt */
+.contact{background:var(--mint)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,70px);align-items:center}
+.callbig{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;min-height:84px;padding:12px 30px;border-radius:999px;background:var(--forest);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(1.3rem,4.4vw,2.2rem);font-family:var(--serif);box-shadow:0 18px 30px -16px rgba(27,58,40,.8);width:fit-content;max-width:100%;white-space:nowrap}
+.callbig:hover{background:var(--moss)}
+.callbig svg{flex:none;width:30px;height:30px}
+.info{background:var(--cream);padding:clamp(26px,4vw,46px);border-radius:60px 14px 60px 14px;box-shadow:0 20px 40px -24px rgba(27,58,40,.55)}
+.info dl{display:grid;gap:18px}
+.info dt{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--moss)}
+.info dd{font-size:1.2rem;font-family:var(--serif);overflow-wrap:anywhere}
+.info a{text-underline-offset:4px}
+.info .btn{margin-top:22px}
+footer{background:var(--forest);color:#b9d19a;text-align:center;padding:26px 16px 100px;font-size:.95rem}
+
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;background:var(--forest);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 26px rgba(0,0,0,.35);border:2px solid var(--leaf)}
+
+@media (max-width:860px){
+  .hero{min-height:0;height:auto;display:flex;flex-direction:column}
+  #stage{position:relative;inset:auto;height:min(78svh,560px);order:1}
+  .card{position:relative;left:auto;bottom:auto;order:2;margin:-80px auto 36px;border-radius:40px 40px 40px 12px}
+  .hero .hill{display:none}
+  .fb{padding-left:0}
+  .dock nav{display:none}
+  .dock{padding-left:16px}
+  .dock .call{margin-left:auto}
+  .blobs{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:36px}
+  .blob:nth-child(n){margin-top:0;min-height:0}
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .fab{display:inline-flex}
+}
+@media (max-width:420px){
+  .call .l{display:none}.call .s{display:inline}
+  .brand{font-size:1.02rem}
+  .callbig{padding:12px 20px;gap:10px}
+  .callbig svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Jaroslav Vybíralík – návrh k nezávaznému posouzení</div>
+
+<header class="hero" id="top">
+  <div class="dock">
+    <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28C4 12 14 4 28 4c0 14-8 24-24 24z" fill="#4f7f38"/><path d="M6 26C12 18 18 12 24 8" stroke="#e4f1d9" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Jaroslav Vybíralík</a>
+    <nav aria-label="Hlavní navigace"><a href="#kroky">Jak pracuji</a><a href="#tesar">Tesařina</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="call" href="tel:+420737560133"><span class="l">737 560 133</span><span class="s">Zavolat</span></a>
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="hill" aria-hidden="true"></div><div class="hill b" aria-hidden="true"></div>
+  <div id="stage" role="img" aria-label="Dřevěná zahradní pergola s popínavou zelení, pomalu se otáčející">
+    <div class="fb" aria-hidden="true">
+      <svg viewBox="0 0 320 260"><ellipse cx="160" cy="226" rx="140" ry="22" fill="#6fa24a"/><g fill="#b5834d" stroke="#6b4423" stroke-width="2"><rect x="52" y="70" width="12" height="150"/><rect x="256" y="70" width="12" height="150"/><rect x="40" y="56" width="240" height="16" rx="4"/><rect x="62" y="40" width="10" height="20" rx="3"/><rect x="100" y="40" width="10" height="20" rx="3"/><rect x="138" y="40" width="10" height="20" rx="3"/><rect x="176" y="40" width="10" height="20" rx="3"/><rect x="214" y="40" width="10" height="20" rx="3"/><rect x="248" y="40" width="10" height="20" rx="3"/></g><g fill="#4f7f38"><ellipse cx="62" cy="120" rx="14" ry="7"/><ellipse cx="70" cy="160" rx="14" ry="7"/><ellipse cx="58" cy="190" rx="14" ry="7"/></g></svg>
+    </div>
+  </div>
+  <div class="card">
+    <span class="eyebrow">Mysločovice · tesařské práce</span>
+    <h1>Pergola, ve které se zastaví den</h1>
+    <p>Navrhuji, vyrábím a montuji pergoly a zahradní přístřešky.</p>
+    <div class="cta">
+      <a class="btn solid" href="tel:+420737560133">Zavolat</a>
+      <a class="btn" href="#kontakt">Kde mě najdete</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="kroky">
+  <div class="wrap">
+    <h2>Od nápadu po hotovou pergolu</h2>
+    <p class="lead">Pergoly a zahradní přístřešky vznikají v jedněch rukou, od návrhu až po montáž.</p>
+    <div class="blobs">
+      <article class="blob">
+        <svg viewBox="0 0 54 54" fill="none" stroke="#1b3a28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 46l4-12L38 8l8 8-26 26-12 4z"/><path d="M32 14l8 8"/></svg>
+        <h3>Navrhuji</h3><p>Pergolu nebo zahradní přístřešek navrhuji pro vaši zahradu.</p>
+      </article>
+      <article class="blob">
+        <svg viewBox="0 0 54 54" fill="none" stroke="#1b3a28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40h42M10 40V28h34v12M16 28V16h22v12M27 16V8"/></svg>
+        <h3>Vyrábím</h3><p>Dřevěnou konstrukci vyrábím jako tesař.</p>
+      </article>
+      <article class="blob">
+        <svg viewBox="0 0 54 54" fill="none" stroke="#1b3a28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h28v8H8zM30 20l16 26M36 20l-4 4"/><path d="M14 46h14"/></svg>
+        <h3>Montuji</h3><p>Hotovou stavbu namontuji u vás na zahradě.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tesar">
+  <div class="wrap">
+    <h2>Tesařské práce, které stojí</h2>
+    <p class="lead">Provádím tesařské práce. Ať jde o pergolu k domu, nebo o přístřešek na zahradě, zavolejte a domluvíme se.</p>
+    <div class="pills"><span>Tesařské práce</span><span>Pergoly</span><span>Zahradní přístřešky</span></div>
+  </div>
+</section>
+
+<section class="sec contact" id="kontakt">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Zavolejte, probereme to</h2>
+      <p class="lead">Nejrychlejší je telefon. Zavolejte přímo panu Vybíralíkovi.</p>
+      <a class="callbig" href="tel:+420737560133" aria-label="Zavolat na číslo 737 560 133"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>737 560 133</a>
+    </div>
+    <div class="info">
+      <dl>
+        <div><dt>Telefon</dt><dd><a href="tel:+420737560133">+420 737 560 133</a></dd></div>
+        <div><dt>Adresa</dt><dd>Mysločovice 148, 763 01</dd></div>
+      </dl>
+      <a class="btn" href="https://mapy.cz/zakladni?q=Mysl%C4%8Dovice%20148%2C%20763%2001" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Jaroslav Vybíralík · Mysločovice 148, 763 01 · 737 560 133</footer>
+<a class="fab" href="tel:+420737560133" aria-label="Zavolat Jaroslavu Vybíralíkovi">&#9742; Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){ return () => { s|=0; s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+function woodTex(base, dark, seed){
+  const r = rng(seed), c = document.createElement('canvas'); c.width = 256; c.height = 512;
+  const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0,0,256,512);
+  for (let i=0;i<120;i++){
+    const x = r()*256, ph = r()*6;
+    g.strokeStyle = dark; g.globalAlpha = .05 + r()*.2; g.lineWidth = .6 + r()*2; g.beginPath();
+    for (let y=0;y<=512;y+=16) g.lineTo(x + Math.sin(y*.025+ph)*3, y);
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+
+try {
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'low-power' });
+  const small = matchMedia('(max-width: 900px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = .5;
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 80);
+  const target = new THREE.Vector3(0, 1.25, 0);
+
+  const sun = new THREE.DirectionalLight(0xfff1d0, 2.6);
+  sun.position.set(6, 9, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.radius = 5; sun.shadow.bias = -.0005; sun.shadow.normalBias = .02;
+  Object.assign(sun.shadow.camera, { left:-6, right:6, top:6, bottom:-6, near:1, far:30 });
+  scene.add(sun);
+  const sky = new THREE.HemisphereLight(0xcfe8ff, 0x6fa24a, .6); scene.add(sky);
+
+  const tex = woodTex('#b98650', '#5e3818', 4);
+  const wood = new THREE.MeshPhysicalMaterial({ map:tex, roughness:.6, clearcoat:.2, clearcoatRoughness:.6 });
+  const woodLight = new THREE.MeshPhysicalMaterial({ map:woodTex('#d1a56f','#7a4a22',8), roughness:.6 });
+
+  const world = new THREE.Group(); scene.add(world);
+  const pivot = new THREE.Group(); world.add(pivot);
+
+  /* trávník */
+  const lawn = new THREE.Mesh(new THREE.CylinderGeometry(4.3, 4.5, .5, 72), new THREE.MeshStandardMaterial({ color:0x79a94f, roughness:1 }));
+  lawn.position.y = -.25; lawn.receiveShadow = true; pivot.add(lawn);
+  const soil = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 3.9, .5, 72), new THREE.MeshStandardMaterial({ color:0x8a6a44, roughness:1, emissive:0x2a1c0e }));
+  soil.position.y = -.74; pivot.add(soil);
+
+  /* terasa */
+  const deck = new THREE.Mesh(new RoundedBoxGeometry(3.7, .14, 2.7, 4, .04), woodLight);
+  deck.position.y = .07; deck.castShadow = deck.receiveShadow = true; pivot.add(deck);
+  for (let i=0;i<9;i++){ /* spáry prken */
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.015, .002, 2.7), new THREE.MeshBasicMaterial({ color:0x4a2d14 }));
+    l.position.set(-1.62 + i*.405, .142, 0); pivot.add(l);
+  }
+
+  /* pergola */
+  const PX = 1.55, PZ = 1.05, PH = 2.5;
+  const post = new RoundedBoxGeometry(.2, PH, .2, 4, .035);
+  const posts = [[-PX,-PZ],[PX,-PZ],[-PX,PZ],[PX,PZ]];
+  posts.forEach(([x,z]) => {
+    const p = new THREE.Mesh(post, wood); p.position.set(x, .14 + PH/2, z); p.castShadow = p.receiveShadow = true; pivot.add(p);
+    const foot = new THREE.Mesh(new RoundedBoxGeometry(.3, .1, .3, 3, .03), woodLight); foot.position.set(x, .19, z); foot.castShadow = true; pivot.add(foot);
+  });
+  const beamGeo = new RoundedBoxGeometry(3.9, .22, .15, 4, .03);
+  [-PZ, PZ].forEach(z => { const b = new THREE.Mesh(beamGeo, wood); b.position.set(0, .14 + PH - .02, z); b.castShadow = b.receiveShadow = true; pivot.add(b); });
+  const sideGeo = new RoundedBoxGeometry(.15, .18, 2.4, 4, .03);
+  [-PX, PX].forEach(x => { const b = new THREE.Mesh(sideGeo, wood); b.position.set(x, .14 + PH - .24, 0); b.castShadow = true; pivot.add(b); });
+  const rafterGeo = new RoundedBoxGeometry(.1, .13, 3.0, 3, .025);
+  for (let i=0;i<10;i++){
+    const r = new THREE.Mesh(rafterGeo, wood);
+    r.position.set(-1.75 + i*(3.5/9), .14 + PH + .15, 0); r.castShadow = r.receiveShadow = true; pivot.add(r);
+  }
+  const lathGeo = new RoundedBoxGeometry(3.9, .05, .07, 2, .015);
+  for (let i=0;i<5;i++){ const l = new THREE.Mesh(lathGeo, woodLight); l.position.set(0, .14 + PH + .245, -1.1 + i*.55); l.castShadow = true; pivot.add(l); }
+  /* rohové vzpěry */
+  const braceGeo = new RoundedBoxGeometry(.09, .6, .09, 3, .02);
+  posts.forEach(([x,z]) => {
+    const sx = x>0?-1:1;
+    const b = new THREE.Mesh(braceGeo, woodLight);
+    b.position.set(x + sx*.22, .14 + PH - .38, z); b.rotation.z = sx*.75; b.castShadow = true; pivot.add(b);
+  });
+
+  /* lavice */
+  const bench = new THREE.Group();
+  const seat = new THREE.Mesh(new RoundedBoxGeometry(1.7, .08, .5, 3, .03), woodLight); seat.position.y = .55; bench.add(seat);
+  const back = new THREE.Mesh(new RoundedBoxGeometry(1.7, .4, .06, 3, .02), woodLight); back.position.set(0, .88, -.22); back.rotation.x = -.1; bench.add(back);
+  [-.75,.75].forEach(x => { const l = new THREE.Mesh(new RoundedBoxGeometry(.08, .5, .42, 3, .02), wood); l.position.set(x, .27, 0); bench.add(l); });
+  bench.traverse(o => { if (o.isMesh){ o.castShadow = o.receiveShadow = true; } });
+  bench.position.set(0, .14, -.6); pivot.add(bench);
+
+  /* popínavka */
+  const leafGeo = new THREE.SphereGeometry(.08, 10, 8); leafGeo.scale(1, .22, 1.5);
+  const leafMat = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.7 });
+  const LC = 330, leaves = new THREE.InstancedMesh(leafGeo, leafMat, LC); leaves.castShadow = true;
+  const rr = rng(77), dummy = new THREE.Object3D(), col = new THREE.Color();
+  let li = 0;
+  function addLeaf(x,y,z){
+    if (li >= LC) return;
+    dummy.position.set(x,y,z); dummy.rotation.set(rr()*3, rr()*6.3, rr()*3); const s = .8 + rr()*.9; dummy.scale.setScalar(s); dummy.updateMatrix();
+    leaves.setMatrixAt(li, dummy.matrix);
+    col.setHSL(.24 + rr()*.07, .55 + rr()*.2, .3 + rr()*.16); leaves.setColorAt(li, col); li++;
+  }
+  [[-PX,-PZ],[PX,PZ],[-PX,PZ]].forEach(([px,pz], k) => {
+    const pts = [];
+    for (let i=0;i<=40;i++){ const t = i/40, a = t*14 + k, y = .2 + t*(PH-.05); const rad = .17 + Math.sin(t*9+k)*.03; pts.push(new THREE.Vector3(px + Math.cos(a)*rad, y, pz + Math.sin(a)*rad)); }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, .018, 6), new THREE.MeshStandardMaterial({ color:0x4b3a22, roughness:.9 }));
+    tube.castShadow = true; pivot.add(tube);
+    for (let i=0;i<70;i++){ const p = curve.getPoint(rr()); addLeaf(p.x + (rr()-.5)*.14, p.y, p.z + (rr()-.5)*.14); }
+  });
+  for (let i=0;i<110;i++){ addLeaf(-1.8 + rr()*3.6, .14 + PH + .27 + rr()*.06, -1.2 + rr()*.9 + (rr()>.5?.2:0)); }
+  for (let i=0;i<50;i++){ addLeaf(-1.9 + rr()*1.2, .14 + PH - .1 - rr()*.5, 1.0 + (rr()-.5)*.2); }
+  leaves.count = li; leaves.instanceMatrix.needsUpdate = true; leaves.instanceColor.needsUpdate = true; pivot.add(leaves);
+
+  /* keře a kameny po okraji trávníku */
+  const bushMat = new THREE.MeshStandardMaterial({ color:0x4d8a3a, roughness:.9 });
+  const bushMat2 = new THREE.MeshStandardMaterial({ color:0x6aa545, roughness:.9 });
+  for (let i=0;i<9;i++){
+    const a = (i/9)*Math.PI*2 + .3, rad = 3.45 + rr()*.4;
+    const g = new THREE.Group();
+    for (let k=0;k<4;k++){ const s = new THREE.Mesh(new THREE.IcosahedronGeometry(.28 + rr()*.22, 3), k%2?bushMat:bushMat2); s.position.set((rr()-.5)*.5, .2 + rr()*.2, (rr()-.5)*.5); s.castShadow = s.receiveShadow = true; g.add(s); }
+    g.position.set(Math.cos(a)*rad, 0, Math.sin(a)*rad); pivot.add(g);
+  }
+  const stoneMat = new THREE.MeshStandardMaterial({ color:0xb9b4a6, roughness:.85 });
+  for (let i=0;i<7;i++){
+    const s = new THREE.Mesh(new THREE.SphereGeometry(.22, 20, 14), stoneMat); s.scale.set(1, .38, .8);
+    s.position.set(-.4 + i*.05 + (i%2?.18:-.12), .04, 1.65 + i*.3); s.rotation.y = i; s.castShadow = s.receiveShadow = true; pivot.add(s);
+  }
+
+  let mx = 0, my = 0, cx = 0, cy = 0, t = 0, shift = 0;
+  const hero = stage.parentElement;
+  hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); mx = ((e.clientX-b.left)/b.width-.5)*2; my = ((e.clientY-b.top)/b.height-.5)*2; });
+  hero.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+
+  function size(){
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w/h;
+    const wide = camera.aspect > 1.25;
+    camera.userData.dist = wide ? 15 : 13.5 * Math.max(1, 1.05/camera.aspect);
+    shift = wide ? 2.4 : 0;
+    camera.updateProjectionMatrix();
+  }
+  function place(){
+    const d = camera.userData.dist || 13;
+    world.position.x = shift;
+    pivot.rotation.y = .55 + Math.sin(t*.25)*.32 + cx*.35;
+    camera.position.set(0, 3.1 + 2 - cy*.5, d);
+    camera.lookAt(shift*.0, 1.1, 0);
+  }
+  size(); stage.classList.add('live');
+  new ResizeObserver(() => { size(); place(); renderer.render(scene, camera); }).observe(stage);
+  let visible = true, last = performance.now();
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!visible){ last = now; return; }
+    t += Math.min(.05, (now-last)/1000); last = now;
+    cx += (mx-cx)*.05; cy += (my-cy)*.05;
+    place(); renderer.render(scene, camera);
+  }
+  place(); renderer.render(scene, camera);
+  if (!reduce) requestAnimationFrame(frame);
+} catch (err) { console.warn('3D není k dispozici', err); }
+</script>
+</body>
+</html>

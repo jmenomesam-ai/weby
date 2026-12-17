@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOVO Store Plus – ocelové klenky, zámečnictví, svařování | Tečovice</title>
+<meta name="description" content="KOVO Store Plus, s.r.o.: výroba ocelových obuvnických klenků, atypických zámečnických výrobků a ocelových palet na přepravu profilů. Svářečské a montážní práce, kontejnerová doprava. Tečovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --ink:#0c2243; --ink2:#12335f; --blue:#1f57a8; --sky:#9ec3ee; --ice:#e9f1fb; --paper:#f6f9fd; --line:#c7d8ee;
+  --text:#14233a; --muted:#52627a; --spark:#ff9f43;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Albert Sans',system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.025em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.demo{background:var(--ink);color:#cfe0f7;font-size:.82rem;text-align:center;padding:7px 14px;line-height:1.35}
+.demo b{color:#fff;font-weight:600}
+
+header.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(20px,calc((100% - 1240px)/2));background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap}
+.logo small{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-top:-2px}
+nav.m{display:flex;align-items:center;gap:4px}
+nav.m a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 14px;border-radius:8px}
+nav.m a:hover{background:var(--ice)}
+.tel{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff!important;font-weight:700;font-size:.98rem;padding:0 20px;min-height:46px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.tel:hover{background:var(--ink2)}
+.tel svg{width:16px;height:16px}
+
+/* úvod – dělený, scéna v kruhu */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100vh - 110px);max-height:880px}
+.hero-l{background:linear-gradient(180deg,var(--ice),var(--paper));display:flex;flex-direction:column;justify-content:center;padding:56px 40px 56px max(20px,calc((100vw - 1240px)/2));position:relative}
+.tag{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.tag i{width:34px;height:2px;background:var(--blue);display:block}
+.hero-l h1{font-size:clamp(2.5rem,5vw,4.5rem);margin:16px 0 20px;color:var(--ink)}
+.hero-l h1 span{color:var(--blue)}
+.hero-l p{font-size:1.1rem;color:var(--muted);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:10px;font:700 1rem 'Albert Sans',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,transform .2s}
+.btn.main{background:var(--blue);color:#fff}
+.btn.main:hover{background:var(--ink2);transform:translateY(-2px)}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.kinds{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:38px;padding-top:22px;border-top:1px solid var(--line);font-weight:600;font-size:.92rem;color:var(--ink2)}
+.kinds span{display:flex;align-items:center;gap:8px}
+.kinds span::before{content:"";width:7px;height:7px;background:var(--spark);transform:rotate(45deg)}
+
+.hero-r{background:radial-gradient(120% 90% at 70% 40%,#1b4a88 0%,var(--ink) 62%);position:relative;display:grid;place-items:center;overflow:hidden;min-height:480px}
+.orb-wrap{position:relative;width:min(88%,640px);aspect-ratio:1}
+.orb{position:absolute;inset:4%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2b66b5,#0f2a52 75%);box-shadow:0 0 0 1px rgba(158,195,238,.5),0 40px 80px -30px rgba(0,0,0,.7);touch-action:pan-y;cursor:grab}
+.orb:active{cursor:grabbing}
+.orb canvas{width:100%;height:100%;display:block}
+.rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.orb-fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s}
+.orb-fb svg{width:70%}
+.orb-wrap.ready .orb-fb{opacity:0;pointer-events:none}
+.orb-note{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);color:#9ec3ee;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;font-weight:600}
+
+/* sekce */
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sec{padding:96px 0}
+.sec h2{font-size:clamp(2rem,4vw,3.2rem);color:var(--ink);margin:12px 0 14px}
+.lead{color:var(--muted);max-width:56ch;font-size:1.06rem}
+
+.rail-sec{background:#fff;padding:90px 0 80px;overflow:hidden}
+.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.arrows button:hover{background:var(--ink);color:#fff}
+.arrows svg{width:20px;height:20px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(20px,calc((100% - 1240px)/2)) 30px;scrollbar-width:thin;scrollbar-color:var(--blue) var(--ice);-webkit-overflow-scrolling:touch}
+.card{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:22px 22px 22px 90px;padding:26px 26px 34px;position:relative;transition:transform .3s,box-shadow .3s,background .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(12,34,67,.5);background:#fff}
+.card:nth-child(even){border-radius:22px 90px 22px 22px;background:var(--ice)}
+.card .n{font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:.95rem;color:var(--blue);letter-spacing:.06em}
+.card svg.il{width:100%;height:150px;margin:8px 0 18px}
+.card h3{font-size:1.4rem;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+.card p{font-size:.96rem;color:var(--muted)}
+.card.dark{background:var(--ink);border-color:var(--ink)}
+.card.dark h3{color:#fff}.card.dark p{color:#b5c9e5}.card.dark .n{color:var(--spark)}
+
+/* pás o společnosti */
+.about{background:var(--ink);color:#d5e4f8;position:relative;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.about h2{color:#fff}
+.about .tag{color:var(--sky)}.about .tag i{background:var(--sky)}
+.about p{font-size:1.08rem;max-width:52ch}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.chip{border:1px solid rgba(158,195,238,.35);border-radius:16px;padding:20px 20px 22px;background:rgba(255,255,255,.04)}
+.chip b{display:block;font-family:'Schibsted Grotesk',sans-serif;font-size:1.25rem;color:#fff;margin-bottom:4px}
+.chip span{font-size:.92rem;color:#a9c3e6}
+
+/* kontakt */
+.contact{background:var(--paper)}
+.contact .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:start}
+.big-tel{display:block;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,5.4vw,3.6rem);letter-spacing:-.03em;color:var(--blue);text-decoration:none;margin:20px 0 10px;white-space:nowrap}
+.big-tel:hover{color:var(--ink)}
+.list{list-style:none;display:grid;gap:14px;margin-top:20px}
+.list li{display:flex;gap:14px;align-items:flex-start}
+.list svg{width:22px;height:22px;flex:none;margin-top:3px}
+.list span,.list a{overflow-wrap:anywhere}
+.list a{font-weight:600}
+form{background:#fff;border:1px solid var(--line);border-radius:24px 24px 24px 80px;padding:34px;display:grid;gap:14px;box-shadow:0 30px 60px -40px rgba(12,34,67,.5)}
+form h3{font-size:1.5rem;color:var(--ink)}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,textarea{font:500 1rem 'Albert Sans',sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--text);width:100%;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--sky);border-color:var(--blue)}
+.note{font-size:.82rem;color:var(--muted)}
+footer{background:var(--ink);color:#8fabd2;font-size:.88rem;padding:26px 0 96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+.float-call{display:none;position:fixed;right:14px;bottom:14px;z-index:60;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:0 22px;min-height:52px;border-radius:999px;box-shadow:0 14px 30px -8px rgba(0,0,0,.5)}
+.float-call svg{width:18px;height:18px}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;max-height:none;min-height:0}
+  .hero-l{padding:44px 20px 40px}
+  .hero-r{min-height:0;padding:34px 0 46px}
+  .orb-wrap{width:min(86vw,520px)}
+  .about .wrap,.contact .wrap{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:700px){
+  nav.m a.l{display:none}
+  .tel{display:none}
+  .float-call{display:inline-flex}
+  .sec{padding:64px 0}
+  .chips{grid-template-columns:1fr}
+  form{padding:26px 20px}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: <b>KOVO Store Plus, s.r.o.</b> – návrh k nezávaznému posouzení</div>
+
+<header class="bar">
+  <a class="logo" href="#" aria-label="KOVO Store Plus – nahoru">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0c2243"/><path d="M9 29V11h4.200v7l6-7h5.200l-6.800 7.600L25 29h-5l-4.800-7.400V29z" fill="#fff"/><path d="M27 29l4-18" stroke="#ff9f43" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><b>KOVO Store Plus</b><small>Ocel · svařování · montáž</small></div>
+  </a>
+  <nav class="m" aria-label="Hlavní nabídka">
+    <a class="l" href="#nabidka">Nabídka</a>
+    <a class="l" href="#firma">O firmě</a>
+    <a class="l" href="#kontakt">Kontakt</a>
+    <a class="tel" href="tel:+420608225141"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg>608 225 141</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="uvod">
+  <div class="hero-l">
+    <span class="tag"><i></i>Tečovice</span>
+    <h1>Ocel, kterou <span>svaříme, vyrobíme a dovezeme.</span></h1>
+    <p>Zabýváme se výrobou ocelových obuvnických klenků, atypických zámečnických výrobků a ocelových palet na přepravu profilů.</p>
+    <div class="cta">
+      <a class="btn main" href="tel:+420608225141">Zavolat</a>
+      <a class="btn line" href="#kontakt">Poptat výrobu</a>
+    </div>
+    <div class="kinds"><span>Obuvnické klenky</span><span>Atypické výrobky</span><span>Ocelové palety</span><span>Svářečské a montážní práce</span></div>
+  </div>
+  <div class="hero-r">
+    <div class="orb-wrap" id="orbwrap">
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#9ec3ee"><circle cx="200" cy="200" r="198" stroke-opacity=".35"/><circle cx="200" cy="200" r="186" stroke-opacity=".6" stroke-dasharray="2 6"/><path d="M200 0v14M200 386v14M0 200h14M386 200h14" stroke-opacity=".7"/><path d="M60 60l8 8M340 60l-8 8" stroke-opacity=".4"/></svg>
+      <div class="orb">
+        <div class="orb-fb" aria-hidden="true">
+          <svg viewBox="0 0 300 200"><g fill="none" stroke="#9ec3ee" stroke-width="3" stroke-linecap="round"><path d="M40 150q110-110 220 0"/><path d="M50 160q100-100 200 0" opacity=".6"/><rect x="60" y="165" width="180" height="14" rx="4"/></g></svg>
+        </div>
+        <canvas id="scene" aria-label="Trojrozměrný model ocelové palety s profily, obuvnických klenků a svařování"></canvas>
+      </div>
+      <div class="orb-note">Otočte myší nebo prstem</div>
+    </div>
+  </div>
+</section>
+
+<section class="rail-sec" id="nabidka">
+  <div class="wrap rail-head">
+    <div>
+      <span class="tag"><i></i>Co děláme</span>
+      <h2>Od drobných klenků po celé palety</h2>
+      <p class="lead">Výroba a práce s ocelí pod jednou střechou. Posuňte řádek doprava a projděte celou nabídku.</p>
+    </div>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Předchozí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="next" aria-label="Další"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Nabídka služeb">
+    <article class="card dark">
+      <span class="n">01</span>
+      <svg class="il" viewBox="0 0 240 150" fill="none" stroke="#9ec3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 112q100-110 200 0" stroke="#fff"/><path d="M20 112q100-110 200 0v12q-100-110-200 0z" stroke="#fff"/><path d="M60 82v-1M120 56v-1M180 82v-1" stroke="#ff9f43" stroke-width="4"/><path d="M14 134h212" stroke-dasharray="3 6"/><path d="M20 128v12M220 128v12"/></svg>
+      <h3>Obuvnické klenky</h3>
+      <p>Vyrábíme ocelové obuvnické klenky.</p>
+    </article>
+    <article class="card">
+      <span class="n">02</span>
+      <svg class="il" viewBox="0 0 240 150" fill="none" stroke="#1f57a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 130V30h22v78h110v22z"/><path d="M62 108l40-40"/><circle cx="51" cy="50" r="4"/><circle cx="51" cy="86" r="4"/><circle cx="150" cy="119" r="4"/><path d="M178 60l30 30M208 60l-30 30" stroke="#ff9f43"/></svg>
+      <h3>Atypické zámečnické výrobky</h3>
+      <p>Zhotovíme zámečnické výrobky podle potřeby, i mimo běžné katalogové rozměry.</p>
+    </article>
+    <article class="card dark">
+      <span class="n">03</span>
+      <svg class="il" viewBox="0 0 240 150" fill="none" stroke="#9ec3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 108h180v10H30z" stroke="#fff"/><path d="M40 118v18M120 118v18M200 118v18"/><path d="M30 84h180v14H30z"/><path d="M30 60h180v14H30z"/><path d="M30 36h180v14H30z"/><path d="M54 36v62M186 36v62" stroke-dasharray="2 5"/></svg>
+      <h3>Ocelové palety na profily</h3>
+      <p>Ocelové palety na přepravu profilů.</p>
+    </article>
+    <article class="card">
+      <span class="n">04</span>
+      <svg class="il" viewBox="0 0 240 150" fill="none" stroke="#1f57a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 118h180"/><path d="M30 118v-10h180v10"/><path d="M150 18l-30 56 10 6 32-52z"/><path d="M122 78l-4 10" stroke-width="4"/><g stroke="#ff9f43"><path d="M116 94l-14 10M120 98l2 16M124 94l16 8M112 90l-22 2"/></g></svg>
+      <h3>Svářečské a montážní práce</h3>
+      <p>Zajišťujeme svářečské a montážní práce.</p>
+    </article>
+    <article class="card dark">
+      <span class="n">05</span>
+      <svg class="il" viewBox="0 0 240 150" fill="none" stroke="#9ec3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 38h126v70H20z" stroke="#fff"/><path d="M40 38v70M60 38v70M80 38v70M100 38v70M120 38v70" opacity=".5"/><path d="M150 108V62h36l20 24v22z"/><path d="M160 66h22l14 18h-36z"/><circle cx="58" cy="116" r="11"/><circle cx="180" cy="116" r="11"/><path d="M14 127h212" stroke-dasharray="3 6"/></svg>
+      <h3>Kontejnerová doprava</h3>
+      <p>Zajišťujeme kontejnerovou dopravu.</p>
+    </article>
+  </div>
+</section>
+
+<section class="about sec" id="firma">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>O firmě</span>
+      <h2>KOVO Store Plus, s.r.o.</h2>
+      <p>Zabýváme se výrobou ocelových obuvnických klenků, atypických zámečnických výrobků a ocelových palet na přepravu profilů. Zajišťujeme svářečské a montážní práce i kontejnerovou dopravu.</p>
+    </div>
+    <div class="chips">
+      <div class="chip"><b>Výroba</b><span>Klenky, atypické výrobky, palety</span></div>
+      <div class="chip"><b>Svařování</b><span>Svářečské práce</span></div>
+      <div class="chip"><b>Montáž</b><span>Montážní práce</span></div>
+      <div class="chip"><b>Doprava</b><span>Kontejnerová doprava</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact sec" id="kontakt">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>Kontakt</span>
+      <h2>Potřebujete něco vyrobit z oceli?</h2>
+      <p class="lead">Zavolejte nebo napište, co hledáte. Ozveme se vám.</p>
+      <a class="big-tel" href="tel:+420608225141">+420 608 225 141</a>
+      <ul class="list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f57a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span><a href="mailto:kovosojak@seznam.cz">kovosojak@seznam.cz</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f57a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg><span>KOVO Store Plus, s.r.o.<br>Tečovice 386, 763 02<br><a href="https://mapy.cz/zakladni?q=Te%C4%8Dovice%20386%2C%20763%2002" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></span></li>
+      </ul>
+    </div>
+    <form id="poptavka" novalidate>
+      <h3>Napište nám</h3>
+      <label>Jméno nebo firma<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete<textarea name="zprava" placeholder="Např. výroba na míru, svařování, kontejnerová doprava…" required></textarea></label>
+      <button class="btn main" type="submit">Odeslat e-mailem</button>
+      <p class="note">Po kliknutí se otevře váš e-mailový program s předvyplněnou zprávou.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© KOVO Store Plus, s.r.o., Tečovice</span><span>Ukázkový návrh webu k nezávaznému posouzení</span></div></footer>
+
+<a class="float-call" href="tel:+420608225141" aria-label="Zavolat 608 225 141"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,v=function(n){return f.elements[n].value.trim()};
+  var body='Jméno: '+v('jmeno')+'\nTelefon: '+v('telefon')+'\n\n'+v('zprava');
+  location.href='mailto:kovosojak@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+(function(){
+  var r=document.getElementById('rail');
+  function step(d){var c=r.querySelector('.card');r.scrollBy({left:d*(c.offsetWidth+22),behavior:'smooth'})}
+  document.getElementById('prev').onclick=function(){step(-1)};
+  document.getElementById('next').onclick=function(){step(1)};
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const wrap=document.getElementById('orbwrap');
+const canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){}
+if(renderer){try{init()}catch(e){console.error(e)}}
+
+function init(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.setClearColor(0x000000,0);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(34,1,.1,50);
+
+  const key=new THREE.DirectionalLight(0xdbe9ff,2.2);key.position.set(-3,6,4);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:16});key.shadow.bias=-.0006;key.shadow.radius=5;
+  scene.add(key);const fill=new THREE.DirectionalLight(0x9ec3ee,1.1);fill.position.set(4,3,-3);scene.add(fill);
+  const weldLight=new THREE.PointLight(0xff9a4a,0,3.5,2);scene.add(weldLight);
+
+  const steel=new THREE.MeshStandardMaterial({color:0xe6edf6,metalness:.8,roughness:.42});
+  const steelDark=new THREE.MeshStandardMaterial({color:0xaebccd,metalness:.75,roughness:.5});
+  const painted=new THREE.MeshStandardMaterial({color:0x2c6fcf,metalness:.5,roughness:.35});
+  const root=new THREE.Group();scene.add(root);
+
+  // podstavec
+  const floor=new THREE.Mesh(new THREE.CylinderGeometry(2.7,2.78,.12,96),new THREE.MeshStandardMaterial({color:0x8fa9cb,roughness:.6,metalness:.1}));
+  floor.position.y=-.06;floor.receiveShadow=true;root.add(floor);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(2.7,.02,10,128),painted);rim.rotation.x=Math.PI/2;rim.position.y=.002;root.add(rim);
+
+  // paleta
+  const pal=new THREE.Group();pal.position.set(-.25,0,-.15);root.add(pal);
+  function tube(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(h,d)*.28),mat||painted);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;pal.add(m);return m}
+  const PL=2.2,PW=1.1,PY=.28;
+  [-PW/2,PW/2].forEach(z=>tube(PL,.07,.07,0,PY,z));
+  [-PL/2,PL/2].forEach(x=>tube(.07,.07,PW,x,PY,0));
+  [-.55,0,.55].forEach(x=>tube(.06,.06,PW,x,PY+.065,0,steelDark));
+  [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(a=>tube(.07,PY,.07,a[0]*PL/2,PY/2,a[1]*PW/2));
+  [[-1],[1]].forEach(a=>{tube(.05,.05,PW,a[0]*PL/2,.1,0,painted)});
+  // I-profily
+  const ish=new THREE.Shape(),fw=.13,hh=.13,ft=.022,wt=.016;
+  ish.moveTo(-fw/2,-hh/2);ish.lineTo(fw/2,-hh/2);ish.lineTo(fw/2,-hh/2+ft);ish.lineTo(wt/2,-hh/2+ft);ish.lineTo(wt/2,hh/2-ft);ish.lineTo(fw/2,hh/2-ft);ish.lineTo(fw/2,hh/2);ish.lineTo(-fw/2,hh/2);ish.lineTo(-fw/2,hh/2-ft);ish.lineTo(-wt/2,hh/2-ft);ish.lineTo(-wt/2,-hh/2+ft);ish.lineTo(-fw/2,-hh/2+ft);ish.closePath();
+  const ig=new THREE.ExtrudeGeometry(ish,{depth:2.4,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2});
+  ig.translate(0,0,-1.2);ig.rotateY(Math.PI/2);
+  const base=PY+.095+.065;
+  [[-.34,0],[0,0],[.34,0],[-.17,.14],[.17,.14]].forEach((p,i)=>{
+    const m=new THREE.Mesh(ig,i<3?steel:steelDark);m.position.set(0,base+p[1]+.0,p[0]*1.0+0);
+    // řádky profilů podél osy Z palety (šířka 1.1)
+    m.position.z=p[0];m.position.y=base+(i<3?0:.13);m.position.x=0;m.castShadow=m.receiveShadow=true;pal.add(m)});
+  // popruh
+  [-.5,.5].forEach(x=>{const b=new THREE.Mesh(new RoundedBoxGeometry(.04,.34,.98,2,.01),new THREE.MeshStandardMaterial({color:0x1b2d4a,roughness:.7}));b.position.set(x,base+.1,0);pal.add(b)});
+
+  // klenky – vějíř
+  const fan=new THREE.Group();fan.position.set(.55,0,.85);fan.rotation.y=-.6;root.add(fan);
+  function klenekGeo(){
+    const L=1.3,t=.012,N=22,pts=[],pts2=[];
+    for(let i=0;i<=N;i++){const x=-L/2+L*i/N,u=x/(L/2);pts.push(new THREE.Vector2(x,.2*(1-u*u)+.14*Math.max(0,u*u*u*u)*0));}
+    const s=new THREE.Shape();
+    s.moveTo(pts[0].x,pts[0].y);for(let i=1;i<=N;i++)s.lineTo(pts[i].x,pts[i].y);
+    for(let i=N;i>=0;i--)s.lineTo(pts[i].x,pts[i].y-t);
+    s.closePath();
+    const g=new THREE.ExtrudeGeometry(s,{depth:.14,bevelEnabled:true,bevelSize:.003,bevelThickness:.003,bevelSegments:2,curveSegments:8});
+    g.translate(0,0,-.07);return g}
+  const kg=klenekGeo();
+  for(let i=0;i<7;i++){
+    const m=new THREE.Mesh(kg,i%2?steel:new THREE.MeshStandardMaterial({color:0xf0f4f9,metalness:.8,roughness:.38}));
+    m.position.set(.5,.012+i*.022,0);const pv=new THREE.Group();pv.rotation.y=(i-3)*.19;pv.position.y=0;pv.add(m);m.castShadow=m.receiveShadow=true;fan.add(pv)}
+  // klenek vzpřímeně na stojánku
+  const stand=new THREE.Mesh(new RoundedBoxGeometry(.5,.05,.2,2,.015),painted);stand.position.set(-1.15,.025,.8);stand.castShadow=true;root.add(stand);
+  const k2=new THREE.Mesh(kg,steel);k2.scale.setScalar(.7);k2.rotation.set(0,Math.PI/2,0);k2.position.set(-1.15,.2,.8);k2.castShadow=true;root.add(k2);
+
+  // hořák
+  const tp=[[.0,.0],[.035,.0],[.045,.35],[.06,.4],[.06,.7],[.03,.72],[.03,.9],[0,.9]].map(a=>new THREE.Vector2(a[0],a[1]));
+  const torch=new THREE.Mesh(new THREE.LatheGeometry(tp,24),new THREE.MeshStandardMaterial({color:0x22304a,metalness:.7,roughness:.35}));
+  const tg=new THREE.Group();tg.add(torch);tg.position.set(.1,.52,-.49);tg.rotation.set(.25,0,.35);root.add(tg);
+  tg.traverse(o=>o.castShadow=true);
+  const weldP=new THREE.Vector3(.1,.51,-.49);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(.03,16,12),new THREE.MeshBasicMaterial({color:0xfff2c8}));tip.position.copy(weldP);root.add(tip);
+
+  // jiskry
+  const NS=140,pos=new Float32Array(NS*3),vel=new Float32Array(NS*3),life=new Float32Array(NS);
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const sp=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffa24d,size:.05,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  sp.frustumCulled=false;root.add(sp);
+  function respawn(i){life[i]=Math.random();pos.set([weldP.x,weldP.y,weldP.z],i*3);const a=Math.random()*6.28,s=.4+Math.random()*1.2;vel.set([Math.cos(a)*s,.8+Math.random()*1.6,Math.sin(a)*s],i*3)}
+  for(let i=0;i<NS;i++)respawn(i);
+
+  // otáčení / myš
+  let rotY=-.5,vRot=0,drag=false,lx=0,mx=0,my=0;
+  const orb=canvas.parentElement;
+  orb.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;orb.setPointerCapture(e.pointerId)});
+  orb.addEventListener('pointermove',e=>{if(drag){vRot=(e.clientX-lx)*.008;rotY+=vRot;lx=e.clientX}});
+  const up=()=>{drag=false};orb.addEventListener('pointerup',up);orb.addEventListener('pointercancel',up);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+  function resize(){const w=orb.clientWidth,h=orb.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(orb);resize();
+
+  const clock=new THREE.Clock();let prev=0;
+  function frame(){
+    const t=clock.getElapsedTime(),dt=Math.min(.05,t-prev);prev=t;
+    if(!reduce){ if(!drag)rotY+=.0022+vRot*.9; vRot*=.92; }
+    root.rotation.y=rotY;
+    camera.position.set(2.9+mx*.6,2.3-my*.4,4.6);camera.lookAt(0,.3,.3);
+    tg.rotation.z=.35+Math.sin(t*1.3)*.03;
+    if(!reduce){
+      for(let i=0;i<NS;i++){
+        life[i]-=dt*1.4;
+        if(life[i]<=0){respawn(i);life[i]=.4+Math.random()*.6}
+        vel[i*3+1]-=5.5*dt;
+        pos[i*3]+=vel[i*3]*dt;pos[i*3+1]+=vel[i*3+1]*dt;pos[i*3+2]+=vel[i*3+2]*dt;
+        if(pos[i*3+1]<.01){pos[i*3+1]=.01;vel[i*3+1]*=-.3;vel[i*3]*=.6;vel[i*3+2]*=.6}
+      }
+      sg.attributes.position.needsUpdate=true;
+    }
+    const fl=.6+.4*Math.sin(t*40)*Math.sin(t*23);
+    tip.scale.setScalar(.8+fl*.6);
+    weldLight.position.copy(root.localToWorld(new THREE.Vector3(weldP.x,weldP.y+.25,weldP.z)));
+    weldLight.intensity=3+fl*5;
+    renderer.render(scene,camera);
+  }
+  function loop(){frame();if(!reduce)requestAnimationFrame(loop)}
+  root.updateMatrixWorld(true);
+  loop();
+  wrap.classList.add('ready');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSP FOOD – výroba masných výrobků, Sazovice</title>
+<meta name="description" content="Výroba a prodej masných výrobků: uzeniny, salámy, škvarkové pomazánky, tlačenka, anglická slanina, párky. HSP FOOD, Sazovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%;display:block}
+a,button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.demo{font:500 13px/1.35 system-ui,Segoe UI,sans-serif;text-align:center;padding:8px 14px;background:var(--demo-bg,#111);color:var(--demo-fg,#fff);position:relative;z-index:60}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 22px;border-radius:99px;display:none;align-items:center;justify-content:center;gap:8px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:760px){.fab{display:inline-flex}}
+.scene{position:relative;overflow:hidden}
+.scene canvas{display:block;width:100%;height:100%}
+.scene .fb{display:none}
+.scene.nogl .fb{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scene.nogl canvas{display:none}
+.sr{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700;cursor:pointer;border:0}
+form label{display:block;font-size:.9rem;margin:0 0 4px}
+form input,form textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid currentColor;background:transparent;border-radius:var(--r-in,8px)}
+form textarea{min-height:110px;resize:vertical}
+.row{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--paper:#f6efe2;--ink:#1d1a17;--red:#a3281f;--mut:#6a6258;--focus:#a3281f;--demo-bg:#1d1a17;--demo-fg:#f6efe2;--fab-bg:#a3281f;--fab-fg:#fff;--r-in:0}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.1rem}
+.sans{font-family:'Bricolage Grotesque',sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mast{border-bottom:4px double var(--ink);padding:18px 0 14px;text-align:center}
+.mast .top{display:flex;justify-content:space-between;font:600 .78rem 'Bricolage Grotesque';letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;gap:10px}
+.mast .top a{color:var(--ink);text-decoration:none;font-weight:700;min-height:32px;display:inline-flex;align-items:center;white-space:nowrap}
+.mast h2.t{font:800 clamp(3rem,12vw,8rem)/.9 'Source Serif 4';letter-spacing:-.03em}
+.mast h2.t span{color:var(--red)}
+.mast p{font:italic 400 1.2rem 'Source Serif 4';color:var(--mut)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:0;border-bottom:1px solid var(--ink)}
+.hl{padding:36px 36px 36px 0;border-right:1px solid var(--ink)}
+.cat{font:700 .8rem 'Bricolage Grotesque';letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+h1{font:800 clamp(2.4rem,5vw,4.3rem)/1.02 'Source Serif 4';letter-spacing:-.02em;margin-bottom:18px}
+.dek{font:italic 400 1.45rem/1.4 'Source Serif 4';max-width:34ch;margin-bottom:26px}
+.btn{font-family:'Bricolage Grotesque';border-radius:0;font-weight:700;letter-spacing:.04em}
+.btn.p{background:var(--red);color:#fff}.btn.s{border:2px solid var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.fig{padding:20px 0 20px 28px}
+.fig .scene{height:440px;background:radial-gradient(ellipse at 50% 40%,#fff9ec,#e9dcc4);border:1px solid var(--ink)}
+.fig figcaption{font:italic .9rem 'Source Serif 4';color:var(--mut);padding-top:8px}
+.art{display:grid;grid-template-columns:2fr 1fr;gap:0;padding:44px 0;border-bottom:1px solid var(--ink)}
+.cols{column-count:2;column-gap:36px;column-rule:1px solid rgba(29,26,23,.3);padding-right:36px}
+.cols p{margin-bottom:14px;hyphens:auto}
+.cols p:first-child:first-letter{font:800 4.6rem/.8 'Source Serif 4';float:left;padding:6px 10px 0 0;color:var(--red)}
+.side{border-left:1px solid var(--ink);padding-left:28px}
+.side h3{font:700 .85rem 'Bricolage Grotesque';letter-spacing:.2em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.side ul{padding:0}.side li{list-style:none;padding:9px 0;border-bottom:1px dotted var(--mut);display:flex;justify-content:space-between;gap:10px}
+.side li i{color:var(--red);font-style:normal;font-family:'Bricolage Grotesque';font-weight:700}
+.pull{font:italic 600 clamp(1.5rem,3.2vw,2.3rem)/1.25 'Source Serif 4';text-align:center;padding:40px 10px;border-bottom:1px solid var(--ink)}
+.pull b{display:block;font:800 3rem/1 'Source Serif 4';color:var(--red)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:50px 0 110px}
+.contact h2{font:800 clamp(2rem,4.4vw,3rem)/1.05 'Source Serif 4';margin-bottom:14px}
+.ad{border:3px double var(--ink);padding:26px}
+.bigtel{display:block;font:800 clamp(1.9rem,5.8vw,3.2rem) 'Source Serif 4';color:var(--red);text-decoration:none;white-space:nowrap;margin-bottom:10px}
+.contact p{margin-bottom:6px;overflow-wrap:anywhere}.contact a{color:var(--ink)}
+form input,form textarea{border:1.5px solid var(--ink);background:#fffaf0}
+form .btn{width:100%}
+@media(max-width:860px){.hero,.art,.contact{grid-template-columns:1fr}.hl{border-right:0;padding-right:0}.fig{padding:0 0 24px}.fig .scene{height:380px}.cols{column-count:1;padding-right:0;column-rule:0}.side{border-left:0;padding:24px 0 0}.mast .top span:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: HSP FOOD, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<div class="mast"><div class="top"><span>Sazovice</span><span>Výroba masných výrobků</span><a href="tel:+420577121570">+420 577 121 570</a></div>
+ <h2 class="t">HSP <span>FOOD</span></h2><p>uzeniny, salámy a masné specialitky</p></div>
+<main>
+<div class="hero">
+ <div class="hl"><div class="cat">Z naší výroby</div>
+  <h1>Salámy, uzeniny a tlačenka z vlastní výroby</h1>
+  <p class="dek">Zabýváme se výrobou a prodejem masných výrobků. Zásobování provádíme vlastními chladírenskými vozidly.</p>
+  <div class="cta"><a class="btn p" href="tel:+420577121570">Zavolat +420 577 121 570</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div></div>
+ <figure class="fig"><div class="scene" id="sc" role="img" aria-label="Třírozměrný model salámu s nakrájenými plátky na dřevěném prkénku">
+  <svg class="fb" viewBox="0 0 300 300" aria-hidden="true"><rect x="40" y="200" width="220" height="24" rx="8" fill="#9a6a3a"/><rect x="60" y="130" width="170" height="70" rx="30" fill="#7a3a2a"/><circle cx="215" cy="165" r="36" fill="#b9473c"/></svg></div>
+  <figcaption>Obr. 1: Salám a jeho plátky – model.</figcaption></figure>
+</div>
+<div class="art">
+ <div class="cols"><p>Zabýváme se výrobou a prodejem masných výrobků. Dodáváme uzeniny, salámy, škvarkové pomazánky, tlačenku, anglickou slaninu či párky.</p><p>Zásobování provádíme vlastními chladírenskými vozidly.</p><p>Máte zájem o dodávky? Zavolejte nebo napište a domluvíme se.</p></div>
+ <aside class="side"><h3>Z nabídky</h3><ul><li>Uzeniny <i>·</i></li><li>Salámy <i>·</i></li><li>Škvarkové pomazánky <i>·</i></li><li>Tlačenka <i>·</i></li><li>Anglická slanina <i>·</i></li><li>Párky <i>·</i></li></ul></aside>
+</div>
+<div class="pull"><b>89 %</b>spokojenosti · 9 hodnocení na Firmy.cz</div>
+<section class="contact" id="kontakt">
+ <div class="ad"><h2>Poptávka a objednávky</h2><a class="bigtel" href="tel:+420577121570">+420 577 121 570</a><p><a href="mailto:hspfood@volny.cz">hspfood@volny.cz</a></p><p>Sazovice 220, 763 01 Sazovice</p><p><a href="https://mapy.cz/zakladni?q=Sazovice%20220%2C%20763%2001%20Sazovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+ <form id="f" novalidate><div class="row"><label for="j">Jméno</label><input id="j" name="jmeno" autocomplete="name"></div>
+  <div class="row"><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+  <div class="row"><label for="m">Zpráva</label><textarea id="m" name="zprava"></textarea></div>
+  <button class="btn p" type="submit">Odeslat zprávu</button></form>
+</section>
+</main>
+</div>
+<a class="fab" href="tel:+420577121570" aria-label="Zavolat">📞 Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const IS_SMALL=innerWidth<800;
+function stage(host,o={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){host.classList.add('nogl');return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,IS_SMALL?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=o.exposure||1;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const base=new THREE.Vector3(...(o.cam||[0,1.5,7]));
+ const look=new THREE.Vector3(...(o.look||[0,0.8,0]));
+ const camera=new THREE.PerspectiveCamera(o.fov||35,1,0.1,100);
+ const mouse={x:0,y:0,tx:0,ty:0};
+ addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5;},{passive:true});
+ const api={scene,camera,renderer,mouse,reduce,tick:null,base,look};
+ function resize(){const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const k=o.fit?Math.max(1,o.fit/camera.aspect):1;camera.position.set(base.x*k,base.y,base.z*k);camera.updateProjectionMatrix();api.k=k;draw(0);}
+ const clock=new THREE.Clock();let vis=true;
+ function draw(t){const p=o.parallax==null?.6:o.parallax;
+  camera.position.x=base.x*(api.k||1)+mouse.x*p;camera.position.y=base.y-mouse.y*p*.6;
+  camera.lookAt(look);api.tick&&api.tick(t,mouse);renderer.render(scene,camera);}
+ function loop(){requestAnimationFrame(loop);mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;if(vis)draw(clock.getElapsedTime());}
+ new ResizeObserver(resize).observe(host);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+ api.start=()=>{resize();if(reduce)draw(o.still||2);else loop();};
+ return api;
+}
+function keyLight(scene,{pos=[4,7,5],color=0xffffff,intensity=2.2,size=6}={}){
+ const l=new THREE.DirectionalLight(color,intensity);l.position.set(...pos);l.castShadow=true;
+ const m=IS_SMALL?1024:2048;l.shadow.mapSize.set(m,m);const c=l.shadow.camera;c.left=-size;c.right=size;c.top=size;c.bottom=-size;c.near=.5;c.far=30;
+ l.shadow.radius=6;l.shadow.bias=-.0004;l.shadow.normalBias=.02;scene.add(l);return l;}
+function floor(scene,y=0,opacity=.28,color=0x000000,size=40){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity,color}));
+ m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}
+function pbr(color,o={}){return new THREE.MeshPhysicalMaterial(Object.assign({color,roughness:.5,metalness:0},o));}
+function shadowAll(g){g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});return g;}
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+function mailForm(form,to,subj){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
+ const body=`Jméno: ${d.get('jmeno')||''}\nTelefon: ${d.get('tel')||''}\n\n${d.get('zprava')||''}`;
+ location.href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;});}
+
+mailForm(document.getElementById('f'),'hspfood@volny.cz','Poptávka z webu – HSP FOOD');
+const S=stage(document.getElementById('sc'),{cam:[0,4.6,12.2],look:[0,.9,0],fov:34,parallax:.6,exposure:1.05,fit:.9});
+if(S){const {scene}=S;
+ keyLight(scene,{pos:[3,8,5],color:0xfff0dc,intensity:2.3,size:5});floor(scene,0,.25,0x3a2410);
+ const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+ const face=canvasTex(512,512,(c,w,h)=>{c.fillStyle='#b4413a';c.fillRect(0,0,w,h);
+  for(let i=0;i<500;i++){const x=rnd()*w,y=rnd()*h,r=3+rnd()*9;c.fillStyle=`rgba(${240+rnd()*15|0},${225+rnd()*20|0},${205+rnd()*20|0},${.75+rnd()*.25})`;c.beginPath();c.ellipse(x,y,r,r*(.7+rnd()*.5),rnd()*3,0,7);c.fill();}
+  for(let i=0;i<60;i++){c.fillStyle='rgba(120,30,25,.5)';c.beginPath();c.arc(rnd()*w,rnd()*h,2+rnd()*6,0,7);c.fill();}
+  const g=c.createRadialGradient(w/2,h/2,h*.38,w/2,h/2,h*.5);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(70,35,25,.9)');c.fillStyle=g;c.fillRect(0,0,w,h);});
+ const skin=canvasTex(256,256,(c,w,h)=>{c.fillStyle='#8c4a36';c.fillRect(0,0,w,h);for(let i=0;i<2400;i++){c.fillStyle=`rgba(255,250,240,${rnd()*.35})`;c.fillRect(rnd()*w,rnd()*h,2,2);}for(let i=0;i<8;i++){c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,i*32,w,3);}});
+ skin.wrapS=skin.wrapT=THREE.RepeatWrapping;
+ const board=new THREE.Mesh(new RoundedBoxGeometry(6.4,.3,3.8,4,.12),pbr(0xa87444,{roughness:.7}));board.position.y=-.15;board.receiveShadow=true;scene.add(board);
+ const handle=new THREE.Mesh(new RoundedBoxGeometry(1.2,.3,.7,4,.12),pbr(0xa87444,{roughness:.7}));handle.position.set(3.7,-.15,0);scene.add(handle);
+ const hole=new THREE.Mesh(new THREE.TorusGeometry(.14,.05,8,24),pbr(0x6e4421));hole.rotation.x=Math.PI/2;hole.position.set(3.9,.02,0);scene.add(hole);
+ const grp=new THREE.Group();scene.add(grp);
+ const R=.75;
+ const sideM=pbr(0xffffff,{map:skin,roughness:.55,clearcoat:.25}),capM=pbr(0xffffff,{map:face,roughness:.5,clearcoat:.4});
+ const log=new THREE.Mesh(new THREE.CylinderGeometry(R,R,3.2,64,1),[sideM,capM,capM]);log.rotation.z=Math.PI/2;log.position.set(-1.7,R,-.5);log.castShadow=true;grp.add(log);
+ const tw=pbr(0xd9c08a,{roughness:.9});for(const x of[-2.8,-1.4,0]){const t=new THREE.Mesh(new THREE.TorusGeometry(R+.01,.03,8,48),tw);t.rotation.y=Math.PI/2;t.position.set(x-.05,R,-.5);grp.add(t);}
+ const sliceM=[pbr(0xc9615a,{roughness:.55}),capM,capM];
+ for(let i=0;i<6;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(R*.99,R*.99,.1,56),sliceM);
+  s.rotation.set(Math.PI/2-.08*i-.05,0,0);s.rotation.order='YXZ';s.rotation.y=-.15+i*.04;s.position.set(.55+i*.5,R,1.0-i*.08);s.rotation.z=0;grp.add(s);}
+ // dva parky
+ for(const z of[1.15,1.75]){const p=new THREE.Mesh(new THREE.CapsuleGeometry(.2,1.6,12,24),pbr(0xc15a3c,{roughness:.4,clearcoat:.5}));p.rotation.z=Math.PI/2;p.position.set(-1.6,.2,z);p.rotation.y=.1;grp.add(p);}
+ shadowAll(grp);
+ S.tick=(t)=>{grp.rotation.y=-.35+Math.sin(t*.45)*.45+S.mouse.x*.5;};
+ S.start();}
+</script>
+</body>
+</html>

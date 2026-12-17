@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPRONEX, s.r.o. – stavební firma, Valašské Meziříčí</title>
+<meta name="description" content="Provádění staveb, jejich změn a odstraňování. Valašské Meziříčí, Poličná.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#fbfaf6;--wood:#d8c09c;--sage:#8fa58f;--sage2:#dfe8de;--ink:#222a24;--focus:#4f7a5a;--strip-bg:#222a24;--strip-fg:#fbfaf6;--fab-bg:#4f7a5a;--fab-fg:#fff}
+body{font-family:'Albert Sans',system-ui,sans-serif;font-size:19px;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Gloock',Georgia,serif;font-weight:400;line-height:1.08}
+.page{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;background:linear-gradient(160deg,#eef3ec,#e6dcc8)}
+.side .stage{position:absolute;inset:0}
+.side .cap{position:absolute;left:20px;bottom:18px;z-index:3;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5d6a5f}
+.col{padding:0 clamp(18px,4vw,60px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0}
+.brand{font-family:'Gloock';font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:26px;background:var(--sage);display:block;border-radius:2px;box-shadow:8px 6px 0 var(--wood)}
+.tel{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;border-radius:99px;white-space:nowrap}
+.hero{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center;padding:30px 0 60px}
+.hero h1{font-size:clamp(40px,5vw,78px);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:#4f7a5a}
+.hero p{font-size:21px;max-width:500px;margin-bottom:26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:#4f7a5a;color:#fff;border-radius:99px;font-size:18px}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ch{min-height:78vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #d9d3c3;padding:40px 0}
+.ch b{font-family:'Gloock';font-size:clamp(70px,8vw,120px);line-height:.9;color:var(--wood)}
+.ch h2{font-size:clamp(32px,3.8vw,52px);margin:8px 0 12px}
+.ch p{max-width:460px;font-size:20px}
+.contact{border-top:1px solid #d9d3c3;padding:60px 0 40px}
+.contact h2{font-size:clamp(32px,3.8vw,52px)}
+.bigtel{display:block;font-family:'Gloock';font-size:clamp(30px,4.4vw,64px);line-height:1;text-decoration:none;white-space:nowrap;margin:18px 0 22px;color:#2f5a3a}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:22px}.facts b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6c7a6e}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;background:var(--sage2);padding:26px;border-radius:22px;margin-top:10px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{border:2px solid #b9c8b8;border-radius:12px;padding:10px 14px;background:#fff;font-size:18px}
+footer{padding:20px 0 30px;font-size:15px;color:#5d6a5f}
+@media(max-width:860px){.page{display:flex;flex-direction:column}.side{position:relative;height:360px}.hero{min-height:0}.ch{min-height:0;padding:34px 0}.side{order:-1}.nav{position:relative}}
+@media(max-width:480px){.brand{font-size:19px}.tel{padding:0 14px;font-size:16px}.bigtel{font-size:8.4vw}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: SPRONEX, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="page"><div class="col">
+<div class="nav" id="top"><a class="brand" href="#top"><i></i>SPRONEX</a><a class="tel" href="tel:+420571424241">+420 571 424 241</a></div>
+<header class="hero" data-s="1"><h1>Stavíme. <em>Upravujeme.</em> Bouráme.</h1><p>Zajišťujeme provádění staveb, jejich změn a odstraňování.</p><div class="btns"><a class="btn" href="tel:+420571424241">Zavolat</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div></header>
+<main>
+<section class="ch" data-s="1"><b>01</b><h2>Provádění staveb</h2><p>Od základů po střechu. Stavba, na které záleží, začíná dobrým základem.</p></section>
+<section class="ch" data-s="2"><b>02</b><h2>Změny staveb</h2><p>Úpravy stávajících staveb, aby dům i firma vyhovovaly dalším letům.</p></section>
+<section class="ch" data-s="3"><b>03</b><h2>Odstraňování staveb</h2><p>Když budova dosloužila, odstraníme ji a uvolníme místo pro novou.</p></section>
+<section class="contact" id="kontakt" data-s="1"><h2>Napište nebo zavolejte.</h2><a class="bigtel" href="tel:+420571424241">+420 571 424 241</a><ul class="facts"><li><b>E-mail</b><a href="mailto:spronex@email.cz">spronex@email.cz</a></li><li><b>Adresa</b>Valašské Meziříčí, Poličná 61, 757 01</li></ul><p><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Poli%C4%8Dn%C3%A1%2061%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD">Otevřít na Mapy.cz</a></p><form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></section></main>
+<footer>SPRONEX, s.r.o. · Valašské Meziříčí, Poličná 61, 757 01</footer></div>
+<aside class="side"><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 300 300"><rect x="70" y="150" width="160" height="90" fill="#f4f1ea" stroke="#999"/><path d="M60 150L150 80l90 70z" fill="#5f6f63"/><rect x="135" y="190" width="30" height="50" fill="#c89a64"/></svg></div><canvas id="c" aria-hidden="true"></canvas></div><div class="cap">3D: stavba, změna, odstranění</div></aside></div>
+<a class="fab" href="tel:+420571424241" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:spronex@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[5.2,3.6,10];CFG.camN=[5,3.6,11];CFG.look=[.6,1,0];CFG.fov=34;CFG.fovN=40;CFG.rot=-.15;CFG.sway=.3;CFG.nAsp=.9;CFG.tilt=.4;
+renderer.toneMappingExposure=1;sun.position.set(-4,8,7);
+const wallM=M(0xf4f1ea,{roughness:.85,clearcoat:0}),roofM=M(0x5f6f63,{roughness:.6,clearcoat:.2}),concM=M(0xbdbdb5,{roughness:.95,clearcoat:0}),woodM=M(0xc89a64,{roughness:.55,clearcoat:.2}),glassM=M(0x7da2b5,{roughness:.08,clearcoat:1,metalness:.2});
+const gnd=sh(new THREE.Mesh(new THREE.CylinderGeometry(6.4,6.5,.3,72),M(0xa9c0a0,{roughness:1,clearcoat:0})));gnd.position.y=-.2;world.add(gnd);
+const HW=3,HH=1.7,HD=2.2;
+const house=new THREE.Group();world.add(house);
+const fnd=rbox(HW+.3,.22,HD+.3,.05,concM,.03);fnd.position.y=.11;house.add(fnd);
+const wallsG=new THREE.Group();house.add(wallsG);wallsG.position.y=.22;
+const walls=rbox(HW,HH,HD,.04,wallM,.03);walls.position.y=HH/2;wallsG.add(walls);
+const wins=new THREE.Group();wallsG.add(wins);
+for(const x of[-.75,.8]){const f=rbox(.7,.7,.1,.03,M(0xffffff),.015);f.position.set(x,1.0,HD/2+.02);wins.add(f);const g=rbox(.56,.56,.11,.02,glassM,.01);g.position.set(x,1.0,HD/2+.04);wins.add(g)}
+const door=rbox(.62,1.2,.1,.03,woodM,.015);door.position.set(-.0,.6,HD/2+.02);wins.add(door);
+const roofG=new THREE.Group();house.add(roofG);
+const rs=new THREE.Shape();rs.moveTo(-HW/2-.25,0);rs.lineTo(HW/2+.25,0);rs.lineTo(0,1.05);rs.closePath();
+const roof=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(rs,{depth:HD+.4,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:2}),roofM));roof.position.z=-(HD+.4)/2;roofG.add(roof);
+roofG.position.y=.22+HH;
+const ch=cyl(.16,.16,.7,M(0x8c8a84,{roughness:.9,clearcoat:0}),16);ch.position.set(.8,.8,-.3);roofG.add(ch);
+// annex
+const ax=new THREE.Group();ax.position.set(HW/2+.8,.22,.2);house.add(ax);
+const ab=rbox(1.6,1.15,1.6,.04,wallM,.03);ab.position.y=.575;ax.add(ab);
+const ar=rbox(1.9,.14,1.9,.04,roofM,.03);ar.position.y=1.2;ax.add(ar);
+const aw=rbox(.6,.6,.1,.03,glassM,.015);aw.position.set(0,.65,.83);ax.add(aw);
+const rub=new THREE.Group();world.add(rub);
+for(let i=0;i<16;i++){const r=rbox(.3+((i*7)%5)*.1,.2+((i*3)%4)*.08,.3+((i*5)%4)*.1,.03,i%3?concM:wallM,.015);r.position.set(-1.8+((i*37)%19)/19*4.2,.12+((i*11)%3)*.12,-.8+((i*13)%11)/11*2.2);r.rotation.set(.3*i%1,i,.2);rub.add(r)}
+const E=x=>x*x*(3-2*x),cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
+let cur=0,tgt=1;
+const desk=matchMedia('(min-width:861px)');
+const els=document.querySelectorAll('[data-s]');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tgt=+e.target.dataset.s}),{rootMargin:'-45% 0px -45% 0px'});els.forEach(e=>io.observe(e));
+function apply(u){
+ const b=cl(u,0,1),a=cl(u,1,2),d=cl(u,2,3);
+ const f1=E(cl(b,0,.2)),w1=E(cl(b,.2,.7)),r1=E(cl(b,.7,1));
+ fnd.visible=u>0.01;fnd.scale.set(1,Math.max(.001,f1*(1-d*.6)),1);fnd.position.y=.11*Math.max(.001,f1*(1-d*.6));
+ const wy=Math.max(.001,w1*(1-E(d)));wallsG.scale.set(1+d*.05,wy,1);wallsG.visible=w1>.01&&d<.999;wins.visible=w1>.95&&d<.2;
+ roofG.visible=r1>.01&&d<.9;roofG.position.y=.22+HH*wy+(1-r1)*3-E(d)*.5;roofG.rotation.z=E(d)*.5;roofG.rotation.x=E(d)*.2;roofG.scale.setScalar(Math.max(.001,1-E(d)*.6));
+ const ae=E(a);ax.visible=ae>.01&&d<.999;ax.scale.set(Math.max(.001,ae),Math.max(.001,ae*(1-E(d))),Math.max(.001,ae));
+ rub.visible=d>.15;rub.children.forEach((r,i)=>r.scale.setScalar(Math.max(.001,E(cl(d,.1+i*.02,.8))))) }
+pose=function(t){
+ if(reduce){cur=1}
+ else if(desk.matches){const dd=tgt-cur;cur+=Math.sign(dd)*Math.min(Math.abs(dd),Math.max(.004,Math.abs(dd)*.03))}
+ else{const T=t%14;cur=T<3?T/3:T<5?1:T<7?1+(T-5)/2:T<9?2:T<11?2+(T-9)/2:T<12?3:T<13?3-(T-12)*2:T-13<1?0:0}
+ apply(cur);rig.rotation.y=-.15;world.position.y=0}
+cur=0;
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

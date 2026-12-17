@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stavební práce Tomáš Kovařík – zedník, Zlín-Kudlov</title>
+<meta name="description" content="Zednické práce, rekonstrukce bytových jader a rodinných domů, obklady a zámkové dlažby. Zlín, Kudlov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--cream:#f7ecd8;--terra:#c4623a;--olive:#6b7140;--azur:#2f6f8f;--ink:#3a2417;--focus:#2f6f8f;--strip-bg:#3a2417;--strip-fg:#f7ecd8;--fab-bg:#c4623a;--fab-fg:#fff}
+body{font-family:'Mulish',system-ui,sans-serif;font-size:19px;color:var(--ink);background:var(--cream)}
+h1,h2,h3{font-family:'Rozha One',Georgia,serif;font-weight:400;line-height:1.08}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;min-height:min(88vh,800px);background:var(--terra);color:var(--cream)}
+.hl{padding:18px clamp(18px,4vw,60px) clamp(30px,6vh,70px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:'Rozha One';font-size:22px;text-decoration:none}
+.tel{background:var(--cream);color:var(--terra);font-weight:800;text-decoration:none;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;border-radius:99px;white-space:nowrap}
+.hl h1{font-size:clamp(40px,5.2vw,78px)}
+.hl p{font-size:21px;margin:18px 0 26px;max-width:480px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--cream);color:var(--terra);border-radius:99px;font-size:19px}
+.btn.o{background:transparent;color:var(--cream);border-color:var(--cream)}
+.rate{margin-top:22px;font-weight:800;font-size:15px;letter-spacing:.04em;opacity:.95}
+.hr{position:relative;background:var(--cream);display:grid;place-items:center;padding:28px}
+.hr .arch{position:relative;width:100%;height:min(100%,640px);min-height:440px;border-radius:999px 999px 14px 14px;overflow:hidden;background:linear-gradient(#f9e9cc,#efd2a4);box-shadow:0 0 0 10px var(--cream),0 0 0 14px var(--olive)}
+.hr .stage{position:absolute;inset:0}
+.tilestrip{height:34px;background:repeating-linear-gradient(90deg,var(--terra) 0 34px,var(--cream) 34px 68px,var(--olive) 68px 102px,var(--azur) 102px 136px)}
+section{padding:clamp(54px,7vw,100px) clamp(18px,5vw,64px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(32px,4.6vw,58px);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.tl{position:relative;padding:34px 28px 30px;border-radius:18px;color:var(--cream);min-height:250px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.tl::before{content:"";position:absolute;inset:0;opacity:.25;background:radial-gradient(circle at 50% 50%,transparent 0 22%,#fff 22% 26%,transparent 26% 48%,#fff 48% 52%,transparent 52%) 0 0/70px 70px}
+.tl h3,.tl p{position:relative}
+.tl h3{font-size:30px;margin-bottom:8px}
+.tl:nth-child(1){background:var(--terra)}.tl:nth-child(2){background:var(--olive)}.tl:nth-child(3){background:var(--azur)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.split img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:999px 999px 18px 18px;box-shadow:0 0 0 8px var(--cream),0 0 0 11px var(--terra)}
+.contact{background:var(--ink);color:var(--cream)}
+.cg{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;max-width:1180px;margin:0 auto}.cg>*{min-width:0}
+.bigtel{display:block;font-family:'Rozha One';font-size:clamp(34px,7.4vw,92px);line-height:1;color:#f0a37e;text-decoration:none;white-space:nowrap;margin:20px 0 24px}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:22px}.facts b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cdb98a}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;align-content:start;background:var(--cream);color:var(--ink);padding:28px;border-radius:18px}
+label{display:grid;gap:6px;font-weight:800;font-size:15px}
+input,textarea{border:2px solid #d9c7a4;border-radius:10px;padding:10px 14px;background:#fffaf0;font-size:18px;color:var(--ink)}
+.contact .btn.o{color:var(--cream);border-color:var(--cream)}
+.contact .btn{background:var(--terra);color:#fff}
+.contact .btn.o{background:transparent}
+.contact :focus-visible{outline-color:#f0a37e}
+footer{background:#2a190f;color:#cdb98a;padding:18px clamp(18px,5vw,64px);font-size:15px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hr{order:-1;padding:18px}.hr .arch{min-height:380px}.tiles,.split,.cg{grid-template-columns:1fr}.hl{padding-top:22px}}
+@media(max-width:480px){.brand{font-size:18px}.tel{padding:0 14px;font-size:16px}.bigtel{font-size:8.4vw}.nav{flex-wrap:wrap}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Tomáš Kovařík – návrh k nezávaznému posouzení</div>
+<div class="hero" id="top"><div class="hl"><div class="nav"><a class="brand" href="#top">Tomáš Kovařík</a><a class="tel" href="tel:+420777021134">+420 777 021 134</a></div>
+<div><h1>Koupelna, kterou rádi <em style="font-style:normal;color:#ffe3b8">ukážete.</em></h1><p>Zednické práce, rekonstrukce bytových jader i rodinných domů, obklady a zámková dlažba.</p><div class="btns"><a class="btn" href="tel:+420777021134">Zavolat</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div><div class="rate">★ 100 % spokojenosti · 2 hodnocení na Firmy.cz</div></div></div>
+<div class="hr"><div class="arch"><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 300 300"><g><rect x="50" y="60" width="50" height="50" fill="#c4623a"/><rect x="100" y="60" width="50" height="50" fill="#f3e6cc"/><rect x="150" y="60" width="50" height="50" fill="#6b7140"/><rect x="200" y="60" width="50" height="50" fill="#2f6f8f"/><rect x="50" y="110" width="50" height="50" fill="#f3e6cc"/><rect x="100" y="110" width="50" height="50" fill="#c4623a"/><rect x="150" y="110" width="50" height="50" fill="#2f6f8f"/><rect x="200" y="110" width="50" height="50" fill="#6b7140"/></g></svg></div><canvas id="c" aria-hidden="true"></canvas></div></div></div></div>
+<div class="tilestrip" aria-hidden="true"></div>
+<main><section><div class="wrap"><h2>Co děláme</h2>
+<div class="tiles"><div class="tl"><h3>Zednické práce</h3><p>Zdění, opravy a stavební práce na bytech i domech.</p></div><div class="tl"><h3>Rekonstrukce</h3><p>Bytová jádra a rodinné domy, od bourání po finální obklad.</p></div><div class="tl"><h3>Obklady a dlažby</h3><p>Obklady i pokládka zámkových dlažeb.</p></div></div></div></section>
+<section style="background:#f0dfbf"><div class="wrap split"><div><h2>Ze Zlína-Kudlova</h2><p>Stavební práce Tomáš Kovařík sídlí na Vrchovici v Kudlově. Slovo „stavební“ platí doslova: zdivo, obklady i dlažby.</p></div><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavCseKFZ9xiEW/3331.jpeg?fl=res,1200,,3" alt="Gabionová zeď a zámková dlažba před domem" loading="lazy"></div></section>
+<section class="contact" id="kontakt"><div class="cg"><div><h2>Zavolejte, probereme to.</h2><a class="bigtel" href="tel:+420777021134">+420 777 021 134</a><ul class="facts"><li><b>E-mail</b><a href="mailto:tomaskovca@seznam.cz">tomaskovca@seznam.cz</a></li><li><b>Adresa</b>Na Vrchovici 143, 760 01 Zlín, Kudlov</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Na%20Vrchovici%20143%2C%20760%2001%20Zl%C3%ADn%2C%20Kudlov">Otevřít na Mapy.cz</a></div><form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></div></section></main>
+<footer>Stavební práce Tomáš Kovařík · Na Vrchovici 143, 760 01 Zlín, Kudlov</footer>
+<a class="fab" href="tel:+420777021134" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:tomaskovca@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[0,.6,12];CFG.camN=[0,.5,12.5];CFG.look=[0,.1,0];CFG.fov=34;CFG.fovN=40;CFG.rot=0;CFG.sway=.16;CFG.nAsp=.85;CFG.tilt=.4;
+renderer.toneMappingExposure=.95;sun.position.set(-3,6,9);
+const cols=[0xc4623a,0xf3e6cc,0x6b7140,0x2f6f8f];
+const COLS=6,ROWS=5,TS=.92;
+const wall=rbox(COLS*TS+.3,ROWS*TS+.3,.25,.1,M(0xd8c7a6,{roughness:1,clearcoat:0}),.05);wall.position.set(0,.6,-.2);world.add(wall);
+const tg=rbox(TS-.05,TS-.05,.12,.05,M(0xffffff),.025).geometry;
+const tiles=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=((c%2)+(r%2)*2+((c>>1)+(r>>1))%2)%4;const m=sh(new THREE.Mesh(tg,M(cols[[0,1,2,3][(c+r*2)%4===0?0:((c%2)^(r%2))?1:((c>>1)+(r>>1))%2?2:3]],{roughness:.15,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.9})));
+ m.userData={x:-COLS*TS/2+TS*(c+.5),y:.6-ROWS*TS/2+TS*(r+.5),d:((c*7+r*13)%COLS*ROWS)};world.add(m);tiles.push(m)}
+// pavers
+const pm=M(0x8c8f93,{roughness:.8,clearcoat:.05});
+for(let i=0;i<6;i++){const p=rbox(.95,.26,.5,.05,pm,.02);p.position.set(3.6+(i%2)*.04,-1.6+.14+Math.floor(i/2)*.27,2.2);p.rotation.y=-.3+(i%3)*.05;world.add(p)}
+const fl=sh(new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.ShadowMaterial({opacity:.2})));fl.rotation.x=-Math.PI/2;fl.position.y=-1.9;world.add(fl);
+const N=tiles.length,LIFE=15,ORD=tiles.map((_,i)=>(i*11)%N);
+pose=function(t){const T=(t+9)%LIFE;
+ tiles.forEach((m,i)=>{const s=ORD[i]/N*8;const u=Math.max(0,Math.min(1,(T-s)/.9));const e=1-Math.pow(1-u,3);
+  const out=T>12.2?Math.min(1,(T-12.2)/1.6):0;
+  m.visible=u>0&&out<1;const k=1-out;
+  m.position.set(m.userData.x,m.userData.y+out*out*-3,.12+(1-e)*5+out*2);m.rotation.set((1-e)*1.5,(1-e)*(i%2?1:-1)*1.2,0);m.scale.setScalar(Math.max(.001,k))});
+ world.position.y=Math.sin(t*.6)*.03}
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

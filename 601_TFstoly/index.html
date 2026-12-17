@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFstoly – zakázkové stoly a kovové konstrukce, Pravčice</title>
+<meta name="description" content="TFstoly z Pravčic: zakázková výroba pracovních, kancelářských a konferenčních stolů, vjezdových bran, přístřešků a kovových konstrukcí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#121110;--bg2:#1b1917;--ink:#efe8da;--mute:#a79f90;--brass:#c9a24a;--brass2:#8d6f2b;--focus:#e5c675;--strip-bg:#c9a24a;--strip-fg:#1a1408;--fab-bg:#c9a24a;--fab-fg:#1a1408}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+h1,h2,h3,.bd{font-family:'Bodoni Moda',serif;font-weight:400;letter-spacing:-.01em}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px clamp(16px,4vw,60px);border-bottom:1px solid #3a342b}
+.logo{font-family:'Bodoni Moda';font-size:28px;letter-spacing:.06em;text-decoration:none;color:var(--brass)}
+.tel{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:1px solid var(--brass);color:var(--brass);text-decoration:none;letter-spacing:.06em;white-space:nowrap;font-weight:500}
+.tel:hover{background:var(--brass);color:#1a1408}
+.hero{display:grid;grid-template-columns:1fr minmax(380px,640px);gap:clamp(20px,4vw,70px);align-items:center;max-width:1500px;margin:0 auto;padding:clamp(30px,5vw,70px) clamp(16px,4vw,60px)}
+.eyebrow{color:var(--brass);letter-spacing:.3em;text-transform:uppercase;font-size:13px;margin-bottom:22px;display:flex;align-items:center;gap:16px}
+.eyebrow:before{content:"";width:50px;height:1px;background:var(--brass)}
+.hero h1{font-size:clamp(40px,5.6vw,88px);line-height:1}
+.hero h1 em{color:var(--brass);font-style:italic}
+.lead{color:#cfc7b8;max-width:520px;margin:26px 0 32px;font-size:19px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--brass);color:#1a1408;letter-spacing:.06em;border-radius:0}
+.btn:hover{background:#e5c675}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #6d6556}
+.btn.o:hover{border-color:var(--brass);color:var(--brass)}
+.ring{position:relative;aspect-ratio:1;border-radius:50%;padding:14px;border:1px solid var(--brass2);justify-self:center;width:100%}
+.ring:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid #3a342b}
+.disc{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a342b,#14120f 70%);box-shadow:inset 0 0 0 1px #4b4333}
+.disc .stage{position:absolute;inset:0}
+.cap3{position:absolute;left:0;right:0;bottom:2%;text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#8f8676;z-index:3}
+section{padding:clamp(56px,8vw,120px) clamp(16px,4vw,60px)}
+.wrap{max-width:1300px;margin:0 auto}
+.sh{text-align:center;margin-bottom:56px}.sh h2{font-size:clamp(34px,4.8vw,66px);line-height:1.05}
+.sh .eyebrow{justify-content:center}.sh .eyebrow:before{display:none}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #3a342b;border-bottom:1px solid #3a342b}
+.tri div{padding:44px 34px;border-left:1px solid #3a342b}.tri div:first-child{border-left:0}
+.tri .r{font-family:'Bodoni Moda';font-style:italic;color:var(--brass);font-size:38px;margin-bottom:14px;display:block}
+.tri h3{font-size:30px;margin-bottom:10px}.tri p{color:#bfb7a8}
+.gal{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.frame{padding:14px;border:1px solid var(--brass2);position:relative}
+.frame img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal h2{font-size:clamp(32px,4vw,56px);line-height:1.05;margin-bottom:18px}
+.gal p{color:#cfc7b8;max-width:480px}
+.contact{background:var(--bg2);border-top:1px solid var(--brass2)}
+.cg{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px)}.cg>*{min-width:0}
+.contact h2{font-size:clamp(34px,4.6vw,64px);line-height:1}
+.bigtel{display:block;font-family:'Bodoni Moda';font-size:clamp(34px,6vw,86px);color:var(--brass);text-decoration:none;margin:22px 0 28px;line-height:1;white-space:nowrap}
+.facts{list-style:none;display:grid;gap:16px;margin-bottom:26px}.facts b{display:block;font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;align-content:start}.form h3{font-size:30px}
+label{display:grid;gap:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+input,textarea{padding:12px 0;border:0;border-bottom:1px solid #6d6556;background:transparent;color:var(--ink);font-size:18px;letter-spacing:0;text-transform:none}
+input:focus,textarea:focus{outline:none;border-color:var(--brass)}
+footer{padding:22px clamp(16px,4vw,60px);font-size:14px;color:var(--mute);border-top:1px solid #3a342b}
+@media(max-width:900px){.hero,.cg,.gal{grid-template-columns:1fr}.ring{max-width:560px;margin:0 auto}.tri{grid-template-columns:1fr}.tri div{border-left:0;border-top:1px solid #3a342b;padding:30px 4px}.tri div:first-child{border-top:0}}
+@media(max-width:480px){.logo{font-size:22px}.tel{padding:0 14px;font-size:15px}.bigtel{font-size:8.6vw}.ring{padding:8px}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: TFstoly – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#top" aria-label="TFstoly">TFstoly</a><a class="tel" href="tel:+420724001801">+420 724 001 801</a></header>
+<main id="top">
+<div class="hero">
+ <div><div class="eyebrow">Pravčice</div><h1>Stoly na míru, <em>kov a dřevo.</em></h1>
+ <p class="lead">Zakázková výroba pracovních, kancelářských a konferenčních stolů. K tomu vjezdové brány, přístřešky a další kovové konstrukce.</p>
+ <div class="btns"><a class="btn" href="tel:+420724001801">Zavolat</a><a class="btn o" href="#kontakt">Napsat poptávku</a></div></div>
+ <div class="ring"><div class="disc"><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 400 300"><rect x="70" y="120" width="260" height="14" rx="4" fill="#b4793c"/><rect x="85" y="134" width="10" height="100" fill="#222"/><rect x="305" y="134" width="10" height="100" fill="#222"/></svg></div><canvas id="c" aria-hidden="true"></canvas></div><div class="cap3">3D stůl · pohněte myší</div></div></div>
+</div>
+<section><div class="wrap">
+ <div class="sh"><div class="eyebrow">Co vyrábíme</div><h2>Tři věci, které umíme</h2></div>
+ <div class="tri">
+  <div><span class="r">I.</span><h3>Stoly na zakázku</h3><p>Pracovní, kancelářské, konferenční a další stoly podle vašich potřeb.</p></div>
+  <div><span class="r">II.</span><h3>Vjezdové brány</h3><p>Výroba vjezdových bran z kovu.</p></div>
+  <div><span class="r">III.</span><h3>Přístřešky a konstrukce</h3><p>Přístřešky a další kovové konstrukce.</p></div>
+ </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap gal">
+ <div class="frame"><img src="https://d48-a.sdn.cz/d_48/c_img_QN_4/Fi8oPS.jpeg?fl=res,1200,,3" alt="Lavice a dva stolky s dřevěnou deskou na černé ocelové konstrukci" loading="lazy"></div>
+ <div><div class="eyebrow">Ukázka z dílny</div><h2>Dřevo a ocel, které drží pohromadě.</h2><p>Takto vypadá spojení dřevěných desek a kovových rámů v praxi. Stejně rádi uděláme stůl do kanceláře nebo do zasedačky.</p></div>
+</div></section>
+<section class="contact" id="kontakt"><div class="wrap cg">
+ <div><div class="eyebrow">Kontakt</div><h2>Ozvěte se nám</h2><a class="bigtel" href="tel:+420724001801">+420 724 001 801</a><ul class="facts"><li><b>E-mail</b><a href="mailto:tfstoly@tfstoly.cz">tfstoly@tfstoly.cz</a></li><li><b>Adresa</b>Pravčice 267, 768 24</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Prav%C4%8Dice%20267%2C%20768%2024">Otevřít na Mapy.cz</a></div>
+ <form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form>
+</div></section>
+</main>
+<footer>TFstoly · Pravčice 267, 768 24 · <a href="tel:+420724001801">+420 724 001 801</a></footer>
+<a class="fab" href="tel:+420724001801" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:tfstoly@tfstoly.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[0,6.8,14.5];CFG.camN=[0,6.8,14.5];CFG.look=[0,1.3,-.8];CFG.fov=36;CFG.fovN=36;CFG.rot=0;CFG.sway=.35;CFG.tilt=.6;
+sun.position.set(-4,9,5);sun.intensity=2.4;
+const steel=M(0x17181a,{roughness:.42,metalness:.85,clearcoat:.5}),brass=M(0xc9a24a,{metalness:.95,roughness:.28});
+// wood texture
+const wt=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle='#b4793c';g.fillRect(0,0,1024,256);
+ for(let i=0;i<260;i++){g.strokeStyle='rgba('+(70+Math.random()*50|0)+',40,10,'+(.05+Math.random()*.16)+')';g.lineWidth=.6+Math.random()*2.4;g.beginPath();const y=Math.random()*256;g.moveTo(0,y);
+  for(let x=0;x<=1024;x+=64)g.lineTo(x,y+Math.sin(x*.01+i)*6+Math.random()*2);g.stroke()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t})();
+const oak=M(0xffffff,{map:wt,roughness:.5,clearcoat:.35});
+// turntable
+const tt=cyl(4.2,4.4,.3,M(0x24211d,{roughness:.6,metalness:.4}),72);tt.position.y=-.15;world.add(tt);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(4.3,.04,10,96),brass);rim.rotation.x=Math.PI/2;rim.position.y=.02;world.add(rim);
+const tab=new THREE.Group();world.add(tab);
+const top=rbox(4.2,.2,1.9,.08,oak,.06);top.position.y=2.0;tab.add(top);
+const frame=new THREE.Group();tab.add(frame);
+for(const x of[-1,1])for(const z of[-1,1]){const l=rbox(.16,1.9,.16,.03,steel,.02);l.position.set(x*1.75,.95,z*.72);frame.add(l)}
+for(const x of[-1,1]){const r=rbox(.12,.12,1.6,.02,steel,.015);r.position.set(x*1.75,1.78,0);frame.add(r);const r2=rbox(.1,.1,1.6,.02,steel,.015);r2.position.set(x*1.75,.35,0);frame.add(r2)}
+for(const z of[-1,1]){const r=rbox(3.6,.1,.1,.02,steel,.015);r.position.set(0,1.78,z*.72);frame.add(r)}
+const rail=rbox(3.6,.1,.1,.02,steel,.015);rail.position.set(0,.45,0);frame.add(rail);
+// mug + laptop accent
+const lap=rbox(1.0,.05,.7,.02,M(0xcfd2d6,{metalness:.8,roughness:.3}),.015);lap.position.set(-.8,2.15,.1);lap.rotation.y=.3;tab.add(lap);
+const scr=rbox(1.0,.7,.04,.02,M(0xcfd2d6,{metalness:.8,roughness:.3}),.015);scr.position.set(-.97,2.5,-.2);scr.rotation.set(-.2,.3,0);tab.add(scr);
+const mug=lathe([[0,0],[.18,0],[.2,.02],[.2,.36],[.18,.36],[.18,.04],[0,.04]],M(0xf2efe8,{roughness:.3,clearcoat:1}),24);mug.position.set(1.1,2.1,.2);tab.add(mug);
+// gate behind
+const gate=new THREE.Group();gate.position.set(-4.6,0,-3.4);gate.rotation.y=.9;gate.scale.setScalar(.85);world.add(gate);
+for(const x of[-2.4,2.4]){const p=rbox(.22,3.2,.22,.04,steel,.02);p.position.set(x,1.6,0);gate.add(p)}
+for(const y of[.5,2.6]){const r=rbox(4.8,.14,.12,.03,steel,.02);r.position.set(0,y,0);gate.add(r)}
+for(let i=0;i<13;i++){const b=rbox(.06,2.1,.06,.02,steel,.01);b.position.set(-2.1+i*.35,1.55,0);gate.add(b);const tip=ball(.06,brass,12);tip.position.set(-2.1+i*.35,2.65,0);gate.add(tip)}
+pose=function(t){const c=(t*.22)%1;
+ const k=Math.min(1,c/.35),e=1-Math.pow(1-k,3);
+ frame.position.y=(1-e)*-.0;top.position.y=2.0+(c<.35?(1-e)*2.2:0);top.rotation.z=0;
+ lap.visible=scr.visible=mug.visible=c>.3;
+ tab.rotation.y=t*.28;
+};
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

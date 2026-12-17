@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Řeznictví Pavel Prášilík – Boršice</title>
+<meta name="description" content="Řeznictví Pavel Prášilík v Boršicích. Zavolejte na +420 604 868 151.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#141211;--bg2:#1d1a18;--brass:#c9a24d;--brass2:#e6c982;--cream:#efe6d6;--mute:#a79c8a;--wine:#7a1f2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Jost',system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--cream);background:var(--bg);overflow-x:hidden;font-weight:300}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px;border-radius:4px}
+.bar{background:var(--brass);color:#1a1408;text-align:center;font-size:14px;font-weight:500;padding:6px 12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px clamp(16px,5vw,72px)}
+.mark{font-family:'Bodoni Moda',serif;font-size:20px;letter-spacing:.04em;text-decoration:none;color:var(--brass2)}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--brass);color:var(--brass2);text-decoration:none;border-radius:999px;font-weight:500;white-space:nowrap}
+.hero{text-align:center;padding:30px 16px 0}
+.over{color:var(--brass);letter-spacing:.3em;text-transform:uppercase;font-size:13px;font-weight:500;margin:0 0 14px}
+h1{font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(38px,6.4vw,88px);line-height:1.04;margin:0 auto;max-width:12em;background:linear-gradient(#f6e6bd,#c9a24d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stage{position:relative;width:min(1100px,100%);height:min(62vh,560px);margin:10px auto 0}
+.stage canvas{display:block;width:100%;height:100%}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,var(--bg) 78%)}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.stage.fail .fb{display:flex}
+.intro{max-width:34em;margin:0 auto;padding:6px 16px 8px}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;border:1px solid var(--brass);color:var(--brass2);text-decoration:none;font-weight:500;font-size:17px;background:transparent;font-family:inherit;cursor:pointer}
+.btn.gold{background:linear-gradient(135deg,#e6c982,#b78b34);color:#1a1408;border-color:transparent;font-weight:600}
+.rate{color:var(--mute);font-size:15px;letter-spacing:.04em}
+.chap{max-width:1040px;margin:0 auto;padding:90px clamp(16px,5vw,40px) 10px;display:grid;grid-template-columns:120px 1fr;gap:30px;align-items:start}
+.num{font-family:'Bodoni Moda',serif;font-style:italic;font-size:72px;line-height:1;color:var(--brass);opacity:.8}
+h2{font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.12;margin:0 0 14px;color:var(--cream)}
+.chap p{margin:0 0 14px;color:#d8cebc;max-width:36em}
+.frame{margin:70px auto 0;max-width:560px;padding:0 16px;text-align:center}
+.oval{position:relative;width:100%;aspect-ratio:4/3;border-radius:50% / 40%;overflow:hidden;border:2px solid var(--brass);box-shadow:0 0 0 10px var(--bg),0 0 0 11px rgba(201,162,77,.45),0 30px 60px -20px #000}
+.oval img{position:absolute;left:-6%;top:-9%;width:112%;height:auto;display:block;filter:saturate(.9) contrast(1.04)}
+.frame small{display:block;margin-top:22px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.contact{margin:100px auto 0;max-width:1040px;padding:0 clamp(16px,5vw,40px) 80px;text-align:center}
+.contact h2{font-size:clamp(32px,4.4vw,56px)}
+.phone{display:block;font-family:'Bodoni Moda',serif;font-size:clamp(34px,6.4vw,76px);font-weight:600;color:var(--brass2);text-decoration:none;margin:10px 0 24px;line-height:1.1}
+.rows{display:flex;justify-content:center;gap:12px 40px;flex-wrap:wrap;color:#d8cebc}
+.rows a{color:var(--brass2)}
+.call-big{margin:34px auto 0;display:flex;width:min(420px,100%);min-height:64px;font-size:22px}
+footer{border-top:1px solid #2a2622;text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 100px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#e6c982,#b78b34);color:#1a1408;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+@media(max-width:760px){
+ .chap{grid-template-columns:1fr;gap:0;padding-top:64px}.num{font-size:54px}
+ .fab{display:inline-flex}
+ .stage{height:50vh;min-height:320px}
+ header .tel{padding:0 14px}
+ .mark{font-size:17px}
+ body{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Řeznictví Pavel Prášilík – návrh k nezávaznému posouzení</div>
+<header><a class="mark" href="#top">P. Prášilík</a><a class="tel" href="tel:+420604868151">604 868 151</a></header>
+<main id="top">
+ <div class="hero">
+  <p class="over">Boršice</p>
+  <h1>Řeznictví Pavel Prášilík</h1>
+  <div class="stage" id="stage" aria-label="Trojrozměrná scéna: steak na břidlicové desce a mosazný řeznický sekáček">
+   <div class="fb" aria-hidden="true"><svg viewBox="0 0 200 120" width="300"><ellipse cx="100" cy="70" rx="70" ry="28" fill="#2a2522"/><path d="M50 62c0-22 36-34 66-24s34 30 8 40-74 8-74-16z" fill="#a33a3a"/><path d="M130 30l40-4 6 20-40 6z" fill="#c9a24d"/></svg></div>
+  </div>
+  <div class="intro">
+   <p>Provozujeme řeznictví v Boršicích. Přijďte se podívat, nebo nám zavolejte.</p>
+   <div class="btns"><a class="btn gold" href="tel:+420604868151">Zavolat</a><a class="btn" href="#kontakt">Kontakt</a></div>
+   <div class="rate">100 % spokojenosti · 2 hodnocení na Firmy.cz</div>
+  </div>
+ </div>
+
+ <div class="chap"><div class="num">I.</div><div><h2>Řeznictví v Boršicích</h2><p>Provozujeme řeznictví na adrese Boršice 57. Co máme právě v nabídce, vám rádi řekneme po telefonu.</p></div></div>
+
+ <div class="frame"><div class="oval"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/MWFBEvg.jpeg?fl=res,1200,,3" alt="Vstup do řeznictví"></div><small>Vstup do prodejny</small></div>
+
+ <div class="chap"><div class="num">II.</div><div><h2>Zavolejte, ať víte, co vás čeká</h2><p>Řeznictví nemá e-mail, nejrychleji se s námi spojíte telefonem. Číslo je níže a na mobilu i v plovoucím tlačítku.</p></div></div>
+
+ <section class="contact" id="kontakt">
+  <h2>Kontakt</h2>
+  <a class="phone" href="tel:+420604868151">+420 604 868 151</a>
+  <div class="rows"><span>Boršice 57, 687 09</span><a href="https://mapy.cz/zakladni?q=Bor%C5%A1ice%2057%2C%20687%2009" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>
+  <a class="btn gold call-big" href="tel:+420604868151">Zavolat</a>
+ </section>
+</main>
+<footer>Řeznictví Pavel Prášilík · Boršice 57, 687 09</footer>
+<a class="fab" href="tel:+420604868151">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('fail');}
+if(renderer){try{
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.9;
+const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+const rnd=(()=>{let s=5;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+function tex(w,h,fn,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,w,h);const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+const rr=(w,h,r,s=new THREE.Shape())=>{s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.absarc(w/2-r,-h/2+r,r,-Math.PI/2,0);s.lineTo(w/2,h/2-r);s.absarc(w/2-r,h/2-r,r,0,Math.PI/2);s.lineTo(-w/2+r,h/2);s.absarc(-w/2+r,h/2-r,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-h/2+r);s.absarc(-w/2+r,-h/2+r,r,Math.PI,Math.PI*1.5);return s;};
+
+const turn=new THREE.Group();scene.add(turn);
+// stůl
+const table=new THREE.Mesh(new THREE.CylinderGeometry(6,6,.2,72),new THREE.MeshStandardMaterial({color:0x191614,roughness:.5,metalness:.2}));table.position.y=-.35;table.receiveShadow=true;scene.add(table);
+// deska z břidlice
+const slate=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(4.4,3,.35),{depth:.18,bevelEnabled:true,bevelSize:.05,bevelThickness:.04,bevelSegments:4,curveSegments:24}),new THREE.MeshStandardMaterial({color:0x2f2f33,roughness:.55,metalness:.1,map:tex(256,256,(g,w,h)=>{g.fillStyle='#38383c';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${rnd()>.5?255:0},${rnd()>.5?255:0},${rnd()>.5?255:0},.04)`;g.fillRect(rnd()*w,rnd()*h,2,2);}})}));
+slate.rotation.x=-Math.PI/2;slate.position.y=-.25;slate.castShadow=slate.receiveShadow=true;turn.add(slate);
+// steak
+const marble=tex(512,512,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,10,w/2,h/2,w*.6);gr.addColorStop(0,'#8a2a2c');gr.addColorStop(1,'#4d1618');g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<46;i++){g.strokeStyle='rgba(238,200,180,'+(.18+rnd()*.3)+')';g.lineWidth=.6+rnd()*1.8;g.beginPath();let x=rnd()*w,y=rnd()*h;g.moveTo(x,y);for(let k=0;k<5;k++){x+=rnd()*60-30;y+=rnd()*60-30;g.lineTo(x,y);}g.stroke();}});
+marble.repeat.set(.3,.3);marble.offset.set(.5,.5);
+const sh=new THREE.Shape();sh.moveTo(-1.0,-.2);sh.bezierCurveTo(-1.1,.7,-.3,1.0,.5,.9);sh.bezierCurveTo(1.2,.85,1.3,.1,1.0,-.45);sh.bezierCurveTo(.7,-.95,-.3,-.9,-1.0,-.2);
+
+const meat=new THREE.MeshPhysicalMaterial({map:marble,roughness:.45,clearcoat:.35,clearcoatRoughness:.35,color:0xb98c82});
+const steak=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:true,bevelSize:.07,bevelThickness:.08,bevelSegments:8,curveSegments:40}),[meat,meat]);
+steak.rotation.x=-Math.PI/2;steak.position.set(-.75,.07,.45);steak.rotation.z=.25;steak.castShadow=true;turn.add(steak);
+// kost
+const bone=new THREE.Mesh(new THREE.TorusGeometry(.17,.07,12,24),new THREE.MeshStandardMaterial({color:0xf4ead6,roughness:.5}));bone.rotation.x=Math.PI/2;bone.position.set(-1.3,.22,.9);
+// tymián
+function sprig(x,z,ry){const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,1.1,6),new THREE.MeshStandardMaterial({color:0x6b7b3a,roughness:.8}));st.rotation.z=Math.PI/2;g.add(st);
+ for(let i=0;i<14;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshStandardMaterial({color:0x4f7a3b,roughness:.7}));l.scale.set(1.3,.35,.8);const x=-.5+i*.08;l.position.set(x,.03,(i%2?1:-1)*.05);l.rotation.y=(i%2?1:-1)*.7;g.add(l);}
+ g.position.set(x,-.04,z);g.rotation.y=ry;g.traverse(m=>{if(m.isMesh)m.castShadow=true;});return g;}
+turn.add(sprig(.35,.95,.4),sprig(.6,1.15,-.2));
+// pepř
+for(let i=0;i<9;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshStandardMaterial({color:0x1a1613,roughness:.6}));p.position.set(1.3+rnd()*.6,-.02,-.6+rnd()*.7);p.castShadow=true;turn.add(p);}
+// sůl
+for(let i=0;i<10;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.05),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.1,transmission:.5,thickness:.1}));p.position.set(.2+rnd()*.7,-.02,-.8+rnd()*.5);p.rotation.set(rnd()*3,rnd()*3,rnd()*3);p.castShadow=true;turn.add(p);}
+// sekáček
+const brass=new THREE.MeshStandardMaterial({color:0xc9a24d,metalness:1,roughness:.28});
+const cl=new THREE.Group();
+{const bs=new THREE.Shape();bs.moveTo(0,0);bs.lineTo(1.35,0);bs.quadraticCurveTo(1.55,.05,1.55,.3);bs.lineTo(1.55,.95);bs.quadraticCurveTo(1.55,1.05,1.4,1.05);bs.lineTo(.1,1.05);bs.quadraticCurveTo(0,1.05,0,.95);bs.closePath();
+ const hole=new THREE.Path();hole.absarc(1.3,.8,.07,0,Math.PI*2);bs.holes.push(hole);
+ const bl=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.035,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3}),new THREE.MeshStandardMaterial({color:0xcfd2d6,metalness:1,roughness:.18}));
+ bl.position.set(0,0,-.02);
+ const hd=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.62,8,16),new THREE.MeshStandardMaterial({color:0x2a1a12,roughness:.45}));hd.rotation.z=Math.PI/2;hd.position.set(-.45,.12,0);
+ const fer=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.08,20),brass);fer.rotation.z=Math.PI/2;fer.position.set(-.05,.12,0);
+ [-.55,-.3].forEach(x=>{const r=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),brass);r.position.set(x,.12,.075);cl.add(r);});
+ cl.add(bl,hd,fer);cl.traverse(m=>{if(m.isMesh)m.castShadow=true;});}
+cl.rotation.set(-Math.PI/2,0,.12);cl.position.set(.75,.07,-.75);cl.scale.setScalar(.95);turn.add(cl);
+
+// světlo
+const spot=new THREE.SpotLight(0xffe2b0,420,30,.5,.7,1.6);spot.position.set(3,9,5);spot.target.position.set(0,0,0);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.radius=6;spot.shadow.bias=-.0004;scene.add(spot,spot.target);
+const rim=new THREE.PointLight(0xc9a24d,40,20);rim.position.set(-5,2,-3);scene.add(rim);
+scene.add(new THREE.AmbientLight(0x443a30,.6));
+// jiskry
+const N=70,pos=new Float32Array(N*3),spd=[];for(let i=0;i<N;i++){pos.set([(rnd()-.5)*9,rnd()*5,(rnd()-.5)*6],i*3);spd.push(.1+rnd()*.25);}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xe6c982,size:.05,transparent:true,opacity:.7,sizeAttenuation:true,depthWrite:false}));scene.add(pts);
+
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();let base=0;
+function frame(){const t=clock.getElapsedTime();
+ turn.rotation.y=still?-.35:-.35+Math.sin(t*.25)*.35+mx*.5;
+ const a=cam.aspect,d=a<1?10.5:7.4;cam.position.set(0,3.6-my*.5,d);cam.lookAt(0,.1,0);
+ const p=pg.attributes.position;for(let i=0;i<N;i++){let y=p.getY(i)+spd[i]*.01;if(y>5)y=0;p.setY(i,y);}p.needsUpdate=true;
+ renderer.render(scene,cam);if(!still)requestAnimationFrame(frame);}
+frame();
+}catch(err){host.classList.add('fail');console.error(err);}}
+</script>
+</body>
+</html>

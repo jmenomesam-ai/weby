@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRYGAS – voda, topení, plyn, Racková</title>
+<meta name="description" content="Práce v oboru voda-topení-plyn. Montáž tepelných čerpadel, plynových kotlů, klimatizací, fotovoltaiky a rekuperace. FRYGAS, Racková.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%;display:block}
+a,button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.demo{font:500 13px/1.35 system-ui,Segoe UI,sans-serif;text-align:center;padding:8px 14px;background:var(--demo-bg,#111);color:var(--demo-fg,#fff);position:relative;z-index:60}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 22px;border-radius:99px;display:none;align-items:center;justify-content:center;gap:8px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:760px){.fab{display:inline-flex}}
+.scene{position:relative;overflow:hidden}
+.scene canvas{display:block;width:100%;height:100%}
+.scene .fb{display:none}
+.scene.nogl .fb{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scene.nogl canvas{display:none}
+.sr{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700;cursor:pointer;border:0}
+form label{display:block;font-size:.9rem;margin:0 0 4px}
+form input,form textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid currentColor;background:transparent;border-radius:var(--r-in,8px)}
+form textarea{min-height:110px;resize:vertical}
+.row{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--oak:#d9bf9a;--bg:#f5f1ea;--sage:#8fa896;--sage2:#5f7a67;--ink:#2a2f2b;--focus:#5f7a67;--demo-bg:#5f7a67;--demo-fg:#fff;--fab-bg:#5f7a67;--fab-fg:#fff;--r-in:10px}
+body{font-family:Lexend,system-ui,sans-serif;font-weight:300;background:var(--bg);color:var(--ink);line-height:1.7}
+h1,h2,h3{font-family:Newsreader,serif;font-weight:400;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.lg{font:500 1.15rem Lexend;letter-spacing:.2em;text-decoration:none}
+.hd{display:flex;gap:22px;align-items:center}
+.hd a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.stage{position:relative;margin-bottom:110px}
+.stage .scene{height:min(66vh,640px);min-height:440px;border-radius:28px;background:linear-gradient(135deg,#fbf8f2 0,#ece3d3 100%);box-shadow:0 30px 60px rgba(70,60,40,.12)}
+.stage .scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(120,90,50,.07) 118px 120px);pointer-events:none;border-radius:28px}
+.card{position:absolute;left:clamp(16px,4vw,56px);bottom:-70px;width:min(860px,calc(100% - 32px));display:grid;grid-template-columns:1.1fr 1fr;gap:10px 34px;align-items:center;background:#fff;border-radius:22px;padding:28px 30px 26px;box-shadow:0 24px 50px rgba(60,50,30,.16)}
+.tag{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage2);margin-bottom:12px}
+h1{font-size:clamp(2.1rem,4vw,3rem);margin-bottom:12px;font-weight:400}
+h1 i{color:var(--sage2)}
+.card p{margin-bottom:20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border-radius:99px;font-weight:500}.btn.p{background:var(--sage2);color:#fff}.btn.s{border:1.5px solid var(--sage2);color:var(--sage2)}
+.sec{padding:80px 0}
+.sec h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:12px}
+.intro{max-width:620px;margin-bottom:40px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:50px}
+.li{padding:22px 0;border-top:1px solid rgba(42,47,43,.25);display:flex;gap:16px;align-items:baseline}
+.li span{font:italic 400 1.1rem Newsreader;color:var(--sage2);min-width:26px}
+.li b{font-weight:500;display:block;font-size:1.05rem}
+.service{background:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.service h2{margin:0}
+.contact{background:var(--sage2);color:#fff;padding:80px 0 110px;margin-top:40px}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:14px}
+.bigtel{display:block;font:300 clamp(1.8rem,5.6vw,3.2rem) Lexend;color:#fff;text-decoration:none;white-space:nowrap;margin-bottom:12px}
+.contact p{margin-bottom:6px;overflow-wrap:anywhere}.contact a{color:#fff}
+.contact form input,.contact form textarea{border:1.5px solid rgba(255,255,255,.7);color:#fff;background:rgba(255,255,255,.1)}
+.contact .btn{width:100%;background:#fff;color:var(--sage2)}
+@media(max-width:860px){.list{grid-template-columns:1fr}.service,.contact .in{grid-template-columns:1fr}.service{padding:28px}.stage .scene{height:360px;min-height:0}.stage{margin-bottom:30px}.card{position:relative;left:auto;bottom:auto;margin:-40px auto 0;width:calc(100% - 28px);display:block}.hd a.n{display:none}.card{padding:24px 20px}.btn{padding:0 18px;font-size:.95rem;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: FRYGAS, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header><a class="lg" href="#">FRYGAS</a><div class="hd"><a href="#sluzby" class="n">Služby</a><a href="tel:+420728798103">+420 728 798 103</a></div></header>
+<main>
+<div class="stage">
+ <div class="scene" id="sc" role="img" aria-label="Třírozměrný model plynového kotle s měděnými rozvody a hřejícím radiátorem na světlé stěně">
+  <svg class="fb" viewBox="0 0 400 250" aria-hidden="true"><rect x="50" y="40" width="90" height="130" rx="10" fill="#fff" stroke="#8fa896" stroke-width="3"/><g fill="#fff" stroke="#8fa896" stroke-width="3"><rect x="240" y="70" width="14" height="110" rx="6"/><rect x="262" y="70" width="14" height="110" rx="6"/><rect x="284" y="70" width="14" height="110" rx="6"/><rect x="306" y="70" width="14" height="110" rx="6"/></g><path d="M95 170v30h180v-20" stroke="#c78a54" stroke-width="6" fill="none"/></svg>
+ </div>
+ <div class="card"><div><div class="tag">Voda · topení · plyn</div><h1>Teplo domova, <i>bez starostí</i></h1></div><div><p>Nabízíme práce v oboru voda-topení-plyn a montáž zdrojů tepla, chladu a energie.</p><div class="cta"><a class="btn p" href="tel:+420728798103">Zavolat +420 728 798 103</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div></div></div>
+</div>
+
+<section class="sec" id="sluzby"><h2>Co pro vás zajistíme</h2><p class="intro">Montáž zdrojů tepla, chladu a energie.</p>
+ <div class="list">
+  <div class="li"><span>01</span><b>Tepelná čerpadla</b></div>
+  <div class="li"><span>02</span><b>Kotle plynové i na tuhá paliva</b></div>
+  <div class="li"><span>03</span><b>Klimatizace</b></div>
+  <div class="li"><span>04</span><b>Fotovoltaika</b></div>
+  <div class="li"><span>05</span><b>Rekuperace</b></div>
+  <div class="li"><span>06</span><b>Voda – topení – plyn</b></div>
+ </div>
+</section>
+<section class="service"><h2>Servis vlastními pracovníky</h2><p>Na dodávané zařízení zajišťujeme záruční a pozáruční servis vlastními pracovníky.</p></section>
+</main>
+</div>
+<section class="contact" id="kontakt"><div class="wrap in">
+ <div><h2>Napište nebo zavolejte</h2><a class="bigtel" href="tel:+420728798103">+420 728 798 103</a><p><a href="mailto:info@frygas.cz">info@frygas.cz</a></p><p>Racková 294, 760 01 Racková</p><p><a href="https://mapy.cz/zakladni?q=Rackov%C3%A1%20294%2C%20760%2001%20Rackov%C3%A1" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+ <form id="f" novalidate><div class="row"><label for="j">Jméno</label><input id="j" name="jmeno" autocomplete="name"></div>
+  <div class="row"><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+  <div class="row"><label for="m">Zpráva</label><textarea id="m" name="zprava"></textarea></div>
+  <button class="btn" type="submit">Odeslat zprávu</button></form>
+</div></section>
+<a class="fab" href="tel:+420728798103" aria-label="Zavolat">📞 Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const IS_SMALL=innerWidth<800;
+function stage(host,o={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){host.classList.add('nogl');return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,IS_SMALL?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=o.exposure||1;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const base=new THREE.Vector3(...(o.cam||[0,1.5,7]));
+ const look=new THREE.Vector3(...(o.look||[0,0.8,0]));
+ const camera=new THREE.PerspectiveCamera(o.fov||35,1,0.1,100);
+ const mouse={x:0,y:0,tx:0,ty:0};
+ addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5;},{passive:true});
+ const api={scene,camera,renderer,mouse,reduce,tick:null,base,look};
+ function resize(){const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const k=o.fit?Math.max(1,o.fit/camera.aspect):1;camera.position.set(base.x*k,base.y,base.z*k);camera.updateProjectionMatrix();api.k=k;draw(0);}
+ const clock=new THREE.Clock();let vis=true;
+ function draw(t){const p=o.parallax==null?.6:o.parallax;
+  camera.position.x=base.x*(api.k||1)+mouse.x*p;camera.position.y=base.y-mouse.y*p*.6;
+  camera.lookAt(look);api.tick&&api.tick(t,mouse);renderer.render(scene,camera);}
+ function loop(){requestAnimationFrame(loop);mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;if(vis)draw(clock.getElapsedTime());}
+ new ResizeObserver(resize).observe(host);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+ api.start=()=>{resize();if(reduce)draw(o.still||2);else loop();};
+ return api;
+}
+function keyLight(scene,{pos=[4,7,5],color=0xffffff,intensity=2.2,size=6}={}){
+ const l=new THREE.DirectionalLight(color,intensity);l.position.set(...pos);l.castShadow=true;
+ const m=IS_SMALL?1024:2048;l.shadow.mapSize.set(m,m);const c=l.shadow.camera;c.left=-size;c.right=size;c.top=size;c.bottom=-size;c.near=.5;c.far=30;
+ l.shadow.radius=6;l.shadow.bias=-.0004;l.shadow.normalBias=.02;scene.add(l);return l;}
+function floor(scene,y=0,opacity=.28,color=0x000000,size=40){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity,color}));
+ m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}
+function pbr(color,o={}){return new THREE.MeshPhysicalMaterial(Object.assign({color,roughness:.5,metalness:0},o));}
+function shadowAll(g){g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});return g;}
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+function mailForm(form,to,subj){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
+ const body=`Jméno: ${d.get('jmeno')||''}\nTelefon: ${d.get('tel')||''}\n\n${d.get('zprava')||''}`;
+ location.href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;});}
+
+mailForm(document.getElementById('f'),'info@frygas.cz','Dotaz z webu – FRYGAS');
+const S=stage(document.getElementById('sc'),{cam:[0,3.0,13],look:[0,2.55,0],fov:34,parallax:.6,exposure:1.05,fit:1.3});
+if(S){const {scene}=S;
+ if(innerWidth>860){S.look.set(0,1.85,0);S.base.set(0,3.0,12.2);}else{S.look.set(0,2.5,0);}
+ keyLight(scene,{pos:[-3,8,8],color:0xfff6e6,intensity:2.2,size:8});
+ const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.ShadowMaterial({opacity:.18,color:0x5a4630}));wall.position.set(0,5,-.55);wall.receiveShadow=true;scene.add(wall);
+ floor(scene,0,.12);
+ const white=pbr(0xfbfbf9,{roughness:.35,clearcoat:.6}),cu=pbr(0xc47a45,{metalness:1,roughness:.28,envMapIntensity:1.6});
+ const g=new THREE.Group();
+ const boiler=new THREE.Group();
+ boiler.add(new THREE.Mesh(new RoundedBoxGeometry(1.8,2.5,.9,6,.14),white));
+ const tex=canvasTex(256,128,(c,w,h)=>{c.fillStyle='#10202a';c.fillRect(0,0,w,h);c.fillStyle='#8fe0c0';c.font='700 78px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('55°',w/2,h/2+4);});
+ const disp=new THREE.Mesh(new RoundedBoxGeometry(.9,.46,.06,3,.02),new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.8}));disp.position.set(0,.55,.47);boiler.add(disp);
+ for(const x of[-.45,.45]){const k=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.1,40),pbr(0xe2e4e6,{metalness:.7,roughness:.25}));k.rotation.x=Math.PI/2;k.position.set(x,-.25,.48);boiler.add(k);}
+ const flameDot=new THREE.Mesh(new THREE.SphereGeometry(.05,12,12),new THREE.MeshBasicMaterial({color:0x78e0ff}));flameDot.position.set(0,-.8,.47);boiler.add(flameDot);
+ boiler.position.set(-3.3,3.3,0);g.add(boiler);
+ for(const x of[-3.85,-3.3,-2.75]){const s=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.4,20),cu);s.position.set(x,1.85,.1);g.add(s);}
+ // radiator
+ const rad=new THREE.Group(),finM=[];
+ for(let i=0;i<10;i++){const m=pbr(0xffffff,{roughness:.3,clearcoat:.7,emissive:0xff7a2e,emissiveIntensity:0});finM.push(m);const f=new THREE.Mesh(new RoundedBoxGeometry(.26,2.3,.32,4,.09),m);f.position.set(i*.34,0,0);rad.add(f);}
+ for(const y of[.95,-.95]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,3.2,20),white);t.rotation.z=Math.PI/2;t.position.set(1.53,y,0);rad.add(t);}
+ rad.position.set(1.4,3.0,0);g.add(rad);
+ function pipe(P,r=.075,d=.3){const pts=P.map(p=>new THREE.Vector3(...p)),cp=new THREE.CurvePath();let cur=pts[0].clone();
+  for(let i=1;i<pts.length-1;i++){const a=pts[i].clone().add(pts[i-1].clone().sub(pts[i]).setLength(d)),b=pts[i].clone().add(pts[i+1].clone().sub(pts[i]).setLength(d));cp.add(new THREE.LineCurve3(cur,a));cp.add(new THREE.QuadraticBezierCurve3(a,pts[i],b));cur=b;}
+  cp.add(new THREE.LineCurve3(cur,pts[pts.length-1]));return new THREE.Mesh(new THREE.TubeGeometry(cp,160,r,14),cu);}
+ g.add(pipe([[-3.85,1.8,.1],[-3.85,.5,.1],[2.1,.5,.1],[2.1,2.05,0]]),pipe([[-3.3,1.8,.1],[-3.3,1.0,.1],[3.0,1.0,.1],[3.0,2.05,0]]));
+ // sipka toku
+ shadowAll(g);scene.add(g);
+ const flow=[];const flowC=new THREE.CatmullRomCurve3([new THREE.Vector3(-3.85,1.8,.25),new THREE.Vector3(-3.85,.5,.25),new THREE.Vector3(2.1,.5,.25),new THREE.Vector3(2.1,2.0,.2)],false,'catmullrom',.02);
+ for(let i=0;i<8;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),new THREE.MeshBasicMaterial({color:0xffb27a}));d.userData=i/8;scene.add(d);flow.push(d);}
+ S.tick=(t)=>{g.rotation.y=Math.sin(t*.35)*.22+S.mouse.x*.3;const h=.5+.5*Math.sin(t*.8);finM.forEach((m,i)=>{m.emissiveIntensity=.04+.22*h*(.6+.4*Math.sin(t*1.2+i*.4));});
+  flowC.getPoint(0,flow[0].position);flow.forEach(d=>{const k=(t*.12+d.userData)%1;flowC.getPoint(k,d.position);d.position.applyAxisAngle(new THREE.Vector3(0,1,0),g.rotation.y);});
+  flameDot.scale.setScalar(1+Math.sin(t*10)*.3);};
+ S.start();}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DP Top System Marek Diatka – instalatér a topenář, Rožnov pod Radhoštěm</title>
+<meta name="description" content="Instalatérství a topenářství, tepelná čerpadla, solární systémy, podlahové topení a koupelny na klíč. Rožnov pod Radhoštěm.">
+<meta name="theme-color" content="#d7f1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden}img{max-width:100%;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e07a00);outline-offset:3px}
+.topbar{font-size:13px;text-align:center;padding:8px 14px;line-height:1.3}
+.stage{position:relative}.stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.stage .fb{display:none;position:absolute;inset:0}.stage.nogl canvas{display:none}.stage.nogl .fb{display:block}.stage .fb svg{width:100%;height:100%}
+.call-fab{position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;padding:0 22px;display:inline-flex;align-items:center;gap:10px;border-radius:40px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+@media(min-width:900px){.call-fab{display:none}}
+input,textarea,button{font:inherit}.btn{min-height:48px;cursor:pointer}
+
+:root{--mint:#d7f1e6;--lilac:#e5dcfb;--peach:#ffe2d1;--sky:#d6eaff;--ink:#1f2a44;--coral:#ff7a59;--focus:#ff7a59}
+body{background:#f8f7ff;color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+.topbar{background:var(--ink);color:#eef0ff}
+.hero{position:relative;min-height:calc(100vh - 34px);min-height:max(620px,calc(100svh - 34px));display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(135deg,var(--mint) 0,var(--sky) 40%,var(--lilac) 75%,var(--peach) 100%)}
+.hero .stage{position:absolute;inset:0}
+.hero .bubble{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+.panel{position:relative;z-index:2;margin:0 0 40px 5vw;max-width:540px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:36px;padding:38px 38px 34px;box-shadow:0 30px 60px -30px rgba(31,42,68,.35)}
+.panel h1{font-size:clamp(34px,4.6vw,56px)}
+.panel p{margin:16px 0 24px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:50px;padding:0 28px;text-decoration:none;display:inline-flex;align-items:center;font-weight:800;justify-content:center;white-space:nowrap}
+.btn.coral{background:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.chips span{background:#fff;border-radius:30px;padding:6px 14px;font-weight:700;font-size:14px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sec{padding:90px 0 40px}.sec h2{font-size:clamp(30px,4vw,48px);max-width:14em}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:36px}
+.tile{border-radius:34px;padding:32px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile h3{font-size:26px;margin-bottom:8px}.tile p{margin:0}
+.t1{grid-column:span 3;background:var(--mint)}.t2{grid-column:span 3;background:var(--peach)}.t3{grid-column:span 2;background:var(--lilac)}.t4{grid-column:span 4;background:var(--sky)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--ink);color:#f0f1ff;border-radius:48px;padding:56px;margin:50px 0 80px}
+.contact h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:16px}
+.big-tel{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,54px);text-decoration:none;color:#ffb49d;white-space:nowrap;margin:8px 0}
+.mail{font-weight:700;overflow-wrap:anywhere;display:block;margin-bottom:12px}address{font-style:normal;margin-bottom:10px}.map{color:#ffb49d;font-weight:800}
+.form{display:grid;gap:12px}.form label{display:grid;gap:5px;font-weight:700;font-size:15px}.form input,.form textarea{border:0;border-radius:18px;padding:13px 16px;min-height:48px;background:#fff;color:var(--ink)}
+.form .btn{background:var(--coral)}
+footer{text-align:center;padding:0 0 90px;font-size:14px;opacity:.7}
+.call-fab{background:var(--coral);color:#fff}
+@media(max-width:900px){.hero{display:block;min-height:0}.hero .stage{position:relative;height:56vh;min-height:340px}.panel{margin:-50px 16px 28px;max-width:none;padding:28px 24px}.bento{grid-template-columns:1fr 1fr}.t1,.t2,.t3,.t4{grid-column:span 2}.contact{grid-template-columns:1fr;padding:34px 24px;border-radius:34px}}
+
+</style></head><body>
+<div class="topbar">Ukázka nového webu: DP Top System Marek Diatka – návrh k nezávaznému posouzení</div>
+<section class="hero"><div class="stage" id="stage"><canvas role="img" aria-label="Trojrozměrný model tepelného čerpadla a podlahového topení"></canvas><div class="fb"><svg viewBox="0 0 400 300"><rect x="110" y="80" width="180" height="140" rx="36" fill="#fff"/><circle cx="170" cy="150" r="44" fill="#2a3047"/></svg></div></div>
+<div class="panel"><div class="chips"><span>Tepelná čerpadla</span><span>Solární systémy</span><span>Podlahové topení</span></div>
+<h1>Koupelny na klíč a teplo z čerpadla</h1>
+<p>Nabízíme služby v oblasti instalatérství a topenářství. Montujeme tepelná čerpadla, solární systémy, podlahové topení. Realizujeme koupelny na klíč.</p>
+<a class="btn coral" style="min-height:54px" href="tel:+420605083058">Zavolat +420 605 083 058</a></div></section>
+<div class="wrap"><section class="sec"><h2>Co pro vás zařídíme</h2><div class="bento">
+<div class="tile t1"><h3>Tepelná čerpadla</h3><p>Montujeme tepelná čerpadla.</p></div>
+<div class="tile t2"><h3>Podlahové topení</h3><p>Montujeme podlahové topení.</p></div>
+<div class="tile t3"><h3>Solární systémy</h3><p>Montujeme solární systémy.</p></div>
+<div class="tile t4"><h3>Koupelny na klíč</h3><p>Realizujeme koupelny na klíč, od instalací po hotový výsledek.</p></div></div></section>
+<section class="contact" id="kontakt"><div><h2>Pojďme to probrat</h2><a class="big-tel" href="tel:+420605083058">+420 605 083 058</a><a class="mail" href="mailto:marek.diatka@seznam.cz">marek.diatka@seznam.cz</a>
+<address>Hrnčířská 2021, 756 61 Rožnov pod Radhoštěm</address><a class="map" href="https://mapy.cz/zakladni?q=Hrn%C4%8D%C3%AD%C5%99sk%C3%A1%202021%2C%20756%2061%20Ro%C5%BEnov%20pod%20Radho%C5%A1t%C4%9Bm" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div><div><form id="f" class="form" data-mail="marek.diatka@seznam.cz" autocomplete="on">
+<label>Jméno<input name="jmeno" required autocomplete="name"></label>
+<label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label>
+<label>S čím potřebujete pomoci?<textarea name="zprava" rows="4" required></textarea></label>
+<button class="btn" type="submit">Odeslat poptávku</button></form></div></section>
+<footer>Ukázka nového webu – DP Top System Marek Diatka</footer></div>
+<a class="call-fab" href="tel:+420605083058" aria-label="Zavolat">Zavolat</a>
+<script type="module">
+const CFG = {"cam": [0, 3.6, 8.8], "look": [0, -0.3, 0], "fov": 36, "fitW": 1.0, "env": 1.0, "key": 1.3};
+
+function build(c){
+  const {THREE, root} = c;
+  const white = c.std(0xf6f7fb,{roughness:0.3,clearcoat:0.7});
+  const dark = c.std(0x2a3047,{roughness:0.6});
+  const cu = c.std(0xc98a5a,{metalness:0.9,roughness:0.25});
+  const g = new THREE.Group(); root.add(g);
+  const pump = new THREE.Group(); pump.position.set(-1.1,0.95,-0.5); g.add(pump);
+  pump.add(c.mesh(c.RBox(1.9,1.6,0.75,0.22), white));
+  const hole = c.mesh(new THREE.CircleGeometry(0.58,48), dark,false); hole.position.set(-0.25,0,0.38); pump.add(hole);
+  [0.22,0.4,0.58].forEach(r=>{ const t=c.mesh(new THREE.TorusGeometry(r,0.022,10,64), c.std(0xdfe3ee,{metalness:0.4,roughness:0.3})); t.position.set(-0.25,0,0.4); pump.add(t); });
+  const fan = new THREE.Group(); fan.position.set(-0.25,0,0.36);
+  for(let i=0;i<5;i++){ const b=c.mesh(c.RBox(0.4,0.14,0.03,0.015), c.std(0x9fb4d8,{roughness:0.3})); b.position.x=0.22; b.rotation.z=0.4; const a=new THREE.Group(); a.add(b); a.rotation.z=i*Math.PI*2/5; fan.add(a); }
+  pump.add(fan); const hub=c.mesh(new THREE.CylinderGeometry(0.09,0.09,0.06,24),c.std(0xff7a59)); hub.rotation.x=Math.PI/2; hub.position.set(-0.25,0,0.4); pump.add(hub);
+  for(let i=0;i<9;i++){ const l=c.mesh(c.RBox(0.3,0.05,0.04,0.02), c.std(0xcfd5e6)); l.position.set(0.68,-0.6+i*0.15,0.38); pump.add(l); }
+  [-0.7,0.7].forEach(x=>{ const f=c.mesh(c.RBox(0.3,0.16,0.5,0.05), dark); f.position.set(x,-0.85,0); pump.add(f); });
+  const slab = c.mesh(c.RBox(3.8,0.14,2.3,0.06), c.std(0xe8f2ff,{roughness:0.15,clearcoat:1})); slab.position.set(0.5,0.0,0.6); g.add(slab);
+  const pts=[]; for(let i=0;i<6;i++){ const z=0.6-0.85+i*0.34; const a=(i%2===0); const xs=a?[-1.1,1.1]:[1.1,-1.1]; pts.push([xs[0],0.13,z],[xs[1],0.13,z]); }
+  const hot = new THREE.MeshStandardMaterial({color:0xff7a59,emissive:0xff5a30,emissiveIntensity:1.1,roughness:0.4});
+  const coil = c.tube(pts.map((p,i)=>p),0.045,hot,false,320); coil.castShadow=false; coil.position.x=0.5; g.add(coil);
+  g.add(c.tube([[-1.4,0.4,-0.1],[-1.4,0.1,0.2],[-0.8,0.13,0.5]],0.045,cu).translateX(0.0));
+  // solární trubice
+  const sun = c.mesh(new THREE.SphereGeometry(0.32,32,24), new THREE.MeshBasicMaterial({color:0xffd27a})); sun.castShadow=false; sun.position.set(2.3,2.6,-1); g.add(sun);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(0.55,32,24), new THREE.MeshBasicMaterial({color:0xffe6a8,transparent:true,opacity:0.3})); glow.position.copy(sun.position); g.add(glow);
+  c.floor(-0.08,0.2);
+  return (t,m)=>{
+    g.position.x = stage.clientWidth>900?1.1:0;
+    g.rotation.y = -0.4+Math.sin(t*0.3)*0.15+m.sx*0.25; g.rotation.x=m.sy*0.05;
+    fan.rotation.z = -t*5; hot.emissiveIntensity = 0.9+Math.sin(t*1.5)*0.3;
+    glow.scale.setScalar(1+Math.sin(t*1.2)*0.08); sun.position.y=2.6+Math.sin(t*0.5)*0.1;
+  };
+}
+
+
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage = document.getElementById('stage');
+const cv = stage.querySelector('canvas');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouse = {x:0,y:0,sx:0,sy:0};
+addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth*2-1; mouse.y = e.clientY/innerHeight*2-1; });
+try {
+  const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = CFG.exposure || 1;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = CFG.env ?? 0.8;
+  const camera = new THREE.PerspectiveCamera(CFG.fov || 35, 1, 0.1, 100);
+  const key = new THREE.DirectionalLight(0xffffff, CFG.key ?? 1.6);
+  key.position.set(3,5,4); key.castShadow = true; key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera, {left:-5,right:5,top:5,bottom:-5,near:0.5,far:20}); key.shadow.radius = 5; key.shadow.bias = -0.0004;
+  scene.add(key);
+  const root = new THREE.Group(); scene.add(root);
+  const ctx = {THREE, scene, camera, root, renderer, key,
+    RBox: (w,h,d,r=0.05) => new RoundedBoxGeometry(w,h,d,4,r),
+    std: (c, o={}) => new THREE.MeshPhysicalMaterial(Object.assign({color:c, roughness:0.35, metalness:0}, o)),
+    mesh(g, m, shadow=true){ const x = new THREE.Mesh(g, m); x.castShadow = shadow; x.receiveShadow = true; return x; },
+    lathe(pts, m, seg=48){ const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0],p[1])), seg); return ctx.mesh(g, m); },
+    tube(points, r, m, closed=false, seg=200){ const c = new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)), closed, 'centripetal'); return ctx.mesh(new THREE.TubeGeometry(c, seg, r, 20, closed), m); },
+    floor(y, op=0.18){ const f = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.ShadowMaterial({opacity: op})); f.rotation.x = -Math.PI/2; f.position.y = y; f.receiveShadow = true; scene.add(f); return f; }
+  };
+  const update = build(ctx) || (()=>{});
+  camera.position.set(...CFG.cam); const look = new THREE.Vector3(...(CFG.look||[0,0,0])); camera.lookAt(look);
+  const base = camera.position.clone();
+  function size(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w,h,false); camera.aspect = w/h; if (CFG.fitW) { const k = Math.min(1, w/h/CFG.fitW); camera.position.copy(base).sub(look).multiplyScalar(1/k).add(look); } camera.updateProjectionMatrix(); }
+  size(); new ResizeObserver(size).observe(stage);
+  let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(stage);
+  const clock = new THREE.Clock();
+  function frame(){
+    mouse.sx += (mouse.x - mouse.sx)*0.05; mouse.sy += (mouse.y - mouse.sy)*0.05;
+    const t = reduce ? (CFG.still ?? 2.5) : clock.getElapsedTime();
+    update(t, mouse);
+    camera.lookAt(look);
+    renderer.render(scene, camera);
+    stage.classList.add('ready');
+    if (!reduce) { if (vis) requestAnimationFrame(frame); else setTimeout(()=>requestAnimationFrame(frame), 250); }
+  }
+  frame();
+} catch (e) { stage.classList.add('nogl'); }
+
+</script>
+<script type="module">
+const f = document.getElementById('f');
+if (f) f.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(f);
+  const body = 'Jméno: ' + d.get('jmeno') + '\nTelefon: ' + d.get('tel') + '\n\n' + d.get('zprava');
+  location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent('Poptávka z webu') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body></html>

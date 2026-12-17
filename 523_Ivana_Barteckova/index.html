@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivana Bartečková – úklidové služby Valašské Meziříčí</title>
+<meta name="description" content="Úklid bytů, rodinných domů, kanceláří a prodejních prostor, ruční čištění interiérů aut a čištění koberců na místě. Valašské Meziříčí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --paper:#f7f4ed; --wood:#d8bd95; --wood-d:#b08d5e; --sage:#9fb39a; --sage-d:#46604f; --ink:#25322b; --mute:#5d6a62; --line:#e2dccf; --white:#fffdf8;
+  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);overflow-x:hidden;-webkit-text-size-adjust:100%}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #2f6b4f;outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+.strip{background:var(--sage-d);color:#eef3ec;text-align:center;font-size:.8125rem;padding:7px 16px;line-height:1.35}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(247,244,237,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.brand{font:600 1.25rem/1.1 var(--serif);text-decoration:none;letter-spacing:-.01em;min-width:0}
+.brand small{display:block;font:500 .6875rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+nav.menu{display:none;gap:28px;font-weight:500}
+nav.menu a{text-decoration:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav.menu a:hover{color:var(--sage-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--sans);font-size:1rem;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--sage-d);color:#fff;box-shadow:0 10px 24px -10px rgba(40,70,52,.7)}
+.btn.main:hover{background:#365040}
+.btn.ghost{border-color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.top .btn{min-height:44px;padding:0 16px;font-size:.9375rem;white-space:nowrap}
+.top .btn .num{display:none}
+
+/* hero */
+.hero{padding:34px 0 70px;position:relative}
+.hero .wrap{display:grid;gap:34px;align-items:center}
+.eyebrow{font:600 .75rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage-d);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--wood-d)}
+h1{font:600 clamp(2.4rem,9.5vw,4.6rem)/1.04 var(--serif);letter-spacing:-.025em;margin:16px 0 20px}
+h1 em{font-style:italic;font-weight:400;color:var(--sage-d)}
+.lead{font-size:1.125rem;color:var(--mute);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;list-style:none}
+.chips li{padding:6px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:.875rem;color:var(--mute)}
+
+.arch{position:relative;width:min(100%,460px);margin-inline:auto;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 18%,#eef2e8 0%,#c9d7c3 55%,#a6bba2 100%);box-shadow:0 40px 70px -40px rgba(40,70,52,.55)}
+.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(0deg,rgba(216,189,149,.75),rgba(216,189,149,0));pointer-events:none}
+.arch canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.arch .fb{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.arch .fb svg{width:72%;height:auto}
+.arch.ok .fb{display:none}
+
+/* sections */
+section{padding:84px 0}
+h2{font:600 clamp(1.9rem,6vw,3rem)/1.1 var(--serif);letter-spacing:-.02em}
+.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:620px}
+.sec-head p{color:var(--mute)}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:28px 0;border-bottom:1px solid var(--line);transition:padding-left .3s}
+.row:hover{padding-left:10px}
+.row .n{font:400 italic 2.2rem/1 var(--serif);color:var(--wood-d);grid-row:span 2}
+.row h3{font:600 1.45rem/1.2 var(--serif)}
+.row p{color:var(--mute);max-width:46em}
+
+.band{background:var(--sage-d);color:#f1f5ef;position:relative;overflow:hidden}
+.band .wrap{display:grid;gap:28px}
+.band blockquote{font:400 clamp(1.7rem,5.4vw,3rem)/1.18 var(--serif);letter-spacing:-.02em;max-width:20em}
+.band blockquote em{color:var(--wood)}
+.band p{max-width:36em;color:#d4dfd0}
+.band::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+.band::after{content:"";position:absolute;right:60px;bottom:-60px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%)}
+
+.contact .wrap{display:grid;gap:44px}
+.tel{display:block;font:600 clamp(1.6rem,7.6vw,3.4rem)/1.1 var(--serif);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;color:var(--sage-d);padding:6px 0;min-height:44px}
+.tel:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.facts{display:grid;gap:18px;margin-top:26px}
+.facts dt{font:600 .75rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.facts dd{font-size:1.125rem;overflow-wrap:anywhere}
+.facts a{text-underline-offset:4px}
+form{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:26px;display:grid;gap:16px;box-shadow:0 30px 60px -45px rgba(40,70,52,.5)}
+form h3{font:600 1.5rem/1.2 var(--serif)}
+label{display:grid;gap:6px;font-weight:600;font-size:.9375rem}
+input,textarea{font:inherit;padding:12px 14px;min-height:48px;border-radius:14px;border:1.5px solid #cfc8b8;background:#fff;width:100%;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid #2f6b4f;outline-offset:1px}
+footer{padding:34px 0 110px;border-top:1px solid var(--line);color:var(--mute);font-size:.875rem}
+footer .wrap{display:grid;gap:6px}
+
+.float-call{position:fixed;right:16px;bottom:16px;z-index:30;min-height:56px;padding:0 24px;border-radius:999px;background:var(--sage-d);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:0 14px 30px -8px rgba(20,40,28,.6)}
+
+@media(min-width:720px){
+  .top .btn .num{display:inline}
+  .row{grid-template-columns:70px 1fr 1.2fr;align-items:baseline}
+  .row .n{grid-row:auto}
+  .row p{grid-column:3}
+  .row h3{grid-column:2}
+}
+@media(min-width:960px){
+  nav.menu{display:flex}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;gap:60px}
+  .contact .wrap{grid-template-columns:1fr 1fr;gap:70px}
+  .float-call{display:none}
+  footer{padding-bottom:34px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Ivana Bartečková – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Ivana Bartečková<small>úklidové služby</small></a>
+    <nav class="menu" aria-label="Hlavní menu"><a href="#sluzby">Služby</a><a href="#setrne">Šetrně</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="btn main" href="tel:+420605087151"><span>Zavolat</span><span class="num">605 087 151</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:34px">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Úklidové služby · Valašské Meziříčí</p>
+      <h1>Čisto, svěže <em>a bez starostí.</em></h1>
+      <p class="lead">Provádím veškerý úklidový servis bytových jednotek, rodinných domů, kanceláří, komerčních objektů a prodejních prostor. K tomu ruční čištění interiérů automobilů a čištění koberců a čalounění přímo u vás.</p>
+      <div class="cta">
+        <a class="btn main" href="tel:+420605087151">Zavolat 605 087 151</a>
+        <a class="btn ghost" href="mailto:ivana.bart@seznam.cz">Napsat e-mail</a>
+      </div>
+      <ul class="chips" aria-label="Kde uklízím">
+        <li>Byty</li><li>Rodinné domy</li><li>Kanceláře</li><li>Komerční objekty</li><li>Prodejní prostory</li>
+      </ul>
+    </div>
+    <div class="arch" id="arch" aria-label="Trojrozměrný model domku s bublinami a čisticím sprejem">
+      <div class="fb" aria-hidden="true">
+        <svg viewBox="0 0 220 200" fill="none"><ellipse cx="110" cy="176" rx="90" ry="12" fill="#46604f" opacity=".18"/><rect x="48" y="80" width="124" height="88" rx="12" fill="#fffdf8"/><path d="M36 86 110 28l74 58z" fill="#d8bd95" stroke="#b08d5e" stroke-width="4" stroke-linejoin="round"/><rect x="98" y="116" width="26" height="52" rx="8" fill="#9fb39a"/><rect x="62" y="102" width="26" height="24" rx="6" fill="#cfe2ea"/><rect x="132" y="102" width="26" height="24" rx="6" fill="#cfe2ea"/><circle cx="178" cy="56" r="14" fill="#fff" opacity=".6"/><circle cx="196" cy="86" r="8" fill="#fff" opacity=".6"/><circle cx="34" cy="64" r="10" fill="#fff" opacity=".6"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" style="background:var(--white)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Služby</p>
+      <h2>Úklid, na který se dá spolehnout</h2>
+    </div>
+    <div class="rows">
+      <article class="row"><span class="n">01</span><h3>Domácnosti, firmy i prodejny</h3><p>Veškerý úklidový servis bytových jednotek, rodinných domů, kanceláří, komerčních objektů a prodejních prostor.</p></article>
+      <article class="row"><span class="n">02</span><h3>Interiéry automobilů</h3><p>Ruční čištění interiéru auta, důkladně a bez spěchu.</p></article>
+      <article class="row"><span class="n">03</span><h3>Koberce a čalouněný nábytek</h3><p>Čištění provádím na místě, takže nic nemusíte nikam vozit.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="setrne">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#d8bd95">Šetrný postup</p>
+    <blockquote>Koberce a čalounění čistím <em>neagresivní technologií</em> a biologicky odbouratelnými látkami.</blockquote>
+    <p>Šetrné k vašim věcem i k prostředí, ve kterém žijete nebo pracujete.</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Kontakt</p>
+      <h2 style="margin:14px 0 22px">Napište nebo zavolejte</h2>
+      <a class="tel" href="tel:+420605087151">+420 605 087 151</a>
+      <dl class="facts">
+        <div><dt>E-mail</dt><dd><a href="mailto:ivana.bart@seznam.cz">ivana.bart@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Luční 1339, 757 01 Valašské Meziříčí<br><a href="https://mapy.cz/zakladni?q=Lu%C4%8Dn%C3%AD%201339%2C%20757%2001%20Va%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <h3>Nezávazná poptávka</h3>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete uklidit?<textarea name="zprava" required></textarea></label>
+      <button class="btn main" type="submit">Odeslat poptávku</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><strong>Ivana Bartečková – úklidové služby</strong><span>Luční 1339, 757 01 Valašské Meziříčí</span></div></footer>
+<a class="float-call" href="tel:+420605087151" aria-label="Zavolat 605 087 151">Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(this);
+  var body='Jméno: '+(f.get('jmeno')||'')+'\nTelefon: '+(f.get('tel')||'')+'\n\n'+(f.get('zprava')||'');
+  location.href='mailto:ivana.bart@seznam.cz?subject='+encodeURIComponent('Poptávka úklidu z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host=document.getElementById('arch');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,50);
+  const camDir=new THREE.Vector3(3.6,2.3,6.4);
+  const look=new THREE.Vector3(0,.85,0);
+
+  const key=new THREE.DirectionalLight(0xfff1dc,2.2);
+  key.position.set(3,6,4); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.radius=6;key.shadow.bias=-.0004;
+  scene.add(key);
+
+  const M=(c,r=.55,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:r,metalness:0},o));
+  const g=new THREE.Group(); scene.add(g);
+
+  // podstavec (lathe se zaoblenou hranou)
+  const pp=[[0,0],[2.15,0],[2.25,.04],[2.3,.12],[2.25,.2],[2.1,.24],[0,.24]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const ped=new THREE.Mesh(new THREE.LatheGeometry(pp,72),M(0xe9dcc3,.5,{clearcoat:.3}));
+  ped.receiveShadow=true; ped.position.y=-.24; g.add(ped);
+
+  // domek
+  const house=new THREE.Group(); g.add(house); house.position.set(-.2,0,-.1);
+  const body=new THREE.Mesh(new RoundedBoxGeometry(1.95,1.15,1.35,6,.09),M(0xfbf8f0,.6));
+  body.position.y=.575; body.castShadow=body.receiveShadow=true; house.add(body);
+  const sh=new THREE.Shape(); sh.moveTo(-1.08,0);sh.lineTo(1.08,0);sh.lineTo(0,.78);sh.lineTo(-1.08,0);
+  const roof=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:1.55,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:6,curveSegments:8}),M(0xc79f6b,.45,{clearcoat:.2}));
+  roof.position.set(0,1.06,-.78); roof.castShadow=true; house.add(roof);
+  const ch=new THREE.Mesh(new RoundedBoxGeometry(.24,.5,.24,4,.04),M(0xe9dcc3,.6));
+  ch.position.set(.5,1.65,-.2); ch.castShadow=true; house.add(ch);
+  const door=new THREE.Mesh(new RoundedBoxGeometry(.38,.7,.08,4,.03),M(0x7e9d8a,.4,{clearcoat:.5}));
+  door.position.set(0,.35,.7); house.add(door);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(.03,16,12),M(0xd8bd95,.2,{metalness:1}));
+  knob.position.set(.1,.35,.76); house.add(knob);
+  for(const x of [-.55,.55]){
+    const fr=new THREE.Mesh(new RoundedBoxGeometry(.36,.36,.08,4,.03),M(0xffffff,.4));
+    fr.position.set(x,.72,.7); house.add(fr);
+    const gl=new THREE.Mesh(new RoundedBoxGeometry(.28,.28,.09,3,.02),M(0xbfe0ee,.05,{clearcoat:1,metalness:.1,envMapIntensity:1.6}));
+    gl.position.set(x,.72,.71); house.add(gl);
+  }
+
+  // sprej
+  const spray=new THREE.Group(); g.add(spray); spray.position.set(1.35,0,.85); spray.rotation.y=-.6;
+  const bp=[[0,0],[.26,0],[.3,.04],[.31,.12],[.31,.75],[.27,.88],[.16,.95],[.14,1.02],[0,1.02]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const bottle=new THREE.Mesh(new THREE.LatheGeometry(bp,48),M(0xa9c6b2,.12,{clearcoat:1,transparent:true,opacity:.82}));
+  bottle.castShadow=true; spray.add(bottle);
+  const liquid=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.5,32),M(0xe5f2dc,.1,{transparent:true,opacity:.6}));
+  liquid.position.y=.3; spray.add(liquid);
+  const head=new THREE.Mesh(new RoundedBoxGeometry(.34,.2,.22,4,.06),M(0x46604f,.35,{clearcoat:.6}));
+  head.position.set(.06,1.17,0); head.castShadow=true; spray.add(head);
+  const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,.22,20),M(0x46604f,.35));
+  nozzle.rotation.z=Math.PI/2; nozzle.position.set(.28,1.2,0); spray.add(nozzle);
+  const trig=new THREE.Mesh(new RoundedBoxGeometry(.07,.3,.1,3,.025),M(0x2f4538,.4));
+  trig.position.set(.22,1.0,0); trig.rotation.z=-.35; spray.add(trig);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.12,20),M(0x46604f,.35)); stem.position.y=1.08; spray.add(stem);
+
+  // bubliny
+  const bubbles=[];
+  const bm=M(0xffffff,0,{transparent:true,opacity:.16,iridescence:1,iridescenceIOR:1.4,envMapIntensity:2.2,clearcoat:1});
+  for(let i=0;i<16;i++){
+    const r=.06+((i*37)%10)/10*.17;
+    const b=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),bm);
+    b.userData={a:i*2.4,x:-1.6+((i*53)%100)/100*3.2,z:-.8+((i*29)%100)/100*2,sp:.12+((i*17)%10)/100,ph:(i*0.37)%1};
+    g.add(b); bubbles.push(b);
+  }
+
+  // jiskry
+  const spark=new THREE.Shape();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?.05:.18;spark[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
+  const sg=new THREE.ExtrudeGeometry(spark,{depth:.02,bevelEnabled:true,bevelSize:.012,bevelThickness:.01,bevelSegments:2});
+  const stars=[[-1.5,1.9,.5],[1.4,2.1,-.2],[.2,2.6,.6]].map(p=>{const m=new THREE.Mesh(sg,M(0xfff6d8,.2,{emissive:0xffe9b0,emissiveIntensity:.5}));m.position.set(...p);g.add(m);return m});
+
+  function fit(){
+    const w=host.clientWidth,h=host.clientHeight; if(!w||!h)return;
+    renderer.setSize(w,h,false); cam.aspect=w/h;
+    const k=cam.aspect<.85?1.5/Math.pow(cam.aspect,.55):1.5;
+    cam.position.copy(camDir).multiplyScalar(k); cam.lookAt(look); cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(fit).observe(host); fit();
+
+  const mouse={x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{mouse.tx=(e.clientX/innerWidth-.5)*2;mouse.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+
+  function frame(t){
+    t=t/1000;
+    mouse.x+=(mouse.tx-mouse.x)*.05; mouse.y+=(mouse.ty-mouse.y)*.05;
+    g.rotation.y=.35+Math.sin(t*.25)*.28+mouse.x*.35;
+    g.position.y=Math.sin(t*.8)*.03;
+    cam.position.y=camDir.y*1.12+mouse.y*-.25; cam.lookAt(look);
+    bubbles.forEach(b=>{const u=b.userData,p=((t*u.sp+u.ph)%1);
+      b.position.set(u.x+Math.sin(t*.7+u.a)*.18,.3+p*3.4,u.z+Math.cos(t*.5+u.a)*.15);
+      b.scale.setScalar(Math.min(1,p*6)*(1-Math.max(0,p-.85)*6.5));});
+    stars.forEach((s,i)=>{s.rotation.z=t*.6+i;s.scale.setScalar(.8+Math.sin(t*1.6+i*2)*.25)});
+    renderer.render(scene,cam);
+  }
+  host.classList.add('ok');
+  if(still){frame(1500)}
+  else{
+    let vis=true; new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(host);
+    renderer.setAnimationLoop(t=>{if(vis)frame(t)});
+  }
+}catch(err){console.warn('3D nelze zobrazit',err)}
+</script>
+</body>
+</html>

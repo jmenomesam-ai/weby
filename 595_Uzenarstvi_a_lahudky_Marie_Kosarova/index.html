@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uzenářství a lahůdky Marie Košařová, Zlín</title>
+<meta name="description" content="Řeznictví a uzenářství s lahůdkami ve Zlíně: maso, uzeniny, saláty a chlebíčky. Marie Košařová.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,500;0,700;0,800;1,500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%;display:block}
+a,button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.demo{font:500 13px/1.35 system-ui,Segoe UI,sans-serif;text-align:center;padding:8px 14px;background:var(--demo-bg,#111);color:var(--demo-fg,#fff);position:relative;z-index:60}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 22px;border-radius:99px;display:none;align-items:center;justify-content:center;gap:8px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:760px){.fab{display:inline-flex}}
+.scene{position:relative;overflow:hidden}
+.scene canvas{display:block;width:100%;height:100%}
+.scene .fb{display:none}
+.scene.nogl .fb{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scene.nogl canvas{display:none}
+.sr{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700;cursor:pointer;border:0}
+form label{display:block;font-size:.9rem;margin:0 0 4px}
+form input,form textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid currentColor;background:transparent;border-radius:var(--r-in,8px)}
+form textarea{min-height:110px;resize:vertical}
+.row{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--kraft:#dcc29a;--kraft2:#cfae7e;--board:#202d27;--wood:#8a5a30;--red:#a9372a;--chalk:#f4f1e6;--ink:#2b1c12;--focus:#a9372a;--demo-bg:#2b1c12;--demo-fg:#f4e7cf;--fab-bg:#a9372a;--fab-fg:#fff;--r-in:6px}
+body{font-family:Vollkorn,Georgia,serif;font-size:1.12rem;background:var(--kraft);background-image:radial-gradient(rgba(90,55,20,.12) 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:6px 6px,11px 11px;background-position:0 0,2px 3px;color:var(--ink);line-height:1.6}
+.k{font-family:Kalam,cursive}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px}
+.lg{font:800 1.3rem Vollkorn;text-decoration:none;line-height:1.1}
+.lg small{display:block;font:700 1.15rem Kalam;color:var(--red)}
+.hp{background:var(--ink);color:#f4e7cf;padding:0 20px;min-height:46px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;border-radius:6px;white-space:nowrap}
+.tab{display:grid;grid-template-columns:1fr 1fr;background:var(--board);border:16px solid var(--wood);border-image:linear-gradient(135deg,#a8743e,#6e4422) 1;box-shadow:0 0 0 3px #3b2412,0 24px 40px rgba(60,30,10,.45),inset 0 0 60px rgba(0,0,0,.5);color:var(--chalk);margin-top:10px;position:relative}
+.tab .l{padding:clamp(24px,4vw,56px)}
+.tab .scene{min-height:420px}
+.tab .scene:after{content:"";position:absolute;inset:0;pointer-events:none}
+.chalk{font-family:Kalam;color:#f4d98a;font-size:1.35rem;margin-bottom:6px;transform:rotate(-2deg);display:inline-block}
+h1{font:800 clamp(2.2rem,4.6vw,3.6rem)/1.03 Vollkorn;margin-bottom:14px}
+h1 em{font-style:italic;color:#ffb3a2}
+.tab p{font-size:1.2rem;opacity:.92;max-width:32ch;margin-bottom:24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border-radius:6px}.btn.p{background:var(--red);color:#fff;box-shadow:3px 3px 0 #000}.btn.s{border:2px dashed var(--chalk);color:var(--chalk)}
+.menu{padding:60px 0 20px}
+.menu h2{font:800 clamp(2rem,4.5vw,3rem) Vollkorn;margin-bottom:6px}
+.menu .sub{font:700 1.5rem Kalam;color:var(--red);margin-bottom:26px;display:block}
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tag{background:#fff7e6;padding:34px 20px 24px;text-align:center;border-radius:6px 6px 14px 14px;position:relative;box-shadow:0 8px 0 rgba(90,55,20,.22);transform:rotate(var(--r,0deg))}
+.tag:before{content:"";position:absolute;left:50%;top:10px;width:14px;height:14px;background:var(--kraft);border-radius:50%;box-shadow:inset 0 0 0 3px #7a5a3a;transform:translateX(-50%)}
+.tag:nth-child(1){--r:-1.2deg}.tag:nth-child(2){--r:1deg}.tag:nth-child(3){--r:-.8deg}.tag:nth-child(4){--r:1.3deg}
+.tag svg{width:60px;height:60px;stroke:var(--red);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.tag b{font:800 1.4rem Vollkorn;display:block}
+.contact{background:var(--red);color:#fff7e8;margin-top:60px;padding:56px 0 110px;border-top:8px double #f0d8b6}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.contact h2{font:800 clamp(2rem,4.4vw,3rem) Vollkorn;margin-bottom:12px}
+.bigtel{display:block;font:800 clamp(2rem,6.2vw,3.6rem) Vollkorn;color:#fff;text-decoration:none;margin-bottom:10px;white-space:nowrap}
+.contact p{margin-bottom:6px;overflow-wrap:anywhere}.contact a{color:#ffe9c9}
+.contact form input,.contact form textarea{border:2px solid #f0d8b6;color:#fff;background:rgba(0,0,0,.12)}
+.contact .btn{width:100%;background:#fff7e6;color:var(--red);font-weight:800}
+@media(max-width:860px){.tab{grid-template-columns:1fr;border-width:12px}.tab .scene{min-height:340px;order:2}.tags{grid-template-columns:1fr 1fr}.contact .in{grid-template-columns:1fr}.hp{display:none}.tab .l{padding:26px 16px}.btn{padding:0 16px;font-size:1rem;white-space:nowrap}.tab{border-width:10px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Uzenářství a lahůdky Marie Košařová – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header><a class="lg" href="#"><small>uzenářství a lahůdky</small>Marie Košařová</a><a class="hp" href="tel:+420733184068">+420 733 184 068</a></header>
+<main>
+<section class="tab">
+ <div class="l"><span class="chalk">dnes u nás ve Zlíně</span>
+  <h1>Maso, uzeniny a <em>chlebíčky</em></h1>
+  <p>Řeznictví a uzenářství s lahůdkami. Nabídka masa, uzenin, salátů a chlebíčků.</p>
+  <div class="cta"><a class="btn p" href="tel:+420733184068">Zavolat +420 733 184 068</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div></div>
+ <div class="scene" id="sc" role="img" aria-label="Třírozměrný model mísy s chlebíčky se šunkou, vejcem, okurkou a rajčetem">
+  <svg class="fb" viewBox="0 0 300 260" aria-hidden="true"><ellipse cx="150" cy="190" rx="120" ry="34" fill="#f4f1e6"/><rect x="85" y="130" width="130" height="40" rx="14" fill="#e8c27a"/><ellipse cx="150" cy="128" rx="52" ry="16" fill="#e99a95"/><circle cx="150" cy="118" r="14" fill="#f4f1e6"/></svg>
+ </div>
+</section>
+<section class="menu"><h2>Z naší nabídky</h2><span class="sub">všechno na jednom místě</span>
+ <div class="tags">
+  <div class="tag"><svg viewBox="0 0 48 48"><path d="M8 28c0-10 9-18 20-18 8 0 12 5 12 11 0 10-8 17-19 17-8 0-13-4-13-10z"/><circle cx="27" cy="22" r="5"/></svg><b>Maso</b></div>
+  <div class="tag"><svg viewBox="0 0 48 48"><path d="M6 12h36M16 12v8M32 12v8"/><rect x="9" y="20" width="14" height="22" rx="7"/><rect x="25" y="20" width="14" height="22" rx="7"/></svg><b>Uzeniny</b></div>
+  <div class="tag"><svg viewBox="0 0 48 48"><path d="M6 24h36c0 10-8 18-18 18S6 34 6 24zM14 24c0-6 4-10 10-10s10 4 10 10M20 12c0-4 4-6 6-2"/></svg><b>Saláty</b></div>
+  <div class="tag"><svg viewBox="0 0 48 48"><rect x="6" y="26" width="36" height="10" rx="4"/><path d="M10 26c2-6 8-8 14-8s12 2 14 8M16 20l2-5M26 18l1-5M34 21l3-4"/></svg><b>Chlebíčky</b></div>
+ </div>
+</section>
+</main>
+</div>
+<section class="contact" id="kontakt"><div class="wrap in">
+ <div><h2>Zastavte se nebo zavolejte</h2><a class="bigtel" href="tel:+420733184068">+420 733 184 068</a><p><a href="mailto:reznictvi.kosar@seznam.cz">reznictvi.kosar@seznam.cz</a></p><p>J. A. Bati 5520, 760 01 Zlín</p><p><a href="https://mapy.cz/zakladni?q=J.%20A.%20Bati%205520%2C%20760%2001%20Zl%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+ <form id="f" novalidate><div class="row"><label for="j">Jméno</label><input id="j" name="jmeno" autocomplete="name"></div>
+  <div class="row"><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+  <div class="row"><label for="m">Zpráva</label><textarea id="m" name="zprava"></textarea></div>
+  <button class="btn" type="submit">Odeslat zprávu</button></form>
+</div></section>
+<a class="fab" href="tel:+420733184068" aria-label="Zavolat">📞 Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const IS_SMALL=innerWidth<800;
+function stage(host,o={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){host.classList.add('nogl');return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,IS_SMALL?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=o.exposure||1;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const base=new THREE.Vector3(...(o.cam||[0,1.5,7]));
+ const look=new THREE.Vector3(...(o.look||[0,0.8,0]));
+ const camera=new THREE.PerspectiveCamera(o.fov||35,1,0.1,100);
+ const mouse={x:0,y:0,tx:0,ty:0};
+ addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5;},{passive:true});
+ const api={scene,camera,renderer,mouse,reduce,tick:null,base,look};
+ function resize(){const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const k=o.fit?Math.max(1,o.fit/camera.aspect):1;camera.position.set(base.x*k,base.y,base.z*k);camera.updateProjectionMatrix();api.k=k;draw(0);}
+ const clock=new THREE.Clock();let vis=true;
+ function draw(t){const p=o.parallax==null?.6:o.parallax;
+  camera.position.x=base.x*(api.k||1)+mouse.x*p;camera.position.y=base.y-mouse.y*p*.6;
+  camera.lookAt(look);api.tick&&api.tick(t,mouse);renderer.render(scene,camera);}
+ function loop(){requestAnimationFrame(loop);mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;if(vis)draw(clock.getElapsedTime());}
+ new ResizeObserver(resize).observe(host);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+ api.start=()=>{resize();if(reduce)draw(o.still||2);else loop();};
+ return api;
+}
+function keyLight(scene,{pos=[4,7,5],color=0xffffff,intensity=2.2,size=6}={}){
+ const l=new THREE.DirectionalLight(color,intensity);l.position.set(...pos);l.castShadow=true;
+ const m=IS_SMALL?1024:2048;l.shadow.mapSize.set(m,m);const c=l.shadow.camera;c.left=-size;c.right=size;c.top=size;c.bottom=-size;c.near=.5;c.far=30;
+ l.shadow.radius=6;l.shadow.bias=-.0004;l.shadow.normalBias=.02;scene.add(l);return l;}
+function floor(scene,y=0,opacity=.28,color=0x000000,size=40){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity,color}));
+ m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}
+function pbr(color,o={}){return new THREE.MeshPhysicalMaterial(Object.assign({color,roughness:.5,metalness:0},o));}
+function shadowAll(g){g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});return g;}
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+function mailForm(form,to,subj){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
+ const body=`Jméno: ${d.get('jmeno')||''}\nTelefon: ${d.get('tel')||''}\n\n${d.get('zprava')||''}`;
+ location.href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;});}
+
+mailForm(document.getElementById('f'),'reznictvi.kosar@seznam.cz','Dotaz z webu – uzenářství a lahůdky');
+const S=stage(document.getElementById('sc'),{cam:[0,6.4,10.8],look:[0,.5,0],fov:34,parallax:.7,exposure:1.0,fit:.9});
+if(S){const {scene}=S;
+ keyLight(scene,{pos:[3,9,5],color:0xfff0dc,intensity:2.2,size:6});floor(scene,0,.3,0x000000);
+ const china=pbr(0xfbfaf6,{roughness:.2,clearcoat:1});
+ const plate=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[3.0,0],[3.4,.08],[3.7,.35],[3.8,.42],[3.7,.44],[3.35,.2],[3.0,.14],[0,.14]].map(p=>new THREE.Vector2(p[0],p[1])),96),china);plate.scale.setScalar(.82);scene.add(plate);
+ const rnd=(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+ const bread=pbr(0xe9c88a,{roughness:.8}),crust=pbr(0xc88f45,{roughness:.8}),spread=pbr(0xf4ead0,{roughness:.55}),ham=pbr(0xe6928c,{roughness:.45,clearcoat:.3,side:THREE.DoubleSide}),egg=pbr(0xfffdf5,{roughness:.35,clearcoat:.5}),yolk=pbr(0xf5b01f,{roughness:.4}),cuc=pbr(0x6fa83c,{roughness:.4,clearcoat:.4}),cucR=pbr(0x3f7a24,{roughness:.5}),tom=pbr(0xd1382a,{roughness:.35,clearcoat:.6}),par=pbr(0x2f7d2e,{roughness:.7}),sal=pbr(0xb3413a,{roughness:.5}),pep=pbr(0xe0661e,{roughness:.4});
+ function disc(r,h,m,y,x=0,z=0){const d=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,40),m);d.position.set(x,y,z);return d;}
+ function ham_(x,y,z,s=1){const m=new THREE.Mesh(new THREE.SphereGeometry(.5,32,16),ham);m.scale.set(1.35*s,.16,.9*s);m.position.set(x,y,z);m.rotation.y=rnd()*3;return m;}
+ function sand(type){const g=new THREE.Group();
+  g.add(new THREE.Mesh(new RoundedBoxGeometry(1.9,.26,1.2,4,.09),crust));const top=new THREE.Mesh(new RoundedBoxGeometry(1.8,.22,1.1,4,.09),bread);top.position.y=.06;g.add(top);
+  const sp=new THREE.Mesh(new RoundedBoxGeometry(1.7,.14,1.0,4,.06),spread);sp.position.y=.25;g.add(sp);
+  if(type===0){g.add(ham_(-.3,.38,0,1));g.add(ham_(.35,.42,.05,.9));
+   for(const x of[-.55,0,.55]){g.add(disc(.2,.06,cuc,.52,x,.0));g.add(disc(.205,.03,cucR,.5,x,.0));}
+   const e=disc(.22,.06,egg,.6,0,0);g.add(e);g.add(disc(.1,.07,yolk,.62,0,0));}
+  if(type===1){for(let i=0;i<3;i++){g.add(disc(.3,.05,sal,.34+i*.04,-.55+i*.55,0));}
+   for(const x of[-.55,.55]){g.add(disc(.2,.05,cuc,.5,x,.28));g.add(disc(.205,.03,cucR,.48,x,.28));}
+   for(let i=0;i<5;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.07,.025,8,16),pep);r.rotation.x=Math.PI/2;r.position.set(-.6+i*.3,.58,-.25);g.add(r);}}
+  if(type===2){const dom=new THREE.Mesh(new THREE.SphereGeometry(.75,40,16),spread);dom.scale.set(1.05,.3,.62);dom.position.y=.36;g.add(dom);
+   for(const x of[-.55,0,.55]){g.add(disc(.22,.06,egg,.6+(x===0?.04:0),x,0));g.add(disc(.1,.07,yolk,.63+(x===0?.04:0),x,0));}
+   for(const x of[-.3,.3]){g.add(disc(.24,.07,tom,.58,x,.38));}
+   for(let i=0;i<10;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),par);s.position.set((rnd()-.5)*1.4,.62+rnd()*.12,(rnd()-.5)*.5);g.add(s);}}
+  return g;}
+ const grp=new THREE.Group();scene.add(grp);
+ [[0,0,1.6,0],[-1.75,1,-.9,1],[1.75,2,-.9,2]].forEach(([x,t,z,i])=>{const s=sand(t);s.position.set(x,.5,z+ (t===0?0:0));s.rotation.y=(t-1)*.35;grp.add(s);});
+ // zelena petrzel a rajce na misce
+ for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),par);s.position.set(-2.9+rnd()*.5,.5,2+rnd()*.5);s.scale.set(1,.5,1);grp.add(s);}
+ shadowAll(grp);
+ S.tick=(t)=>{grp.rotation.y=Math.sin(t*.4)*.5+S.mouse.x*.5;};
+ S.start();}
+</script>
+</body>
+</html>

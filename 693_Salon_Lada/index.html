@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Láďa – masáže, Valašské Meziříčí</title>
+<meta name="description" content="Salon Láďa: léčba bolestí pohybového aparátu, thajské a medové detoxikační masáže, reiki, tens, míčkování, reflexní terapie a taping.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,500;0,700;1,500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f3e6c9;--honey:#d38a14;--bark:#3d2812;--clay:#9b4a22;--cream:#fbf2dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vollkorn',Georgia,serif;font-size:19px;line-height:1.6;color:var(--bark);background:var(--paper);background-image:repeating-linear-gradient(0deg,rgba(100,60,20,.035) 0 2px,transparent 2px 5px);overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px dashed var(--clay);outline-offset:3px}
+.bar{background:var(--bark);color:var(--paper);text-align:center;font-size:14px;padding:7px 12px}
+.hand{font-family:'Kalam',cursive;color:var(--clay)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+header .l{font-size:28px;font-weight:700;text-decoration:none}
+header a.t{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:30px;background:var(--bark);color:var(--paper);text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:10px 0 60px}
+.hex{position:relative;aspect-ratio:1/1.05;width:100%;max-width:600px;background:radial-gradient(circle at 50% 38%,#ffe9a8,#e9a82c 80%);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+#scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;width:100%;height:100%}.nogl .fb{display:block}
+.hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1.02;margin:6px 0 18px}
+.hero h1 em{color:var(--clay)}
+.hero p{margin-bottom:24px;max-width:26em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:52px;padding:0 28px;display:inline-flex;align-items:center;background:var(--clay);color:#fff3df;text-decoration:none;font-weight:700;font-size:19px;border-radius:8px 24px 8px 24px;border:2px solid var(--bark);box-shadow:4px 4px 0 var(--bark);font-family:inherit;cursor:pointer}
+.btn.l{background:var(--cream);color:var(--bark)}
+h2{font-size:clamp(30px,4vw,52px);line-height:1.08;margin-bottom:18px}
+.combs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.cell{position:relative;background:var(--cream);border:2px solid var(--bark);padding:22px 20px;border-radius:6px 28px 6px 28px;min-height:130px;font-weight:500}
+.cell:nth-child(odd){transform:translateY(10px)}
+.cell b{display:block;font-size:21px}
+.cell i{position:absolute;top:-14px;right:14px;font-style:normal;font-family:'Kalam',cursive;color:#fff;background:var(--honey);border-radius:20px;padding:0 12px;font-size:17px;border:2px solid var(--bark)}
+.kon{background:var(--bark);color:var(--paper);margin-top:60px;padding:60px 0 100px;border-top:6px double var(--honey)}
+.kon .in{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.kon h2{color:#ffd37a}
+.tel{font-size:clamp(34px,5.4vw,70px);font-weight:700;color:#fff;text-decoration:none;display:block;line-height:1.1;margin:8px 0 14px;white-space:nowrap}
+.kon p{margin:4px 0;overflow-wrap:anywhere}
+form{display:grid;gap:10px}
+label{font-family:'Kalam',cursive;font-size:19px;color:#ffd37a}
+input,textarea{font:inherit;width:100%;padding:12px 14px;border:2px solid #6b4a24;border-radius:8px;background:#fbf2dc;color:var(--bark);min-height:48px}
+textarea{min-height:110px}
+.kon .btn{background:var(--honey);color:var(--bark);box-shadow:4px 4px 0 #000}
+footer{background:#2b1c0c;color:#cdb98f;text-align:center;font-size:14px;padding:16px 16px 90px}
+.call{position:fixed;right:14px;bottom:14px;z-index:9;display:none;min-height:52px;padding:0 26px;border-radius:8px 24px 8px 24px;background:var(--clay);color:#fff3df;align-items:center;text-decoration:none;font-weight:700;border:2px solid var(--bark)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hex{margin:0 auto;max-width:460px}.combs{grid-template-columns:1fr 1fr}.kon .in{grid-template-columns:1fr}.call{display:inline-flex}header .l{font-size:22px}header a.t{padding:0 14px}}
+@media(max-width:480px){.combs{grid-template-columns:1fr}.cell:nth-child(odd){transform:none}.tel{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Salon Láďa – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header><a class="l" href="#">Salon Láďa</a><a class="t" href="tel:+420603474928">603 474 928</a></header>
+<section class="hero">
+  <div>
+    <span class="hand" style="font-size:26px">masáže a terapie</span>
+    <h1>Úleva pro <em>záda</em>, svaly i&nbsp;hlavu</h1>
+    <p>Nabízíme vyšetření a léčbu bolestí pohybového aparátu, thajské i medové detoxikační masáže či reiki terapii, tens a míčkování.</p>
+    <div class="btns"><a class="btn" href="tel:+420603474928">Zavolat</a><a class="btn l" href="#kontakt">Napsat</a></div>
+  </div>
+  <div class="hex" id="hex">
+    <div id="scene" aria-label="Trojrozměrné plástve s medem a dřevěnou medovou naběračkou"></div>
+    <svg class="fb" viewBox="0 0 300 300" aria-hidden="true"><polygon points="90,60 210,60 270,150 210,240 90,240 30,150" fill="#d38a14" stroke="#3d2812" stroke-width="8"/></svg>
+  </div>
+</section>
+<section>
+  <h2>Co u nás najdete</h2>
+  <div class="combs">
+    <div class="cell"><i>1</i><b>Bolesti pohybového aparátu</b>Vyšetření a léčba.</div>
+    <div class="cell"><i>2</i><b>Thajské masáže</b>Thajská masáž.</div>
+    <div class="cell"><i>3</i><b>Medové detoxikační</b>Masáže medem.</div>
+    <div class="cell"><i>4</i><b>Reiki terapie</b>Reiki.</div>
+    <div class="cell"><i>5</i><b>Tens a míčkování</b>Doplňkové metody.</div>
+    <div class="cell"><i>6</i><b>Reflexní terapie</b>Provádíme ji také.</div>
+    <div class="cell"><i>7</i><b>Taping</b>Lepení pásek na tělo.</div>
+  </div>
+</section>
+</div>
+<section class="kon" id="kontakt"><div class="wrap in">
+  <div>
+    <h2>Objednejte se</h2>
+    <a class="tel" href="tel:+420603474928">+420 603 474 928</a>
+    <p><a href="mailto:salonlada@seznam.cz">salonlada@seznam.cz</a></p>
+    <p>Jiráskova 469/5, 757 01 Valašské Meziříčí, Krásno nad Bečvou</p>
+    <p><a href="https://mapy.cz/zakladni?q=Jir%C3%A1skova%20469/5%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD%2C%20Kr%C3%A1sno%20nad%20Be%C4%8Dvou" target="_blank" rel="noopener" style="color:#ffd37a">Otevřít na Mapy.cz</a></p>
+  </div>
+  <form id="f">
+    <div><label for="j">Jméno</label><input id="j" name="jmeno" required autocomplete="name"></div>
+    <div><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+    <div><label for="m">Zpráva</label><textarea id="m" name="zprava" required></textarea></div>
+    <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+<footer>Salon Láďa · Jiráskova 469/5, Valašské Meziříčí · +420 603 474 928</footer>
+<a class="call" href="tel:+420603474928">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+location.href='mailto:salonlada@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+f.jmeno.value+'\nTelefon: '+f.tel.value+'\n\n'+f.zprava.value);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene'),hex=document.getElementById('hex');
+function gl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(!gl()){hex.classList.add('nogl')}else{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,80);cam.position.set(0,7,11);cam.lookAt(0,.3,0);
+const sun=new THREE.DirectionalLight(0xfff0d0,2.3);sun.position.set(3,9,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});scene.add(sun);
+// šestiúhelníkové buňky
+const R=1.0;
+function hexShape(rad){const s=new THREE.Shape();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;const x=Math.cos(a)*rad,y=Math.sin(a)*rad;i?s.lineTo(x,y):s.moveTo(x,y)}s.closePath();return s}
+const wax=new THREE.MeshPhysicalMaterial({color:0xe6b04a,roughness:.5,clearcoat:.3});
+const honey=new THREE.MeshPhysicalMaterial({color:0xe08e0b,roughness:.04,transmission:.4,thickness:1,ior:1.5,clearcoat:1,attenuationColor:new THREE.Color(0xb35c00),attenuationDistance:.8});
+const comb=new THREE.Group();
+const wall=new THREE.Shape();const outer=hexShape(R),hole=hexShape(R*.8);wall.curves=outer.curves;wall.holes=[new THREE.Path(hole.getPoints())];
+const wallGeo=new THREE.ExtrudeGeometry(outer,{depth:.7,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3});
+wallGeo.rotateX(-Math.PI/2);
+const hgeo=new THREE.ExtrudeGeometry(hexShape(R*.8),{depth:.45,bevelEnabled:true,bevelSize:.02,bevelThickness:.05,bevelSegments:4});hgeo.rotateX(-Math.PI/2);
+const pos=[[0,0]];const d=Math.sqrt(3)*R*1.02;for(let i=0;i<6;i++){const a=i*Math.PI/3;pos.push([Math.cos(a)*d,Math.sin(a)*d])}
+const cells=[];
+pos.forEach((p,i)=>{
+ // vnější hexagon – jen tenká zeď vzniká tak, že vnější tvar je vosk a med překrývá
+ const ring=new THREE.Mesh(wallGeo,wax);ring.position.set(p[0],0,p[1]);ring.castShadow=true;ring.receiveShadow=true;comb.add(ring);
+ const h=new THREE.Mesh(hgeo,honey);h.position.set(p[0],.38+(i%3)*.05,p[1]);comb.add(h);cells.push(h)});
+comb.position.y=-1.6;scene.add(comb);
+// naběračka
+const dip=new THREE.Group();
+const woodM=new THREE.MeshPhysicalMaterial({color:0xb98b55,roughness:.55,clearcoat:.2});
+const handle=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,2.2,20),woodM);handle.position.y=1.9;handle.castShadow=true;dip.add(handle);
+const prof=[];for(let i=0;i<=14;i++){const t=i/14;prof.push(new THREE.Vector2(.55+.04*Math.sin(t*Math.PI*8)*(t>.1&&t<.9?1:0),t*1.2))}
+const head=new THREE.Mesh(new THREE.LatheGeometry(prof,40),woodM);head.castShadow=true;dip.add(head);
+const cap=new THREE.Mesh(new THREE.SphereGeometry(.55,32,16,0,Math.PI*2,0,Math.PI/2),woodM);cap.position.y=1.2;dip.add(cap);
+const hon=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,1.2,40),new THREE.MeshPhysicalMaterial({color:0xd98400,roughness:.1,transmission:.2,clearcoat:1}));hon.position.y=.6;hon.scale.set(1.01,1,1.01);dip.add(hon);
+dip.position.set(0,1.7,-.2);dip.rotation.z=.2;scene.add(dip);
+const drop=new THREE.Mesh(new THREE.SphereGeometry(.18,24,16),new THREE.MeshPhysicalMaterial({color:0xe08e0b,roughness:0,transmission:.4,clearcoat:1,thickness:.3}));drop.scale.y=1.4;scene.add(drop);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.6;floor.receiveShadow=true;scene.add(floor);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.95?15:13;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function set(t){comb.rotation.y=t*.15+mx*.8;dip.position.y=1.7+Math.sin(t*.8)*.1;
+ const k=(t%2.4)/2.4;drop.position.set(-.1+Math.sin(0)*0,1.4-k*k*2.9,-.2);drop.visible=k<.97;drop.rotation.y=comb.rotation.y}
+function frame(){const t=clock.getElapsedTime();if(!reduce)set(t);cam.lookAt(0,.5,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+comb.rotation.y=.4;set(1.2);frame();
+}
+</script>
+</body>
+</html>

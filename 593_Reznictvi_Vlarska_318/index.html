@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Řeznictví Vlárská 318, Brumov-Bylnice</title>
+<meta name="description" content="Řeznické a uzenářské produkty v Brumově-Bylnici. Řeznictví Vlárská 318.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%;display:block}
+a,button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.demo{font:500 13px/1.35 system-ui,Segoe UI,sans-serif;text-align:center;padding:8px 14px;background:var(--demo-bg,#111);color:var(--demo-fg,#fff);position:relative;z-index:60}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 22px;border-radius:99px;display:none;align-items:center;justify-content:center;gap:8px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:760px){.fab{display:inline-flex}}
+.scene{position:relative;overflow:hidden}
+.scene canvas{display:block;width:100%;height:100%}
+.scene .fb{display:none}
+.scene.nogl .fb{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scene.nogl canvas{display:none}
+.sr{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700;cursor:pointer;border:0}
+form label{display:block;font-size:.9rem;margin:0 0 4px}
+form input,form textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid currentColor;background:transparent;border-radius:var(--r-in,8px)}
+form textarea{min-height:110px;resize:vertical}
+.row{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--terra:#c4623a;--terra2:#9f4524;--olive:#6b7a3a;--cream:#f8eedb;--sand:#efdcbc;--brown:#3b241a;--focus:#6b7a3a;--demo-bg:#6b7a3a;--demo-fg:#fff;--fab-bg:#c4623a;--fab-fg:#fff;--r-in:10px}
+body{font-family:Karla,system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.6;font-size:1.1rem}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.lg{font:400 1.35rem 'Young Serif';text-decoration:none;color:var(--terra2)}
+.hp{background:var(--terra);color:#fff;padding:0 20px;min-height:46px;display:inline-flex;align-items:center;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding:10px 0 70px}
+.cap{height:min(78vh,640px);min-height:480px;border-radius:999px;background:radial-gradient(ellipse at 50% 12%,#fff6e4 0,var(--sand) 60%,#e3c392 100%);border:10px solid #fff;box-shadow:0 0 0 3px var(--terra),0 30px 60px rgba(120,60,30,.28)}
+.kick{display:inline-flex;gap:10px;align-items:center;font-weight:700;color:var(--olive);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin-bottom:16px}
+.kick:before{content:"";width:34px;height:3px;background:var(--olive);border-radius:2px}
+h1{font-size:clamp(2.5rem,5.5vw,4.4rem);margin-bottom:18px;color:var(--brown)}
+h1 em{font-style:normal;color:var(--terra)}
+.lead{font-size:1.3rem;max-width:30ch;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border-radius:99px}.btn.p{background:var(--terra);color:#fff;box-shadow:0 8px 0 var(--terra2)}.btn.s{border:2px solid var(--brown)}
+.tiles{height:34px;background:repeating-linear-gradient(90deg,var(--terra) 0 34px,var(--cream) 34px 36px),var(--terra);border-block:3px solid var(--brown)}
+.tiles{background:linear-gradient(45deg,var(--terra2) 25%,transparent 25%) 0 0/34px 34px,linear-gradient(-45deg,var(--terra2) 25%,transparent 25%) 0 0/34px 34px,linear-gradient(45deg,transparent 75%,var(--terra2) 75%) 0 0/34px 34px,linear-gradient(-45deg,transparent 75%,var(--terra2) 75%) 0 0/34px 34px,var(--terra)}
+.strip{padding:70px 0 20px}
+.strip h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:24px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 28px;-webkit-overflow-scrolling:touch}
+.pc{flex:0 0 min(78vw,360px);scroll-snap-align:start;background:#fff;border-radius:28px;padding:30px;border:3px solid var(--brown);box-shadow:8px 8px 0 var(--olive)}
+.pc svg{width:72px;height:72px;margin-bottom:12px}
+.pc h3{font-size:1.6rem;margin-bottom:8px}
+.contact{background:var(--olive);color:#fff;margin-top:50px;padding:70px 0 110px;border-radius:60px 60px 0 0}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:14px}
+.bigtel{display:block;font:400 clamp(2rem,6.2vw,3.6rem) 'Young Serif';color:#fff;text-decoration:none;margin-bottom:12px;white-space:nowrap}
+.contact p{margin-bottom:6px;overflow-wrap:anywhere}.contact a{color:#fff}
+.contact form input,.contact form textarea{border:2px solid rgba(255,255,255,.75);color:#fff;background:rgba(255,255,255,.1)}
+.contact .btn{width:100%;background:var(--cream);color:var(--brown);font-weight:700}
+@media(max-width:860px){.hero,.contact .in{grid-template-columns:1fr}.cap{height:460px;min-height:0;max-width:340px;margin:0 auto;width:100%}.hp{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Řeznictví Vlárská 318 – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header><a class="lg" href="#">Řeznictví Vlárská 318</a><a class="hp" href="tel:+420777575889">+420 777 575 889</a></header>
+<main>
+<div class="hero">
+ <div class="scene cap" id="sc" role="img" aria-label="Třírozměrný model uzenin: šunka a řetězy špekáčků zavěšené na dřevěném trámu">
+  <svg class="fb" viewBox="0 0 240 400" aria-hidden="true"><rect x="20" y="30" width="200" height="16" rx="6" fill="#7a4a2a"/><path d="M50 46c0 120 60 120 60 0" stroke="#7a4a2a" stroke-width="3" fill="none"/><ellipse cx="80" cy="150" rx="14" ry="38" fill="#9a3524"/><ellipse cx="150" cy="190" rx="36" ry="56" fill="#b3562f"/></svg>
+ </div>
+ <div>
+  <div class="kick">Brumov-Bylnice</div>
+  <h1>Maso a uzeniny <em>s chutí</em></h1>
+  <p class="lead">Nabídka řeznických a uzenářských produktů.</p>
+  <div class="cta"><a class="btn p" href="tel:+420777575889">Zavolat +420 777 575 889</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+</main>
+</div>
+<div class="tiles" aria-hidden="true"></div>
+<div class="wrap">
+<section class="strip"><h2>Z naší nabídky</h2>
+ <div class="rail" tabindex="0" aria-label="Nabídka">
+  <div class="pc"><svg viewBox="0 0 64 64" fill="none" stroke="#9f4524" stroke-width="3" stroke-linecap="round"><path d="M12 38c0-14 12-24 26-24 8 0 14 5 14 12 0 12-10 22-24 22-10 0-16-4-16-10z"/><circle cx="34" cy="28" r="6"/></svg><h3>Řeznické produkty</h3><p>Maso z řeznictví v Bylnici.</p></div>
+  <div class="pc"><svg viewBox="0 0 64 64" fill="none" stroke="#9f4524" stroke-width="3" stroke-linecap="round"><path d="M8 16h48M20 16v10M44 16v10"/><rect x="12" y="26" width="16" height="30" rx="8"/><rect x="36" y="26" width="16" height="30" rx="8"/></svg><h3>Uzenářské produkty</h3><p>Uzeniny z vlastního uzenářství.</p></div>
+  <div class="pc"><svg viewBox="0 0 64 64" fill="none" stroke="#9f4524" stroke-width="3" stroke-linecap="round"><path d="M32 6c-10 0-16 8-16 16 0 12 16 36 16 36s16-24 16-36c0-8-6-16-16-16z"/><circle cx="32" cy="22" r="6"/></svg><h3>Vlárská 318</h3><p>Najdete nás v Bylnici na adrese Vlárská 318.</p></div>
+ </div>
+</section>
+</div>
+<section class="contact" id="kontakt"><div class="wrap in">
+ <div><h2>Přijďte nebo zavolejte</h2><a class="bigtel" href="tel:+420777575889">+420 777 575 889</a><p><a href="mailto:valcik@valcik.eu">valcik@valcik.eu</a></p><p>Vlárská 318, 763 31 Brumov-Bylnice</p><p><a href="https://mapy.cz/zakladni?q=Vl%C3%A1rsk%C3%A1%20318%2C%20763%2031%20Brumov-Bylnice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+ <form id="f" novalidate><div class="row"><label for="j">Jméno</label><input id="j" name="jmeno" autocomplete="name"></div>
+  <div class="row"><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+  <div class="row"><label for="m">Zpráva</label><textarea id="m" name="zprava"></textarea></div>
+  <button class="btn" type="submit">Odeslat zprávu</button></form>
+</div></section>
+<a class="fab" href="tel:+420777575889" aria-label="Zavolat">📞 Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const IS_SMALL=innerWidth<800;
+function stage(host,o={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){host.classList.add('nogl');return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,IS_SMALL?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=o.exposure||1;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const base=new THREE.Vector3(...(o.cam||[0,1.5,7]));
+ const look=new THREE.Vector3(...(o.look||[0,0.8,0]));
+ const camera=new THREE.PerspectiveCamera(o.fov||35,1,0.1,100);
+ const mouse={x:0,y:0,tx:0,ty:0};
+ addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5;},{passive:true});
+ const api={scene,camera,renderer,mouse,reduce,tick:null,base,look};
+ function resize(){const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const k=o.fit?Math.max(1,o.fit/camera.aspect):1;camera.position.set(base.x*k,base.y,base.z*k);camera.updateProjectionMatrix();api.k=k;draw(0);}
+ const clock=new THREE.Clock();let vis=true;
+ function draw(t){const p=o.parallax==null?.6:o.parallax;
+  camera.position.x=base.x*(api.k||1)+mouse.x*p;camera.position.y=base.y-mouse.y*p*.6;
+  camera.lookAt(look);api.tick&&api.tick(t,mouse);renderer.render(scene,camera);}
+ function loop(){requestAnimationFrame(loop);mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;if(vis)draw(clock.getElapsedTime());}
+ new ResizeObserver(resize).observe(host);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+ api.start=()=>{resize();if(reduce)draw(o.still||2);else loop();};
+ return api;
+}
+function keyLight(scene,{pos=[4,7,5],color=0xffffff,intensity=2.2,size=6}={}){
+ const l=new THREE.DirectionalLight(color,intensity);l.position.set(...pos);l.castShadow=true;
+ const m=IS_SMALL?1024:2048;l.shadow.mapSize.set(m,m);const c=l.shadow.camera;c.left=-size;c.right=size;c.top=size;c.bottom=-size;c.near=.5;c.far=30;
+ l.shadow.radius=6;l.shadow.bias=-.0004;l.shadow.normalBias=.02;scene.add(l);return l;}
+function floor(scene,y=0,opacity=.28,color=0x000000,size=40){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity,color}));
+ m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}
+function pbr(color,o={}){return new THREE.MeshPhysicalMaterial(Object.assign({color,roughness:.5,metalness:0},o));}
+function shadowAll(g){g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});return g;}
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+function mailForm(form,to,subj){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
+ const body=`Jméno: ${d.get('jmeno')||''}\nTelefon: ${d.get('tel')||''}\n\n${d.get('zprava')||''}`;
+ location.href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;});}
+
+mailForm(document.getElementById('f'),'valcik@valcik.eu','Dotaz z webu – řeznictví');
+const S=stage(document.getElementById('sc'),{cam:[0,4.6,12.5],look:[0,4.7,0],fov:36,parallax:.6,exposure:1.05,fit:1.0});
+if(S){const {scene}=S;
+ keyLight(scene,{pos:[3,9,7],color:0xfff0d6,intensity:2.2,size:6});floor(scene,-.3,.0);
+ const wood=pbr(0x6f4524,{roughness:.8});
+ const beam=new THREE.Mesh(new RoundedBoxGeometry(7.6,.45,.6,4,.1),wood);beam.position.y=7;scene.add(beam);
+ const sm=pbr(0xa43a26,{roughness:.42,clearcoat:.6,clearcoatRoughness:.3,sheen:.5,sheenColor:new THREE.Color(0xff9a7a)});
+ const twine=pbr(0xd9c08a,{roughness:.9});
+ const sway=[];
+ function chain(x0,x1,n,sag,y0,seed){const g=new THREE.Group();g.position.set((x0+x1)/2,y0,0);const hw=(x1-x0)/2;
+  const pts=[];for(let i=0;i<=40;i++){const u=i/40*2-1;pts.push(new THREE.Vector3(u*hw,-sag*(1-u*u),0));}
+  const crv=new THREE.CatmullRomCurve3(pts);
+  for(const s of[-1,1]){const h=new THREE.Mesh(new THREE.TorusGeometry(.13,.025,8,24,Math.PI*1.5),pbr(0x333333,{metalness:1,roughness:.3}));h.position.set(s*hw,.1,0);g.add(h);}
+  for(let i=0;i<n;i++){const k=(i+.5)/n,p=crv.getPointAt(k),tn=crv.getTangentAt(k);
+   const L=crv.getLength()/n*.82;const s=new THREE.Mesh(new THREE.CapsuleGeometry(.24,L-.48,12,24),sm);s.position.copy(p);s.rotation.z=Math.atan2(tn.y,tn.x)-Math.PI/2;g.add(s);
+   const tie=new THREE.Mesh(new THREE.TorusGeometry(.1,.03,8,16),twine);const pp=crv.getPointAt((i+1)/n);tie.position.copy(pp);tie.rotation.y=Math.PI/2;if(i<n-1)g.add(tie);}
+  g.userData={ph:seed};sway.push(g);scene.add(g);return g;}
+ chain(-3.2,-.4,5,1.5,6.9,0);chain(.2,3.2,5,1.3,6.9,1.4);
+ chain(-3.0,2.8,7,3.2,5.1,2.7);
+ for(const x of[-3.0,2.8]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.75,8),twine);c.position.set(x,6.1,0);scene.add(c);}
+ const hc=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.9,8),twine);hc.position.set(0,6.4,0);scene.add(hc);
+ // sunka
+ const ham=new THREE.Group();ham.position.set(0,5.9,0);
+ const hs=new THREE.Mesh(new THREE.SphereGeometry(1,48,36),pbr(0xb5532d,{roughness:.38,clearcoat:.6}));hs.scale.set(.95,1.35,.85);hs.position.y=-1.55;ham.add(hs);
+ const top=new THREE.Mesh(new THREE.CylinderGeometry(.18,.45,.9,24),pbr(0xc06a42,{roughness:.5}));top.position.y=-.35;ham.add(top);
+ const bone=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.35,6,12),pbr(0xf3ead6,{roughness:.6}));bone.position.y=-.05;ham.add(bone);
+ const net=new THREE.Mesh(new THREE.TorusGeometry(.8,.025,8,48),twine);net.rotation.x=Math.PI/2;net.position.y=-1.9;ham.add(net);
+ const net2=net.clone();net2.position.y=-1.2;net2.scale.setScalar(.92);ham.add(net2);
+ sway.push(ham);ham.userData={ph:.8};scene.add(ham);
+ shadowAll(scene);
+ S.tick=(t)=>{sway.forEach(g=>{g.rotation.z=Math.sin(t*.9+g.userData.ph)*.035;});scene.rotation.y=Math.sin(t*.4)*.3+S.mouse.x*.4;};
+ S.start();}
+</script>
+</body>
+</html>

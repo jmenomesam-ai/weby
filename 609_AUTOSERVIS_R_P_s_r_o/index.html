@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTOSERVIS R + P, s.r.o. – opravy osobních a dodávkových vozů, Zlín</title>
+<meta name="description" content="AUTOSERVIS R + P, s.r.o. ze Zlína (Potoky): opravy osobních i dodávkových vozů a možnost ručního mytí vozidel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.bigcall{white-space:normal;text-align:center;padding:12px 20px;line-height:1.25;max-width:100%}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#f3f2ee;--ink:#101010;--sig:#ff4417;--grey:#8c8a84;--rule:#101010;--focus:#ff4417;--strip-bg:#ff4417;--strip-fg:#fff;--fab-bg:#ff4417;--fab-fg:#fff}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+h1,h2,h3,.ar{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.95}
+.g{display:grid;grid-template-columns:repeat(12,1fr);max-width:1440px;margin:0 auto;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.g>*{min-width:0}
+.c{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:clamp(16px,2.4vw,34px)}
+.c:last-child{border-right:0}
+.top{align-items:center}
+.logo{grid-column:span 5;font-family:'Archivo';font-weight:900;font-size:clamp(20px,2vw,28px);text-decoration:none;display:flex;gap:10px;align-items:center;letter-spacing:-.03em}
+.logo i{width:22px;height:22px;background:var(--sig);display:block}
+.nav{grid-column:span 4;display:flex;gap:20px;font-size:15px}
+.nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}.nav a:hover{color:var(--sig)}
+.telc{grid-column:span 3;padding:0!important}
+.tel{display:flex;align-items:center;justify-content:center;height:100%;min-height:68px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:18px;white-space:nowrap;padding:0 14px}
+.tel:hover{background:var(--sig)}
+.h1c{grid-column:span 7;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:min(70vh,620px)}
+.h1c h1{font-size:clamp(54px,10.4vw,168px);font-stretch:92%}
+.h1c h1 span{color:var(--sig)}
+.lede{max-width:520px;font-size:20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--sig);color:#fff;border-radius:0}.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.scn{grid-column:span 5;padding:0!important;position:relative;min-height:380px;background:#e8e6df}
+.scn .stage{position:absolute;inset:0}
+.cap3{position:absolute;left:14px;bottom:10px;z-index:3;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6d6b65}
+.tag{position:absolute;right:0;top:0;background:var(--sig);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;z-index:3;letter-spacing:.08em}
+.num{grid-column:span 5;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.num b{font-family:'Archivo';font-weight:900;font-size:clamp(60px,8vw,128px);line-height:.85;color:var(--sig);letter-spacing:-.05em}
+.num span{font-size:15px;color:var(--grey)}
+.sv{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:240px}
+.sv .n{font-size:14px;font-weight:600;color:var(--sig);letter-spacing:.1em}
+.sv h3{font-size:clamp(28px,3vw,46px)}
+.sv p{color:#4a4943}
+.ph{grid-column:span 6;padding:0!important;position:relative;overflow:hidden;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.ph span{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-size:13px;padding:6px 12px;letter-spacing:.08em}
+.contact{grid-column:span 12;background:var(--sig);color:#fff;border-right:0}
+.cg{display:grid;grid-template-columns:repeat(12,1fr);gap:30px}
+.cl{grid-column:1/8}.cr{grid-column:8/13}
+.contact h2{font-size:clamp(40px,6vw,96px)}
+.bigtel{display:block;font-family:'Archivo';font-weight:900;font-size:clamp(34px,8vw,132px);letter-spacing:-.05em;line-height:.95;color:#fff;text-decoration:none;margin:20px 0 26px;white-space:nowrap}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:26px}.facts b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+.facts a{overflow-wrap:anywhere}
+.contact .btn{background:#101010;color:#fff}.contact .btn.o{background:transparent;color:#fff;border-color:#fff}.contact .btn.o:hover{background:#fff;color:var(--sig)}
+.form{display:grid;gap:14px;align-content:start}.form h3{font-size:34px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+input,textarea{padding:12px 0;border:0;border-bottom:2px solid #fff;background:transparent;color:#fff;font-size:18px;text-transform:none;letter-spacing:0}
+input:focus,textarea:focus{outline:none;border-color:#101010}
+.contact :focus-visible{outline-color:#fff}
+footer{max-width:1440px;margin:0 auto;padding:20px clamp(16px,2.4vw,34px);font-size:14px;color:var(--grey)}
+@media(max-width:900px){.logo{grid-column:span 7}.nav{display:none}.telc{grid-column:span 5}.h1c,.scn,.num,.sv,.ph,.cl,.cr{grid-column:1/-1}.c{border-right:0}.h1c{min-height:0}.scn{min-height:340px}.sv{min-height:0}.g{border-left:0;border-right:0}}
+@media(max-width:480px){.logo{font-size:15px}.logo i{width:16px;height:16px}.tel{font-size:14px;padding:0 8px}.bigtel{font-size:8.6vw}.c{padding:16px}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: AUTOSERVIS R + P, s.r.o. – návrh k nezávaznému posouzení</div>
+<header><div class="g"><a class="c logo" href="#top" aria-label="AUTOSERVIS R + P, s.r.o."><i></i>AUTOSERVIS R+P</a><nav class="c nav" aria-label="Menu"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></nav><div class="c telc"><a class="tel" href="tel:+420577220629">+420 577 220 629</a></div></div></header>
+<main id="top">
+<div class="g">
+ <div class="c h1c"><h1>Auto&shy;servis <span>R+P</span></h1><div><p class="lede">Provádíme opravy osobních i dodávkových vozů. Na přání vám auto také ručně umyjeme.</p><div class="btns"><a class="btn" href="tel:+420577220629">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div></div></div>
+ <div class="c scn"><div class="tag">Zlín · Potoky</div><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 400 300"><rect x="170" y="40" width="20" height="200" fill="#ff4417"/><rect x="250" y="40" width="20" height="200" fill="#ff4417"/><rect x="100" y="120" width="200" height="40" rx="18" fill="#f4f3ef" stroke="#999"/></svg></div><canvas id="c" aria-hidden="true"></canvas></div><div class="cap3">3D zvedák · pohněte myší</div></div>
+ <div class="c num"><b>2</b><span>druhy vozů: osobní a dodávkové</span></div>
+ <div class="c sv" id="sluzby"><span class="n">01</span><div><h3>Opravy osobních vozů</h3></div></div>
+ <div class="c sv"><span class="n">02</span><div><h3>Opravy dodávkových vozů</h3></div></div>
+ <div class="c sv"><span class="n">03</span><div><h3>Ruční mytí vozidel</h3><p>Možnost ručního mytí.</p></div></div>
+ <div class="c ph"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/UU3BAJV.jpeg?fl=res,1200,,3" alt="Vjezd do autoservisu s oranžovou cedulí Autoservis a Pneuservis" loading="lazy"><span>Vjezd do dílny</span></div>
+ <div class="c ph"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54x9bEWSxpWx/23d0.jpeg?fl=res,1200,,3" alt="Budova autoservisu s nápisem Autoservis nad dvorem" loading="lazy"><span>Provozovna, Zlín</span></div>
+ <div class="c contact" id="kontakt"><div class="cg"><div class="cl"><h2>Zavolejte do dílny.</h2><a class="bigtel" href="tel:+420577220629">+420 577 220 629</a><ul class="facts"><li><b>E-mail</b><a href="mailto:auto.pavel@seznam.cz">auto.pavel@seznam.cz</a></li><li><b>Adresa</b>Potoky 2665, 760 01 Zlín</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Potoky%202665%2C%20760%2001%20Zl%C3%ADn">Otevřít na Mapy.cz</a></div><div class="cr"><form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></div></div></div>
+</div>
+</main>
+<footer>AUTOSERVIS R + P, s.r.o. · Potoky 2665, 760 01 Zlín · <a href="tel:+420577220629">+420 577 220 629</a></footer>
+<a class="fab" href="tel:+420577220629" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:auto.pavel@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[5,3.8,13];CFG.camN=[4.5,3.8,14.5];CFG.look=[0,1.8,0];CFG.fov=34;CFG.fovN=38;CFG.rot=-.35;CFG.sway=.3;CFG.nAsp=.9;CFG.tilt=.4;
+sun.position.set(-4,10,7);
+const sig=M(0xff4417,{roughness:.4,clearcoat:.8}),steel=M(0xb7bbc2,{metalness:.9,roughness:.3}),dark=M(0x1a1a1c,{roughness:.6}),glass=M(0x24303c,{roughness:.05,metalness:.3,clearcoat:1}),tire=M(0x121214,{roughness:.8,clearcoat:0}),white=M(0xf4f3ef,{roughness:.25,clearcoat:1}),rim=M(0xd9dde3,{metalness:.9,roughness:.2});
+const fl=sh(new THREE.Mesh(new THREE.CylinderGeometry(7,7.2,.2,72),M(0xd7d5ce,{roughness:.7,clearcoat:.1})));fl.position.y=-.1;world.add(fl);
+const bay=rbox(5.6,.03,3.8,.01,M(0xffd0c2,{roughness:.8,clearcoat:0}),.01);bay.position.y=.02;world.add(bay);
+// lift posts
+for(const z of[-1.9,1.9]){const p=rbox(.4,4.0,.5,.08,sig,.03);p.position.set(0,2,z);world.add(p);const bs=rbox(1.0,.12,1.1,.04,dark,.02);bs.position.set(0,.06,z);world.add(bs)}
+const top=rbox(.3,.3,4.3,.05,sig,.03);top.position.set(0,4.05,0);world.add(top);
+const car=new THREE.Group();world.add(car);
+const carriage=[];for(const z of[-1.9,1.9]){const cc=rbox(.6,.5,.7,.06,dark,.03);cc.position.set(0,0,z);car.add(cc);
+ for(const x of[-1.4,1.4]){const a=rbox(1.5,.16,.2,.04,steel,.02);a.position.set(x*.5,.0,z*.78);car.add(a);const pad=cyl(.2,.22,.1,M(0x333336,{roughness:.9}),16);pad.position.set(x,.12,z*.68);car.add(pad)}}
+const cr=new THREE.Group();cr.position.y=.3;car.add(cr);
+const body=rbox(4.3,.75,1.9,.32,white,.07);body.position.set(0,.95,0);cr.add(body);
+const cab=rbox(2.2,.7,1.7,.3,white,.06);cab.position.set(-.2,1.62,0);cr.add(cab);
+const gl=rbox(1.95,.46,1.74,.16,glass,.03);gl.position.set(-.2,1.64,0);cr.add(gl);
+const stripe=rbox(4.32,.08,1.92,.03,sig,.01);stripe.position.set(0,.8,0);cr.add(stripe);
+for(const z of[-.6,.6]){const h=rbox(.1,.2,.4,.06,M(0xfff5d0,{emissive:0xfff0b0,emissiveIntensity:1}),.02);h.position.set(2.15,1.05,z);cr.add(h)}
+const wh=[];for(const [x,z] of[[1.4,-.95],[1.4,.95],[-1.4,-.95],[-1.4,.95]]){if(x>0&&z<0)continue;const w=wheel(.44,.3,tire,rim);w.position.set(x,.52,z);cr.add(w);wh.push(w)}
+// missing wheel hub
+const hub=cyl(.14,.14,.2,steel,16);hub.rotation.x=Math.PI/2;hub.position.set(1.4,.52,-.86);cr.add(hub);
+// leaning wheel + stack
+const lw=wheel(.44,.3,tire,rim);lw.position.set(3.4,.44,-1.2);lw.rotation.set(Math.PI/2,0,0);lw.rotation.y=0;lw.position.y=.15;world.add(lw);
+lw.rotation.set(Math.PI/2.4,.5,0);lw.position.set(3.3,.45,-1.2);
+for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.38,.15,16,32),tire);t.rotation.x=Math.PI/2;t.position.set(-3.5,.15+i*.3,-1.3);t.castShadow=true;world.add(t)}
+// bucket + foam
+const bk=lathe([[0,0],[.4,0],[.52,.7],[.5,.72],[.38,.1],[0,.08]],M(0x2b6df0,{roughness:.4,clearcoat:.8}),32);bk.position.set(-3.2,0,1.8);world.add(bk);
+const fo=[];for(let i=0;i<9;i++){const b=ball(.17+(i%3)*.05,M(0xffffff,{roughness:.8,clearcoat:0}),10);b.position.set(-3.2+Math.cos(i*2.2)*.25,.8+(i%3)*.08,1.8+Math.sin(i*2.2)*.25);world.add(b);fo.push(b)}
+const sp=rbox(.5,.22,.34,.08,M(0xffd23f,{roughness:.9}),.03);sp.position.set(-2.4,.12,2.2);sp.rotation.y=.5;world.add(sp);
+const bub=[];const bm=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.25,roughness:0,clearcoat:1,envMapIntensity:2});
+for(let i=0;i<10;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.1+(i%3)*.05,14,10),bm);b.userData={i};world.add(b);bub.push(b)}
+pose=function(t){const h=(Math.sin(t*.7-1.2)+1)/2*1.9;car.position.y=h;
+ bub.forEach((b,i)=>{const k=((t*.25+i/10)%1);b.position.set(-3.2+Math.sin(i*3+t)*.4,.9+k*2.8,1.8+Math.cos(i*3+t*.8)*.4);b.scale.setScalar(1-k*.5)});
+ fo.forEach((b,i)=>b.scale.setScalar(1+Math.sin(t*2+i)*.06));
+ lw.rotation.y=.5+Math.sin(t*.5)*.05;
+};
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>
