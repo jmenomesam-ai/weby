@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ing. Pavel Gabriel – servis výpočetní techniky | Zlín</title>
+<meta name="description" content="Opravy a servis výpočetní techniky, prodej hardwaru, softwaru a příslušenství, poradenství. Ing. Pavel Gabriel, Zlín.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#120f2a;--bg2:#1b1740;--ink:#efeaff;--mu:#a9a3d3;--cy:#39e6ff;--pk:#ff5fd2;--vi:#8b7bff;--line:#352f6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.7 "DM Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.strip{background:#0a0820;color:var(--mu);text-align:center;font-size:13.5px;padding:8px 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font:800 20px "Urbanist",sans-serif;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--cy),var(--vi),var(--pk),var(--cy));margin-right:10px}
+.tel{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:12px;background:linear-gradient(135deg,var(--vi),var(--pk));color:#fff;font:700 17px "Urbanist";text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);align-items:center;padding:30px 0 80px}
+.arch{position:relative;aspect-ratio:4/5;max-height:680px;width:100%;border-radius:999px 999px 28px 28px;overflow:hidden;background:radial-gradient(90% 70% at 50% 30%,#3a2f8a,#1a1445 60%,#0d0a26);box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -40px rgba(139,123,255,.7)}
+#stage{position:absolute;inset:0}#stage canvas{display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#stage.nogl .fb{display:flex}.fb svg{width:50%}
+.kick{font:700 14px "Urbanist";letter-spacing:.2em;text-transform:uppercase;color:var(--cy)}
+h1{font:800 clamp(40px,5.2vw,74px)/1.02 "Urbanist",sans-serif;letter-spacing:-.025em;margin:14px 0 18px}
+h1 span{background:linear-gradient(90deg,var(--cy),var(--vi) 50%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);max-width:28em;font-size:20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:12px;background:linear-gradient(135deg,var(--vi),var(--pk));color:#fff;font:700 18px "Urbanist";text-decoration:none;border:0}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--vi);color:var(--ink)}
+h2{font:800 clamp(30px,3.6vw,48px)/1.1 "Urbanist",sans-serif;letter-spacing:-.02em}
+.rail{margin-top:28px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 26px;scrollbar-width:thin;scrollbar-color:var(--vi) var(--bg2)}
+.card{flex:0 0 min(320px,80%);scroll-snap-align:start;padding:30px 26px;border-radius:24px;background:linear-gradient(160deg,var(--bg2),#150f33);box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.5}
+.card b{display:block;font:800 15px "Urbanist";letter-spacing:.16em;color:var(--c)}
+.card h3{font:700 26px/1.2 "Urbanist";margin:10px 0 8px}
+.card p{color:var(--mu);font-size:17px}
+.sect{padding-bottom:20px}
+.ct{margin:60px 0 40px;padding:clamp(28px,5vw,64px);border-radius:32px;background:linear-gradient(135deg,#251d63,#3a1a5c);box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+.ct p{color:#cfc9f5;margin-top:10px}
+.phone{display:inline-block;padding:8px 0;margin:20px 0 4px;font:800 clamp(32px,8.4vw,80px)/1.05 "Urbanist";text-decoration:none;white-space:nowrap;background:linear-gradient(90deg,var(--cy),#fff 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.ct .btn.w{background:#fff;color:#251d63}
+footer{text-align:center;padding:10px 0 40px;font-size:14px;color:#7d77b0}
+.float{display:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.arch{max-width:420px;margin:0 auto;order:2}}
+@media(max-width:600px){.float{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:52px;padding:0 26px;border-radius:14px;background:linear-gradient(135deg,var(--vi),var(--pk));color:#fff;align-items:center;font:700 18px "Urbanist";text-decoration:none;box-shadow:0 10px 28px rgba(139,123,255,.5)}.tel{padding:0 14px;font-size:15px}.logo{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Ing. Pavel Gabriel – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+  <div class="nav"><a class="logo" href="#"><i></i>Ing. Pavel Gabriel</a><a class="tel" href="tel:+420602513555">602 513 555</a></div>
+  <section class="hero">
+    <div>
+      <div class="kick">Zlín · výpočetní technika</div>
+      <h1>Váš počítač <span>zase naběhne.</span></h1>
+      <p class="lead">Provádíme opravy a servis výpočetní techniky. Zabýváme se také prodejem hardwaru, softwaru i příslušenství a poskytujeme poradenství.</p>
+      <div class="btns"><a class="btn" href="tel:+420602513555">Zavolat</a><a class="btn o" href="#kontakt">Kontakt</a></div>
+    </div>
+    <div class="arch"><div id="stage" aria-label="Trojrozměrný model otevřené počítačové skříně s chladičem, paměťmi a grafickou kartou"><div class="fb"><svg viewBox="0 0 200 240" fill="none" stroke="#8b7bff" stroke-width="6" stroke-linejoin="round"><rect x="30" y="20" width="140" height="200" rx="14"/><circle cx="100" cy="80" r="30" stroke="#39e6ff"/><rect x="50" y="150" width="100" height="26" rx="8" stroke="#ff5fd2"/></svg></div></div></div>
+  </section>
+  <section class="sect">
+    <h2>Co zajišťujeme</h2>
+    <div class="rail">
+      <div class="card" style="--c:#39e6ff"><b>01</b><h3>Opravy</h3><p>Opravy výpočetní techniky.</p></div>
+      <div class="card" style="--c:#8b7bff"><b>02</b><h3>Servis</h3><p>Servis výpočetní techniky.</p></div>
+      <div class="card" style="--c:#ff5fd2"><b>03</b><h3>Prodej</h3><p>Hardware, software i příslušenství.</p></div>
+      <div class="card" style="--c:#39e6ff"><b>04</b><h3>Poradenství</h3><p>Poradíme, co a jak.</p></div>
+    </div>
+  </section>
+  <section class="ct" id="kontakt">
+    <h2>Něco se s počítačem děje?</h2>
+    <p>Zavolejte, probereme to.</p>
+    <a class="phone" href="tel:+420602513555">+420 602 513 555</a>
+    <p>Šedesátá 64/2, 760 06 Zlín</p>
+    <div class="row"><a class="btn w" href="tel:+420602513555">Zavolat</a><a class="btn o" href="https://mapy.cz/zakladni?q=%C5%A0edes%C3%A1t%C3%A1%2064%2F2%2C%20760%2006%20Zl%C3%ADn" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+  </section>
+  <footer>Ing. Pavel Gabriel · Zlín</footer>
+</div>
+<a class="float" href="tel:+420602513555">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const OPTS={cam:[-3.6,1.6,9.4],look:[0,.1,0],fov:32,exposure:1.2,envI:1.0,keyColor:0xcdbbff,keyI:2.2,keyPos:[3,5,7],rim:0x39e6ff,rimI:30,rimPos:[-4,1,2],mouse:.3,narrow:.8};
+function build({THREE,scene,root,RoundedBoxGeometry}){
+  const rb=(w,h,d,r,m)=>{const x=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r),m);x.castShadow=x.receiveShadow=true;return x};
+  const caseM=new THREE.MeshPhysicalMaterial({color:0x1a1630,roughness:.45,metalness:.4,clearcoat:.4});
+  const board=new THREE.MeshPhysicalMaterial({color:0x1d3b46,roughness:.5,metalness:.3});
+  const metal=new THREE.MeshPhysicalMaterial({color:0xc9cfe0,metalness:1,roughness:.25});
+  const dark=new THREE.MeshPhysicalMaterial({color:0x14121f,roughness:.4,metalness:.5});
+  const g=new THREE.Group();root.add(g);
+  const W=3.6,H=4.0,D=1.9,T=.1;
+  const add=(w,h,d,x,y,z,m=caseM)=>{const p=rb(w,h,d,.03,m);p.position.set(x,y,z);g.add(p);return p};
+  add(W,H,T,0,0,-D/2);for(const sx of[-1,1])for(const sz of[-1,1])add(.14,H,.14,sx*W/2,0,sz*D/2);add(W,T,D,0,H/2,0);add(W,T,D,0,-H/2,0);
+  const glass=new THREE.Mesh(new THREE.BoxGeometry(W,H,.03),new THREE.MeshPhysicalMaterial({color:0xaab4ff,transparent:true,opacity:.1,roughness:.02,clearcoat:1,metalness:0}));glass.position.z=D/2;g.add(glass);
+  const mb=add(W-.5,H-.6,.06,0,.05,-D/2+.18,board);
+  // PSU
+  add(W-.2,.7,D-.2,0,-H/2+.45,0,dark);
+  // rgb
+  const rgbMats=[];
+  const rgb=(c)=>{const m=new THREE.MeshStandardMaterial({color:0x111111,emissive:c,emissiveIntensity:1.25});rgbMats.push(m);return m};
+  // ventilator
+  const fans=[];
+  const makeFan=(r,seg=9)=>{const f=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.035,12,48),rgb(0x6a5cff));f.add(ring);
+    const rotor=new THREE.Group();f.add(rotor);const hub=new THREE.Mesh(new THREE.CylinderGeometry(r*.22,r*.22,.06,24),dark);hub.rotation.x=Math.PI/2;rotor.add(hub);
+    for(let i=0;i<seg;i++){const b=rb(r*.7,r*.28,.015,.01,dark);b.position.set(Math.cos(i/seg*6.283)*r*.55,Math.sin(i/seg*6.283)*r*.55,0);b.rotation.z=i/seg*6.283+.5;b.rotation.x=.45;rotor.add(b)}
+    const sq=rb(r*2.15,r*2.15,.05,.03,dark);sq.position.z=-.04;f.add(sq);fans.push(rotor);return f};
+  // chladic CPU
+  const cool=new THREE.Group();cool.position.set(-.55,.75,-.7);g.add(cool);
+  const tower=rb(.95,.95,.5,.06,metal);tower.position.z=-.1;cool.add(tower);
+  const cf=makeFan(.4);cf.position.z=.2;cool.add(cf);
+  // RAM
+  const ramM=new THREE.MeshPhysicalMaterial({color:0x2a2744,roughness:.35,metalness:.6});
+  for(let i=0;i<2;i++){const r=rb(.12,1.2,.4,.03,ramM);r.position.set(.45+i*.28,.85,-.65);g.add(r);const s=new THREE.Mesh(new THREE.BoxGeometry(.03,1.05,.02),rgb(0x39e6ff));s.position.set(.45+i*.28,.85,-.44);g.add(s)}
+  // GPU
+  const gpu=rb(3.0,.62,.34,.08,dark);gpu.position.set(0,-.55,-.4);g.add(gpu);
+  const gl=new THREE.Mesh(new THREE.BoxGeometry(2.9,.03,.02),rgb(0xff5fd2));gl.position.set(0,-.24,-.22);g.add(gl);
+  for(const x of[-.7,.7]){const f=makeFan(.27);f.position.set(x,-.55,-.2);g.add(f)}
+  // kabely
+  const cm=new THREE.MeshPhysicalMaterial({color:0x242238,roughness:.6});
+  const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(1.4,1.55,-.7),new THREE.Vector3(1.6,.6,-.6),new THREE.Vector3(1.55,-.6,-.5),new THREE.Vector3(1.2,-1.35,-.3)]);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(cv,30,.06,8),cm));
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.ShadowMaterial({opacity:.3}));floor.rotation.x=-Math.PI/2;floor.position.y=-H/2-.01;floor.receiveShadow=true;g.add(floor);
+  const col=new THREE.Color();const pl1=new THREE.PointLight(0x39e6ff,14,6);pl1.position.set(-1,1,.2);g.add(pl1);const pl2=new THREE.PointLight(0xff5fd2,12,6);pl2.position.set(1,-1,.3);g.add(pl2);
+  return t=>{
+    fans.forEach((f,i)=>{f.rotation.z=t*(i?3.2:2.4)});
+    rgbMats.forEach((m,i)=>{col.setHSL((t*.08+i*.17)%1,.95,.5);m.emissive.copy(col)});
+    g.rotation.y=.42+Math.sin(t*.3)*.14;
+  };
+}
+
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+function boot(){
+  if(!host || !hasGL()){ host && host.classList.add('nogl'); return; }
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }catch(e){ host.classList.add('nogl'); return; }
+  const small = matchMedia('(max-width:800px)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, small?1.5:2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = OPTS.exposure||1;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(OPTS.fov||35, 1, 0.1, 100);
+  const look = new THREE.Vector3(...OPTS.look), lookN = OPTS.lookN?new THREE.Vector3(...OPTS.lookN):look, base = new THREE.Vector3(...OPTS.cam);
+  const key = new THREE.DirectionalLight(OPTS.keyColor||0xffffff, OPTS.keyI||2.2);
+  key.position.set(...(OPTS.keyPos||[3,6,4])); key.castShadow = true;
+  key.shadow.mapSize.set(1024,1024); key.shadow.radius = 5; key.shadow.bias = -0.0004;
+  const sc = key.shadow.camera; sc.left=-6; sc.right=6; sc.top=6; sc.bottom=-6; sc.near=0.5; sc.far=24;
+  scene.add(key);
+  if(OPTS.rim){ const r = new THREE.PointLight(OPTS.rim, OPTS.rimI||20, 14); r.position.set(...(OPTS.rimPos||[-3,2,-2])); scene.add(r); }
+  const root = new THREE.Group(); scene.add(root);
+  const update = build({THREE, scene, root, RoundedBoxGeometry, renderer}) || (()=>{});
+  if(OPTS.envI!==undefined) scene.traverse(o=>{ if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(mt=>{ if('envMapIntensity' in mt) mt.envMapIntensity=OPTS.envI; }); } });
+  const m = {x:0, y:0, tx:0, ty:0};
+  addEventListener('pointermove', e=>{ m.tx = (e.clientX/innerWidth-.5)*2; m.ty = (e.clientY/innerHeight-.5)*2; }, {passive:true});
+  function size(){
+    const w = Math.max(host.clientWidth,2), h = Math.max(host.clientHeight,2);
+    renderer.setSize(w,h,false); renderer.domElement.style.width='100%'; renderer.domElement.style.height='100%';
+    camera.aspect = w/h;
+    const f = camera.aspect < 1 ? 1 + (1-camera.aspect)*(OPTS.narrow||1.1) : 1;
+    const L = camera.aspect<1.1?lookN:look;
+    camera.position.copy(L).add(base.clone().sub(look).multiplyScalar(f));
+    camera.lookAt(L); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(()=>{ size(); if(reduce||!running) draw(2.5); }).observe(host);
+  size();
+  const clock = new THREE.Clock(); let running = true, t0 = 0;
+  function draw(t){
+    m.x += (m.tx-m.x)*.05; m.y += (m.ty-m.y)*.05;
+    if(!reduce){ root.rotation.y = (OPTS.rotY||0) + m.x*(OPTS.mouse??.25); root.rotation.x = (OPTS.rotX||0) + m.y*.08*(OPTS.mouse===0?0:1); }
+    update(t, m, clock.getDelta());
+    renderer.render(scene, camera);
+  }
+  host.classList.add('gl');
+  if(reduce){ draw(2.5); return; }
+  new IntersectionObserver(es=>{ running = es[0].isIntersecting; if(running) loop(); }).observe(host);
+  function loop(){ if(!running) return; draw(clock.elapsedTime); requestAnimationFrame(loop); }
+  draw(0.5); loop();
+}
+try{ boot(); }catch(e){ console.error(e); host && host.classList.add('nogl'); }
+// formular
+document.querySelectorAll('form[data-to]').forEach(f=>{
+  f.addEventListener('submit', e=>{
+    e.preventDefault();
+    const d = new FormData(f);
+    const body = 'Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+    location.href = 'mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+  });
+});
+
+</script>
+</body>
+</html>

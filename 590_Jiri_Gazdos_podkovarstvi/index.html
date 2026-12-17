@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiří Gazdoš – podkovářství, Nová Dědina</title>
+<meta name="description" content="Kovářské a podkovářské práce, kování koní, renovace nářadí a kované bytové doplňky. Jiří Gazdoš, Nová Dědina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%;display:block}
+a,button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.demo{font:500 13px/1.35 system-ui,Segoe UI,sans-serif;text-align:center;padding:8px 14px;background:var(--demo-bg,#111);color:var(--demo-fg,#fff);position:relative;z-index:60}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 22px;border-radius:99px;display:none;align-items:center;justify-content:center;gap:8px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:760px){.fab{display:inline-flex}}
+.scene{position:relative;overflow:hidden}
+.scene canvas{display:block;width:100%;height:100%}
+.scene .fb{display:none}
+.scene.nogl .fb{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scene.nogl canvas{display:none}
+.sr{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700;cursor:pointer;border:0}
+form label{display:block;font-size:.9rem;margin:0 0 4px}
+form input,form textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid currentColor;background:transparent;border-radius:var(--r-in,8px)}
+form textarea{min-height:110px;resize:vertical}
+.row{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--g1:#2f5d3a;--g2:#6c9a4f;--g3:#dfeacb;--cream:#f7f4e6;--earth:#6a4a2c;--ink:#1f2d20;--focus:#2f5d3a;--demo-bg:#2f5d3a;--demo-fg:#f7f4e6;--fab-bg:#2f5d3a;--fab-fg:#fff;--r-in:14px}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:1.05rem}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:700;line-height:1.1}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;max-width:1100px;margin:0 auto;gap:10px}
+.top a.l{font:700 1.2rem Fraunces;text-decoration:none;color:var(--g1)}
+.top a.t{background:var(--g1);color:#fff;text-decoration:none;font-weight:600;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;white-space:nowrap}
+.hero{text-align:center;padding:10px 0 0}
+.ring{width:min(78vw,56vh,520px);aspect-ratio:1;margin:0 auto -90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbea,#cfe3b0 55%,#a9c985);box-shadow:0 0 0 12px rgba(255,255,255,.6),0 0 0 14px rgba(47,93,58,.25),0 30px 70px rgba(47,93,58,.3);position:relative;z-index:1}
+.leafbg{position:relative;padding:120px 22px 80px;background:var(--g1);color:#f3f0dc;border-radius:50% 50% 0 0/90px 90px 0 0;margin-top:0}
+.leafbg h1{font-size:clamp(2.3rem,6vw,4.2rem);margin:0 auto 18px;max-width:14ch}
+.leafbg h1 i{color:#c9e29b}
+.leafbg p{max-width:44ch;margin:0 auto 26px;font-size:1.2rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border-radius:99px}.btn.p{background:#e8f3c8;color:var(--g1)}.btn.s{border:2px solid #e8f3c8;color:#e8f3c8}
+.story{padding:80px 0}
+.story h2{text-align:center;font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:46px;color:var(--g1)}
+.steps{position:relative;padding-left:0}
+.steps:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:repeating-linear-gradient(var(--g2) 0 10px,transparent 10px 20px);transform:translateX(-50%)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-bottom:34px;position:relative}
+.st:before{content:"";position:absolute;left:50%;top:26px;width:26px;height:26px;background:var(--g2);border-radius:0 80% 0 80%;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 6px var(--cream)}
+.card{background:#fff;border-radius:30px 8px 30px 8px;padding:28px 30px;box-shadow:0 14px 34px rgba(47,93,58,.14)}
+.st:nth-child(odd) .card{grid-column:1}.st:nth-child(even) .card{grid-column:2}
+.card h3{font-size:1.5rem;color:var(--g1);margin-bottom:8px}
+.rate{background:var(--g3);border-radius:40px;padding:24px;text-align:center;margin-top:14px}
+.rate b{font:700 2.2rem Fraunces;color:var(--g1);display:block}
+.contact{background:var(--earth);color:#f7f0df;padding:70px 0 110px;border-radius:50% 50% 0 0/70px 70px 0 0}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:44px;max-width:1000px;margin:0 auto;padding:0 22px}
+.contact h2{font-size:clamp(2rem,4.5vw,3.1rem);margin-bottom:14px}
+.bigtel{display:block;font:700 clamp(1.9rem,6vw,3.2rem) Fraunces;color:#fff;text-decoration:none;margin-bottom:12px;white-space:nowrap}
+.contact p{margin-bottom:6px;overflow-wrap:anywhere}.contact a{color:#ffe2a8}
+.contact form input,.contact form textarea{border:2px solid rgba(255,255,255,.6);color:#fff;background:rgba(255,255,255,.08)}
+.contact .btn{width:100%;background:#e8f3c8;color:var(--g1)}
+@media(max-width:800px){.steps:before{left:14px}.st{grid-template-columns:1fr;gap:0;padding-left:44px}.st:before{left:14px}.st:nth-child(n) .card{grid-column:1}.contact .in{grid-template-columns:1fr}.top a.t{display:none}.leafbg{border-radius:50% 50% 0 0/40px 40px 0 0}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Jiří Gazdoš – podkovářství – návrh k nezávaznému posouzení</div>
+<div class="top"><a class="l" href="#">Jiří Gazdoš · podkovářství</a><a class="t" href="tel:+420608062491">+420 608 062 491</a></div>
+<main>
+<header class="hero">
+ <div class="scene ring" id="sc" role="img" aria-label="Třírozměrná podkova s hřebíkovými otvory stojící v trávě mezi listy">
+  <svg class="fb" viewBox="0 0 300 300" aria-hidden="true"><path d="M80 230V120a70 70 0 0 1 140 0v110h-34V120a36 36 0 0 0-72 0v110z" fill="#8a8f95" stroke="#3a3d40" stroke-width="3"/><path d="M40 250q110-24 220 0" stroke="#4d8a3a" stroke-width="10" fill="none"/></svg>
+ </div>
+ <div class="leafbg">
+  <h1>Podkovy, kování a <i>poctivé</i> nářadí</h1>
+  <p>Nabízím kovářské a podkovářské práce. Zaměřuji se na renovace nářadí.</p>
+  <div class="cta"><a class="btn p" href="tel:+420608062491">Zavolat +420 608 062 491</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</header>
+<section class="story"><div class="wrap"><h2>S čím se na mě můžete obrátit</h2>
+ <div class="steps">
+  <div class="st"><div class="card"><h3>Kování koní a strouhání skotu</h3><p>Provádím kování koní, strouhání skotu a jiné podkovářské práce.</p></div></div>
+  <div class="st"><div class="card"><h3>Renovace a opravy nářadí</h3><p>Opravuji sekery, sekáče, krompáče, radlice a hřeby do bran. Zaměřuji se na renovace nářadí.</p></div></div>
+  <div class="st"><div class="card"><h3>Bytové doplňky na zakázku</h3><p>Na zakázku vyrábím svícny, kliky a držáky truhlíků.</p></div></div>
+ </div>
+ <div class="rate"><b>100 % spokojenosti</b>1 hodnocení na Firmy.cz</div>
+</div></section>
+<section class="contact" id="kontakt"><div class="in">
+ <div><h2>Domluvme se</h2><a class="bigtel" href="tel:+420608062491">+420 608 062 491</a><p><a href="mailto:j.gazdos@centrum.cz">j.gazdos@centrum.cz</a></p><p>Nová Dědina 84, 768 21 Nová Dědina</p><p><a href="https://mapy.cz/zakladni?q=Nov%C3%A1%20D%C4%9Bdina%2084%2C%20768%2021%20Nov%C3%A1%20D%C4%9Bdina" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+ <form id="f" novalidate><div class="row"><label for="j">Jméno</label><input id="j" name="jmeno" autocomplete="name"></div>
+  <div class="row"><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+  <div class="row"><label for="m">Co potřebujete?</label><textarea id="m" name="zprava"></textarea></div>
+  <button class="btn" type="submit">Odeslat zprávu</button></form>
+</div></section>
+</main>
+<a class="fab" href="tel:+420608062491" aria-label="Zavolat">📞 Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const IS_SMALL=innerWidth<800;
+function stage(host,o={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){host.classList.add('nogl');return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,IS_SMALL?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=o.exposure||1;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const base=new THREE.Vector3(...(o.cam||[0,1.5,7]));
+ const look=new THREE.Vector3(...(o.look||[0,0.8,0]));
+ const camera=new THREE.PerspectiveCamera(o.fov||35,1,0.1,100);
+ const mouse={x:0,y:0,tx:0,ty:0};
+ addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5;},{passive:true});
+ const api={scene,camera,renderer,mouse,reduce,tick:null,base,look};
+ function resize(){const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const k=o.fit?Math.max(1,o.fit/camera.aspect):1;camera.position.set(base.x*k,base.y,base.z*k);camera.updateProjectionMatrix();api.k=k;draw(0);}
+ const clock=new THREE.Clock();let vis=true;
+ function draw(t){const p=o.parallax==null?.6:o.parallax;
+  camera.position.x=base.x*(api.k||1)+mouse.x*p;camera.position.y=base.y-mouse.y*p*.6;
+  camera.lookAt(look);api.tick&&api.tick(t,mouse);renderer.render(scene,camera);}
+ function loop(){requestAnimationFrame(loop);mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;if(vis)draw(clock.getElapsedTime());}
+ new ResizeObserver(resize).observe(host);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+ api.start=()=>{resize();if(reduce)draw(o.still||2);else loop();};
+ return api;
+}
+function keyLight(scene,{pos=[4,7,5],color=0xffffff,intensity=2.2,size=6}={}){
+ const l=new THREE.DirectionalLight(color,intensity);l.position.set(...pos);l.castShadow=true;
+ const m=IS_SMALL?1024:2048;l.shadow.mapSize.set(m,m);const c=l.shadow.camera;c.left=-size;c.right=size;c.top=size;c.bottom=-size;c.near=.5;c.far=30;
+ l.shadow.radius=6;l.shadow.bias=-.0004;l.shadow.normalBias=.02;scene.add(l);return l;}
+function floor(scene,y=0,opacity=.28,color=0x000000,size=40){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity,color}));
+ m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}
+function pbr(color,o={}){return new THREE.MeshPhysicalMaterial(Object.assign({color,roughness:.5,metalness:0},o));}
+function shadowAll(g){g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});return g;}
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+function mailForm(form,to,subj){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
+ const body=`Jméno: ${d.get('jmeno')||''}\nTelefon: ${d.get('tel')||''}\n\n${d.get('zprava')||''}`;
+ location.href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;});}
+
+mailForm(document.getElementById('f'),'j.gazdos@centrum.cz','Dotaz z webu – podkovářství');
+const S=stage(document.getElementById('sc'),{cam:[0,2.6,9.5],look:[0,1.8,0],fov:34,parallax:.8,exposure:1.05});
+if(S){const {scene}=S;
+ keyLight(scene,{pos:[4,8,5],color:0xfff4d6,intensity:2.3,size:5});floor(scene,0,.0);
+ const R=1.6,Ri=1.02,a0=.5;
+ const sh=new THREE.Shape();const out=[],inn=[];
+ for(let i=0;i<=60;i++){const th=Math.PI/2+a0+(Math.PI*2-2*a0)*i/60;out.push(new THREE.Vector2(Math.cos(th)*R*.93,Math.sin(th)*R));inn.push(new THREE.Vector2(Math.cos(th)*Ri*.9,Math.sin(th)*Ri));}
+ sh.setFromPoints([...out,...inn.reverse()]);
+ const rm=(R+Ri)/2;
+ for(let k=0;k<8;k++){const u=(k+.5)/8,th=Math.PI/2+a0+.25+(Math.PI*2-2*a0-.5)*u;const h=new THREE.Path();const cx=Math.cos(th)*rm*.915,cy=Math.sin(th)*rm;h.absarc(cx,cy,.085,0,Math.PI*2,true);sh.holes.push(h);}
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:.26,bevelEnabled:true,bevelThickness:.07,bevelSize:.06,bevelSegments:6,curveSegments:24});geo.translate(0,0,-.13);
+ const shoe=new THREE.Mesh(geo,pbr(0x9aa0a8,{metalness:.9,roughness:.32,envMapIntensity:1.7}));shoe.rotation.x=-.15;shoe.position.y=R+.25;
+ shadowAll(shoe);
+ const grp=new THREE.Group();grp.add(shoe);scene.add(grp);
+ const mound=new THREE.Mesh(new THREE.SphereGeometry(1,64,32),pbr(0x4f8a3c,{roughness:.95}));mound.scale.set(3.2,.55,3.2);mound.position.y=-.05;mound.receiveShadow=true;scene.add(mound);
+ const bl=new THREE.CylinderGeometry(0,.05,1,5);bl.translate(0,.5,0);
+ const gm=new THREE.MeshStandardMaterial({color:0x5a9a3e,roughness:.8});
+ const N=420,im=new THREE.InstancedMesh(bl,gm,N),d=new THREE.Object3D();
+ for(let i=0;i<N;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*3.0;const x=Math.cos(a)*r,z=Math.sin(a)*r;
+  d.position.set(x,.5*(1-(r/3.2)**2)-.05,z);d.rotation.set((Math.random()-.5)*.6,0,(Math.random()-.5)*.6);d.scale.set(1,.3+Math.random()*.55,1);d.updateMatrix();im.setMatrixAt(i,d.matrix);}
+ im.castShadow=true;scene.add(im);
+ const leafM=new THREE.MeshStandardMaterial({color:0x7cae4a,roughness:.7,side:THREE.DoubleSide});
+ const leaves=[];for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),leafM);l.scale.set(1.8,.12,.9);l.userData={a:Math.random()*6.28,r:2.4+Math.random()*1.4,y:1+Math.random()*3.2,s:.15+Math.random()*.2,p:Math.random()*6};scene.add(l);leaves.push(l);}
+ S.tick=(t)=>{grp.rotation.y=Math.sin(t*.45)*.6+S.mouse.x*.6;shoe.position.y=R+.25+Math.sin(t*.9)*.05;
+  leaves.forEach(l=>{const u=l.userData,a=u.a+t*u.s;l.position.set(Math.cos(a)*u.r,u.y+Math.sin(t+u.p)*.3,Math.sin(a)*u.r*.7);l.rotation.set(t+u.p,t*.7,t*.5);});};
+ S.start();}
+</script>
+</body>
+</html>

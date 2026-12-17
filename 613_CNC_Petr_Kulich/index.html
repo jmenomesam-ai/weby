@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNC – Petr Kulich | CNC obrábění, Bystřice pod Hostýnem</title>
+<meta name="description" content="CNC – Petr Kulich, Bystřice pod Hostýnem: nabízíme CNC obrábění.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--w:#f4f4f1;--k:#111;--r:#e5391a;--r2:#c42d12;--g:#6c6c68;--l:#d9d9d4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Figtree",system-ui,sans-serif;background:var(--w);color:var(--k);line-height:1.6;font-size:18px;overflow-x:hidden}
+h1,h2,h3,.bigtel,.num,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.strip{background:var(--k);color:#f4f4f1;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 36px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:78px}
+.brand{text-decoration:none;font-size:22px;display:flex;align-items:center;gap:10px}
+.brand i{display:block;width:14px;height:14px;background:var(--r);border-radius:50%}
+.hphone{text-decoration:none;font-weight:600;min-height:46px;display:inline-flex;align-items:center;padding:0 22px;background:var(--k);color:#fff;border-radius:40px;white-space:nowrap}
+.hphone:hover{background:var(--r)}
+.hero{position:relative}
+.hero .wrap{display:grid;grid-template-columns:5fr 7fr;gap:30px;align-items:stretch;min-height:620px}
+.ht{display:flex;flex-direction:column;justify-content:center;padding:30px 0 50px;position:relative;z-index:2}
+h1{font-size:clamp(54px,8vw,128px);line-height:.88;margin-bottom:26px}
+h1 em{font-style:normal;color:var(--r)}
+.lead{color:var(--g);font-size:20px;max-width:21em;margin-bottom:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:40px;text-decoration:none;font-weight:600;font-size:16px;border:2px solid var(--k);background:var(--r);border-color:var(--r);color:#fff;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--r2);border-color:var(--r2)}
+.btn-o{background:transparent;color:var(--k);border-color:var(--k)}
+.btn-o:hover{background:var(--k);color:#fff;border-color:var(--k)}
+.stage{position:relative;margin-right:-36px}
+.stage::before{content:"";position:absolute;inset:0 0 0 12%;background:var(--r)}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .fb{position:absolute;left:35%;top:15%;width:30%;height:70%}
+#scene.ready .fb{display:none}
+.mid{padding:90px 0;border-top:2px solid var(--k);margin-top:0}
+.mid .wrap{display:grid;grid-template-columns:5fr 7fr;gap:30px}
+.mid h2{font-size:clamp(34px,4.6vw,66px);line-height:1}
+.mid p{font-size:clamp(22px,2.4vw,32px);line-height:1.3;font-weight:500;max-width:24em}
+.mid p em{font-style:normal;color:var(--r)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:0 0 90px}
+.steps .wrap{display:contents}
+.st{border-top:2px solid var(--k);padding-top:18px}
+.num{font-size:64px;line-height:1;color:var(--r)}
+.st h3{font-size:24px;margin:10px 0 6px;line-height:1.1}
+.st p{color:var(--g)}
+.stw{max-width:1280px;margin:0 auto;padding:0 36px}
+.contact{background:var(--k);color:#f4f4f1;padding:90px 0}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px}
+.contact .wrap>*{min-width:0}
+.bigtel{display:inline-block;font-size:clamp(34px,6vw,86px);text-decoration:none;color:#fff;white-space:nowrap;line-height:1;margin:10px 0 22px}
+.bigtel:hover{color:var(--r)}
+.info p{margin-top:12px;color:#b9b9b3}.info a{color:#fff;font-weight:600}
+.kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--r);font-weight:600}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:#b9b9b3}
+input,textarea{font:inherit;color:#fff;background:#1d1d1d;border:1px solid #3a3a3a;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+footer{background:var(--k);color:#8f8f8a;padding:22px 0 110px;text-align:center;font-size:14px;border-top:1px solid #2a2a2a}
+.fab{display:none}
+@media (max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;min-height:0}.stage{height:420px;margin:0 -36px}.stage::before{inset:0}
+ .mid .wrap,.contact .wrap{grid-template-columns:1fr;gap:26px}.steps{grid-template-columns:1fr;gap:26px}.mid,.contact{padding:60px 0}
+}
+@media (max-width:760px){.wrap,.stw{padding:0 20px}.stage{margin:0 -20px;height:340px}
+ .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:50;background:var(--r);color:#fff;text-decoration:none;font-weight:600;min-height:56px;padding:0 28px;border-radius:30px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}}
+@media (max-width:420px){.brand{font-size:17px}.hphone{padding:0 14px;font-size:15px}}
+</style>
+</head>
+<body id="top">
+<div class="strip">Ukázka nového webu: CNC – Petr Kulich – návrh k nezávaznému posouzení</div>
+<header><div class="wrap">
+ <a class="brand" href="#top"><i></i>CNC – Petr Kulich</a>
+ <a class="hphone" href="tel:+420776459436">+420 776 459 436</a>
+</div></header>
+<div class="hero"><div class="wrap">
+ <div class="ht">
+  <h1>CNC<br><em>obrábění</em></h1>
+  <p class="lead">Nabízíme CNC obrábění v Bystřici pod Hostýnem. Zavolejte a domluvte se na zakázce.</p>
+  <div class="btns"><a class="btn" href="tel:+420776459436">Zavolat</a><a class="btn btn-o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="stage"><div id="scene"><svg class="fb" viewBox="0 0 60 200" aria-hidden="true"><rect x="20" y="0" width="20" height="130" fill="#fff"/><path d="M20 130h20l-4 60H24z" fill="#111"/></svg></div></div>
+</div></div>
+<section class="mid">
+ <div class="wrap">
+  <h2>Hotový díl<br>podle<br>zadání.</h2>
+  <p>CNC obrábění je naše práce. <em>Pošlete výkres nebo popis dílu</em> a domluvíme další postup.</p>
+ </div>
+</section>
+<div class="stw"><div class="steps">
+ <div class="st"><div class="num">01</div><h3>Poptávka</h3><p>Zavoláte nebo napíšete, co potřebujete vyrobit.</p></div>
+ <div class="st"><div class="num">02</div><h3>Dohoda</h3><p>Domluvíme materiál, množství a termín.</p></div>
+ <div class="st"><div class="num">03</div><h3>Obrábění</h3><p>Součást se vyrobí na CNC strojích.</p></div>
+</div></div>
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div class="info">
+   <div class="kick">Kontakt</div>
+   <a class="bigtel" href="tel:+420776459436">+420 776 459 436</a>
+   <p>E-mail: <a href="mailto:petr.kulich@email.cz">petr.kulich@email.cz</a></p>
+   <p>Bělidla 1133, 768 61 Bystřice pod Hostýnem<br><a href="https://mapy.cz/zakladni?q=B%C4%9Blidla%201133%2C%20768%2061%20Byst%C5%99ice%20pod%20Host%C3%BDnem" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+  </div>
+  <form id="f" data-to="petr.kulich@email.cz">
+   <label>Jméno<input name="jm" required autocomplete="name"></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete vyrobit?<textarea name="zpr" rows="4" required></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+<footer>CNC – Petr Kulich · Bělidla 1133, Bystřice pod Hostýnem · ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420776459436" aria-label="Zavolat">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mat=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.4,metalness:0},o));
+const lathe=(pts,seg=72)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);
+function rbox(w,h,d,r=.04){const s=new THREE.Shape();const x=-w/2,y=-h/2,rr=Math.max(.002,Math.min(r,w/2-.002,h/2-.002));
+s.moveTo(x+rr,y);s.lineTo(x+w-rr,y);s.quadraticCurveTo(x+w,y,x+w,y+rr);s.lineTo(x+w,y+h-rr);s.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);s.lineTo(x+rr,y+h);s.quadraticCurveTo(x,y+h,x,y+h-rr);s.lineTo(x,y+rr);s.quadraticCurveTo(x,y,x+rr,y);
+const b=Math.min(rr*.6,d/4);const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);return g}
+function mesh(g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o}
+function sun(scene,x,y,z,i=2,col=0xffffff,ext=6){const l=new THREE.DirectionalLight(col,i);l.position.set(x,y,z);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.radius=6;l.shadow.bias=-.0005;const c=l.shadow.camera;c.left=c.bottom=-ext;c.right=c.top=ext;c.far=40;scene.add(l);return l}
+function floorShadow(scene,y=0,op=.25,col=0x000000,size=40){const f=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({color:col,opacity:op}));f.rotation.x=-Math.PI/2;f.position.y=y;f.receiveShadow=true;scene.add(f);return f}
+function boot(build,opt={}){
+  let r;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<760?1.5:2));
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=opt.exp||1;
+  host.appendChild(r.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  if(opt.envInt!==undefined)scene.environmentIntensity=opt.envInt;
+  const cam=new THREE.PerspectiveCamera(opt.fov||35,1,.1,200);
+  const upd=build(scene,cam);
+  const m={x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{m.tx=e.clientX/innerWidth*2-1;m.ty=e.clientY/innerHeight*2-1});
+  function size(){const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  let vis=true;try{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(host)}catch(e){}
+  const clock=new THREE.Clock();
+  function frame(){m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;upd(reduce?2.5:clock.getElapsedTime(),m,cam);r.render(scene,cam)}
+  frame();host.classList.add('ready');
+  if(!reduce)r.setAnimationLoop(()=>{if(vis)frame()});
+}
+const _f=document.getElementById('f');
+if(_f)_f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(_f);location.href='mailto:'+_f.dataset.to+'?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zpr'))});
+
+function rr(p,w,h,r){const x=-w/2,y=-h/2;p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.absarc(x+w-r,y+r,r,-Math.PI/2,0);p.lineTo(x+w,y+h-r);p.absarc(x+w-r,y+h-r,r,0,Math.PI/2);p.lineTo(x+r,y+h);p.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);p.lineTo(x,y+r);p.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return p}
+boot((scene,cam)=>{
+  scene.add(new THREE.HemisphereLight(0xffffff,0x888888,.5));
+  sun(scene,4,9,5,2.3,0xffffff,6);
+  const alu=mat(0xd7dade,{metalness:.9,roughness:.38});
+  const alu2=mat(0xb9bec6,{metalness:.9,roughness:.45});
+  const g=new THREE.Group();scene.add(g);
+  const topS=rr(new THREE.Shape(),4.8,3.6,.18);topS.holes.push(rr(new THREE.Path(),2.7,1.7,.2));
+  const topG=new THREE.ExtrudeGeometry(topS,{depth:.55,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3,curveSegments:16});
+  const top=mesh(topG,alu);top.rotation.x=-Math.PI/2;top.position.y=.0;g.add(top);
+  const base=mesh(rbox(4.8,.9,3.6,.12),alu2,0,-.5,0);base.rotation.x=0;
+  const baseM=mesh(new THREE.BoxGeometry(0,0,0),alu2);
+  const b=mesh(rbox(4.8,3.6,.9,.14),alu2);b.rotation.x=-Math.PI/2;b.position.y=-.45+.0;g.add(b);
+  // toolpath spiral in pocket
+  const pts=[];for(let i=0;i<=160;i++){const u=i/160;const a=u*Math.PI*8;const rx=.2+u*1.05,rz=.1+u*.6;pts.push(new THREE.Vector3(Math.cos(a)*rx,.01,Math.sin(a)*rz))}
+  const pathL=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),400,.018,6),mat(0xe5391a,{roughness:.4}));pathL.castShadow=false;g.add(pathL);
+  // end mill
+  const mill=new THREE.Group();
+  const steelM=mat(0xe9edf2,{metalness:1,roughness:.18});
+  const gold=mat(0xc79a3c,{metalness:1,roughness:.25});
+  mill.add(mesh(lathe([[0,0],[.3,0],[.34,.05],[.34,1.7],[.3,1.75],[.3,3.6],[.0,3.6]],64),steelM,0,0,0));
+  mill.add(mesh(lathe([[.3,1.7],[.44,1.9],[.44,2.4],[.46,2.45],[.46,3.4],[.0,3.4]],64),mat(0x23272d,{metalness:.8,roughness:.4}),0,0,0));
+  const flute=mat(0xd9ac4a,{metalness:1,roughness:.2});
+  for(let k=0;k<4;k++){const hp=[];for(let i=0;i<=40;i++){const u=i/40;const a=k*Math.PI/2+u*Math.PI*2.2;hp.push(new THREE.Vector3(Math.cos(a)*.31,.15+u*1.45,Math.sin(a)*.31))}
+    mill.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hp),120,.065,10),flute))}
+  mill.add(mesh(lathe([[0,.0],[.3,.0],[.28,.05],[.0,.08]],32),flute));
+  mill.scale.setScalar(.8);
+  g.add(mill);
+  // chips
+  const chips=[];const cm=mat(0xdfe3e8,{metalness:1,roughness:.25});
+  for(let i=0;i<16;i++){const c=mesh(new THREE.BoxGeometry(.12,.02,.07),cm);c.userData={s:Math.random()*10,sp:.5+Math.random()*.6,a:Math.random()*6.3};g.add(c);chips.push(c)}
+  floorShadow(scene,-.92,.25);
+  return (t,m,c)=>{
+    const a=t*.9;const px=Math.cos(a)*1.0,pz=Math.sin(a*1.3)*.55;
+    mill.position.set(px,.35+Math.sin(t*.7)*.12,pz);mill.rotation.y=t*14;
+    chips.forEach(ch=>{const u=((t*ch.userData.sp+ch.userData.s)%1.6);const ph=u/1.6;const r=.35+ph*1.3;ch.position.set(px+Math.cos(ch.userData.a)*r,.15+Math.sin(ph*Math.PI)*1.1,pz+Math.sin(ch.userData.a)*r*.8);ch.rotation.set(ph*9,ph*7,ph*5);ch.visible=ph<.98});
+    g.rotation.y=-.5+Math.sin(t*.25)*.15+m.x*.3;
+    const z=c.aspect<1.2?1.25:1;
+    c.position.set(4.4*z,5.2*z-m.y*.4,8.4*z);c.lookAt(0,.7,0);
+  };
+},{fov:34,exp:1.05});
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadeřnictví Susan – Napajedla</title>
+<meta name="description" content="Dámské i pánské kadeřnictví Susan na Masarykově náměstí v Napajedlích. Tel. +420 604 969 662.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Red+Hat+Display:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--coal:#141417;--coal2:#1d1d22;--brass:#d6a65a;--brass-l:#f0d49a;--copper:#d9733a;--ink:#f3eee6;--soft:#a8a198;--line:#34322d;--focus:#f0d49a;--demo-bg:#d9733a;--demo-fg:#141417;--fab-bg:#d6a65a;--fab-fg:#141417;--field:#1b1b20;--r:4px;--serif:'Bodoni Moda',Georgia,serif;--sans:'Red Hat Display',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,canvas{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#2563eb);outline-offset:3px}
+.demo{background:var(--demo-bg,#111);color:var(--demo-fg,#fff);font-size:13px;text-align:center;padding:9px 14px;line-height:1.35}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s}
+.fallback svg{width:72%;height:72%}
+.ready .fallback{opacity:0;pointer-events:none}
+.fab{display:none}
+.frm{display:grid;gap:14px}
+.frm label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.frm input,.frm textarea{font:inherit;font-weight:400;padding:13px 14px;min-height:48px;border:1.5px solid var(--line,#ccc);border-radius:var(--r,10px);background:var(--field,#fff);color:inherit;width:100%}
+.frm textarea{min-height:110px;resize:vertical}
+.tel{white-space:nowrap;text-decoration:none;display:inline-block;max-width:100%}
+@media (max-width:900px){.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;min-height:56px;min-width:56px;padding:0 26px;border-radius:999px;align-items:center;justify-content:center;font-weight:700;font-size:17px;text-decoration:none;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);box-shadow:0 14px 30px -8px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{font-family:var(--sans);color:var(--ink);background:var(--coal);font-size:18px}
+header{position:absolute;top:36px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,4vw,56px)}
+.demo{position:relative;z-index:30}
+.brand{font-family:var(--serif);font-size:24px;text-decoration:none;font-style:italic;color:var(--brass-l)}
+nav{display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+nav a:hover{color:var(--brass-l)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--brass);color:#141417;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:.25s;border:0}
+.btn:hover{background:var(--brass-l)}
+.btn.o{background:transparent;color:var(--brass-l);box-shadow:inset 0 0 0 1px var(--brass)}
+.btn.o:hover{background:rgba(214,166,90,.12)}
+.btn.sm{min-height:44px;padding:0 22px;font-size:13px}
+.hero{position:relative;min-height:min(840px,100vh);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;overflow:hidden;background:radial-gradient(800px 600px at 50% 45%,#3a2c1c,transparent 70%),var(--coal)}
+.hero .stage{position:absolute;left:0;right:0;top:40px;height:64%;z-index:2}
+.giant{position:absolute;z-index:1;top:11%;left:0;right:0;font-family:var(--serif);font-weight:400;font-size:clamp(110px,27vw,400px);line-height:.9;letter-spacing:-.04em;color:#1f1d1a;text-align:center;white-space:nowrap}
+.hero .txt{position:relative;z-index:5;padding:40px 20px clamp(30px,5vw,60px)}
+.eyebrow{font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,60px);line-height:1.06;margin:14px 0 14px;text-shadow:0 4px 30px #000}
+h1 em{color:var(--brass-l)}
+.lead{color:var(--soft);max-width:30em;margin:0 auto}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;justify-content:center}
+section{max-width:1160px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(20px,5vw,56px)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.2vw,56px);line-height:1.08}
+h2 em{color:var(--brass-l)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:44px}
+.panel{border:1px solid var(--line);padding:clamp(26px,4vw,52px);background:linear-gradient(160deg,#1f1e1a,#17171a);position:relative}
+.panel::before{content:"";position:absolute;left:0;top:0;width:60px;height:2px;background:var(--brass)}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);margin-bottom:10px}
+.panel p{color:var(--soft)}
+.sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.sign figure{border:1px solid var(--brass);padding:10px;outline:1px solid rgba(214,166,90,.3);outline-offset:8px}
+.sign img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
+.sign p{color:var(--soft);margin-top:16px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);padding:clamp(28px,5vw,64px);border:1px solid var(--brass);background:linear-gradient(150deg,#2a2218,#17171a)}
+.contact h3{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.bigtel{font-family:var(--serif);font-size:clamp(30px,5.8vw,68px);color:var(--brass-l);line-height:1.1;margin:12px 0 24px}
+address{font-style:normal;font-size:22px;margin:10px 0 22px;line-height:1.4}
+footer{padding:30px 20px 110px;text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:900px){nav a.h{display:none}.two,.sign,.contact{grid-template-columns:1fr}.hero{min-height:760px}.giant{top:14%}}
+@media (max-width:480px){.btn{padding:0 18px;letter-spacing:.04em;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Kadeřnictví Susan – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="brand" href="#top">Susan</a>
+ <nav aria-label="Hlavní menu"><a class="h" href="#nabidka">Nabídka</a><a class="h" href="#vchod">Vchod</a><a class="h" href="#kontakt">Kontakt</a><a class="btn sm" href="tel:+420604969662">Zavolat</a></nav>
+</header>
+<main id="top">
+ <div class="hero">
+  <div class="giant" aria-hidden="true">Susan</div>
+  <div class="stage" id="stage"><div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 240" fill="none"><path d="M100 150 70 20M100 150 130 20" stroke="#d6a65a" stroke-width="8" stroke-linecap="round"/><circle cx="70" cy="190" r="26" stroke="#d6a65a" stroke-width="8"/><circle cx="130" cy="190" r="26" stroke="#d6a65a" stroke-width="8"/></svg></div></div>
+  <div class="txt">
+   <span class="eyebrow">Napajedla · Masarykovo náměstí</span>
+   <h1>Kadeřnictví <em>dámské i pánské</em></h1>
+   <p class="lead">Provozujeme dámské i pánské kadeřnictví. Zavolejte a domluvte si návštěvu.</p>
+   <div class="cta"><a class="btn" href="tel:+420604969662">Zavolat +420 604 969 662</a><a class="btn o" href="#kontakt">Kde nás najdete</a></div>
+  </div>
+ </div>
+
+ <section id="nabidka">
+  <h2>Pro <em>dámy</em> i&nbsp;pro <em>pány</em></h2>
+  <div class="two">
+   <div class="panel"><h3>Dámské kadeřnictví</h3><p>Péče o vlasy pro ženy.</p></div>
+   <div class="panel"><h3>Pánské kadeřnictví</h3><p>Péče o vlasy pro muže.</p></div>
+  </div>
+ </section>
+
+ <section id="vchod" style="padding-top:0">
+  <div class="sign">
+   <figure><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/2QsBC7w.jpeg?fl=res,1200,,3" alt="Vchod do kadeřnictví Susan s ceduli nad dveřmi" loading="lazy" width="1200" height="800"></figure>
+   <div><h2>Hledejte <em>ceduli Susan</em></h2><p>Kadeřnictví najdete na Masarykově náměstí 65 v Napajedlích, nad vchodem je cedule s názvem Susan.</p></div>
+  </div>
+ </section>
+
+ <section id="kontakt" style="padding-top:0">
+  <div class="contact">
+   <div><h3>Telefon</h3><a class="tel bigtel" href="tel:+420604969662">+420 604 969 662</a><a class="btn" href="tel:+420604969662">Zavolat</a></div>
+   <div><h3>Adresa</h3><address>Masarykovo náměstí 65, 763 61 Napajedla</address><a class="btn o" href="https://mapy.cz/zakladni?q=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%2065%2C%20763%2061%20Napajedla" target="_blank" rel="noopener">Mapy.cz</a></div>
+  </div>
+ </section>
+</main>
+<footer>Kadeřnictví Susan · Napajedla</footer>
+<a class="fab" href="tel:+420604969662" aria-label="Zavolat">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.4},o));
+const lathe=(pts,seg=96)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);
+const sh=(m,cast=true,recv=true)=>{m.castShadow=cast;m.receiveShadow=recv;return m;};
+const put=(g,m,x=0,y=0,z=0)=>{m.position.set(x,y,z);g.add(m);return m;};
+function boot(host,build,o={}){
+ try{
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+  R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=o.expo||1;R.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(R.domElement);
+  const S=new THREE.Scene();
+  S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+  const C=new THREE.PerspectiveCamera(o.fov||32,1,.1,80);
+  const cp=o.cam||[0,2,9],lk=o.look||[0,1,0];
+  const sun=new THREE.DirectionalLight(o.sun||0xffffff,o.si??2.2);
+  sun.position.set(...(o.sp||[3,6,4]));sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sun.shadow.radius=6;sun.shadow.bias=-.0006;S.add(sun);
+  S.add(new THREE.HemisphereLight(o.sky||0xffffff,o.gnd||0xdddddd,o.hi??1));
+  const step=build(S,THREE,R,C);
+  const mo={x:0,y:0,cx:0,cy:0};
+  addEventListener('pointermove',e=>{mo.x=(e.clientX/innerWidth-.5)*2;mo.y=(e.clientY/innerHeight-.5)*2;},{passive:true});
+  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
+    const k=Math.max(1,(o.asp||1)/C.aspect);C.userData.k=k;};
+  const clock=new THREE.Clock();let vis=true;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+  const draw=t=>{mo.cx+=(mo.x-mo.cx)*.05;mo.cy+=(mo.y-mo.cy)*.05;const k=C.userData.k||1;
+    C.position.set(cp[0]*k+mo.cx*(o.px??.6),cp[1]*k-mo.cy*(o.py??.25),cp[2]*k);C.lookAt(lk[0],lk[1],lk[2]);
+    if(step)step(t,mo,C);R.render(S,C);};
+  new ResizeObserver(()=>{fit();draw(clock.elapsedTime||1);}).observe(host);fit();
+  draw(1);host.classList.add('ready');
+  if(!reduce)R.setAnimationLoop(()=>{if(vis)draw(clock.getElapsedTime());});
+ }catch(err){console.warn('3D se nepodařilo spustit',err);}
+}
+document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const body='Dobrý den,\n\n'+(d.get('msg')||'')+'\n\nJméno: '+(d.get('name')||'')+'\nTelefon: '+(d.get('tel')||'');location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.subject||'Dotaz z webu')+'&body='+encodeURIComponent(body);}));
+
+boot(document.getElementById('stage'),(S,T)=>{
+ const g=new T.Group();S.add(g);
+ const steel=M(0xf2f4f7,{metalness:1,roughness:.12,envMapIntensity:2.2});
+ const brass=M(0xd6a65a,{metalness:.9,roughness:.25});
+ const blade=()=>{const s=new T.Shape();s.moveTo(-.1,-1.1);s.lineTo(.12,-1.1);s.lineTo(.13,0);s.bezierCurveTo(.14,1.2,.1,2.4,-.02,3.3);s.bezierCurveTo(-.06,2.0,-.1,.8,-.1,-.2);s.closePath();
+  const gm=new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:5,curveSegments:32});
+  const gr=new T.Group();const b=sh(new T.Mesh(gm,steel));gr.add(b);
+  const ring=sh(new T.Mesh(new T.TorusGeometry(.42,.075,24,80),brass));ring.position.set(-.02,-1.62,.025);ring.scale.set(1,1.15,1);gr.add(ring);
+  const stem=sh(new T.Mesh(new T.BoxGeometry(.12,.45,.08),steel));stem.position.set(0,-1.15,.025);gr.add(stem);
+  const tang=sh(new T.Mesh(new T.SphereGeometry(.09,24,16),brass));tang.position.set(-.38,-1.78,.025);gr.add(tang);
+  return gr;};
+ const sc=new T.Group();g.add(sc);
+ const A=blade(),B=blade();B.scale.x=-1;B.position.z=.06;
+ sc.add(A);sc.add(B);
+ const screw=sh(new T.Mesh(new T.CylinderGeometry(.13,.13,.3,40),brass));screw.rotation.x=Math.PI/2;screw.position.z=.05;sc.add(screw);
+ const sw=new T.Mesh(new T.CircleGeometry(.04,12),M(0x222));sw.position.set(0,0,.2);sc.add(sw);
+ sc.position.y=-.2;sc.scale.setScalar(.95);
+ // hřeben
+ const cs=new T.Shape();const L=2.6,H=.5,n=22,tw=L/n;
+ cs.moveTo(-L/2,0);cs.lineTo(L/2,0);cs.lineTo(L/2,-.12);
+ for(let i=n-1;i>=0;i--){const x=-L/2+i*tw;cs.lineTo(x+tw*.82,-.12);cs.lineTo(x+tw*.82,-H);cs.lineTo(x+tw*.18,-H);cs.lineTo(x+tw*.18,-.12);}
+ cs.lineTo(-L/2,-.12);cs.closePath();
+ const cg=new T.ExtrudeGeometry(cs,{depth:.06,bevelEnabled:true,bevelThickness:.02,bevelSize:.012,bevelSegments:3});
+ const comb=sh(new T.Mesh(cg,M(0x2a2a30,{roughness:.2,clearcoat:1})));comb.rotation.x=-Math.PI/2;comb.position.set(.6,-2.12,1.6);comb.rotation.z=-.5;g.add(comb);
+ // podstavec
+ const disc=sh(new T.Mesh(lathe([[0,0],[3.2,0],[3.28,.05],[3.28,.16],[3.2,.2],[0,.2]]),M(0x1c1c22,{roughness:.14,metalness:.7,clearcoat:1})));disc.position.y=-2.3;g.add(disc);
+ const r1=new T.Mesh(new T.TorusGeometry(2.7,.02,8,160),brass);r1.rotation.x=Math.PI/2;r1.position.y=-2.08;g.add(r1);
+ S.add(new T.PointLight(0xffc27a,16,16).translateX(-3).translateY(3).translateZ(4));
+ S.add(new T.PointLight(0xd9733a,10,14).translateX(4).translateY(0).translateZ(-3));
+ return (t,mo)=>{
+  g.rotation.y=Math.sin(t*.3)*.5+mo.cx*.4;
+  const o=.18+.12*(.5+.5*Math.sin(t*1.3));
+  A.rotation.z=o;B.rotation.z=-o;
+  sc.position.y=-.2+Math.sin(t*.8)*.06;
+ };
+},{cam:[0,.6,12.5],look:[0,.4,0],fov:34,asp:1.3,sky:0xffe4be,gnd:0x20180f,hi:.6,si:2.6,sp:[3,6,5],px:.5,expo:1.1});
+</script>
+</body>
+</html>

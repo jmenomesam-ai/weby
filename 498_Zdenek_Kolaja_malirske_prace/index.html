@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zdeněk Kolaja – malířské práce – malby a nátěry, Zlín</title>
+<meta name="description" content="Malby bytů, domů, hal, škol a kanceláří a nátěry oken, dveří, střech, podlah, ocelových konstrukcí, nábytku i plotů. Zlín. Tel. +420 604 914 858.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e4572e);outline-offset:3px;border-radius:4px}
+.strip{font:500 12.5px/1.35 var(--strip-font,system-ui,sans-serif);text-align:center;padding:7px 14px;background:var(--strip-bg,#111);color:var(--strip-fg,#fff);letter-spacing:.01em}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;display:none;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);text-decoration:none;font:700 16px/1 var(--fab-font,system-ui,sans-serif);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+@media (max-width:820px){.fab{display:inline-flex}body{padding-bottom:78px}}
+.gl3d{position:relative;overflow:hidden}
+.gl3d canvas{display:block;width:100%;height:100%}
+.gl3d .fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.gl3d.nogl .fb{display:flex}
+.gl3d .fb svg{width:min(80%,520px);height:auto}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+:root{--red:#e23a1d;--ink:#161616;--paper:#f4f2ee;--line:#d8d4cc;--strip-bg:#e23a1d;--fab-bg:#e23a1d;--focus:#161616;--strip-font:'Schibsted Grotesk',sans-serif;--fab-font:Archivo,sans-serif}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.col{padding:0 clamp(22px,5vw,76px)}
+.stick{position:sticky;top:0;height:100vh;background:var(--red);overflow:hidden}
+.stick .gl3d{position:absolute;inset:0}
+.stick .tag{position:absolute;left:24px;bottom:22px;z-index:3;color:#fff;font:600 14px 'Schibsted Grotesk',sans-serif;letter-spacing:.04em}
+.fb svg *{fill:#fff}
+.head{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:2px solid var(--ink);gap:12px}
+.head b{font:800 18px Archivo,sans-serif;max-width:65%}
+.head a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.hero{padding:7vh 0 8vh}
+.hero small{display:block;font-weight:600;color:var(--red);margin-bottom:18px;font-size:15px;letter-spacing:.05em}
+h1{font-size:clamp(40px,5.2vw,78px);font-weight:800;letter-spacing:-.035em;line-height:1}
+h1 span{color:var(--red)}
+.hero p{max-width:30em;margin:22px 0 28px;font-size:20px}
+.btn{min-height:56px;display:inline-flex;align-items:center;padding:0 28px;font:700 19px Archivo,sans-serif;text-decoration:none;background:var(--red);color:#fff;border-radius:0}
+.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);margin-left:8px}
+h2{font-size:clamp(28px,3.2vw,42px);font-weight:800;letter-spacing:-.025em;margin-bottom:22px}
+.blk{padding:7vh 0;border-top:2px solid var(--ink)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:48px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:19px}
+.rows li i{font:700 14px Archivo,sans-serif;font-style:normal;color:var(--red);padding-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.tel{display:block;font:800 clamp(32px,4vw,56px)/1.05 Archivo,sans-serif;letter-spacing:-.03em;color:var(--red);text-decoration:none;margin:8px 0 14px}
+.blk p{margin:6px 0}.blk a.mail,.blk a.map{font-weight:600;overflow-wrap:anywhere}
+.cform{display:grid;gap:14px;margin-top:26px}
+.cform label{display:grid;gap:5px;font-weight:600;font-size:15px}
+.cform input,.cform textarea{font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;min-height:46px;width:100%}
+.cform button{min-height:54px;border:0;background:var(--ink);color:#fff;font:700 18px Archivo,sans-serif;cursor:pointer}
+footer{padding:26px 0 40px;font-size:14px;color:#6a665e}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.stick{position:relative;height:340px;order:-1}.col{padding:0 20px}.two{grid-template-columns:1fr}.stick .tag{left:16px}}
+@media (max-width:520px){.btn.l{margin:10px 0 0}.rows li{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Zdeněk Kolaja – malířské práce – návrh k nezávaznému posouzení</div>
+<div class="layout">
+<main class="col">
+<div class="head"><b>Zdeněk Kolaja</b><a href="tel:+420604914858">Zavolat</a></div>
+<section class="hero">
+<small>Malířské práce · Zlín</small>
+<h1>Čistá linie.<br><span>Rovný nátěr.</span></h1>
+<p>Nabízím malířské a natěračské práce. Maluji byty, domy, haly, školy i kanceláře a natírám okna, dveře, střechy, podlahy, konstrukce, nábytek či ploty.</p>
+<a class="btn" href="tel:+420604914858">+420 604 914 858</a><a class="btn l" href="#kontakt">Poptávka</a>
+</section>
+<section class="blk">
+<h2>Malby</h2>
+<ul class="rows"><li><i>01</i>Byty</li><li><i>02</i>Rodinné domy</li><li><i>03</i>Haly</li><li><i>04</i>Školy</li><li><i>05</i>Kanceláře</li></ul>
+</section>
+<section class="blk">
+<h2>Nátěry</h2>
+<ul class="rows"><li><i>01</i>Okna a dveře</li><li><i>02</i>Střechy</li><li><i>03</i>Podlahy</li><li><i>04</i>Ocelové konstrukce</li><li><i>05</i>Nábytek</li><li><i>06</i>Ploty</li></ul>
+</section>
+<section class="blk" id="kontakt">
+<h2>Kontakt</h2>
+<a class="tel" href="tel:+420604914858">+420 604 914 858</a>
+<p><a class="mail" href="mailto:zdenekkolaja@seznam.cz">zdenekkolaja@seznam.cz</a></p>
+<p>Slezská 4772, 760 05 Zlín</p>
+<p><a class="map" href="https://mapy.cz/zakladni?q=Slezsk%C3%A1%204772%2C%20760%2005%20Zl%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+<form class="cform" aria-label="Poptávkový formulář">
+  <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+  <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label>
+  <label>Co potřebujete<textarea name="zprava" rows="4" required></textarea></label>
+  <button type="submit">Odeslat poptávku e-mailem</button>
+</form>
+</section>
+<footer>Zdeněk Kolaja – malířské práce · Zlín</footer>
+</main>
+<aside class="stick"><div class="gl3d" id="scene" role="img" aria-label="Plechovka barvy a štětec, ze kterého stéká stuha červené barvy"><div class="fb"><svg viewBox="0 0 300 300"><rect x="80" y="110" width="140" height="130" rx="14" opacity=".9"/><rect x="95" y="90" width="110" height="26" rx="10"/></svg></div></div><span class="tag">Malby a nátěry · Zlín</span></aside>
+</div>
+<a class="fab" href="tel:+420604914858" aria-label="Zavolat +420 604 914 858">Zavolat</a>
+<script type="module">
+
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOUSE={x:0,y:0,tx:0,ty:0};
+addEventListener('pointermove',e=>{MOUSE.tx=(e.clientX/innerWidth-.5)*2;MOUSE.ty=(e.clientY/innerHeight-.5)*2;},{passive:true});
+function boot(host,build,cfg){
+  cfg=Object.assign({fov:34,pos:[0,1.6,8],look:[0,.9,0],exp:1,mob:.9,still:5},cfg);
+  let r=null;
+  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}catch(e){r=null;}
+  if(!r||!r.getContext()){host.classList.add('nogl');return;}
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,innerWidth<800?1.5:2));
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=cfg.exp;
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  const cv=r.domElement;cv.setAttribute('aria-hidden','true');host.appendChild(cv);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(cfg.fov,1,.1,200);
+  const api=build({THREE,RoundedBoxGeometry,scene,cam,r})||{};
+  const base=new THREE.Vector3(...cfg.pos),look=new THREE.Vector3(...cfg.look);
+  let fit=1;
+  function frame(t){
+    MOUSE.x+=(MOUSE.tx-MOUSE.x)*.05;MOUSE.y+=(MOUSE.ty-MOUSE.y)*.05;
+    const o=base.clone().sub(look).multiplyScalar(fit);
+    cam.position.copy(look).add(o);cam.position.x+=MOUSE.x*.7;cam.position.y+=-MOUSE.y*.35;cam.lookAt(look);
+    if(api.update)api.update(t,MOUSE);
+    r.render(scene,cam);
+  }
+  function size(){
+    const w=host.clientWidth||600,h=host.clientHeight||400;
+    r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    fit=cam.aspect<1?1+(1-cam.aspect)*cfg.mob:1;
+    if(REDUCE)frame(cfg.still);
+  }
+  size();new ResizeObserver(size).observe(host);
+  if(REDUCE){frame(cfg.still);return;}
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+  const t0=performance.now();
+  (function loop(){requestAnimationFrame(loop);if(vis&&!document.hidden)frame(cfg.still+(performance.now()-t0)/1000);})();
+}
+
+function build({THREE,RoundedBoxGeometry,scene,cam,r}){
+  const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(-4,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+  Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-3,near:1,far:25});scene.add(key);
+  scene.add(new THREE.AmbientLight(0xffffff,.35));
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.ShadowMaterial({opacity:.3}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const tinM=new THREE.MeshPhysicalMaterial({color:0xe9e9ec,metalness:.9,roughness:.28});
+  const pts=[[0,0],[1.18,0],[1.24,.04],[1.24,.12],[1.2,.16],[1.2,1.75],[1.26,1.8],[1.26,1.9],[1.2,1.94],[1.1,1.9],[1.1,1.8]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const tin=new THREE.Mesh(new THREE.LatheGeometry(pts,96),tinM);tin.castShadow=true;tin.receiveShadow=true;scene.add(tin);
+  const label=new THREE.Mesh(new THREE.CylinderGeometry(1.215,1.215,.95,96,1,true),new THREE.MeshStandardMaterial({color:0x161616,roughness:.5,side:THREE.DoubleSide}));label.position.y=.95;scene.add(label);
+  const stripe=new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.22,.22,96,1,true),new THREE.MeshStandardMaterial({color:0xe23a1d,roughness:.4,side:THREE.DoubleSide}));stripe.position.y=.95;scene.add(stripe);
+  const paint=new THREE.Mesh(new THREE.CircleGeometry(1.1,64),new THREE.MeshPhysicalMaterial({color:0xe23a1d,roughness:.12,clearcoat:1}));paint.rotation.x=-Math.PI/2;paint.position.y=1.78;scene.add(paint);
+  const brush=new THREE.Group();
+  const hm=new THREE.MeshPhysicalMaterial({color:0xf4f2ee,roughness:.35,clearcoat:.6});
+  const handle=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.1,0],[.13,.9],[.09,2.2],[.06,2.5],[0,2.5]].map(p=>new THREE.Vector2(p[0],p[1])),32),hm);handle.position.y=.9;brush.add(handle);
+  const fer=new THREE.Mesh(new THREE.CylinderGeometry(.19,.14,.6,32),tinM);fer.position.y=.65;brush.add(fer);
+  const bristle=new THREE.Mesh(new RoundedBoxGeometry(.42,.6,.14,4,.05),new THREE.MeshStandardMaterial({color:0xe23a1d,roughness:.8}));bristle.position.y=.1;brush.add(bristle);
+  brush.traverse(o=>{if(o.isMesh)o.castShadow=true;});scene.add(brush);
+  const curve=new THREE.CatmullRomCurve3(Array.from({length:40},(_,i)=>{const a=i/39*Math.PI*3.2;return new THREE.Vector3(Math.cos(a)*(1.9+i*.012),.5+i*.095,Math.sin(a)*(1.9+i*.012));}));
+  const rib=new THREE.Mesh(new THREE.TubeGeometry(curve,200,.07,12,false),new THREE.MeshPhysicalMaterial({color:0xe23a1d,roughness:.1,clearcoat:1}));rib.castShadow=true;scene.add(rib);
+  const total=rib.geometry.index.count;
+  return {update(t){
+    brush.position.set(Math.sin(t*.8)*.25,2.35+Math.sin(t*1.6)*.28,Math.cos(t*.8)*.1);brush.rotation.z=.25+Math.sin(t*.8)*.08;
+    const f=(t*.18)%2;const a=f<1?0:0;const draw=f<1?f:2-f;
+    rib.geometry.setDrawRange(0,Math.floor(total*(.3+.7*draw)/3)*3);
+    tin.rotation.y=t*.15;label.rotation.y=t*.15;stripe.rotation.y=t*.15;
+  }};
+}
+boot(document.getElementById('scene'),build,{pos:[0,4.2,10],look:[0,1.9,0],fov:36,still:3,mob:.5});
+</script>
+<script>
+document.querySelectorAll('form.cform').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('telefon')||'')+'\n\n'+(d.get('zprava')||'');
+    location.href='mailto:zdenekkolaja@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+  });
+});
+</script>
+</body>
+</html>

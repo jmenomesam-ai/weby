@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>František Koníček – umělecké kovářství, Vlčnov</title>
+<meta name="description" content="Umělecké kovářství ve Vlčnově: kované doplňky, brány, mříže, zábradlí, svícny a další.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%;display:block}
+a,button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.demo{font:500 13px/1.35 system-ui,Segoe UI,sans-serif;text-align:center;padding:8px 14px;background:var(--demo-bg,#111);color:var(--demo-fg,#fff);position:relative;z-index:60}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;min-width:52px;padding:0 22px;border-radius:99px;display:none;align-items:center;justify-content:center;gap:8px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:760px){.fab{display:inline-flex}}
+.scene{position:relative;overflow:hidden}
+.scene canvas{display:block;width:100%;height:100%}
+.scene .fb{display:none}
+.scene.nogl .fb{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scene.nogl canvas{display:none}
+.sr{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700;cursor:pointer;border:0}
+form label{display:block;font-size:.9rem;margin:0 0 4px}
+form input,form textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid currentColor;background:transparent;border-radius:var(--r-in,8px)}
+form textarea{min-height:110px;resize:vertical}
+.row{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--paper:#f1e5cc;--paper2:#e6d4af;--ink:#2d2118;--rust:#a4472a;--iron:#403b38;--focus:#a4472a;--demo-bg:#2d2118;--demo-fg:#f1e5cc;--fab-bg:#a4472a;--fab-fg:#fff;--r-in:4px}
+body{font-family:Alegreya,Georgia,serif;font-size:1.15rem;color:var(--ink);line-height:1.6;
+ background:var(--paper);background-image:radial-gradient(rgba(120,80,30,.07) 1px,transparent 1.5px),radial-gradient(rgba(120,80,30,.05) 1px,transparent 1.5px);background-size:7px 7px,13px 13px;background-position:0 0,3px 4px}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--rust)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px dashed rgba(45,33,24,.35);gap:10px}
+.brand{font-size:1.5rem;font-weight:800;text-decoration:none}
+.brand small{display:block;font:700 1.2rem Caveat;color:var(--rust);line-height:1}
+.ph{font-weight:800;text-decoration:none;border:2px solid var(--ink);padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:4px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:50px 0 70px}
+.hand-note{font-size:2rem;transform:rotate(-3deg);display:inline-block;margin-bottom:6px}
+h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1;font-weight:800;margin-bottom:18px}
+.lead{font-size:1.35rem;max-width:30ch;margin-bottom:26px}
+.btn{border-radius:4px;border:2px solid var(--ink);font-size:1.1rem}
+.btn.p{background:var(--rust);border-color:var(--rust);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.arch{height:min(72vh,560px);min-height:420px;border-radius:999px 999px 14px 14px;border:6px double var(--iron);background:radial-gradient(ellipse at 50% 30%,#fff3d6,#e9cf9c 75%);box-shadow:inset 0 0 40px rgba(120,70,20,.25),10px 12px 0 rgba(45,33,24,.18)}
+.sec{padding:60px 0;border-top:2px dashed rgba(45,33,24,.35)}
+.sec h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin-bottom:8px}
+.sec>.hand{font-size:1.9rem}
+.items{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:28px}
+.it{background:#fff8e8;border:2px solid var(--ink);padding:20px 14px;text-align:center;border-radius:4px;box-shadow:4px 4px 0 rgba(45,33,24,.25);font-weight:700;font-size:1.2rem}
+.it svg{width:52px;height:52px;margin:0 auto 8px;stroke:var(--rust);fill:none;stroke-width:2.2;stroke-linecap:round}
+.it:nth-child(odd){transform:rotate(-1deg)}.it:nth-child(even){transform:rotate(1deg)}
+.two{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.pola{background:#fff;padding:14px 14px 50px;box-shadow:0 14px 30px rgba(45,33,24,.3);transform:rotate(2deg);position:relative;max-width:520px}
+.pola:before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;background:rgba(214,190,130,.75);transform:translateX(-50%) rotate(-3deg)}
+.pola img{width:100%;height:auto}
+.pola figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:700 1.6rem Caveat;color:var(--ink)}
+.contact{background:var(--iron);color:#f1e5cc;padding:60px 0 100px;border-top:6px solid var(--rust)}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800}
+.bigtel{display:block;font:800 clamp(2rem,6.4vw,3.6rem) Alegreya;color:#fff;text-decoration:none;margin:10px 0 14px;white-space:nowrap}
+.contact a{color:#f4c9a8}.contact p{margin-bottom:6px;overflow-wrap:anywhere}
+.contact form input,.contact form textarea{border:2px solid #f1e5cc;color:#fff;background:rgba(255,255,255,.06)}
+.contact .btn{width:100%;background:var(--rust);border-color:var(--rust);color:#fff}
+@media(max-width:860px){.hero,.two,.contact .in{grid-template-columns:1fr}.items{grid-template-columns:repeat(2,1fr)}.items .it:last-child{grid-column:1/-1}.ph{display:none}.arch{height:440px}.pola{margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: František Koníček – umělecké kovářství – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header><a class="brand" href="#"><small>umělecké kovářství</small>František Koníček</a><a class="ph" href="tel:+420777615808">+420 777 615 808</a></header>
+<main>
+<div class="hero">
+ <div>
+  <span class="hand hand-note">ruční práce z Vlčnova</span>
+  <h1>Kované věci, co vydrží generace</h1>
+  <p class="lead">Provozuji umělecké kovářství. Vyrábím kované doplňky, brány, mříže, zábradlí, svícny a další.</p>
+  <div class="cta"><a class="btn p" href="tel:+420777615808">Zavolat +420 777 615 808</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="scene arch" id="sc" role="img" aria-label="Třírozměrný model kovaného svícnu s plamenem svíčky před zdobenou mříží">
+  <svg class="fb" viewBox="0 0 300 400" aria-hidden="true"><path d="M110 360h80M150 360v-170M120 190h60" stroke="#403b38" stroke-width="10" stroke-linecap="round" fill="none"/><rect x="140" y="110" width="20" height="80" fill="#f6ead0" stroke="#403b38"/><path d="M150 70c14 18 10 32 0 36-10-4-14-18 0-36z" fill="#f2a02e"/></svg>
+ </div>
+</div>
+
+<section class="sec"><span class="hand">co z vaší kovárny vzejde</span><h2>Z dílny</h2>
+ <div class="items">
+  <div class="it"><svg viewBox="0 0 48 48"><path d="M6 8v34M42 8v34M6 14h36M6 36h36M16 14v22M32 14v22"/><circle cx="24" cy="25" r="5"/></svg>Brány</div>
+  <div class="it"><svg viewBox="0 0 48 48"><path d="M10 6v36M20 6v36M30 6v36M40 6v36M4 16h42M4 32h42"/></svg>Mříže</div>
+  <div class="it"><svg viewBox="0 0 48 48"><path d="M4 38h40M4 14h40M10 14v24M20 14v24M30 14v24M40 14v24"/></svg>Zábradlí</div>
+  <div class="it"><svg viewBox="0 0 48 48"><path d="M24 4c5 7 4 11 0 13-4-2-5-6 0-13zM24 18v20M14 38h20M16 26c0-5 16-5 16 0"/></svg>Svícny</div>
+  <div class="it"><svg viewBox="0 0 48 48"><path d="M14 30a10 10 0 1 1 10 10c-6 0-6-8 0-8M34 14c4 0 8 3 8 8"/></svg>Kované doplňky</div>
+ </div>
+</section>
+
+<section class="sec two">
+ <figure class="pola"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/yDEBNj3.jpeg?fl=res,1200,,3" width="1200" height="800" alt="Výloha s nápisem Umělecké kovářství ve Vlčnově" loading="lazy"><figcaption>naše výloha ve Vlčnově</figcaption></figure>
+ <div><span class="hand" style="font-size:1.9rem">zastavte se</span><h2>Najdete nás ve Vlčnově</h2><p>Kovářství sídlí na adrese Vlčnov 1186, 687 61 Vlčnov. Nejlepší je si předem zavolat a domluvit, co potřebujete.</p>
+ <p><a class="btn" href="https://mapy.cz/zakladni?q=Vl%C4%8Dnov%201186%2C%20687%2061%20Vl%C4%8Dnov" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p></div>
+</section>
+</main>
+</div>
+<section class="contact" id="kontakt"><div class="wrap in">
+ <div><span class="hand" style="font-size:1.9rem;color:#f4c9a8">ozvěte se</span><h2>Něco vám vykovám</h2><a class="bigtel" href="tel:+420777615808">+420 777 615 808</a>
+  <p><a href="mailto:fkonicek@email.cz">fkonicek@email.cz</a></p><p>Vlčnov 1186, 687 61 Vlčnov</p><p><a href="https://mapy.cz/zakladni?q=Vl%C4%8Dnov%201186%2C%20687%2061%20Vl%C4%8Dnov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+ <form id="f" novalidate><div class="row"><label for="j">Jméno</label><input id="j" name="jmeno" autocomplete="name"></div>
+  <div class="row"><label for="t">Telefon</label><input id="t" name="tel" type="tel" autocomplete="tel"></div>
+  <div class="row"><label for="m">Co potřebujete vyrobit?</label><textarea id="m" name="zprava"></textarea></div>
+  <button class="btn" type="submit">Odeslat zprávu</button></form>
+</div></section>
+<a class="fab" href="tel:+420777615808" aria-label="Zavolat">📞 Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const IS_SMALL=innerWidth<800;
+function stage(host,o={}){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){host.classList.add('nogl');return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,IS_SMALL?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=o.exposure||1;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const base=new THREE.Vector3(...(o.cam||[0,1.5,7]));
+ const look=new THREE.Vector3(...(o.look||[0,0.8,0]));
+ const camera=new THREE.PerspectiveCamera(o.fov||35,1,0.1,100);
+ const mouse={x:0,y:0,tx:0,ty:0};
+ addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5;},{passive:true});
+ const api={scene,camera,renderer,mouse,reduce,tick:null,base,look};
+ function resize(){const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+  const k=o.fit?Math.max(1,o.fit/camera.aspect):1;camera.position.set(base.x*k,base.y,base.z*k);camera.updateProjectionMatrix();api.k=k;draw(0);}
+ const clock=new THREE.Clock();let vis=true;
+ function draw(t){const p=o.parallax==null?.6:o.parallax;
+  camera.position.x=base.x*(api.k||1)+mouse.x*p;camera.position.y=base.y-mouse.y*p*.6;
+  camera.lookAt(look);api.tick&&api.tick(t,mouse);renderer.render(scene,camera);}
+ function loop(){requestAnimationFrame(loop);mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;if(vis)draw(clock.getElapsedTime());}
+ new ResizeObserver(resize).observe(host);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+ api.start=()=>{resize();if(reduce)draw(o.still||2);else loop();};
+ return api;
+}
+function keyLight(scene,{pos=[4,7,5],color=0xffffff,intensity=2.2,size=6}={}){
+ const l=new THREE.DirectionalLight(color,intensity);l.position.set(...pos);l.castShadow=true;
+ const m=IS_SMALL?1024:2048;l.shadow.mapSize.set(m,m);const c=l.shadow.camera;c.left=-size;c.right=size;c.top=size;c.bottom=-size;c.near=.5;c.far=30;
+ l.shadow.radius=6;l.shadow.bias=-.0004;l.shadow.normalBias=.02;scene.add(l);return l;}
+function floor(scene,y=0,opacity=.28,color=0x000000,size=40){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity,color}));
+ m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m);return m;}
+function pbr(color,o={}){return new THREE.MeshPhysicalMaterial(Object.assign({color,roughness:.5,metalness:0},o));}
+function shadowAll(g){g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});return g;}
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+function mailForm(form,to,subj){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);
+ const body=`Jméno: ${d.get('jmeno')||''}\nTelefon: ${d.get('tel')||''}\n\n${d.get('zprava')||''}`;
+ location.href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;});}
+
+mailForm(document.getElementById('f'),'fkonicek@email.cz','Poptávka z webu – kovářství');
+const S=stage(document.getElementById('sc'),{cam:[0,3.0,12.4],look:[0,2.35,0],fov:34,parallax:.8,exposure:1.05});
+if(S){const {scene}=S;
+ keyLight(scene,{pos:[3,8,6],color:0xfff0d8,intensity:1.7,size:5});floor(scene,0,.28,0x3a2410);
+ const iron=pbr(0x77726e,{metalness:.85,roughness:.42,envMapIntensity:1.5});
+ const g=new THREE.Group();
+ const prof=[[0,0],[1.25,0],[1.35,.06],[1.35,.14],[1.1,.24],[.5,.4],[.32,.62],[.28,.9],[0,.9]].map(p=>new THREE.Vector2(p[0],p[1]));
+ g.add(new THREE.Mesh(new THREE.LatheGeometry(prof,64),iron));
+ const stem=new THREE.Group();const n=60;
+ for(let i=0;i<n;i++){const t=i/(n-1);const b=new THREE.Mesh(new THREE.BoxGeometry(.2,1.5/n*1.5,.2),iron);b.position.y=.9+t*1.5;b.rotation.y=t*Math.PI*6;stem.add(b);}
+ g.add(stem);
+ for(const y of[.95,1.55,2.4]){const r=new THREE.Mesh(new THREE.TorusGeometry(y===2.4?.34:.26,.06,16,48),iron);r.rotation.x=Math.PI/2;r.position.y=y;g.add(r);}
+ const cup=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.55,0],[.7,.18],[.72,.26],[.6,.28],[.5,.1],[0,.1]].map(p=>new THREE.Vector2(p[0],p[1])),48),iron);cup.position.y=2.42;g.add(cup);
+ const candle=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,1.5,40),pbr(0xf7ecd2,{roughness:.55,sheen:1,sheenColor:new THREE.Color(0xffe9bd)}));candle.position.y=3.2;g.add(candle);
+ const wick=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.15),pbr(0x222222));wick.position.y=4.02;g.add(wick);
+ const flame=new THREE.Mesh(new THREE.SphereGeometry(.14,24,24),new THREE.MeshBasicMaterial({color:0xffd27a}));flame.scale.set(.8,1.9,.8);flame.position.y=4.25;g.add(flame);
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(.28,24,24),new THREE.MeshBasicMaterial({color:0xff9a2e,transparent:true,opacity:.28,depthWrite:false}));halo.scale.set(.9,1.8,.9);halo.position.y=4.25;g.add(halo);
+ const fl=new THREE.PointLight(0xffa64a,6,9);fl.position.set(0,4.3,.6);scene.add(fl);
+ shadowAll(g);g.position.y=0;scene.add(g);
+ // kovana mriz za svicnem
+ const grid=new THREE.Group();
+ function tube(pts,r=.05){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]||0))),80,r,10),iron);}
+ function spiral(cx,cy,dir,turns=1.6,r0=.55){const p=[];for(let i=0;i<=40;i++){const t=i/40,a=dir*t*turns*Math.PI*2,r=r0*(1-t*.82);p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}return tube(p,.045);}
+ for(const x of[-3.2,3.2])grid.add(tube([[x,0],[x,5.2]],.07));
+ grid.add(tube([[-3.2,5.2],[3.2,5.2]],.07),tube([[-3.2,.3],[3.2,.3]],.07));
+ for(let i=-2;i<=2;i++){grid.add(tube([[i*.95+(i>0?.1:i<0?-.1:0),.3],[i*.95,2.6],[i*.95,5.2]].filter((_,k)=>k!==1||true),.045));}
+ for(const x of[-2.2,-.6,1.0,2.4]){grid.add(spiral(x,4.4,1),spiral(x+.9,4.4,-1));}
+ grid.position.z=-1.6;shadowAll(grid);scene.add(grid);
+ S.tick=(t)=>{g.rotation.y=Math.sin(t*.4)*.45+S.mouse.x*.5;
+  const f=1+Math.sin(t*11)*.06+Math.sin(t*17)*.04;flame.scale.set(.8*f,1.9*(1+Math.sin(t*9)*.07),.8*f);halo.scale.set(.9*f,1.8,.9*f);
+  fl.intensity=5.5+Math.sin(t*12)*.8+Math.sin(t*4.7)*.5;};
+ S.start();}
+</script>
+</body>
+</html>

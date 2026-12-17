@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solární studio Lucy – Otrokovice</title>
+<meta name="description" content="Solární studio na třídě Spojenců v Otrokovicích. Nabízíme i solární kosmetiku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--terra:#c0603d;--terra-d:#9c4529;--olive:#6f7547;--olive-d:#4c5130;--cream:#f7efe3;--sand:#ecdcc4;--ink:#3a2a20;--mute:#7a6555;--pad:clamp(18px,4vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:"Fraunces",serif;line-height:1.05;letter-spacing:-.015em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.demo{background:var(--olive-d);color:#f2ead9;font-size:13px;text-align:center;padding:7px 14px;line-height:1.4}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:80px;gap:14px}
+.brand{font-size:24px;font-weight:600;text-decoration:none;color:var(--terra-d)}
+.brand span{font-style:italic;font-weight:400}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0}
+nav a:hover{color:var(--terra)}
+.htel{text-decoration:none;font-weight:600;white-space:nowrap;min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:var(--terra);color:#fff}
+.htel:hover{background:var(--terra-d)}
+.hero{text-align:center;padding:clamp(20px,3vw,40px) 0 0;position:relative}
+.hero .tag{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+h1{font-size:clamp(44px,7vw,104px);font-weight:600;margin:12px auto 0;max-width:12ch;color:var(--ink)}
+h1 em{font-weight:400;color:var(--terra)}
+.sunwrap{position:relative;width:min(560px,86vw);aspect-ratio:1;margin:28px auto 0;z-index:0}
+.sun{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#f9d7a8 0,#eab07f 38%,#d27b55 70%,#b9573a 100%);box-shadow:0 40px 80px -30px rgba(156,69,41,.5)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;width:100%;height:100%}
+#scene.gl .fallback{display:none}
+.orbit{position:absolute;inset:-34px;border:1px dashed rgba(111,117,71,.45);border-radius:50%;pointer-events:none}
+.hero .lead{max-width:44ch;margin:34px auto 0;color:var(--mute);font-size:18px}
+.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn-t{background:var(--terra);color:#fff}.btn-t:hover{background:var(--terra-d)}
+.btn-o{border:1.5px solid var(--olive);color:var(--olive-d)}.btn-o:hover{background:#e9e3cd}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding:clamp(80px,9vw,130px) 0 0}
+.tile{border-radius:220px 220px 18px 18px;padding:70px 40px 40px;text-align:center;position:relative}
+.tile h2{font-size:clamp(28px,3vw,40px);font-weight:600}
+.tile p{margin-top:12px;color:#5d4a3d}
+.t1{background:var(--sand)}
+.t2{background:#e1ddc4}
+.tile svg{margin:0 auto 22px;display:block}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(80px,9vw,130px) 0 0}
+.shop figure{border-radius:18px;overflow:hidden;position:relative;background:#ddd}
+.shop img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.shop h2{font-size:clamp(32px,3.6vw,50px);font-weight:600}
+.shop p{margin-top:16px;color:var(--mute)}
+.score{margin-top:30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff8ee;border-radius:18px;padding:20px 24px;border:1px solid var(--sand)}
+.score b{font-family:"Fraunces";font-size:52px;line-height:1;color:var(--terra)}
+.score span{color:var(--mute)}
+.contact{margin-top:clamp(80px,9vw,130px);background:var(--terra-d);color:#fbeee0;padding:clamp(56px,7vw,100px) 0 110px;border-radius:50% 50% 0 0/60px 60px 0 0}
+.contact .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px)}
+.contact h2{font-size:clamp(32px,3.6vw,50px);font-weight:600;color:#fff}
+.bigtel{display:inline-block;font-family:"Fraunces";font-weight:600;font-size:clamp(34px,5vw,66px);text-decoration:none;white-space:nowrap;margin:18px 0 26px;color:#fff}
+.bigtel:hover{color:#f9d7a8}
+.ci{display:grid;gap:14px}
+.ci small{display:block;font-size:13px;color:#f0c8ae;letter-spacing:.08em;text-transform:uppercase}
+.ci a{color:#fff;text-underline-offset:4px}
+form{display:grid;gap:14px;background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(24px,3.5vw,40px)}
+form h3{font-size:26px;font-weight:600}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea{font:inherit;border:1.5px solid var(--sand);background:#fff;border-radius:12px;padding:12px 14px;min-height:48px;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--olive);border-color:transparent}
+textarea{min-height:100px;resize:vertical}
+footer{background:var(--terra-d);color:#f0c8ae;font-size:14px;text-align:center;padding:0 16px 96px}
+.fab{display:none}
+@media (max-width:900px){
+  nav{display:none}
+  .tiles,.shop,.contact .grid{grid-template-columns:1fr}
+  .sunwrap{margin-top:10px}
+  .orbit{inset:-14px}
+  .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:50;background:var(--olive-d);color:#fff;text-decoration:none;font-weight:600;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 30px rgba(58,42,32,.35)}
+}
+@media (max-width:520px){.brand{font-size:19px}.htel{padding:0 14px;font-size:14px}.bigtel{font-size:clamp(28px,9vw,40px)}.tile{padding:56px 22px 30px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Solární studio Lucy – návrh k nezávaznému posouzení</div>
+<header><div class="wrap">
+  <a class="brand" href="#">Solární studio <span>Lucy</span></a>
+  <nav aria-label="Hlavní"><a href="#studio">Studio</a><a href="#kosmetika">Kosmetika</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="htel" href="tel:+420737329213">737 329 213</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="tag">Otrokovice · třída Spojenců</p>
+  <h1>Kousek <em>slunce</em> v&nbsp;Otrokovicích</h1>
+  <div class="sunwrap" aria-label="Ilustrace: lahvičky solární kosmetiky na terakotovém podstavci v záři slunce">
+    <span class="orbit"></span>
+    <div class="sun"><div id="scene"><svg class="fallback" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="300" rx="120" ry="26" fill="#9c4529"/><rect x="150" y="170" width="40" height="120" rx="16" fill="#f7efe3"/><rect x="200" y="140" width="46" height="150" rx="18" fill="#6f7547"/><rect x="158" y="150" width="24" height="24" rx="6" fill="#3a2a20"/></svg></div></div>
+  </div>
+  <p class="lead">Provozujeme solární studio na třídě Spojenců. Nabízíme i solární kosmetiku.</p>
+  <div class="cta"><a class="btn btn-t" href="tel:+420737329213">Zavolat do studia</a><a class="btn btn-o" href="#kontakt">Napsat zprávu</a></div>
+</div></section>
+
+<div class="wrap">
+<section class="tiles" id="studio">
+  <div class="tile t1"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#c0603d" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="11"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></svg><h2>Solární studio</h2><p>Opálení v klidu studia na třídě Spojenců v Otrokovicích.</p></div>
+  <div class="tile t2" id="kosmetika"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#4c5130" stroke-width="2.5" stroke-linecap="round"><rect x="22" y="20" width="20" height="36" rx="7"/><path d="M27 20v-7h10v7M22 34h20"/></svg><h2>Solární kosmetika</h2><p>Ve studiu nabízíme i solární kosmetiku.</p></div>
+</section>
+
+<section class="shop">
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/cGhBGsM.jpeg?fl=res,1200,,3" alt="Vchod do Solárního studia Lucy s cedulí nad dveřmi" loading="lazy"></figure>
+  <div>
+    <h2>Najdete nás pod žlutou cedulí</h2>
+    <p>tř. Spojenců 1247, 765 02 Otrokovice</p>
+    <div class="score"><b>97,3 %</b><span>spokojenosti · 4 hodnocení na Firmy.cz</span></div>
+    <div class="cta" style="justify-content:flex-start"><a class="btn btn-o" href="https://mapy.cz/zakladni?q=t%C5%99.%20Spojenc%C5%AF%201247%2C%20765%2002%20Otrokovice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+  </div>
+</section>
+</div>
+</main>
+
+<section class="contact" id="kontakt"><div class="wrap grid">
+  <div>
+    <h2>Kontakt</h2>
+    <a class="bigtel" href="tel:+420737329213">+420 737 329 213</a>
+    <div class="ci">
+      <p><small>E-mail</small><a href="mailto:peprnickova@seznam.cz">peprnickova@seznam.cz</a></p>
+      <p><small>Adresa</small>tř. Spojenců 1247, 765 02 Otrokovice</p>
+      <p><small>Mapa</small><a href="https://mapy.cz/zakladni?q=t%C5%99.%20Spojenc%C5%AF%201247%2C%20765%2002%20Otrokovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+    </div>
+  </div>
+  <form id="f">
+    <h3>Napište nám</h3>
+    <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Zpráva<textarea name="zprava" required></textarea></label>
+    <button class="btn btn-t" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+<footer>© Solární studio Lucy · Otrokovice</footer>
+<a class="fab" href="tel:+420737329213">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+const body=`Jméno: ${d.get('jmeno')}\nTelefon: ${d.get('tel')}\n\n${d.get('zprava')}`;
+location.href='mailto:peprnickova@seznam.cz?subject='+encodeURIComponent('Dotaz z webu – Solární studio Lucy')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+host.appendChild(r.domElement);host.classList.add('gl');
+const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.45,...o});
+const V=(x,y)=>new THREE.Vector2(x,y);
+const world=new THREE.Group();sc.add(world);
+// terakotový podstavec
+const plinth=new THREE.Mesh(new THREE.LatheGeometry([V(0,0),V(1.9,0),V(2.0,.06),V(2.0,.5),V(1.86,.62),V(1.7,.66),V(0,.66)],96),M(0xc0603d,{roughness:.85}));
+plinth.castShadow=plinth.receiveShadow=true;world.add(plinth);
+const top=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.02,96),M(0xf2e6d3,{roughness:.6}));top.position.y=.67;top.receiveShadow=true;world.add(top);
+// lahvička 1 – vysoká, olivová
+function bottle(pts,color,capC,capH){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>V(p[0],p[1])),64),M(color,{roughness:.25,clearcoat:.8}));b.castShadow=true;g.add(b);
+  const h=pts[pts.length-1][1];const cap=new THREE.Mesh(new THREE.LatheGeometry([V(0,0),V(.17,0),V(.18,.04),V(.18,capH-.05),V(.15,capH),V(0,capH)],48),M(capC,{roughness:.3,metalness:.2}));cap.position.y=h-.02;cap.castShadow=true;g.add(cap);return g}
+const b1=bottle([[0,0],[.42,0],[.48,.06],[.5,.3],[.5,1.6],[.46,1.8],[.3,1.98],[.18,2.05],[0,2.05]],0x6f7547,0x3a2a20,.42);b1.position.set(-.45,.68,.1);world.add(b1);
+const b2=bottle([[0,0],[.34,0],[.38,.05],[.4,.2],[.38,1.1],[.28,1.3],[.16,1.36],[0,1.36]],0xf7efe3,0xc0603d,.32);b2.position.set(.55,.68,.45);world.add(b2);
+// tuba
+const tubeG=new THREE.LatheGeometry([V(0,0),V(.26,0),V(.3,.06),V(.3,1.1),V(.25,1.22),V(0,1.24)],48);const tp=tubeG.attributes.position;
+for(let i=0;i<tp.count;i++){const y=tp.getY(i);const k=Math.min(1,y/1.2);tp.setZ(i,tp.getZ(i)*(1-k*.75));tp.setX(i,tp.getX(i)*(1+k*.35))}tubeG.computeVertexNormals();
+const tube=new THREE.Mesh(tubeG,M(0xe9b383,{roughness:.35,clearcoat:.5}));tube.castShadow=true;tube.rotation.set(0,0,Math.PI/2-.05);tube.position.set(.1,.98,-.75);world.add(tube);
+const tcap=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.3,32),M(0x3a2a20,{roughness:.3}));tcap.rotation.z=Math.PI/2;tcap.position.set(-.25-.08,.98,-.75);world.add(tcap);
+tube.position.x=.95;tcap.position.x=1.0+.14;tube.rotation.z=-Math.PI/2+.05;
+// olivová větvička
+const leafM=M(0x7c8450,{roughness:.55,side:THREE.DoubleSide});const branch=new THREE.Group();
+const stem=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(.6,.05,.1),new THREE.Vector3(1.3,.02,.05)]),20,.02,8),M(0x5b4632));branch.add(stem);
+for(let i=0;i<8;i++){const lf=new THREE.Shape();lf.moveTo(0,0);lf.quadraticCurveTo(.08,.22,0,.48);lf.quadraticCurveTo(-.08,.22,0,0);
+  const l=new THREE.Mesh(new THREE.ExtrudeGeometry(lf,{depth:.005,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:2}),leafM);
+  l.position.set(.15+i*.15,.03,0);l.rotation.set(Math.PI/2-.2,0,(i%2?1:-1)*(.9+Math.random()*.3));l.castShadow=true;branch.add(l)}
+branch.position.set(-1.35,.7,.75);branch.rotation.y=.35;world.add(branch);
+const olive=new THREE.Mesh(new THREE.SphereGeometry(.09,24,16),M(0x3f4426,{roughness:.2,clearcoat:1}));olive.scale.set(1,1,1.3);olive.position.set(-.55,.76,1.05);olive.castShadow=true;world.add(olive);
+// slunce za scénou
+const sunD=new THREE.Mesh(new THREE.CircleGeometry(1.5,64),new THREE.MeshBasicMaterial({color:0xffe1b0}));sunD.position.set(0,3.1,-3.5);
+const sunL=new THREE.DirectionalLight(0xffe2bd,2.6);sunL.position.set(-3,7,4);sunL.castShadow=true;sunL.shadow.mapSize.set(1024,1024);sunL.shadow.radius=8;Object.assign(sunL.shadow.camera,{left:-4,right:4,top:4,bottom:-4});sc.add(sunL);
+sc.add(new THREE.HemisphereLight(0xfff0dc,0xc0603d,.6));
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+const clock=new THREE.Clock();
+function frame(){const t=reduce?0:clock.getElapsedTime();mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  world.rotation.y=Math.sin(t*.25)*.35+mx*.5;world.position.y=-1.15+Math.sin(t*.8)*.03;
+  cam.position.set(0,2.6-my*.6,8.6);cam.lookAt(0,.55,0);
+  r.render(sc,cam);if(!reduce)requestAnimationFrame(frame)}
+frame();
+</script>
+</body>
+</html>

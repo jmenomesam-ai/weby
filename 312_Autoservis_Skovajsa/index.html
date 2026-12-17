@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoservis Skovajsa – opravy vozidel, Kunovice</title>
+<meta name="description" content="Autoservis Skovajsa v Kunovicích. Zajišťujeme opravy silničních motorových vozidel. Na Rybníčku 116, Kunovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d2a4f; --ink2:#173d6e; --blue:#1f5fae; --sky:#e6f0fb; --sky2:#cfe2f6; --line:#9dbfe4;
+  --paper:#f7fafd; --text:#1b2a3d; --muted:#51647c;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--body);color:var(--text);background:var(--paper);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #ff9f1c;outline-offset:3px;border-radius:6px}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+.demo{background:var(--ink);color:#d9e7f7;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.4}
+.demo b{color:#fff;font-weight:600}
+
+header.top{position:absolute;left:0;right:0;z-index:5;padding:22px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none}
+.brand span{font-family:var(--head);font-weight:700;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.htel{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 18px;border-radius:999px;background:#fff;border:1px solid var(--sky2);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px -12px rgba(13,42,79,.5)}
+.htel:hover{border-color:var(--blue)}
+
+/* HERO: scéna přes celou šířku + karta */
+.hero{padding:0;position:relative;min-height:min(820px,100vh);background:
+  radial-gradient(1200px 600px at 72% 45%,#ffffff 0%,#eef5fc 40%,#dbe9f8 100%);overflow:hidden}
+.hero canvas,.hero .fallback{position:absolute;inset:0;width:100%;height:100%}
+.hero .fallback{display:none;align-items:center;justify-content:flex-end;padding-right:6vw}
+.hero.nogl .fallback{display:flex}
+.hero .rings{position:absolute;inset:0;pointer-events:none}
+.card{position:absolute;left:max(20px,calc((100% - 1160px)/2));bottom:64px;z-index:3;width:min(520px,calc(100% - 40px));
+  background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(157,191,228,.7);border-radius:22px;padding:34px 34px 30px;box-shadow:0 30px 60px -30px rgba(13,42,79,.45)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--blue)}
+.card h1{font-family:var(--head);font-weight:800;color:var(--ink);font-size:clamp(34px,4.6vw,54px);line-height:1.02;letter-spacing:-.025em;margin:14px 0 14px}
+.card p{margin:0 0 24px;color:var(--muted);font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:14px;font-weight:600;text-decoration:none;font-size:16.5px;border:0;cursor:pointer;font-family:var(--body)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:var(--blue)}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sec:hover{border-color:var(--ink)}
+.tag{position:absolute;right:max(20px,calc((100% - 1160px)/2));bottom:64px;z-index:3;font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:10px;letter-spacing:.04em}
+.tag i{display:block;width:44px;height:1px;background:var(--ink2)}
+
+/* sekce */
+section{padding:110px 0}
+.h2{font-family:var(--head);font-weight:700;color:var(--ink);font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:12px 0 20px}
+.lead{font-size:20px;color:var(--muted);max-width:56ch}
+
+.about{background:#fff}
+.about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+.quote{position:relative;padding:34px 34px 34px 40px;border-left:3px solid var(--blue);background:var(--sky);border-radius:0 18px 18px 0}
+.quote p{margin:0;font-family:var(--head);font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--ink)}
+.quote span{display:block;margin-top:16px;font-size:14px;color:var(--muted)}
+
+.steps{background:linear-gradient(180deg,var(--paper),var(--sky))}
+.steps ol{list-style:none;margin:50px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+.steps li{position:relative;background:#fff;border-radius:20px;padding:30px 28px 28px;border:1px solid var(--sky2);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-family:var(--head);font-weight:700;font-size:19px;margin-bottom:18px}
+.steps h3{font-family:var(--head);font-weight:700;color:var(--ink);font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+.steps li p{margin:0;color:var(--muted)}
+
+.place .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.photo{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(13,42,79,.6)}
+.photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
+.addr{font-family:var(--head);font-size:24px;font-weight:600;color:var(--ink);line-height:1.3;margin:6px 0 22px}
+
+.contact{background:var(--ink);color:#dce8f6}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact .h2{color:#fff}
+.contact .eyebrow{color:#8fc0f2}.contact .eyebrow::before{background:#8fc0f2}
+.bigtel{display:inline-block;font-family:var(--head);font-weight:700;font-size:clamp(30px,4.2vw,50px);color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap;margin:8px 0 22px;line-height:1.1}
+.bigtel:hover{color:#bcdcff}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.clist li{display:flex;gap:14px;align-items:flex-start}
+.clist svg{flex:none;margin-top:3px}
+.clist a{color:#fff;text-underline-offset:4px;overflow-wrap:anywhere}
+form{background:#fff;color:var(--text);border-radius:22px;padding:32px}
+form h3{font-family:var(--head);color:var(--ink);font-size:24px;margin:0 0 18px}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:0 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--text);border:1.5px solid var(--sky2);border-radius:12px;padding:12px 14px;min-height:48px;background:var(--paper);margin-bottom:16px}
+input:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(31,95,174,.2)}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%}
+form small{display:block;margin-top:12px;color:var(--muted);font-size:13.5px}
+
+footer{background:#081d38;color:#9fb6d2;font-size:14px;padding:26px 0 96px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;display:none;align-items:center;gap:10px;min-height:54px;padding:14px 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -10px rgba(13,42,79,.7)}
+
+@media (max-width:900px){
+  .about .grid,.place .grid,.contact .grid{grid-template-columns:1fr;gap:40px}
+  .steps ol{grid-template-columns:1fr}
+  section{padding:80px 0}
+  .tag{display:none}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  header.top{padding:14px 0}
+  .htel{display:none}
+  .hero{min-height:auto;padding-top:84px;display:flex;flex-direction:column}
+  .hero canvas,.hero .fallback{position:relative;inset:auto;height:330px}
+  .hero .rings{display:none}
+  .card{position:relative;left:auto;bottom:auto;margin:-30px 16px 28px;width:auto;padding:26px 22px 24px}
+  .card p{font-size:16.5px}
+  .btns .btn{flex:1 1 100%}
+  .fab{display:inline-flex}
+  .quote{padding:26px 22px 26px 26px}
+  form{padding:24px 20px}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<div class="demo">Ukázka nového webu: <b>Autoservis Skovajsa</b> – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Autoservis Skovajsa – úvod">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="none" stroke="#0d2a4f" stroke-width="3"/><circle cx="21" cy="21" r="11" fill="none" stroke="#1f5fae" stroke-width="2"/><circle cx="21" cy="21" r="3.2" fill="#0d2a4f"/><g fill="#0d2a4f"><circle cx="21" cy="13.5" r="1.6"/><circle cx="28.1" cy="18.7" r="1.6"/><circle cx="25.4" cy="27.1" r="1.6"/><circle cx="16.6" cy="27.1" r="1.6"/><circle cx="13.9" cy="18.7" r="1.6"/></g></svg>
+      <span>Autoservis Skovajsa<small>Kunovice</small></span>
+    </a>
+    <a class="htel" href="tel:+420777454828"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f5fae" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>+420 777 454 828</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="uvod">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 400 400" width="min(70vw,520px)" height="min(70vw,520px)"><defs><radialGradient id="tg" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#22262d"/><stop offset="1" stop-color="#0e1116"/></radialGradient><radialGradient id="rg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4f7fb"/><stop offset="1" stop-color="#8f9bab"/></radialGradient></defs><circle cx="200" cy="200" r="190" fill="url(#tg)"/><circle cx="200" cy="200" r="128" fill="url(#rg)"/><circle cx="200" cy="200" r="104" fill="#5d6673"/><g fill="url(#rg)"><path d="M200 96 l14 70 h-28z"/><path d="M200 96 l14 70 h-28z" transform="rotate(72 200 200)"/><path d="M200 96 l14 70 h-28z" transform="rotate(144 200 200)"/><path d="M200 96 l14 70 h-28z" transform="rotate(216 200 200)"/><path d="M200 96 l14 70 h-28z" transform="rotate(288 200 200)"/></g><circle cx="200" cy="200" r="40" fill="url(#rg)"/><circle cx="200" cy="200" r="14" fill="#0d2a4f"/></svg>
+  </div>
+  <svg class="rings" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#1f5fae" stroke-opacity=".22" stroke-width="1">
+      <circle cx="690" cy="370" r="330" stroke-dasharray="2 7"/>
+      <circle cx="690" cy="370" r="390"/>
+      <path d="M690 20 V60 M690 680 V720 M340 370 H380 M1000 370 H1040"/>
+    </g>
+  </svg>
+  <div class="card">
+    <span class="eyebrow">Autoservis · Kunovice</span>
+    <h1>Opravy aut v&nbsp;Kunovicích</h1>
+    <p>Zajišťujeme opravy silničních motorových vozidel. Najdete nás na ulici Na Rybníčku.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+420777454828">Zavolat +420 777 454 828</a>
+      <a class="btn sec" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+  <div class="tag"><i></i>Na Rybníčku 116, Kunovice</div>
+</section>
+
+<section class="about">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">O autoservisu</span>
+      <h2 class="h2">Když auto potřebuje opravu</h2>
+      <p class="lead">Autoservis Skovajsa sídlí v Kunovicích. Ozvěte se telefonicky nebo e-mailem, popište, co vašemu vozu je, a domluvíme se na dalším postupu.</p>
+    </div>
+    <blockquote class="quote">
+      <p>„Zajišťujeme opravy silničních motorových vozidel.“</p>
+      <span>Autoservis Skovajsa, Kunovice</span>
+    </blockquote>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <span class="eyebrow">Jak na to</span>
+    <h2 class="h2">Tři kroky k&nbsp;opravě</h2>
+    <ol>
+      <li><h3>Zavolejte nebo napište</h3><p>Stačí krátce popsat, co se s autem děje, a nechat na sebe kontakt.</p></li>
+      <li><h3>Domluvíme se</h3><p>Probereme, co je potřeba, a dohodneme termín, který vám vyhovuje.</p></li>
+      <li><h3>Přivezte vůz</h3><p>Auto přistavíte do autoservisu na adrese Na Rybníčku 116 v Kunovicích.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="place">
+  <div class="wrap grid">
+    <figure class="photo" style="margin:0">
+      <img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavDarU1ZUxmSI/2d90.jpeg?fl=res,1200,,3" alt="Dům s garáží na adrese Na Rybníčku 116 v Kunovicích" loading="lazy" width="1200" height="800">
+      <figcaption>Na Rybníčku 116</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow">Kde nás najdete</span>
+      <h2 class="h2">Na Rybníčku v&nbsp;Kunovicích</h2>
+      <p class="addr">Na Rybníčku 116<br>686 04 Kunovice</p>
+      <a class="btn sec" href="https://mapy.cz/zakladni?q=Na%20Rybn%C3%AD%C4%8Dku%20116%2C%20686%2004%20Kunovice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">Kontakt</span>
+      <h2 class="h2">Zavolejte, domluvíme se</h2>
+      <a class="bigtel" href="tel:+420777454828">777 454 828</a>
+      <ul class="clist">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8fc0f2" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3z"/></svg><a href="mailto:DusanSkovajsa@seznam.cz">DusanSkovajsa@seznam.cz</a></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8fc0f2" d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z"/></svg><span>Na Rybníčku 116, 686 04 Kunovice<br><a href="https://mapy.cz/zakladni?q=Na%20Rybn%C3%AD%C4%8Dku%20116%2C%20686%2004%20Kunovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></span></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <h3>Napište nám</h3>
+      <label for="f-jmeno">Jméno</label>
+      <input id="f-jmeno" name="jmeno" autocomplete="name" required>
+      <label for="f-tel">Telefon</label>
+      <input id="f-tel" name="telefon" type="tel" autocomplete="tel">
+      <label for="f-zprava">Co je potřeba opravit</label>
+      <textarea id="f-zprava" name="zprava" required></textarea>
+      <button class="btn pri" type="submit">Odeslat e-mailem</button>
+      <small>Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Autoservis Skovajsa · Na Rybníčku 116, 686 04 Kunovice</span><a href="tel:+420777454828">+420 777 454 828</a></div>
+</footer>
+
+<a class="fab" href="tel:+420777454828"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target, j=f.jmeno.value.trim(), t=f.telefon.value.trim(), z=f.zprava.value.trim();
+  var body='Dobrý den,\n\n'+(z||'')+'\n\n'+(j?j+'\n':'')+(t?'Telefon: '+t+'\n':'');
+  location.href='mailto:DusanSkovajsa@seznam.cz?subject='+encodeURIComponent('Dotaz na opravu vozu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const hero=document.querySelector('.hero');
+const canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+}catch(e){ hero.classList.add('nogl'); canvas.style.display='none'; throw e; }
+
+const mobile=matchMedia('(max-width:700px)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),0.04).texture;
+
+const camera=new THREE.PerspectiveCamera(32,1,0.1,100);
+
+/* světla */
+const key=new THREE.DirectionalLight(0xffffff,1.6);
+key.position.set(3,6,5); key.castShadow=true;
+key.shadow.mapSize.set(1024,1024); key.shadow.radius=6;
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xe6f0fb,0x0d2a4f,0.35));
+
+/* podlaha se stínem */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:0.12}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-1.62; floor.receiveShadow=true; scene.add(floor);
+
+/* materiály */
+const rubber=new THREE.MeshPhysicalMaterial({color:0x1b1e23,roughness:0.82,metalness:0,clearcoat:0.15,clearcoatRoughness:0.8});
+const alloy=new THREE.MeshPhysicalMaterial({color:0xd9dee6,metalness:1,roughness:0.22,clearcoat:0.6,clearcoatRoughness:0.15});
+const darkAlloy=new THREE.MeshPhysicalMaterial({color:0x4a525e,metalness:1,roughness:0.35});
+const steel=new THREE.MeshPhysicalMaterial({color:0xa4abb5,metalness:1,roughness:0.42});
+const caliperMat=new THREE.MeshPhysicalMaterial({color:0x1f5fae,metalness:0.2,roughness:0.35,clearcoat:1,clearcoatRoughness:0.1});
+const chrome=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:0.08});
+
+const wheel=new THREE.Group();
+const spin=new THREE.Group(); wheel.add(spin);
+
+/* pneumatika – profil otočený kolem osy (LatheGeometry) */
+function roundedProfile(rIn,rOut,w,rad,seg){
+  const pts=[]; const hw=w/2;
+  const arc=(cx,cy,a0,a1)=>{for(let i=0;i<=seg;i++){const a=a0+(a1-a0)*i/seg;pts.push(new THREE.Vector2(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad));}};
+  pts.push(new THREE.Vector2(rIn,hw));
+  arc(rOut-rad,hw-rad,Math.PI/2,0);
+  arc(rOut-rad,-hw+rad,0,-Math.PI/2);
+  pts.push(new THREE.Vector2(rIn,-hw));
+  return pts;
+}
+const tireGeo=new THREE.LatheGeometry(roundedProfile(1.08,1.6,0.86,0.2,10),128);
+tireGeo.rotateX(Math.PI/2);
+const tire=new THREE.Mesh(tireGeo,rubber); tire.castShadow=true; spin.add(tire);
+
+/* dezén – drážky na běhounu */
+const grooveGeo=new THREE.TorusGeometry(1.598,0.018,8,160);
+[-0.22,0,0.22].forEach(z=>{const g=new THREE.Mesh(grooveGeo,new THREE.MeshStandardMaterial({color:0x0c0d10,roughness:1}));g.position.z=z;spin.add(g);});
+const sipeGeo=new THREE.BoxGeometry(0.012,0.022,0.17);
+const sipeMat=new THREE.MeshStandardMaterial({color:0x0b0c0e,roughness:1});
+for(let i=0;i<96;i++){const a=i/96*Math.PI*2;[-0.11,0.11].forEach((z,k)=>{const b=new THREE.Mesh(sipeGeo,sipeMat);b.position.set(Math.cos(a+k*0.03)*1.6,Math.sin(a+k*0.03)*1.6,z);b.rotation.set(0,k?0.5:-0.5,a);spin.add(b);});}
+
+/* ráfek – vnější lem (Lathe) */
+const lip=[];
+[[1.02,0.4],[1.1,0.4],[1.12,0.36],[1.06,0.3],[1.0,0.22],[0.98,-0.3],[1.06,-0.36],[1.1,-0.4],[1.02,-0.4]].forEach(p=>lip.push(new THREE.Vector2(p[0],p[1])));
+const lipGeo=new THREE.LatheGeometry(lip,128); lipGeo.rotateX(Math.PI/2);
+const rimLip=new THREE.Mesh(lipGeo,alloy); rimLip.castShadow=true; spin.add(rimLip);
+
+/* paprsky – ExtrudeGeometry s bevelem, 5 oken */
+const face=new THREE.Shape(); face.absarc(0,0,1.0,0,Math.PI*2,false);
+for(let i=0;i<5;i++){
+  const a=i/5*Math.PI*2+Math.PI/2+Math.PI/5;
+  const h=new THREE.Path();
+  const r0=0.42,r1=0.9,da0=0.34,da1=0.46;
+  h.moveTo(Math.cos(a-da0)*r0,Math.sin(a-da0)*r0);
+  h.absarc(0,0,r1,a-da1,a+da1,false);
+  h.lineTo(Math.cos(a+da0)*r0,Math.sin(a+da0)*r0);
+  h.absarc(0,0,r0,a+da0,a-da0,true);
+  face.holes.push(h);
+}
+const bore=new THREE.Path(); bore.absarc(0,0,0.12,0,Math.PI*2,true); face.holes.push(bore);
+const faceGeo=new THREE.ExtrudeGeometry(face,{depth:0.08,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.035,bevelSegments:5,curveSegments:64});
+faceGeo.translate(0,0,0.2);
+const rimFace=new THREE.Mesh(faceGeo,alloy); rimFace.castShadow=true; spin.add(rimFace);
+
+/* matice kol */
+const nutPts=[[0,0],[0.06,0],[0.065,0.02],[0.065,0.07],[0.05,0.1],[0,0.11]].map(p=>new THREE.Vector2(p[0],p[1]));
+const nutGeo=new THREE.LatheGeometry(nutPts,6); nutGeo.rotateX(Math.PI/2);
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2+Math.PI/2;const n=new THREE.Mesh(nutGeo,chrome);n.position.set(Math.cos(a)*0.27,Math.sin(a)*0.27,0.33);spin.add(n);}
+
+/* středová krytka */
+const capPts=[]; for(let i=0;i<=16;i++){const t=i/16;capPts.push(new THREE.Vector2(0.17*Math.cos(t*Math.PI/2),0.06*Math.sin(t*Math.PI/2)));}
+capPts.reverse();
+const capGeo=new THREE.LatheGeometry(capPts,48); capGeo.rotateX(Math.PI/2);
+const cap=new THREE.Mesh(capGeo,caliperMat); cap.position.z=0.34; spin.add(cap);
+
+/* brzdový kotouč s vrtáním */
+const disc=new THREE.Shape(); disc.absarc(0,0,0.84,0,Math.PI*2,false);
+const dHole=new THREE.Path(); dHole.absarc(0,0,0.3,0,Math.PI*2,true); disc.holes.push(dHole);
+for(let ring=0;ring<2;ring++){for(let i=0;i<18;i++){const a=i/18*Math.PI*2+ring*0.17;const r=0.56+ring*0.13;const p=new THREE.Path();p.absarc(Math.cos(a)*r,Math.sin(a)*r,0.022,0,Math.PI*2,true);disc.holes.push(p);}}
+const discGeo=new THREE.ExtrudeGeometry(disc,{depth:0.06,bevelEnabled:true,bevelThickness:0.012,bevelSize:0.012,bevelSegments:3,curveSegments:72});
+discGeo.translate(0,0,-0.12);
+const discMesh=new THREE.Mesh(discGeo,steel); spin.add(discMesh);
+const hubGeo=new THREE.CylinderGeometry(0.3,0.3,0.22,48); hubGeo.rotateX(Math.PI/2);
+const hub=new THREE.Mesh(hubGeo,darkAlloy); hub.position.z=-0.03; spin.add(hub);
+
+/* třmen – nestojí, otáčí se jen kolo */
+const cs=new THREE.Shape();
+cs.absarc(0,0,0.9,Math.PI*0.08,Math.PI*0.42,false);
+cs.absarc(0,0,0.58,Math.PI*0.42,Math.PI*0.08,true);
+const calGeo=new THREE.ExtrudeGeometry(cs,{depth:0.14,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.04,bevelSegments:6,curveSegments:40});
+calGeo.translate(0,0,-0.03);
+const caliper=new THREE.Mesh(calGeo,caliperMat); caliper.castShadow=true; wheel.add(caliper);
+
+wheel.position.set(0,0,0);
+scene.add(wheel);
+
+/* klíč – plovoucí nástroj vedle kola */
+const wr=new THREE.Shape();
+const HY=0.78,HR=0.3,HW=0.085,SW=0.115,SD=0.09;
+const aH=Math.atan2(-Math.sqrt(HR*HR-HW*HW),HW), aS=Math.atan2(Math.sqrt(HR*HR-SW*SW),SW);
+wr.moveTo(-HW,-1.05); wr.lineTo(HW,-1.05); wr.lineTo(HW,HY+Math.sin(aH)*HR);
+wr.absarc(0,HY,HR,aH,aS,false);
+wr.lineTo(SW,HY+HR-0.2+SD*0); wr.lineTo(-SW,HY+HR-0.2); wr.lineTo(-SW,HY+Math.sin(aS)*HR);
+wr.absarc(0,HY,HR,Math.PI-aS,Math.PI-aH,false);
+wr.lineTo(-HW,-1.05);
+const wrGeo=new THREE.ExtrudeGeometry(wr,{depth:0.06,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.03,bevelSegments:6,curveSegments:48});
+wrGeo.center();
+const wrench=new THREE.Mesh(wrGeo,chrome); wrench.castShadow=true;
+const wrenchG=new THREE.Group(); wrenchG.add(wrench); scene.add(wrenchG);
+
+function layout(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+  const narrow=w<700;
+  if(narrow){
+    camera.position.set(0,0.5,9.4); camera.lookAt(0,-0.15,0);
+    wheel.position.set(-0.35,0,0);
+    wrenchG.position.set(2.05,0.75,0.4); wrenchG.scale.setScalar(0.62);
+  }else{
+    camera.position.set(-0.7,0.6,10); camera.lookAt(-0.7,0,0);
+    wheel.position.set(1.25,0.05,0);
+    wrenchG.position.set(-1.6,1.45,0.6); wrenchG.scale.setScalar(0.72);
+  }
+}
+layout();
+addEventListener('resize',layout);
+
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);});
+
+const baseY=-0.55, baseX=0.08;
+function frame(t){
+  const s=t*0.001;
+  mx+=(tx-mx)*0.05; my+=(ty-my)*0.05;
+  spin.rotation.z=-s*0.35;
+  wheel.rotation.y=baseY+mx*0.35+Math.sin(s*0.4)*0.05;
+  wheel.rotation.x=baseX+my*0.15;
+  wrenchG.rotation.set(0.3+my*0.2,-0.5+mx*0.4+Math.sin(s*0.5)*0.15,-0.6+Math.sin(s*0.6)*0.08);
+  wrench.position.y=Math.sin(s*1.1)*0.06;
+  renderer.render(scene,camera);
+}
+if(reduce){ frame(0); addEventListener('resize',()=>frame(0)); }
+else renderer.setAnimationLoop(frame);
+</script>
+</body>
+</html>

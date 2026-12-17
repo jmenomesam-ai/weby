@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Komplet – Marek Slovák | Odtahová služba Rožnov pod Radhoštěm</title>
+<meta name="description" content="Auto Komplet – Marek Slovák: odtah, servis, diagnostika vozidel, likvidace pojistných událostí a příprava na STK. Rožnov pod Radhoštěm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f4f3ef;--ink:#10151b;--mut:#59616b;--red:#e0391d;--red2:#c22d14;--panel:#e7e6e1;--line:#d4d2cb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.demo{background:var(--ink);color:#e9e8e3;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,243,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0}
+.brand i{width:14px;height:14px;background:var(--red);border-radius:50%;flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel-top{background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.tel-top:hover{background:var(--red2)}
+nav.links{display:flex;gap:26px;font-size:15px}
+nav.links a{text-decoration:none;color:var(--mut);padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+nav.links a:hover{color:var(--ink)}
+/* hero: split */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:min(78vh,720px)}
+.hero-t{padding:clamp(34px,6vw,84px) clamp(20px,4vw,64px) clamp(34px,5vw,64px) max(20px,calc((100vw - 1180px)/2));display:flex;flex-direction:column;justify-content:center;gap:22px}
+.kick{color:var(--red);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,5.2vw,76px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{color:var(--mut);max-width:30em;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.rate{font-size:14px;color:var(--mut)}
+.rate b{color:var(--ink)}
+.hero-s{position:relative;background:linear-gradient(160deg,#ecebe6,#d9d8d2);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:30px}
+.fallback svg{width:min(560px,100%);height:auto}
+.hero-s .tag{position:absolute;left:20px;bottom:18px;font-size:12px;color:var(--mut);background:rgba(255,255,255,.7);padding:5px 12px;border-radius:999px;z-index:2}
+section{padding:clamp(56px,8vw,110px) 0}
+.sec-h{display:grid;grid-template-columns:1fr 2fr;gap:40px;margin-bottom:48px;align-items:end}
+.sec-h h2{font-size:clamp(32px,4vw,54px);font-weight:800}
+.sec-h p{color:var(--mut);max-width:36em}
+.svc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--ink)}
+.svc article{padding:26px 20px 30px 0;border-right:1px solid var(--line);padding-left:20px}
+.svc article:first-child{padding-left:0}
+.svc article:last-child{border-right:0}
+.svc .n{font-family:'Bricolage Grotesque';font-weight:800;color:var(--red);font-size:44px;line-height:1}
+.svc h3{font-size:22px;margin:18px 0 8px;font-weight:700}
+.svc p{color:var(--mut);font-size:15px}
+.about{background:var(--panel)}
+.about .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.about h2{font-size:clamp(30px,3.6vw,48px);font-weight:800;margin-bottom:22px}
+.about p+p{margin-top:14px}
+.about figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(16,21,27,.45)}
+.about figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about figcaption{position:absolute;left:14px;bottom:14px;background:var(--bg);font-size:13px;padding:6px 12px;border-radius:999px}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts span{background:var(--bg);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.contact h2{font-size:clamp(32px,4vw,54px);font-weight:800;margin-bottom:24px}
+.bigtel{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(30px,5.4vw,64px);color:var(--red);text-decoration:none;line-height:1.1;margin-bottom:22px;overflow-wrap:anywhere}
+.clist{list-style:none;display:grid;gap:12px;color:var(--mut)}
+.clist b{color:var(--ink);display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.clist a{color:var(--ink);overflow-wrap:anywhere}
+form{background:#fff;border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:16px;box-shadow:0 24px 50px -28px rgba(16,21,27,.4)}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:transparent}
+footer{background:var(--ink);color:#b9bdc2;padding:30px 0 90px;font-size:14px}
+.float-call{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--red);color:#fff;text-decoration:none;font-weight:700;min-height:52px;padding:0 24px;border-radius:999px;align-items:center;box-shadow:0 10px 28px -8px rgba(224,57,29,.7)}
+@media(max-width:1000px){
+ .svc{grid-template-columns:1fr 1fr}
+ .svc article{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:820px){
+ nav.links{display:none}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero-t{padding:34px 20px 24px}
+ .hero-s{height:380px;order:-1}
+ .sec-h,.about .grid,.contact .grid{grid-template-columns:1fr;gap:26px}
+ .float-call{display:inline-flex}
+ .brand span{font-size:17px}
+}
+@media(max-width:520px){
+ .svc{grid-template-columns:1fr}
+ .tel-top{padding:11px 14px;font-size:15px}
+ .brand span{font-size:15px}
+ .hero h1{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Auto Komplet – Marek Slovák – návrh k nezávaznému posouzení</div>
+<header class="top"><div class="wrap bar">
+ <a class="brand" href="#top"><i></i><span>Auto Komplet</span></a>
+ <nav class="links" aria-label="Hlavní menu"><a href="#sluzby">Služby</a><a href="#firma">O firmě</a><a href="#kontakt">Kontakt</a></nav>
+ <a class="tel-top" href="tel:+420608888436">608 888 436</a>
+</div></header>
+<main id="top">
+<div class="hero">
+ <div class="hero-t">
+  <div class="kick">Odtah · servis · STK</div>
+  <h1>Auto na silnici? <em>Odtáhneme</em> ho a postaráme se o zbytek.</h1>
+  <p class="lead">Kompletní servis, odtah a likvidace pojistných událostí. Diagnostika všech vozidel, servisní prohlídky a příprava na STK na jednom místě v Rožnově pod Radhoštěm.</p>
+  <div class="cta"><a class="btn" href="tel:+420608888436">Zavolat 608 888 436</a><a class="btn ghost" href="#kontakt">Napsat zprávu</a></div>
+  <p class="rate"><b>94,3 % spokojenosti</b> · 2 hodnocení na Firmy.cz</p>
+ </div>
+ <div class="hero-s">
+  <div id="scene" role="img" aria-label="Třírozměrná animace odtahového vozidla, které nakládá auto"></div>
+  <div class="fallback" id="fb"><svg viewBox="0 0 560 280" aria-hidden="true"><ellipse cx="280" cy="236" rx="230" ry="16" fill="#00000018"/><rect x="40" y="150" width="330" height="26" rx="8" fill="#10151b"/><path d="M370 176v-70q0-14 14-14h60q18 0 30 22l28 40q6 10 6 22z" fill="#e0391d"/><path d="M394 108h46q10 0 18 14l14 24h-78z" fill="#aab6c0"/><rect x="100" y="104" width="190" height="46" rx="18" fill="#c8cdd2"/><circle cx="110" cy="200" r="34" fill="#10151b"/><circle cx="110" cy="200" r="14" fill="#cfd3d6"/><circle cx="430" cy="200" r="34" fill="#10151b"/><circle cx="430" cy="200" r="14" fill="#cfd3d6"/></svg></div>
+  <span class="tag">3D scéna – hýbejte myší</span>
+ </div>
+</div>
+
+<section id="sluzby"><div class="wrap">
+ <div class="sec-h"><h2>S čím vám pomůžeme</h2><p>Od vyproštění vozidla po přípravu na technickou kontrolu. Podrobnosti a termíny vám rádi řeknou po telefonu.</p></div>
+ <div class="svc">
+  <article><div class="n">01</div><h3>Odtah</h3><p>Odtahová služba, když vozidlo nechce dál.</p></article>
+  <article><div class="n">02</div><h3>Pojistné události</h3><p>Likvidace pojistných událostí a související servis.</p></article>
+  <article><div class="n">03</div><h3>Diagnostika</h3><p>Diagnostika všech vozidel.</p></article>
+  <article><div class="n">04</div><h3>Servisní prohlídky</h3><p>Pravidelné prohlídky a kompletní servis.</p></article>
+  <article><div class="n">05</div><h3>STK</h3><p>Příprava a provedení STK.</p></article>
+ </div>
+</div></section>
+
+<section class="about" id="firma"><div class="wrap grid">
+ <div>
+  <h2>Jedna firma, celá starost o auto</h2>
+  <p>Auto Komplet – Marek Slovák poskytuje kompletní servis, odtah a likvidaci pojistných událostí. K tomu diagnostiku všech vozidel, servisní prohlídky a přípravu i provedení STK.</p>
+  <p>Provozovna je v Rožnově pod Radhoštěm na Tvarůžkově ulici.</p>
+  <div class="facts"><span>94,3 % spokojenosti · 2 hodnocení na Firmy.cz</span><span>Rožnov pod Radhoštěm</span></div>
+ </div>
+ <figure><img src="img/provozovna.jpg" width="1200" height="800" alt="Provozovna Auto Komplet v Rožnově pod Radhoštěm – dílna s vraty" loading="lazy"><figcaption>Provozovna, Tvarůžkova</figcaption></figure>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap grid">
+ <div>
+  <h2>Zavolejte nebo napište</h2>
+  <a class="bigtel" href="tel:+420608888436">+420 608 888 436</a>
+  <ul class="clist">
+   <li><b>E-mail</b><a href="mailto:autokomplet.slovak@email.cz">autokomplet.slovak@email.cz</a></li>
+   <li><b>Adresa</b>Tvarůžkova 2491, 756 61 Rožnov pod Radhoštěm<br><a href="https://mapy.cz/zakladni?q=Tvar%C5%AF%C5%BEkova%202491%2C%20756%2061%20Ro%C5%BEnov%20pod%20Radho%C5%A1t%C4%9Bm" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></li>
+  </ul>
+ </div>
+ <form id="f" novalidate>
+  <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+  <label>Co potřebujete<textarea name="zprava" placeholder="Např. odtah, diagnostika, STK…"></textarea></label>
+  <button class="btn" type="submit">Odeslat e-mailem</button>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap">© Auto Komplet – Marek Slovák · Tvarůžkova 2491, Rožnov pod Radhoštěm · Ukázkový návrh webu</div></footer>
+<a class="float-call" href="tel:+420608888436" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var d=new FormData(this);
+ var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+ location.href='mailto:autokomplet.slovak@email.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene'),fb=document.getElementById('fb');
+function fail(){host.style.display='none';fb.style.display='flex'}
+try{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:25});scene.add(sun);
+const world=new THREE.Group();scene.add(world);
+const M=(c,r=.35,m=0)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,clearcoat:.8,clearcoatRoughness:.15});
+const red=M(0xe0391d,.3,.1),dark=M(0x1b2128,.6),steel=M(0xb7bec6,.3,.9),glass=new THREE.MeshPhysicalMaterial({color:0x1d2a36,roughness:.05,metalness:.2,clearcoat:1});
+const tireM=new THREE.MeshStandardMaterial({color:0x14171a,roughness:.85});
+function sh(o){o.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});return o}
+// ground
+const ground=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.ShadowMaterial({opacity:.22}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;world.add(ground);
+function wheel(r=.4,w=.3){const g=new THREE.Group();
+ const t=new THREE.Mesh(new THREE.TorusGeometry(r*.72,r*.3,20,40),tireM);t.scale.z=w/(r*.6);g.add(t);
+ const rim=new THREE.Mesh(new THREE.CylinderGeometry(r*.55,r*.55,w*.8,32),steel);rim.rotation.x=Math.PI/2;g.add(rim);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(r*.2,r*.2,w*.95,20),dark);hub.rotation.x=Math.PI/2;g.add(hub);return g}
+// truck
+const truck=new THREE.Group();world.add(truck);
+const chassis=new THREE.Mesh(new RoundedBoxGeometry(6.6,.3,1.9,4,.08),dark);chassis.position.set(-.2,.62,0);truck.add(chassis);
+const cab=new THREE.Mesh(new RoundedBoxGeometry(1.7,1.55,1.95,6,.28),red);cab.position.set(2.2,1.55,0);truck.add(cab);
+const hood=new THREE.Mesh(new RoundedBoxGeometry(.9,.8,1.9,6,.2),red);hood.position.set(3.15,1.2,0);truck.add(hood);
+const win=new THREE.Mesh(new RoundedBoxGeometry(1.05,.62,2.0,5,.12),glass);win.position.set(2.25,1.95,0);truck.add(win);
+const grill=new THREE.Mesh(new RoundedBoxGeometry(.1,.4,1.4,3,.04),steel);grill.position.set(3.62,1.15,0);truck.add(grill);
+[.7,-.7].forEach(z=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xfff2c8,emissiveIntensity:1.2}));l.position.set(3.6,1.05,z);truck.add(l)});
+const beaconM=new THREE.MeshStandardMaterial({color:0xff9d1a,emissive:0xff7a00,emissiveIntensity:1});
+const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.2,24),beaconM);beacon.position.set(2.2,2.42,0);truck.add(beacon);
+const bl=new THREE.PointLight(0xff8a1a,6,5);bl.position.set(2.2,2.7,0);truck.add(bl);
+[[-1.9,0],[.4,0],[2.5,0]].forEach(([x])=>{[.98,-.98].forEach(z=>{const w=wheel(.5,.4);w.position.set(x,.5,z);truck.add(w)})});
+// bed
+const bed=new THREE.Group();bed.position.set(-1.6,.9,0);truck.add(bed);
+const deck=new THREE.Mesh(new RoundedBoxGeometry(5.2,.16,2.2,3,.06),M(0x4a525b,.5,.5));deck.position.set(-.1,0,0);bed.add(deck);
+[1.05,-1.05].forEach(z=>{const r=new THREE.Mesh(new RoundedBoxGeometry(5.2,.1,.08,2,.03),red);r.position.set(-.1,.12,z);bed.add(r)});
+const winch=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,1.4,20),steel);winch.rotation.x=Math.PI/2;winch.position.set(2.1,.22,0);bed.add(winch);
+// car
+function car(col){const g=new THREE.Group();const bm=M(col,.25,.3);
+ const s=new THREE.Shape();s.moveTo(-2.05,.32);s.lineTo(-2.05,.82);s.quadraticCurveTo(-2.0,1.0,-1.6,1.02);s.lineTo(1.1,1.0);s.quadraticCurveTo(1.9,.98,2.1,.78);s.lineTo(2.12,.5);s.quadraticCurveTo(2.1,.32,1.9,.32);s.lineTo(1.6,.32);s.absarc(1.25,.32,.4,0,Math.PI,false);s.lineTo(-.85,.32);s.absarc(-1.25,.32,.4,0,Math.PI,false);s.lineTo(-2.05,.32);
+ const bg=new THREE.ExtrudeGeometry(s,{depth:1.3,bevelEnabled:true,bevelThickness:.22,bevelSize:.2,bevelSegments:6,curveSegments:24});bg.translate(0,0,-.65);
+ const body=new THREE.Mesh(bg,bm);g.add(body);
+ const c=new THREE.Shape();c.moveTo(-1.4,.98);c.quadraticCurveTo(-1.0,1.55,-.35,1.58);c.lineTo(.5,1.56);c.quadraticCurveTo(1.0,1.5,1.35,1.0);c.lineTo(-1.4,.98);
+ const cg=new THREE.ExtrudeGeometry(c,{depth:1.16,bevelEnabled:true,bevelThickness:.14,bevelSize:.1,bevelSegments:5,curveSegments:24});cg.translate(0,0,-.58);
+ g.add(new THREE.Mesh(cg,glass));
+ const roof=new THREE.Mesh(new RoundedBoxGeometry(1.25,.09,1.3,3,.04),bm);roof.position.set(.12,1.66,0);roof.scale.set(1,1,.95);g.add(roof);
+ [[1.25,.88],[-1.25,.88],[1.25,-.88],[-1.25,-.88]].forEach(([x,z])=>{const w=wheel(.4,.3);w.position.set(x,.4,z);g.add(w)});
+ const hl=new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xfff2c8,emissiveIntensity:.8});
+ [.45,-.45].forEach(z=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),hl);l.position.set(2.16,.68,z);g.add(l)});
+ return g}
+const c1=car(0x2f6fb3);c1.scale.setScalar(.62);bed.add(c1);
+// extra lamp
+const fill=new THREE.HemisphereLight(0xffffff,0xb8b4aa,.5);scene.add(fill);
+truck.position.y=0;world.position.set(.4,0,0);
+sh(world);
+const cl=new THREE.Clock();let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
+function sm(a,b,t){t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)}
+const TH=.27;
+function set(t){const p=(t/18)%1;
+ const tilt=sm(0,.1,p)-sm(.4,.5,p)+sm(.6,.7,p)-sm(.9,1,p);
+ const cr=sm(.1,.4,p)-sm(.7,.9,p);
+ bed.rotation.z=tilt*TH;
+ c1.position.set(-4.7+(-.55+4.7)*cr,.12,0);
+ const f=.5+.5*Math.sin(t*6);beaconM.emissiveIntensity=.3+f*2;bl.intensity=1+f*9;
+ const a=-.62+Math.sin(t*.25)*.28+(reduce?0:mx*.5);
+ world.rotation.y=a;
+}
+function size(){const w=host.clientWidth||600,h=host.clientHeight||500;renderer.setSize(w,h);cam.aspect=w/h;
+ const d=w/h<.9?24:17;cam.position.set(4,d*.28,d);cam.lookAt(0,1.1,0);cam.fov=w/h<.9?38:32;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+function frame(){mx+=(tx-mx)*.04;my+=(ty-my)*.04;set(cl.getElapsedTime()+2);renderer.render(scene,cam)}
+if(reduce){set(8);renderer.render(scene,cam)}else{renderer.setAnimationLoop(frame)}
+}catch(e){fail()}
+</script>
+</body>
+</html>

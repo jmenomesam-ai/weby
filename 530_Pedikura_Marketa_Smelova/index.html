@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedikúra Markéta Šmelová – Kroměříž</title>
+<meta name="description" content="Mokrá pedikúra v Kroměříži: ošetření zarůstajících a deformovaných nehtů, kuřích ok, mozolů a zhrublé kůže na patách. Tel. +420 604 935 379.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0e2a52;--blue:#1b4f9c;--sky:#dcecff;--sky2:#f1f7ff;--soft:#4a6283;--line:#b9d1ee;--focus:#1b4f9c;--demo-bg:#0e2a52;--fab-bg:#1b4f9c;--r:10px;--sans:'Schibsted Grotesk',system-ui,sans-serif;--serif:'Spectral',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,canvas{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#2563eb);outline-offset:3px}
+.demo{background:var(--demo-bg,#111);color:var(--demo-fg,#fff);font-size:13px;text-align:center;padding:9px 14px;line-height:1.35}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s}
+.fallback svg{width:72%;height:72%}
+.ready .fallback{opacity:0;pointer-events:none}
+.fab{display:none}
+.frm{display:grid;gap:14px}
+.frm label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.frm input,.frm textarea{font:inherit;font-weight:400;padding:13px 14px;min-height:48px;border:1.5px solid var(--line,#ccc);border-radius:var(--r,10px);background:var(--field,#fff);color:inherit;width:100%}
+.frm textarea{min-height:110px;resize:vertical}
+.tel{white-space:nowrap;text-decoration:none;display:inline-block;max-width:100%}
+@media (max-width:900px){.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;min-height:56px;min-width:56px;padding:0 26px;border-radius:999px;align-items:center;justify-content:center;font-weight:700;font-size:17px;text-decoration:none;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);box-shadow:0 14px 30px -8px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{font-family:var(--sans);color:var(--ink);background:var(--sky2);font-size:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px clamp(18px,4vw,56px);background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.brand svg{width:22px;height:28px}
+nav{display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;transition:.25s;border:0}
+.btn:hover{background:var(--ink);transform:translateY(-2px)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.o:hover{background:var(--sky)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.top{text-align:center;padding:clamp(40px,6vw,84px) clamp(20px,5vw,56px) 0;max-width:980px;margin:0 auto}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h1{font-family:var(--sans);font-weight:800;font-size:clamp(38px,6vw,84px);line-height:.98;letter-spacing:-.04em;margin:16px 0 20px}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--blue)}
+.lead{color:var(--soft);font-size:clamp(18px,1.6vw,21px);max-width:32em;margin:0 auto}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;justify-content:center}
+.view{position:relative;max-width:1180px;margin:clamp(26px,4vw,50px) auto 0;padding:0 clamp(14px,3vw,40px)}
+.view .stage{height:clamp(400px,46vw,560px);border-radius:32px;background:linear-gradient(180deg,#e9f3ff,#c9defa 80%,#b3cdf3);box-shadow:0 40px 80px -40px rgba(14,42,82,.5),inset 0 0 0 1.5px #fff}
+.lbl{position:absolute;z-index:3;background:#fff;border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 12px 26px -12px rgba(14,42,82,.5);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.lbl.a{left:clamp(26px,6vw,90px);top:18%}.lbl.b{right:clamp(26px,6vw,90px);bottom:20%}
+section{max-width:1100px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(20px,5vw,56px)}
+h2{font-weight:800;font-size:clamp(30px,4.4vw,54px);line-height:1.04;letter-spacing:-.03em}
+h2 em{font-family:var(--serif);font-weight:400;color:var(--blue)}
+.steps{margin-top:44px;position:relative;padding-left:46px}
+.steps::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--blue) 0 8px,transparent 8px 14px)}
+.step{position:relative;padding:0 0 34px}
+.step::before{content:"";position:absolute;left:-42px;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.step h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;margin-bottom:4px}
+.step p{color:var(--soft);max-width:34em}
+.rate{display:flex;gap:18px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px 26px;margin-top:10px}
+.rate b{font-size:clamp(34px,5vw,56px);letter-spacing:-.04em;color:var(--blue);line-height:1}
+.rate span{color:var(--soft)}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);background:var(--ink);color:#fff;border-radius:34px;padding:clamp(28px,5vw,64px)}
+.contact h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#9cc4ff}
+.bigtel{font-weight:800;font-size:clamp(28px,6.2vw,72px);letter-spacing:-.04em;line-height:1.05;margin:12px 0 24px;color:#fff}
+address{font-style:normal;font-size:22px;margin:10px 0 22px;line-height:1.4}
+.contact .btn{background:#fff;color:var(--ink)}
+.contact .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+footer{padding:30px 20px 110px;text-align:center;color:var(--soft);font-size:14px}
+@media (max-width:900px){nav a.h{display:none}.contact{grid-template-columns:1fr}.lbl.a{top:8%}.lbl.b{bottom:8%}}
+@media (max-width:480px){.lbl{font-size:12.5px;padding:7px 12px}.rate{flex-direction:column;align-items:flex-start;gap:8px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Pedikúra Markéta Šmelová – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="brand" href="#top"><svg viewBox="0 0 22 28" fill="#1b4f9c"><path d="M11 0C11 0 0 12 0 18a11 11 0 0 0 22 0C22 12 11 0 11 0z"/></svg>Markéta Šmelová</a>
+ <nav aria-label="Hlavní menu"><a class="h" href="#nabidka">Nabídka</a><a class="h" href="#kontakt">Kontakt</a><a class="btn sm" href="tel:+420604935379">Zavolat</a></nav>
+</header>
+<main id="top">
+ <div class="top">
+  <span class="kicker">Mokrá pedikúra · Kroměříž</span>
+  <h1>Čistá péče <em>pro vaše nohy</em></h1>
+  <p class="lead">Nabízím mokrou pedikúru, ošetření zarůstajících a deformovaných nehtů, kuřích ok, mozolů a zhrublé kůže na patách.</p>
+  <div class="cta"><a class="btn" href="tel:+420604935379">Zavolat +420 604 935 379</a><a class="btn o" href="#nabidka">Co ošetřuji</a></div>
+ </div>
+ <div class="view">
+  <div class="stage" id="stage"><div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none"><path d="M100 30C100 30 60 85 60 118a40 40 0 0 0 80 0c0-33-40-88-40-88z" fill="#1b4f9c"/><ellipse cx="100" cy="168" rx="70" ry="12" fill="#9cc4ff"/></svg></div></div>
+  <span class="lbl a">Mokrá pedikúra</span><span class="lbl b">Kroměříž, Kojetínská</span>
+ </div>
+
+ <section id="nabidka">
+  <h2>Co <em>ošetřuji</em></h2>
+  <div class="steps">
+   <div class="step"><h3>Mokrá pedikúra</h3><p>Mokrá pedikúra, základ mé nabídky.</p></div>
+   <div class="step"><h3>Zarůstající a deformované nehty</h3><p>Ošetření zarůstajících i deformovaných nehtů.</p></div>
+   <div class="step"><h3>Kuří oka a mozoly</h3><p>Ošetření kuřích ok a mozolů.</p></div>
+   <div class="step" style="padding-bottom:0"><h3>Paty</h3><p>Ošetření zhrublé kůže na patách.</p></div>
+  </div>
+  <div class="rate"><b>89,8&nbsp;%</b><span>89,8 % spokojenosti · 7 hodnocení na Firmy.cz</span></div>
+ </section>
+
+ <section id="kontakt" style="padding-top:0">
+  <div class="contact">
+   <div>
+    <h3>Telefon</h3>
+    <a class="tel bigtel" href="tel:+420604935379">+420 604 935 379</a>
+    <a class="btn" href="tel:+420604935379">Zavolat</a>
+   </div>
+   <div>
+    <h3>Adresa</h3>
+    <address>Kojetínská 1285/21, 767 01 Kroměříž</address>
+    <a class="btn o" href="https://mapy.cz/zakladni?q=Kojet%C3%ADnsk%C3%A1%201285/21%2C%20767%2001%20Krom%C4%9B%C5%99%C3%AD%C5%BE" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>Pedikúra Markéta Šmelová · Kroměříž</footer>
+<a class="fab" href="tel:+420604935379" aria-label="Zavolat">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.4},o));
+const lathe=(pts,seg=96)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);
+const sh=(m,cast=true,recv=true)=>{m.castShadow=cast;m.receiveShadow=recv;return m;};
+const put=(g,m,x=0,y=0,z=0)=>{m.position.set(x,y,z);g.add(m);return m;};
+function boot(host,build,o={}){
+ try{
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+  R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=o.expo||1;R.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(R.domElement);
+  const S=new THREE.Scene();
+  S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+  const C=new THREE.PerspectiveCamera(o.fov||32,1,.1,80);
+  const cp=o.cam||[0,2,9],lk=o.look||[0,1,0];
+  const sun=new THREE.DirectionalLight(o.sun||0xffffff,o.si??2.2);
+  sun.position.set(...(o.sp||[3,6,4]));sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sun.shadow.radius=6;sun.shadow.bias=-.0006;S.add(sun);
+  S.add(new THREE.HemisphereLight(o.sky||0xffffff,o.gnd||0xdddddd,o.hi??1));
+  const step=build(S,THREE,R,C);
+  const mo={x:0,y:0,cx:0,cy:0};
+  addEventListener('pointermove',e=>{mo.x=(e.clientX/innerWidth-.5)*2;mo.y=(e.clientY/innerHeight-.5)*2;},{passive:true});
+  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
+    const k=Math.max(1,(o.asp||1)/C.aspect);C.userData.k=k;};
+  const clock=new THREE.Clock();let vis=true;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+  const draw=t=>{mo.cx+=(mo.x-mo.cx)*.05;mo.cy+=(mo.y-mo.cy)*.05;const k=C.userData.k||1;
+    C.position.set(cp[0]*k+mo.cx*(o.px??.6),cp[1]*k-mo.cy*(o.py??.25),cp[2]*k);C.lookAt(lk[0],lk[1],lk[2]);
+    if(step)step(t,mo,C);R.render(S,C);};
+  new ResizeObserver(()=>{fit();draw(clock.elapsedTime||1);}).observe(host);fit();
+  draw(1);host.classList.add('ready');
+  if(!reduce)R.setAnimationLoop(()=>{if(vis)draw(clock.getElapsedTime());});
+ }catch(err){console.warn('3D se nepodařilo spustit',err);}
+}
+document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const body='Dobrý den,\n\n'+(d.get('msg')||'')+'\n\nJméno: '+(d.get('name')||'')+'\nTelefon: '+(d.get('tel')||'');location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.subject||'Dotaz z webu')+'&body='+encodeURIComponent(body);}));
+
+boot(document.getElementById('stage'),(S,T)=>{
+ const g=new T.Group();S.add(g);
+ // vodní hladina (kruhová nádoba)
+ const basin=sh(new T.Mesh(lathe([[0,0],[3.1,0],[3.2,.08],[3.2,.5],[3.1,.56],[3.0,.5],[3.0,.14],[0,.14]]),M(0xf4f8ff,{roughness:.2,clearcoat:.8,side:T.DoubleSide})));g.add(basin);
+ const water=new T.Mesh(new T.CircleGeometry(3.0,128),M(0x3b86e0,{roughness:.03,metalness:0,clearcoat:1,transparent:true,opacity:.82}));water.rotation.x=-Math.PI/2;water.position.y=.4;g.add(water);
+ const rings=[0,1,2].map(()=>{const r=new T.Mesh(new T.TorusGeometry(1,.02,8,128),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));r.rotation.x=Math.PI/2;r.position.y=.42;g.add(r);return r;});
+ // kapka (slzovitý rotační tvar)
+ const pts=[];for(let i=0;i<=48;i++){const u=i/48;const y=u*1.9;const r=Math.sin(Math.pow(u,.62)*Math.PI)*.62*(1-u*.35);pts.push([Math.max(r,0.001),y]);}
+ const dropGeo=lathe(pts,64);
+ const drop=sh(new T.Mesh(dropGeo,M(0x2a74d6,{roughness:.02,clearcoat:1,transmission:.0,transparent:true,opacity:.92,emissive:0x0a3a8a,emissiveIntensity:.25})));
+ g.add(drop);
+ // oblázky
+ [[-2.2,.5,-.5,.46,0x16386e],[-2.55,.4,.5,.3,0x5b86c6],[2.35,.45,.1,.4,0x9cc4ff],[2.0,.35,-.9,.24,0x16386e]].forEach(([x,y,z,r,c])=>{const m=sh(new T.Mesh(new T.SphereGeometry(r,48,32),M(c,{roughness:.3,clearcoat:.6})));m.scale.y=.62;m.position.set(x,y+.3,z);g.add(m);});
+ // drobné bubliny
+ const bub=[];for(let i=0;i<9;i++){const b=new T.Mesh(new T.SphereGeometry(.07+(i%3)*.04,24,16),M(0xffffff,{roughness:0,clearcoat:1,transparent:true,opacity:.65}));b.userData={a:i*.7,r:.8+(i%4)*.45,s:.3+(i%3)*.12};g.add(b);bub.push(b);}
+ g.position.y=-1.3;
+ S.add(new T.PointLight(0x9cc4ff,8,16).translateX(-3).translateY(4).translateZ(3));
+ let lastHit=-9;
+ return (t,mo)=>{
+  g.rotation.y=Math.sin(t*.2)*.3+mo.cx*.25;
+  const T0=3.2,k=(t%T0)/T0;
+  const fall=Math.min(1,k/.55);
+  const y=.4+2.9*(1-fall*fall);
+  drop.position.y=y;drop.rotation.y=t;
+  drop.scale.set(1+.05*fall,1-.1*fall,1+.05*fall);
+  drop.visible=k<.55;
+  const hit=Math.floor(t/T0)*T0+T0*.55;
+  rings.forEach((r,i)=>{const e=t-hit-i*.28;if(e>0&&e<2.2&&k>.55||e>0&&e<2.2&&(t%T0)<(e-0)){const q=e/2.2;r.scale.setScalar(.15+q*2.9);r.material.opacity=.8*(1-q);}else r.material.opacity=0;});
+  bub.forEach(b=>{const a=b.userData.a+t*b.userData.s;b.position.set(Math.cos(a)*b.userData.r*2.2,.45+((t*.15+b.userData.a)%1)*.1,Math.sin(a)*b.userData.r*1.9);});
+ };
+},{cam:[0,2,9.6],look:[0,-.3,0],fov:34,asp:1.2,sky:0xeaf3ff,gnd:0x7aa6e0,hi:1.1,si:2.2,sp:[4,8,5],px:.5});
+</script>
+</body>
+</html>

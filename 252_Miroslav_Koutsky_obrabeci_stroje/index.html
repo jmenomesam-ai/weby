@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miroslav Koutský – servis a geometrie obráběcích strojů, Zlín-Malenovice</title>
+<meta name="description" content="Servis, revize, geometrie, přeměření a znovuustavení obráběcích strojů. Náhradní díly a poradenství. Zlín-Malenovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2747;--ink2:#1b3a66;--blue:#2f6fd6;--sky:#dbe9fb;--sky2:#eef5fd;--line:#b9d0ee;--txt:#14233a;--mute:#5a6b85;--pad:clamp(18px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Public Sans",system-ui,sans-serif;background:#f7fafe;color:var(--txt);font-size:17px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:"Red Hat Display",sans-serif;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.demo{background:var(--ink);color:#cfe0f7;font-size:13px;text-align:center;padding:7px 14px;line-height:1.4}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:12px}
+.brand{text-decoration:none;font-weight:800;font-size:20px;color:var(--ink);display:flex;flex-direction:column;line-height:1.15}
+.brand small{font-family:"Public Sans";font-weight:500;font-size:13px;color:var(--mute);letter-spacing:0}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:10px 0}
+nav a:hover{color:var(--blue)}
+.htel{text-decoration:none;white-space:nowrap;font-family:"Red Hat Display";font-weight:700;min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:8px;background:var(--ink);color:#fff}
+.htel:hover{background:var(--blue)}
+.hero{position:relative;height:min(760px,88vh);min-height:600px;background:linear-gradient(180deg,#e9f2fd,#d6e6fa);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;width:100%;height:100%}
+#scene.gl .fallback{display:none}
+.panel{position:absolute;z-index:3;right:var(--pad);top:50%;transform:translateY(-50%);width:min(480px,calc(100% - 32px));background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:clamp(26px,3.5vw,42px);box-shadow:0 30px 60px -30px rgba(15,39,71,.45)}
+.panel .k{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--blue);font-size:14px}
+.panel .k:before{content:"";width:28px;height:1.5px;background:var(--blue)}
+h1{font-size:clamp(34px,3.8vw,52px);font-weight:800;color:var(--ink);margin:14px 0 14px}
+h1 span{color:var(--blue)}
+.panel p{color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;text-decoration:none;font-family:"Red Hat Display";font-weight:700;font-size:16px;border:0;cursor:pointer}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:#2158b3}
+.btn-l{border:1.5px solid var(--ink);color:var(--ink)}.btn-l:hover{background:var(--sky2)}
+.dim{position:absolute;z-index:2;left:var(--pad);bottom:28px;color:var(--ink2);font-size:13px;display:flex;align-items:center;gap:10px}
+.dim:before{content:"";width:60px;height:1px;background:var(--ink2);box-shadow:-4px 0 0 -0px var(--ink2)}
+.services{padding:clamp(70px,9vw,120px) 0 0}
+.services .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.services h2{font-size:clamp(32px,3.6vw,50px);font-weight:800;color:var(--ink)}
+.services .top p{color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border-radius:14px;padding:30px;position:relative;overflow:hidden;border:1px solid #e3ecf8;transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(15,39,71,.35)}
+.svc svg{display:block;margin-bottom:22px}
+.svc h3{font-size:22px;font-weight:700;color:var(--ink)}
+.svc p{color:var(--mute);margin-top:8px;font-size:16px}
+.svc.wide{grid-column:span 2;background:var(--ink);color:#fff;border:0}
+.svc.wide h3{color:#fff}.svc.wide p{color:#b8cbe6}
+.parts{margin-top:clamp(70px,9vw,120px);background:var(--sky);border-radius:22px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.parts h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;color:var(--ink)}
+.parts p{color:#3b4d68;margin-top:12px}
+.parts svg{width:100%;height:auto;max-width:420px;justify-self:center}
+.contact{padding:clamp(70px,9vw,120px) 0 120px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.contact h2{font-size:clamp(34px,4vw,56px);font-weight:800;color:var(--ink)}
+.bigtel{display:inline-block;font-family:"Red Hat Display";font-weight:800;font-size:clamp(34px,4.8vw,64px);text-decoration:none;white-space:nowrap;margin:14px 0 26px;color:var(--blue)}
+.bigtel:hover{color:var(--ink)}
+.ci{display:grid;gap:14px}
+.ci small{display:block;font-size:13px;color:var(--mute)}
+.ci a{text-underline-offset:4px;text-decoration-color:var(--blue)}
+form{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3.5vw,38px)}
+form h3{font-size:24px;color:var(--ink)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--mute)}
+input,textarea,select{font:inherit;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px;background:#fbfdff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+footer{background:var(--ink);color:#9fb6d6;font-size:14px;padding:24px 0 96px}
+.fab{display:none}
+@media (max-width:900px){
+  nav{display:none}
+  .hero{height:auto;min-height:0}
+  #scene{position:relative;height:52vh;min-height:320px}
+  .panel{position:relative;right:auto;top:auto;transform:none;margin:-50px auto 30px;width:calc(100% - 24px)}
+  .dim{display:none}
+  .services .top,.parts,.contact{grid-template-columns:1fr}
+  .list{grid-template-columns:1fr}.svc.wide{grid-column:auto}
+  .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:50;background:var(--blue);color:#fff;text-decoration:none;font-family:"Red Hat Display";font-weight:700;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 30px rgba(15,39,71,.35)}
+}
+@media (max-width:520px){.brand{font-size:16px}.brand small{font-size:11px}.htel{padding:0 12px;font-size:14px}.bigtel{font-size:clamp(28px,9.5vw,40px)}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Miroslav Koutský – obráběcí stroje – návrh k nezávaznému posouzení</div>
+<header><div class="wrap">
+  <a class="brand" href="#">Miroslav Koutský<small>obráběcí stroje</small></a>
+  <nav aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#dily">Náhradní díly</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="htel" href="tel:+420602707463">602 707 463</a>
+</div></header>
+<main>
+<section class="hero">
+  <div id="scene" aria-label="Ilustrace: soustruh s úchylkoměrem, který přeměřuje vřeteno, a laserová linie podél lože"><svg class="fallback" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="760" fill="#e3eefb"/><g stroke="#b9d0ee"><path d="M0 600h1200M0 650h1200M0 700h1200"/></g><rect x="160" y="420" width="640" height="70" rx="14" fill="#0f2747"/><rect x="170" y="290" width="170" height="140" rx="18" fill="#1b3a66"/><circle cx="380" cy="360" r="56" fill="#c9d6e6"/><rect x="640" y="330" width="120" height="100" rx="16" fill="#1b3a66"/><path d="M380 360h330" stroke="#ff4d4d" stroke-width="2"/></svg></div>
+  <div class="panel">
+    <p class="k">Zlín-Malenovice</p>
+    <h1>Obráběcí stroje <span>zpátky v&nbsp;toleranci</span></h1>
+    <p>Servis, revize, geometrie, přeměření a znovuustavení obráběcích strojů. Náhradní díly a poradenství.</p>
+    <div class="cta"><a class="btn btn-b" href="tel:+420602707463">Zavolat</a><a class="btn btn-l" href="#sluzby">Co děláme</a></div>
+  </div>
+  <p class="dim">Přeměření · geometrie · ustavení</p>
+</section>
+
+<div class="wrap">
+<section class="services" id="sluzby">
+  <div class="top"><h2>Co pro vás uděláme</h2><p>Provádíme servis, revize, geometrii, přeměření a znovuustavení obráběcích strojů. Vyrábíme a prodáváme náhradní díly. Poskytujeme poradenství.</p></div>
+  <div class="list">
+    <article class="svc"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="22" r="7"/><path d="M22 5v6M22 33v6M5 22h6M33 22h6M10 10l4 4M30 30l4 4M10 34l4-4M30 14l4-4"/></svg><h3>Servis</h3><p>Servis obráběcích strojů.</p></article>
+    <article class="svc"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linecap="round"><rect x="9" y="6" width="26" height="32" rx="4"/><path d="M15 16h14M15 23h14M15 30l3 3 6-7"/></svg><h3>Revize</h3><p>Revize obráběcích strojů.</p></article>
+    <article class="svc"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="24" r="14"/><path d="M22 24l7-7M22 6v4"/></svg><h3>Přeměření</h3><p>Přeměření obráběcích strojů.</p></article>
+    <article class="svc wide"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#8fb8ff" stroke-width="2" stroke-linecap="round"><path d="M4 34h36M8 34V18M36 34V18M8 18h28"/><path d="M4 12h36" stroke-dasharray="3 4"/></svg><h3>Geometrie a znovuustavení</h3><p>Geometrie obráběcích strojů a jejich znovuustavení.</p></article>
+    <article class="svc"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linecap="round"><path d="M8 30c0-8 6-14 14-14s14 6 14 14"/><path d="M14 36h16M22 16V8"/></svg><h3>Poradenství</h3><p>Poskytujeme poradenství.</p></article>
+  </div>
+</section>
+
+<section class="parts" id="dily">
+  <div>
+    <h2>Náhradní díly</h2>
+    <p>Náhradní díly k obráběcím strojům vyrábíme a prodáváme. Napište nebo zavolejte, o jaký stroj a díl jde.</p>
+    <div class="cta"><a class="btn btn-b" href="#kontakt">Poptat díl</a></div>
+  </div>
+  <svg viewBox="0 0 420 260" fill="none" stroke="#0f2747" stroke-width="1.6" aria-hidden="true"><circle cx="130" cy="130" r="80"/><circle cx="130" cy="130" r="30"/><g stroke="#2f6fd6"><path d="M130 30v-14M130 244v-14M30 130H16M244 130h-14"/></g><path d="M130 50l8-14h-16zM210 130l14 8v-16zM130 210l-8 14h16zM50 130l-14-8v16z" fill="#0f2747"/><rect x="250" y="95" width="140" height="70" rx="12"/><circle cx="285" cy="130" r="12"/><circle cx="355" cy="130" r="12"/><path d="M250 190h140" stroke="#2f6fd6" stroke-dasharray="2 4"/><path d="M250 184v12M390 184v12" stroke="#2f6fd6"/></svg>
+</section>
+</div>
+
+<div class="wrap"><section class="contact" id="kontakt">
+  <div>
+    <h2>Kontakt</h2>
+    <a class="bigtel" href="tel:+420602707463">+420 602 707 463</a>
+    <div class="ci">
+      <p><small>E-mail</small><a href="mailto:mkoutsky@volny.cz">mkoutsky@volny.cz</a></p>
+      <p><small>Adresa</small>Pionýrů 1251, 763 02 Zlín, Malenovice</p>
+      <p><small>Mapa</small><a href="https://mapy.cz/zakladni?q=Pion%C3%BDr%C5%AF%201251%2C%20763%2002%20Zl%C3%ADn%2C%20Malenovice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p>
+    </div>
+  </div>
+  <form id="f">
+    <h3>Poptávka</h3>
+    <label>Jméno nebo firma<input name="jmeno" required autocomplete="organization"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co potřebujete<select name="typ"><option>Servis</option><option>Revize</option><option>Geometrie a přeměření</option><option>Znovuustavení stroje</option><option>Náhradní díl</option><option>Poradenství</option></select></label>
+    <label>Stroj a popis<textarea name="zprava" required></textarea></label>
+    <button class="btn btn-b" type="submit">Odeslat e-mailem</button>
+  </form>
+</section></div>
+</main>
+<footer><div class="wrap">© Miroslav Koutský – obráběcí stroje · Zlín-Malenovice</div></footer>
+<a class="fab" href="tel:+420602707463">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+const body=`Jméno / firma: ${d.get('jmeno')}\nTelefon: ${d.get('tel')}\nTyp: ${d.get('typ')}\n\n${d.get('zprava')}`;
+location.href='mailto:mkoutsky@volny.cz?subject='+encodeURIComponent('Poptávka z webu – '+d.get('typ'))+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+host.appendChild(r.domElement);host.classList.add('gl');
+const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);const V=(x,y)=>new THREE.Vector2(x,y);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.4,...o});
+const paint=M(0x1b3a66,{roughness:.35,clearcoat:.6}),dark=M(0x0f2747,{roughness:.4,clearcoat:.4}),steel=M(0xc9d3df,{metalness:1,roughness:.22}),bright=M(0xe8eef6,{metalness:1,roughness:.12});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),M(0xe6effa,{roughness:.9}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+const grid=new THREE.GridHelper(40,80,0xa9c4e8,0xc8dbf2);grid.position.y=.002;grid.material.transparent=true;grid.material.opacity=.6;sc.add(grid);
+const lathe=new THREE.Group();sc.add(lathe);
+// podstavce a lože
+[-2.6,2.4].forEach(x=>{const f=new THREE.Mesh(new RoundedBoxGeometry(1.4,1.6,1.5,5,.12),dark);f.position.set(x,.8,0);f.castShadow=f.receiveShadow=true;lathe.add(f)});
+const bed=new THREE.Mesh(new RoundedBoxGeometry(6.8,.55,1.5,5,.1),paint);bed.position.set(0,1.88,0);bed.castShadow=bed.receiveShadow=true;lathe.add(bed);
+[-.42,.42].forEach(z=>{const w=new THREE.Mesh(new RoundedBoxGeometry(6.6,.12,.26,3,.04),bright);w.position.set(0,2.2,z);lathe.add(w)});
+const pan=new THREE.Mesh(new RoundedBoxGeometry(6.6,.12,2.2,4,.05),M(0xa9bcd4,{metalness:.6,roughness:.4}));pan.position.set(0,1.62,.2);lathe.add(pan);
+// vřeteník
+const head=new THREE.Mesh(new RoundedBoxGeometry(1.8,1.6,1.6,6,.18),paint);head.position.set(-2.4,3.0,0);head.castShadow=true;lathe.add(head);
+const dial=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.08,32),bright);dial.rotation.x=Math.PI/2;dial.position.set(-2.8,3.2,.82);lathe.add(dial);
+// sklíčidlo – lathe profil a čelisti
+const chuck=new THREE.Group();
+const cb=new THREE.Mesh(new THREE.LatheGeometry([V(0,0),V(.72,0),V(.78,.05),V(.78,.42),V(.72,.48),V(0,.48)],64),steel);cb.rotation.z=-Math.PI/2;chuck.add(cb);
+for(let i=0;i<3;i++){const j=new THREE.Mesh(new RoundedBoxGeometry(.22,.4,.22,3,.05),bright);const a=i/3*Math.PI*2;j.position.set(.55,Math.cos(a)*.42,Math.sin(a)*.42);j.rotation.x=a;chuck.add(j)}
+const work=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,2.4,48),bright);work.rotation.z=Math.PI/2;work.position.x=1.65;chuck.add(work);
+chuck.position.set(-1.5,3.0,0);lathe.add(chuck);
+// koník
+const tail=new THREE.Mesh(new RoundedBoxGeometry(.9,1.0,1.1,5,.14),paint);tail.position.set(2.4,2.75,0);tail.castShadow=true;lathe.add(tail);
+const quill=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.7,32),steel);quill.rotation.z=Math.PI/2;quill.position.set(1.7,3.0,0);lathe.add(quill);
+const centre=new THREE.Mesh(new THREE.ConeGeometry(.14,.3,32),bright);centre.rotation.z=Math.PI/2;centre.position.set(1.25,3.0,0);lathe.add(centre);
+const wheel=new THREE.Mesh(new THREE.TorusGeometry(.32,.05,16,48),bright);wheel.rotation.y=Math.PI/2;wheel.position.set(2.95,2.9,0);lathe.add(wheel);
+// suport
+const carriage=new THREE.Group();
+const sad=new THREE.Mesh(new RoundedBoxGeometry(1.1,.3,1.8,4,.08),paint);carriage.add(sad);
+const apron=new THREE.Mesh(new RoundedBoxGeometry(1.1,.9,.3,4,.08),paint);apron.position.set(0,-.45,.95);carriage.add(apron);
+const hw=new THREE.Mesh(new THREE.TorusGeometry(.26,.045,16,48),bright);hw.position.set(-.25,-.45,1.15);carriage.add(hw);
+const post=new THREE.Mesh(new RoundedBoxGeometry(.45,.4,.45,3,.06),dark);post.position.set(0,.33,.45);carriage.add(post);
+carriage.position.set(.4,2.4,0);lathe.add(carriage);
+// úchylkoměr na stojánku
+const ind=new THREE.Group();
+const mag=new THREE.Mesh(new RoundedBoxGeometry(.4,.3,.3,3,.06),M(0x2f6fd6,{roughness:.3}));ind.add(mag);
+const arm1=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.0,16),steel);arm1.position.set(0,.6,0);ind.add(arm1);
+const arm2=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.7,16),steel);arm2.rotation.x=Math.PI/2;arm2.position.set(0,1.1,-.3);ind.add(arm2);
+const gauge=new THREE.Group();
+const gbody=new THREE.Mesh(new THREE.LatheGeometry([V(0,0),V(.34,0),V(.36,.03),V(.36,.14),V(.33,.16),V(0,.16)],64),bright);gbody.rotation.x=Math.PI/2;gauge.add(gbody);
+const face=new THREE.Mesh(new THREE.CircleGeometry(.31,64),M(0xffffff,{roughness:.6}));face.position.z=.165;gauge.add(face);
+for(let i=0;i<20;i++){const tk=new THREE.Mesh(new THREE.PlaneGeometry(.008,i%5?.04:.07),new THREE.MeshBasicMaterial({color:0x0f2747}));const a=i/20*Math.PI*2;tk.position.set(Math.sin(a)*.26,Math.cos(a)*.26,.167);tk.rotation.z=-a;gauge.add(tk)}
+const needle=new THREE.Mesh(new THREE.PlaneGeometry(.014,.24),new THREE.MeshBasicMaterial({color:0xe23b3b}));needle.geometry.translate(0,.1,0);needle.position.z=.17;gauge.add(needle);
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.45,16),steel);stem.position.y=-.55;gauge.add(stem);
+gauge.position.set(0,1.0,-.65);ind.add(gauge);
+ind.position.set(.4,2.75,.0);ind.rotation.y=0;carriage.remove(post);lathe.add(ind);ind.position.set(.4,2.25+.15,.4);gauge.position.set(0,1.18,-.4);
+// laser
+const laser=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,6.4,8),new THREE.MeshBasicMaterial({color:0xff4d4d}));laser.rotation.z=Math.PI/2;laser.position.set(0,2.32,-.72);lathe.add(laser);
+const emitter=new THREE.Mesh(new RoundedBoxGeometry(.3,.24,.24,3,.05),dark);emitter.position.set(3.3,2.32,-.72);lathe.add(emitter);
+lathe.traverse(o=>{if(o.isMesh&&!o.material.isMeshBasicMaterial){o.castShadow=true}});
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-4,10,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-7});sc.add(key);
+sc.add(new THREE.HemisphereLight(0xeaf3ff,0x9fb8d8,.6));
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+let narrow=false;function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;narrow=w/h<1.2;cam.fov=narrow?42:30;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+const clock=new THREE.Clock();
+function frame(){const t=reduce?1:clock.getElapsedTime();mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  chuck.rotation.x=t*1.2;needle.rotation.z=Math.sin(t*1.2)*.35+Math.sin(t*3.1)*.06;
+  const a=-.55+Math.sin(t*.18)*.12+mx*.35;const tgt=narrow?new THREE.Vector3(0,2.6,0):new THREE.Vector3(3.4,2.4,0);
+  const D=narrow?17:19;cam.position.set(tgt.x+Math.sin(a)*D,7.5-my*1.2,Math.cos(a)*D);cam.lookAt(tgt);
+  r.render(sc,cam);if(!reduce)requestAnimationFrame(frame)}
+frame();
+</script>
+</body>
+</html>

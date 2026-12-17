@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vít Mikula – zámečnictví – nerezové doplňky staveb a zakázková výroba (ukázka nového webu)</title>
+<meta name="description" content="Zámečnická výroba: nerezové doplňky staveb, opravy strojních zařízení, konstrukce a výroba zařízení na zakázku.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Work+Sans:wght@400;500;600&display=swap">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;overflow-x:clip}img{max-width:100%;display:block}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+#scene{position:relative;overflow:hidden}#scene canvas{display:block;width:100%;height:100%}#scene .fb{display:none;position:absolute;inset:0;width:100%;height:100%}#scene.fallback .fb{display:block}
+.callfab{display:none;position:fixed;right:14px;bottom:14px;z-index:60;min-height:50px;min-width:50px;padding:0 22px;align-items:center;justify-content:center;border-radius:999px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font:700 16px/1 var(--fab-font,system-ui,sans-serif);text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+@media(max-width:760px){.callfab{display:inline-flex}}
+.cform{display:grid;gap:14px}.cform label{display:grid;gap:6px;font-size:14px;font-weight:600}.cform input,.cform textarea{width:100%;min-height:46px;padding:11px 14px;font:inherit;font-size:16px;font-weight:400;color:inherit;background:var(--field,#fff);border:1.5px solid var(--fieldline,#0003);border-radius:var(--fieldr,10px)}.cform textarea{resize:vertical;min-height:110px}
+.cform button,.btn{min-height:48px;padding:0 26px;font:inherit;font-weight:700;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.tel{display:block;font-size:clamp(24px,6.6vw,46px);font-weight:800;line-height:1.1;text-decoration:none;color:inherit;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+:root{--paper:#f4eee1;--ink:#1d1b17;--mut:#5d584d;--rule:#1d1b17;--accent:#8c2f1f;--focus:#8c2f1f;--fab-bg:#1d1b17;--fab-fg:#f4eee1;--fab-font:'Work Sans',sans-serif}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 'Work Sans',system-ui,sans-serif}
+.strip{background:var(--ink);color:#e9e2d2;text-align:center;font-size:13px;line-height:1.35;padding:7px 14px}
+h1,h2,h3,.serif{font-family:'Newsreader',Georgia,serif}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.mast{border-bottom:3px double var(--rule);padding:16px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mast .t{font:500 14px 'Work Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.mast .n{font:600 clamp(1.4rem,3.6vw,2.3rem)/1 'Newsreader',serif;font-style:italic;min-width:0}
+.mast a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)}
+.lead{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,56px);padding:clamp(28px,5vw,60px) 0;border-bottom:1px solid var(--rule)}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+h1{font-weight:500;font-size:clamp(2.7rem,7vw,6rem);line-height:.98;letter-spacing:-.02em;margin:0 0 22px}
+h1 em{color:var(--accent)}
+.deck{font:italic 400 clamp(1.2rem,2.4vw,1.6rem)/1.4 'Newsreader',serif;color:var(--mut);max-width:28em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{background:var(--ink);color:var(--paper)}.btn.alt{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+figure{margin:0}
+.plate{border:1px solid var(--rule);padding:10px;background:#ebe4d3}
+#scene{aspect-ratio:5/4;min-height:280px;background:radial-gradient(90% 80% at 50% 30%,#fbf8f0,#e2d9c5)}
+figcaption{font:italic 15px/1.4 'Newsreader',serif;color:var(--mut);padding:10px 2px 0}
+figcaption b{font-style:normal;font-family:'Work Sans',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-right:8px}
+.body{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,4vw,56px);padding:clamp(32px,5vw,64px) 0;border-bottom:1px solid var(--rule)}
+.body h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:500;line-height:1.05;margin:0}
+.cols{columns:2 260px;column-gap:44px;column-rule:1px solid #1d1b1733}
+.cols p{margin:0 0 1em;break-inside:avoid-column}
+.cols p:first-child::first-letter{font:500 4.4em/.8 'Newsreader',serif;float:left;padding:.06em .1em 0 0;color:var(--accent)}
+.cols h3{font:600 12px 'Work Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:1.2em 0 .5em;break-after:avoid}
+.cols ul{margin:0 0 1em;padding:0;list-style:none}.cols li{padding:6px 0;border-bottom:1px dotted #1d1b1766;break-inside:avoid}
+.quote{font:italic 500 clamp(1.7rem,4vw,3rem)/1.15 'Newsreader',serif;text-align:center;padding:clamp(34px,6vw,70px) 0;border-bottom:1px solid var(--rule)}
+.quote span{color:var(--accent)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);padding:clamp(34px,6vw,70px) 0}
+.contact h2{font-weight:500;font-size:clamp(2rem,4vw,3.2rem);margin:0 0 18px}
+.tel{font-family:'Newsreader',serif;font-weight:600;margin:0 0 14px}
+.ci{display:grid;gap:6px;color:var(--mut)}.ci a{color:var(--ink);overflow-wrap:anywhere}.ci .map{color:var(--accent);font-weight:600}
+.cform{--field:#fbf8f0;--fieldline:#1d1b17;--fieldr:0}
+.cform .send,.bigcall{background:var(--accent);color:#fff}
+footer{border-top:3px double var(--rule);padding:18px 0 96px;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.lead,.body,.contact{grid-template-columns:1fr}}
+.lead>*,.body>*,.contact>*{min-width:0}#scene{width:100%}@media(max-width:900px){#scene{aspect-ratio:auto;height:min(78vw,420px);min-height:0}}h1{overflow-wrap:break-word}@media(max-width:420px){h1{font-size:2.4rem}}
+</style></head><body>
+<div class="strip">Ukázka nového webu: Vít Mikula – zámečnictví – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<div class="mast"><span class="t">Zámečnická výroba</span><span class="n">Vít Mikula – zámečnictví</span><a href="tel:+420572501409">+420 572 501 409</a></div>
+<main>
+<div class="lead">
+ <div>
+  <p class="kick">Nerezové doplňky staveb</p>
+  <h1>Nerez, který <em>chrání</em> a slouží</h1>
+  <p class="deck">Zaměřuji se na zámečnickou výrobu: madla, rohové lišty, okopové plechy i výrobky pro gastronomii.</p>
+  <div class="cta"><a class="btn" href="#kontakt">Napsat poptávku</a><a class="btn alt" href="tel:+420572501409">Zavolat</a></div>
+ </div>
+ <figure><div class="plate"><div id="scene" role="img" aria-label="Trojrozměrný model rohu stěny s nerezovým madlem, ochrannou rohovou lištou, okopovým plechem a nerezovým pracovním stolem">
+  <svg class="fb" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="60" y="80" width="260" height="240" fill="#e9e3d6"/><path d="M80 200h220" stroke="#aeb4b9" stroke-width="12" stroke-linecap="round"/><rect x="60" y="290" width="260" height="22" fill="#cfd4d8"/></svg></div></div>
+  <figcaption><b>Obr. 1</b>Madlo, rohová lišta, okopový plech a nerezový stůl.</figcaption></figure>
+</div>
+
+<div class="body">
+ <h2>Co vyrábím a zajišťuji</h2>
+ <div class="cols">
+  <p>Zaměřuji se na zámečnickou výrobu. Nabízím nerezové doplňky staveb, opravy strojních zařízení, konstrukce a výrobu zařízení na zakázku.</p>
+  <h3>Ochranné a stavební prvky</h3>
+  <ul><li>Přepážky</li><li>Ochranné rohové lišty</li><li>Podlahové okopové plechy</li><li>Madla a ochranné prvky</li><li>Obložení dveřních vstupů či stěn</li></ul>
+  <h3>Zakázková výroba</h3>
+  <ul><li>Nerezové výrobky pro gastronomii</li><li>Konstrukce</li><li>Zařízení na zakázku</li><li>Opravy strojních zařízení</li></ul>
+ </div>
+</div>
+<div class="quote">Nerez na zakázku, <span>podle vašeho prostoru</span>.</div>
+<div class="contact" id="kontakt">
+ <div><h2>Kontakt</h2><a class="tel serif" href="tel:+420572501409">+420 572 501 409</a><div class="ci"><a class="mail" href="mailto:vit.mikula@seznam.cz">vit.mikula@seznam.cz</a><span>Boršice 331, 687 09</span><a class="map" href="https://mapy.cz/zakladni?q=Bor%C5%A1ice%20331%2C%20687%2009" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div></div>
+ <div><form class="cform" data-mail="vit.mikula@seznam.cz"><label>Jméno<input name="jmeno" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>Zpráva<textarea name="zprava" required></textarea></label><button type="submit" class="btn send">Odeslat poptávku</button></form></div>
+</div>
+</main>
+<footer>Vít Mikula – zámečnictví · Boršice 331, 687 09</footer>
+</div>
+<a class="callfab" href="tel:+420572501409">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouse={x:0,y:0};
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1;},{passive:true});
+const X={THREE,
+ M:(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.5,metalness:0},o)),
+ mesh(g,m,p=[0,0,0],r=[0,0,0]){const s=new THREE.Mesh(g,m);s.position.set(...p);s.rotation.set(...r);s.castShadow=true;s.receiveShadow=true;return s;},
+ rbox(w,h,d,r,m,p,rot){return X.mesh(new RoundedBoxGeometry(w,h,d,4,Math.min(r,w/2-.001,h/2-.001,d/2-.001)),m,p,rot);},
+ between(a,b,r,m,seg=18){a=new THREE.Vector3(...a);b=new THREE.Vector3(...b);const d=b.clone().sub(a),l=d.length();const s=X.mesh(new THREE.CylinderGeometry(r,r,l,seg),m);s.position.copy(a).addScaledVector(d,.5);s.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return s;},
+ shadow(y,size=16,op=.28){const s=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShadowMaterial({opacity:op}));s.rotation.x=-Math.PI/2;s.position.y=y;s.receiveShadow=true;return s;}
+};
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(!renderer){host.classList.add('fallback');}
+else{try{
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const camera=new THREE.PerspectiveCamera(35,1,.1,100);
+ const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ const sc=key.shadow.camera;sc.left=sc.bottom=-8;sc.right=sc.top=8;sc.near=1;sc.far=30;key.shadow.bias=-.0005;key.shadow.normalBias=.02;scene.add(key);
+ const api=SCENE(scene,camera,key,X)||{};
+ const size=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;if(api.fit)api.fit(camera.aspect);camera.updateProjectionMatrix();};
+ size();
+ let sx=0,sy=0;const clock=new THREE.Clock();
+ const frame=()=>{const t=reduce?0:clock.getElapsedTime();sx+=(mouse.x-sx)*.05;sy+=(mouse.y-sy)*.05;if(api.update)api.update(t,sx,sy);renderer.render(scene,camera);};
+ new ResizeObserver(()=>{size();if(reduce)frame();}).observe(host);
+ if(reduce){frame();}
+ else{let on=true;renderer.setAnimationLoop(()=>{if(on)frame();});new IntersectionObserver(es=>{on=es[0].isIntersecting;}).observe(host);}
+ host.classList.add('ready');
+}catch(err){console.error(err);host.classList.add('fallback');}}
+
+function SCENE(scene,camera,key,X){
+ const {THREE,M,rbox,mesh,shadow}=X;
+ key.position.set(5,9,7);key.color.set(0xfff6e8);
+ const g=new THREE.Group();scene.add(g);
+ const st=M(0xe3e8ec,{metalness:.9,roughness:.3,envMapIntensity:1.7}),stD=M(0xc4cbd1,{metalness:.9,roughness:.36,envMapIntensity:1.5}),plaster=M(0xd9cfba,{roughness:.92}),floor=M(0xbdb19a,{roughness:.7});
+ g.add(rbox(9.5,.2,9.5,.02,floor,[-.6,-.1,-.6]));
+ g.add(rbox(3.4,3.2,3.4,.015,plaster,[-1.7,1.6,-1.7]));
+ const L=new THREE.Shape();[[0,0],[-.4,0],[-.4,-.03],[.03,-.03],[.03,.4],[0,.4]].forEach((p,i)=>i?L.lineTo(p[0],p[1]):L.moveTo(p[0],p[1]));L.closePath();
+ g.add(mesh(new THREE.ExtrudeGeometry(L,{depth:2.3,bevelEnabled:true,bevelSize:.006,bevelThickness:.006,bevelSegments:2}),st,[0,.3,0],[-Math.PI/2,0,0]));
+ g.add(rbox(2.9,.3,.03,.01,st,[-1.85,.25,.015]));g.add(rbox(.03,.3,2.9,.01,st,[.015,.25,-1.85]));
+ const y=1.05;g.add(X.between([-3.1,y,.17],[-.8,y,.17],.055,st,24));
+ [-3.1,-.8].forEach(x=>g.add(mesh(new THREE.SphereGeometry(.055,18,12),st,[x,y,.17])));
+ [-2.8,-1.95,-1.1].forEach(x=>{g.add(X.between([x,y,.01],[x,y,.16],.03,stD,12));g.add(mesh(new THREE.CylinderGeometry(.09,.09,.03,24),st,[x,y,.015],[Math.PI/2,0,0]));});
+ const tb=new THREE.Group();tb.position.set(1.7,0,2.0);g.add(tb);
+ tb.add(rbox(2.0,.07,1.0,.025,st,[0,1.0,0]));tb.add(rbox(1.8,.04,.8,.015,stD,[0,.4,0]));
+ [[-.9,-.4],[.9,-.4],[-.9,.4],[.9,.4]].forEach(([x,z])=>tb.add(mesh(new THREE.CylinderGeometry(.04,.04,1.0,18),st,[x,.5,z])));
+ tb.add(rbox(2.0,.16,.04,.015,st,[0,.93,.48]));
+ tb.add(mesh(new THREE.CylinderGeometry(.18,.16,.28,28),M(0xeef1f3,{metalness:.9,roughness:.25,envMapIntensity:1.7}),[-.4,1.18,.05]));
+ g.add(shadow(.001,16,.22));
+ let D=12;
+ return{fit(a){D=Math.max(9.6,9/a);},
+ update(t,mx,my){g.rotation.y=-.1+Math.sin(t*.3)*.2+mx*.18;camera.position.set(D*.52,D*.36-my*.6,D*.78);camera.lookAt(-.5,1.2,.4);}};
+}
+document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('telefon')+'\n\n'+d.get('zprava');location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);}));
+</script>
+</body></html>

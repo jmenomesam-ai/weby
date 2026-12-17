@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bistro Adam – domácí dorty, zákusky a zmrzlina, Bystřice pod Hostýnem</title>
+<meta name="description" content="Bistro Adam v Bystřici pod Hostýnem: domácí zákusky, dorty na objednávku, zmrzlina, káva ILLY a ranní menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--bg:#fff6f1;--ink:#3b2433;--pink:#ff8fab;--mint:#bfe9d6;--lilac:#d9c8ff;--peach:#ffd3b0;--focus:#7a3cff;--strip-bg:#3b2433;--strip-fg:#ffe9f0;--fab-bg:#ff6f91;--fab-fg:#fff}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;
+background-image:radial-gradient(900px 500px at 90% -5%,#ffd9e6 0,transparent 60%),radial-gradient(700px 500px at -10% 40%,#dff5ea 0,transparent 60%)}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;letter-spacing:-.01em}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,4vw,56px)}
+.logo{font-family:'Young Serif';font-size:24px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:34px;height:34px;border-radius:50% 50% 50% 12px;background:linear-gradient(135deg,#ff8fab,#ffd3b0);display:block}
+.tel{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:#fff;box-shadow:0 6px 20px -8px rgba(122,60,255,.4);text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(10px,3vw,40px) clamp(16px,4vw,56px) clamp(40px,6vw,80px);max-width:1380px;margin:0 auto}
+.pill{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--mint);font-weight:700;font-size:14px;margin-bottom:20px}
+.hero h1{font-size:clamp(40px,6vw,86px);line-height:1}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff6f91,#ff9a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:22px 0 28px;max-width:520px;font-size:20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border-radius:99px;background:linear-gradient(135deg,#ff6f91,#ff9a62);color:#fff;border:0;box-shadow:0 12px 26px -10px #ff6f91}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.blob{position:relative;aspect-ratio:1/1.05;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;background:linear-gradient(160deg,#ffe3ec,#e6dcff 55%,#c9f0de);box-shadow:0 40px 80px -40px rgba(122,60,255,.45)}
+.blob .stage{position:absolute;inset:0;border-radius:inherit;background:none}
+.cap3{position:absolute;bottom:6%;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7b6575;z-index:3}
+section{padding:clamp(40px,6vw,90px) clamp(16px,4vw,56px)}
+.wrap{max-width:1380px;margin:0 auto}
+h2{font-size:clamp(32px,4.6vw,60px);line-height:1.05;margin-bottom:34px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{border-radius:34px;padding:30px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.card h3{font-size:26px;margin-bottom:6px}.card p{font-size:17px}
+.c1{grid-column:span 3;background:linear-gradient(145deg,#ffd0de,#ffe6d3);min-height:260px}
+.c2{grid-column:span 3;background:linear-gradient(145deg,#d6f2e4,#e5ecff)}
+.c3{grid-column:span 2;background:#e9ddff}.c4{grid-column:span 2;background:#ffe5c4}.c5{grid-column:span 2;background:#fff;box-shadow:inset 0 0 0 2px #f1d9e0}
+.c6{grid-column:span 6;background:var(--ink);color:#fff;min-height:150px;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.c6 h3{margin:0;font-size:clamp(26px,3.6vw,44px)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.photos figure{border-radius:34px;overflow:hidden;position:relative;aspect-ratio:4/3;box-shadow:0 20px 40px -24px rgba(59,36,51,.5)}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700}
+.contact{background:linear-gradient(160deg,#ffe3ec,#e6dcff);border-radius:48px;margin:0 clamp(8px,2vw,28px) 24px}
+.cg{display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
+.bigtel{display:block;font-family:'Young Serif';font-size:clamp(34px,6vw,76px);line-height:1;text-decoration:none;margin:10px 0 24px;white-space:nowrap}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:24px}.facts b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;background:#fff;border-radius:34px;padding:28px;align-content:start}
+.form h3{font-size:26px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,textarea{padding:12px 16px;border:2px solid #efd9e2;border-radius:18px;background:#fff8fb;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:#7a3cff}
+footer{padding:20px clamp(16px,4vw,56px) 30px;font-size:14px;text-align:center;opacity:.8}
+@media(max-width:900px){.hero,.cg{grid-template-columns:1fr}.blob{max-width:520px;margin:0 auto;width:100%}.bento{grid-template-columns:1fr 1fr}.c1,.c2,.c6{grid-column:span 2}.c3,.c4,.c5{grid-column:span 1}.c5{grid-column:span 2}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.c1,.c2,.c3,.c4,.c5,.c6{grid-column:span 1}.photos{grid-template-columns:1fr}.logo{font-size:18px;white-space:nowrap}.logo i{width:26px;height:26px}.tel{padding:0 14px;font-size:15px}.bigtel{font-size:9vw}.contact{border-radius:32px}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Bistro Adam – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#top" aria-label="Bistro Adam"><i></i>Bistro Adam</a><a class="tel" href="tel:+420778099050">+420 778 099 050</a></header>
+<main id="top">
+<div class="hero">
+ <div>
+  <span class="pill">Bystřice pod Hostýnem</span>
+  <h1>Domácí dorty, zákusky <em>a zmrzlina.</em></h1>
+  <p class="lead">Káva ILLY, chlebíčky, koláče a ranní menu. K tomu francouzské palačinky, poháry a koktejly. Dorty vyrábíme na objednávku.</p>
+  <div class="btns"><a class="btn" href="tel:+420778099050">Zavolat</a><a class="btn o" href="#kontakt">Objednat dort</a></div>
+ </div>
+ <div class="blob"><div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 300 300"><ellipse cx="150" cy="250" rx="100" ry="14" fill="#e6dcff"/><rect x="60" y="170" width="180" height="70" rx="14" fill="#ff9db8"/><rect x="85" y="115" width="130" height="62" rx="14" fill="#fff3ea"/><rect x="110" y="70" width="80" height="50" rx="12" fill="#a6e3c9"/><circle cx="150" cy="58" r="14" fill="#d9264a"/></svg></div><canvas id="c" aria-hidden="true"></canvas></div><div class="cap3">3D dort · pohněte myší</div></div>
+</div>
+<section id="nabidka"><div class="wrap">
+ <h2>Co u nás ochutnáte</h2>
+ <div class="bento">
+  <div class="card c1"><h3>Zákusky, dorty a zmrzlina</h3><p>Domácí výroba. Dorty podle vašich objednávek.</p></div>
+  <div class="card c2"><h3>Káva ILLY</h3><p>K ní koláče, zákusky nebo ranní menu.</p></div>
+  <div class="card c3"><h3>Slané</h3><p>Chlebíčky, jednohubky a obložené mísy.</p></div>
+  <div class="card c4"><h3>Palačinky</h3><p>Francouzské palačinky a další sladké dobroty.</p></div>
+  <div class="card c5"><h3>Pití</h3><p>Koktejly, mátové, pečené i zázvorové čaje, fresh, ledové a horké čokolády.</p></div>
+  <div class="card c6"><h3>Dort na přání? Stačí zavolat.</h3><a class="btn" style="background:#fff;color:#3b2433;box-shadow:none" href="tel:+420778099050">+420 778 099 050</a></div>
+ </div>
+</div></section>
+<section><div class="wrap"><h2>Kde nás najdete</h2>
+ <div class="photos"><figure><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/K5IFHy.jpeg?fl=res,1200,,3" alt="Vstup do Bistra Adam s růžovými nápisy ve výloze" loading="lazy"><figcaption>Bistro Adam</figcaption></figure>
+ <figure><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54BXtk4WKxrOo/45ef.jpeg?fl=res,1200,,3" alt="Budova, ve které sídlí Bistro Adam" loading="lazy"><figcaption>Obchodní 1572</figcaption></figure></div>
+</div></section>
+<section class="contact" id="kontakt"><div class="wrap cg">
+ <div><h2 style="margin-bottom:6px">Ozvěte se nám</h2><a class="bigtel" href="tel:+420778099050">+420 778 099 050</a><ul class="facts"><li><b>E-mail</b><a href="mailto:cylindr.prerov@email.cz">cylindr.prerov@email.cz</a></li><li><b>Adresa</b>Obchodní 1572, 768 61 Bystřice pod Hostýnem</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Obchodn%C3%AD%201572%2C%20768%2061%20Byst%C5%99ice%20pod%20Host%C3%BDnem">Otevřít na Mapy.cz</a></div>
+ <form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form>
+</div></section>
+</main>
+<footer>Bistro Adam · Obchodní 1572, 768 61 Bystřice pod Hostýnem · <a href="tel:+420778099050">+420 778 099 050</a></footer>
+<a class="fab" href="tel:+420778099050" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:cylindr.prerov@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+
+CFG.cam=[0,5.2,10.5];CFG.camN=[0,5.5,12.5];CFG.look=[0,1.5,0];CFG.fov=32;CFG.fovN=36;CFG.rot=-.3;CFG.sway=.4;
+sun.position.set(-4,8,6);
+const cream=M(0xfff3ea,{roughness:.55}),pink=M(0xff9db8,{roughness:.5}),choc=M(0x5b3324,{roughness:.4,clearcoat:.8}),sponge=M(0xf2c27c,{roughness:.8,clearcoat:0}),mint=M(0xa6e3c9,{roughness:.5}),red=M(0xd9264a,{roughness:.2,clearcoat:1}),gold=M(0xe7c27a,{metalness:.8,roughness:.3});
+// stand
+const stand=lathe([[0,0],[1.6,0],[1.7,.06],[1.6,.12],[.5,.18],[.22,.5],[.22,1.0],[1.9,1.16],[2.2,1.2],[2.2,1.28],[0,1.28]],M(0xffffff,{roughness:.2,clearcoat:1}));world.add(stand);
+const cake=new THREE.Group();cake.position.y=1.28;world.add(cake);
+const tiers=[[1.45,.8,pink],[1.05,.7,cream],[.7,.6,mint]];let y=0;const tg=[];
+tiers.forEach(([r,h,m],i)=>{const t=lathe([[0,0],[r-.05,0],[r,.05],[r,h-.05],[r-.05,h],[0,h]],m);t.position.y=y;cake.add(t);
+ const sp=lathe([[r-.02,.02],[r+.02,.05],[r+.02,.12],[r-.02,.14]],sponge);sp.position.y=y+h*.45;cake.add(sp);
+ // drips
+ for(let k=0;k<14;k++){const a=k/14*Math.PI*2;const dl=.18+((k*37)%5)*.07;const dr=cyl(.07,.06,dl,choc,12);dr.position.set(Math.cos(a)*(r+.01),y+h-dl/2-.02,Math.sin(a)*(r+.01));cake.add(dr);const dd=ball(.075,choc,12);dd.position.set(Math.cos(a)*(r+.01),y+h-dl-.02,Math.sin(a)*(r+.01));cake.add(dd)}
+ // cream rosettes
+ for(let k=0;k<16;k++){const a=k/16*Math.PI*2;const b=ball(.1,cream,14);b.scale.y=.8;b.position.set(Math.cos(a)*(r-.12),y+h+.03,Math.sin(a)*(r-.12));cake.add(b)}
+ y+=h});
+const cherry=ball(.2,red);cherry.position.y=y+.15;cake.add(cherry);
+const stem=cyl(.012,.012,.4,M(0x2f7d4f),8);stem.position.set(.05,y+.45,0);stem.rotation.z=-.3;cake.add(stem);
+// macarons orbit
+const mac=[];const cols=[0xffb3c7,0xb9ecd8,0xd8c6ff,0xffd9a8,0xffe58f];
+for(let i=0;i<5;i++){const g=new THREE.Group();const m=M(cols[i],{roughness:.5});
+ const a=lathe([[0,0],[.3,0],[.34,.05],[.34,.1],[.3,.14],[0,.14]],m);const b=a.clone();b.position.y=.2;b.scale.y=-1;b.position.y=.34;b.rotation.x=Math.PI;
+ const f=cyl(.29,.29,.12,cream,28);f.position.y=.17;g.add(a,f,b);g.rotation.x=.3;g.userData.a=i/5*Math.PI*2;world.add(g);mac.push(g)}
+// plate shadow floor
+const floor=sh(new THREE.Mesh(new THREE.CircleGeometry(6,48),new THREE.ShadowMaterial({opacity:.12})));floor.rotation.x=-Math.PI/2;floor.position.y=-.01;world.add(floor);
+pose=function(t){cake.rotation.y=t*.35;mac.forEach((g,i)=>{const a=g.userData.a+t*.5;g.position.set(Math.cos(a)*3.2,.9+Math.sin(t*1.2+i)*.3+i*.12,Math.sin(a)*3.2);g.rotation.z=t*.8+i});cherry.position.y=y+.15+Math.sin(t*2)*.03;};
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<1?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<1,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>
