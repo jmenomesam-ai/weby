@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaroslav Jelínek | malířské a natěračské práce | Ratiboř</title>
+<meta name="description" content="Malířské a natěračské práce. Ratiboř.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#fbf8ff;--lilac:#d9ccff;--peach:#ffd9c7;--mint:#c4f2e0;--sky:#cfe6ff;--ink:#2b2542;--violet:#6a4fd6;--violet2:#4f38b0;--muted:#6a6486}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:1.06rem;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:10px}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:500;line-height:1.15;letter-spacing:-.02em}
+.strip{background:var(--ink);color:#e8e2ff;text-align:center;font-size:.82rem;padding:.5rem 1rem;line-height:1.4}
+.bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7}
+.hero-w{position:relative;isolation:isolate}
+.nav{max-width:1240px;margin:0 auto;padding:1rem clamp(1rem,4vw,2rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.pill{display:flex;align-items:center;gap:.7rem;background:#fff;border-radius:999px;padding:.35rem .5rem .35rem 1.1rem;box-shadow:0 14px 30px -18px rgba(80,60,160,.5);width:100%;max-width:560px;justify-content:space-between}
+.logo{font-family:Unbounded,sans-serif;font-weight:500;text-decoration:none;font-size:1.02rem}
+.nav-tel{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.nav-tel:hover{background:var(--violet2)}
+.hero{max-width:1240px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2rem) 4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1rem,4vw,3rem);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:700;font-size:.9rem;box-shadow:0 10px 24px -16px rgba(80,60,160,.6)}
+.badge b{color:#13946a}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.9rem);margin:1.2rem 0 1rem}
+.hero h1 span{background:linear-gradient(90deg,#7b5cf0,#f08aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:30rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 1.8rem;border-radius:999px;font-weight:700;font-size:1.02rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--violet);color:#fff;box-shadow:0 16px 30px -16px var(--violet)}.btn-p:hover{background:var(--violet2)}
+.btn-o{background:#fff;color:var(--violet2)}.btn-o:hover{background:var(--lilac)}
+.blob{position:relative;aspect-ratio:1/1;max-height:600px;width:100%;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;background:linear-gradient(145deg,#e8defe 0%,#ffe4d6 55%,#d3f6e8 100%);box-shadow:inset 0 0 80px rgba(255,255,255,.8),0 40px 80px -40px rgba(100,70,200,.5);overflow:hidden}
+#scene,#scene canvas,.fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:grid;place-items:center}.fb svg{width:55%}.gl .fb{display:none}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.sec-h{max-width:34rem;margin-bottom:2.5rem}
+.sec-h h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.sec-h p{color:var(--muted);margin-top:.6rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start}
+.cardx{border-radius:36px;padding:clamp(1.6rem,3vw,2.4rem);min-height:230px}
+.cardx:nth-child(1){background:linear-gradient(150deg,var(--lilac),#efe9ff)}
+.cardx:nth-child(2){background:linear-gradient(150deg,var(--peach),#fff0e8);margin-top:3rem}
+.cardx .ic{width:62px;height:62px;border-radius:22px;background:#fff;display:grid;place-items:center;margin-bottom:1.2rem;box-shadow:0 10px 20px -12px rgba(80,60,160,.6)}
+.cardx .ic svg{width:32px;height:32px}
+.cardx h3{font-size:1.5rem;margin-bottom:.5rem}
+.cardx p{color:#4d4766}
+.say{background:linear-gradient(120deg,var(--sky),var(--mint));border-radius:48px;padding:clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:center;margin-top:3rem}
+.say .big{font-family:Unbounded,sans-serif;font-size:clamp(3rem,8vw,5.5rem);line-height:1;color:#0f7e5b;font-weight:500}
+.say p{font-size:1.2rem;color:#2c4a44}
+.contact{padding-top:1rem}
+.panel{background:linear-gradient(135deg,#6a4fd6,#9b6cf0 60%,#e98fb0);color:#fff;border-radius:48px;padding:clamp(1.6rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3.5rem);align-items:start;box-shadow:0 40px 80px -40px rgba(90,60,200,.7)}
+.panel h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin-bottom:1rem}
+.tel-big{display:inline-block;font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(1.7rem,6.4vw,2.9rem);line-height:1.2;color:#fff;text-decoration:none;white-space:nowrap;margin:.2rem 0 1rem}
+.tel-big:hover{text-decoration:underline;text-underline-offset:6px}
+.cl{list-style:none;display:grid;gap:.45rem}.cl a{text-underline-offset:4px;overflow-wrap:anywhere}
+form{background:#fff;color:var(--ink);border-radius:32px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:700;font-size:.92rem}
+input,textarea{font:inherit;padding:.75rem 1rem;border:2px solid #e1d9fa;border-radius:16px;background:#faf8ff;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:var(--violet);color:#fff;width:100%}form .btn:hover{background:var(--violet2)}
+form small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2.5rem 1rem 6rem}
+.fab{display:none}
+@media(max-width:900px){
+ .hero,.panel{grid-template-columns:minmax(0,1fr)}
+ .blob{max-width:520px;margin:0 auto}
+ .cards{grid-template-columns:minmax(0,1fr)}.cardx:nth-child(2){margin-top:0}
+ .fab{display:flex;position:fixed;right:1rem;bottom:1rem;z-index:50;min-height:56px;padding:0 1.6rem;align-items:center;background:var(--violet);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;box-shadow:0 12px 28px rgba(60,40,140,.45)}
+}
+@media(max-width:560px){.btn{width:100%}.nav-tel{padding:0 .9rem;font-size:.94rem}.logo{font-size:.9rem}.say{grid-template-columns:minmax(0,1fr)}.panel,.say{border-radius:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jaroslav Jelínek – návrh k nezávaznému posouzení</div>
+<div class="hero-w">
+ <div class="bg" aria-hidden="true"><i style="width:420px;height:420px;background:#e0d4ff;left:-120px;top:40px"></i><i style="width:380px;height:380px;background:#ffd9c7;right:-100px;top:200px"></i><i style="width:340px;height:340px;background:#c4f2e0;left:35%;bottom:-120px"></i></div>
+ <header class="nav"><div class="pill"><a class="logo" href="#">Jaroslav Jelínek</a><a class="nav-tel" href="tel:+420602774969" aria-label="Zavolat 602 774 969">602 774 969</a></div></header>
+ <div class="hero">
+  <div>
+   <span class="badge"><b>100 %</b> spokojenosti · 3 hodnocení na Firmy.cz</span>
+   <h1>Barva, která <span>zlepší den</span></h1>
+   <p>Provádím malířské a natěračské práce. Ratiboř.</p>
+   <div class="btns"><a class="btn btn-p" href="tel:+420602774969">Zavolat 602 774 969</a><a class="btn btn-o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="blob">
+   <div id="scene" role="img" aria-label="Trojrozměrná plechovka, z níž stéká pastelová barva do lesklé kaluže"></div>
+   <div class="fb" aria-hidden="true"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="160" rx="80" ry="18" fill="#c9b8ff"/><rect x="45" y="50" width="70" height="80" rx="16" fill="#fff" transform="rotate(-25 80 90)"/><path d="M118 62q28 30 10 90" fill="none" stroke="#ff9fbd" stroke-width="14" stroke-linecap="round"/></svg></div>
+  </div>
+ </div>
+</div>
+
+<main>
+<section id="sluzby">
+ <div class="wrap">
+  <div class="sec-h"><h2>S čím vám pomohu</h2><p>Dva obory, jedna ruka: čistě, pečlivě a bez zbytečných řečí.</p></div>
+  <div class="cards">
+   <article class="cardx"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#6a4fd6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="20" height="9" rx="3"/><path d="M24 9h3v8H15v5"/><rect x="13" y="22" width="4" height="7" rx="1.5"/></svg></div><h3>Malířské práce</h3><p>Vymalování a další malířské práce v interiéru.</p></article>
+   <article class="cardx"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#e1659a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26l13-13 6 6-13 13H6z"/><path d="M18 8l6 6M22 4l6 6"/></svg></div><h3>Natěračské práce</h3><p>Nátěry, které povrchům dají nový vzhled i ochranu.</p></article>
+  </div>
+  <div class="say"><div class="big">100 %</div><p>spokojenosti na základě 3 hodnocení na Firmy.cz.</p></div>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div class="panel">
+   <div>
+    <h2>Ozvěte se</h2>
+    <a class="tel-big" href="tel:+420602774969">602 774 969</a>
+    <ul class="cl">
+     <li><a href="mailto:jelinek.jarek@email.cz">jelinek.jarek@email.cz</a></li>
+     <li>Ratiboř 325, 756 21</li>
+     <li><a href="https://mapy.cz/zakladni?q=Ratibo%C5%99%20325%2C%20756%2021" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></li>
+    </ul>
+   </div>
+   <form id="f">
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co potřebujete<textarea name="zprava"></textarea></label>
+    <button class="btn" type="submit">Připravit e-mail</button>
+    <small>Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</small>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© Jaroslav Jelínek · Ratiboř 325, 756 21 · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420602774969" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+ var body='Dobrý den,\n\n'+(d.get('zprava')||'')+'\n\nJméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'');
+ location.href='mailto:jelinek.jarek@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
+ host.appendChild(r.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,80);cam.position.set(0,1.2,20);
+ const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-5,9,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;
+ Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});scene.add(key);
+ const root=new THREE.Group();scene.add(root);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(8,48),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.3;floor.receiveShadow=true;root.add(floor);
+ // gradient barvy
+ const cv=document.createElement('canvas');cv.width=512;cv.height=8;const g=cv.getContext('2d');
+ const gr=g.createLinearGradient(0,0,512,0);['#b9a4ff','#ffb4cb','#ffd2a8','#a8ecd0','#9cc9ff','#b9a4ff'].forEach((c,i,a)=>gr.addColorStop(i/(a.length-1),c));g.fillStyle=gr;g.fillRect(0,0,512,8);
+ const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;
+ const paintMat=new THREE.MeshPhysicalMaterial({map:tex,roughness:.12,clearcoat:1,clearcoatRoughness:.05});
+ // plechovka
+ const can=new THREE.Group();can.position.set(-2.6,3.4,0);can.rotation.z=-.95;root.add(can);
+ const prof=[[0,0],[1.3,0],[1.38,.08],[1.38,2.5],[1.5,2.58],[1.5,2.78],[1.3,2.78],[1.3,2.6]].map(p=>new THREE.Vector2(...p));
+ const cb=new THREE.Mesh(new THREE.LatheGeometry(prof,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,metalness:.2,clearcoat:.8,side:THREE.DoubleSide}));cb.castShadow=true;can.add(cb);
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(1.39,1.39,1.2,64,1,true),new THREE.MeshStandardMaterial({color:0x8d72f0,roughness:.5,side:THREE.DoubleSide}));band.position.y=1.3;can.add(band);
+ const pool=new THREE.Mesh(new THREE.CircleGeometry(1.28,40),paintMat);pool.rotation.x=-Math.PI/2;pool.position.y=2.55;can.add(pool);
+ // proud
+ const V=(x,y)=>new THREE.Vector3(x,y,0);
+ const curve=new THREE.CatmullRomCurve3([V(.4,3.3),V(1.2,3.1),V(1.75,2.2),V(1.9,.8),V(1.9,-1.2),V(1.9,-2.8)]);
+ const stream=new THREE.Mesh(new THREE.TubeGeometry(curve,80,.2,20),paintMat);stream.castShadow=true;root.add(stream);
+ // kaluž
+ const puddle=new THREE.Mesh(new THREE.SphereGeometry(1,64,24),paintMat);puddle.scale.set(3.4,.28,2.6);puddle.position.set(1.9,-3.1,0);puddle.castShadow=false;root.add(puddle);
+ // kapky
+ const drops=[];for(let i=0;i<7;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.2+i%3*.06,24,16),paintMat);root.add(d);drops.push({m:d,ph:i/7,sx:(i%2?-1:1)*(.5+i*.25)})}
+ function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();root.scale.setScalar(w<420?.74:.9);root.position.set(w<420?-.2:-.2,-.3,0)}
+ size();new ResizeObserver(size).observe(host);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const t0=performance.now();
+ function frame(now){
+  const t=reduce?1:(now-t0)/1000;
+  tex.offset.x=-t*.12;
+  can.rotation.z=-.95-Math.sin(t*.6)*.06;
+  puddle.scale.set(3.4+Math.sin(t*1.2)*.1,.28,2.6+Math.cos(t*1.1)*.08);
+  drops.forEach(o=>{const u=(o.ph+t*.25)%1;o.m.position.set(1.9+o.sx*(u<.5?u*1.2:(1-u)*1.2)*.8,3-6*u*u*.9+Math.sin(u*Math.PI)*1.2,0);o.m.position.y=Math.max(-3,3.2-6.2*u);o.m.position.x=1.9+Math.sin(o.ph*20)*(.6+u*1.5);o.m.scale.setScalar(1-u*.5)});
+  root.rotation.y=-.25+mx*.4;root.rotation.x=my*.08;
+  cam.lookAt(0,0,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ document.documentElement.classList.add('gl');
+}catch(err){console.warn('WebGL nedostupné',err)}
+</script>
+</body>
+</html>

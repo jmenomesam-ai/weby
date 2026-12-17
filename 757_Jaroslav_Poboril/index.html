@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaroslav Pobořil – odtahová služba, Valašské Meziříčí</title>
+<meta name="description" content="Jaroslav Pobořil – provoz odtahové služby ve Valašském Meziříčí. Zavolejte na +420 608 447 444.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --paper:#f3f1ec; --ink:#121212; --mute:#6b6a66; --red:#e1301c; --red-d:#b92212; --line:#d9d6ce;
+  --gut:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.red :focus-visible,.hero-art :focus-visible{outline-color:#fff}
+.bar{background:var(--ink);color:#f3f1ec;font-size:13px;text-align:center;padding:8px var(--gut);letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--gut);position:relative;z-index:5}
+.mark{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.mark i{display:block;width:14px;height:14px;background:var(--red);border-radius:50%}
+nav.m{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav.m a{text-decoration:none;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+nav.m a:hover{color:var(--red)}
+.tel-pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:0 20px;min-height:46px;border-radius:99px;font-size:15px;white-space:nowrap}
+.tel-pill:hover{background:var(--red)}
+
+/* HERO – dělený */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(760px,calc(100vh - 110px));}
+.hero-txt{padding:clamp(28px,6vw,88px) var(--gut) 48px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(2.6rem,6.2vw,5.6rem);line-height:.96;letter-spacing:-.045em;font-weight:800;margin-top:18px}
+h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--red)}
+.lede{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:30em;margin-top:26px;color:#333}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--ink);transition:.2s}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.facts{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:16px;font-size:14px}
+.facts b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.hero-art{position:relative;background:var(--red);overflow:hidden;min-height:440px}
+.hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 30% 35%,rgba(255,255,255,.22),transparent 70%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.nogl canvas{display:none}
+.fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fallback{display:flex}
+.fallback svg{width:86%;height:auto}
+.hero-art .tag{position:absolute;left:20px;bottom:18px;color:#fff;font-size:13px;font-weight:600;letter-spacing:.04em;z-index:2;opacity:.9}
+.hero-art .idx{position:absolute;right:20px;top:16px;color:#fff;font-family:'Instrument Serif',serif;font-style:italic;font-size:28px;z-index:2;opacity:.9}
+
+/* sekce */
+section.s{padding:clamp(56px,9vw,128px) var(--gut)}
+.sgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,64px)}
+.snum{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--red);line-height:1}
+.snum small{display:block;font-family:'Schibsted Grotesk',sans-serif;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-top:10px}
+h2{font-size:clamp(2rem,4.6vw,4rem);letter-spacing:-.035em;line-height:1.02;font-weight:800;max-width:15em}
+h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.body{margin-top:28px;max-width:36em;font-size:1.1rem;color:#2b2b2b}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:48px}
+.three div{border-top:3px solid var(--ink);padding-top:16px}
+.three h3{font-size:1.15rem;letter-spacing:-.01em}
+.three p{margin-top:8px;color:#444;font-size:1rem}
+
+.place{background:#e9e6df}
+.place-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+.ph{position:relative}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.ph .lab{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:10px 16px;letter-spacing:.04em}
+
+.red{background:var(--red);color:#fff}
+.red .snum{color:#fff}
+.red .snum small{color:rgba(255,255,255,.8)}
+.bigtel{display:block;font-weight:800;letter-spacing:-.045em;line-height:1;font-size:clamp(1.9rem,8.8vw,6.6rem);text-decoration:none;margin-top:32px;white-space:nowrap;min-height:44px}
+.bigtel:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);margin-top:48px}
+.cl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.8}
+.cv{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:600;margin:6px 0 24px;overflow-wrap:anywhere}
+.cv a{text-decoration-thickness:2px;text-underline-offset:4px}
+.maplink{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid #fff;border-radius:99px;font-weight:700;text-decoration:none}
+.maplink:hover{background:#fff;color:var(--red)}
+form{display:grid;gap:14px}
+label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:0;border-radius:4px;padding:14px 16px;min-height:48px;margin-top:6px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink)}
+form button{min-height:54px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:0 28px;justify-self:start}
+form button:hover{background:#000}
+footer{padding:28px var(--gut);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.float{display:none}
+@media (max-width:900px){
+  nav.m{display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-art{order:-1;min-height:min(78vw,420px)}
+  .hero-txt{padding-top:32px}
+  .sgrid,.place-in,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .three{grid-template-columns:minmax(0,1fr)}
+  .snum{margin-bottom:6px}
+  .tel-pill span{display:none}
+  .float{display:flex;position:fixed;right:16px;bottom:16px;z-index:20;min-height:56px;padding:0 24px;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:800;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  body{padding-bottom:80px}
+}
+@media (max-width:420px){
+  header.top{padding-left:14px;padding-right:14px}
+  .mark{font-size:16px}
+  .tel-pill{padding:0 14px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Jaroslav Pobořil – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <a class="mark" href="#"><i></i>Jaroslav Pobořil</a>
+  <nav class="m" aria-label="Hlavní nabídka"><a href="#sluzba">Služba</a><a href="#provozovna">Provozovna</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="tel-pill" href="tel:+420608447444" aria-label="Zavolat na +420 608 447 444">☎ <span>+420 608 447 444</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-txt">
+    <div>
+      <div class="eyebrow">Odtahová služba · Valašské Meziříčí</div>
+      <h1>Když auto nejede, <em>zavolejte.</em></h1>
+      <p class="lede">Jaroslav Pobořil provozuje odtahovou službu ve Valašském Meziříčí. Stačí jeden telefonát a domluvíte se přímo s ním.</p>
+      <div class="cta">
+        <a class="btn solid" href="tel:+420608447444">Zavolat 608 447 444</a>
+        <a class="btn ghost" href="#kontakt">Napsat zprávu</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Obor</b>Odtahová služba</div>
+      <div><b>Sídlo</b>Valašské Meziříčí</div>
+      <div><b>Ulice</b>Ve Stráni 273</div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div id="scene" role="img" aria-label="Trojrozměrný model odtahového vozu s plošinou, který nakládá osobní auto">
+      <div class="fallback"><svg viewBox="0 0 640 300" fill="none" aria-hidden="true">
+        <rect x="20" y="238" width="600" height="6" rx="3" fill="rgba(0,0,0,.25)"/>
+        <path d="M60 200V120q0-14 12-20l52-22q10-4 22-4h12v126z" fill="#f6f5f1"/>
+        <path d="M82 116l40-18h24v52H82z" fill="#1a2a33"/>
+        <path d="M180 190l330-22 70 6v26H180z" fill="#f6f5f1"/>
+        <path d="M200 166l300-20 40 4v14l-340 22z" fill="#2b2f36"/>
+        <circle cx="120" cy="218" r="34" fill="#151515"/><circle cx="120" cy="218" r="16" fill="#b9bcc0"/>
+        <circle cx="470" cy="218" r="34" fill="#151515"/><circle cx="470" cy="218" r="16" fill="#b9bcc0"/>
+        <circle cx="552" cy="218" r="34" fill="#151515"/><circle cx="552" cy="218" r="16" fill="#b9bcc0"/>
+      </svg></div>
+    </div>
+    <span class="idx">01</span>
+    <span class="tag">Plošina se sklápí, auto se nakládá</span>
+  </div>
+</section>
+
+<section class="s" id="sluzba">
+  <div class="sgrid">
+    <div class="snum">02<small>Služba</small></div>
+    <div>
+      <h2>Provoz odtahové služby, <em>bez zbytečných kliček.</em></h2>
+      <p class="body">Jaroslav Pobořil nabízí odtahovou službu pro Valašské Meziříčí a okolí. Co přesně potřebujete odvézt a kam, nejrychleji vyřešíte telefonem.</p>
+      <div class="three">
+        <div><h3>Zavoláte</h3><p>Popíšete, kde auto stojí a co se s ním stalo.</p></div>
+        <div><h3>Domluvíte se</h3><p>S majitelem službu probíráte přímo, bez prostředníků.</p></div>
+        <div><h3>Auto jede dál</h3><p>Odvoz na místo, které určíte vy.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s place" id="provozovna">
+  <div class="place-in">
+    <figure class="ph">
+      <img src="img/provozovna.jpg" alt="Provozovna Jaroslava Pobořila na adrese Ve Stráni 273 ve Valašském Meziříčí" width="1200" height="800" loading="lazy">
+      <figcaption class="lab">Ve Stráni 273</figcaption>
+    </figure>
+    <div>
+      <div class="snum">03<small>Provozovna</small></div>
+      <h2 style="margin-top:22px">Najdete nás <em>ve Stráni.</em></h2>
+      <p class="body">Provozovna sídlí ve Valašském Meziříčí, na adrese Ve Stráni 273. Navigaci spustíte jedním klepnutím.</p>
+      <p style="margin-top:24px"><a class="btn ghost" href="https://mapy.cz/zakladni?q=Ve%20Str%C3%A1ni%20273%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="s red" id="kontakt">
+  <div class="snum">04<small>Kontakt</small></div>
+  <a class="bigtel" href="tel:+420608447444">+420 608 447 444</a>
+  <div class="cgrid">
+    <div>
+      <div class="cl">E-mail</div>
+      <div class="cv"><a href="mailto:jp.cars@seznam.cz">jp.cars@seznam.cz</a></div>
+      <div class="cl">Adresa</div>
+      <div class="cv">Ve Stráni 273<br>757 01 Valašské Meziříčí</div>
+      <a class="maplink" href="https://mapy.cz/zakladni?q=Ve%20Str%C3%A1ni%20273%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="n">Jméno</label><input id="n" name="n" autocomplete="name" required></div>
+      <div><label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel"></div>
+      <div><label for="m">Zpráva</label><textarea id="m" name="m" placeholder="Kde auto stojí a co se stalo?"></textarea></div>
+      <button type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><span>© Jaroslav Pobořil · Valašské Meziříčí</span><span>Návrh webu k nezávaznému posouzení</span></footer>
+<a class="float" href="tel:+420608447444" aria-label="Zavolat na +420 608 447 444">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var g=function(i){return document.getElementById(i).value.trim()};
+  var body='Jméno: '+g('n')+'\nTelefon: '+g('t')+'\n\n'+g('m');
+  location.href='mailto:jp.cars@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const holder=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+}catch(err){renderer=null}
+if(!renderer){holder.classList.add('nogl')}
+else{
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.05;
+  holder.insertBefore(renderer.domElement,holder.firstChild);
+
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(32,1,0.1,100);
+
+  const key=new THREE.DirectionalLight(0xffffff,2.2);
+  key.position.set(-5,9,7);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-8,right:8,top:6,bottom:-6,near:1,far:30});
+  key.shadow.radius=6;key.shadow.bias=-0.0004;
+  scene.add(key);
+
+  const mat=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.4,metalness:.05},o));
+  const M={
+    white:mat(0xf6f5f1,{clearcoat:1,clearcoatRoughness:.12}),
+    graphite:mat(0x2a2e35,{clearcoat:1,clearcoatRoughness:.1,metalness:.35}),
+    dark:mat(0x1b1c1e,{roughness:.6,metalness:.3}),
+    glass:mat(0x16242c,{roughness:.04,metalness:.3,clearcoat:1}),
+    orange:mat(0xff8a1f,{roughness:.45}),
+    steel:mat(0xbfc2c6,{roughness:.25,metalness:.95}),
+    tire:mat(0x141414,{roughness:.92}),
+    bed:mat(0x3b3d41,{roughness:.55,metalness:.5}),
+    lamp:new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffe6a0,emissiveIntensity:1.4}),
+    tail:new THREE.MeshStandardMaterial({color:0xff2a1a,emissive:0xff2a1a,emissiveIntensity:1.2}),
+    beacon:new THREE.MeshStandardMaterial({color:0xff9a2a,emissive:0xff8a1f,emissiveIntensity:1})
+  };
+  const shadowOn=m=>{m.castShadow=true;m.receiveShadow=true;return m};
+
+  // zaoblený hranol: obdélník se zaoblenými rohy vytlačený se zkosením
+  function rrShape(w,h,r){
+    const s=new THREE.Shape(),x=-w/2,y=-h/2;
+    s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+    s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+    s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;
+  }
+  function extrude(shape,depth,bev,material){
+    const g=new THREE.ExtrudeGeometry(shape,{depth:Math.max(0.001,depth-2*bev),bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:10});
+    g.translate(0,0,-(depth-2*bev)/2);
+    return shadowOn(new THREE.Mesh(g,material));
+  }
+  const rbox=(w,h,d,r,material,bev=0.04)=>extrude(rrShape(w-2*bev,h-2*bev,Math.max(.001,r-bev)),d,bev,material);
+
+  function wheel(R,width){
+    const g=new THREE.Group();
+    const pts=[],r0=R*.55,rr=Math.min(.12,width*.3);
+    pts.push(new THREE.Vector2(r0,-width/2));
+    for(let i=0;i<=6;i++){const a=-Math.PI/2+i/6*Math.PI/2;pts.push(new THREE.Vector2(R-rr+Math.cos(a)*rr,-width/2+rr+Math.sin(a)*rr))}
+    for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;pts.push(new THREE.Vector2(R-rr+Math.cos(a)*rr,width/2-rr+Math.sin(a)*rr))}
+    pts.push(new THREE.Vector2(r0,width/2));
+    const tire=shadowOn(new THREE.Mesh(new THREE.LatheGeometry(pts,40),M.tire));
+    tire.rotation.x=Math.PI/2;g.add(tire);
+    const rim=shadowOn(new THREE.Mesh(new THREE.CylinderGeometry(R*.58,R*.58,width*.78,32),M.steel));
+    rim.rotation.x=Math.PI/2;g.add(rim);
+    const hub=shadowOn(new THREE.Mesh(new THREE.CylinderGeometry(R*.22,R*.22,width*.9,20),M.dark));
+    hub.rotation.x=Math.PI/2;g.add(hub);
+    for(let i=0;i<5;i++){
+      const b=shadowOn(new THREE.Mesh(new THREE.BoxGeometry(R*.1,R*.36,width*.84),M.dark));
+      b.position.set(0,0,0);b.rotation.z=i/5*Math.PI*2;
+      const p=new THREE.Group();p.add(b);b.position.y=R*.34;p.rotation.z=i/5*Math.PI*2;b.rotation.z=0;g.add(p);
+    }
+    return g;
+  }
+
+  // ---------- osobní auto ----------
+  function makeCar(){
+    const car=new THREE.Group();
+    const prof=new THREE.Shape();
+    prof.moveTo(-2.1,.34);prof.lineTo(-2.1,.78);prof.quadraticCurveTo(-2.1,.95,-1.8,1.0);
+    prof.lineTo(-0.95,1.1);prof.quadraticCurveTo(-.7,1.25,-.5,1.45);
+    prof.quadraticCurveTo(-.4,1.55,-.2,1.55);prof.lineTo(.85,1.55);prof.quadraticCurveTo(1.15,1.5,1.35,1.18);
+    prof.lineTo(2.0,1.0);prof.quadraticCurveTo(2.15,.95,2.15,.78);prof.lineTo(2.15,.34);prof.lineTo(-2.1,.34);
+    const body=extrude(prof,1.78,.08,M.graphite);car.add(body);
+    const gl=new THREE.Shape();
+    gl.moveTo(-.85,1.14);gl.lineTo(-.52,1.46);gl.lineTo(.82,1.46);gl.lineTo(1.2,1.14);gl.lineTo(-.85,1.14);
+    const glass=extrude(gl,1.83,.02,M.glass);car.add(glass);
+    const wheels=[];
+    [[-1.3,.35],[1.35,.35]].forEach(([x,y])=>[-.82,.82].forEach(z=>{const w=wheel(.36,.26);w.position.set(x,y,z);car.add(w);wheels.push(w)}));
+    [-.62,.62].forEach(z=>{const l=shadowOn(new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),M.lamp));l.scale.set(.6,.8,1.2);l.position.set(-2.14,.78,z);car.add(l);
+      const t=shadowOn(new THREE.Mesh(new THREE.BoxGeometry(.06,.1,.34),M.tail));t.position.set(2.16,.82,z);car.add(t)});
+    car.userData.wheels=wheels;return car;
+  }
+
+  // ---------- odtahový vůz ----------
+  const truck=new THREE.Group();scene.add(truck);
+  // rám
+  const rail=rbox(7.4,.26,1.5,.08,M.dark);rail.position.set(.3,.82,0);truck.add(rail);
+  // kabina – boční profil
+  const cp=new THREE.Shape();
+  cp.moveTo(-3.75,.9);cp.lineTo(-3.75,1.95);cp.quadraticCurveTo(-3.75,2.18,-3.52,2.28);
+  cp.lineTo(-3.22,2.78);cp.quadraticCurveTo(-3.14,2.9,-2.95,2.9);cp.lineTo(-2.0,2.9);
+  cp.quadraticCurveTo(-1.72,2.9,-1.72,2.62);cp.lineTo(-1.72,.9);cp.lineTo(-3.75,.9);
+  const cab=extrude(cp,2.05,.1,M.white);truck.add(cab);
+  const cg=new THREE.Shape();
+  cg.moveTo(-3.46,2.0);cg.lineTo(-3.2,2.66);cg.lineTo(-2.3,2.66);cg.lineTo(-2.3,2.0);cg.lineTo(-3.46,2.0);
+  truck.add(extrude(cg,2.1,.03,M.glass));
+  // oranžový pruh na kabině
+  const stripe=rbox(2.0,.14,2.12,.03,M.orange,.02);stripe.position.set(-2.74,1.55,0);truck.add(stripe);
+  // nárazník, mřížka, světla
+  const bump=rbox(.3,.34,2.1,.1,M.dark);bump.position.set(-3.82,1.0,0);truck.add(bump);
+  [-.7,.7].forEach(z=>{const l=shadowOn(new THREE.Mesh(new THREE.SphereGeometry(.15,18,12),M.lamp));l.scale.set(.5,.8,1.4);l.position.set(-3.77,1.45,z);truck.add(l)});
+  // zrcátka
+  [-1.12,1.12].forEach(z=>{const m=rbox(.12,.5,.08,.03,M.dark,.015);m.position.set(-3.4,2.3,z);truck.add(m)});
+  // maják
+  const bar=new THREE.Group();
+  const barBase=rbox(.6,.1,1.3,.04,M.dark,.02);barBase.position.y=0;bar.add(barBase);
+  const bs=[];[-.45,0,.45].forEach(z=>{const c=shadowOn(new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.16,16),M.beacon.clone()));c.position.set(0,.12,z);bar.add(c);bs.push(c)});
+  bar.position.set(-2.6,2.97,0);truck.add(bar);
+  // kola
+  const truckWheels=[];
+  [[-2.9,0],[2.1,0],[3.0,0]].forEach(([x])=>[-.98,.98].forEach(z=>{const w=wheel(.56,.42);w.position.set(x,.56,z);truck.add(w);truckWheels.push(w)}));
+  [-2.9,2.1,3.0].forEach(x=>{const ar=rbox(1.5,.14,.16,.05,M.dark,.02);ar.position.set(x,1.12,0);});
+
+  // plošina – sklopná
+  const bed=new THREE.Group();bed.position.set(.9,1.06,0);truck.add(bed);
+  const plank=rbox(5.4,.16,2.3,.05,M.bed);plank.position.set(.1,0,0);bed.add(plank);
+  [-1.16,1.16].forEach(z=>{const r=rbox(5.4,.2,.1,.04,M.orange,.02);r.position.set(.1,.06,z);bed.add(r)});
+  const head=rbox(.22,1.0,2.2,.07,M.white);head.position.set(-2.5,.5,0);bed.add(head);
+  const winch=shadowOn(new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,1.4,20),M.steel));winch.rotation.x=Math.PI/2;winch.position.set(-2.2,.2,0);bed.add(winch);
+  const car=makeCar();car.position.set(-.1,.1,0);bed.add(car);
+  // zadní světla nákladního vozu
+  [-.9,.9].forEach(z=>{const t=shadowOn(new THREE.Mesh(new THREE.BoxGeometry(.06,.12,.3),M.tail));t.position.set(2.82,-.03,z);bed.add(t)});
+
+  // země – zachytává stín
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,30),new THREE.ShadowMaterial({opacity:.32}));
+  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+  // kamera a velikost
+  const target=new THREE.Vector3(.1,1.55,0);
+  let aim={x:0,y:0},cur={x:0,y:0},baseAz=-.62;
+  function size(){
+    const w=holder.clientWidth||600,h=holder.clientHeight||600;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    const need=10.6;
+    const dist=Math.max(13,need/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*Math.min(1,camera.aspect)*.95)*.8);
+    camera.userData.dist=dist;camera.updateProjectionMatrix();
+  }
+  function place(){
+    const d=camera.userData.dist||15,az=baseAz+cur.x*.5,el=.2+cur.y*.12;
+    camera.position.set(target.x+Math.sin(az)*Math.cos(el)*d,target.y+Math.sin(el)*d+.3,target.z+Math.cos(az)*Math.cos(el)*d);
+    camera.lookAt(target);
+  }
+  new ResizeObserver(()=>{size();draw()}).observe(holder);
+  addEventListener('pointermove',e=>{const r=holder.getBoundingClientRect();aim.x=((e.clientX-r.left)/r.width-.5)*2;aim.y=((e.clientY-r.top)/r.height-.5)*2;});
+
+  const ease=x=>x*x*(3-2*x);
+  let prevCar=car.position.x;
+  function pose(t){
+    const T=t%16;
+    const seg=(a,b)=>ease(Math.min(1,Math.max(0,(T-a)/(b-a))));
+    const tilt=seg(2,5)-seg(13,16);
+    const slide=seg(5,8)-seg(9,12);
+    bed.rotation.z=-0.27*tilt;
+    bed.position.x=.9+.85*tilt;
+    bed.position.y=1.06-.04*tilt;
+    car.position.x=-.1+1.5*slide;
+    const dx=car.position.x-prevCar;prevCar=car.position.x;
+    car.userData.wheels.forEach(w=>w.rotation.z-=dx/.36);
+    truck.position.y=Math.sin(t*1.6)*.008;
+    const bl=(Math.sin(t*7)>0)?1.8:.15;
+    bs.forEach((c,i)=>c.material.emissiveIntensity=(i===1?bl:(i===0?(1.95-bl):bl)));
+  }
+  function draw(){place();renderer.render(scene,camera)}
+
+  size();pose(3.2);draw();
+  if(!reduce){
+    let run=true,last=0;
+    new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(loop)}).observe(holder);
+    function loop(ts){
+      if(!run)return;
+      const t=ts/1000;
+      cur.x+=(aim.x-cur.x)*.04;cur.y+=(aim.y-cur.y)*.04;
+      pose(t);draw();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+}
+</script>
+</body>
+</html>

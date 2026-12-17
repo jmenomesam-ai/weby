@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miloslav Suchánek | malíř, natěrač, lakýrník | Kostelany</title>
+<meta name="description" content="Malířské, natěračské a lakýrnické práce. Kostelany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0f0d0c;--bg2:#181412;--brass:#c9a35b;--brass2:#e6c985;--text:#ece3d3;--muted:#a79d8c;--wine:#6e1620}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:1.08rem;overflow-x:hidden;font-weight:300}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:4px}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1.08}
+.strip{background:#000;color:#cbbd9f;text-align:center;font-size:.82rem;padding:.5rem 1rem;line-height:1.4;border-bottom:1px solid #2a2420}
+.hero{position:relative;min-height:min(100vh,860px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(80% 70% at 50% 35%,#2a1f1a 0%,#12100e 70%)}
+#scene,#scene canvas,.fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:grid;place-items:center}.fb svg{width:min(420px,60%)}.gl .fb{display:none}
+.nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:1200px;width:100%;margin:0 auto;padding:1.3rem clamp(1rem,4vw,2rem)}
+.logo{font-family:"Bodoni Moda",serif;font-size:1.35rem;text-decoration:none;letter-spacing:.04em}
+.logo span{color:var(--brass)}
+.nav-tel{display:inline-flex;align-items:center;min-height:46px;padding:0 1.3rem;border:1px solid var(--brass);color:var(--brass2);text-decoration:none;font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.nav-tel:hover{background:var(--brass);color:#150f08}
+.hero-txt{position:relative;z-index:2;margin-top:auto;text-align:center;padding:0 clamp(1rem,4vw,2rem) clamp(2.5rem,6vw,4.5rem);background:linear-gradient(0deg,#0f0d0c 12%,transparent 100%);padding-top:7rem}
+.eyebrow{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+.hero h1{font-size:clamp(2.4rem,6vw,5rem);margin:.8rem auto 1rem;max-width:13em;font-weight:400}
+.hero h1 em{color:var(--brass2)}
+.hero p{color:var(--muted);max-width:32rem;margin:0 auto;font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 2rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.88rem;text-decoration:none;border:1px solid var(--brass);cursor:pointer;font-family:inherit}
+.btn-p{background:var(--brass);color:#150f08}.btn-p:hover{background:var(--brass2)}
+.btn-o{color:var(--brass2)}.btn-o:hover{background:rgba(201,163,91,.15)}
+.story{max-width:1000px;margin:0 auto;padding:clamp(4rem,9vw,7rem) clamp(1rem,4vw,2rem) 2rem}
+.story h2{text-align:center;font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:.8rem}
+.story .sub{text-align:center;color:var(--muted);max-width:30rem;margin:0 auto 4rem}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(1rem,4vw,3rem);align-items:center;padding:2.4rem 0;border-top:1px solid #2e2720}
+.step:nth-of-type(even){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.step:nth-of-type(even) .no{order:2;text-align:right}
+.no{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(5rem,13vw,9rem);line-height:.9;color:transparent;-webkit-text-stroke:1px var(--brass)}
+.step h3{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--brass2);margin-bottom:.4rem}
+.step p{color:var(--muted)}
+.contact{background:var(--bg2);border-top:1px solid #2e2720;margin-top:3rem}
+.cgrid{max-width:1100px;margin:0 auto;padding:clamp(3.5rem,8vw,6rem) clamp(1rem,4vw,2rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.contact h2{font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:1rem}
+.tel-big{display:inline-block;font-family:"Bodoni Moda",serif;font-size:clamp(2rem,7.6vw,3.8rem);line-height:1.1;color:var(--brass2);text-decoration:none;white-space:nowrap;margin:.2rem 0 1.2rem}
+.tel-big:hover{color:#fff}
+.cl{list-style:none;display:grid;gap:.5rem;color:var(--muted)}.cl a{color:var(--text);text-underline-offset:4px;overflow-wrap:anywhere}
+form{display:grid;gap:1rem;border:1px solid #3a3027;padding:clamp(1.3rem,3vw,2rem);background:#120f0d}
+label{display:grid;gap:.3rem;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+input,textarea{font:inherit;font-size:1.05rem;letter-spacing:0;text-transform:none;padding:.75rem .9rem;border:1px solid #3d332a;background:#0b0908;color:var(--text);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%}
+form small{color:var(--muted);font-size:.85rem}
+footer{background:#000;color:#8a806f;text-align:center;font-size:.85rem;padding:1.3rem 1rem 6rem}
+.fab{display:none}
+@media(max-width:860px){
+ .cgrid{grid-template-columns:minmax(0,1fr)}
+ .step,.step:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+ .step:nth-of-type(even) .no{order:0;text-align:left}
+ .fab{display:flex;position:fixed;right:1rem;bottom:1rem;z-index:50;min-height:56px;padding:0 1.6rem;align-items:center;background:var(--brass);color:#150f08;font-weight:600;letter-spacing:.06em;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+}
+@media(max-width:560px){.btn{width:100%}.nav-tel{padding:0 .9rem;font-size:.92rem}.logo{font-size:1.1rem}.hero{min-height:820px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Miloslav Suchánek – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" role="img" aria-label="Trojrozměrné soustružené sloupky a koule v hluboce lesklém lakovaném povrchu"></div>
+ <div class="fb" aria-hidden="true"><svg viewBox="0 0 300 260"><g fill="#6e1620"><rect x="70" y="30" width="30" height="190" rx="14"/><rect x="135" y="70" width="30" height="150" rx="14"/><circle cx="215" cy="195" r="26"/></g><rect x="40" y="226" width="220" height="3" fill="#c9a35b"/></svg></div>
+ <header class="nav"><a class="logo" href="#">Miloslav <span>Suchánek</span></a><a class="nav-tel" href="tel:+420602738606" aria-label="Zavolat 602 738 606">602 738 606</a></header>
+ <div class="hero-txt">
+  <span class="eyebrow">Malíř · natěrač · lakýrník</span>
+  <h1>Povrch, který <em>září</em></h1>
+  <p>Provádím malířské, natěračské a lakýrnické práce.</p>
+  <div class="btns"><a class="btn btn-p" href="tel:+420602738606">Zavolat 602 738 606</a><a class="btn btn-o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+
+<main>
+<section class="story" id="sluzby">
+ <h2>Tři řemesla, jeden štětec</h2>
+ <p class="sub">Od stěn přes nátěry až po lakované povrchy.</p>
+ <div class="step"><div class="no">I</div><div><h3>Malířské práce</h3><p>Vymalování a další malířské práce.</p></div></div>
+ <div class="step"><div class="no">II</div><div><h3>Natěračské práce</h3><p>Nátěry, které povrch chrání a dávají mu nový vzhled.</p></div></div>
+ <div class="step"><div class="no">III</div><div><h3>Lakýrnické práce</h3><p>Lakování a povrchové úpravy s důrazem na hladký, rovnoměrný lesk.</p></div></div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="cgrid">
+  <div>
+   <h2>Domluvme se</h2>
+   <a class="tel-big" href="tel:+420602738606">602 738 606</a>
+   <ul class="cl">
+    <li><a href="mailto:milda.suchanek@seznam.cz">milda.suchanek@seznam.cz</a></li>
+    <li>Kostelany 73, 767 01</li>
+    <li><a href="https://mapy.cz/zakladni?q=Kostelany%2073%2C%20767%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></li>
+   </ul>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete<textarea name="zprava"></textarea></label>
+   <button class="btn btn-p" type="submit">Připravit e-mail</button>
+   <small>Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</small>
+  </form>
+ </div>
+</section>
+</main>
+<footer>© Miloslav Suchánek · Kostelany 73, 767 01 · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420602738606" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+ var body='Dobrý den,\n\n'+(d.get('zprava')||'')+'\n\nJméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'');
+ location.href='mailto:milda.suchanek@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;
+ host.appendChild(r.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=.8;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);cam.position.set(0,2.4,22);
+ const key=new THREE.SpotLight(0xffe2b0,600,60,.5,.6,1.4);key.position.set(-8,12,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+ const glint=new THREE.PointLight(0xffd9a0,90,30,1.6);scene.add(glint);
+ const root=new THREE.Group();scene.add(root);
+ // zrcadlová podlaha
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({color:0x0c0a09,metalness:.9,roughness:.12}));floor.rotation.x=-Math.PI/2;floor.position.y=-3;floor.receiveShadow=true;root.add(floor);
+ const lac=(c)=>new THREE.MeshPhysicalMaterial({color:c,roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.03,reflectivity:.8});
+ const brass=new THREE.MeshStandardMaterial({color:0xc9a35b,metalness:1,roughness:.22});
+ function turned(h,wmax,seed){const p=[new THREE.Vector2(0,0)];
+  const N=60;for(let i=0;i<=N;i++){const y=i/N*h;const u=i/N;
+   const r=wmax*(.28+.72*Math.sin(Math.PI*u)**1.6)+Math.sin(u*Math.PI*seed)*wmax*.11*Math.sin(Math.PI*u);
+   p.push(new THREE.Vector2(Math.max(r,.12),y))}
+  p.push(new THREE.Vector2(0,h));return p}
+ const items=[];
+ function add(geo,mat,x,z,y0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y0,z);m.castShadow=true;root.add(m);items.push(m);return m}
+ add(new THREE.LatheGeometry(turned(6.2,.75,7),96),lac(0x5e0f1a),-3.2,0,-3);
+ add(new THREE.LatheGeometry(turned(4.6,.62,5),96),lac(0x0a0a0c),0,.6,-3);
+ add(new THREE.LatheGeometry(turned(5.4,.7,9),96),lac(0x1a3a33),3.1,-.2,-3);
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(.95,64,48),lac(0x5e0f1a));ball.position.set(1.6,-2.05,2.8);ball.castShadow=true;root.add(ball);
+ [[-3.2,2.1],[0,1.5],[3.1,1.9]].forEach(([x,y])=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.62,.05,16,64),brass);t.rotation.x=Math.PI/2;t.position.set(x,y,x===0?.6:(x<0?0:-.2));root.add(t)});
+ function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const n=w/h<1;root.scale.setScalar(n?.85:.74);root.position.y=n?3.2:2.9;cam.position.z=n?24:22}
+ size();new ResizeObserver(size).observe(host);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const t0=performance.now();
+ function frame(now){
+  const t=reduce?1:(now-t0)/1000;
+  glint.position.set(Math.sin(t*.5)*9,5+Math.sin(t*.7)*2,7);
+  root.rotation.y=Math.sin(t*.25)*.22+mx*.4;root.rotation.x=my*.05;
+  ball.position.y=-2.05+Math.abs(Math.sin(t*.9))*.05;
+  cam.lookAt(0,2.2,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ document.documentElement.classList.add('gl');
+}catch(err){console.warn('WebGL nedostupné',err)}
+</script>
+</body>
+</html>

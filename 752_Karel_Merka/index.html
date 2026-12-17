@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karel Měrka – tesařské práce, altány a roubenky | Halenkov</title>
+<meta name="description" content="Tesařské práce: podhledy, altány, střechy, roubené dřevostavby, garážová stání a obklady. Halenkov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f1e6d0;--paper2:#e7d7b8;--brown:#3a2a1b;--rust:#a94d25;--moss:#5a6636;--cream:#fbf5e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya',Georgia,serif;font-size:19px;line-height:1.6;color:var(--brown);background:var(--paper);overflow-x:hidden;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.hand{font-family:'Caveat',cursive;font-weight:700}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:3px}
+.demo{background:var(--brown);color:#ead9b8;font-size:14px;text-align:center;padding:7px 14px;line-height:1.35}
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#cfe0e4 0%,#efe4cc 62%,#b9b878 62.2%,#8e9a58 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;right:6%;top:12%;width:46%;display:none}
+.card{position:relative;z-index:2;margin:0 0 0 clamp(18px,6vw,100px);max-width:540px;background:var(--cream);padding:clamp(26px,3.2vw,46px);border-radius:6px 22px 8px 26px;box-shadow:0 2px 0 #d8c7a2,0 30px 50px -22px rgba(58,42,27,.55);transform:rotate(-1deg)}
+.card::before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:28px;margin-left:-55px;background:rgba(169,77,37,.55);transform:rotate(2deg);border-radius:2px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.brand b{font-size:1.1rem;letter-spacing:.04em}
+.brand .hand{font-size:1.5rem;color:var(--rust);line-height:1}
+h1{font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.04;font-weight:800;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--rust);font-weight:500}
+.card p{margin:16px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:4px 14px 4px 14px;font-family:'Alegreya';font-weight:800;font-size:1.05rem;text-decoration:none;border:2px solid var(--brown);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--brown)}
+.btn-p{background:var(--rust);color:#fff;border-color:var(--rust)}
+.btn-p:hover{box-shadow:4px 4px 0 var(--brown)}
+.btn-o{background:transparent}
+.note{position:absolute;right:clamp(14px,5vw,80px);bottom:24px;z-index:2;font-size:1.7rem;color:var(--brown);transform:rotate(-3deg);text-align:right;line-height:1}
+.note small{display:block;font-size:1.1rem;color:var(--moss)}
+section{padding:clamp(60px,8vw,120px) clamp(18px,6vw,100px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;font-weight:800}
+h2 .hand{display:block;font-size:1.5rem;color:var(--rust);font-weight:700;margin-bottom:6px}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,6vw,90px);align-items:start}
+.story .big{font-size:1.3rem;font-style:italic;border-left:4px solid var(--rust);padding-left:22px;margin-top:26px}
+.beams{position:relative;display:grid;gap:22px;padding-left:34px}
+.beams::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:10px;border-radius:6px;background:linear-gradient(90deg,#7a4f2c,#a6713f,#7a4f2c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.beams li{list-style:none;position:relative;background:var(--cream);padding:18px 24px;border-radius:4px 16px 6px 16px;box-shadow:0 14px 24px -18px rgba(58,42,27,.7);border:1px solid #e0cfa9}
+.beams li:nth-child(even){margin-left:clamp(0px,4vw,46px);transform:rotate(.6deg)}
+.beams li:nth-child(odd){transform:rotate(-.5deg)}
+.beams li::before{content:"";position:absolute;left:-34px;top:50%;width:34px;height:4px;background:#8c5b33;border-radius:2px}
+.beams li::after{content:"";position:absolute;left:-31px;top:calc(50% - 6px);width:14px;height:14px;border-radius:50%;background:var(--rust);border:3px solid var(--paper)}
+.beams h3{font-size:1.4rem;font-weight:800;line-height:1.2}
+.beams p{font-size:1rem;color:#5a4633}
+.dark{background:var(--brown);color:#f1e6d0}
+.dark .wrap{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.dark h2{color:#fff}
+.dark p{margin-top:12px;max-width:34em;color:#e3d2b0}
+.dark .hand{font-size:2.2rem;color:#e9a574;transform:rotate(-4deg);display:block}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.phone{display:block;font-weight:800;font-size:clamp(1.8rem,8.5vw,3.6rem);color:var(--rust);text-decoration:none;margin:18px 0 20px;white-space:nowrap;line-height:1.1}
+.rows{list-style:none;display:grid;gap:14px}
+.rows b{display:block;font-family:'Caveat';font-size:1.4rem;color:var(--moss);line-height:1}
+.rows a{word-break:break-word}
+form{background:var(--cream);padding:clamp(22px,3vw,36px);border-radius:6px 24px 6px 24px;box-shadow:0 30px 44px -26px rgba(58,42,27,.6);display:grid;gap:14px;transform:rotate(.6deg)}
+label{font-weight:700;display:grid;gap:5px}
+input,textarea{font:inherit;padding:11px 14px;border:2px solid #cdb88f;border-radius:4px 10px 4px 10px;background:#fffdf7;color:var(--brown);width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+footer{padding:26px 18px 90px;text-align:center;font-size:.95rem;color:#6b573f}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:60;min-height:56px;padding:0 24px;border-radius:6px 18px 6px 18px;background:var(--rust);color:#fff;font-weight:800;text-decoration:none;align-items:center;box-shadow:0 12px 24px -8px rgba(58,42,27,.7)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.beams li.reveal.in:nth-child(even){transform:rotate(.6deg)}.beams li.reveal.in:nth-child(odd){transform:rotate(-.5deg)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:860px){
+ .hero{display:block;min-height:0;background:linear-gradient(180deg,#cfe0e4 0%,#efe4cc 58%,#8e9a58 100%)}
+ .hero canvas{position:relative;height:58vw;min-height:290px;max-height:460px;display:block}
+ .fb{position:absolute;left:20%;top:6%;width:60%}
+ .card{margin:-34px 14px 0;max-width:none}
+ .note{position:static;margin:14px 18px 22px;text-align:left;transform:none}
+ .story,.contact,.dark .wrap{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+}
+@media (max-width:420px){body{font-size:18px}.btn{width:100%}.beams{padding-left:28px}.beams li{padding:15px 16px}.beams li::before{left:-28px;width:28px}.beams li::after{left:-25px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Karel Měrka – návrh k nezávaznému posouzení</div>
+<main>
+<header class="hero" id="top">
+  <canvas id="c" aria-label="Dřevěný altán – 3D scéna"></canvas>
+  <svg class="fb" id="fb" viewBox="0 0 300 220" role="img" aria-label="Dřevěný altán"><path d="M40 190h220" stroke="#5a6636" stroke-width="6"/><path d="M60 60 150 18 240 60Z" fill="#a94d25"/><path d="M75 62v128M225 62v128M150 62v128" stroke="#7a4f2c" stroke-width="9"/><rect x="60" y="58" width="180" height="9" fill="#7a4f2c"/></svg>
+  <div class="card">
+    <div class="brand"><b>KAREL MĚRKA</b><span class="hand">Halenkov</span></div>
+    <h1>Tesařské práce s&nbsp;<em>vůní dřeva</em></h1>
+    <p>Nabízím tesařské práce. Provádím realizace podhledů, altánů, střech, roubených dřevostaveb, garážových stání i obkladů.</p>
+    <div class="btns"><a class="btn btn-p" href="tel:+420605539415">Zavolat 605 539 415</a><a class="btn btn-o" href="#kontakt">Napsat poptávku</a></div>
+  </div>
+  <div class="note hand">Dřevo, které vydrží<small>táhněte myší a prohlédněte si altán</small></div>
+</header>
+
+<section id="sluzby">
+  <div class="wrap story">
+    <div class="reveal">
+      <h2><span class="hand">co dělám</span>Od krovu po&nbsp;obklad, všechno z&nbsp;dřeva</h2>
+      <p class="big">Ať jde o novou střechu, altán na zahradě, nebo roubenou dřevostavbu, ozvěte se a domluvíme se na řešení.</p>
+    </div>
+    <ul class="beams">
+      <li class="reveal"><h3>Podhledy</h3><p>Dřevěné podhledy pod střechu, pergolu i verandu.</p></li>
+      <li class="reveal"><h3>Altány</h3><p>Zahradní altány postavené na míru vašemu pozemku.</p></li>
+      <li class="reveal"><h3>Střechy</h3><p>Tesařské práce na střešních konstrukcích.</p></li>
+      <li class="reveal"><h3>Roubené dřevostavby</h3><p>Stavby z kulatiny a trámů tradičním způsobem.</p></li>
+      <li class="reveal"><h3>Garážová stání</h3><p>Dřevěný přístřešek pro auto u domu.</p></li>
+      <li class="reveal"><h3>Obklady</h3><p>Dřevěné obklady stěn a štítů.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="reveal"><h2>Máte nápad na altán nebo střechu?</h2><p>Zavolejte, popište, co máte v plánu, a společně to projdeme.</p></div>
+    <span class="hand reveal">pojďme na to!</span>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2><span class="hand">ozvěte se</span>Kontakt</h2>
+      <a class="phone" href="tel:+420605539415">+420 605 539 415</a>
+      <ul class="rows">
+        <li><b>e-mail</b><a href="mailto:kaja.merka@seznam.cz">kaja.merka@seznam.cz</a></li>
+        <li><b>adresa</b>Halenkov 202, 756 03</li>
+        <li><b>mapa</b><a href="https://mapy.cz/zakladni?q=Halenkov%20202%2C%20756%2003" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></li>
+      </ul>
+    </div>
+    <form id="f" class="reveal">
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co chcete postavit?<textarea name="zprava" required placeholder="Např. altán na zahradu, nová střecha, obklad…"></textarea></label>
+      <button class="btn btn-p" type="submit">Odeslat poptávku e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Karel Měrka · tesařské práce · Halenkov 202, 756 03</footer>
+<a class="fab" href="tel:+420605539415">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+d.get('zprava');
+location.href='mailto:kaja.merka@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b);});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const canvas=document.getElementById('c'),hero=document.getElementById('top');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffeccc,2.4);sun.position.set(-6,10,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+
+const M=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const woodL=M(0xc58f56,.7),woodD=M(0x7a4f2c,.75),woodM=M(0x9c6b3b,.7),roofM=M(0x8a4a2a,.8);
+const world=new THREE.Group();scene.add(world);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(14,64),M(0x8e9a58,1));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;world.add(ground);
+const pathM=new THREE.Mesh(new THREE.CylinderGeometry(2.8,2.8,.05,48),M(0xc9b98f,1));pathM.position.y=.02;pathM.receiveShadow=true;world.add(pathM);
+const g=new THREE.Group();world.add(g);
+const R=1.7;
+// platform
+const hs=new THREE.Shape();for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;k?hs.lineTo(Math.cos(a)*(R+.25),Math.sin(a)*(R+.25)):hs.moveTo(Math.cos(a)*(R+.25),Math.sin(a)*(R+.25))}hs.closePath();
+const pg=new THREE.ExtrudeGeometry(hs,{depth:.22,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3});pg.rotateX(-Math.PI/2);
+const plat=new THREE.Mesh(pg,woodM);plat.position.y=.05;plat.castShadow=plat.receiveShadow=true;g.add(plat);
+// plank lines
+for(let i=-6;i<=6;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(.012,.01,3.2),M(0x5a3a1e,.9));l.position.set(i*.25,.32,0);const h=Math.abs(i*.25);l.scale.z=Math.max(.2,(2.9*Math.cos(Math.PI/6)-h*.8)/3.2);g.add(l)}
+const posts=[];
+for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3,x=Math.cos(a)*R,z=Math.sin(a)*R;
+ const p=new THREE.Mesh(new RoundedBoxGeometry(.2,2.3,.2,4,.05),woodL);p.position.set(x,.32+1.15,z);p.castShadow=true;g.add(p);
+ const b=new THREE.Mesh(new RoundedBoxGeometry(.3,.12,.3,3,.04),woodD);b.position.set(x,.38,z);g.add(b);
+ const a2=Math.PI/6+(k+1)*Math.PI/3,x2=Math.cos(a2)*R,z2=Math.sin(a2)*R,mx=(x+x2)/2,mz=(z+z2)/2,len=Math.hypot(x2-x,z2-z),ang=Math.atan2(z2-z,x2-x);
+ const beam=new THREE.Mesh(new RoundedBoxGeometry(len+.2,.22,.16,3,.04),woodD);beam.position.set(mx,2.52,mz);beam.rotation.y=-ang;beam.castShadow=true;g.add(beam);
+ if(k!==3){ // railings (k=3 open entrance facing camera side)
+  [.45,.95].forEach(y=>{const r=new THREE.Mesh(new RoundedBoxGeometry(len,.07,.09,2,.02),woodL);r.position.set(mx,.32+y,mz);r.rotation.y=-ang;r.castShadow=true;g.add(r)});
+  for(let j=1;j<6;j++){const t=j/6,bx=x+(x2-x)*t,bz=z+(z2-z)*t;const bl=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.62,8),woodM);bl.position.set(bx,.32+.7,bz);g.add(bl)}
+ }
+ posts.push(p);}
+// steps
+const st=new THREE.Mesh(new RoundedBoxGeometry(1.2,.14,.5,3,.04),woodM);const sa=Math.PI/6+3*Math.PI/3+Math.PI/6;st.position.set(Math.cos(sa)*(R*.87+.5),.12,Math.sin(sa)*(R*.87+.5));st.rotation.y=-sa+Math.PI/2;st.castShadow=true;g.add(st);
+// roof (separate group so it can drop in)
+const roof=new THREE.Group();g.add(roof);
+const tiers=6;
+for(let i=0;i<tiers;i++){const rb=2.45-i*.36,rt=rb-.42,h=.34,y=2.64+i*.27;
+ const t=new THREE.Mesh(new THREE.CylinderGeometry(Math.max(rt,.12),rb,h,6),i%2?M(0x93502d,.8):roofM);t.position.y=y;t.castShadow=t.receiveShadow=true;roof.add(t);
+ const e=new THREE.Mesh(new THREE.CylinderGeometry(rb*1.01,rb*1.01,.05,6),M(0x5e341c,.85));e.position.y=y-h/2;roof.add(e)}
+const ceil=new THREE.Mesh(new THREE.ConeGeometry(R*1.05,.9,6,1,true),new THREE.MeshStandardMaterial({color:0xb98550,roughness:.8,side:THREE.BackSide}));ceil.position.y=2.9;ceil.rotation.y=Math.PI/6*0;roof.add(ceil);
+const fin=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),M(0x5e341c,.5));fin.position.y=4.38;roof.add(fin);
+const spike=new THREE.Mesh(new THREE.ConeGeometry(.04,.4,10),M(0x5e341c,.5));spike.position.y=4.58;roof.add(spike);
+// table + stools
+const tb=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.06,28),woodL);tb.position.y=1.02;tb.castShadow=true;g.add(tb);
+const tl=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,.65,14),woodD);tl.position.y=.7;g.add(tl);
+[[.95,.2],[-.8,.5],[-.1,-.95]].forEach(([x,z])=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.07,20),woodM);s.position.set(x,.78,z);s.castShadow=true;g.add(s);const l=new THREE.Mesh(new THREE.CylinderGeometry(.04,.06,.45,10),woodD);l.position.set(x,.55,z);g.add(l)});
+// lantern
+const lan=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),new THREE.MeshStandardMaterial({color:0xffd58a,emissive:0xffb84a,emissiveIntensity:.8,roughness:.3}));lan.position.y=2.2;g.add(lan);
+const chain=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,.5,6),M(0x222222,.5,.8));chain.position.y=2.5;g.add(chain);
+// trees
+function tree(x,z,s){const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,1.4,10),M(0x5e3f26,.9));tr.position.y=.7;tr.castShadow=true;t.add(tr);
+ [[0,2,0,.95],[.45,1.6,.2,.7],[-.4,1.7,-.2,.75]].forEach(([a,b,c,r],i)=>{const f=new THREE.Mesh(new THREE.IcosahedronGeometry(r,3),M(i?0x6f8a3a:0x5a7a2e,.9));f.position.set(a,b,c);f.castShadow=true;t.add(f)});
+ t.position.set(x,0,z);t.scale.setScalar(s);world.add(t)}
+tree(-6,-5,1.3);tree(-9.5,0,1.2);tree(5,-8,1.4);tree(-1,-10,1.2);tree(8.5,-3,1.1);
+
+const ptr={x:0,y:0};let drag=0,lx=0,dr=false;
+addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width-.5;ptr.y=(e.clientY-r.top)/r.height-.5;if(dr){drag+=(e.clientX-lx)*.008;lx=e.clientX}});
+canvas.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId)});addEventListener('pointerup',()=>dr=false);
+let asp=1;
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);asp=w/h;camera.aspect=asp;camera.updateProjectionMatrix();if(asp>1.3)camera.setViewOffset(w,h,-w*.2,0,w,h);else camera.clearViewOffset()}
+new ResizeObserver(size).observe(canvas);size();
+const clk=new THREE.Clock();let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(hero);
+const ease=t=>1-Math.pow(1-t,3);
+function frame(){
+ const t=reduce?99:clk.getElapsedTime();
+ const k=ease(Math.min(Math.max((t-.3)/2.2,0),1));
+ roof.position.y=(1-k)*3.2;
+ posts.forEach((p,i)=>{const kk=ease(Math.min(Math.max((t-.05*i)/1.2,0),1));p.scale.y=Math.max(kk,.001);p.position.y=.32+1.15*kk});
+ const ang=.65+drag+(reduce?0:Math.sin(t*.15)*.35)+ptr.x*.5;
+ const dist=asp>1.3?15:19-Math.min(asp,1)*0;
+ camera.position.set(Math.sin(ang)*dist,5.4-ptr.y*1.4,Math.cos(ang)*dist);
+ camera.lookAt(world.position.x*.0,2.0,0);
+ lan.material.emissiveIntensity=.7+Math.sin(t*3)*.12;
+ renderer.render(scene,camera);}
+if(reduce)frame();else renderer.setAnimationLoop(()=>{if(vis)frame()});
+}catch(e){console.warn(e);document.getElementById('fb').style.display='block'}
+</script>
+</body>
+</html>

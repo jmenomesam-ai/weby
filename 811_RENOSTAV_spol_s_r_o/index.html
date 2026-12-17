@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENOSTAV, spol. s r.o. – stavby domů na klíč, rekonstrukce, Luhačovice</title>
+<meta name="description" content="RENOSTAV, spol. s r.o., Luhačovice: stavby domů na klíč, rekonstrukce, půdní vestavby, inženýrské sítě. Telefon +420 603 851 773.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#d6331f;--ink:#15171a;--grey:#e9e9e6;--mid:#6b6e72}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ribbon{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:7px 12px}
+header{display:grid;grid-template-columns:1fr auto;align-items:center;padding:18px clamp(18px,4vw,64px);gap:14px}
+.brand{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:24px;text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:12px;height:12px;background:var(--red);border-radius:50%;margin-right:10px}
+nav{display:flex;gap:30px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--red);color:#fff;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:18px;text-decoration:none;border-radius:2px;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.btn.w{background:#fff;color:var(--ink)}
+.btn.w:hover{background:var(--red);color:#fff}
+.hero{position:relative;height:min(86vh,780px);min-height:580px;background:linear-gradient(180deg,#f4f4f1 0%,#e3e4e0 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fallback{display:flex}
+.ht{position:absolute;left:clamp(18px,4vw,64px);top:50%;transform:translateY(-50%);max-width:560px;z-index:2}
+.ht .k{font-family:'Familjen Grotesk';font-weight:600;color:var(--red);font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.03em;margin:14px 0 20px}
+.ht p{font-size:20px;max-width:24em;color:#33373b}
+.ht .btn{margin-top:28px}
+.sl{padding:clamp(48px,7vw,110px) clamp(18px,4vw,64px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+h2{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,52px);line-height:1.04;letter-spacing:-.02em}
+.sl .intro p{margin-top:16px;color:var(--mid)}
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:26px 0;border-top:2px solid var(--ink);align-items:baseline}
+.list li:last-child{border-bottom:2px solid var(--ink)}
+.list b{font-family:'Familjen Grotesk';font-size:20px;color:var(--red)}
+.list h3{font-family:'Familjen Grotesk';font-size:clamp(24px,2.6vw,36px);line-height:1.1;font-weight:600}
+.list p{color:var(--mid);margin-top:4px}
+.kont{background:var(--red);color:#fff;padding:clamp(48px,7vw,100px) clamp(18px,4vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.kont h2{color:#fff}
+.tel{display:block;font-family:'Familjen Grotesk';font-weight:700;font-size:clamp(32px,5.4vw,72px);text-decoration:none;line-height:1.05;margin:16px 0;overflow-wrap:anywhere;letter-spacing:-.02em}
+.kont p{margin:4px 0}
+.kont a.m{text-decoration:underline;font-weight:600}
+footer{background:var(--ink);color:#9a9da1;font-size:14px;text-align:center;padding:18px 16px 90px}
+.fab{display:none}
+@media(max-width:860px){
+ nav a:not(.btn){display:none}
+ header .btn{display:none}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:320px;order:1}
+ .ht{position:relative;transform:none;left:auto;top:auto;padding:30px 18px 10px;max-width:none}
+ .sl,.kont{grid-template-columns:1fr}
+ .list li{grid-template-columns:44px 1fr}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:54px;box-shadow:0 10px 24px #0006}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon">Ukázka nového webu: RENOSTAV, spol. s r.o. – návrh k nezávaznému posouzení</div>
+<header><a class="brand" href="#top"><i></i>RENOSTAV</a><nav><a href="#nabidka">Co stavíme</a><a href="#kontakt">Kontakt</a><a class="btn" href="tel:+420603851773">Zavolat</a></nav></header>
+<main id="top">
+<div class="hero">
+ <div class="ht">
+  <span class="k">Stavební firma · Luhačovice</span>
+  <h1>Dům na klíč.<br>Od základů po střechu.</h1>
+  <p>Provozujeme stavební firmu. Stavíme domy na klíč, rekonstruujeme a vestavujeme podkroví.</p>
+  <a class="btn" href="tel:+420603851773">Zavolat +420 603 851 773</a>
+ </div>
+ <div id="scene" aria-label="Trojrozměrná scéna: rodinný dům s vestavbou v podkroví">
+  <div class="fallback"><svg viewBox="0 0 300 220" width="60%" role="img" aria-label="Rodinný dům"><rect x="60" y="100" width="180" height="90" fill="#f4f4f1" stroke="#15171a" stroke-width="3"/><path d="M45 105L150 30l105 75z" fill="#d6331f"/></svg></div>
+ </div>
+</div>
+
+<section class="sl" id="nabidka">
+ <div class="intro"><h2>Co pro vás postavíme</h2><p>Stavby domů, rekonstrukce, půdní vestavby i inženýrské sítě. Jiné stavební práce na dotaz.</p></div>
+ <ul class="list">
+  <li><b>01</b><div><h3>Stavby domů na klíč</h3><p>Celý dům od jednoho dodavatele.</p></div></li>
+  <li><b>02</b><div><h3>Rekonstrukce</h3><p>Nový život pro stávající stavbu.</p></div></li>
+  <li><b>03</b><div><h3>Půdní vestavby</h3><p>Další obytné místo pod střechou.</p></div></li>
+  <li><b>04</b><div><h3>Inženýrské sítě</h3><p>Přípojky a rozvody, které k domu patří.</p></div></li>
+  <li><b>05</b><div><h3>Jiné stavební práce</h3><p>Napište nebo zavolejte, co potřebujete.</p></div></li>
+ </ul>
+</section>
+
+<section class="kont" id="kontakt">
+ <div><h2>Zavolejte nám</h2><a class="tel" href="tel:+420603851773">+420 603 851 773</a></div>
+ <div>
+  <p>RENOSTAV, spol. s r.o.<br>Nábřeží 971, 763 26 Luhačovice</p>
+  <p><a class="m" href="https://mapy.cz/zakladni?q=N%C3%A1b%C5%99e%C5%BE%C3%AD%20971%2C%20763%2026%20Luha%C4%8Dovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+  <p style="margin-top:20px"><a class="btn w" href="tel:+420603851773">Zavolat</a></p>
+ </div>
+</section>
+</main>
+<footer>© RENOSTAV, spol. s r.o. · Nábřeží 971, 763 26 Luhačovice · ukázkový návrh</footer>
+<a class="btn fab" href="tel:+420603851773">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;
+host.prepend(r.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-6,10,8);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);const sc=sun.shadow.camera;sc.left=-9;sc.right=9;sc.top=9;sc.bottom=-9;sun.shadow.radius=6;sun.shadow.bias=-.0005;scene.add(sun);
+const M=(c,r=.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const wall=M(0xf6f4ee,.9),red=M(0xd6331f,.45),dark=M(0x2a2d31,.5),glass=new THREE.MeshPhysicalMaterial({color:0x9ec3d8,roughness:.05,metalness:.2,transmission:.2,transparent:true,opacity:.8});
+const house=new THREE.Group();scene.add(house);
+const add=(g,m,x,y,z,p=house)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;};
+// zaklad
+add(new RoundedBoxGeometry(7.4,.3,5.2,3,.06),M(0x8c8f93,.9),0,.15,0);
+// steny
+add(new RoundedBoxGeometry(6.6,2.6,4.4,3,.05),wall,0,1.6,0);
+// okna a dvere
+const win=(x,y,z,ry)=>{const gr=new THREE.Group();gr.position.set(x,y,z);gr.rotation.y=ry;house.add(gr);
+ add(new RoundedBoxGeometry(1.0,1.0,.1,2,.03),dark,0,0,.02,gr);add(new RoundedBoxGeometry(.8,.8,.06,2,.02),glass,0,0,.07,gr);
+ add(new THREE.BoxGeometry(.04,.8,.04),dark,0,0,.1,gr);add(new THREE.BoxGeometry(.8,.04,.04),dark,0,0,.1,gr);};
+[-2.2,2.2].forEach(x=>win(x,1.9,2.22,0));win(-2.2,1.9,-2.22,Math.PI);win(0,1.9,-2.22,Math.PI);win(2.2,1.9,-2.22,Math.PI);
+win(3.32,1.9,0,Math.PI/2);win(-3.32,1.9,0,-Math.PI/2);
+add(new RoundedBoxGeometry(1.0,1.6,.12,2,.03),red,0,1.1,2.22);
+add(new RoundedBoxGeometry(1.6,.1,.8,2,.03),dark,0,2.1,2.5);
+// strecha (prism)
+const roof=new THREE.Group();house.add(roof);
+const sh=new THREE.Shape();sh.moveTo(-2.7,0);sh.lineTo(2.7,0);sh.lineTo(0,2.0);sh.lineTo(-2.7,0);
+const rg=new THREE.ExtrudeGeometry(sh,{depth:7.4,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:3});
+rg.translate(0,0,-3.7);const rf=new THREE.Mesh(rg,red);rf.castShadow=rf.receiveShadow=true;rf.rotation.y=Math.PI/2;rf.scale.set(1,1,1);roof.add(rf);
+rf.rotation.y=0;
+// rotate so ridge runs along x: shape has width along x(7.4)... we want ridge along x -> shape in z-y plane
+rf.rotation.y=Math.PI/2;
+// vikyr
+const dormer=new THREE.Group();dormer.position.set(0,.8,.95);roof.add(dormer);
+add(new RoundedBoxGeometry(1.4,.9,1.0,2,.05),wall,0,0,0,dormer);
+const ds=new THREE.Shape();ds.moveTo(-.8,0);ds.lineTo(.8,0);ds.lineTo(0,.55);ds.lineTo(-.8,0);
+const dg=new THREE.ExtrudeGeometry(ds,{depth:1.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2});dg.translate(0,0,-.55);
+const dr=new THREE.Mesh(dg,dark);dr.position.y=.45;dr.castShadow=true;dormer.add(dr);
+add(new RoundedBoxGeometry(.7,.55,.06,2,.02),glass,0,0,.52,dormer);
+// komin
+add(new RoundedBoxGeometry(.45,1.1,.45,2,.05),M(0xb5b2aa,.9),-1.8,3.9,-.4);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.ShadowMaterial({opacity:.2}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;scene.add(gnd);
+roof.position.y=2.9;
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+const clock=new THREE.Clock();
+function tick(){const t=reduce?0:clock.getElapsedTime();const asp=host.clientWidth/host.clientHeight;
+ const lift=reduce?0:Math.max(0,Math.sin(t*.5))*.9;roof.position.y=2.9+lift;
+ house.rotation.y=(reduce?.6:.6+Math.sin(t*.2)*.35)+mx*.5;
+ cam.fov=asp<1.1?44:30;const d=asp<1.1?33:(asp>2?24:21);
+ cam.position.set(asp<1.1?0:-4.2,6.5-my*1.2,d);cam.lookAt(asp<1.1?0:-4.2+ (asp<1.1?0:-0),2.1,0);
+ r.render(scene,cam);}
+tick();
+if(!reduce)r.setAnimationLoop(tick);
+}catch(e){host.classList.add('nogl');}
+</script>
+</body>
+</html>

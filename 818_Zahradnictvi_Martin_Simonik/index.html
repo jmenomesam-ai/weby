@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahradnictví Bc. Martin Šimoník – Uherský Brod</title>
+<meta name="description" content="Zahradnictví Bc. Martin Šimoník, Vazová 2382, Uherský Brod: okrasné dřeviny, letničky, trvalky, ovocné stromky, hnojiva, pokojové rostliny, keramika. Telefon +420 572 637 371.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f4efe3;--ink:#1c1a17;--red:#a32a1d;--mute:#6d675b;--rule:#1c1a17}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ribbon{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:7px 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.mast{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--rule);padding:14px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;gap:12px}
+.mast a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.title{font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(46px,10.5vw,150px);line-height:.92;letter-spacing:-.03em;padding:24px 0 10px}
+.title i{font-weight:500;color:var(--red)}
+.sub{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;font-size:14px;letter-spacing:.06em;text-transform:uppercase;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.9fr);gap:0;margin-top:28px}
+.cols>div{padding:0 28px;border-right:1px solid var(--rule)}
+.cols>div:first-child{padding-left:0}
+.cols>div:last-child{border:0;padding-right:0}
+h2{font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-bottom:12px}
+.lead::first-letter{font-family:'Bodoni Moda',serif;font-weight:700;float:left;font-size:92px;line-height:.8;padding:8px 10px 0 0;color:var(--red)}
+.cols p{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--red)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+#scene{position:relative;aspect-ratio:3/4;width:100%;background:linear-gradient(#e9dfc7,#d9cba8);overflow:hidden;outline:1px solid var(--rule);outline-offset:6px}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fallback{display:flex}
+.cap{font-size:13px;color:var(--mute);margin-top:14px;font-style:italic}
+ul.l{list-style:none;padding:0}
+ul.l li{padding:9px 0;border-top:1px solid #1c1a1733;font-family:'Bodoni Moda',serif;font-size:21px}
+ul.l li:first-child{border-top:2px solid var(--ink)}
+.rate{margin-top:18px;font-size:14px;letter-spacing:.04em;color:var(--mute)}
+.contact{margin-top:60px;background:var(--ink);color:var(--paper);padding:clamp(36px,5vw,70px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.contact h2{color:var(--paper);font-size:clamp(32px,4vw,56px)}
+.tel{display:block;font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(32px,5.4vw,76px);text-decoration:none;color:#f3b9a8;line-height:1.05;margin:12px 0;overflow-wrap:anywhere}
+.contact p{margin:4px 0}
+.contact a.m{color:#f3b9a8;text-decoration:underline}
+.contact .btn{background:var(--paper);color:var(--ink);margin-top:14px}
+.contact .btn:hover{background:#f3b9a8}
+footer{background:#0e0d0b;color:#9a9486;text-align:center;font-size:14px;padding:18px 16px 90px}
+.fab{display:none}
+@media(max-width:900px){
+ .cols{grid-template-columns:1fr}
+ .cols>div{padding:0 0 30px;border:0}
+ .cols>div+div{border-top:1px solid var(--rule);padding-top:26px}
+ .contact .wrap{grid-template-columns:1fr}
+ #scene{aspect-ratio:1/1.05;max-width:520px;margin:0 auto}
+ .mast span:last-child{display:none}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:54px;box-shadow:0 10px 24px #0007}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Ukázka nového webu: Zahradnictví – Bc. Martin Šimoník – návrh k nezávaznému posouzení</div>
+<div class="wrap" id="top">
+ <div class="mast"><span>Uherský Brod · Vazová 2382</span><a href="tel:+420572637371">+420 572 637 371</a></div>
+ <h1 class="title">Zahradnictví <i>Šimoník</i></h1>
+ <div class="sub"><span>Bc. Martin Šimoník</span><span>Okrasné dřeviny · ovocné stromky · pokojové rostliny</span></div>
+
+ <div class="cols">
+  <div>
+   <h2>Zahrada začíná výběrem</h2>
+   <p class="lead">Provozujeme zahradnictví v Uherském Brodě. Najdete u nás okrasné dřeviny, letničky, trvalky a ovocné stromky, k tomu hnojiva a chemické postřiky.</p>
+   <p>Pokud potřebujete poradit, jaká rostlina se hodí k vám domů, zavolejte nebo se zastavte osobně.</p>
+   <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="tel:+420572637371">Zavolat</a><a class="btn o" href="#kontakt">Kde nás najdete</a></div>
+   <p class="rate">95,8 % spokojenosti · 5 hodnocení na Firmy.cz</p>
+  </div>
+  <div>
+   <div id="scene" aria-label="Trojrozměrná scéna: ovocný stromek, pokojová rostlina v keramice a pytel substrátu">
+    <div class="fallback"><svg viewBox="0 0 240 300" width="55%" role="img" aria-label="Ovocný stromek"><rect x="114" y="130" width="12" height="110" fill="#6b4a2c"/><circle cx="120" cy="100" r="62" fill="#5b8d3c"/><circle cx="96" cy="96" r="8" fill="#b3261e"/><circle cx="140" cy="116" r="8" fill="#b3261e"/></svg></div>
+   </div>
+   <p class="cap">Ovocný stromek, keramika a substrát – tři věci z naší nabídky.</p>
+  </div>
+  <div>
+   <h2>Z nabídky</h2>
+   <ul class="l">
+    <li>okrasné dřeviny</li><li>letničky a trvalky</li><li>ovocné stromky</li><li>hnojiva</li><li>chemické postřiky</li><li>pokojové rostliny</li><li>keramika</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div>
+   <h2>Navštivte nás v Uherském Brodě</h2>
+   <a class="tel" href="tel:+420572637371">+420 572 637 371</a>
+  </div>
+  <div>
+   <p>Zahradnictví – Bc. Martin Šimoník<br>Vazová 2382, 688 01 Uherský Brod</p>
+   <p><a class="m" href="https://mapy.cz/zakladni?q=Vazov%C3%A1%202382%2C%20688%2001%20Uhersk%C3%BD%20Brod" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+   <a class="btn" href="tel:+420572637371">Zavolat</a>
+  </div>
+ </div>
+</section>
+<footer>© Zahradnictví – Bc. Martin Šimoník · Vazová 2382, 688 01 Uherský Brod · ukázkový návrh</footer>
+<a class="btn fab" href="tel:+420572637371">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;
+host.prepend(r.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff0d6,2.3);sun.position.set(-4,8,6);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);const sc=sun.shadow.camera;sc.left=-5;sc.right=5;sc.top=6;sc.bottom=-4;sun.shadow.radius=5;sun.shadow.bias=-.0005;scene.add(sun);
+const std=(c,rg=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rg,metalness:m});
+const world=new THREE.Group();scene.add(world);
+const add=(g,m,x,y,z,p=world)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;};
+add(new THREE.CylinderGeometry(3,3.1,.25,64),std(0xcdbf9b,.9),0,-.12,0);
+// stromek v jute
+const tree=new THREE.Group();tree.position.set(-.2,0,0);world.add(tree);
+function jute(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#b8925a';x.fillRect(0,0,128,128);
+ for(let i=0;i<500;i++){x.strokeStyle='rgba(90,60,25,'+Math.random()*.25+')';x.beginPath();const px=Math.random()*128,py=Math.random()*128;x.moveTo(px,py);x.lineTo(px+Math.random()*10-5,py+Math.random()*10-5);x.stroke();}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const ball=add(new THREE.SphereGeometry(.7,32,20),new THREE.MeshStandardMaterial({map:jute(),roughness:1}),0,.55,0,tree);ball.scale.y=.78;
+add(new THREE.TorusGeometry(.5,.035,8,32),std(0x6b4a2c,.9),0,.85,0,tree).rotation.x=Math.PI/2;
+const trunk=add(new THREE.CylinderGeometry(.07,.11,2.3,12),std(0x6a4a2e,.9),0,1.9,0,tree);
+const lm=[std(0x5b8d3c,.6),std(0x4a7c30,.6),std(0x6fa04a,.6)];
+for(let i=0;i<26;i++){const a=i*2.39,h=2.2+Math.random()*1.3,rr=.2+Math.random()*.75;
+ const s=add(new THREE.SphereGeometry(.38+Math.random()*.18,14,10),lm[i%3],Math.cos(a)*rr,h,Math.sin(a)*rr,tree);s.scale.y=.8;}
+const ap=std(0xb3261e,.35);
+for(let i=0;i<9;i++){const a=i*1.7,rr=.7+Math.random()*.25,h=2.1+Math.random()*1.2;add(new THREE.SphereGeometry(.12,12,10),ap,Math.cos(a)*rr,h,Math.sin(a)*rr,tree);}
+// kvetinac s keramikou
+const prof=[[0,0],[.3,0],[.38,.05],[.55,.62],[.6,.7],[.6,.78],[.52,.78],[.5,.66],[0,.64]].map(p=>new THREE.Vector2(p[0],p[1]));
+const pot=add(new THREE.LatheGeometry(prof,32),new THREE.MeshStandardMaterial({color:0xe9e0cc,roughness:.35,side:THREE.DoubleSide}),1.7,0,1.2);
+add(new THREE.CylinderGeometry(.5,.5,.04,24),std(0x3a2a1c,1),1.7,.66,1.2);
+const pl=new THREE.Group();pl.position.set(1.7,.7,1.2);world.add(pl);
+for(let i=0;i<9;i++){const a=i*.7;const l=add(new THREE.SphereGeometry(.28,12,8),std(0x3f8a4b,.5),Math.cos(a)*.3,.35+Math.random()*.15,Math.sin(a)*.3,pl);l.scale.set(1.4,.35,.7);l.rotation.y=-a;l.rotation.z=.3;}
+for(let i=0;i<5;i++)add(new THREE.SphereGeometry(.11,10,8),std(0xe34a6f,.4),(Math.random()-.5)*.35,.8+Math.random()*.1,(Math.random()-.5)*.35,pl);
+// pytel substratu
+const bag=add(new RoundedBoxGeometry(1.2,.45,.8,4,.18),std(0x5a7d3a,.7),-1.8,.22,1.4);bag.rotation.y=.4;
+add(new RoundedBoxGeometry(.7,.02,.4,1,.01),std(0xf2ead6,.6),-1.8,.45,1.4).rotation.y=.4;
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.15}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.25;gnd.receiveShadow=true;scene.add(gnd);
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;});
+const clock=new THREE.Clock();
+function tick(){const t=reduce?0:clock.getElapsedTime();
+ world.rotation.y=.5+t*.15+mx*.6;
+ cam.position.set(0,4.6,13.5);cam.lookAt(0,1.9,0);
+ r.render(scene,cam);}
+tick();
+if(!reduce)r.setAnimationLoop(tick);
+}catch(e){host.classList.add('nogl');}
+</script>
+</body>
+</html>

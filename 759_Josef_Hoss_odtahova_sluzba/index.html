@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josef Höss – autoopravna a odtahová služba, Ostrožská Nová Ves</title>
+<meta name="description" content="Josef Höss – provoz autoopravny a odtahové služby v Ostrožské Nové Vsi. Zavolejte na +420 777 598 353.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Kalam:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --paper:#f0e4cb; --paper2:#e7d7b6; --brown:#3b2616; --brown2:#5a3b24; --rust:#b3441c; --olive:#6b6a2f; --cream:#fbf4e3;
+  --gut:clamp(16px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Alegreya',Georgia,serif;font-size:19px;line-height:1.55;color:var(--brown);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:3px}
+.hand{font-family:'Kalam',cursive}
+.bar{background:var(--brown);color:var(--cream);font-size:14px;text-align:center;padding:8px var(--gut);font-family:'Alegreya',serif}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px var(--gut)}
+.logo{font-family:'Young Serif',serif;font-size:clamp(18px,2.6vw,24px);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.1}
+.logo svg{flex:none}
+.hdtel{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;background:var(--rust);color:var(--cream);border-radius:10px 14px 10px 12px;text-decoration:none;font-weight:700;font-size:18px;white-space:nowrap;box-shadow:3px 4px 0 var(--brown)}
+.hdtel:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--brown)}
+
+/* hero – scéna v oblouku */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;padding:clamp(16px,3vw,40px) var(--gut) 0}
+.hero-txt{padding-bottom:clamp(32px,6vw,90px);position:relative}
+.note{display:inline-block;font-family:'Kalam',cursive;font-size:clamp(20px,2.4vw,26px);color:var(--rust);transform:rotate(-3deg);margin-bottom:6px}
+h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(2.5rem,5.8vw,5rem);line-height:1.02;letter-spacing:-.01em}
+h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(179,68,28,.28) 62% 90%,transparent 90%)}
+.lede{margin-top:22px;font-size:clamp(1.15rem,1.6vw,1.4rem);max-width:28em;color:var(--brown2)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;font-family:'Young Serif',serif;font-size:18px;text-decoration:none;border-radius:12px 16px 12px 14px;border:2px solid var(--brown);transition:.15s}
+.btn.r{background:var(--rust);border-color:var(--brown);color:var(--cream);box-shadow:4px 5px 0 var(--brown)}
+.btn.r:hover{transform:translate(2px,2px);box-shadow:2px 3px 0 var(--brown)}
+.btn.l{background:transparent}
+.btn.l:hover{background:var(--brown);color:var(--cream)}
+.arrow{position:absolute;right:-6%;bottom:6%;width:90px;color:var(--rust);transform:rotate(8deg)}
+.arch{position:relative;width:min(100%,540px);margin-inline:auto;aspect-ratio:3/4}
+.arch-in{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(180deg,#f7ecd2 0%,#ead7b0 60%,#d9bf90 100%);border:6px solid var(--brown);border-bottom:0;box-shadow:inset 0 0 0 4px var(--paper),10px 10px 0 rgba(59,38,22,.18)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.nogl canvas{display:none}
+.fb{display:none;position:absolute;inset:0;align-items:flex-end;justify-content:center}
+.nogl .fb{display:flex}
+.fb svg{width:92%;margin-bottom:8%}
+.arch .stamp{position:absolute;right:-8px;top:36%;z-index:3;background:var(--cream);border:2px solid var(--brown);padding:6px 14px;font-family:'Kalam',cursive;font-size:17px;transform:rotate(5deg);box-shadow:3px 3px 0 var(--brown);white-space:nowrap}
+.floor{height:14px;background:var(--brown);margin:0 var(--gut)}
+
+/* příběh – dva tisky */
+.story{padding:clamp(56px,9vw,130px) var(--gut);position:relative}
+h2{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.08}
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start;margin-top:36px}
+.twocol{display:grid;gap:34px}
+.twocol h3{font-family:'Young Serif',serif;font-weight:400;font-size:1.7rem;display:flex;align-items:center;gap:12px}
+.twocol h3 span{font-family:'Kalam',cursive;color:var(--rust);font-size:1.5rem}
+.twocol p{margin-top:8px;font-size:1.15rem;color:var(--brown2);max-width:28em}
+.prints{position:relative;padding:10px 0 40px}
+.print{background:var(--cream);padding:12px 12px 16px;box-shadow:0 12px 26px -10px rgba(59,38,22,.5);position:relative}
+.print img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#ccc}
+.print figcaption{font-family:'Kalam',cursive;font-size:17px;margin-top:10px;color:var(--brown2)}
+.print::before{content:"";position:absolute;top:-14px;left:50%;width:96px;height:28px;margin-left:-48px;background:rgba(206,170,98,.6);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.print.a{width:86%;transform:rotate(-2.2deg)}
+.print.b{width:72%;margin:-34px 0 0 auto;transform:rotate(2.4deg)}
+
+/* kontakt */
+.contact{background:var(--brown);color:var(--cream);padding:clamp(56px,9vw,120px) var(--gut);position:relative}
+.contact::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px;background:
+ radial-gradient(circle at 10px 0,transparent 9px,var(--brown) 10px) 0 0/20px 20px repeat-x}
+.contact h2{color:var(--cream)}
+.ctel{display:block;font-family:'Young Serif',serif;font-size:clamp(1.8rem,7.8vw,5.6rem);line-height:1.05;text-decoration:none;margin:22px 0 10px;white-space:nowrap;color:#ffd7a4;min-height:44px}
+.ctel:hover{color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);margin-top:36px;align-items:start}
+.cl{font-family:'Kalam',cursive;font-size:18px;color:#e9b27a}
+.cv{font-size:clamp(1.2rem,2vw,1.55rem);margin:0 0 22px;overflow-wrap:anywhere}
+.cv a{text-underline-offset:4px;text-decoration-color:#e9b27a}
+.maplink{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:2px solid var(--cream);border-radius:12px 16px 12px 14px;font-family:'Young Serif',serif;text-decoration:none;font-size:17px}
+.maplink:hover{background:var(--cream);color:var(--brown)}
+form{background:var(--cream);color:var(--brown);padding:clamp(22px,3vw,36px);border-radius:4px;display:grid;gap:14px;transform:rotate(1deg);box-shadow:8px 10px 0 rgba(0,0,0,.25);background-image:repeating-linear-gradient(transparent 0 33px,rgba(90,59,36,.12) 33px 34px)}
+form h3{font-family:'Kalam',cursive;font-weight:700;font-size:1.7rem;color:var(--rust)}
+label{font-family:'Kalam',cursive;font-size:17px}
+input,textarea{width:100%;font:inherit;font-size:17px;color:var(--brown);background:rgba(255,255,255,.7);border:2px solid var(--brown2);border-radius:6px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px dashed var(--rust);outline-offset:2px}
+form button{min-height:54px;border:2px solid var(--brown);background:var(--rust);color:var(--cream);font-family:'Young Serif',serif;font-size:18px;border-radius:12px 16px 12px 14px;cursor:pointer;box-shadow:3px 4px 0 var(--brown)}
+form button:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--brown)}
+footer{background:var(--brown);color:#cdb89a;padding:20px var(--gut) 30px;font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,.12)}
+.float{display:none}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .arch{width:min(100%,420px);order:-1}
+  .hero-txt{padding-top:10px}
+  .arrow{display:none}
+  .story-grid,.cg{grid-template-columns:minmax(0,1fr)}
+  .hdtel .num{display:none}
+  .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;min-height:58px;padding:0 26px;align-items:center;background:var(--rust);color:var(--cream);font-family:'Young Serif',serif;font-size:19px;border:2px solid var(--brown);border-radius:14px;text-decoration:none;box-shadow:4px 5px 0 var(--brown)}
+  body{padding-bottom:88px}
+  .arch .stamp{right:0}
+}
+@media (max-width:420px){.logo{font-size:16px}.logo svg{width:30px;height:30px}.hdtel{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Josef Höss – odtahová služba – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <a class="logo" href="#" aria-label="Josef Höss – odtahová služba">
+    <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b3441c" stroke="#3b2616" stroke-width="2"/><path d="M11 25h14l4-6h3M13 25v-7h8l3 7" stroke="#fbf4e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="27.5" r="2.2" fill="#fbf4e3"/><circle cx="26" cy="27.5" r="2.2" fill="#fbf4e3"/></svg>
+    <span>Josef Höss<br><small style="font-family:'Kalam',cursive;font-size:.62em;opacity:.8">autoopravna a odtahová služba</small></span>
+  </a>
+  <a class="hdtel" href="tel:+420777598353" aria-label="Zavolat na +420 777 598 353">☎ <span class="num">+420 777 598 353</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-txt">
+    <span class="note">poctivá práce, jedno číslo</span>
+    <h1>Opravíme to. <u>Odtáhneme</u> to.</h1>
+    <p class="lede">Josef Höss provozuje v Ostrožské Nové Vsi autoopravnu a odtahovou službu. Zavolejte a domluvte se přímo s ním.</p>
+    <div class="cta">
+      <a class="btn r" href="tel:+420777598353">Zavolat 777 598 353</a>
+      <a class="btn l" href="#kontakt">Napsat</a>
+    </div>
+    <svg class="arrow" viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 12c30-6 62 8 64 50"/><path d="M58 50l14 14 12-16"/></svg>
+  </div>
+  <div class="arch">
+    <div class="arch-in">
+      <div id="scene" role="img" aria-label="Trojrozměrný model osobního auta zvednutého na dílenském zvedáku, nad ním se houpe odtahový hák">
+        <div class="fb"><svg viewBox="0 0 400 300" fill="none" stroke="#3b2616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M60 270V60M340 270V60"/><path d="M60 150h60M340 150h-60"/>
+          <path d="M110 140l10-26q6-12 22-12h96q18 0 28 14l14 24"/><path d="M96 140h208q10 0 10 10v14H86v-14q0-10 10-10z" fill="#b3441c"/>
+          <circle cx="140" cy="166" r="20" fill="#3b2616"/><circle cx="270" cy="166" r="20" fill="#3b2616"/>
+          <path d="M200 20v60"/><path d="M200 80c-14 0-14 18 0 18" />
+        </svg></div>
+      </div>
+    </div>
+    <div class="stamp">autoopravna + odtah</div>
+  </div>
+</section>
+<div class="floor" aria-hidden="true"></div>
+
+<section class="story" id="provoz" aria-labelledby="h-story">
+  <h2 id="h-story">Dílna a odtahovka <span class="hand" style="color:var(--rust)">pod jednou střechou.</span></h2>
+  <div class="story-grid">
+    <div class="twocol">
+      <div>
+        <h3><span>1.</span>Autoopravna</h3>
+        <p>Provoz autoopravny v Ostrožské Nové Vsi. S čím se na dílnu obrátit, nejlépe probereme po telefonu.</p>
+      </div>
+      <div>
+        <h3><span>2.</span>Odtahová služba</h3>
+        <p>Když se auto nehne z místa, dopraví ho odtahová služba Josefa Hösse tam, kam je potřeba.</p>
+      </div>
+      <p class="hand" style="font-size:1.4rem;color:var(--rust);transform:rotate(-1.5deg)">Stačí zavolat, vše ostatní domluvíme.</p>
+    </div>
+    <div class="prints">
+      <figure class="print a">
+        <img src="img/vyveska.jpg" width="1200" height="800" alt="Vývěsní štít odtahové služby a autoservisu Josefa Hösse na vratech provozovny" loading="lazy">
+        <figcaption>Cedule na vratech provozovny</figcaption>
+      </figure>
+      <figure class="print b">
+        <img src="img/provozovna.jpg" width="1200" height="800" alt="Budova v Ostrožské Nové Vsi, ulice Osvobození" loading="lazy">
+        <figcaption>Osvobození 197, Ostrožská Nová Ves</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-k">
+  <h2 id="h-k">Zavolejte, <span class="hand" style="color:#ffd7a4">domluvíme se hned.</span></h2>
+  <a class="ctel" href="tel:+420777598353">+420 777 598 353</a>
+  <div class="cg">
+    <div>
+      <div class="cl">e-mail</div>
+      <div class="cv"><a href="mailto:hoss.odtahovka@seznam.cz">hoss.odtahovka@seznam.cz</a></div>
+      <div class="cl">adresa</div>
+      <div class="cv">Osvobození 197<br>687 22 Ostrožská Nová Ves</div>
+      <a class="maplink" href="https://mapy.cz/zakladni?q=Osvobození%20197%2C%20687%2022%20Ostrožská%20Nová%20Ves" target="_blank" rel="noopener">Ukázat na Mapy.cz</a>
+    </div>
+    <form id="f" novalidate>
+      <h3>Napište nám</h3>
+      <div><label for="n">Jméno</label><input id="n" autocomplete="name"></div>
+      <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+      <div><label for="m">Zpráva</label><textarea id="m" placeholder="Co potřebujete a kde auto stojí?"></textarea></div>
+      <button type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><span>© Josef Höss – odtahová služba</span><span>Návrh webu k nezávaznému posouzení</span></footer>
+<a class="float" href="tel:+420777598353" aria-label="Zavolat na +420 777 598 353">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var g=function(i){return document.getElementById(i).value.trim()};
+  location.href='mailto:hoss.odtahovka@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+g('n')+'\nTelefon: '+g('t')+'\n\n'+g('m'));
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const holder=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gl=null;
+try{gl=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){gl=null}
+if(!gl){holder.classList.add('nogl')}
+else{
+  gl.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;
+  gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.05;
+  holder.insertBefore(gl.domElement,holder.firstChild);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+  const lamp=new THREE.DirectionalLight(0xfff0d8,2.4);
+  lamp.position.set(-5,9,6);lamp.castShadow=true;lamp.shadow.mapSize.set(1024,1024);
+  Object.assign(lamp.shadow.camera,{left:-7,right:7,top:7,bottom:-5,near:1,far:30});lamp.shadow.radius=6;lamp.shadow.bias=-.0004;
+  scene.add(lamp);
+
+  const mt=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.1},o));
+  const C={
+    rustCar:mt(0xa93a1a,{clearcoat:1,clearcoatRoughness:.12,metalness:.25}),
+    glass:mt(0x1c2328,{roughness:.04,metalness:.3,clearcoat:1}),
+    tire:mt(0x121212,{roughness:.93,metalness:0}),
+    rim:mt(0xd2d4d6,{roughness:.2,metalness:1}),
+    post:mt(0x6d7a3a,{roughness:.4,metalness:.4,clearcoat:.6}),
+    steel:mt(0x8d9298,{roughness:.3,metalness:.95}),
+    black:mt(0x1b1b1b,{roughness:.6,metalness:.3}),
+    floor:mt(0xc9ae80,{roughness:.8,metalness:0}),
+    wood:mt(0x8a5a32,{roughness:.7,metalness:0}),
+    head:new THREE.MeshStandardMaterial({color:0xfff0c0,emissive:0xffe9a8,emissiveIntensity:1.2}),
+    tail:new THREE.MeshStandardMaterial({color:0xff3a22,emissive:0xff2a10,emissiveIntensity:1}),
+    hook:mt(0xc0532a,{roughness:.35,metalness:.7})
+  };
+  const sd=m=>{m.castShadow=m.receiveShadow=true;return m};
+  function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;
+    s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+  function ex(shape,d,b,m){const g=new THREE.ExtrudeGeometry(shape,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:12});
+    g.translate(0,0,-(d-2*b)/2);return sd(new THREE.Mesh(g,m))}
+  const bx=(w,h,d,r,m,b=.04)=>ex(rr(w-2*b,h-2*b,Math.max(.001,r-b)),d,b,m);
+
+  function tyre(R,w){
+    const g=new THREE.Group(),pts=[],q=Math.min(.13,w*.32);
+    pts.push(new THREE.Vector2(R*.58,-w/2));
+    for(let i=0;i<=6;i++){const a=-Math.PI/2+i/6*Math.PI/2;pts.push(new THREE.Vector2(R-q+Math.cos(a)*q,-w/2+q+Math.sin(a)*q))}
+    for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;pts.push(new THREE.Vector2(R-q+Math.cos(a)*q,w/2-q+Math.sin(a)*q))}
+    pts.push(new THREE.Vector2(R*.58,w/2));
+    const t=sd(new THREE.Mesh(new THREE.LatheGeometry(pts,40),C.tire));t.rotation.x=Math.PI/2;g.add(t);
+    const rim=sd(new THREE.Mesh(new THREE.CylinderGeometry(R*.6,R*.6,w*.8,32),C.rim));rim.rotation.x=Math.PI/2;g.add(rim);
+    for(let i=0;i<5;i++){const s=sd(new THREE.Mesh(new THREE.BoxGeometry(R*.12,R*.46,w*.86),C.steel));
+      const p=new THREE.Group();s.position.y=R*.3;p.add(s);p.rotation.z=i/5*Math.PI*2;g.add(p)}
+    const cap=sd(new THREE.Mesh(new THREE.CylinderGeometry(R*.16,R*.16,w*.9,16),C.black));cap.rotation.x=Math.PI/2;g.add(cap);
+    return g;
+  }
+
+  // ---------- sedan (čelem doleva) ----------
+  function sedan(){
+    const car=new THREE.Group();
+    const lower=bx(4.3,.62,1.8,.28,C.rustCar,.06);lower.position.set(0,.62,0);car.add(lower);
+    const cp=new THREE.Shape();
+    cp.moveTo(-1.15,0);cp.lineTo(-.55,.62);cp.quadraticCurveTo(-.4,.74,-.2,.74);cp.lineTo(.7,.74);cp.quadraticCurveTo(1.0,.7,1.2,.4);cp.lineTo(1.55,0);cp.lineTo(-1.15,0);
+    const cab=ex(cp,1.6,.08,C.rustCar);cab.position.set(0,.88,0);car.add(cab);
+    const gp=new THREE.Shape();gp.moveTo(-.92,.02);gp.lineTo(-.5,.58);gp.lineTo(.68,.6);gp.lineTo(1.1,.02);gp.lineTo(-.92,.02);
+    const gla=ex(gp,1.64,.02,C.glass);gla.position.set(0,.94,0);car.add(gla);
+    const wh=[];
+    [[-1.42],[1.38]].forEach(([x])=>[-.86,.86].forEach(z=>{const w=tyre(.42,.3);w.position.set(x,.42,z);car.add(w);wh.push(w)}));
+    [-.6,.6].forEach(z=>{const h=sd(new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),C.head));h.scale.set(.5,.8,1.4);h.position.set(-2.16,.82,z);car.add(h);
+      const t=sd(new THREE.Mesh(new THREE.BoxGeometry(.06,.12,.4),C.tail));t.position.set(2.17,.86,z);car.add(t)});
+    const bump=bx(.18,.2,1.7,.08,C.black,.02);bump.position.set(-2.2,.5,0);car.add(bump);
+    const bump2=bx(.18,.2,1.7,.08,C.black,.02);bump2.position.set(2.2,.5,0);car.add(bump2);
+    car.userData.wh=wh;return car;
+  }
+
+  // podlaha – dřevěná kulatá plošina
+  const plat=sd(new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.8,.3,64),C.floor));plat.position.y=-.15;scene.add(plat);
+  const ring=sd(new THREE.Mesh(new THREE.TorusGeometry(5.7,.1,10,80),C.wood));ring.rotation.x=Math.PI/2;ring.position.y=0;scene.add(ring);
+  // dvousloupový dílenský zvedák (sloupy po stranách auta)
+  const rig=new THREE.Group();scene.add(rig);
+  const carriages=[],arms=[];
+  [-1.8,1.8].forEach(x=>{
+    const post=bx(.5,4.6,.55,.1,C.post);post.position.set(x,2.3,0);rig.add(post);
+    const base=bx(1.2,.12,1.3,.05,C.steel,.02);base.position.set(x,.06,0);rig.add(base);
+    const top=bx(.6,.2,.8,.06,C.post,.02);top.position.set(x,4.7,0);rig.add(top);
+    const cr=bx(.7,.7,.8,.08,C.steel,.03);cr.position.set(x,1,0);rig.add(cr);carriages.push(cr);
+    [-1.25,1.25].forEach(z=>{
+      const a=bx(1.3,.14,.24,.04,C.steel,.02);a.position.set(x*.62,1,z*.5);
+      // rameno vede od sloupu pod práh vozu, šikmo k přední/zadní nápravě
+      a.rotation.y=(x>0?-1:1)*Math.atan2(z*.5,0.01)*0+ (z>0?.55:-.55)*(x>0?1:-1);
+      rig.add(a);
+      const pad=sd(new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.1,18),C.black));pad.position.set(x*.62,1.1,z*.5);rig.add(pad);
+      arms.push({a,pad,x,z});
+    });
+  });
+  const beam=bx(4.1,.25,.4,.05,C.post,.02);beam.position.set(0,4.82,0);rig.add(beam);
+  // auto na zvedáku
+  const car=sedan();car.position.set(0,.2,0);car.rotation.y=Math.PI/2;scene.add(car);
+  // pneumatiky vedle
+  [[3.5,0,2.8],[3.5,.36,2.8],[4.0,0,1.9]].forEach(([x,y,z],i)=>{
+    const t=tyre(.5,.36);t.rotation.x=Math.PI/2;t.position.set(x,y+.18,z);t.rotation.set(Math.PI/2,0,0);scene.add(t);
+  });
+  // nářaďák
+  const tb=bx(1.1,.7,.6,.08,C.hook,.03);tb.position.set(-3.6,.35,-2.5);tb.rotation.y=.4;scene.add(tb);
+  const tbl=bx(.9,.1,.4,.04,C.black,.02);tbl.position.set(-3.6,.74,-2.5);tbl.rotation.y=.4;scene.add(tbl);
+
+  // odtahový hák zavěšený shora (kyvadlo)
+  const pend=new THREE.Group();pend.position.set(-3.2,7.2,1.2);scene.add(pend);
+  const chainLen=3.6;
+  for(let i=0;i<14;i++){const l=sd(new THREE.Mesh(new THREE.TorusGeometry(.1,.026,8,14),C.steel));l.position.y=-i*chainLen/14;l.rotation.y=i%2?Math.PI/2:0;pend.add(l)}
+  const hookBody=sd(new THREE.Mesh(new THREE.TorusGeometry(.32,.07,12,32,Math.PI*1.4),C.hook));hookBody.position.y=-chainLen-.3;hookBody.rotation.z=Math.PI*.8;pend.add(hookBody);
+  const hookTop=bx(.2,.36,.2,.06,C.hook,.02);hookTop.position.y=-chainLen-.1;pend.add(hookTop);
+  const bracket=bx(.5,.2,.5,.05,C.steel,.02);bracket.position.y=.1;pend.add(bracket);
+  const ceil=sd(new THREE.Mesh(new THREE.BoxGeometry(.2,5,.2),C.steel));ceil.position.set(-3.2,9.8,1.2);scene.add(ceil);
+
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.ShadowMaterial({opacity:.25}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=.001;ground.receiveShadow=true;scene.add(ground);
+
+  const target=new THREE.Vector3(0,2.5,0);
+  let aim={x:0,y:0},cur={x:0,y:0};
+  function size(){const w=holder.clientWidth||400,h=holder.clientHeight||500;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  function draw(){
+    const d=24,az=.75+cur.x*.35,el=.26+cur.y*.06;
+    cam.position.set(target.x+Math.sin(az)*Math.cos(el)*d,target.y+Math.sin(el)*d,target.z+Math.cos(az)*Math.cos(el)*d);
+    cam.lookAt(target);gl.render(scene,cam);
+  }
+  const ease=x=>x*x*(3-2*x);
+  function pose(t){
+    const k=ease((Math.sin(t*.5-1.1)+1)/2);
+    const h=.2+2.3*k;
+    car.position.y=h;
+    carriages.forEach(c=>c.position.y=h+.35);
+    arms.forEach(o=>{o.a.position.y=h+.3;o.pad.position.y=h+.42});
+    pend.rotation.z=Math.sin(t*.9)*.09;pend.rotation.x=Math.sin(t*.7+1)*.05;
+  }
+  new ResizeObserver(()=>{size();draw()}).observe(holder);
+  addEventListener('pointermove',e=>{const r=holder.getBoundingClientRect();aim.x=((e.clientX-r.left)/r.width-.5)*2;aim.y=((e.clientY-r.top)/r.height-.5)*2});
+  size();pose(2.4);draw();
+  if(!reduce){
+    let run=true;
+    new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(loop)}).observe(holder);
+    function loop(ts){if(!run)return;cur.x+=(aim.x-cur.x)*.04;cur.y+=(aim.y-cur.y)*.04;pose(ts/1000);draw();requestAnimationFrame(loop)}
+    requestAnimationFrame(loop);
+  }
+}
+</script>
+</body>
+</html>

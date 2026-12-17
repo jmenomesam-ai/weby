@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondřej Trnka – krovy a dřevěné konstrukce | Prusinovice</title>
+<meta name="description" content="Realizace dřevěných konstrukčních systémů i krovů. Prusinovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f5f4ef;--white:#fff;--sage:#8fa38a;--sage-d:#4f6650;--wood:#c9985b;--ink:#232a24;--mut:#68716a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:4px}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.demo{background:var(--ink);color:#dfe5dd;font-size:14px;text-align:center;padding:7px 14px;line-height:1.35}
+.stage{position:relative;height:min(88vh,860px);min-height:560px;background:radial-gradient(120% 90% at 70% 35%,#fff 0%,#eef0e8 55%,#dfe5d9 100%);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;left:30%;top:14%;width:44%;display:none}
+.top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,70px)}
+.logo{font-weight:700;text-decoration:none;font-size:1.05rem;letter-spacing:.02em}
+.logo span{font-weight:500;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;font-size:1rem;border:2px solid var(--ink);transition:background .2s,color .2s,transform .2s;cursor:pointer}
+.pill:hover{background:var(--sage-d);border-color:var(--sage-d);transform:translateY(-2px)}
+.pill.ghost{background:transparent;color:var(--ink)}
+.pill.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.headline{position:absolute;z-index:3;left:clamp(18px,5vw,70px);bottom:clamp(30px,6vw,70px);max-width:min(560px,46vw)}
+.eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-d);font-weight:600;margin-bottom:14px}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.02em}
+h1 i{color:var(--sage-d)}
+.headline p{margin:18px 0 24px;color:var(--mut);max-width:26em}
+.replay{position:absolute;z-index:3;right:clamp(18px,5vw,70px);bottom:26px;font:inherit;font-size:.92rem;font-weight:600;background:rgba(255,255,255,.8);border:1px solid #cfd6cb;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;color:var(--ink);backdrop-filter:blur(6px)}
+.replay:hover{background:#fff}
+.sec{padding:clamp(60px,8vw,120px) 0}
+.pad{padding:0 clamp(18px,5vw,70px)}
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,4.6vw,4rem);line-height:1.04;letter-spacing:-.015em}
+.lead{color:var(--mut);max-width:32em;margin-top:14px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:38px clamp(18px,5vw,70px) 30px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+.rail article{flex:0 0 min(80vw,440px);scroll-snap-align:start;background:var(--white);border-radius:28px;padding:34px 30px 40px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 50px -36px rgba(35,42,36,.5)}
+.rail article:nth-child(2){background:var(--sage);color:#fff}
+.rail article:nth-child(2) p{color:#eef3ec}
+.rail article:nth-child(3){background:#e7ebe1}
+.rail .n{font-family:'Instrument Serif',serif;font-size:4.2rem;line-height:1;color:var(--wood)}
+.rail article:nth-child(2) .n{color:#e9d3b0}
+.rail h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:2rem;line-height:1.1;margin:14px 0 10px}
+.rail p{color:var(--mut);font-size:1.02rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,6vw,100px);align-items:end}
+.phone{display:block;font-family:'Instrument Serif',serif;font-size:clamp(2.2rem,10.5vw,5.4rem);line-height:1;text-decoration:none;white-space:nowrap;margin:22px 0;color:var(--ink)}
+.phone:hover{color:var(--sage-d)}
+.info{display:grid;gap:18px;list-style:none}
+.info b{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-d)}
+.big{display:flex;min-height:68px;font-size:1.25rem;padding:0 38px}
+.contact{background:var(--white);border-radius:36px 36px 0 0;box-shadow:0 -30px 60px -50px rgba(35,42,36,.5)}
+footer{background:var(--white);padding:24px 18px 96px;text-align:center;color:var(--mut);font-size:.92rem}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:60;min-height:56px;padding:0 26px;border-radius:999px;background:var(--sage-d);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 14px 28px -8px rgba(35,42,36,.6)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:860px){
+ .stage{height:auto;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff,#e8ece2)}
+ .stage canvas{position:relative;height:72vw;min-height:300px;max-height:480px}
+ .top{position:relative;padding:16px 18px 0}
+ .fb{position:absolute;left:25%;top:20%;width:50%}
+ .headline{position:relative;left:auto;bottom:auto;max-width:none;padding:6px 18px 84px}
+ .replay{right:auto;left:18px;bottom:12px}
+ .cols{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+}
+@media (max-width:420px){.pill{width:100%}.top .pill{display:none}.rail article{padding:28px 22px 32px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Ondřej Trnka – návrh k nezávaznému posouzení</div>
+<main>
+<header class="stage" id="top">
+  <canvas id="c" aria-label="3D model dřevěného krovu, který se skládá z trámů"></canvas>
+  <svg class="fb" id="fb" viewBox="0 0 300 200" role="img" aria-label="Dřevěný krov"><g stroke="#c9985b" stroke-width="8" stroke-linecap="round" fill="none"><path d="M30 170 150 40 270 170Z"/><path d="M90 105h120M150 40v130M150 170 100 110M150 170 200 110"/></g></svg>
+  <div class="top"><a class="logo" href="#top">Ondřej Trnka <span>· dřevěné konstrukce</span></a><a class="pill" href="tel:+420774280310">Zavolat</a></div>
+  <div class="headline">
+    <div class="eyebrow">Prusinovice · dřevěné konstrukce a krovy</div>
+    <h1>Krov, který <i>drží</i> celý dům.</h1>
+    <p>Realizace dřevěných konstrukčních systémů i krovů.</p>
+    <a class="pill" href="tel:+420774280310">Zavolat +420 774 280 310</a>
+  </div>
+  <button class="replay" id="replay" type="button">Sestavit krov znovu</button>
+</header>
+
+<section class="sec" id="sluzby">
+  <div class="pad"><h2 class="reveal">Co zhotovuji</h2><p class="lead reveal">Dřevo, které nese střechu i celou stavbu. Přejeďte do strany.</p></div>
+  <div class="rail" tabindex="0" aria-label="Služby, posouvejte do strany">
+    <article class="reveal"><div><span class="n">01</span><h3>Dřevěné konstrukční systémy</h3><p>Nosné konstrukce ze dřeva pro stavby, od základního rámu až po hotový systém.</p></div></article>
+    <article class="reveal"><div><span class="n">02</span><h3>Krovy</h3><p>Střešní konstrukce, které nesou krytinu a odolávají počasí. Tesařská práce na míru střeše.</p></div></article>
+    <article class="reveal"><div><span class="n">03</span><h3>Domluva předem</h3><p>Zavolejte a popište, co stavíte. Společně probereme, jak na to.</p></div></article>
+  </div>
+</section>
+
+<section class="contact sec" id="kontakt">
+  <div class="pad cols">
+    <div class="reveal">
+      <div class="eyebrow">Kontakt</div>
+      <h2>Zavolejte, probereme to.</h2>
+      <a class="phone" href="tel:+420774280310">+420 774 280 310</a>
+      <a class="pill big" href="tel:+420774280310">Zavolat</a>
+    </div>
+    <ul class="info reveal">
+      <li><b>Jméno</b>Ondřej Trnka</li>
+      <li><b>Adresa</b>K Hrádku 267, 768 42 Prusinovice</li>
+      <li><b>Mapa</b><a href="https://mapy.cz/zakladni?q=K%20Hr%C3%A1dku%20267%2C%20768%2042%20Prusinovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>Ondřej Trnka · dřevěné konstrukce a krovy · Prusinovice</footer>
+<a class="fab" href="tel:+420774280310">Zavolat</a>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const canvas=document.getElementById('c'),stage=document.getElementById('top');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(28,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff3e0,2.2);sun.position.set(-6,11,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});sun.shadow.radius=6;sun.shadow.bias=-.0004;scene.add(sun);
+const wood=new THREE.MeshStandardMaterial({color:0xd9ae74,roughness:.62});
+const woodD=new THREE.MeshStandardMaterial({color:0xc39455,roughness:.65});
+const world=new THREE.Group();scene.add(world);
+const slab=new THREE.Mesh(new RoundedBoxGeometry(6.6,.3,7.4,4,.1),new THREE.MeshStandardMaterial({color:0xe9ece3,roughness:.9}));slab.position.y=-.15;slab.receiveShadow=slab.castShadow=true;world.add(slab);
+const sage=new THREE.Mesh(new THREE.CylinderGeometry(9,9,.05,64),new THREE.MeshStandardMaterial({color:0xcdd7c6,roughness:1}));sage.position.y=-.32;sage.receiveShadow=true;world.add(sage);
+const WH=2.4,SP=2.7,RH=2.2,Z0=-3,DZ=1.5,NT=5;
+function bar(len,h,d,x,y,z,rz,m=wood){const b=new THREE.Mesh(new RoundedBoxGeometry(len,h,d,3,Math.min(h,d)*.3),m);b.position.set(x,y,z);b.rotation.z=rz;b.castShadow=b.receiveShadow=true;return b}
+const ang=Math.atan2(RH,SP),L=Math.hypot(SP,RH);
+const pieces=[]; // each {mesh,delay}
+// wall frame
+const wallFrame=new THREE.Group();world.add(wallFrame);
+for(const sx of[-1,1]){wallFrame.add(bar(.16,.16,6.4,sx*SP,.08,0,0,woodD));wallFrame.add(bar(.2,.16,6.4,sx*SP,WH,0,0,woodD));
+ for(let j=0;j<9;j++){const s=new THREE.Mesh(new RoundedBoxGeometry(.14,WH-.16,.14,3,.04),wood);s.position.set(sx*SP,WH/2,-3+j*.75);s.castShadow=true;wallFrame.add(s)}}
+const trusses=[];
+for(let i=0;i<NT;i++){const t=new THREE.Group();const z=Z0+i*DZ;t.position.z=z;
+ t.add(bar(SP*2+.2,.2,.14,0,WH+.12,0,0));
+ t.add(bar(L+.1,.2,.14,-SP/2,WH+RH/2+.12,0,ang));t.add(bar(L+.1,.2,.14,SP/2,WH+RH/2+.12,0,-ang));
+ t.add(bar(.14,RH*.62,.14,0,WH+RH*.31+.12,0,0,woodD));
+ t.add(bar(SP*.98,.14,.12,0,WH+RH*.5+.12,0,0,woodD));
+ const sl=Math.hypot(SP/2,RH*.5),sa=Math.atan2(RH*.5,SP/2);
+ t.add(bar(sl,.12,.12,-SP/4,WH+RH*.25+.12,0,-sa,woodD));t.add(bar(sl,.12,.12,SP/4,WH+RH*.25+.12,0,sa,woodD));
+ world.add(t);trusses.push(t)}
+const purl=new THREE.Group();world.add(purl);
+purl.add(bar(.16,.16,6.6,0,WH+RH+.12,0,0));
+for(const sx of[-1,1]){const p=new THREE.Mesh(new RoundedBoxGeometry(.14,.14,6.6,3,.04),woodD);p.position.set(sx*SP/2,WH+RH/2+.24,0);p.castShadow=true;purl.add(p);
+ const e=new THREE.Mesh(new RoundedBoxGeometry(.14,.14,6.6,3,.04),woodD);e.position.set(sx*(SP+.05),WH+.04,0);purl.add(e)}
+// battens (laths) fan-in
+const laths=[];
+for(const sx of[-1,1])for(let k=0;k<5;k++){const f=(k+.5)/5;const l=bar(.09,.05,6.6,sx*(SP*(1-f)),WH+RH*f+.26,0,0,wood);l.rotation.z=-sx*ang;laths.push(l);world.add(l)}
+// ground trims: little pegs of grass dots omitted; keep clean
+const ptr={x:0,y:0};let drag=0,lx=0,dr=false;
+addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width-.5;ptr.y=(e.clientY-r.top)/r.height-.5;if(dr){drag+=(e.clientX-lx)*.008;lx=e.clientX}});
+canvas.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId)});addEventListener('pointerup',()=>dr=false);
+let asp=1;
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);asp=w/h;camera.aspect=asp;camera.updateProjectionMatrix();if(asp>1.3)camera.setViewOffset(w,h,-w*.17,-h*.02,w,h);else camera.clearViewOffset()}
+new ResizeObserver(size).observe(canvas);size();
+let t0=performance.now();document.getElementById('replay').onclick=()=>{t0=performance.now()};
+let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(stage);
+const ease=t=>1-Math.pow(1-t,3),cl=(v)=>Math.min(Math.max(v,0),1);
+function frame(){
+ const t=reduce?99:(performance.now()-t0)/1000;
+ trusses.forEach((tr,i)=>{const k=ease(cl((t-.4-i*.45)/1.3));tr.position.y=(1-k)*5;tr.rotation.z=(1-k)*.0});
+ const kp=ease(cl((t-.4-NT*.45)/1.2));purl.position.y=(1-kp)*5;purl.position.x=0;
+ laths.forEach((l,i)=>{const k=ease(cl((t-.4-NT*.45-1.1-i*.12)/.9));l.position.y=l.userData.y??(l.userData.y=l.position.y);l.position.y=l.userData.y+(1-k)*5});
+ const a=.6+drag+(reduce?0:Math.sin(t*.18)*.3)+ptr.x*.5;
+ camera.position.set(Math.sin(a)*17,6.2-ptr.y*1.5,Math.cos(a)*17);camera.lookAt(0,2.2,0);
+ renderer.render(scene,camera)}
+if(reduce)frame();else renderer.setAnimationLoop(()=>{if(vis)frame()});
+}catch(e){console.warn(e);document.getElementById('fb').style.display='block'}
+</script>
+</body>
+</html>

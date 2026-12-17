@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pavel Barbořák – autoservis a pneuservis, Slušovice</title>
+<meta name="description" content="Pavel Barbořák, Slušovice: drobné mechanické opravy, diagnostika, výměny provozních kapalin, příprava STK a měření emisí, vyřízení pojistné události.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0b2447;--ink2:#3a4f73;--blue:#1d4ed8;--sky:#dbe9fb;--paper:#f3f8ff;--line:#b9cde8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:clip;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.demo{background:var(--ink);color:#cfe0ff;text-align:center;font-size:13px;padding:7px 12px;letter-spacing:.02em}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,5vw,64px);flex-wrap:wrap}
+.logo{font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:50%;border:3px solid var(--blue);position:relative;display:inline-block}
+.logo i:after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--blue)}
+.tel{font-family:'Red Hat Display',sans-serif;font-weight:700;text-decoration:none;background:var(--blue);color:#fff;border-radius:999px;padding:11px 22px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(16px,4vw,48px) clamp(16px,5vw,64px) clamp(40px,6vw,80px);max-width:1360px;margin:auto}
+.eyebrow{font-weight:700;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+h1{font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:clamp(2.2rem,5.2vw,4.3rem);line-height:1.04;margin:14px 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:1.15rem;color:var(--ink2);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-family:'Red Hat Display',sans-serif}
+.btn.p{background:var(--ink);color:#fff}.btn.s{border:2px solid var(--ink)}
+.portal{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:center}
+.portal:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--sky) 70%);border:1.5px solid var(--line)}
+.portal:after{content:"";position:absolute;inset:-4%;border-radius:50%;border:1px dashed var(--line)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:12%}
+#scene.nogl .fb{display:block}
+.tick{position:absolute;font-size:.72rem;letter-spacing:.1em;color:var(--ink2);background:var(--paper);padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.t1{top:6%;left:8%}.t2{bottom:8%;right:4%}
+section{padding:clamp(48px,7vw,96px) clamp(16px,5vw,64px);max-width:1360px;margin:auto}
+h2{font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.015em;margin-bottom:10px}
+.sv{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+.sv ol{list-style:none;padding:0;counter-reset:n}
+.sv li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;gap:12px;padding:20px 0;border-top:1px solid var(--line);font-size:1.12rem;align-items:baseline}
+.sv li:last-child{border-bottom:1px solid var(--line)}
+.sv li:before{content:counter(n,decimal-leading-zero);font-family:'Red Hat Display',sans-serif;font-weight:900;color:var(--blue)}
+.sv li b{display:block;font-family:'Red Hat Display',sans-serif;font-size:1.2rem}
+.sv li span{color:var(--ink2);font-size:.98rem}
+.about{background:var(--ink);color:#e6efff;max-width:none;padding-left:0;padding-right:0}
+.about>div{max-width:1360px;margin:auto;padding:0 clamp(16px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);align-items:center}
+.about p{font-size:1.2rem;color:#cfe0ff}
+.about h2{color:#fff}
+.about .stk{display:flex;gap:14px;flex-wrap:wrap}
+.chip{border:1.5px solid #5d86d6;border-radius:999px;padding:10px 18px;font-weight:700}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);align-items:start}
+.bigtel{display:block;font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:clamp(1.7rem,4.2vw,3rem);color:var(--blue);text-decoration:none;margin:14px 0;white-space:nowrap}
+.addr{font-size:1.15rem}
+.addr a{color:var(--blue);font-weight:700}
+.callbox{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:32px}
+.callbox p{color:var(--ink2);margin-bottom:18px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-family:'Red Hat Display',sans-serif;border-radius:999px;padding:14px 24px;min-height:48px;align-items:center;box-shadow:0 10px 30px rgba(29,78,216,.45)}
+footer{text-align:center;color:var(--ink2);font-size:.85rem;padding:28px 16px 90px}
+@media(max-width:860px){.hero,.sv,.about>div,.contact{grid-template-columns:1fr}.portal{max-width:440px}.fab{display:inline-flex}.tel{padding:10px 16px}.bigtel{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Pavel Barbořák – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Pavel Barbořák</a>
+  <a class="tel" href="tel:+420603264310">603 264 310</a>
+</header>
+<main id="top">
+<div class="hero">
+  <div>
+    <div class="eyebrow">Autoservis a pneuservis · Slušovice</div>
+    <h1>Servis, který <em>vyřeší auto</em> od brzd po STK.</h1>
+    <p class="lead">Provozuji autoservis a pneuservis. Opravím drobné závady, vyměním provozní kapaliny, zajistím a připravím STK včetně měření emisí a vyřídím i pojistnou událost.</p>
+    <div class="cta"><a class="btn p" href="tel:+420603264310">Zavolat 603 264 310</a><a class="btn s" href="#kontakt">Kde nás najdete</a></div>
+  </div>
+  <div class="portal">
+    <div id="scene" aria-label="Trojrozměrný model brzdového kotouče s třmenem">
+      <svg class="fb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="#c4d3e8" stroke="#0b2447" stroke-width="3"/><circle cx="100" cy="100" r="30" fill="#f3f8ff" stroke="#0b2447" stroke-width="3"/><path d="M130 28a78 78 0 0 1 36 40l-28 12a48 48 0 0 0-22-24z" fill="#1d4ed8"/></svg>
+    </div>
+    <span class="tick t1">BRZDOVÝ KOTOUČ</span><span class="tick t2">DIAGNOSTIKA · STK</span>
+  </div>
+</div>
+
+<section class="sv" id="sluzby">
+  <div><div class="eyebrow">Co dělám</div><h2>Pět věcí, se kterými se na mě můžete obrátit.</h2></div>
+  <ol>
+    <li><div><b>Drobné mechanické opravy</b><span>Servis motorových vozidel.</span></div></li>
+    <li><div><b>Diagnostika</b><span>Zjištění, co se s autem děje.</span></div></li>
+    <li><div><b>Výměny provozních kapalin</b><span>Pravidelná údržba vozu.</span></div></li>
+    <li><div><b>STK včetně měření emisí</b><span>Zajištění a příprava vozidla na kontrolu.</span></div></li>
+    <li><div><b>Vyřízení pojistné události</b><span>Kompletní vyřízení.</span></div></li>
+  </ol>
+</section>
+
+<section class="about">
+  <div>
+    <div><div class="eyebrow" style="color:#8fb2f5">Autoservis i pneuservis</div><h2>Všechno na jednom místě ve Slušovicích.</h2></div>
+    <div><p>Auto nemusíte vozit po několika dílnách. Servis, pneuservis, příprava na STK i papírování kolem pojistné události se řeší na jedné adrese.</p><br><div class="stk"><span class="chip">Servis</span><span class="chip">Pneuservis</span><span class="chip">STK + emise</span><span class="chip">Pojistná událost</span></div></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div>
+    <div class="eyebrow">Kontakt</div><h2>Domluvte se telefonem.</h2>
+    <a class="bigtel" href="tel:+420603264310">+420 603 264 310</a>
+    <p class="addr">K Teplinám 625<br>763 15 Slušovice<br><a href="https://mapy.cz/zakladni?q=K%20Teplin%C3%A1m%20625%2C%20763%2015%20Slu%C5%A1ovice" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+  </div>
+  <div class="callbox"><h2 style="font-size:1.5rem">Máte dotaz k autu?</h2><p>Nejrychlejší je zavolat. Popište, co se děje, a domluvíte se na dalším postupu.</p><a class="btn p" style="font-size:1.2rem;min-height:56px;width:100%" href="tel:+420603264310">Zavolat</a></div>
+</section>
+</main>
+<footer>Pavel Barbořák · K Teplinám 625, 763 15 Slušovice · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420603264310">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+host.appendChild(R.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.2,9.8);
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});scene.add(key);
+const metal=new THREE.MeshStandardMaterial({color:0xcfd6df,metalness:1,roughness:.28});
+const dark=new THREE.MeshStandardMaterial({color:0x2a3446,metalness:.8,roughness:.45});
+const paint=new THREE.MeshPhysicalMaterial({color:0x1d4ed8,metalness:.2,roughness:.25,clearcoat:1,clearcoatRoughness:.08});
+const root=new THREE.Group();scene.add(root);
+const disc=new THREE.Group();root.add(disc);
+const sh=new THREE.Shape();sh.absarc(0,0,1.5,0,Math.PI*2,false);
+const c=new THREE.Path();c.absarc(0,0,.62,0,Math.PI*2,true);sh.holes.push(c);
+for(let i=0;i<20;i++){for(const [r,o] of [[1.0,0],[1.25,.5]]){const a=(i+o)/20*Math.PI*2;const p=new THREE.Path();p.absarc(Math.cos(a)*r,Math.sin(a)*r,.065,0,Math.PI*2,true);sh.holes.push(p)}}
+const dg=new THREE.ExtrudeGeometry(sh,{depth:.14,bevelEnabled:true,bevelThickness:.03,bevelSize:.025,bevelSegments:3,curveSegments:40});dg.translate(0,0,-.07);
+const dm=new THREE.Mesh(dg,metal);dm.castShadow=true;disc.add(dm);
+const hat=new THREE.Mesh(new THREE.CylinderGeometry(.78,.82,.34,64),metal);hat.rotation.x=Math.PI/2;hat.position.z=.2;hat.castShadow=true;disc.add(hat);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.4,40),dark);hub.rotation.x=Math.PI/2;hub.position.z=.22;disc.add(hub);
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const b=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.44,6),dark);b.rotation.x=Math.PI/2;b.position.set(Math.cos(a)*.52,Math.sin(a)*.52,.24);disc.add(b)}
+function sector(ri,ro,a0,a1,z0,z1){const s=new THREE.Shape();s.absarc(0,0,ro,a0,a1,false);s.absarc(0,0,ri,a1,a0,true);s.closePath();
+const g=new THREE.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:4,curveSegments:24});g.translate(0,0,z0);const m=new THREE.Mesh(g,paint);m.castShadow=true;return m}
+const cal=new THREE.Group();cal.rotation.z=.75;
+cal.add(sector(1.05,1.8,-.42,.42,.13,.5),sector(1.05,1.8,-.42,.42,-.5,-.13),sector(1.55,1.85,-.42,.42,-.5,.5));
+const bl=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.3,16),metal);bl.position.set(1.7,.35,.55);bl.rotation.x=Math.PI/2;bl.rotation.z=0;cal.add(bl);
+root.add(cal);
+const ringM=new THREE.MeshBasicMaterial({color:0x1d4ed8,transparent:true,opacity:.28});
+for(const r of [2.05,2.35]){const t=new THREE.Mesh(new THREE.TorusGeometry(r,.008,8,160),ringM);root.add(t)}
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.16}));gr.rotation.x=-Math.PI/2;gr.position.y=-2.2;gr.receiveShadow=true;scene.add(gr);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+let last=0,ry=0,rx=0;
+function frame(t){const dt=Math.min((t-last)/1000,.05);last=t;
+if(!reduce){disc.rotation.z-=dt*.6;ry+=((.55+mx*.5+Math.sin(t/2200)*.08)-ry)*.05;rx+=((-.12+my*.25)-rx)*.05}else{ry=.55;rx=-.12}
+root.rotation.y=ry;root.rotation.x=rx;R.render(scene,cam)}
+if(reduce){setTimeout(()=>frame(0),50);setTimeout(()=>frame(0),800);}else R.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

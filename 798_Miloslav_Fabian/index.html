@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miloslav Fabián | malířské a natěračské práce | Zlín</title>
+<meta name="description" content="Malířské a natěračské práce. Zlín, Nad Ovčírnou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--white:#fbfaf6;--wood:#dcc5a0;--wood2:#c4a87c;--sage:#8fa68c;--sage2:#5d7a5c;--sage3:#e8eee4;--ink:#2a2f2b;--muted:#68706a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Albert Sans",system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.7;font-size:1.06rem;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05}
+.strip{background:var(--sage2);color:#f1f5ee;text-align:center;font-size:.82rem;padding:.5rem 1rem;line-height:1.4}
+.hero{position:relative;min-height:min(88vh,760px);background:linear-gradient(180deg,#f3efe6 0%,#ece4d3 100%);overflow:hidden}
+#scene,#scene canvas,.fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:grid;place-items:center}.fb svg{width:min(560px,60%);margin-left:30%}.gl .fb{display:none}
+.nav{position:relative;z-index:3;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem clamp(1rem,4vw,2.5rem)}
+.logo{font-family:"Instrument Serif",serif;font-size:1.7rem;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo i{display:block;width:14px;height:34px;border-radius:7px;background:var(--sage)}
+.nav-tel{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:999px;background:#fff;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px -10px rgba(40,50,40,.4)}
+.nav-tel:hover{background:var(--sage2);color:#fff}
+.card{position:relative;z-index:3;margin:clamp(1rem,5vw,4rem) auto 0;max-width:1240px;padding:0 clamp(1rem,4vw,2.5rem)}
+.card-in{width:min(480px,100%);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:28px;padding:clamp(1.6rem,3vw,2.6rem);box-shadow:0 30px 60px -30px rgba(50,60,40,.45)}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage2)}
+.card h1{font-size:clamp(2.6rem,5vw,4.2rem);margin:.5rem 0 .9rem}
+.card h1 em{color:var(--sage2)}
+.card p{color:var(--muted);font-size:1.12rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:1.02rem;border:2px solid var(--sage2);cursor:pointer;font-family:inherit}
+.btn-p{background:var(--sage2);color:#fff}.btn-p:hover{background:#44603f;border-color:#44603f}
+.btn-o{color:var(--sage2)}.btn-o:hover{background:var(--sage3)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.about{padding:clamp(4rem,9vw,7rem) 0 3rem}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.about h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.pair{display:grid;gap:1.6rem}
+.item{display:grid;grid-template-columns:70px minmax(0,1fr);gap:1.2rem;padding-bottom:1.6rem;border-bottom:1px solid #e3dccb}
+.item:last-child{border:0}
+.item .num{font-family:"Instrument Serif",serif;font-size:3.6rem;line-height:1;color:var(--wood2)}
+.item h3{font-size:1.9rem;margin-bottom:.2rem}
+.item p{color:var(--muted)}
+.band{background:var(--sage3);padding:clamp(3rem,7vw,5rem) 0;text-align:center}
+.band blockquote{font-family:"Instrument Serif",serif;font-size:clamp(1.8rem,4vw,3rem);max-width:22em;margin:0 auto;line-height:1.15;color:var(--sage2)}
+.contact{padding:clamp(3rem,7vw,5.5rem) 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.contact h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-bottom:1rem}
+.tel-big{display:inline-block;font-family:"Instrument Serif",serif;font-size:clamp(2.3rem,8vw,4.2rem);line-height:1.1;text-decoration:none;color:var(--sage2);white-space:nowrap;margin:.2rem 0 1rem}
+.tel-big:hover{color:var(--ink)}
+.cl{list-style:none;display:grid;gap:.45rem}.cl a{text-underline-offset:4px;overflow-wrap:anywhere}
+form{background:#fff;border-radius:26px;padding:clamp(1.3rem,3vw,2rem);display:grid;gap:1rem;box-shadow:0 30px 60px -36px rgba(50,60,40,.5);border:1px solid #e8e1d0}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.92rem}
+input,textarea{font:inherit;padding:.75rem .9rem;border:1.5px solid #d8d1bf;border-radius:12px;background:var(--white);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:var(--sage2);color:#fff;width:100%}
+form small{color:var(--muted)}
+footer{background:#2b332c;color:#b8c3b6;text-align:center;font-size:.85rem;padding:1.3rem 1rem 6rem}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;order:2;height:340px;margin-top:-1rem}
+ .fb{position:relative;height:340px;inset:auto}
+ .nav{order:0}.card{order:1;margin-top:.5rem}
+ .about .wrap,.cgrid{grid-template-columns:minmax(0,1fr)}
+ .fab{display:flex;position:fixed;right:1rem;bottom:1rem;z-index:50;min-height:56px;padding:0 1.6rem;align-items:center;background:var(--sage2);color:#fff;font-weight:600;text-decoration:none;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+}
+@media(max-width:560px){.btn{width:100%}.nav-tel{padding:0 .9rem;font-size:.94rem}.logo{font-size:1.4rem}.item{grid-template-columns:48px minmax(0,1fr)}.item .num{font-size:2.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Miloslav Fabián – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" role="img" aria-label="Trojrozměrný malířský váleček, který natírá stěnu světle zelenou barvou"></div>
+ <div class="fb" aria-hidden="true"><svg viewBox="0 0 300 260"><rect x="20" y="10" width="260" height="190" rx="18" fill="#fbfaf6"/><rect x="40" y="110" width="120" height="90" fill="#8fa68c"/><rect x="90" y="70" width="110" height="40" rx="18" fill="#dcc5a0"/></svg></div>
+ <header class="nav">
+  <a class="logo" href="#"><i></i>Miloslav Fabián</a>
+  <a class="nav-tel" href="tel:+420603254659" aria-label="Zavolat 603 254 659">603 254 659</a>
+ </header>
+ <div class="card"><div class="card-in">
+  <span class="eyebrow">Malíř a natěrač · Zlín</span>
+  <h1>Čistá stěna, <em>klidný</em> domov.</h1>
+  <p>Nabízíme malířské a natěračské práce.</p>
+  <div class="btns"><a class="btn btn-p" href="tel:+420603254659">Zavolat 603 254 659</a><a class="btn btn-o" href="#kontakt">Napsat zprávu</a></div>
+ </div></div>
+</div>
+
+<main>
+<section class="about" id="sluzby">
+ <div class="wrap">
+  <div><span class="eyebrow">Co nabízíme</span><h2>Dvě věci, které umíme dobře</h2></div>
+  <div class="pair">
+   <div class="item"><div class="num">1</div><div><h3>Malířské práce</h3><p>Vymalování interiérů a další malířské práce.</p></div></div>
+   <div class="item"><div class="num">2</div><div><h3>Natěračské práce</h3><p>Nátěry povrchů, které potřebují ochranu i nový vzhled.</p></div></div>
+  </div>
+ </div>
+</section>
+<div class="band"><div class="wrap"><blockquote>Jednoduše, pečlivě a bez zbytečných řečí.</blockquote></div></div>
+
+<section class="contact" id="kontakt">
+ <div class="wrap cgrid">
+  <div>
+   <h2>Zavolejte nebo napište</h2>
+   <a class="tel-big" href="tel:+420603254659">603 254 659</a>
+   <ul class="cl">
+    <li><a href="mailto:miloslavfabian@gmail.com">miloslavfabian@gmail.com</a></li>
+    <li>Nad Ovčírnou V 1033, 760 01 Zlín</li>
+    <li><a href="https://mapy.cz/zakladni?q=Nad%20Ov%C4%8D%C3%ADrnou%20V%201033%2C%20760%2001%20Zl%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></li>
+   </ul>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete<textarea name="zprava"></textarea></label>
+   <button class="btn" type="submit">Připravit e-mail</button>
+   <small>Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</small>
+  </form>
+ </div>
+</section>
+</main>
+<footer>© Miloslav Fabián · Nad Ovčírnou V 1033, 760 01 Zlín · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420603254659" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+ var body='Dobrý den,\n\n'+(d.get('zprava')||'')+'\n\nJméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'');
+ location.href='mailto:miloslavfabian@gmail.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+ host.appendChild(r.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const key=new THREE.DirectionalLight(0xfff4e0,2.4);key.position.set(-6,8,10);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=7;
+ Object.assign(key.shadow.camera,{left:-10,right:10,top:8,bottom:-8,near:1,far:40});scene.add(key);
+ const root=new THREE.Group();scene.add(root);
+ // podlaha
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(26,10),new THREE.ShadowMaterial({opacity:.25}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.2;floor.receiveShadow=true;root.add(floor);
+ // stěna
+ const wall=new THREE.Mesh(new RoundedBoxGeometry(9,6.4,.4,4,.08),new THREE.MeshStandardMaterial({color:0xf6f3ec,roughness:.95}));wall.position.set(0,0,-.2);wall.receiveShadow=true;wall.castShadow=true;root.add(wall);
+ const paintG=new THREE.PlaneGeometry(2.6,1);paintG.translate(0,.5,0);
+ const paint=new THREE.Mesh(paintG,new THREE.MeshStandardMaterial({color:0x8fa68c,roughness:.8}));paint.position.set(0,-3.05,.005);root.add(paint);
+ // váleček
+ const rl=new THREE.Group();root.add(rl);
+ const fur=new THREE.MeshStandardMaterial({color:0xefece2,roughness:1});
+ const drum=new THREE.Mesh(new THREE.CapsuleGeometry(.55,1.9,12,32),fur);drum.rotation.z=Math.PI/2;drum.castShadow=true;rl.add(drum);
+ const tint=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,2.62,48,1,true),new THREE.MeshStandardMaterial({color:0x8fa68c,roughness:1,transparent:true,opacity:.55,side:THREE.DoubleSide}));tint.rotation.z=Math.PI/2;rl.add(tint);
+ const wire=new THREE.MeshStandardMaterial({color:0xb9bcb8,metalness:1,roughness:.25});
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const frame=new THREE.CatmullRomCurve3([V(-1.6,0,0),V(-1.7,0,.45),V(-1.2,0,.95),V(0,0,1.2),V(1.2,0,.95),V(1.7,0,.45),V(1.6,0,0)]);
+ const fm=new THREE.Mesh(new THREE.TubeGeometry(frame,80,.045,12),wire);fm.castShadow=true;rl.add(fm);
+ const hd=new THREE.Mesh(new THREE.CapsuleGeometry(.11,1.9,8,20),new THREE.MeshStandardMaterial({color:0xc4a87c,roughness:.5}));hd.position.set(0,-.95,1.45);hd.rotation.x=-.4;hd.castShadow=true;rl.add(hd);
+ // plechovka
+ const tin=new THREE.Group();tin.position.set(5.4,-3.2,1.8);root.add(tin);
+ const tb=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.9,0],[.95,.06],[.95,1.5],[1,1.56],[1,1.7],[.9,1.7],[.9,1.55]].map(p=>new THREE.Vector2(...p)),48),new THREE.MeshStandardMaterial({color:0xe8e6df,metalness:.7,roughness:.35,side:THREE.DoubleSide}));tb.castShadow=true;tin.add(tb);
+ const lab=new THREE.Mesh(new THREE.CylinderGeometry(.96,.96,.8,48,1,true),new THREE.MeshStandardMaterial({color:0x8fa68c,roughness:.6}));lab.position.y=.8;tin.add(lab);
+ const top=new THREE.Mesh(new THREE.CircleGeometry(.9,40),new THREE.MeshPhysicalMaterial({color:0x8fa68c,roughness:.2,clearcoat:1}));top.rotation.x=-Math.PI/2;top.position.y=1.45;tin.add(top);
+ function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const wide=w>900;cam.position.set(0,1,wide?19:21);root.scale.setScalar(wide?.88:.85);root.position.set(wide?2.6:-.6,wide?-.4:.2,0)}
+ size();new ResizeObserver(size).observe(host);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const t0=performance.now();
+ function frame2(now){
+  const t=reduce?2.2:(now-t0)/1000;
+  const k=.5-.5*Math.cos(t*.6),y=-2.2+4.4*k;
+  rl.position.set(0,y,.7);rl.rotation.z=0;drum.rotation.x=y*3;
+  const ph=Math.max(0,y+3.05);paint.scale.y=ph;
+  root.rotation.y=-.3+mx*.3;root.rotation.x=my*.08;
+  cam.lookAt(0,.2,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame2)}
+ 
+ requestAnimationFrame(frame2);
+ document.documentElement.classList.add('gl');
+}catch(err){console.warn('WebGL nedostupné',err)}
+</script>
+</body>
+</html>

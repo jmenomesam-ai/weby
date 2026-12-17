@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milan Pisklák – zemní a výkopové práce, Vsetín</title>
+<meta name="description" content="Zemní a výkopové práce: základy rodinných domů, přípojky, terénní úpravy, úpravy zahrad a zimní úklid sněhu. Vsetín.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#efe3c8;--paper2:#e6d6b2;--ink:#3a2a1b;--soft:#6a5441;--rust:#8f3d1d;--moss:#4f5f2c;--clay:#b9742f}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:400 18px/1.6 'Alegreya Sans',system-ui,sans-serif;color:var(--ink);overflow-x:clip;
+ background-color:var(--paper);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.strip{background:#2b1d12;color:#f1e3c4;font-size:13px;text-align:center;padding:7px 12px;line-height:1.35}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:14px 22px}
+.logo{font:800 22px/1.1 'Alegreya',serif}
+.logo small{display:block;font:700 19px 'Caveat',cursive;color:var(--rust);margin-top:1px}
+.top a.tl{font:800 22px 'Alegreya',serif;text-decoration:none;white-space:nowrap;padding:8px 18px;border:2px solid var(--ink);border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.top a.tl:hover{background:var(--ink);color:var(--paper)}
+.stage{position:relative;height:min(78vh,720px);min-height:520px;background:linear-gradient(#f4e8cc 0,#e4cf9e 55%,#b9965a 100%);border-block:3px solid var(--ink)}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .fallback{display:none;position:absolute;inset:0;align-items:flex-end;justify-content:center}
+#scene.nogl .fallback{display:flex}
+.fallback svg{width:min(80%,640px);height:auto;margin-bottom:6%}
+.pin{position:absolute;left:max(22px,calc(50% - 600px));top:34px;max-width:430px;background:#f8efd9;padding:26px 28px 24px;transform:rotate(-1.6deg);box-shadow:0 16px 30px -12px rgba(50,30,10,.55);clip-path:polygon(0 1%,4% 0,12% 1.4%,22% 0,35% 1%,50% 0,66% 1.2%,80% 0,92% 1%,100% .4%,99% 40%,100% 70%,99.4% 100%,86% 98.8%,70% 100%,52% 99%,36% 100%,20% 98.8%,8% 100%,0 99%,.8% 60%)}
+.pin::before{content:"";position:absolute;top:8px;left:50%;width:70px;height:20px;background:rgba(190,150,70,.55);transform:translateX(-50%) rotate(2deg)}
+.pin h1{font:800 clamp(34px,4.4vw,52px)/1.02 'Alegreya',serif;margin-top:8px}
+.pin h1 span{color:var(--rust)}
+.pin p{margin:12px 0 18px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;background:var(--rust);color:#fff;font:800 19px 'Alegreya',serif;text-decoration:none;border:2px solid #5c230e;cursor:pointer}
+.btn:hover{background:#6f2d14}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hint{position:absolute;right:18px;bottom:12px;font:700 20px 'Caveat',cursive;color:#fff8e6;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
+main section{max-width:1240px;margin:0 auto;padding:60px 22px}
+h2{font:800 clamp(34px,4.6vw,54px)/1.05 'Alegreya',serif}
+h2 em{font:700 1.1em 'Caveat',cursive;color:var(--rust);font-style:normal}
+.notes{display:flex;flex-wrap:wrap;gap:26px;margin-top:36px}
+.note{background:#f8efd9;padding:24px 24px 22px;flex:1 1 260px;box-shadow:0 12px 24px -14px rgba(50,30,10,.6);position:relative}
+.note:nth-child(odd){transform:rotate(-1deg)}.note:nth-child(even){transform:rotate(1.1deg);margin-top:16px}
+.note:nth-child(3n){flex-basis:380px;background:#f1e4c3}
+.note::before{content:"";position:absolute;top:-10px;left:22px;width:62px;height:20px;background:rgba(170,130,60,.5);transform:rotate(-4deg)}
+.note h3{font:800 24px/1.15 'Alegreya',serif;margin-bottom:6px}
+.note p{color:var(--soft);font-size:17px}
+.winter{background:var(--moss);color:#f4efd8;border-block:3px solid var(--ink)}
+.winter div{max-width:1240px;margin:0 auto;padding:46px 22px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.winter b{font:700 clamp(34px,5vw,60px)/1 'Caveat',cursive;color:#f6d98a}
+.winter p{font-size:20px;max-width:46em}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.card{background:#f8efd9;padding:30px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.tel{display:block;font:800 clamp(34px,5.4vw,58px)/1.05 'Alegreya',serif;color:var(--rust);text-decoration:none;white-space:nowrap;margin:4px 0 14px}
+.card dl{display:grid;gap:12px;margin-top:10px}
+.card dt{font:700 20px 'Caveat',cursive;color:var(--soft);line-height:1}
+.card dd{font-size:19px}
+.card dd a{overflow-wrap:anywhere}
+form{display:grid;gap:14px}
+label{font:700 20px 'Caveat',cursive;color:var(--soft);display:grid;gap:4px}
+input,textarea{font:inherit;padding:11px 13px;border:2px solid var(--ink);background:#fffaf0;min-height:46px;width:100%;color:var(--ink);border-radius:4px}
+textarea{min-height:120px;resize:vertical}
+footer{max-width:1240px;margin:0 auto;padding:20px 22px 96px;font-size:15px;color:var(--soft);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:2px dashed var(--soft)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 26px;background:var(--rust);color:#fff;font:800 20px 'Alegreya',serif;text-decoration:none;align-items:center;border:2px solid #5c230e;border-radius:6px;box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:860px){.stage{min-height:0;height:auto;display:flex;flex-direction:column}.pin{position:relative;left:auto;top:auto;margin:-40px 16px 18px;max-width:none;order:2}#scene{position:relative;height:340px;order:1}.hint{bottom:56px}
+ .contact{grid-template-columns:1fr}.winter div{grid-template-columns:1fr;gap:10px}.fab{display:inline-flex}.note,.note:nth-child(n){margin-top:0;transform:none}.top a.tl{font-size:18px;padding:6px 12px}.logo{font-size:19px}}
+@media(max-width:420px){.tel{font-size:clamp(26px,8.5vw,34px)}.card{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Milan Pisklák – zemní práce – návrh k nezávaznému posouzení</div>
+<header class="top">
+  <div class="logo">Milan Pisklák<small>zemní a výkopové práce</small></div>
+  <a class="tl" href="tel:+420605771404">605 771 404</a>
+</header>
+
+<div class="stage">
+  <div id="scene" role="img" aria-label="Trojrozměrný řez zeminou s výkopem, potrubím a ramenem bagru, který kope">
+    <div class="fallback"><svg viewBox="0 0 400 180" aria-hidden="true"><rect x="20" y="50" width="150" height="110" fill="#8a5a2b"/><rect x="230" y="50" width="150" height="110" fill="#8a5a2b"/><rect x="170" y="110" width="60" height="50" fill="#777"/><rect x="20" y="50" width="360" height="12" fill="#5d7a2f"/><circle cx="200" cy="130" r="14" fill="#c9622b"/></svg></div>
+    <span class="hint">Pohněte myší, výkop se otáčí</span>
+  </div>
+  <div class="pin">
+    <h1>Zemní práce od <span>základů</span> po zahradu</h1>
+    <p>Hloubení základů rodinných domů, přípojky, terénní úpravy a v zimě úklid sněhu. Vsetín a okolí.</p>
+    <div class="row"><a class="btn" href="tel:+420605771404">Zavolat</a><a class="btn alt" href="#kontakt">Napsat</a></div>
+  </div>
+</div>
+
+<main>
+<section id="sluzby">
+  <h2>Co zvládneme <em>vykopat</em></h2>
+  <div class="notes">
+    <article class="note"><h3>Základy rodinných domů</h3><p>Hloubení základů pro rodinné domy.</p></article>
+    <article class="note"><h3>Terénní úpravy</h3><p>Srovnání pozemku, úpravy terénu i úpravy zahrad.</p></article>
+    <article class="note"><h3>Přípojky</h3><p>Výkopy elektropřípojek, kanalizačních, plynových a vodovodních přípojek.</p></article>
+    <article class="note"><h3>Po nehodě</h3><p>Úklid po dopravních nehodách.</p></article>
+  </div>
+</section>
+
+<div class="winter"><div><b>V zimě</b><p>Zajistíme vyvážení a úklid sněhu. Zemní práce tedy nekončí s prvními mrazy.</p></div></div>
+
+<section id="kontakt">
+  <h2>Ozvěte se, <em>probereme to</em></h2>
+  <div class="contact" style="margin-top:30px">
+    <div class="card">
+      <a class="tel" href="tel:+420605771404">+420 605 771 404</a>
+      <dl>
+        <div><dt>e-mail</dt><dd><a href="mailto:m.pisklak@email.cz">m.pisklak@email.cz</a></dd></div>
+        <div><dt>adresa</dt><dd>Červenka 656, 755 01 Vsetín<br><a href="https://mapy.cz/zakladni?q=%C4%8Cervenka%20656%2C%20755%2001%20Vset%C3%ADn" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" aria-label="Poptávka">
+      <label>Jméno<input name="jm" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete vykopat nebo upravit<textarea name="zp" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Milan Pisklák · zemní a výkopové práce · Vsetín</span><span>Ukázkový návrh webu</span></footer>
+<a class="fab" href="tel:+420605771404">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:m.pisklak@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp'));});
+</script>
+<script type="module">
+const host=document.getElementById('scene');
+Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js'),import('three/addons/geometries/RoundedBoxGeometry.js')])
+.then(([T,E,R])=>{try{start(T,E.RoomEnvironment,R.RoundedBoxGeometry)}catch(err){console.error(err);host.classList.add('nogl')}})
+.catch(()=>host.classList.add('nogl'));
+
+function start(THREE,RoomEnvironment,RBox){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  host.prepend(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xfff0d8,2.4);sun.position.set(3,5,4);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-3});scene.add(sun);
+
+  const g=new THREE.Group();scene.add(g);
+  const M=(c,r=.9,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const grass=M(0x5d8a35,.95),top=M(0x4a301b,1),clay=M(0xb9803f,1),gravel=M(0x8b8782,1);
+  function blk(x0,x1,y0,y1,mat,z0=-1.1,z1=1.1){
+    const m=new THREE.Mesh(new RBox(x1-x0,y1-y0,z1-z0,3,.025),mat);
+    m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=m.receiveShadow=true;g.add(m);return m;
+  }
+  const X=2.6,T=.4;
+  for(const [a,b] of [[-X,-T],[T,X]]){
+    blk(a,b,-.06,0,grass);blk(a,b,-.4,-.06,top);blk(a,b,-.8,-.4,clay);blk(a,b,-1.3,-.8,gravel);
+  }
+  blk(-T,T,-1.3,-.8,gravel);
+  // potrubí
+  const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,2.3,40),new THREE.MeshPhysicalMaterial({color:0xd9722a,roughness:.35,clearcoat:.6}));
+  pipe.rotation.x=Math.PI/2;pipe.position.set(0,-.66,0);pipe.castShadow=true;g.add(pipe);
+  for(const z of [-.7,.7]){const r=new THREE.Mesh(new THREE.TorusGeometry(.14,.03,16,40),M(0xb85a1c,.4));r.position.set(0,-.66,z);g.add(r);}
+  // písek kolem potrubí
+  blk(-T+.02,T-.02,-.8,-.72,M(0xd8c08a,1),-1.08,1.08);
+  // hromada zeminy
+  const pile=new THREE.Group();
+  for(let i=0;i<22;i++){const s=.07+Math.random()*.12;const m=new THREE.Mesh(new THREE.IcosahedronGeometry(s,1),M(i%3?0x5a3a20:0x7a5230,1));
+    const a=Math.random()*6.28,r=Math.random()*.38;m.position.set(Math.cos(a)*r,.05+Math.max(0,.3-r)*.8+Math.random()*.06,Math.sin(a)*r*.8);m.castShadow=true;pile.add(m);}
+  pile.position.set(-1.4,0,.45);g.add(pile);
+  // bagr
+  const orange=new THREE.MeshPhysicalMaterial({color:0xe08a1e,roughness:.4,metalness:.25,clearcoat:.5}),dark=M(0x2a2a2a,.6,.4);
+  const base=new THREE.Group();base.position.set(2.0,0,0);g.add(base);
+  const tracks=new THREE.Mesh(new RBox(1.15,.26,.6,4,.1),dark);tracks.position.y=.13;tracks.castShadow=true;base.add(tracks);
+  const body=new THREE.Mesh(new RBox(.75,.34,.62,4,.08),orange);body.position.set(.1,.43,0);body.castShadow=true;base.add(body);
+  const cab=new THREE.Mesh(new RBox(.4,.42,.5,4,.07),new THREE.MeshPhysicalMaterial({color:0xe08a1e,roughness:.35,metalness:.2}));cab.position.set(.22,.8,0);cab.castShadow=true;base.add(cab);
+  const win=new THREE.Mesh(new RBox(.02,.28,.38,2,.01),new THREE.MeshPhysicalMaterial({color:0x9ec6d8,roughness:.05,transmission:.5,thickness:.1}));win.position.set(-.0,.82,0);base.add(win);
+  const L1=1.65,L2=1.45,P0=new THREE.Vector3(-.2,.5,0);
+  const boom=new THREE.Mesh(new RBox(L1,.16,.18,3,.05),orange);boom.castShadow=true;
+  const stick=new THREE.Mesh(new RBox(L2,.12,.14,3,.04),orange);stick.castShadow=true;
+  const bucket=new THREE.Mesh(new RBox(.38,.26,.34,3,.05),M(0x555a5e,.45,.6));bucket.castShadow=true;
+  base.add(boom,stick,bucket);
+  const pivA=new THREE.Mesh(new THREE.SphereGeometry(.08,20,14),dark),pivB=pivA.clone();base.add(pivA,pivB);
+  function arm(t){
+    const ph=(Math.sin(t*.8)+1)/2; // 0 nahoře, 1 dole
+    const a1=.34+.2*(1-ph), a2=-.45-.85*ph, a3=-1.2-.5*ph;
+    const e1=new THREE.Vector3(P0.x-L1*Math.cos(a1),P0.y+L1*Math.sin(a1),0);
+    const e2=new THREE.Vector3(e1.x-L2*Math.cos(a2),e1.y+L2*Math.sin(a2),0);
+    boom.position.set((P0.x+e1.x)/2,(P0.y+e1.y)/2,0);boom.rotation.z=Math.PI-a1;
+    stick.position.set((e1.x+e2.x)/2,(e1.y+e2.y)/2,0);stick.rotation.z=Math.PI-a2;
+    bucket.position.set(e2.x-.12*Math.cos(a3),e2.y+.12*Math.sin(a3),0);bucket.rotation.z=Math.PI-a3;
+    pivA.position.copy(e1);pivB.position.copy(e2);
+  }
+  g.position.y=.55;
+  const ptr={x:0,y:0};
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width-.5)*2;ptr.y=((e.clientY-r.top)/r.height-.5)*2;},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.1?52:34;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  const t0=performance.now();let vis=true,raf=0;
+  function frame(now){
+    const t=reduce?1.6:(now-t0)/1000;
+    const az=-.5+Math.sin(t*.2)*.18+ptr.x*.3;
+    const R=cam.aspect<1.1?10.5:8.2;
+    cam.position.set(Math.sin(az)*R,3.2-ptr.y*.5,Math.cos(az)*R);
+    cam.lookAt(cam.aspect>1.5?-1.5:0,.1,0);
+    arm(t);
+    renderer.render(scene,cam);
+    if(!reduce&&vis)raf=requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}}).observe(host);
+  raf=requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

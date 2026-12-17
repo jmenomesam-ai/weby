@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavel Víta – Zámečnictví, Zlín-Louky</title>
+<meta name="description" content="Pavel Víta – Zámečnictví: zámečnické, svářečské a soustružnické práce. Soustružení do průměru 660 mm, kryty, přechodové díly, příruby. Zlín, Louky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#efe3cb;--paper2:#e6d6b6;--ink:#2e2218;--rust:#a4472a;--rust-d:#7d3219;--green:#4d5c3a;--gut:clamp(18px,5vw,80px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:500 18px/1.62 'Vollkorn',Georgia,serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+ background-color:var(--paper);
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:4px}
+.demo{background:var(--ink);color:#efe3cb;font:500 13px/1.4 'Vollkorn',serif;text-align:center;padding:8px var(--gut)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.brand b{font:700 26px 'Vollkorn',serif;color:var(--rust-d)}
+.brand span{font:700 22px 'Caveat',cursive;color:var(--green);margin-top:2px}
+.tel{font:700 18px 'Vollkorn',serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:2px dashed var(--rust);color:var(--rust-d);white-space:nowrap;border-radius:4px}
+.tel:hover{background:var(--rust);color:#fff;border-style:solid}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(10px,3vw,40px) 0 clamp(50px,7vw,90px)}
+.note{font:700 clamp(24px,2.6vw,32px)/1 'Caveat',cursive;color:var(--green);margin:0 0 6px;transform:rotate(-2deg);display:inline-block}
+h1{font:700 clamp(40px,5.6vw,80px)/1 'Vollkorn',serif;margin:0 0 20px;color:var(--ink);letter-spacing:-.015em}
+h1 em{color:var(--rust);font-style:italic;font-weight:500}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:30em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font:700 18px 'Vollkorn',serif;text-decoration:none;background:var(--rust);color:#fff6e8;border:2px solid var(--rust-d);border-radius:4px;box-shadow:3px 4px 0 var(--rust-d);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--rust-d)}
+.btn.o{background:transparent;color:var(--rust-d)}
+.board{position:relative;width:100%;transform:rotate(1.4deg);background:#5a3d27;padding:14px;border-radius:6px;box-shadow:0 22px 40px -18px rgba(46,34,24,.7),inset 0 0 0 2px #7a5638}
+.board::before,.board::after{content:"";position:absolute;top:-12px;width:90px;height:26px;background:rgba(232,214,160,.85);transform:rotate(-6deg);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.board::before{left:6%}.board::after{right:8%;transform:rotate(5deg)}
+.stage{position:relative;aspect-ratio:1.1;background:radial-gradient(90% 80% at 50% 30%,#fff8e8,#e2d0a8);overflow:hidden;border-radius:3px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.stage.nogl .fb{display:flex}
+h2{font:700 clamp(30px,4vw,52px)/1.05 'Vollkorn',serif;margin:0 0 8px;color:var(--ink)}
+.hand{font:700 clamp(24px,2.6vw,32px)/1 'Caveat',cursive;color:var(--rust);margin:0 0 24px;display:block}
+.sec{padding:clamp(40px,6vw,90px) 0}
+.sheet{background:#fbf3e0;padding:clamp(24px,4vw,56px);border:1px solid #cdb98f;box-shadow:6px 8px 0 rgba(125,50,25,.14);transform:rotate(-.4deg);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px)}
+.sheet ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sheet li{padding-left:34px;position:relative}
+.sheet li::before{content:"";position:absolute;left:0;top:.6em;width:20px;height:2px;background:var(--rust);box-shadow:0 5px 0 var(--rust)}
+.sheet li b{display:block;font-size:20px}
+.sheet li span{color:#5a4a3a;font-size:16.5px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding-top:10px}
+.ph{background:#fffaf0;padding:12px 12px 16px;box-shadow:0 14px 26px -14px rgba(46,34,24,.7);transform:rotate(-2deg)}
+.ph:nth-child(2){transform:rotate(1.6deg);margin-top:26px}
+.ph:nth-child(3){transform:rotate(-1deg)}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#d9ccb0}
+.ph:nth-child(3) img{object-position:center 30%}
+.ph figcaption{font:700 24px 'Caveat',cursive;color:var(--ink);padding-top:8px;text-align:center}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start;padding:clamp(40px,6vw,90px) 0}
+.bigtel{display:block;font:700 clamp(34px,5.2vw,72px)/1 'Vollkorn',serif;text-decoration:none;color:var(--rust-d);margin:4px 0 24px;white-space:nowrap}
+.bigtel:hover{color:var(--rust)}
+.cl{display:grid;gap:14px}
+.cl b{display:block;font:700 22px 'Caveat',cursive;color:var(--green)}
+.cl a{overflow-wrap:anywhere}
+form{background:#fbf3e0;border:1px solid #cdb98f;padding:clamp(22px,3vw,38px);display:grid;gap:14px;box-shadow:6px 8px 0 rgba(125,50,25,.14);transform:rotate(.4deg)}
+form h3{font:700 28px 'Vollkorn',serif;margin:0}
+label{display:grid;gap:6px;font-weight:700;font-size:16px}
+input,textarea{font:500 17px 'Vollkorn',serif;padding:12px 14px;border:2px solid #b89d6c;background:#fffdf6;min-height:48px;width:100%;border-radius:3px;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--rust);outline-offset:1px}
+form .btn{justify-self:start}
+footer{border-top:2px dashed #b89d6c;padding:22px 0 96px;font-size:14px;color:#5a4a3a}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--rust);color:#fff6e8;font:700 19px 'Vollkorn',serif;text-decoration:none;align-items:center;border:2px solid var(--rust-d);border-radius:4px;box-shadow:3px 4px 0 var(--rust-d)}
+@media(max-width:900px){
+ .hero,.sheet,.contact{grid-template-columns:1fr}
+ .board{max-width:560px;margin:0 auto}
+ .photos{grid-template-columns:1fr 1fr}
+ .ph:nth-child(3){grid-column:1/-1;max-width:420px;justify-self:center}
+ .fab{display:inline-flex}
+}
+@media(max-width:520px){
+ .photos{grid-template-columns:1fr}.ph:nth-child(n){margin-top:0}
+ .brand b{font-size:21px}.tel{padding:0 12px;font-size:16px}
+ .btn{width:100%}
+ .bigtel{font-size:clamp(28px,9vw,40px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Pavel Víta – Zámečnictví – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header>
+  <a class="brand" href="#"><b>Pavel Víta</b><span>zámečnictví</span></a>
+  <a class="tel" href="tel:+420577992116" aria-label="Zavolat na číslo +420 577 992 116">+420 577 992 116</a>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <span class="note">zámečnické, svářečské, soustružnické</span>
+    <h1>Kov do tvaru <em>podle vašeho výkresu.</em></h1>
+    <p class="lead">Zámečnická firma. Provádíme zámečnické, svářečské a soustružnické práce. Vyrobíme kryty, přechodové díly a různé druhy přírub.</p>
+    <div class="btns"><a class="btn" href="tel:+420577992116">Zavolat +420 577 992 116</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="board">
+    <div class="stage" id="stage" role="img" aria-label="Trojrozměrná scéna: příruba, přechodový díl a kryt otáčející se na kovové desce">
+      <canvas id="gl"></canvas>
+      <div class="fb" aria-hidden="true"><svg viewBox="0 0 300 220" width="70%"><circle cx="110" cy="110" r="70" fill="#9d9a90"/><circle cx="110" cy="110" r="26" fill="#efe3cb"/><g fill="#efe3cb"><circle cx="110" cy="60" r="7"/><circle cx="160" cy="110" r="7"/><circle cx="110" cy="160" r="7"/><circle cx="60" cy="110" r="7"/></g><rect x="200" y="70" width="70" height="80" rx="10" fill="#7d7a70"/></svg></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="sluzby">
+  <h2>Co u mě zakázku obrobíme</h2>
+  <span class="hand">stroje a možnosti dílny</span>
+  <div class="sheet">
+    <ul>
+      <li><b>Soustružení</b><span>do průměru 660 mm, po jednání možnost do 1200 mm (karusel)</span></li>
+      <li><b>Dělení materiálu</b><span>do průměru 280 mm</span></li>
+      <li><b>Sváření</b><span>na svářecím poloautomatu GLC553</span></li>
+    </ul>
+    <ul>
+      <li><b>Vrtání</b><span>na vrtačce VR4</span></li>
+      <li><b>Zámečnické práce</b><span>zámečnické, svářečské a soustružnické práce</span></li>
+      <li><b>Výroba dílů</b><span>kryty, přechodové díly, různé druhy přírub</span></li>
+    </ul>
+  </div>
+</section>
+<section class="sec">
+  <h2>Pohled do dílny</h2>
+  <span class="hand">tady se točí a vrtá</span>
+  <div class="photos">
+    <figure class="ph" style="margin:0"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/pvx9Rd.jpeg?fl=res,900,,3" width="900" height="675" loading="lazy" alt="Soustruh v dílně"><figcaption>soustruh</figcaption></figure>
+    <figure class="ph"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/fHp9Rf.jpeg?fl=res,900,,3" width="900" height="675" loading="lazy" alt="Frézka v dílně"><figcaption>frézka</figcaption></figure>
+    <figure class="ph"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/v9L85H.jpeg?fl=res,900,,3" width="900" height="675" loading="lazy" alt="Radiální vrtačka VR4"><figcaption>vrtačka VR4</figcaption></figure>
+  </div>
+</section>
+<section class="contact" id="kontakt">
+  <div>
+    <h2>Zavolejte nebo napište</h2>
+    <a class="bigtel" href="tel:+420577992116">+420 577 992 116</a>
+    <div class="cl">
+      <div><b>e-mail</b><a href="mailto:palvit@email.cz">palvit@email.cz</a></div>
+      <div><b>adresa</b>K Luhám 317, 763 02 Zlín, Louky<br><a href="https://mapy.cz/zakladni?q=K%20Luh%C3%A1m%20317%2C%20763%2002%20Zl%C3%ADn%2C%20Louky" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>
+    </div>
+  </div>
+  <form id="f">
+    <h3>Napište mi</h3>
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon nebo e-mail<input name="kontakt" autocomplete="tel" required></label>
+    <label>Co potřebujete vyrobit?<textarea name="zprava" placeholder="Například příruba, kryt, soustružení dílu…"></textarea></label>
+    <button class="btn" type="submit">Odeslat zprávu</button>
+  </form>
+</section>
+</main>
+</div>
+<footer><div class="wrap"><span>© Pavel Víta – Zámečnictví · K Luhám 317, 763 02 Zlín, Louky</span><span>Ukázka nového webu – návrh k nezávaznému posouzení</span></div></footer>
+<a class="fab" href="tel:+420577992116" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:palvit@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nKontakt: '+d.get('kontakt')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage'),canvas=document.getElementById('gl');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){stage.classList.add('nogl')}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+const sun=new THREE.DirectionalLight(0xfff0d6,2.6);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:22});sun.shadow.radius=6;sun.shadow.bias=-.0004;scene.add(sun);
+const steel=new THREE.MeshStandardMaterial({color:0xb3aea0,metalness:1,roughness:.34,side:THREE.DoubleSide});
+const steel2=new THREE.MeshStandardMaterial({color:0x8d9a8a,metalness:.95,roughness:.38,side:THREE.DoubleSide});
+const table=new THREE.Group();scene.add(table);
+const bench=new THREE.Mesh(new RoundedBoxGeometry(8.6,.4,6,4,.08),new THREE.MeshStandardMaterial({color:0x7a5a3a,roughness:.75}));bench.position.y=-.2;bench.receiveShadow=true;bench.castShadow=true;table.add(bench);
+// příruba
+const fs=new THREE.Shape();fs.absarc(0,0,1.35,0,Math.PI*2,false);
+const hole=new THREE.Path();hole.absarc(0,0,.55,0,Math.PI*2,true);fs.holes.push(hole);
+for(let i=0;i<6;i++){const a=i*Math.PI/3,h=new THREE.Path();h.absarc(Math.cos(a)*.98,Math.sin(a)*.98,.12,0,Math.PI*2,true);fs.holes.push(h)}
+const fg=new THREE.ExtrudeGeometry(fs,{depth:.22,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:4,curveSegments:48});fg.rotateX(-Math.PI/2);
+const flange=new THREE.Mesh(fg,steel);flange.castShadow=flange.receiveShadow=true;flange.position.set(-2.3,.04,.6);table.add(flange);
+const hub=new THREE.Mesh(new THREE.LatheGeometry([[.55,.0],[.8,0],[.8,.5],[.55,.5]].map(p=>new THREE.Vector2(p[0],p[1])),48),steel);hub.position.set(-2.3,.3,.6);hub.castShadow=true;table.add(hub);
+// přechodový díl
+const rp=[[1.1,0],[1.1,.1],[.62,1.5],[.62,1.6],[.5,1.6],[.5,1.5],[.98,.1],[.98,0]].map(p=>new THREE.Vector2(p[0],p[1]));
+const red=new THREE.Mesh(new THREE.LatheGeometry(rp,64),steel2);red.position.set(2.2,.0,-.4);red.castShadow=red.receiveShadow=true;table.add(red);
+// kryt
+const cp=[[0,.0],[.95,0],[1.0,.06],[1.0,1.05],[.88,1.05],[.88,.14],[0,.14]].map(p=>new THREE.Vector2(p[0],p[1]));
+const cup=new THREE.Mesh(new THREE.LatheGeometry(cp,64),steel);cup.position.set(.1,0,-1.7);cup.castShadow=cup.receiveShadow=true;table.add(cup);
+// třísky na desce
+const chipM=new THREE.MeshStandardMaterial({color:0xc9c3b4,metalness:1,roughness:.3});
+for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.TorusGeometry(.07+Math.random()*.03,.01,6,14,Math.PI*1.7),chipM);c.position.set(-3+Math.random()*6,.02,Math.random()*3-1);c.rotation.set(Math.PI/2*Math.random(),Math.random()*3,Math.random()*3);c.castShadow=true;table.add(c)}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+const m={x:0,y:0,tx:0,ty:0};
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();m.tx=(e.clientX-r.left)/r.width-.5;m.ty=(e.clientY-r.top)/r.height-.5});
+stage.addEventListener('pointerleave',()=>{m.tx=m.ty=0});
+const t0=performance.now();
+function frame(now){
+ const t=reduce?2:(now-t0)/1000;
+ flange.rotation.y=hub.rotation.y=t*.5;red.rotation.y=-t*.4;cup.rotation.y=t*.35;
+ flange.position.y=.04+Math.sin(t*1.1)*.03;hub.position.y=.3+Math.sin(t*1.1)*.03;
+ m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;
+ table.rotation.y=-.35+m.x*.4+Math.sin(t*.2)*.12;
+ cam.position.set(0,7-m.y*1.5,11.5);cam.lookAt(0,.4,-.2);
+ renderer.render(scene,cam);
+ if(!reduce)requestAnimationFrame(frame)}
+if(reduce)frame(0);else requestAnimationFrame(frame);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stage.classList.add('nogl')});
+}
+</script>
+</body>
+</html>

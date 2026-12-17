@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna Pyszková – mobilní pedikúra Bojkovice</title>
+<meta name="description" content="Anna Pyszková, Bojkovice: nabídka mobilní pedikúry. Zavolejte na +420 605 933 720.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--oat:#f3f0e3;--oat2:#e8e4d0;--forest:#20392a;--moss:#5d7f3f;--leaf:#a8c47a;--clay:#b5532b;--ink:#1d2a21;--ink2:#53604f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--oat);color:var(--ink);line-height:1.65;overflow-x:hidden;font-size:1.05rem}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.05;letter-spacing:-.015em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:8px}
+.strip{background:var(--forest);color:#e9f0dc;font-size:.82rem;text-align:center;padding:7px 14px;line-height:1.35}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px max(22px,5vw);gap:14px}
+.logo{font-family:'Fraunces',serif;font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:30px;height:30px;flex:none}
+header nav{display:flex;gap:6px;align-items:center}
+header nav a{padding:0 16px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:500;border-radius:999px}
+header nav a:hover{background:var(--oat2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--clay);color:#fff;font:700 1.05rem 'Karla',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s;gap:10px}
+.btn:hover{background:#984420;transform:translateY(-2px)}
+.btn.line{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 2px var(--forest)}
+.btn.line:hover{background:var(--forest);color:#fff}
+header .btn{min-height:44px;padding:0 22px}
+/* hero split */
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:3vw;align-items:center;padding:10px max(22px,5vw) 70px;min-height:min(720px,calc(100svh - 120px))}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--moss);letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;margin-bottom:18px}
+.hero .tag::before{content:"";width:34px;height:2px;background:var(--moss)}
+.hero h1{font-size:clamp(2.7rem,5.8vw,5.2rem);font-weight:800;color:var(--forest);margin-bottom:24px}
+.hero h1 span{font-style:italic;font-weight:400;color:var(--clay)}
+.hero p.lead{font-size:1.2rem;color:var(--ink2);max-width:34ch;margin-bottom:30px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.orb{position:relative;aspect-ratio:1;width:min(100%,600px);justify-self:center}
+.orb::before{content:"";position:absolute;inset:-6%;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;background:linear-gradient(140deg,#cfe0a8,#e9efc9);z-index:0;animation:blob 14s ease-in-out infinite alternate}
+@keyframes blob{to{border-radius:44% 56% 42% 58%/58% 44% 56% 42%;transform:rotate(8deg)}}
+.circle{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:1;background:radial-gradient(circle at 50% 30%,#fff9e6,#dcebb8 70%);box-shadow:0 30px 70px rgba(32,57,42,.25),0 0 0 10px var(--oat)}
+#scene{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:none;place-items:center}
+.fb svg{width:70%}
+/* story */
+.story{position:relative;padding:40px max(22px,5vw) 100px}
+.story::before{content:"";position:absolute;left:max(54px,calc(5vw + 32px));top:60px;bottom:90px;width:3px;background:repeating-linear-gradient(var(--moss) 0 10px,transparent 10px 20px);opacity:.5}
+.chap{display:grid;grid-template-columns:140px 1fr;gap:30px;max-width:1100px;margin:0 auto 90px;position:relative}
+.num{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(3rem,6vw,5.4rem);color:var(--leaf);line-height:1;background:var(--oat);align-self:start;padding:6px 0;position:relative;z-index:1}
+.chap h2{font-size:clamp(2rem,4.2vw,3.4rem);color:var(--forest);margin-bottom:18px;font-weight:800}
+.chap p{color:var(--ink2);max-width:52ch;font-size:1.12rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.arch{margin:0;border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 60px rgba(32,57,42,.25);border:8px solid #fff;max-width:420px;justify-self:center;width:100%}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.addr{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;color:var(--forest);margin:14px 0}
+.link{font-weight:700;color:var(--clay)}
+.call{background:var(--forest);color:#f0f4e4;border-radius:48px 48px 48px 160px;padding:70px max(26px,6vw) 70px;margin:0 max(12px,3vw) 40px;position:relative;overflow:hidden}
+.call::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#3f6b3d,transparent 70%)}
+.call h2{font-size:clamp(2rem,4.4vw,3.6rem);margin-bottom:10px;position:relative;z-index:1}
+.call p{color:#c8d6b4;margin-bottom:26px;position:relative;z-index:1}
+.bigphone{display:inline-block;font-family:'Fraunces',serif;font-weight:800;font-size:clamp(2rem,6vw,4.6rem);color:#fff;text-decoration:none;white-space:nowrap;letter-spacing:-.02em;border-bottom:4px solid var(--leaf);position:relative;z-index:1}
+.bigphone:hover{color:var(--leaf)}
+.call .btn{margin-top:30px;position:relative;z-index:1;font-size:1.2rem;min-height:60px;padding:0 40px}
+.call .meta{margin-top:30px;display:flex;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+.call .meta a{color:#fff;font-weight:700}
+footer{text-align:center;padding:20px 20px 100px;color:var(--ink2);font-size:.92rem}
+.float-call{display:none;position:fixed;right:16px;bottom:16px;z-index:20;min-height:56px;padding:0 26px;border-radius:999px;background:var(--clay);color:#fff;text-decoration:none;font-weight:700;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+@media (max-width:900px){
+  header nav a:not(.btn){display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-bottom:50px}
+  .orb{width:min(88vw,460px);order:-1;margin:10px auto 14px}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .chap{grid-template-columns:1fr;gap:6px;margin-bottom:60px}
+  .story::before{display:none}
+  .num{font-size:3.2rem}
+  .float-call{display:flex}
+  .call{border-radius:32px 32px 32px 90px;padding:48px 22px}
+  .logo{font-size:1.1rem}
+  header .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){.orb::before{animation:none}*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Anna Pyszková – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#uvod" aria-label="Anna Pyszková – úvod"><svg viewBox="0 0 32 32"><path d="M16 29C6 21 5 11 16 3c11 8 10 18 0 26z" fill="#5d7f3f"/><path d="M16 27V9" stroke="#f3f0e3" stroke-width="2" stroke-linecap="round"/></svg>Anna Pyszková</a>
+  <nav aria-label="Hlavní menu"><a href="#nabidka">Nabídka</a><a href="#kde">Kde mě najdete</a><a href="#kontakt">Kontakt</a><a class="btn" href="tel:+420605933720">Zavolat</a></nav>
+</header>
+
+<main id="uvod">
+<section class="hero">
+  <div>
+    <span class="tag">Pedikúra · Bojkovice</span>
+    <h1>Pedikúra, která <span>je vám nablízku</span></h1>
+    <p class="lead">Nabídka mobilní pedikúry. Péče o nohy bez zbytečného shonu.</p>
+    <div class="row">
+      <a class="btn" href="tel:+420605933720">Zavolat 605 933 720</a>
+      <a class="btn line" href="#nabidka">Víc o nabídce</a>
+    </div>
+  </div>
+  <div class="orb">
+    <div class="circle">
+      <canvas id="scene" aria-label="Trojrozměrná scéna: kufřík s pomůckami, domek a značka místa na zelené krajině"></canvas>
+      <div class="fb" id="fb"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="130" fill="#dcebb8"/><rect x="85" y="150" width="130" height="85" rx="20" fill="#b5532b"/><path d="M120 150v-18a30 30 0 0 1 60 0v18" fill="none" stroke="#20392a" stroke-width="8"/><path d="M150 40c20 0 32 14 32 30 0 20-32 46-32 46s-32-26-32-46c0-16 12-30 32-30z" fill="#5d7f3f"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<div class="story">
+  <section class="chap" id="nabidka">
+    <div class="num">01</div>
+    <div>
+      <h2>Mobilní pedikúra</h2>
+      <p>Anna Pyszková nabízí mobilní pedikúru. Pro podrobnosti k nabídce a domluvu termínu stačí jeden telefonát.</p>
+    </div>
+  </section>
+  <section class="chap" id="kde">
+    <div class="num">02</div>
+    <div class="two">
+      <div>
+        <h2>Kde mě najdete</h2>
+        <p class="addr">Mánesova 954<br>687 71 Bojkovice</p>
+        <a class="link" href="https://mapy.cz/zakladni?q=M%C3%A1nesova%20954%2C%20687%2071%20Bojkovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+      </div>
+      <figure class="arch"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54C4syrUSxtIp/04f6.jpeg?fl=res,1200,,3" alt="Oranžová budova s bílými dveřmi na adrese Mánesova v Bojkovicích" loading="lazy"></figure>
+    </div>
+  </section>
+</div>
+
+<section class="call chap-call" id="kontakt" style="display:block">
+  <h2>Zavolejte, domluvíme se</h2>
+  <p>Nejrychlejší cesta k termínu je telefon.</p>
+  <a class="bigphone" href="tel:+420605933720">+420 605 933 720</a><br>
+  <a class="btn" href="tel:+420605933720">Zavolat teď</a>
+  <div class="meta"><span>Mánesova 954, 687 71 Bojkovice</span><a href="https://mapy.cz/zakladni?q=M%C3%A1nesova%20954%2C%20687%2071%20Bojkovice" target="_blank" rel="noopener">Mapy.cz</a></div>
+</section>
+</main>
+<footer>Anna Pyszková · pedikúra · Mánesova 954, 687 71 Bojkovice</footer>
+<a class="float-call" href="tel:+420605933720" aria-label="Zavolat Anně Pyszkové">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){renderer=null}
+if(!renderer){canvas.style.display='none';document.getElementById('fb').style.display='grid'}
+else{
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(34,1,.1,60);
+const sun=new THREE.DirectionalLight(0xfff1d6,1.8);sun.position.set(-4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:25});sun.shadow.radius=5;sun.shadow.bias=-.0006;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb7d08a,.8));
+
+const G=new THREE.Group();scene.add(G);
+const mat=(c,r=.55,x={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:r},x));
+// ostrůvek
+const isl=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.0,.5,96),mat(0x7fa24f,.85));isl.position.y=-.25;isl.receiveShadow=isl.castShadow=true;G.add(isl);
+const soil=new THREE.Mesh(new THREE.CylinderGeometry(3.0,2.2,.7,96),mat(0x8a5a3b,.9));soil.position.y=-.85;G.add(soil);
+// kopečky
+function hill(x,z,r,h,c){const m=new THREE.Mesh(new THREE.SphereGeometry(1,48,24,0,Math.PI*2,0,Math.PI/2),mat(c,.85));m.scale.set(r,h,r);m.position.set(x,0,z);m.castShadow=m.receiveShadow=true;G.add(m)}
+hill(-1.8,-1.5,1.6,.7,0x8fb15a);hill(2,-1.8,1.3,.55,0x6f9444);
+// cesta
+const pc=new THREE.CatmullRomCurve3([new THREE.Vector3(-.2,0,-2.2),new THREE.Vector3(.9,0,-1.2),new THREE.Vector3(-.6,0,-.2),new THREE.Vector3(.4,0,.7),new THREE.Vector3(-.1,0,1.5)]);
+const path=new THREE.Mesh(new THREE.TubeGeometry(pc,80,.28,16,false),mat(0xe9d9b0,.9));path.scale.y=.12;path.position.y=.03;path.receiveShadow=true;G.add(path);
+// domek
+const house=new THREE.Group();house.position.set(-.3,.0,-2.35);G.add(house);
+const hb=new THREE.Mesh(new THREE.BoxGeometry(1.3,.8,.9),mat(0xfaf1dc,.7));hb.position.y=.4;hb.castShadow=true;house.add(hb);
+const rs=new THREE.Shape();rs.moveTo(-.85,0);rs.lineTo(0,.65);rs.lineTo(.85,0);rs.lineTo(-.85,0);
+const roof=new THREE.Mesh(new THREE.ExtrudeGeometry(rs,{depth:1.05,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:4}),mat(0xb5532b,.5));
+roof.position.set(0,.8,-.52);roof.castShadow=true;house.add(roof);
+const door=new THREE.Mesh(new THREE.BoxGeometry(.28,.45,.05),mat(0x6b4128,.6));door.position.set(0,.23,.46);house.add(door);
+// stromy
+function tree(x,z,s){const t=new THREE.Group();t.position.set(x,0,z);t.scale.setScalar(s);
+ const tr=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,.7,16),mat(0x6b4128,.8));tr.position.y=.35;tr.castShadow=true;t.add(tr);
+ [[0,1.0,.55,0x4f7f3a],[.12,1.45,.42,0x5f9244],[-.06,1.8,.28,0x73a553]].forEach(a=>{const c=new THREE.Mesh(new THREE.SphereGeometry(a[2],32,24),mat(a[3],.7));c.position.set(a[0],a[1],0);c.castShadow=true;t.add(c)});
+ G.add(t);return t}
+const trees=[tree(-2.2,-.3,1),tree(2.3,-.2,.85),tree(1.7,1.6,.7),tree(-1.8,1.5,.75)];
+// kufřík
+const cs=new THREE.Shape(),W=1.5,H=1.0,R=.3;
+cs.moveTo(-W/2+R,-H/2);cs.lineTo(W/2-R,-H/2);cs.quadraticCurveTo(W/2,-H/2,W/2,-H/2+R);cs.lineTo(W/2,H/2-R);cs.quadraticCurveTo(W/2,H/2,W/2-R,H/2);cs.lineTo(-W/2+R,H/2);cs.quadraticCurveTo(-W/2,H/2,-W/2,H/2-R);cs.lineTo(-W/2,-H/2+R);cs.quadraticCurveTo(-W/2,-H/2,-W/2+R,-H/2);
+const caseG=new THREE.Group();caseG.position.set(.15,.5,1.55);caseG.rotation.y=-.35;G.add(caseG);
+const body=new THREE.Mesh(new THREE.ExtrudeGeometry(cs,{depth:.5,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:8,curveSegments:24}),mat(0xc25c32,.42,{clearcoat:.4,clearcoatRoughness:.4}));
+body.rotation.x=-Math.PI/2;body.position.set(0,-.18,.25);body.scale.set(1,1,1);
+// natočit: kufřík leží; výška .5 -> y
+body.rotation.x=-Math.PI/2;body.position.set(0,.0,.35);
+body.castShadow=body.receiveShadow=true;
+// po rotaci je plocha tvaru v rovině XZ, ale potřebujeme stojící kufřík: použijeme původní orientaci
+body.rotation.set(0,0,0);body.position.set(0,.0,-.25);caseG.add(body);
+caseG.rotation.x=0;
+const strap=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,16,48,Math.PI),mat(0x20392a,.4,{clearcoat:.6}));
+strap.position.set(0,.5,0);caseG.add(strap);
+const seam=new THREE.Mesh(new THREE.BoxGeometry(1.6,.03,.04),mat(0x7c3417,.5));seam.position.set(0,.0,.34);caseG.add(seam);
+[-.45,.45].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.06,24),new THREE.MeshPhysicalMaterial({color:0xe3d9b6,metalness:1,roughness:.22}));c.rotation.x=Math.PI/2;c.position.set(x,0,.37);caseG.add(c)});
+// značka místa
+const pin=new THREE.Group();G.add(pin);
+const pp=[];for(let i=0;i<=30;i++){const a=i/30*Math.PI;pp.push(new THREE.Vector2(Math.sin(a)*.36,.36+Math.cos(a)*.36*-1))}
+// kapkový tvar značky: koule + kužel
+const pb=new THREE.Mesh(new THREE.SphereGeometry(.36,40,28),mat(0x20392a,.3,{clearcoat:1}));pb.position.y=.55;pb.castShadow=true;pin.add(pb);
+const pc2=new THREE.Mesh(new THREE.ConeGeometry(.3,.6,40),mat(0x20392a,.3,{clearcoat:1}));pc2.rotation.x=Math.PI;pc2.position.y=.1;pc2.castShadow=true;pin.add(pc2);
+const ph=new THREE.Mesh(new THREE.SphereGeometry(.15,24,16),mat(0xfaf4e0,.3));ph.position.set(0,.56,.28);pin.add(ph);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.25,.4,48),new THREE.MeshBasicMaterial({color:0x20392a,transparent:true,opacity:.25,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(1.0,.05,1.1);G.add(ring);
+pin.position.set(1.0,1.2,1.1);
+// listy
+const leaves=[];for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),mat(i%2?0xa8c47a:0x5d7f3f,.5));l.scale.set(1,.2,.55);l.userData={a:Math.random()*6.28,r:3.4+Math.random()*.6,y:.8+Math.random()*2,s:.2+Math.random()*.25};G.add(l);leaves.push(l)}
+
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+function layout(){const w=canvas.clientWidth||400,h=canvas.clientHeight||400;renderer.setSize(w,h,false);cam.aspect=w/h;
+ cam.position.set(0,5.8,10.4);cam.lookAt(0,.4,.2);cam.updateProjectionMatrix()}
+addEventListener('resize',layout);layout();
+function frame(t){const s=t/1000;mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+ G.rotation.y=-.5+mx*.6+(reduce?0:Math.sin(s*.3)*.18);G.rotation.x=my*.05;
+ pin.position.y=1.2+Math.sin(s*1.6)*.12;pin.rotation.y=s*.8;
+ ring.scale.setScalar(1+.25*Math.sin(s*1.6));
+ trees.forEach((tr,i)=>tr.rotation.z=Math.sin(s*.9+i)*.015);
+ leaves.forEach(l=>{const d=l.userData;const a=d.a+s*d.s;l.position.set(Math.cos(a)*d.r*.7,d.y+Math.sin(s+d.a)*.2,Math.sin(a)*d.r*.7);l.rotation.set(s*d.s*2,s,d.a)});
+ renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+if(reduce)frame(2400);else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

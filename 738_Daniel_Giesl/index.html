@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Giesl – chodníky, parkovací stání a příjezdové cesty, Zlín-Prštné</title>
+<meta name="description" content="Daniel Giesl: kompletní dodávka a zhotovení chodníku, parkovacího stání a příjezdové cesty. Zlín, Prštné. Tel. +420 736 243 185, e-mail chodniky@post.cz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--teal:#0e6b66;--teal2:#0a4f4b;--bg:#f6f5f1;--ink:#101a19;--mute:#5d6b69;--rule:#d5d9d4;--mint:#bfe3dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.strip{background:var(--ink);color:#e5ece9;text-align:center;font-size:13px;padding:8px 14px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.left{position:sticky;top:0;height:100svh;max-height:1000px;background:linear-gradient(160deg,var(--teal) 0,var(--teal2) 100%);overflow:hidden;align-self:start}
+.left::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:48px 48px}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.gl .fb{display:none}
+.tag{position:absolute;left:28px;bottom:26px;color:#d6efe9;font-family:Onest,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;z-index:2}
+.right{padding:0 clamp(20px,4.4vw,72px)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-family:Onest,sans-serif;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--teal)}
+.ntel{font-family:Onest,sans-serif;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border:2px solid var(--ink);white-space:nowrap;transition:background .2s,color .2s}
+.ntel:hover{background:var(--ink);color:#fff}
+.hero{padding:clamp(40px,8vh,100px) 0 clamp(50px,8vh,90px)}
+.eyebrow{font-family:Onest,sans-serif;font-weight:600;font-size:14px;color:var(--teal);margin-bottom:16px;display:flex;gap:12px;align-items:center}
+.eyebrow::before{content:"";width:28px;height:4px;background:var(--teal)}
+h1{font-family:Onest,sans-serif;font-weight:800;font-size:clamp(42px,5.6vw,84px);line-height:1;letter-spacing:-.035em;margin-bottom:20px}
+.sub{font-family:Onest,sans-serif;font-weight:500;font-size:clamp(20px,2vw,27px);line-height:1.3;margin-bottom:18px;max-width:560px}
+.lead{color:var(--mute);max-width:520px;margin-bottom:30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font-family:Onest,sans-serif;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--teal);transition:transform .2s,background .2s,color .2s;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.p{background:var(--teal);color:#fff}
+.btn.p:hover{background:var(--teal2);transform:translateX(4px)}
+.btn.o:hover{background:var(--teal);color:#fff}
+h2{font-family:Onest,sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1.08;letter-spacing:-.025em;margin-bottom:26px}
+.list{border-top:2px solid var(--ink);margin-bottom:60px}
+.it{display:grid;grid-template-columns:70px 1fr;gap:6px 18px;padding:26px 0;border-bottom:1px solid var(--rule);transition:padding-left .25s}
+.it:hover{padding-left:12px}
+.it b{font-family:Onest,sans-serif;font-weight:800;font-size:38px;color:var(--teal);line-height:1}
+.it h3{font-family:Onest,sans-serif;font-weight:700;font-size:25px;line-height:1.2}
+.it p{grid-column:2;color:var(--mute)}
+.contact{border-top:2px solid var(--ink);padding:44px 0 70px}
+.bigtel{display:block;font-family:Onest,sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,64px);letter-spacing:-.035em;text-decoration:none;line-height:1.05;margin:6px 0 20px;color:var(--teal);white-space:nowrap}
+.bigtel:hover{color:var(--teal2)}
+.facts{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;margin:26px 0 34px;font-size:17px}
+.facts dt{font-family:Onest,sans-serif;font-weight:600;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;padding-top:4px}
+.facts a{text-underline-offset:4px}
+form{display:grid;gap:14px;border:2px solid var(--ink);padding:clamp(20px,3vw,32px)}
+form h3{font-family:Onest,sans-serif;font-weight:800;font-size:24px}
+label{display:grid;gap:5px;font-family:Onest,sans-serif;font-weight:600;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+input,textarea{font:inherit;font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink);background:#fff;border:1.5px solid var(--rule);padding:12px 14px;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+form .btn{justify-self:start}
+footer{background:var(--ink);color:#9fb0ac;font-size:14px;padding:24px clamp(16px,4vw,48px) 100px;text-align:center}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:56px;padding:0 26px;background:var(--teal);color:#fff;font-family:Onest,sans-serif;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -8px rgba(0,0,0,.55)}
+@media(max-width:900px){
+ .split{display:block}
+ .left{position:relative;height:56svh;min-height:340px;max-height:520px}
+ .right{padding:0 20px}
+ .fab{display:inline-flex}
+ .facts{grid-template-columns:1fr;gap:2px}
+ .facts dt{margin-top:10px}
+ .it{grid-template-columns:54px 1fr}
+ .it b{font-size:30px}
+}
+@media(max-width:400px){.logo{font-size:17px}.ntel{padding:0 12px;font-size:15px}.bigtel{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Daniel Giesl – návrh k nezávaznému posouzení</div>
+<div class="split" id="top">
+  <aside class="left" id="left" aria-hidden="true">
+    <div id="scene"></div>
+    <div class="fb"><svg viewBox="0 0 240 160" width="70%" fill="#bfe3dc" stroke="#0a4f4b" stroke-width="2"><g><rect x="20" y="30" width="48" height="24" rx="4"/><rect x="72" y="30" width="48" height="24" rx="4"/><rect x="124" y="30" width="48" height="24" rx="4"/><rect x="46" y="58" width="48" height="24" rx="4"/><rect x="98" y="58" width="48" height="24" rx="4"/><rect x="150" y="58" width="48" height="24" rx="4"/><rect x="20" y="86" width="48" height="24" rx="4"/><rect x="72" y="86" width="48" height="24" rx="4"/><rect x="124" y="86" width="48" height="24" rx="4"/></g></svg></div>
+    <div class="tag">Chodníky · parkovací stání · příjezdové cesty</div>
+  </aside>
+  <div class="right">
+    <div class="nav"><a class="logo" href="#top">Daniel <span>Giesl</span></a><a class="ntel" href="tel:+420736243185">736 243 185</a></div>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Zlín · Prštné</div>
+        <h1>Daniel Giesl</h1>
+        <p class="sub">Chodníky, parkovací stání a příjezdové cesty.</p>
+        <p class="lead">Realizujeme kompletní dodávku a zhotovení vašeho chodníku, parkovacího stání a příjezdové cesty.</p>
+        <div class="row"><a class="btn p" href="tel:+420736243185">Zavolat 736 243 185</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+      </section>
+
+      <section id="co">
+        <h2>Co zhotovujeme</h2>
+        <div class="list">
+          <div class="it"><b>01</b><h3>Chodníky</h3><p>Kompletní dodávka a zhotovení chodníku.</p></div>
+          <div class="it"><b>02</b><h3>Parkovací stání</h3><p>Kompletní dodávka a zhotovení parkovacího stání.</p></div>
+          <div class="it"><b>03</b><h3>Příjezdové cesty</h3><p>Kompletní dodávka a zhotovení příjezdové cesty.</p></div>
+        </div>
+      </section>
+
+      <section class="contact" id="kontakt">
+        <div class="eyebrow">Kontakt</div>
+        <h2>Zavolejte nebo napište</h2>
+        <a class="bigtel" href="tel:+420736243185">+420 736 243 185</a>
+        <a class="btn p" href="tel:+420736243185" style="min-height:64px;font-size:21px;padding:0 40px">Zavolat</a>
+        <dl class="facts">
+          <dt>E-mail</dt><dd><a href="mailto:chodniky@post.cz">chodniky@post.cz</a></dd>
+          <dt>Adresa</dt><dd>L. Váchy 499, 760 01 Zlín, Prštné</dd>
+          <dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=L.%20V%C3%A1chy%20499%2C%20760%2001%20Zl%C3%ADn%2C%20Pr%C5%A1tn%C3%A9" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+        </dl>
+        <form id="f">
+          <h3>Poptávka e-mailem</h3>
+          <label>Jméno<input name="jm" autocomplete="name" required></label>
+          <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+          <label>Zpráva<textarea name="zpr" required placeholder="Co chcete zhotovit?"></textarea></label>
+          <button class="btn p" type="submit">Odeslat e-mailem</button>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+<footer>Daniel Giesl · L. Váchy 499, 760 01 Zlín, Prštné · +420 736 243 185</footer>
+<a class="fab" href="tel:+420736243185">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(this);
+  var body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zpr');
+  location.href='mailto:chodniky@post.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const left=document.getElementById('left'), mount=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  mount.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,80);
+  const key=new THREE.DirectionalLight(0xfff4e0,2.0); key.position.set(-4,9,5); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.radius=4;
+  Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,far:30}); scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xdff5ef,0x0a4f4b,.8));
+
+  // dlažba – košíkový vzor
+  const BX=11,BY=7,SW=.5,SH=.25,G=.015, W=BX*SW, H=BY*SW;
+  const count=BX*BY*2;
+  const geo=new RoundedBoxGeometry(SW-G*2,.22,SH-G*2,3,.035);
+  const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.8,metalness:0,clearcoat:.05});
+  const im=new THREE.InstancedMesh(geo,mat,count); im.castShadow=true; im.receiveShadow=true; scene.add(im);
+  const stones=[]; const pal=[0x9b968c,0x85807a,0xaaa59b,0x77726b].map(c=>new THREE.Color(c)); const edge=new THREE.Color(0x3d4a48);
+  for(let bi=0;bi<BX;bi++)for(let bj=0;bj<BY;bj++){
+    const horiz=(bi+bj)%2===0, cx=-W/2+(bi+.5)*SW, cz=-H/2+(bj+.5)*SW;
+    for(let k=0;k<2;k++){
+      const off=(k?.5:-.5)*SH;
+      const x=horiz?cx:cx+off, z=horiz?cz+off:cz, rot=horiz?0:Math.PI/2;
+      const border=bi===0||bj===0||bi===BX-1||bj===BY-1;
+      stones.push({x,z,rot,d:(bi*.38+bj*.12+k*.05+Math.random()*.06),c:border?edge:pal[Math.floor(Math.random()*4)],border});
+    }}
+  stones.forEach((s,i)=>im.setColorAt(i,s.c));
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.35})); ground.rotation.x=-Math.PI/2; ground.position.y=-.12; ground.receiveShadow=true; scene.add(ground);
+  const bed=new THREE.Mesh(new RoundedBoxGeometry(W+.5,.12,H+.5,3,.04),new THREE.MeshStandardMaterial({color:0x2c3c3a,roughness:1})); bed.position.y=-.06; bed.receiveShadow=true; scene.add(bed);
+  // palička
+  const mal=new THREE.Group(); scene.add(mal);
+  const mh=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.5,32),new THREE.MeshPhysicalMaterial({color:0xf2f2ee,roughness:.5})); mh.rotation.z=Math.PI/2; mh.castShadow=true; mal.add(mh);
+  const mw=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,1.4,16),new THREE.MeshPhysicalMaterial({color:0xd6a15a,roughness:.55})); mw.position.y=.7; mw.castShadow=true; mal.add(mw);
+  const dummy=new THREE.Object3D();
+  let mx=0,my=0;
+  function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;const a=w/h;camera.position.set(.6,a<.8?15:11.5,a<.8?9:7.5);camera.lookAt(0,0,0);camera.fov=a<.9?42:30;camera.updateProjectionMatrix()}
+  resize(); new ResizeObserver(resize).observe(mount);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const clock=new THREE.Clock(); const T=12, maxD=Math.max(...stones.map(s=>s.d));
+  const ease=q=>1-Math.pow(1-q,3);
+  function frame(){
+    const t=reduce?T*.6:clock.getElapsedTime(), cyc=t%T, build=cyc/ (T*.45) ;
+    let front=0;
+    stones.forEach((s,i)=>{
+      let q=(cyc-s.d*1.0)/.7; q=Math.max(0,Math.min(1,q));
+      let y=(1-ease(q))*5, sc=q>0?1:0.0001;
+      if(q>0&&q<1){front=Math.max(front,s.x)}
+      if(cyc>T-1.6){const r=(cyc-(T-1.6))/1.6; sc*=Math.max(.0001,1-r); y+=r*1.0}
+      const bounce=q>=1&&q<1.0?0:0;
+      dummy.position.set(s.x,y+.11,s.z); dummy.rotation.set(0,s.rot,0); dummy.scale.setScalar(Math.max(sc,.0001)); dummy.updateMatrix(); im.setMatrixAt(i,dummy.matrix)});
+    im.instanceMatrix.needsUpdate=true;
+    // palička klepe v místě kladení
+    const laying=cyc<maxD+.7;
+    const fx=laying?(-W/2+Math.min(cyc/maxD,1)*W*.92+W*.04):W/2-.3;
+    const tap=Math.abs(Math.sin(t*6));
+    mal.position.set(fx,.55+tap*.9,laying?(Math.sin(t*1.3)*H*.25):H/2+.5);
+    mal.rotation.z=-.4+tap*.5; mal.rotation.y=.4;
+    scene.rotation.y=-.25+mx*.3+Math.sin(t*.25)*.08; scene.rotation.x=my*.08;
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame(); left.classList.add('gl');
+}catch(err){console.warn('3D se nespustilo',err)}
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahradnictví v Černém – sazenice, trvalky, borůvky, Halenkov</title>
+<meta name="description" content="Zahradnictví v Černém, Halenkov 96: letničky, trvalky, skalničky, ovocné a okrasné keře, kanadské borůvky, bylinky, zelenina, substráty. Telefon +420 724 045 216.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--green:#2f5d34;--leaf:#6f9b47;--moss:#dfe8c9;--cream:#f6f3e6;--bark:#4a3826;--rose:#c9477c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--bark);background:var(--cream);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.ribbon{background:var(--green);color:#e8f3d6;text-align:center;font-size:14px;padding:7px 12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,72px);gap:14px}
+.brand{font-family:'Young Serif',serif;font-size:24px;text-decoration:none;color:var(--green)}
+.hp{font-weight:700;text-decoration:none;background:var(--moss);padding:0 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,56px);align-items:center;padding:0 clamp(18px,5vw,72px) 70px}
+.kick{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--leaf)}
+h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(38px,5.2vw,74px);line-height:1.04;color:var(--green);margin:14px 0 20px}
+h1 em{color:var(--rose);font-style:normal}
+.lead{font-size:21px;max-width:27em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.btn:hover{background:var(--rose);transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.o:hover{background:var(--green);color:#fff}
+.rate{margin-top:22px;font-weight:600;font-size:16px}
+#scene{position:relative;aspect-ratio:1/.92;width:100%;background:radial-gradient(circle at 40% 35%,#fffbe8,#dce9bd 75%);border-radius:62% 38% 55% 45%/52% 48% 52% 48%;overflow:hidden;box-shadow:0 30px 60px -34px #2f5d34aa}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fallback{display:flex}
+section{padding:clamp(40px,6vw,90px) 0}
+.pad{padding:0 clamp(18px,5vw,72px)}
+h2{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(30px,3.8vw,50px);line-height:1.1;color:var(--green)}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px clamp(18px,5vw,72px) 20px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(260px,34vw,440px);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:200px 200px 28px 28px;box-shadow:0 24px 40px -26px #2f5d34}
+.strip figure:nth-child(2n) img{border-radius:28px 28px 200px 200px;aspect-ratio:1/1}
+.strip figure:nth-child(3n) img{border-radius:28px 140px 28px 140px;aspect-ratio:4/4.6}
+.hint{font-size:14px;color:#7a7457;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{background:var(--moss);color:var(--green);font-weight:600;padding:8px 18px;border-radius:999px;font-size:17px}
+.tags span:nth-child(3n){background:#f5dce5;color:#8b2a56}
+.tags span:nth-child(4n){background:#f5ecc6;color:#6f5a12}
+.pay{margin-top:22px;font-weight:600}
+.kont{background:var(--green);color:#eef5dc;border-radius:60px 60px 0 0;padding:clamp(40px,6vw,80px) clamp(18px,5vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.kont h2{color:#fff}
+.tel{display:block;font-family:'Young Serif',serif;font-size:clamp(32px,5.6vw,68px);text-decoration:none;color:#ffd2e2;margin:14px 0;line-height:1.1;overflow-wrap:anywhere}
+.kont a{color:#ffd2e2}
+.kont p{margin:4px 0}
+form{display:grid;gap:12px;background:var(--cream);color:var(--bark);padding:26px;border-radius:30px 30px 30px 8px}
+label{font-size:15px;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid #cdd8b0;background:#fff;min-height:46px;color:var(--bark)}
+textarea{min-height:100px;resize:vertical}
+footer{background:#1f3a22;color:#a9c295;text-align:center;font-size:14px;padding:18px 16px 90px}
+.fab{display:none}
+@media(max-width:860px){
+ .hero,.kont{grid-template-columns:1fr}
+ .hp{display:none}
+ #scene{aspect-ratio:1/.85}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:54px;box-shadow:0 10px 24px #0006}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Ukázka nového webu: Zahradnictví v Černém – návrh k nezávaznému posouzení</div>
+<header><a class="brand" href="#top">Zahradnictví v Černém</a><a class="hp" href="tel:+420724045216">+420 724 045 216</a></header>
+<main id="top">
+<div class="hero">
+ <div>
+  <span class="kick">Halenkov</span>
+  <h1>Rostliny, které <em>udělají</em> radost celý rok</h1>
+  <p class="lead">Prodáváme letničky, trvalky, skalničky, ovocné keře, kanadské borůvky, bylinky i zeleninu na pěstování.</p>
+  <div class="btns"><a class="btn" href="tel:+420724045216">Zavolat</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div>
+  <p class="rate">100 % spokojenosti · 7 hodnocení na Firmy.cz</p>
+ </div>
+ <div id="scene" aria-label="Trojrozměrná scéna: květináče s rostlinami na dřevěném stolu zahradnictví">
+  <div class="fallback"><svg viewBox="0 0 260 220" width="60%" role="img" aria-label="Květináč s rostlinou"><path d="M90 130h80l-14 70h-52z" fill="#c26b4c"/><circle cx="130" cy="90" r="46" fill="#6f9b47"/><circle cx="130" cy="64" r="12" fill="#c9477c"/></svg></div>
+ </div>
+</div>
+
+<section>
+ <div class="pad"><span class="kick">Z našeho zahradnictví</span><h2>Podívejte se, co u nás roste</h2></div>
+ <div class="strip" tabindex="0" aria-label="Galerie fotografií, posouvejte do strany">
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_qF_A/k0OqwCKRIhAnDNAH1PwNs/19bf.jpeg?fl=res,1200,,3" width="1200" height="720" loading="lazy" alt="Řady rododendronů a azalek v květináčích"></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gV_f/2M8Mi.jpeg?fl=res,1200,,3" width="1200" height="720" loading="lazy" alt="Červená lilie v zahradě"></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_qD_A/kQMlcCt5zmCni4Dj8mHJofyf/1a69.jpeg?fl=res,1200,,3" width="800" height="1066" loading="lazy" alt="Dřevěný prodejní stánek zahradnictví s cedulí"></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_qF_A/nOdL4BtPEyCi6LRuAH1PwPJ/59f7.jpeg?fl=res,1200,,3" width="1200" height="720" loading="lazy" alt="Muškáty a letničky na paletách"></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_qF_A/k0OqwCKRD1EvuVPH1PwQf/38ff.jpeg?fl=res,1200,,3" width="1200" height="720" loading="lazy" alt="Kvetoucí rododendrony na prodejním stole"></figure>
+ </div>
+ <p class="pad hint">← posuňte do strany →</p>
+</section>
+
+<section class="pad">
+ <span class="kick">Nabídka</span>
+ <h2>Co si u nás vyberete</h2>
+ <div class="tags">
+  <span>letničky</span><span>trvalky</span><span>skalničky</span><span>ovocné keře</span><span>kanadské borůvky</span><span>okrasné keře</span><span>jahody</span><span>bylinky</span><span>okrasné trávy</span><span>jarní přísady</span><span>okurky</span><span>rajčata</span><span>papriky</span><span>jarní cibuloviny</span><span>podzimní cibuloviny</span><span>sadbový česnek</span><span>substráty</span><span>hnojiva</span>
+ </div>
+ <p class="pay">Možnost platby kartou.</p>
+</section>
+
+<section class="kont" id="kontakt" style="padding-bottom:clamp(40px,6vw,80px)">
+ <div>
+  <h2>Přijďte se podívat</h2>
+  <a class="tel" href="tel:+420724045216">+420 724 045 216</a>
+  <p><a href="mailto:hanabambuchova@seznam.cz">hanabambuchova@seznam.cz</a></p>
+  <p>Halenkov 96, 756 03</p>
+  <p><a href="https://mapy.cz/zakladni?q=Halenkov%2096%2C%20756%2003" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <form id="f">
+  <div><label for="jm">Jméno</label><input id="jm" required autocomplete="name"></div>
+  <div><label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel"></div>
+  <div><label for="zp">Co hledáte?</label><textarea id="zp" required></textarea></div>
+  <button class="btn" type="submit">Odeslat e-mailem</button>
+ </form>
+</section>
+</main>
+<footer>© Zahradnictví v Černém · Halenkov 96, 756 03 · ukázkový návrh</footer>
+<a class="btn fab" href="tel:+420724045216">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ location.href='mailto:hanabambuchova@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+jm.value+'\nTelefon: '+tl.value+'\n\n'+zp.value);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping;
+host.prepend(r.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff3d6,2.3);sun.position.set(-5,9,6);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);const sc=sun.shadow.camera;sc.left=-7;sc.right=7;sc.top=7;sc.bottom=-7;sun.shadow.radius=5;sun.shadow.bias=-.0005;scene.add(sun);
+const world=new THREE.Group();scene.add(world);
+const std=(c,rg=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rg,metalness:m});
+// stul
+function plankTex(){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#b98e5e';x.fillRect(0,0,256,128);
+ for(let i=0;i<50;i++){x.strokeStyle='rgba(80,50,20,'+(.06+Math.random()*.15)+')';x.lineWidth=.6+Math.random()*1.6;x.beginPath();const y=Math.random()*128;x.moveTo(0,y);x.bezierCurveTo(80,y+Math.random()*6-3,170,y+Math.random()*6-3,256,y);x.stroke();}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const wm=new THREE.MeshStandardMaterial({map:plankTex(),roughness:.8});
+for(let i=0;i<5;i++){const b=new THREE.Mesh(new RoundedBoxGeometry(9,.16,.84,2,.04),wm);b.position.set(0,1.0,-1.7+i*.86);b.castShadow=b.receiveShadow=true;world.add(b);}
+[-4,4].forEach(x=>[-1.5,1.5].forEach(z=>{const l=new THREE.Mesh(new RoundedBoxGeometry(.22,1.0,.22,2,.04),wm);l.position.set(x,.5,z);l.castShadow=true;world.add(l);}));
+// hrnek
+const prof=[[0,0],[.34,0],[.42,.05],[.62,.8],[.68,.86],[.68,.95],[.58,.95],[.56,.84],[0,.8]].map(p=>new THREE.Vector2(p[0],p[1]));
+const potGeo=new THREE.LatheGeometry(prof,32);
+const potMats=[0xc26b4c,0x8b8f8a,0xb5593a,0xd9d2c0,0xc26b4c].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.75,side:THREE.DoubleSide}));
+const soil=std(0x3a2a1c,1);
+const sway=[];
+function plant(x,z,k,leaf,flower,fl){
+ const g=new THREE.Group();g.position.set(x,1.08,z);world.add(g);
+ const p=new THREE.Mesh(potGeo,potMats[k%5]);p.castShadow=p.receiveShadow=true;g.add(p);
+ const s=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.04,24),soil);s.position.y=.82;g.add(s);
+ const top=new THREE.Group();top.position.y=.85;g.add(top);
+ const lm=std(leaf,.6),fm=std(flower,.5);
+ for(let i=0;i<16;i++){const a=i*2.4,rr=.12+.3*Math.random(),h=.25+Math.random()*.7;
+  const m=new THREE.Mesh(new THREE.SphereGeometry(.32+Math.random()*.1,14,10),lm);m.scale.set(1,.7+Math.random()*.4,1);m.position.set(Math.cos(a)*rr*1.3,h,Math.sin(a)*rr*1.3);m.castShadow=true;top.add(m);}
+ for(let i=0;i<fl;i++){const a=Math.random()*6.28,rr=Math.random()*.5,h=.9+Math.random()*.55;
+  const m=new THREE.Mesh(new THREE.SphereGeometry(.13+Math.random()*.06,10,8),fm);m.position.set(Math.cos(a)*rr,h-Math.hypot(Math.cos(a)*rr,Math.sin(a)*rr)*.4,Math.sin(a)*rr);m.castShadow=true;top.add(m);}
+ sway.push({g:top,ph:Math.random()*6});
+ return g;}
+const cfg=[[-3.3,-.6,0,0x3d7a3a,0xc9477c,16],[-1.7,.3,1,0x4f8a3f,0xffffff,14],[-.1,-.7,2,0x2f6d38,0xe84a6a,18],[1.5,.4,3,0x5b9a45,0xf2c14e,12],[3.2,-.5,4,0x3a7438,0xb26cd6,16],[-2.4,1.2,2,0x6fa24a,0xff8a5c,10],[.9,1.3,1,0x3f7f3f,0xf7f2e0,12]];
+cfg.forEach(c=>plant(c[0],c[1],c[2],c[3],c[4],c[5]));
+// konev
+const can=new THREE.Group();can.position.set(4.9,0,1.8);world.add(can);
+const cp=[[0,0],[.5,0],[.55,.05],[.55,.7],[.5,.75],[0,.75]].map(p=>new THREE.Vector2(p[0],p[1]));
+const body=new THREE.Mesh(new THREE.LatheGeometry(cp,28),std(0x4f8a6b,.35,.5));body.castShadow=true;can.add(body);
+const spout=new THREE.Mesh(new THREE.CylinderGeometry(.06,.1,1.0,12),std(0x4f8a6b,.35,.5));spout.position.set(-.8,.8,0);spout.rotation.z=.9;spout.castShadow=true;can.add(spout);
+const hdl=new THREE.Mesh(new THREE.TorusGeometry(.38,.04,10,24,Math.PI),std(0x4f8a6b,.35,.5));hdl.position.set(.3,.55,0);hdl.rotation.z=-.4;can.add(hdl);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.ShadowMaterial({opacity:.2}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;scene.add(gnd);
+world.position.y=-.3;
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+const clock=new THREE.Clock();
+function tick(){const t=reduce?0:clock.getElapsedTime();
+ sway.forEach(s=>{s.g.rotation.z=Math.sin(t*1.2+s.ph)*.025;s.g.rotation.x=Math.cos(t*.9+s.ph)*.02;});
+ const asp=host.clientWidth/host.clientHeight;cam.fov=asp<1?40:30;const d=asp<1?20:16.5;
+ const a=.35+Math.sin(t*.2)*.15+mx*.4;
+ cam.position.set(Math.sin(a)*d,6-my*1.4,Math.cos(a)*d);cam.lookAt(.2,1.3,0);
+ r.render(scene,cam);}
+tick();
+if(!reduce)r.setAnimationLoop(tick);
+}catch(e){host.classList.add('nogl');}
+</script>
+</body>
+</html>

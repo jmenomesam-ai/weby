@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lubomír Šoman – podlahářské práce</title>
+<meta name="description" content="Lubomír Šoman, Lipová: veškeré podlahářské práce včetně přípravy podkladů.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#fbfaf6;--ink:#2a2926;--oak:#c4a070;--sage:#8da38a;--sage2:#e6ece3;--mute:#6b6a64;--line:#e4e1d8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.65 'Hanken Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:4px}
+.demo{background:var(--sage2);color:#3d4a3b;font-size:13px;text-align:center;padding:7px 12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px clamp(18px,5vw,64px)}
+.logo{font:600 21px 'Fraunces',serif;text-decoration:none}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--ink);border-radius:99px;text-decoration:none;font-weight:600;white-space:nowrap}
+.top{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,80px);align-items:end;padding:clamp(14px,3vw,40px) clamp(18px,5vw,64px) 6px}
+.kick{color:var(--sage);font-weight:600;letter-spacing:.06em;font-size:13px;text-transform:uppercase;margin-bottom:14px}
+h1{font:600 clamp(36px,5vw,70px)/1.04 'Fraunces',serif;letter-spacing:-.02em}
+h1 i{font-weight:400;color:#7d6544}
+.top p{color:#4a4943;max-width:42ch;margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);font-family:inherit;font-size:16px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.p{background:var(--ink);color:#fff}
+#scene{position:relative;height:clamp(300px,52vh,560px);margin-top:6px}
+#scene canvas,#scene .fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene.live .fb{display:none}
+section{padding:clamp(56px,8vw,110px) clamp(18px,5vw,64px)}
+h2{font:600 clamp(28px,3.4vw,46px)/1.1 'Fraunces',serif;letter-spacing:-.015em;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px);margin-top:34px}
+.card{background:var(--sage2);border-radius:26px;padding:clamp(24px,3.4vw,46px)}
+.card.o{background:#f1e6d4}
+.card small{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:#5b6a58}
+.card.o small{color:#8a6a3d}
+.card h3{font:600 clamp(24px,2.5vw,32px)/1.15 'Fraunces',serif;margin:10px 0 10px}
+.layers{margin:44px auto 0;max-width:620px;display:grid;gap:0}
+.layers div{padding:14px 22px;font-weight:500;border-radius:14px;margin-bottom:-4px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.l1{background:#d8b988}.l2{background:#e9e3d6;margin-left:18px;margin-right:18px}.l3{background:#bdbab2;margin-left:36px;margin-right:36px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);background:#fff;border-top:1px solid var(--line)}
+.big{display:block;font:600 clamp(32px,5vw,60px)/1.05 'Fraunces',serif;text-decoration:none;color:#6e5a3e;margin:12px 0 18px}
+.info{display:grid;gap:6px;font-size:18px}
+form{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,textarea{font:inherit;padding:13px 14px;border:1.5px solid #cfccc2;border-radius:12px;background:#fff;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{padding:26px clamp(18px,5vw,64px) 90px;color:var(--mute);font-size:14px}
+.float{display:none}
+@media(max-width:820px){
+ .top,.two,.contact{grid-template-columns:1fr}
+ #scene{height:44vh;min-height:280px}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 24px;align-items:center;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+ header .tel{padding:0 14px;font-size:15px}
+}
+@media(max-width:380px){.logo{font-size:17px}h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Lubomír Šoman – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Lubomír Šoman</a><a class="tel" href="tel:+420603509424">603 509 424</a></header>
+<main>
+<div class="top">
+ <div><p class="kick">Lipová · podlahářské práce</p><h1>Podlaha je hotová, až když je <i>dobrý podklad.</i></h1></div>
+ <div><p>Lubomír Šoman provádí veškeré podlahářské práce včetně přípravy podkladů.</p><div class="btns"><a class="btn p" href="tel:+420603509424">Zavolat 603 509 424</a><a class="btn" href="#kontakt">Napsat</a></div></div>
+</div>
+<div id="scene" role="img" aria-label="Trojrozměrný řez podlahou: betonový podklad, vyrovnání a parketová podlaha">
+ <svg class="fb" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"><ellipse cx="400" cy="250" rx="290" ry="26" fill="#0001"/><polygon points="130,150 400,70 670,150 400,240" fill="#d3ad78"/><polygon points="130,150 400,240 400,275 130,185" fill="#bdbab2"/><polygon points="670,150 400,240 400,275 670,185" fill="#a9a69f"/></svg>
+</div>
+
+<section>
+ <h2>Nejdřív podklad, potom podlaha</h2>
+ <p style="color:var(--mute);max-width:56ch">Dvě části jedné práce, které na sebe navazují.</p>
+ <div class="two">
+  <div class="card"><small>Základ</small><h3>Příprava podkladů</h3><p>Podlaha je tak dobrá, jak dobrý je podklad pod ní. Proto pan Šoman počítá s přípravou podkladů hned od začátku.</p></div>
+  <div class="card o"><small>Povrch</small><h3>Podlahářské práce</h3><p>Provádí veškeré podlahářské práce, tedy všechno, co se kolem nové podlahy v domě nebo bytě dělá.</p></div>
+ </div>
+ <div class="layers" aria-hidden="true"><div class="l1">Podlaha</div><div class="l2">Vyrovnání</div><div class="l3">Podklad</div></div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div>
+  <h2>Ozvěte se, probereme to</h2>
+  <a class="big" href="tel:+420603509424">+420 603 509 424</a>
+  <div class="info"><a href="mailto:lubomirsoman@seznam.cz">lubomirsoman@seznam.cz</a><span>Lipová 52, 763 21</span><a href="https://mapy.cz/zakladni?q=Lipov%C3%A1%2052%2C%20763%2021" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></div>
+ </div>
+ <form id="f"><label>Jméno<input name="j" required autocomplete="name"></label><label>Telefon<input name="t" type="tel" autocomplete="tel"></label><label>O jakou podlahu jde<textarea name="z" required></textarea></label><button class="btn p" type="submit">Odeslat poptávku</button></form>
+</section>
+</main>
+<footer>© Lubomír Šoman, Lipová 52. Ukázkový návrh webu.</footer>
+<a class="float" href="tel:+420603509424">☎ Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:lubomirsoman@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+</script>
+<script type="module">
+import*as THREE from 'three';
+import{RoomEnvironment}from 'three/addons/environments/RoomEnvironment.js';
+import{RoundedBoxGeometry}from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(hasGL()){try{start()}catch(e){console.error(e)}}
+function ctex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function start(){
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.85;
+host.appendChild(r.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff4e4,2.4);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});sun.shadow.bias=-.0005;sun.shadow.radius=6;scene.add(sun);
+const g=new THREE.Group();scene.add(g);
+// textury
+const oak=ctex(256,64,(c,w,h)=>{c.fillStyle='#e0c597';c.fillRect(0,0,w,h);for(let i=0;i<70;i++){c.strokeStyle=`rgba(${120+Math.random()*30|0},${80+Math.random()*30|0},40,${.06+Math.random()*.12})`;c.lineWidth=.6+Math.random()*1.4;const y=Math.random()*h;c.beginPath();c.moveTo(0,y);c.bezierCurveTo(w*.3,y+(Math.random()-.5)*5,w*.6,y+(Math.random()-.5)*5,w,y+(Math.random()-.5)*3);c.stroke()}});
+const conc=ctex(256,256,(c,w,h)=>{c.fillStyle='#b9b6af';c.fillRect(0,0,w,h);for(let i=0;i<2500;i++){c.fillStyle=`rgba(${Math.random()<.5?'255,255,255':'60,60,60'},${Math.random()*.12})`;c.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}});
+const W=6.2,D=4.4;
+const slab=new THREE.Mesh(new RoundedBoxGeometry(W,.55,D,4,.06),new THREE.MeshStandardMaterial({map:conc,color:0x8d8a84,roughness:.95}));slab.position.y=.275;slab.castShadow=slab.receiveShadow=true;g.add(slab);
+const scr=new THREE.Mesh(new RoundedBoxGeometry(W,.14,D,3,.04),new THREE.MeshStandardMaterial({color:0xcfc4aa,roughness:.8}));scr.position.y=.62;scr.castShadow=scr.receiveShadow=true;g.add(scr);
+// parkety - pletena podlaha
+const pg=new RoundedBoxGeometry(.6,.1,.19,2,.022);
+const pm=new THREE.MeshStandardMaterial({map:oak,roughness:.5,metalness:0});
+const bx=10,bz=7;const N=bx*bz*3;
+const inst=new THREE.InstancedMesh(pg,pm,N);inst.castShadow=inst.receiveShadow=true;g.add(inst);
+const info=[];const col=new THREE.Color();
+let k=0;
+for(let i=0;i<bx;i++)for(let j=0;j<bz;j++){const hor=(i+j)%2===0;for(let p=0;p<3;p++){
+ const cx=-bx*.3+.3+i*.6,cz=-bz*.3+.3+j*.6;
+ const off=(p-1)*.2;
+ const x=hor?cx:cx+off,z=hor?cz+off:cz;
+ info.push({x,z,rot:hor?0:Math.PI/2,d:(i*.045+j*.06+p*.02)});
+ col.setHSL(.095+(Math.random()-.5)*.02,.45+Math.random()*.12,.62+(Math.random()-.5)*.1);inst.setColorAt(k++,col)}}
+inst.instanceColor.needsUpdate=true;
+const dummy=new THREE.Object3D();
+function place(t){for(let n=0;n<N;n++){const o=info[n];const q=THREE.MathUtils.clamp((t-.3-o.d*2.2)/.7,0,1),e=1-Math.pow(1-q,3);
+ dummy.position.set(o.x,.69+(1-e)*2.4,o.z);dummy.rotation.set((1-e)*.5,o.rot,(1-e)*.3);dummy.scale.setScalar(e<=0?.0001:1);dummy.updateMatrix();inst.setMatrixAt(n,dummy.matrix)}inst.instanceMatrix.needsUpdate=true}
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.16}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;g.add(gnd);
+g.position.y=-.2;
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?46:30;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const clock=new THREE.Clock();
+function tick(){const t=reduce?9:clock.getElapsedTime();place(t);
+ const asp=host.clientWidth/host.clientHeight;const d=asp<1.1?17:(asp>2.2?10.5:12);
+ const a=.5+Math.sin(t*.22)*.22+mx*.35;
+ cam.position.set(Math.sin(a)*d,5.4-my*1.2,Math.cos(a)*d);cam.lookAt(0,-.1,0);
+ r.render(scene,cam)}
+tick();host.classList.add('live');
+if(!reduce)r.setAnimationLoop(tick);
+}
+</script>
+</body>
+</html>

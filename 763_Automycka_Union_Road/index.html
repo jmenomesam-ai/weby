@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automyčka Union Road Vsetín – automatická mycí linka</title>
+<meta name="description" content="Automyčka Union Road s.r.o., Bobrky 457, Vsetín. Provoz automatické mycí linky. Telefon +420 571 411 698.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --bg:#0a0c22; --bg2:#12153a; --ink:#eef0ff; --mute:#a9afd6;
+  --cyan:#5fe3ff; --violet:#8f7cff; --pink:#ff7bd8;
+  --glass:rgba(22,26,70,.62); --line:rgba(160,170,255,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.demo{background:#05061a;color:#c9cdf5;font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px solid var(--line);letter-spacing:.01em}
+header.top{position:absolute;z-index:5;left:0;right:0;top:32px;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);gap:12px}
+.brand{font-family:'Sora',sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1.1}
+.brand i{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 200deg,var(--cyan),var(--violet),var(--pink),var(--cyan));display:grid;place-items:center;flex:none}
+.brand i::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg)}
+.tel-mini{font-family:'Sora',sans-serif;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);padding:11px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{position:relative;height:max(640px,calc(100svh - 33px));min-height:640px;overflow:hidden;background:radial-gradient(120% 90% at 70% 20%,#25206a 0%,var(--bg) 62%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;display:none;place-items:center}
+.fallback svg{width:min(780px,92%);height:auto;opacity:.95}
+.no-gl .fallback{display:grid}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,34,.55) 0%,rgba(10,12,34,0) 24%,rgba(10,12,34,0) 55%,rgba(10,12,34,.9) 100%);pointer-events:none}
+.card{position:absolute;z-index:4;left:clamp(16px,4vw,48px);bottom:clamp(20px,5vh,56px);max-width:560px;padding:clamp(22px,3vw,36px);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,10,.5)}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+h1{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.06;margin:10px 0 14px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{color:var(--mute);max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{font-family:'Sora',sans-serif;font-weight:500;text-decoration:none;min-height:48px;padding:12px 24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);cursor:pointer;font-size:1rem;color:var(--ink);background:transparent}
+.btn.main{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#071033;border:0;font-weight:700}
+.btn:hover{transform:translateY(-1px)}
+main section{padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px)}
+.wrap{max-width:1120px;margin:0 auto}
+h2{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.12;letter-spacing:-.015em;margin-bottom:18px}
+.lead{color:var(--mute);font-size:1.12rem;max-width:58ch}
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.photo{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,20,.55)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo figcaption{position:absolute;left:14px;bottom:14px;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.85rem}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.trio div{padding:24px;border-radius:24px;background:linear-gradient(160deg,rgba(143,124,255,.18),rgba(95,227,255,.06));border:1px solid var(--line)}
+.trio b{font-family:'Sora',sans-serif;display:block;font-size:1.1rem;margin-bottom:6px}
+.trio span{color:var(--mute);font-size:.98rem}
+.kontakt{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.bigtel{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(1.7rem,4.2vw,3rem);text-decoration:none;display:inline-block;margin:6px 0 20px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;min-height:44px}
+.rows{display:grid;gap:14px}
+.rows div{padding:16px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.rows small{display:block;color:var(--mute);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.rows a{word-break:break-word}
+form{padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:28px;background:var(--glass)}
+form h3{font-family:'Sora',sans-serif;margin-bottom:14px}
+label{display:block;font-size:.88rem;color:var(--mute);margin:12px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:rgba(5,6,26,.6);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+form .btn{margin-top:18px;width:100%}
+footer{padding:28px clamp(16px,4vw,48px) 96px;text-align:center;color:var(--mute);font-size:.88rem;border-top:1px solid var(--line)}
+.float-call{position:fixed;right:14px;bottom:14px;z-index:20;display:none;min-height:52px;padding:0 22px;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#071033;font-family:'Sora',sans-serif;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:820px){
+  .about,.kgrid{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr}
+  .float-call{display:inline-flex}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  #scene,.fallback{position:relative;height:56svh;min-height:340px;inset:auto}
+  .fallback{height:56svh}
+  .hero::after{display:none}
+  .card{position:relative;left:auto;bottom:auto;margin:-40px 14px 26px;max-width:none}
+  header.top{top:32px;padding:12px 14px}
+  .brand span{font-size:.92rem}
+}
+@media(max-width:420px){.tel-mini{padding:10px 14px;font-size:.92rem}.brand span{max-width:130px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Automyčka Union Road – návrh k nezávaznému posouzení</div>
+
+<section class="hero" id="top">
+  <header class="top">
+    <a class="brand" href="#top"><i></i><span>Automyčka<br>Union Road</span></a>
+    <a class="tel-mini" href="tel:+420571411698" aria-label="Zavolat na číslo +420 571 411 698">+420 571 411 698</a>
+  </header>
+  <canvas id="scene" aria-label="Trojrozměrná scéna: auto v automatické mycí lince s rotujícími kartáči" role="img"></canvas>
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#5fe3ff"/><stop offset="1" stop-color="#ff7bd8"/></linearGradient></defs>
+      <g fill="none" stroke="url(#g)" stroke-width="6" opacity=".8"><path d="M120 330 V190 A140 140 0 0 1 400 190 V330"/><path d="M240 330 V210 A110 110 0 0 1 460 210 V330" opacity=".6"/><path d="M360 330 V230 A80 80 0 0 1 520 230 V330" opacity=".4"/></g>
+      <path d="M270 300 q0-70 60-80 l50-40 h90 l50 40 q50 10 50 60 v20 H270z" fill="#6ea8ff"/><circle cx="350" cy="322" r="30" fill="#0c1030" stroke="#c8d0ff" stroke-width="6"/><circle cx="500" cy="322" r="30" fill="#0c1030" stroke="#c8d0ff" stroke-width="6"/></svg>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Vsetín · Bobrky</div>
+    <h1>Čisté auto. <span>Bez čekání na ruční mytí.</span></h1>
+    <p>Provoz automatické mycí linky na Bobrkách ve Vsetíně. Zajeďte, linka odvede práci za vás.</p>
+    <div class="btns">
+      <a class="btn main" href="tel:+420571411698">Zavolat</a>
+      <a class="btn" href="https://mapy.cz/zakladni?q=Bobrky%20457%2C%20755%2001%20Vset%C3%ADn" target="_blank" rel="noopener">Navigovat na mapě</a>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="o-provozu">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">O provozu</div>
+      <h2>Automatická mycí linka na jednom místě</h2>
+      <p class="lead">Automyčka Union Road s.r.o. provozuje automatickou mycí linku v části Bobrky ve Vsetíně. Konkrétní programy a ceny vám rádi sdělí po telefonu.</p>
+    </div>
+    <figure class="photo"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavWRqggzxs0i/5191.jpeg?fl=res,1200,,3" alt="Budova provozovny Automyčky Union Road v Bobrkách" width="1200" height="800" loading="lazy"><figcaption>Provozovna, Bobrky 457</figcaption></figure>
+  </div>
+  <div class="wrap trio">
+    <div><b>Automatická linka</b><span>Mytí obstarává mycí linka, vy do ní jen zajedete.</span></div>
+    <div><b>Vsetín, Bobrky</b><span>Najdete nás na adrese Bobrky 457, 755 01 Vsetín.</span></div>
+    <div><b>Stačí zavolat</b><span>Na dotazy odpovíme na čísle +420 571 411 698.</span></div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap kgrid">
+    <div>
+      <div class="eyebrow">Kontakt</div>
+      <h2>Ozvěte se nám</h2>
+      <a class="bigtel" href="tel:+420571411698">+420 571 411 698</a>
+      <div class="rows">
+        <div><small>E-mail</small><a href="mailto:unionroad@seznam.cz">unionroad@seznam.cz</a></div>
+        <div><small>Adresa</small>Automyčka Union Road s.r.o.<br>Bobrky 457, 755 01 Vsetín</div>
+        <div><small>Mapa</small><a href="https://mapy.cz/zakladni?q=Bobrky%20457%2C%20755%2001%20Vset%C3%ADn" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <h3>Napište nám</h3>
+      <label for="jm">Jméno</label><input id="jm" name="jm" autocomplete="name" required>
+      <label for="em">Váš e-mail nebo telefon</label><input id="em" name="em" autocomplete="email">
+      <label for="zp">Zpráva</label><textarea id="zp" name="zp" required></textarea>
+      <button class="btn main" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Automyčka Union Road s.r.o. · Bobrky 457, 755 01 Vsetín</footer>
+<a class="float-call" href="tel:+420571411698">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim()};
+  var body='Jméno: '+v('jm')+'\nKontakt: '+v('em')+'\n\n'+v('zp');
+  location.href='mailto:unionroad@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+const canvas=document.getElementById('scene');
+const hero=document.querySelector('.hero');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const THREE=await import('three');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const gl=canvas.getContext('webgl2')||canvas.getContext('webgl');
+  if(!gl) throw new Error('no webgl');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.25;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();
+  const BG=0x0a0c22;
+  scene.background=new THREE.Color(BG); scene.fog=new THREE.Fog(BG,13,34);
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(36,1,0.1,80);
+
+  const key=new THREE.DirectionalLight(0xdfe6ff,2.2); key.position.set(5,9,6); key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024); key.shadow.radius=6; key.shadow.bias=-0.0004;
+  Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30}); scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xaab0ff,0x1a1f52,1.1));
+  const rimL=new THREE.PointLight(0xff7bd8,18,14); rimL.position.set(-4,2.5,-3); scene.add(rimL);
+  const rim2=new THREE.PointLight(0x5fe3ff,18,14); rim2.position.set(4,2.2,-4); scene.add(rim2);
+
+  // podlaha
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x151a46,roughness:0.22,metalness:0.55,envMapIntensity:0.6}));
+  floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+
+  // oblouky linky
+  const archMat=(c)=>new THREE.MeshStandardMaterial({color:0x111533,emissive:c,emissiveIntensity:2.2,roughness:0.3,metalness:0.2});
+  const arches=[];
+  for(let i=0;i<7;i++){
+    const x=-3.4-i*2.5;
+    const col=i%2?0xff7bd8:0x5fe3ff;
+    const g=new THREE.Group();
+    const t=new THREE.Mesh(new THREE.TorusGeometry(2.7,0.09,20,96,Math.PI),archMat(col));
+    g.add(t);
+    for(const s of[-1,1]){
+      const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.01,20),archMat(col));
+      leg.scale.y=1; g.add(leg);
+      const post=new THREE.Mesh(new THREE.CapsuleGeometry(0.09,0.01,6,20),archMat(col)); post.position.set(s*2.7,0,0); g.add(post);
+    }
+    g.rotation.y=Math.PI/2; g.position.set(x,0.05,0);
+    scene.add(g); arches.push(g);
+  }
+  // auto
+  const car=new THREE.Group();
+  const paint=new THREE.MeshPhysicalMaterial({color:0x7aa5ff,metalness:0.6,roughness:0.28,clearcoat:1,clearcoatRoughness:0.08,envMapIntensity:1.1});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x0b1226,metalness:0.9,roughness:0.06,clearcoat:1,envMapIntensity:1.3});
+  const body=new THREE.Shape();
+  body.moveTo(-2.1,0.34);body.lineTo(-2.1,0.82);body.quadraticCurveTo(-2.1,1.02,-1.8,1.04);
+  body.lineTo(1.5,1.0);body.quadraticCurveTo(2.12,0.95,2.15,0.7);body.lineTo(2.15,0.34);body.closePath();
+  const bg=new THREE.ExtrudeGeometry(body,{depth:1.4,bevelEnabled:true,bevelThickness:0.16,bevelSize:0.16,bevelSegments:10,curveSegments:24});
+  bg.translate(0,0,-0.7);
+  const bm=new THREE.Mesh(bg,paint); bm.castShadow=true; car.add(bm);
+  const cab=new THREE.Shape();
+  cab.moveTo(-1.35,1.1);cab.quadraticCurveTo(-0.95,1.62,-0.3,1.66);cab.lineTo(0.5,1.66);cab.quadraticCurveTo(1.0,1.6,1.45,1.1);cab.closePath();
+  const cg=new THREE.ExtrudeGeometry(cab,{depth:1.2,bevelEnabled:true,bevelThickness:0.14,bevelSize:0.14,bevelSegments:10,curveSegments:24});
+  cg.translate(0,0,-0.6);
+  const cm=new THREE.Mesh(cg,glass); cm.castShadow=true; car.add(cm);
+  const tire=new THREE.MeshStandardMaterial({color:0x07080f,roughness:0.8});
+  const rim=new THREE.MeshStandardMaterial({color:0xd8defa,metalness:1,roughness:0.2});
+  for(const x of[-1.35,1.4])for(const z of[-0.86,0.86]){
+    const w=new THREE.Group();
+    const tr=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.14,20,40),tire); tr.castShadow=true; w.add(tr);
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.27,0.16,40),rim); hub.rotation.x=Math.PI/2; w.add(hub);
+    w.position.set(x,0.46,z); car.add(w);
+  }
+  for(const z of[-0.55,0.55]){
+    const hl=new THREE.Mesh(new THREE.SphereGeometry(0.11,20,20),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xcfe8ff,emissiveIntensity:2.5}));
+    hl.scale.set(0.6,1,1.8); hl.position.set(2.27,0.78,z); car.add(hl);
+    const tl=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,16),new THREE.MeshStandardMaterial({color:0xff3a6a,emissive:0xff2255,emissiveIntensity:2}));
+    tl.scale.set(0.5,0.8,1.8); tl.position.set(-2.2,0.82,z); car.add(tl);
+  }
+  car.position.set(0,0,0); scene.add(car);
+
+  // kartáče
+  function brush(len,r,bl,rings,per,colA,colB){
+    const pivot=new THREE.Group(); const spin=new THREE.Group(); pivot.add(spin);
+    const core=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,32),new THREE.MeshStandardMaterial({color:0x2a2f66,metalness:0.7,roughness:0.35}));
+    core.castShadow=true; spin.add(core);
+    const n=rings*per;
+    const geo=new THREE.CylinderGeometry(0.014,0.008,bl,6); const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.55});
+    const im=new THREE.InstancedMesh(geo,m,n); const d=new THREE.Object3D(); const c=new THREE.Color(); let k=0;
+    for(let i=0;i<rings;i++){ const y=-len/2+0.05+(len-0.1)*i/(rings-1);
+      for(let j=0;j<per;j++){ const a=j/per*Math.PI*2+(i%2)*0.1;
+        d.position.set(Math.cos(a)*(r+bl/2),y,Math.sin(a)*(r+bl/2)); d.rotation.set(0,-a,-Math.PI/2); d.updateMatrix();
+        im.setMatrixAt(k,d.matrix); c.set((i+j)%2?colA:colB); im.setColorAt(k,c); k++; } }
+    spin.add(im); return {pivot,spin};
+  }
+  const top=brush(2.3,0.22,0.3,34,22,0xff7bd8,0x7fe9ff); top.pivot.rotation.x=Math.PI/2; top.pivot.position.set(-0.1,1.98,0); scene.add(top.pivot);
+  const sideL=brush(1.9,0.14,0.34,24,18,0x7fe9ff,0xa99bff); sideL.pivot.position.set(1.15,1.0,-1.45); scene.add(sideL.pivot);
+  const sideR=brush(1.9,0.14,0.34,24,18,0xff7bd8,0xa99bff); sideR.pivot.position.set(1.15,1.0,1.45); scene.add(sideR.pivot);
+  // rámy kartáčů
+  const frameMat=new THREE.MeshStandardMaterial({color:0x1a1f52,metalness:0.8,roughness:0.3});
+  for(const z of[-1.7,1.7]){ const p=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,2.5,16),frameMat); p.position.set(-0.1,1.25,z); p.castShadow=true; scene.add(p); }
+
+  // kapky a bubliny
+  const N=520; const pos=new Float32Array(N*3); const vel=new Float32Array(N);
+  const reset=(i)=>{ const side=i%3; let x,y,z;
+    if(side===0){x=-0.1+(Math.random()-.5)*2.2;y=1.95;z=(Math.random()-.5)*2.3;}
+    else {x=1.15+(Math.random()-.5)*.5;y=1.2+Math.random()*1.0;z=(side===1?-1:1)*(1.5+Math.random()*.5);}
+    pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;vel[i]=0.5+Math.random()*1.4; };
+  for(let i=0;i<N;i++){reset(i);pos[i*3+1]=Math.random()*2.2;}
+  const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const drops=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbff4ff,size:0.045,transparent:true,opacity:0.8,depthWrite:false})); scene.add(drops);
+  const bubN=36; const bub=new THREE.InstancedMesh(new THREE.SphereGeometry(1,24,24),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.14,roughness:0.02,metalness:0,iridescence:1,iridescenceIOR:1.4,clearcoat:1,envMapIntensity:1.6,depthWrite:false}),bubN);
+  const bd=Array.from({length:bubN},()=>({x:(Math.random()-.5)*5,y:Math.random()*3,z:(Math.random()-.5)*4.5,s:0.05+Math.random()*0.16,v:0.15+Math.random()*0.3,p:Math.random()*6}));
+  const tmp=new THREE.Object3D();
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);},{passive:true});
+  function size(){
+    const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h;
+    cam.fov=w/h<1?46:34;
+    if(w/h>1.1) cam.setViewOffset(w,h,-w*0.13,0,w,h); else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+  }
+  addEventListener('resize',size); size();
+  const clock=new THREE.Clock(); let run=true;
+  function frame(){
+    const t=clock.getElapsedTime(), dt=Math.min(clock.getDelta(),0.05)||0.016;
+    mx+=(tx-mx)*0.04; my+=(ty-my)*0.04;
+    const asp=cam.aspect, dist=asp<1?12.5:11.2;
+    const ang=0.62+Math.sin(t*0.18)*0.12+mx*0.35;
+    cam.position.set(Math.cos(ang)*dist,2.5+my*0.8+Math.sin(t*.25)*.12,Math.sin(ang)*dist);
+    const off=asp<1?0:-1.2; cam.lookAt(-0.6,1.1,0);
+    top.spin.rotation.y=t*7; sideL.spin.rotation.y=t*6; sideR.spin.rotation.y=-t*6;
+    arches.forEach((a,i)=>{ a.children[0].material.emissiveIntensity=1.6+Math.sin(t*1.6-i*0.7)*1.0; });
+    for(let i=0;i<N;i++){ pos[i*3+1]-=vel[i]*0.016; if(pos[i*3+1]<0.02) reset(i); }
+    pg.attributes.position.needsUpdate=true;
+    for(let i=0;i<bubN;i++){ const b=bd[i]; b.y+=b.v*0.016; if(b.y>3.2) b.y=0;
+      tmp.position.set(b.x+Math.sin(t*.7+b.p)*.12,b.y,b.z); tmp.scale.setScalar(b.s); tmp.updateMatrix(); bub.setMatrixAt(i,tmp.matrix); }
+    bub.instanceMatrix.needsUpdate=true;
+    renderer.render(scene,cam);
+  }
+  scene.add(bub);
+  if(reduce){ frame(); }
+  else{
+    renderer.setAnimationLoop(()=>{ if(run) frame(); });
+    new IntersectionObserver(es=>{run=es[0].isIntersecting;}).observe(hero);
+  }
+  addEventListener('resize',()=>{ if(reduce) frame(); });
+}catch(err){
+  console.warn('3D se nepodařilo spustit',err);
+  hero.classList.add('no-gl'); canvas.style.display='none';
+}
+</script>
+</body>
+</html>
