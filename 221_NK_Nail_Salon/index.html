@@ -27,7 +27,7 @@ header{max-width:1080px;margin:0 auto;padding:22px 28px;display:flex;justify-con
 .intro h1{font-size:clamp(38px,5.6vw,76px);max-width:900px;margin:0 auto}
 .intro p{max-width:560px;margin:20px auto 0;color:var(--muted);font-size:18px}
 .scene-wrap{max-width:1180px;margin:44px auto 0;padding:0 28px}
-.stage{position:relative;height:min(64vh,560px);min-height:360px;border-radius:6px;background:linear-gradient(180deg,#e9ece4 0%,#dfe3d8 100%);overflow:hidden}
+.stage{position:relative;height:min(64vh,560px);min-height:360px;border-radius:6px;background:linear-gradient(180deg,#d3dacb 0%,#bcc7b2 100%);overflow:hidden}
 #scene{position:absolute;inset:0}
 #scene canvas{width:100%!important;height:100%!important;display:block}
 #scene .fb{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
@@ -149,7 +149,7 @@ let renderer=null;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
 if(renderer){
  const mobile=matchMedia('(max-width: 760px)').matches;
- renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;renderer.outputColorSpace=THREE.SRGBColorSpace;
  host.appendChild(renderer.domElement);
@@ -162,48 +162,48 @@ if(renderer){
  const rig=new THREE.Group();scene.add(rig);
  const sh=o=>{o.castShadow=o.receiveShadow=true;return o;};
  // dubovy podnos
- const oak=new THREE.MeshStandardMaterial({color:0xdcc49e,roughness:.6});
+ const oak=new THREE.MeshStandardMaterial({color:0xc7a374,roughness:.55});
  rig.add(sh(new THREE.Mesh(new RoundedBoxGeometry(4.6,.16,2.2,6,.07),oak))).position.y=.08;
  const lipG=new RoundedBoxGeometry(4.6,.18,.1,4,.045);
  [-1.05,1.05].forEach(z=>{const l=sh(new THREE.Mesh(lipG,oak));l.position.set(0,.22,z);rig.add(l);});
  // salvejova lahvicka s pipetou
  const bp=[new THREE.Vector2(0,0),new THREE.Vector2(.3,0)];for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;bp.push(new THREE.Vector2(.3+Math.sin(a)*.04-.04+.04,.04-Math.cos(a)*.04+.0));}
  const bprof=[new THREE.Vector2(0,0),new THREE.Vector2(.3,0),new THREE.Vector2(.34,.05),new THREE.Vector2(.34,.85),new THREE.Vector2(.28,.98),new THREE.Vector2(.13,1.04),new THREE.Vector2(.13,1.12),new THREE.Vector2(0,1.12)];
- const bottle=sh(new THREE.Mesh(new THREE.LatheGeometry(bprof,64),new THREE.MeshPhysicalMaterial({color:0x8fa58a,roughness:.15,transmission:.4,thickness:.6,clearcoat:1})));bottle.position.set(-1.25,.16,-.15);rig.add(bottle);
- const collar=sh(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.12,48),new THREE.MeshStandardMaterial({color:0xf6f3ec,roughness:.35})));collar.position.set(-1.25,1.34,-.15);rig.add(collar);
- const bulb=sh(new THREE.Mesh(new THREE.CapsuleGeometry(.12,.22,8,24),new THREE.MeshStandardMaterial({color:0xf6f3ec,roughness:.5})));bulb.position.set(-1.25,1.6,-.15);rig.add(bulb);
+ const bottle=sh(new THREE.Mesh(new THREE.LatheGeometry(bprof,64),new THREE.MeshPhysicalMaterial({color:0x8fa58a,roughness:.15,transmission:.4,thickness:.6,clearcoat:1})));bottle.position.set(-1.75,.16,-.2);rig.add(bottle);
+ const collar=sh(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.12,48),new THREE.MeshStandardMaterial({color:0xf6f3ec,roughness:.35})));collar.position.set(-1.75,1.34,-.2);rig.add(collar);
+ const bulb=sh(new THREE.Mesh(new THREE.CapsuleGeometry(.12,.22,8,24),new THREE.MeshStandardMaterial({color:0xf6f3ec,roughness:.5})));bulb.position.set(-1.75,1.6,-.2);rig.add(bulb);
  // keramicka miska s kaminky
  const dp=[new THREE.Vector2(0,0),new THREE.Vector2(.45,0)];for(let i=0;i<=12;i++){const a=i/12*Math.PI/2;dp.push(new THREE.Vector2(.45+Math.sin(a)*.25,(1-Math.cos(a))*.24));}dp.push(new THREE.Vector2(.66,.25));dp.push(new THREE.Vector2(.42,.06));dp.push(new THREE.Vector2(0,.06));
- const dish=sh(new THREE.Mesh(new THREE.LatheGeometry(dp,64),new THREE.MeshStandardMaterial({color:0xf7f5f0,roughness:.3})));dish.position.set(1.45,.16,.35);rig.add(dish);
- [[1.35,.3,.3],[1.55,.3,.45],[1.48,.36,.25]].forEach(p=>{const s=sh(new THREE.Mesh(new THREE.SphereGeometry(.12,32,16),new THREE.MeshStandardMaterial({color:0xfdfbf6,roughness:.2,metalness:.1})));s.position.set(p[0],p[1],p[2]);rig.add(s);});
+ const dish=sh(new THREE.Mesh(new THREE.LatheGeometry(dp,64),new THREE.MeshStandardMaterial({color:0xf7f5f0,roughness:.3})));dish.position.set(1.85,.16,.4);rig.add(dish);
+ [[1.75,.3,.35],[1.95,.3,.5],[1.88,.36,.3]].forEach(p=>{const s=sh(new THREE.Mesh(new THREE.SphereGeometry(.12,32,16),new THREE.MeshStandardMaterial({color:0xfdfbf6,roughness:.2,metalness:.1})));s.position.set(p[0],p[1],p[2]);rig.add(s);});
  // stojanek s nehty – francouzska manikura
  const s=new THREE.Shape();s.moveTo(-.2,0);s.bezierCurveTo(-.24,.42,-.12,.78,0,.86);s.bezierCurveTo(.12,.78,.24,.42,.2,0);s.quadraticCurveTo(0,-.05,-.2,0);
  let tg=new THREE.ExtrudeGeometry(s,{depth:.015,bevelEnabled:true,bevelThickness:.018,bevelSize:.02,bevelSegments:6,curveSegments:40});
  tg.deleteAttribute('normal');tg.deleteAttribute('uv');tg=mergeVertices(tg,1e-4);
  {const p=tg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,p.getZ(i)-x*x*1.3);}}tg.computeVertexNormals();
  function tip(tipCol){
-  const m=new THREE.MeshStandardMaterial({color:0xecc9bd,roughness:.18,envMapIntensity:.8});
+  const m=new THREE.MeshStandardMaterial({color:0xd69d98,roughness:.14,clearcoat:1,envMapIntensity:.9});
   m.onBeforeCompile=sd=>{sd.uniforms.tipColor={value:new THREE.Color(tipCol)};
    sd.vertexShader=sd.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLocal;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLocal=position;');
    sd.fragmentShader=sd.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLocal;uniform vec3 tipColor;').replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( diffuse, opacity );float e=.62-vLocal.x*vLocal.x*1.8;diffuseColor.rgb=mix(diffuseColor.rgb,tipColor,smoothstep(e,e+.012,vLocal.y));');};
   return sh(new THREE.Mesh(tg,m));}
- const stand=new THREE.Group();stand.position.set(.2,.16,.1);rig.add(stand);
- stand.add(sh(new THREE.Mesh(new RoundedBoxGeometry(1.7,.14,.42,4,.06),new THREE.MeshStandardMaterial({color:0xf7f5f0,roughness:.35})))).position.y=.07;
+ const stand=new THREE.Group();stand.position.set(-.05,.16,.1);rig.add(stand);
+ stand.add(sh(new THREE.Mesh(new RoundedBoxGeometry(2.4,.14,.5,4,.06),new THREE.MeshStandardMaterial({color:0x7d9378,roughness:.4})))).position.y=.07;
  const tips=[];
- [0xfbfbfa,0x1f36b8,0xfbfbfa,0x1f36b8,0xfbfbfa].forEach((c,i)=>{const t=tip(c);t.position.set(-.64+i*.32,.16,0);t.rotation.x=-.12;stand.add(t);tips.push(t);});
+ [0xffffff,0xffffff,0xffffff,0xffffff,0xffffff].forEach((c,i)=>{const t=tip(c);t.position.set(-.92+i*.46,.2,.05);t.rotation.x=-.95;t.rotation.z=(i-2)*-.07;t.scale.setScalar(.95);stand.add(t);tips.push(t);});
  // listek eukalyptu
  const ls=new THREE.Shape();ls.absarc(0,0,.18,0,Math.PI*2,false);
  const lg=new THREE.ExtrudeGeometry(ls,{depth:.005,bevelEnabled:true,bevelSize:.01,bevelThickness:.008,bevelSegments:2,curveSegments:24});
  const lm=new THREE.MeshStandardMaterial({color:0x9fb19a,roughness:.55});
- [[.9,.19,-.65,.9],[1.15,.2,-.55,.7],[1.35,.19,-.7,.6]].forEach(q=>{const l=sh(new THREE.Mesh(lg,lm));l.position.set(q[0],q[1],q[2]);l.rotation.x=-Math.PI/2;l.scale.setScalar(q[3]);rig.add(l);});
+ [[.9,.19,-.7,.9],[1.15,.2,-.6,.7],[1.35,.19,-.75,.6]].forEach(q=>{const l=sh(new THREE.Mesh(lg,lm));l.position.set(q[0],q[1],q[2]);l.rotation.x=-Math.PI/2;l.scale.setScalar(q[3]);rig.add(l);});
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-  const narrow=w/h<1.2;camera.position.set(0,narrow?4.2:3.3,narrow?10:7.6);camera.lookAt(0,narrow?.75:.6,0);camera.updateProjectionMatrix();}
+  const narrow=w/h<1.2;camera.position.set(0,narrow?4.2:3.6,narrow?10:8.4);camera.lookAt(0,narrow?.75:.05,0);camera.updateProjectionMatrix();}
  new ResizeObserver(size).observe(host);size();
  let mx=0,tx=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;});
  const clock=new THREE.Clock();
  function frame(){const t=reduce?1:clock.getElapsedTime();mx+=(tx-mx)*.05;
   rig.rotation.y=-.12+Math.sin(t*.16)*.16+mx*.35;
-  tips.forEach((p,i)=>{p.rotation.y=Math.sin(t*.7+i*.6)*.12;});
+  tips.forEach((p,i)=>{p.rotation.y=Math.sin(t*.7+i*.6)*.1;});
   renderer.render(scene,camera);}
  if(reduce){frame();}else{renderer.setAnimationLoop(frame);}
  host.classList.add('ready');

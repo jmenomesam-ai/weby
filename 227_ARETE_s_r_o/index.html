@@ -156,7 +156,7 @@ let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){}
 if(R){
 R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(R.domElement);host.classList.add('gl');
-const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(R),0.04).texture;S.environmentIntensity=0.7;
+const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(R),0.04).texture;S.environmentIntensity=0.5;
 const cam=new THREE.PerspectiveCamera(32,1,0.1,100);
 const sun=new THREE.DirectionalLight(0xffe7c4,2.6);sun.position.set(-4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});S.add(sun);
 S.add(new THREE.HemisphereLight(0xfff0dc,0x8f4128,0.5));
@@ -187,14 +187,14 @@ function rohlik(len,rad,bend){const g=new THREE.CapsuleGeometry(rad,len,10,24);c
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const t=y/half;const k=1-0.7*t*t;x*=k;z*=k;
   const ang=t*bend;const Rb=half/bend;const nx=(Rb+x)*Math.cos(ang)-Rb,ny=(Rb+x)*Math.sin(ang);p.setXYZ(i,nx,ny,z);}
  g.computeVertexNormals();return new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:0xb06a2c,roughness:0.5,clearcoat:0.5,clearcoatRoughness:0.4,sheen:0.4,sheenColor:new THREE.Color(0xffe2b0)}));}
-const r1=rohlik(1.3,0.3,1.7);r1.rotation.set(-Math.PI/2,0,0.3);r1.position.set(1.0,0.36,0.55);r1.castShadow=true;root.add(r1);
-const r2=rohlik(1.2,0.28,1.8);r2.rotation.set(-Math.PI/2,0,-0.4);r2.position.set(1.25,0.33,-0.55);r2.castShadow=true;root.add(r2);
+const r1=rohlik(1.2,0.3,0.55);r1.rotation.set(-Math.PI/2,0,0.3);r1.position.set(1.0,0.36,0.55);r1.castShadow=true;root.add(r1);
+const r2=rohlik(1.1,0.28,-0.55);r2.rotation.set(-Math.PI/2,0,-0.4);r2.position.set(1.25,0.33,-0.55);r2.castShadow=true;root.add(r2);
 // koláček
 const kp=[new THREE.Vector2(0.001,0),new THREE.Vector2(0.5,0),new THREE.Vector2(0.58,0.06),new THREE.Vector2(0.6,0.16),new THREE.Vector2(0.55,0.24),new THREE.Vector2(0.38,0.24),new THREE.Vector2(0.36,0.2),new THREE.Vector2(0.001,0.2)];
 const kolac=new THREE.Mesh(new THREE.LatheGeometry(kp,48),new THREE.MeshPhysicalMaterial({color:0xd6a05c,roughness:0.55,clearcoat:.4}));kolac.position.set(1.0,0.0,-1.75);kolac.castShadow=true;root.add(kolac);
 const jam=new THREE.Mesh(new THREE.SphereGeometry(0.34,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x6e1a2a,roughness:0.15,clearcoat:1}));jam.scale.y=0.25;jam.position.set(1.0,0.2,-1.75);root.add(jam);
 // mouka
-const dust=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.18,depthWrite:false}));dust.rotation.x=-Math.PI/2;dust.position.set(-0.3,0.17,0.3);root.add(dust);
+const dust=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.07,depthWrite:false}));dust.rotation.x=-Math.PI/2;dust.position.set(-0.3,0.17,0.3);root.add(dust);
 // olivová ratolest
 const leafM=new THREE.MeshStandardMaterial({color:0x6b7041,roughness:.6,side:THREE.DoubleSide});const oliveM=new THREE.MeshPhysicalMaterial({color:0x3d4120,roughness:.2,clearcoat:1});
 const twig=new THREE.Group();const stem=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0.8,0,0.2),new THREE.Vector3(1.6,0,0.1)]);twig.add(new THREE.Mesh(new THREE.TubeGeometry(stem,20,0.02,6),new THREE.MeshStandardMaterial({color:0x5a5030})));
@@ -206,7 +206,7 @@ function resize(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,fal
 addEventListener('resize',resize);resize();
 const clk=new THREE.Clock();
 function frame(){const t=reduce?0:clk.getElapsedTime();root.rotation.y=-0.35+Math.sin(t*0.2)*0.35+mx*0.4;
- cam.position.set(0,8.2-my*1.2,10.6);cam.lookAt(0,0.1,0);R.render(S,cam);}
+ cam.position.set(0.6,8.2-my*1.2,9.6);cam.lookAt(0.6,0.1,0);R.render(S,cam);}
 if(reduce)frame();else R.setAnimationLoop(frame);
 }
 </script>

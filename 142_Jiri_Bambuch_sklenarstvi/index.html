@@ -122,13 +122,13 @@ function start(){
  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});if(!r.getContext())throw 0;
  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
  host.appendChild(r.domElement);host.classList.add('ok');
- const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+ const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x101029,16,34);sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
  const cam=new THREE.PerspectiveCamera(32,1.6,.1,100);
  const L=new THREE.DirectionalLight(0xc9d8ff,1.2);L.position.set(-4,8,6);L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=8;Object.assign(L.shadow.camera,{left:-7,right:7,top:7,bottom:-7});
- const p1=new THREE.PointLight(0x9fd8ff,30,14);p1.position.set(-2,2.5,3);const p2=new THREE.PointLight(0xc9b6ff,30,14);p2.position.set(3,3,-1);
+ const p1=new THREE.PointLight(0x9fd8ff,12,14);p1.position.set(-2,2.5,3);const p2=new THREE.PointLight(0xc9b6ff,12,14);p2.position.set(3,3,-1);
  sc.add(L,p1,p2,new THREE.AmbientLight(0x8f8fd0,.25));
  const g=new THREE.Group();sc.add(g);
- const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshPhysicalMaterial({color:0x1b1a40,roughness:.35,metalness:.2,clearcoat:.6}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;g.add(floor);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.MeshPhysicalMaterial({color:0x1b1a40,roughness:.7,metalness:.1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;g.add(floor);
  const glassM=new THREE.MeshPhysicalMaterial({color:0xdff3ff,transmission:1,thickness:.12,roughness:.04,ior:1.5,transparent:true,opacity:.95,clearcoat:1,attenuationColor:new THREE.Color(0x9fe0d0),attenuationDistance:2});
  const edge=new THREE.MeshPhysicalMaterial({color:0x8fe3d8,roughness:.1,transmission:.6,thickness:.5});
  // skleněné tabule

@@ -279,6 +279,14 @@ for(const x of [-1.25,1.25])for(const z of [-0.66,0.66]){
   const t=new THREE.Mesh(tireG,tireM);t.rotation.x=Math.PI/2;t.position.set(x,0.33,z);t.castShadow=true;car.add(t);
   const d=new THREE.Mesh(discG,discM);d.rotation.x=Math.PI/2;d.position.set(x,0.33,z);car.add(d);
 }
+// světla: přední (vpravo) a zadní (vlevo)
+const lampG=new THREE.SphereGeometry(0.1,24,16);lampG.scale(0.5,1,1.6);
+const headM=new THREE.MeshPhysicalMaterial({color:0xfff6e0,emissive:0xffe6b0,emissiveIntensity:0.9,roughness:0.1,clearcoat:1});
+const tailM=new THREE.MeshPhysicalMaterial({color:0x9a1010,emissive:0xff2a1a,emissiveIntensity:0.7,roughness:0.15,clearcoat:1});
+for(const z of [-0.42,0.42]){
+  const h=new THREE.Mesh(lampG,headM);h.position.set(2.3,0.72,z);car.add(h);
+  const t=new THREE.Mesh(lampG,tailM);t.position.set(-2.25,0.76,z);car.add(t);
+}
 // mosazná linka na rozhraní laku
 const seamBox=new THREE.BoxGeometry(0.01,1.7,2.0);
 const seam=new THREE.Group();
@@ -288,7 +296,7 @@ seam.position.y=0.85;car.add(seam);
 scene.add(car);
 
 function size(){const W=host.clientWidth,H=host.clientHeight;renderer.setSize(W,H,false);cam.aspect=W/H;
-  const narrow=W/H<1.1;cam.position.set(narrow?5.2:6.4,narrow?3.0:2.6,narrow?8.6:7.6);cam.lookAt(narrow?0:-1.7,narrow?0.55:0.45,0);cam.updateProjectionMatrix();}
+  const narrow=W/H<1.1;cam.position.set(narrow?5.2:7.6,narrow?3.0:3.0,narrow?8.6:9.0);cam.lookAt(narrow?0:-1.1,narrow?0.55:-0.15,0);cam.updateProjectionMatrix();}
 size();
 addEventListener('resize',()=>{size();if(reduce)draw(0);});
 let mx=0,tx=0;

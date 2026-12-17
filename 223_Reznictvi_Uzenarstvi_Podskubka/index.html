@@ -96,10 +96,10 @@ footer{text-align:center;padding:0 1rem 6rem;color:var(--muted);font-size:.9rem}
   <h1>Řeznictví a uzenářství Podškubka</h1>
   <p class="lead">Čerstvé maso a uzeniny z pultu ve Vlčnově. Zastavte se a vyberte si, nebo nám předem zavolejte.</p>
   <div class="archwrap">
-    <span class="note l">uzené<br>z udírny</span>
+    <span class="note l">uzeniny<br>na háku</span>
     <span class="note r">čerstvé<br>z pultu</span>
     <div class="arch">
-      <div id="scene" aria-label="3D scéna: uzeniny zavěšené na tyči v udírně" role="img">
+      <div id="scene" aria-label="3D scéna: uzeniny zavěšené na tyči" role="img">
         <div class="fb"><svg viewBox="0 0 400 300" width="70%" aria-hidden="true"><rect x="40" y="60" width="320" height="14" rx="7" fill="#b07a48"/><g fill="#8d3a22"><path d="M90 74c-8 40-6 90 6 120 6 14 22 10 22-4 0-30-6-70 2-116z"/><path d="M150 74c-6 50-2 110 10 140 6 12 22 8 20-6-4-40-10-80-6-134z"/><path d="M220 74c-4 40 0 90 10 115 6 13 22 9 20-5-3-30-8-70-4-110z"/><path d="M285 74c-6 45-2 100 8 128 6 13 22 9 20-5-4-35-9-75-4-123z"/></g></svg></div>
       </div>
     </div>
@@ -170,7 +170,7 @@ const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),0.04).texture;
 const camera=new THREE.PerspectiveCamera(32,1,0.1,100);
-camera.position.set(0,0.2,9.2);
+camera.position.set(0,0.5,11.8);
 scene.add(new THREE.HemisphereLight(0xffe2c0,0x2a160c,0.5));
 const key=new THREE.DirectionalLight(0xffd2a0,2.2);key.position.set(3,5,6);key.castShadow=true;
 key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;key.shadow.camera.left=-6;key.shadow.camera.right=6;key.shadow.camera.top=6;key.shadow.camera.bottom=-6;scene.add(key);
@@ -182,10 +182,10 @@ const wc=document.createElement('canvas');wc.width=512;wc.height=256;const g=wc.
 g.fillStyle='#7a4f2c';g.fillRect(0,0,512,256);
 for(let i=0;i<70;i++){g.strokeStyle=`rgba(${40+Math.random()*30},${22+Math.random()*15},10,${0.15+Math.random()*0.25})`;g.lineWidth=1+Math.random()*3;g.beginPath();const y=Math.random()*256;g.moveTo(0,y);for(let x=0;x<=512;x+=32)g.lineTo(x,y+Math.sin(x*0.02+i)*4);g.stroke();}
 const woodTex=new THREE.CanvasTexture(wc);woodTex.colorSpace=THREE.SRGBColorSpace;woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;
-const board=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(9,7,0.5),{depth:0.25,bevelEnabled:true,bevelSize:0.08,bevelThickness:0.08,bevelSegments:4,curveSegments:16}),
+const board=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(18,13,0.5),{depth:0.25,bevelEnabled:true,bevelSize:0.08,bevelThickness:0.08,bevelSegments:4,curveSegments:16}),
  new THREE.MeshPhysicalMaterial({map:woodTex,roughness:0.75,color:0x6b4428}));
 woodTex.repeat.set(0.12,0.14);
-board.position.set(0,-0.6,-1.6);board.receiveShadow=true;scene.add(board);
+board.position.set(0,-1,-1.6);board.receiveShadow=true;scene.add(board);
 // tyč
 const woodMat=new THREE.MeshPhysicalMaterial({color:0xb98455,roughness:0.55,clearcoat:0.3,map:woodTex});
 const rod=new THREE.Mesh(new THREE.CapsuleGeometry(0.13,6.2,8,24),woodMat);rod.rotation.z=Math.PI/2;rod.position.y=2.05;rod.castShadow=true;scene.add(rod);
@@ -233,15 +233,15 @@ const sg2=sg.clone();sg2.position.set(3.35,2.05,0.15);sg2.children[0].scale.set(
 const smokeMat=new THREE.MeshBasicMaterial({color:0xf5e6d0,transparent:true,opacity:0.06,depthWrite:false});
 const smoke=[];
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
-function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=Math.max(9.2,4.3/(Math.tan(THREE.MathUtils.degToRad(16))*camera.aspect));camera.updateProjectionMatrix();}
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=Math.max(11.8,4.6/(Math.tan(THREE.MathUtils.degToRad(16))*camera.aspect));camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
 function frame(){const t=clock.getElapsedTime();
  groups.forEach(o=>{o.g.rotation.z=Math.sin(t*0.8+o.ph)*o.amp;o.g.rotation.x=Math.sin(t*0.6+o.ph)*o.amp*0.6;});
  smoke.forEach((s,i)=>{s.position.y+=0.004;if(s.position.y>3.5)s.position.y=-3.5;s.position.x+=Math.sin(t*0.3+i)*0.002;});
- camera.position.x+=(mx*1.2-camera.position.x)*0.04;camera.position.y+=(0.2-my*0.8-camera.position.y)*0.04;camera.lookAt(0,0,0);
+ camera.position.x+=(mx*1.2-camera.position.x)*0.04;camera.position.y+=(0.5-my*0.8-camera.position.y)*0.04;camera.lookAt(0,0.45,0);
  renderer.render(scene,camera);}
-if(reduce){camera.lookAt(0,0,0);renderer.render(scene,camera);}else renderer.setAnimationLoop(frame);
+if(reduce){camera.lookAt(0,0.45,0);renderer.render(scene,camera);}else renderer.setAnimationLoop(frame);
 }
 </script>
 </body>

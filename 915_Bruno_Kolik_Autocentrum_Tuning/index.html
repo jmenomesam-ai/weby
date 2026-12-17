@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Kolík – Autocentrum Tuning, Výšovice</title>
+<meta name="description" content="Bruno Kolík – Autocentrum Tuning, Výšovice: autoklempířské práce, autoservis, pneuservis a měření karoserií termokamerou. Ukázka nového webu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,400;1,6..72,600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f4efe3;--green:#14302a;--green2:#0d211d;--hot:#ee5a1f;--ink:#17201d;--mute:#6a6b62;--rule:#cfc8b4}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.bar{background:var(--hot);color:#fff;font-size:13px;font-weight:500;text-align:center;padding:8px 14px;line-height:1.35}
+.mast{max-width:1280px;margin:0 auto;padding:18px clamp(18px,4vw,48px) 0}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.mast-top a{text-decoration:none;font-weight:700;letter-spacing:.04em;font-size:16px;text-transform:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.mast h1{font-family:'Newsreader',serif;font-weight:800;font-size:clamp(40px,8.4vw,118px);line-height:.95;letter-spacing:-.035em;text-align:center;padding:10px 0 8px;border-bottom:4px double var(--ink)}
+.mast h1 em{font-weight:400;font-style:italic;color:var(--hot)}
+.mast-sub{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:8px 0;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cover{position:relative;max-width:1280px;margin:10px auto 0;height:min(74vh,700px);min-height:440px;background:radial-gradient(ellipse at 50% 40%,#2a5a4e 0%,var(--green) 55%,var(--green2) 100%);overflow:hidden;border-radius:4px}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl #fb{display:flex}
+.cl{position:absolute;left:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,40px);max-width:420px;background:var(--cream);padding:22px 26px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cl .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--hot)}
+.cl h2{font-family:'Newsreader',serif;font-size:clamp(26px,3vw,38px);line-height:1.08;margin:8px 0 12px;font-weight:600}
+.cl .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--green);color:var(--cream);font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--green);cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--green)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.heat{position:absolute;right:clamp(14px,3vw,40px);top:18px;font-family:'Newsreader',serif;font-style:italic;color:#e8dfc8;font-size:18px;text-align:right;max-width:270px;z-index:2}
+.paper{max-width:1280px;margin:0 auto;padding:clamp(42px,7vw,96px) clamp(18px,4vw,48px)}
+.sec-h{display:flex;align-items:baseline;gap:18px;border-top:4px double var(--ink);padding-top:10px;margin-bottom:28px}
+.sec-h h3{font-family:'Newsreader',serif;font-size:clamp(30px,4vw,52px);line-height:1;letter-spacing:-.02em;font-weight:800}
+.sec-h span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.cols{columns:3 260px;column-gap:44px;column-rule:1px solid var(--rule)}
+.cols p{margin-bottom:1em;font-size:17.5px;text-align:left;hyphens:auto}
+.cols p:first-child::first-letter{font-family:'Newsreader',serif;font-weight:800;font-size:5.2em;line-height:.8;float:left;padding:.07em .1em 0 0;color:var(--hot)}
+.cols h4{font-family:'Newsreader',serif;font-size:24px;margin:0 0 6px;break-after:avoid}
+.svc{break-inside:avoid;margin-bottom:26px}
+.svc small{display:block;font-size:11px;letter-spacing:.16em;color:var(--hot);font-weight:800;text-transform:uppercase}
+.pull{font-family:'Newsreader',serif;font-style:italic;font-size:clamp(28px,3.6vw,46px);line-height:1.12;max-width:22em;margin:56px auto;text-align:center;border-block:1px solid var(--ink);padding:26px 0}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);background:var(--green);color:var(--cream);padding:clamp(28px,5vw,64px);border-radius:4px}
+.phone{font-family:'Newsreader',serif;font-weight:800;font-size:clamp(28px,6.4vw,84px);letter-spacing:-.03em;text-decoration:none;line-height:1;display:block;margin:12px 0 18px;white-space:nowrap}
+.phone:hover{color:var(--hot)}
+.contact .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffa379}
+.info{display:grid;gap:6px;font-size:18px}
+.info a{text-underline-offset:4px;text-decoration-color:var(--hot)}
+form{display:grid;gap:12px}
+label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#cfd8d2}
+input,textarea{width:100%;font:inherit;font-size:16px;background:#fbf8ef;color:var(--ink);border:0;border-bottom:3px solid var(--hot);padding:13px 14px;min-height:48px;border-radius:0}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:28px 18px 100px}
+.fab{display:none}
+@media (max-width:860px){
+ .contact{grid-template-columns:1fr;padding:24px 18px}
+ .cover{height:auto;min-height:0;aspect-ratio:auto;display:flex;flex-direction:column}
+ #scene{position:relative;height:340px;flex:none}
+ .cl{position:relative;left:0;bottom:0;max-width:none;margin:-34px 12px 14px;width:auto}
+ .heat{display:none}
+ .mast-top span.l{display:none}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--hot);color:#fff;min-height:52px;padding:0 26px;align-items:center;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Bruno Kolík – Autocentrum Tuning – návrh k nezávaznému posouzení</div>
+<header class="mast">
+  <div class="mast-top"><span class="l">Výšovice · autoklempířství, autoservis, pneuservis</span><a href="tel:+420602719273">+420 602 719 273</a></div>
+  <h1>Autocentrum <em>Tuning</em></h1>
+  <div class="mast-sub"><span>Bruno Kolík</span><span>Výšovice 17</span><span>Karoserie · servis · pneu</span></div>
+</header>
+
+<div class="cover" id="top">
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: kolo automobilu s brzdovým kotoučem a obrazovka termokamery">
+    <div id="fb"><svg viewBox="0 0 300 300" width="min(60%,320px)" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="#0c1a17"/><circle cx="150" cy="150" r="78" fill="#cfd3d1"/><circle cx="150" cy="150" r="22" fill="#14302a"/><g stroke="#14302a" stroke-width="14" stroke-linecap="round"><path d="M150 150 L150 82"/><path d="M150 150 L215 128"/><path d="M150 150 L190 205"/><path d="M150 150 L110 205"/><path d="M150 150 L85 128"/></g></svg></div>
+  </div>
+  <div class="heat">termokamera vidí i to, co oko ne</div>
+  <div class="cl">
+    <div class="k">Z obsahu čísla</div>
+    <h2>Plech, motor, pneumatiky – a pohled termokamerou.</h2>
+    <div class="btns"><a class="btn hot" href="tel:+420602719273">Zavolat</a><a class="btn o" href="#kontakt">Napsat</a></div>
+  </div>
+</div>
+
+<main class="paper">
+  <div class="sec-h"><h3>Co se u nás dělá</h3><span>Autoklempířství · servis · pneu</span></div>
+  <div class="cols">
+    <p>Autocentrum Bruna Kolíka ve Výšovicích dělá všechno kolem karoserie a běžného provozu auta. Provádí autoklempířské práce, provozuje autoservis i pneuservis a poskytuje poradenství v oboru.</p>
+    <div class="svc"><small>Karoserie</small><h4>Autoklempířské práce</h4><p>Oprava a tvarování plechu na karoserii vozidla.</p></div>
+    <div class="svc"><small>Údržba</small><h4>Autoservis</h4><p>Provozování autoservisu pro běžnou péči o vaše auto.</p></div>
+    <div class="svc"><small>Kola</small><h4>Pneuservis</h4><p>Pneumatiky a kola v rukou řemeslníka, který se o ně stará.</p></div>
+    <div class="svc"><small>Diagnostika</small><h4>Termokamera</h4><p>Kontrola a měření karoserií termokamerou.</p></div>
+    <div class="svc"><small>Rada</small><h4>Poradenství</h4><p>Poradenství v oboru – když nevíte, co se s autem děje, zeptejte se.</p></div>
+  </div>
+  <p class="pull">„Každé auto má svůj příběh. Dobrý servis ho dopíše čistě.“</p>
+
+  <div class="contact" id="kontakt">
+    <div>
+      <div class="k">Redakce · kontakt</div>
+      <a class="phone" href="tel:+420602719273">+420 602 719 273</a>
+      <div class="info">
+        <a href="mailto:kolik40@gmail.com">kolik40@gmail.com</a>
+        <span>Výšovice 17, 798 09</span>
+        <a href="https://mapy.cz/zakladni?q=Výšovice 17, 798 09" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="jm">Jméno</label><input id="jm" autocomplete="name"></div>
+      <div><label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel"></div>
+      <div><label for="zp">S čím vám můžeme pomoci?</label><textarea id="zp"></textarea></div>
+      <button class="btn hot" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</main>
+<footer>Bruno Kolík – Autocentrum Tuning · Výšovice 17, 798 09 · Ukázkový návrh webu.</footer>
+<a class="fab" href="tel:+420602719273" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value.trim()};
+ var body='Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp');
+ location.href='mailto:kolik40@gmail.com?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,60);cam.position.set(0,.2,8.2);
+ const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(3,5,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.radius=6;
+ scene.add(key);const rim=new THREE.DirectionalLight(0xee5a1f,1.2);rim.position.set(-5,2,-3);scene.add(rim);
+ const root=new THREE.Group();scene.add(root);
+ // kolo
+ const wheel=new THREE.Group();
+ const prof=new THREE.SplineCurve([[.62,-.21],[.7,-.235],[.88,-.21],[.98,-.15],[1.02,-.05],[1.02,.05],[.98,.15],[.88,.21],[.7,.235],[.62,.21],[.6,0],[.62,-.21]].map(p=>new THREE.Vector2(p[0],p[1]))).getPoints(80);
+ const tire=new THREE.Mesh(new THREE.LatheGeometry(prof,128),new THREE.MeshPhysicalMaterial({color:0x151515,roughness:.82,metalness:0}));
+ tire.rotation.x=Math.PI/2;tire.castShadow=true;wheel.add(tire);
+ // dezén pneumatiky – drobné vroubky
+ for(let i=0;i<48;i++){const b=new THREE.Mesh(new RoundedBoxGeometry(.035,.3,.09,2,.012),tire.material);const a=i/48*Math.PI*2;b.position.set(Math.cos(a)*1.02,Math.sin(a)*1.02,0);b.rotation.z=a;b.rotation.y=(i%2?.35:-.35);wheel.add(b);}
+ const alu=new THREE.MeshPhysicalMaterial({color:0xf2f4f5,metalness:.9,roughness:.28,clearcoat:.4,envMapIntensity:1.8});
+ const barrel=new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve([[.5,-.22],[.62,-.2],[.64,-.14],[.58,-.06],[.57,.06],[.64,.14],[.62,.2],[.5,.22]].map(p=>new THREE.Vector2(p[0],p[1]))).getPoints(40),96),alu);
+ barrel.rotation.x=Math.PI/2;wheel.add(barrel);
+ const dish=new THREE.Mesh(new THREE.CylinderGeometry(.55,.5,.07,64),new THREE.MeshPhysicalMaterial({color:0x3a3f42,metalness:.6,roughness:.4}));dish.rotation.x=Math.PI/2;dish.position.z=-.08;wheel.add(dish);
+ const sh=new THREE.Shape();sh.moveTo(-.1,.08);sh.lineTo(.1,.08);sh.lineTo(.07,.58);sh.quadraticCurveTo(0,.62,-.07,.58);sh.closePath();
+ const sg=new THREE.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:5,curveSegments:16});
+ for(let i=0;i<5;i++){const s=new THREE.Mesh(sg,alu);s.rotation.z=i/5*Math.PI*2;s.position.z=-.03;s.castShadow=true;wheel.add(s);}
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.16,40),alu);hub.rotation.x=Math.PI/2;hub.position.z=.05;wheel.add(hub);
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.04,12),new THREE.MeshStandardMaterial({color:0x222222,metalness:1,roughness:.3}));bolt.rotation.x=Math.PI/2;bolt.position.set(Math.cos(a)*.1,Math.sin(a)*.1,.14);wheel.add(bolt);}
+ const disc=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.06,80),new THREE.MeshPhysicalMaterial({color:0x8c8f91,metalness:1,roughness:.35}));disc.rotation.x=Math.PI/2;disc.position.z=-.2;wheel.add(disc);
+ wheel.scale.setScalar(1.45);
+ const spin=new THREE.Group();spin.add(wheel);
+ const car=new THREE.Group();car.add(spin);
+ const cal=new THREE.Mesh(new RoundedBoxGeometry(.3,.5,.22,4,.06),new THREE.MeshPhysicalMaterial({color:0xee5a1f,roughness:.35,clearcoat:.6}));cal.position.set(.72,.2,-.15);cal.rotation.z=-.5;cal.scale.setScalar(1.45);car.add(cal);
+ car.rotation.y=-.55;car.position.set(-.5,.0,0);root.add(car);
+ // obrazovka termokamery
+ const cv=document.createElement('canvas');cv.width=320;cv.height=200;const cx=cv.getContext('2d');
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+ function thermal(s){
+  cx.fillStyle='#14021f';cx.fillRect(0,0,320,200);
+  const blobs=[[90,110,70,1],[210,105,80,.9],[150,70,60,.55],[60,150,38,.8+.2*Math.sin(s*2)],[260,150,40,.7]];
+  for(const b of blobs){const g=cx.createRadialGradient(b[0],b[1]+Math.sin(s+b[0])*4,2,b[0],b[1],b[2]);
+   g.addColorStop(0,`rgba(255,255,230,${b[3]})`);g.addColorStop(.25,`rgba(255,200,40,${b[3]*.9})`);g.addColorStop(.5,`rgba(238,90,31,${b[3]*.7})`);g.addColorStop(.8,`rgba(120,20,120,${b[3]*.5})`);g.addColorStop(1,'rgba(20,2,40,0)');
+   cx.fillStyle=g;cx.fillRect(0,0,320,200);}
+  cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=2;cx.beginPath();cx.moveTo(160,92);cx.lineTo(160,108);cx.moveTo(152,100);cx.lineTo(168,100);cx.stroke();
+  tex.needsUpdate=true;}
+ thermal(0);
+ const cam2=new THREE.Group();
+ const bez=new THREE.Mesh(new RoundedBoxGeometry(2.3,1.55,.12,5,.08),new THREE.MeshPhysicalMaterial({color:0x101514,roughness:.4,metalness:.5}));bez.castShadow=true;cam2.add(bez);
+ const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.05,1.3),new THREE.MeshBasicMaterial({map:tex}));scr.position.z=.065;cam2.add(scr);
+ cam2.position.set(3.15,.75,.2);cam2.rotation.y=-.3;root.add(cam2);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(4.6,64),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.55;floor.receiveShadow=true;root.add(floor);
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=9*Math.max(1,1.9/cam.aspect*.68);cam.updateProjectionMatrix();const nar=cam.aspect<1.7;cam2.position.x=nar?1.85:3.15;cam2.scale.setScalar(nar?.7:1);car.position.x=nar?-1.2:-.5;}
+ size();addEventListener('resize',size);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ let n=0;
+ function frame(t){const s=t/1000;spin.rotation.z=-s*.5;
+  if(!(n++%4))thermal(s);
+  root.rotation.y+=((mx*.4)-root.rotation.y)*.05;root.rotation.x+=((my*.2)-root.rotation.x)*.05;
+  cam2.position.y=.55+Math.sin(s*.9)*.06;
+  renderer.render(scene,cam);}
+ if(reduce)frame(700);else renderer.setAnimationLoop(frame);
+ document.getElementById('fb').remove();
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

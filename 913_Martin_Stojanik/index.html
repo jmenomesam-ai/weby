@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Stojaník – autolakovna a karosářské práce, Šumperk</title>
+<meta name="description" content="Martin Stojaník, Šumperk: autokarosářské a lakýrnické práce. Ukázka nového webu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f3f2ee;--ink:#141414;--red:#e5361b;--mute:#6b6a66;--line:#d9d7d0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.bar{background:var(--ink);color:#e9e7e1;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,56px)}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:18px;height:18px;background:var(--red);border-radius:50% 50% 50% 0;display:inline-block}
+.tel-top{font-weight:700;text-decoration:none;white-space:nowrap;border:2px solid var(--ink);padding:10px 16px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+.tel-top:hover{background:var(--ink);color:var(--paper)}
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:min(760px,calc(100vh - 120px));align-items:stretch}
+.hero-text{padding:clamp(24px,5vw,72px) clamp(18px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:26px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red)}
+h1{font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:800}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--red)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:34ch;color:#3b3a37}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-size:16px;cursor:pointer;background:transparent;font-family:inherit;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.hero-scene{position:relative;background:linear-gradient(160deg,#e9e7e0 0%,#d7d4ca 100%);overflow:hidden;border-radius:36px 0 0 36px}
+.hero-scene::before{content:"";position:absolute;right:-8%;top:-10%;width:60%;aspect-ratio:1;background:var(--red);border-radius:50%;opacity:.9}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.nogl #fb{display:flex}
+#fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.swatch-note{position:absolute;right:24px;bottom:20px;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:#3b3a37;z-index:2}
+section{padding:clamp(56px,9vw,120px) clamp(18px,4vw,56px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(30px,4vw,56px);letter-spacing:-.03em;line-height:1.02;font-weight:800}
+h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);margin-top:48px}
+.svc{border-top:4px solid var(--ink);padding-top:22px}
+.svc .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:64px;line-height:1;color:var(--red)}
+.svc h3{font-size:26px;margin:10px 0 10px;letter-spacing:-.02em}
+.svc p{max-width:40ch;color:#3b3a37}
+.chips{display:flex;gap:0;margin-top:72px;border-radius:99px;overflow:hidden;height:64px}
+.chips span{flex:1;transition:flex .4s}
+.chips span:hover{flex:3}
+.band{background:var(--ink);color:#eeece6;border-radius:36px;margin:0 clamp(10px,2vw,28px)}
+.band h2{max-width:16ch}
+.band p{max-width:46ch;margin-top:24px;color:#bdbab1;font-size:18px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.phone{font-size:clamp(34px,6vw,76px);font-weight:800;letter-spacing:-.04em;text-decoration:none;line-height:1;display:inline-block;margin:22px 0 18px;white-space:nowrap}
+.phone:hover{color:var(--red)}
+.cl{font-size:18px;display:grid;gap:8px}
+.cl a{text-decoration-color:var(--red);text-underline-offset:4px}
+form{display:grid;gap:14px}
+label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+footer{padding:36px clamp(18px,4vw,56px) 96px;color:var(--mute);font-size:14px}
+.fab{display:none}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .hero-scene{min-height:420px;border-radius:28px;margin:0 12px}
+ .two,.contact{grid-template-columns:1fr}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--red);color:#fff;min-height:52px;padding:0 24px;border-radius:99px;align-items:center;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+ .tel-top{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Martin Stojaník – návrh k nezávaznému posouzení</div>
+<header class="top">
+  <a class="brand" href="#" aria-label="Martin Stojaník – nahoru"><i></i>Martin Stojaník</a>
+  <a class="tel-top" href="tel:+420776261845">+420 776 261 845</a>
+</header>
+
+<main>
+<div class="hero">
+  <div class="hero-text">
+    <div class="kicker">Autolakovna · Šumperk</div>
+    <h1>Karoserie, která zase <em>září.</em></h1>
+    <p class="lead">Autokarosářské a lakýrnické práce. Opravit plech a vrátit mu barvu – obojí na jednom místě.</p>
+    <div class="cta">
+      <a class="btn red" href="tel:+420776261845">Zavolat</a>
+      <a class="btn" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+  <div class="hero-scene" role="img" aria-label="Trojrozměrná scéna: lakovaný panel karoserie, stříkací pistole a vějíř vzorníku odstínů">
+    <div id="scene"></div>
+    <div id="fb"><svg viewBox="0 0 400 260" width="80%" aria-hidden="true"><rect x="30" y="50" width="250" height="150" rx="40" fill="#e5361b"/><path d="M60 120 H260" stroke="#fff" stroke-opacity=".5" stroke-width="4"/><g transform="translate(300 190)"><rect x="-8" y="-100" width="22" height="100" rx="8" fill="#141414" transform="rotate(-24)"/><rect x="14" y="-90" width="22" height="90" rx="8" fill="#2b5ea8" transform="rotate(0)"/><rect x="34" y="-100" width="22" height="100" rx="8" fill="#2f7a4b" transform="rotate(22)"/></g></svg></div>
+    <div class="swatch-note">odstín za odstínem</div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Dvě řemesla, <em>jedno auto.</em></h2>
+    <div class="two">
+      <div class="svc"><div class="n">01</div><h3>Autokarosářské práce</h3><p>Oprava karoserie je základ. Teprve na rovném a čistém plechu může výsledek vypadat dobře a vydržet.</p></div>
+      <div class="svc"><div class="n">02</div><h3>Lakýrnické práce</h3><p>Lak dává autu tvář i ochranu. Správný odstín a hladký povrch poznáte hned při prvním pohledu.</p></div>
+    </div>
+    <div class="chips" aria-hidden="true"><span style="background:#e5361b"></span><span style="background:#141414"></span><span style="background:#b9bcc2"></span><span style="background:#1f4a8a"></span><span style="background:#2f7a4b"></span><span style="background:#e9e2d0"></span><span style="background:#6b1e24"></span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Zeptejte se na <em>svoje</em> auto.</h2>
+    <p>Stačí zavolat a popsat, co potřebujete spravit nebo přelakovat. Pan Stojaník vám řekne, jak dál.</p>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <div class="kicker">Kontakt</div>
+      <a class="phone" href="tel:+420776261845">+420 776 261 845</a>
+      <div class="cl">
+        <a href="mailto:martinstojanik@seznam.cz">martinstojanik@seznam.cz</a>
+        <span>Žerotínova 830/63, 787 01 Šumperk</span>
+        <a href="https://mapy.cz/zakladni?q=Žerotínova 830/63, 787 01 Šumperk" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="jm">Jméno</label><input id="jm" name="jm" autocomplete="name"></div>
+      <div><label for="tl">Telefon</label><input id="tl" name="tl" type="tel" autocomplete="tel"></div>
+      <div><label for="zp">Co potřebujete?</label><textarea id="zp" name="zp"></textarea></div>
+      <button class="btn red" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Martin Stojaník · Žerotínova 830/63, 787 01 Šumperk · Ukázkový návrh webu.</footer>
+<a class="fab" href="tel:+420776261845" aria-label="Zavolat Martinu Stojaníkovi">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value.trim()};
+ var body='Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp');
+ location.href='mailto:martinstojanik@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,60);cam.position.set(0,0.3,11);
+ const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,6,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ key.shadow.camera.left=-7;key.shadow.camera.right=7;key.shadow.camera.top=7;key.shadow.camera.bottom=-7;key.shadow.radius=6;
+ scene.add(key);scene.add(new THREE.HemisphereLight(0xffffff,0xb9b3a4,.5));
+ const root=new THREE.Group();root.scale.setScalar(.84);root.position.set(-.1,.15,0);scene.add(root);
+ const palette=[0xe5361b,0x1f4a8a,0xb9bcc2,0x2f7a4b,0x141414,0x6b1e24].map(c=>new THREE.Color(c));
+ // karosářský panel s hranou
+ const g=new THREE.PlaneGeometry(5.6,3.2,140,70);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);
+  const bulge=0.42*Math.cos(x*0.42)-0.18*y*y*0.15;
+  const crease=0.11*Math.exp(-Math.pow((y-0.35)/0.09,2));
+  const wheel=-0.5*Math.exp(-(Math.pow(x-1.5,2)+Math.pow(y+1.55,2))/0.9);
+  p.setZ(i,bulge+crease+wheel);}
+ g.computeVertexNormals();
+ const paint=new THREE.MeshPhysicalMaterial({color:palette[0],metalness:.55,roughness:.28,clearcoat:1,clearcoatRoughness:.04,side:THREE.DoubleSide});
+ const panel=new THREE.Mesh(g,paint);panel.castShadow=true;panel.receiveShadow=true;panel.position.set(.4,.25,0);panel.rotation.y=-.28;root.add(panel);
+ // vzorník
+ const fan=new THREE.Group();
+ palette.forEach((c,i)=>{const piv=new THREE.Group();const m=new THREE.Mesh(new RoundedBoxGeometry(.62,2.3,.07,4,.03),new THREE.MeshPhysicalMaterial({color:c,roughness:.35,clearcoat:.6}));m.position.y=1.1;m.castShadow=true;piv.add(m);piv.rotation.z=(i-2.5)*.2;piv.position.z=i*.02;fan.add(piv);
+  const dot=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.1,16),new THREE.MeshStandardMaterial({color:0x222222,metalness:1,roughness:.3}));dot.rotation.x=Math.PI/2;dot.position.set(0,.02,i*.02+.02);piv.add(dot);});
+ fan.position.set(-2.7,-2.0,1.8);fan.scale.setScalar(.95);root.add(fan);
+ // pistole
+ const gun=new THREE.Group();
+ const metal=new THREE.MeshPhysicalMaterial({color:0x2a2c30,metalness:.9,roughness:.3});
+ const brass=new THREE.MeshPhysicalMaterial({color:0xc9a15a,metalness:1,roughness:.25});
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.9,8,24),metal);body.rotation.z=Math.PI/2;gun.add(body);
+ const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,.35,24),brass);nozzle.rotation.z=Math.PI/2;nozzle.position.x=-.7;gun.add(nozzle);
+ const grip=new THREE.Mesh(new RoundedBoxGeometry(.24,.8,.26,4,.08),metal);grip.position.set(.25,-.55,0);grip.rotation.z=.18;gun.add(grip);
+ const cup=new THREE.Mesh(new THREE.CylinderGeometry(.24,.2,.5,32),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.4,roughness:.2,thickness:.4}));cup.position.set(.05,.5,0);gun.add(cup);
+ const lid=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.06,32),brass);lid.position.set(.05,.78,0);gun.add(lid);
+ gun.position.set(2.6,0.2,2.3);gun.rotation.y=.5;gun.scale.setScalar(.9);root.add(gun);
+ // mlha
+ const N=260;const mg=new THREE.BufferGeometry();const mp=new Float32Array(N*3);const seed=new Float32Array(N*3);
+ for(let i=0;i<N;i++){seed[i*3]=Math.random();seed[i*3+1]=Math.random()*2-1;seed[i*3+2]=Math.random()*2-1}
+ mg.setAttribute('position',new THREE.BufferAttribute(mp,3));
+ const mist=new THREE.Points(mg,new THREE.PointsMaterial({size:.07,color:palette[0],transparent:true,opacity:.55,depthWrite:false}));mist.frustumCulled=false;root.add(mist);
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=11*Math.max(1,1.15/cam.aspect);cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const tmp=new THREE.Color();
+ function frame(t){
+  const s=t/1000;
+  const ci=(s/3.5)%palette.length,a=Math.floor(ci),b=(a+1)%palette.length,k=Math.min(1,Math.max(0,(ci-a-.7)/.3));
+  tmp.copy(palette[a]).lerp(palette[b],k*k*(3-2*k));paint.color.copy(tmp);mist.material.color.copy(tmp);
+  const gx=2.2+Math.sin(s*.9)*1.1;gun.position.x=gx;gun.position.y=.5+Math.sin(s*1.7)*.35;
+  const origin=new THREE.Vector3(gx-.75*.9,gun.position.y,gun.position.z);
+  for(let i=0;i<N;i++){const ph=(seed[i*3]+s*.7)%1;const sp=ph*.9;
+   mp[i*3]=origin.x-ph*1.2+seed[i*3+1]*sp*.5;mp[i*3+1]=origin.y+seed[i*3+2]*sp*.5;mp[i*3+2]=origin.z-ph*1.9;}
+  mg.attributes.position.needsUpdate=true;
+  root.rotation.y+=((mx*.5)-root.rotation.y)*.05;root.rotation.x+=((my*.25)-root.rotation.x)*.05;
+  fan.rotation.z=Math.sin(s*.6)*.06;
+  renderer.render(scene,cam);
+ }
+ if(reduce){gun.visible=false;mist.visible=false;frame(500);}
+ else{renderer.setAnimationLoop(frame);}
+ document.getElementById('fb').remove();
+}catch(err){document.querySelector('.hero-scene').classList.add('nogl')}
+</script>
+</body>
+</html>

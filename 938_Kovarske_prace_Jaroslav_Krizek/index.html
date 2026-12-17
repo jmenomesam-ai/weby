@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kovářské práce Jaroslav Křížek – kované interiéry a exteriéry | Javorník</title>
+<meta name="description" content="Výroba a prodej kovaných interiérů a exteriérů: ploty, zábradlí, schodiště, lustry, svícny, nábytek, stojany na víno, vývěsné štíty, mříže, brány a náhrobní kříže. Javorník.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--papir:#f1e6d0;--papir2:#e8d9bb;--inkoust:#2a1d14;--rez:#8a3b1c;--rez-t:#6e2d14;--zelezo:#3b322b;--h:"Alegreya",Georgia,serif;--r:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--h);font-size:20px;line-height:1.6;color:var(--inkoust);overflow-x:clip;
+ background:var(--papir) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .13 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--rez);outline-offset:3px}
+.pruh{background:var(--inkoust);color:#d9c9a9;font-size:14px;text-align:center;padding:7px 14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,4vw,60px);gap:20px}
+.znak{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:22px;line-height:1.1}
+.znak svg{width:44px;height:44px;flex:none}
+.znak small{display:block;font-family:var(--r);font-weight:500;font-size:19px;color:var(--rez)}
+nav{display:flex;align-items:center;gap:30px;font-size:19px;font-weight:500}
+nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--rez)}
+.tel-h{white-space:nowrap;background:var(--inkoust);color:var(--papir);padding:0 22px;min-height:46px;border-radius:30px 8px 30px 8px;display:inline-flex;align-items:center;font-weight:700;border:0}
+.tel-h:hover{background:var(--rez)}
+.uvod{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,70px);align-items:center;padding:clamp(20px,4vw,50px) clamp(18px,4vw,60px) clamp(50px,7vw,100px);max-width:1380px;margin:0 auto}
+.ruka{font-family:var(--r);font-size:30px;color:var(--rez);transform:rotate(-2deg);display:inline-block;margin-bottom:6px}
+h1{font-weight:800;font-size:clamp(42px,5.6vw,84px);line-height:1.02;letter-spacing:-.015em}
+h1 u{text-decoration:none;background:linear-gradient(transparent 70%,rgba(138,59,28,.28) 70%);}
+.lead{margin:24px 0 32px;font-size:22px;max-width:560px}
+.btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;font-family:var(--h);font-weight:700;font-size:20px;text-decoration:none;border-radius:32px 10px 32px 10px;background:var(--rez);color:#fff8ec;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--rez-t);transform:translateY(-2px) rotate(-.6deg)}
+.btn.o{background:transparent;color:var(--inkoust);box-shadow:inset 0 0 0 2px var(--inkoust)}
+.btn.o:hover{background:var(--inkoust);color:var(--papir)}
+.kruh-obal{position:relative;justify-self:center;width:min(580px,100%);aspect-ratio:1}
+.kruh-obal::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed var(--rez);opacity:.6;animation:ot 70s linear infinite}
+@keyframes ot{to{transform:rotate(360deg)}}
+#stage{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#4a3524,#1c130d 72%);box-shadow:0 30px 60px -20px rgba(42,29,20,.6),inset 0 0 0 8px #3b322b}
+#stage canvas{width:100%;height:100%;display:block}
+#stage .nogl{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#stage.bez .nogl{display:flex}
+.nogl svg{width:70%}
+.lepenka{position:absolute;right:-6px;bottom:30px;z-index:2;background:var(--papir2);padding:12px 20px;font-family:var(--r);font-size:26px;line-height:1.05;transform:rotate(4deg);box-shadow:0 8px 20px rgba(0,0,0,.25);border:1px solid #cdb88f;text-align:center}
+.lepenka::before{content:"";position:absolute;left:50%;top:-12px;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(138,59,28,.35)}
+section{padding:clamp(54px,8vw,110px) clamp(18px,4vw,60px)}
+.ob{max-width:1180px;margin:0 auto}
+h2{font-weight:800;font-size:clamp(34px,4.2vw,58px);line-height:1.05;margin-bottom:14px}
+.podtrh{display:block;width:180px;height:14px;margin-bottom:32px}
+.skupiny{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 40px;margin-top:20px}
+.sk h3{font-family:var(--r);font-weight:700;font-size:38px;color:var(--rez);line-height:1;margin-bottom:12px;transform:rotate(-1.5deg)}
+.sk ul{list-style:none}
+.sk li{padding:9px 0 9px 34px;border-bottom:1.5px dotted rgba(42,29,20,.35);position:relative;font-size:21px}
+.sk li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:14px;background:var(--zelezo);transform:rotate(45deg);border-radius:2px}
+.pas{background:var(--inkoust);color:var(--papir);padding:clamp(40px,6vw,80px) clamp(18px,4vw,60px)}
+.pas p{max-width:900px;margin:0 auto;font-size:clamp(24px,3vw,38px);line-height:1.3;text-align:center;font-weight:500}
+.pas p span{font-family:var(--r);font-size:1.25em;color:#e8a77f}
+.kontakt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.velky{display:block;font-weight:800;font-size:clamp(36px,5.4vw,76px);line-height:1;text-decoration:none;color:var(--rez);margin:8px 0 24px;white-space:nowrap}
+.velky:hover{color:var(--rez-t)}
+.dl{display:grid;gap:14px;font-size:21px}
+.dl b{font-family:var(--r);font-weight:700;font-size:25px;color:var(--zelezo);display:block;line-height:1}
+.dl a{overflow-wrap:anywhere}
+form{background:var(--papir2);padding:clamp(22px,3vw,38px);border:2px solid var(--inkoust);border-radius:6px 30px 6px 30px;box-shadow:8px 8px 0 var(--inkoust)}
+form h3{font-family:var(--r);font-size:40px;color:var(--rez);line-height:1;margin-bottom:6px}
+label{display:block;font-weight:700;margin:14px 0 4px;font-size:18px}
+input,textarea{width:100%;font:inherit;background:#fbf4e4;border:2px solid var(--zelezo);border-radius:8px;padding:12px 14px;min-height:48px;color:var(--inkoust)}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%;margin-top:20px}
+footer{text-align:center;padding:30px 20px 100px;font-size:16px;border-top:2px solid rgba(42,29,20,.25);margin:0 clamp(18px,4vw,60px)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--rez);color:#fff;border-radius:32px 10px 32px 10px;align-items:center;font-weight:800;text-decoration:none;font-size:20px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rev.v{opacity:1;transform:none}
+@media(max-width:900px){
+ nav a:not(.tel-h){display:none}
+ .uvod{grid-template-columns:1fr;padding-top:10px}
+ .kruh-obal{order:-1;width:min(76vw,420px);margin:16px 0}
+ .znak{font-size:18px}.znak small{font-size:17px}.znak svg{width:36px;height:36px}
+ header{padding:14px 16px}.tel-h{padding:0 16px;font-size:18px}
+ .skupiny,.kontakt{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+ .lepenka{right:-4px;bottom:4px;font-size:18px;padding:8px 12px}
+ .velky{white-space:normal;font-size:clamp(34px,10vw,56px)}
+}
+@media(prefers-reduced-motion:reduce){.kruh-obal::before{animation:none}.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Kovářské práce Jaroslav Křížek – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="znak" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="#3b322b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h30c0 6-5 8-10 8v4h6v6H14v-6h6v-4c-6 0-9-3-14-8z"/><path d="M36 14c4 0 6 2 6 4"/></svg><span>Kovářské práce<small>Jaroslav Křížek</small></span></a>
+ <nav aria-label="Hlavní nabídka"><a href="#vyroba">Co vyrábíme</a><a href="#kontakt">Kontakt</a><a class="tel-h" href="tel:+420731154305">731 154 305</a></nav>
+</header>
+<main>
+<div class="uvod">
+ <div>
+  <span class="ruka">Javorník</span>
+  <h1>Kované věci <u>do domu i na zahradu</u></h1>
+  <p class="lead">Výroba a prodej kovaných interiérů a exteriérů. Od zábradlí a bran až po lustry, svícny a stojany na víno.</p>
+  <div class="btns"><a class="btn" href="tel:+420731154305">Zavolat 731 154 305</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div>
+ </div>
+ <div class="kruh-obal">
+  <div id="stage" aria-label="Trojrozměrný kovaný lustr se svícemi"><div class="nogl"><svg viewBox="0 0 300 300" fill="none" stroke="#e8c58a" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M150 20v90M60 170a90 40 0 0 0 180 0a90 40 0 0 0-180 0M150 110c-40 10-80 30-90 60M150 110c40 10 80 30 90 60M150 110v70"/><path d="M60 170v-24M240 170v-24M150 180v-30M105 160v-22M195 160v-22"/></svg></div></div>
+  <div class="lepenka">kovaný lustr<br>ve 3D</div>
+ </div>
+</div>
+
+<section id="vyroba">
+ <div class="ob">
+  <h2 class="rev">Co vyrobíme</h2>
+  <svg class="podtrh" viewBox="0 0 180 14" fill="none" stroke="#8a3b1c" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 9c30-8 60 4 90-2s55 3 84-2"/></svg>
+  <div class="skupiny">
+   <div class="sk rev"><h3>Do interiéru</h3><ul><li>lustry</li><li>svícny</li><li>nábytek</li><li>stojany na víno</li></ul></div>
+   <div class="sk rev"><h3>Ven před dům</h3><ul><li>ploty</li><li>brány</li><li>mříže</li><li>vývěsné štíty</li></ul></div>
+   <div class="sk rev"><h3>Dovnitř i ven</h3><ul><li>zábradlí</li><li>schodiště</li><li>náhrobní kříže</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<div class="pas"><p class="rev">Hledáte něco <span>kovaného</span> na zakázku? Napište nebo zavolejte a probereme, co potřebujete.</p></div>
+
+<section id="kontakt">
+ <div class="ob kontakt">
+  <div class="rev">
+   <h2>Kde mě najdete</h2>
+   <a class="velky" href="tel:+420731154305">+420 731 154 305</a>
+   <div class="dl">
+    <div><b>E-mail</b><a href="mailto:umeleckekovarstvi@jesenicko.com">umeleckekovarstvi@jesenicko.com</a></div>
+    <div><b>Adresa</b><a href="https://mapy.cz/zakladni?q=Jano%C5%A1%C3%ADkova%20316%2C%20790%2070%20Javorn%C3%ADk" target="_blank" rel="noopener">Janošíkova 316, 790 70 Javorník · otevřít na Mapy.cz</a></div>
+   </div>
+  </div>
+  <form id="f" class="rev">
+   <h3>Napište mi</h3>
+   <label for="j">Jméno</label><input id="j" required autocomplete="name">
+   <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+   <label for="z">Co byste chtěli vyrobit</label><textarea id="z" required></textarea>
+   <button class="btn" type="submit">Otevřít e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Kovářské práce Jaroslav Křížek · Janošíkova 316, 790 70 Javorník</footer>
+<a class="fab" href="tel:+420731154305">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ const v=n=>document.getElementById(n).value.trim();
+ location.href='mailto:umeleckekovarstvi@jesenicko.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+v('j')+'\nTelefon: '+v('t')+'\n\n'+v('z'));});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(36,1,.1,50);cam.position.set(0,1.1,8.2);
+ const iron=new THREE.MeshStandardMaterial({color:0x2b2521,metalness:.85,roughness:.42,envMapIntensity:1.5});
+ const rustM=new THREE.MeshStandardMaterial({color:0x6a3a22,metalness:.7,roughness:.5,envMapIntensity:1.2});
+ const wax=new THREE.MeshStandardMaterial({color:0xf3e7cc,roughness:.6,emissive:0x3a2a10,emissiveIntensity:.4});
+ const flameM=new THREE.MeshBasicMaterial({color:0xffb347});
+ const tube=(pts,r,mat,seg=80)=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg,r,10),mat);m.castShadow=true;return m};
+ const lathe=(pts,mat,seg=36)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat);m.castShadow=true;return m};
+ const ch=new THREE.Group();scene.add(ch);
+ // řetěz
+ for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.TorusGeometry(.09,.022,10,24),iron);l.position.y=3.6-i*.26;l.rotation.y=i%2?Math.PI/2:0;l.scale.y=1.5;ch.add(l)}
+ // sloup
+ ch.add(lathe([[0,1.2],[.08,1.2],[.14,1.05],[.07,.95],[.12,.78],[.2,.6],[.09,.45],[.07,.1],[.15,0],[.22,-.1],[.14,-.25],[.07,-.4],[.12,-.6],[0,-.7]],iron));
+ const crown=lathe([[0,1.5],[.05,1.5],[.08,1.3],[.16,1.22],[0,1.2]],rustM);ch.add(crown);
+ // kruh a ramena
+ const ringY=-.2,R=1.9;
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(R,.04,12,96),iron);ring.rotation.x=Math.PI/2;ring.position.y=ringY;ring.castShadow=true;ch.add(ring);
+ const ring2=new THREE.Mesh(new THREE.TorusGeometry(R*.55,.028,10,72),iron);ring2.rotation.x=Math.PI/2;ring2.position.y=ringY-.35;ch.add(ring2);
+ const flames=[];const N=6;
+ for(let i=0;i<N;i++){
+  const a=i/N*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
+  const pts=[new THREE.Vector3(c*.1,.55,s*.1),new THREE.Vector3(c*.9,.95,s*.9),new THREE.Vector3(c*1.45,.35,s*1.45),new THREE.Vector3(c*R,ringY+.02,s*R)];
+  ch.add(tube(pts,.034,iron));
+  const pts2=[new THREE.Vector3(c*.12,-.45,s*.12),new THREE.Vector3(c*.55,-.78,s*.55),new THREE.Vector3(c*R*.55,ringY-.35,s*R*.55)];
+  ch.add(tube(pts2,.026,iron));
+  // svícen
+  const cup=lathe([[0,0],[.12,0],[.16,.06],[.2,.16],[.15,.14],[.12,.1],[0,.1]],rustM,24);cup.position.set(c*R,ringY+.02,s*R);ch.add(cup);
+  const cd=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.6,20),wax);cd.position.set(c*R,ringY+.4,s*R);cd.castShadow=true;ch.add(cd);
+  const fl=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),flameM);fl.scale.set(.8,1.7,.8);fl.position.set(c*R,ringY+.82,s*R);ch.add(fl);flames.push(fl);
+  // drobný kroužek
+  const lo=new THREE.Mesh(new THREE.TorusGeometry(.17,.016,8,28),iron);lo.position.set(c*R,ringY-.3,s*R);lo.lookAt(0,ringY-.3,0);lo.rotateY(Math.PI/2);ch.add(lo);
+ }
+ ch.add(lathe([[0,-.7],[.1,-.7],[.18,-.85],[.1,-1.0],[.05,-1.25],[0,-1.4]],rustM));
+ const gl1=new THREE.PointLight(0xff9a3c,38,14);gl1.position.set(1.5,1.0,2.2);scene.add(gl1);
+ const gl2=new THREE.PointLight(0xffc27a,26,12);gl2.position.set(-1.8,.5,-1);scene.add(gl2);
+ scene.add(new THREE.AmbientLight(0x6b4a2c,.8));
+ let mx=0,my=0,tx=0,ty=0;
+ addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+ function size(){const w=host.clientWidth,h=host.clientHeight||w;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ addEventListener('resize',size);size();
+ ch.position.y=.35;
+ const clock=new THREE.Clock();
+ function frame(){
+  const t=still?1.2:clock.getElapsedTime();
+  ch.rotation.y=t*.25+(still?0:mx*.8);ch.rotation.z=Math.sin(t*.6)*.018;
+  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  cam.position.y=1.1-my*.9;cam.lookAt(0,.45,0);
+  flames.forEach((f,i)=>{const k=1+Math.sin(t*9+i*2)*.12+Math.sin(t*14+i)*.06;f.scale.set(.8,1.7*k,.8)});
+  gl1.intensity=36+Math.sin(t*8)*4;
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(frame);
+ }
+ frame();
+}
+</script>
+</body>
+</html>

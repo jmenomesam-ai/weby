@@ -57,9 +57,9 @@ header nav a{text-decoration:none;color:var(--g)}header nav a:hover{color:var(--
 .ph h2{grid-column:1/5;font-size:clamp(32px,3.6vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1}
 .ph p{grid-column:1/5;color:var(--g)}
 .ph figure{position:relative}
-.ph .a{grid-column:5/10;grid-row:1/4}.ph .b{grid-column:10/13;grid-row:1/3}
+.ph .b{grid-column:5/12;grid-row:1/3}
 .ph img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.06)}
-.ph .a img{aspect-ratio:4/3;object-fit:cover}.ph .b img{aspect-ratio:3/4;object-fit:cover}
+.ph .b img{aspect-ratio:3/2;object-fit:cover}
 .ph figure:hover img{filter:none}
 .ph figcaption{font-size:13px;color:var(--g);margin-top:8px}
 .ph figure:after{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
@@ -83,7 +83,7 @@ footer span{grid-column:1/13}
  .s1,.s2{grid-column:span 6}.s3,.s4{grid-column:span 6}
  .band>div{border-right:0;border-bottom:1px solid var(--l);padding-left:0!important}
  .band .s2,.band .s4{padding-left:20px!important}
- .mat h2,.mat .tx,.sw,.ph h2,.ph p,.ph .a,.ph .b,.ct .k,.ct h2,.bigtel,.ct .callbox,.ct .ad{grid-column:1/13;grid-row:auto}
+ .mat h2,.mat .tx,.sw,.ph h2,.ph p,.ph .b,.ct .k,.ct h2,.bigtel,.ct .callbox,.ct .ad{grid-column:1/13;grid-row:auto}
  .fab{display:inline-flex}
 }
 @media (max-width:560px){
@@ -138,7 +138,6 @@ footer span{grid-column:1/13}
 <section class="g ph" aria-labelledby="h2p">
  <h2 id="h2p">Velehradská třída 245</h2>
  <p>Klempířství najdete v&nbsp;domě na Velehradské třídě v&nbsp;Uherském Hradišti.</p>
- <figure class="a"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavEBQtUbHxqFE/29f5.jpeg?fl=res,1200,,3" alt="Fasáda domu s nápisem Klempířství na Velehradské třídě" width="1200" height="800" loading="lazy"><figcaption>Dům na Velehradské třídě</figcaption></figure>
  <figure class="b"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/bZ79rT.jpeg?fl=res,1200,,3" alt="Vstup do klempířství s cedulí nad obloukovými vraty" width="1200" height="800" loading="lazy"><figcaption>Vstup a&nbsp;cedule</figcaption></figure>
 </section>
 
@@ -164,7 +163,7 @@ R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 host.appendChild(R.domElement);
 const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
-const C=new THREE.PerspectiveCamera(28,1,.1,100);C.position.set(5.5,6.8,9.5);C.lookAt(0,.7,0);
+const C=new THREE.PerspectiveCamera(28,1,.1,100);C.position.set(6.2,7.6,10.8);C.lookAt(0,.7,0);
 S.add(new THREE.HemisphereLight(0xffffff,0xd0d6d4,.9));
 const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.bias=-.0005;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});S.add(sun);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.14}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
@@ -177,7 +176,7 @@ function panel(w,len,mat){const s=new THREE.Shape();const h=.16,t=.02,f=.03;
  const g=new THREE.ExtrudeGeometry(s,{depth:len,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:2});g.translate(0,0,-len/2);
  const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m;}
 const roof=new THREE.Group();S.add(roof);
-const tilt=.42;roof.rotation.x=tilt;roof.position.y=1.15;
+const tilt=.42;roof.rotation.x=tilt;roof.position.set(-.8,1.15,0);
 const deck=new THREE.Mesh(new RoundedBoxGeometry(4.4,.12,4.2,3,.03),wood);deck.position.y=-.07;deck.castShadow=deck.receiveShadow=true;roof.add(deck);
 const W=.62,L=4;const panels=[];
 for(let i=0;i<7;i++){const p=panel(W,L,i===5?accent:zinc);p.position.set(-1.86+i*W,0,0);roof.add(p);panels.push(p);

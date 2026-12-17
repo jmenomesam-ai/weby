@@ -191,15 +191,14 @@ function paintAt(x,y0,y1){const px=(x+W/2)/W*cv.width,pw=STRIPE/W*cv.width;const
 const passes=5;let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function resize(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
-const clk=new THREE.Clock();let lastY=null,lastPass=-1;
+const clk=new THREE.Clock();let done=[],maxY=-1e9,lastPass=-1;
 function state(t){const T=3.2;const cyc=passes*T+1.5;const tt=t%cyc;const pass=Math.min(passes-1,Math.floor(tt/T));const ph=Math.min(1,(tt-pass*T)/T);
- const x=LEFT+pass*(STRIPE*1.05);const y=-H/2+0.5+(H-1.0)*(0.5-0.5*Math.cos(ph*Math.PI*2))*1.0;return{x,y,pass,tt,cyc};}
-if(reduce){base();for(let p=0;p<3;p++)paintAt(LEFT+p*STRIPE*1.05,-H/2,H/2);}
+ const x=LEFT+pass*(STRIPE*0.98);const y=-H/2+0.5+(H-1.0)*(0.5-0.5*Math.cos(ph*Math.PI*2))*1.0;return{x,y,pass,tt,cyc};}
+if(reduce){base();for(let p=0;p<3;p++)paintAt(LEFT+p*STRIPE*0.98,-H/2,H/2);}
 function frame(){const t=reduce?0:clk.getElapsedTime()+2.0;const s=state(t);
- if(!reduce){if(s.pass<lastPass){base();lastY=null;}if(s.pass!==lastPass){lastY=null;lastPass=s.pass;}
-  const y=s.y;if(lastY!==null){paintAt(s.x,Math.min(y,lastY)-0.25,Math.max(y,lastY)+0.25);}lastY=y;}
- roller.position.x=reduce?LEFT+3*STRIPE*1.05:s.x;roller.position.y=reduce?0.4:s.y;nap.rotation.x=-(roller.position.y)*4;
- cam.position.set(1.2+mx*1.2,0.6-my*0.8,8.6);cam.lookAt(0.4,-0.4,0);R.render(S,cam);}
+ if(!reduce){if(s.pass<lastPass){base();done=[];}if(s.pass!==lastPass){lastPass=s.pass;maxY=-H/2;}for(let p=0;p<s.pass;p++){if(!done[p]){paintAt(LEFT+p*STRIPE*0.98,-H/2,H/2);done[p]=true;}}if(s.y>maxY+0.05){paintAt(s.x,-H/2,s.y+0.25);maxY=s.y;}}
+ roller.position.x=reduce?LEFT+3*STRIPE*0.98:s.x;roller.position.y=reduce?0.4:s.y;nap.rotation.x=-(roller.position.y)*4;
+ cam.position.set(mx*1.0,0.5-my*0.8,10.8);cam.lookAt(0,-0.45,0);R.render(S,cam);}
 if(reduce)frame();else R.setAnimationLoop(frame);
 }
 </script>

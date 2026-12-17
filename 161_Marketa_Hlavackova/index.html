@@ -44,7 +44,7 @@ header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-con
 .mo h3{font-size:1.6rem;margin:.6rem 0 .4rem;position:relative}
 .mo p{color:var(--mute);position:relative}
 .mo .ic{width:46px;height:46px;position:relative}
-.daily{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1180px;margin:0 auto;padding:4rem 1.5rem}
+.daily{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;max-width:760px;margin:0 auto;padding:4rem 1.5rem}
 .daily ul{list-style:none;display:grid;gap:.2rem;margin-top:1.5rem}
 .daily li{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(185,176,232,.18);font-size:1.08rem}
 .daily li span{color:var(--glow)}
@@ -100,7 +100,6 @@ footer{text-align:center;color:#6e6a99;font-size:.85rem;padding:2rem 1rem 6rem}
 </section>
 
 <section class="daily">
- <figure class="photo"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/KtkMrz.jpeg?fl=res,1200,,3" alt="Vchod do kadeřnictví v domě číslo 1393" loading="lazy" width="900" height="1125"><figcaption>Tř. Maršála Malinovského 1393, Uherské Hradiště</figcaption></figure>
  <div>
   <h2>A na každý den</h2>
   <ul>
@@ -136,7 +135,7 @@ const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9);
 const key=new THREE.PointLight(0xffd9a0,40,14);key.position.set(2.5,2.5,3.5);key.castShadow=true;key.shadow.radius=6;S.add(key);
 const rim=new THREE.PointLight(0x8f7dff,30,14);rim.position.set(-3,-1,-1.5);S.add(rim);
 const bun=new THREE.Group();S.add(bun);
-const gold=new THREE.MeshPhysicalMaterial({color:0xf2cf8e,metalness:1,roughness:.22,clearcoat:.5});
+const gold=new THREE.MeshPhysicalMaterial({color:0xffe2a3,metalness:.85,roughness:.28,clearcoat:.5,emissive:0x3a2a08,emissiveIntensity:.6,envMapIntensity:1.8});
 const pearl=new THREE.MeshPhysicalMaterial({color:0xfaf3ff,roughness:.1,clearcoat:1,iridescence:1,iridescenceIOR:1.4,sheen:.6,sheenColor:0xffe6c8,emissive:0x2a2440,emissiveIntensity:.4});
 // svatebni hrebinek do vlasu: zakriveny pas, zuby, liana s perlami a listky
 const arc=(r,a0,a1,y,n=80)=>{const pts=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;pts.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r));}return new THREE.CatmullRomCurve3(pts);};
@@ -160,7 +159,7 @@ const sc=document.createElement('canvas');sc.width=sc.height=64;const x=sc.getCo
 const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.12,map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(pts);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 let wide=true;
-function size(){const r=host.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;wide=cam.aspect>1.2;cam.fov=wide?30:40;cam.updateProjectionMatrix();bun.position.x=wide?-1.75:0;bun.position.y=wide?.35:.45;bun.scale.setScalar(wide?.85:.85);}
+function size(){const r=host.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;wide=cam.aspect>1.2;cam.fov=wide?30:40;cam.updateProjectionMatrix();bun.position.x=wide?-1.2:0;bun.position.y=wide?.3:.2;bun.scale.setScalar(wide?.8:1.12);}
 size();addEventListener('resize',size);
 const clk=new THREE.Clock();
 function frame(){const t=reduce?1:clk.getElapsedTime();

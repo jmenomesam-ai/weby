@@ -193,7 +193,8 @@ try{
  const walnut=new THREE.MeshPhysicalMaterial({map:wt,roughness:.38,clearcoat:.8,clearcoatRoughness:.18});
  const brass=new THREE.MeshPhysicalMaterial({color:0xd4ae63,metalness:1,roughness:.22});
  const dark=new THREE.MeshPhysicalMaterial({color:0x2a1c12,roughness:.6});
- const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshPhysicalMaterial({color:0x1a1816,roughness:.35,metalness:.1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+ const fc=document.createElement('canvas');fc.width=fc.height=256;const fg=fc.getContext('2d');const fgr=fg.createRadialGradient(128,128,0,128,128,128);fgr.addColorStop(0,'#fff');fgr.addColorStop(.45,'#fff');fgr.addColorStop(1,'#000');fg.fillStyle=fgr;fg.fillRect(0,0,256,256);const fadeTex=new THREE.CanvasTexture(fc);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshPhysicalMaterial({color:0x1a1816,roughness:.35,metalness:.1,transparent:true,alphaMap:fadeTex}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
  const cab=new THREE.Group();sc.add(cab);
  const W=4.2,H=1.9,D=1.2,leg=.62;
  const rb=(w,h,d,m,x,y,z,rad=.05)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,rad),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o;};

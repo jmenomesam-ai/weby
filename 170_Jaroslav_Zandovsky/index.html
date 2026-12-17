@@ -51,7 +51,7 @@ h2 i{color:#5f7a56}
 .four h3{font-family:Literata,serif;font-weight:500;font-size:22px}
 .four p{color:var(--mut);margin-top:6px}
 .place{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center;background:#f3efe7;border-radius:30px;margin:0 clamp(18px,5vw,64px);padding:clamp(24px,4vw,50px)}
-.place img{display:block;width:100%;height:auto;border-radius:18px}
+.adrcard{display:grid;place-items:center;gap:6px;text-align:center;min-height:240px;border-radius:18px;background:linear-gradient(150deg,#dfe7da,#efe7da);font-family:Literata,serif}.adrcard strong{font-weight:500;font-size:28px}.adrcard span{color:var(--mut);font-family:"Albert Sans",sans-serif}
 .place p{color:var(--mut);margin:14px 0 24px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
 .bigtel{display:inline-block;font-family:Literata,serif;font-size:clamp(32px,4.2vw,54px);text-decoration:none;white-space:nowrap;margin:20px 0 14px;line-height:1.15}
@@ -71,7 +71,7 @@ footer{padding:30px clamp(18px,5vw,64px) 100px;border-top:1px solid var(--line);
 @media (max-width:900px){
  nav{display:none}
  .hero{height:auto;display:flex;flex-direction:column}
- #scene{position:relative;height:70vw;min-height:300px;order:1}
+ #scene{position:relative;height:62vw;min-height:280px;order:1}
  .float{position:relative;right:auto;top:auto;width:auto;margin:14px;order:0}
  .pill{position:relative;left:auto;bottom:auto;margin:0 14px 14px;order:2;align-self:flex-start}
  .four{grid-template-columns:1fr 1fr}
@@ -114,11 +114,11 @@ footer{padding:30px clamp(18px,5vw,64px) 100px;border-top:1px solid var(--line);
 </section>
 
 <div id="kde" class="place">
- <img src="https://d48-a.sdn.cz/d_48/c_img_oV_A/nPt0vAiT3tDecN9VfCBV0Oq/4473.jpeg?fl=res,1200,,3" alt="Budova na adrese Antonínská 1537 v Hluku" loading="lazy" width="1200" height="800">
+ <div class="adrcard" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M32 6c-10 0-18 8-18 18 0 13 18 34 18 34s18-21 18-34C50 14 42 6 32 6z" fill="#9caf94"/><circle cx="32" cy="24" r="7" fill="#fbfaf7"/></svg><strong>Antonínská 1537</strong><span>687 25 Hluk</span></div>
  <div>
   <span class="over">Kde nás najdete</span>
   <h2 style="margin-top:12px">Antonínská <i>1537</i>, Hluk</h2>
-  <p>Antonínská 1537, 687 25 Hluk. Před návštěvou nám prosím zavolejte.</p>
+  <p>Antonínská 1537, 687 25 Hluk. Zavolejte a domluvíme se.</p>
   <a class="btn dark" href="https://mapy.cz/zakladni?q=Anton%C3%ADnsk%C3%A1%201537%2C%20687%2025%20Hluk" target="_blank" rel="noopener">Otevřít v Mapy.cz</a>
  </div>
 </div>
@@ -192,13 +192,13 @@ const vase=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.22,0],[.26,.2],[.2,.6
 const twig=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,.8,0),new THREE.Vector3(.1,1.4,.05),new THREE.Vector3(-.05,2.0,0),new THREE.Vector3(.15,2.4,0)]),40,.02,8),new THREE.MeshStandardMaterial({color:0x6d5a43}));twig.position.copy(vase.position);scene.add(twig);
 for(let i=0;i<9;i++){const lf=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),sage);lf.scale.set(1,.4,1.6);lf.position.set(vase.position.x+(i%2?.12:-.08),vase.position.y+1.1+i*.14,vase.position.z+(i%2?.04:-.04));lf.rotation.z=i%2?.6:-.6;lf.castShadow=true;scene.add(lf)}
 let wide=true;
-function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;wide=w/h>1.3;cam.fov=wide?28:38;cam.updateProjectionMatrix();}
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;wide=innerWidth>900;cam.fov=wide?28:36;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(host);size();
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const clk=new THREE.Clock();
 function frame(){const t=reduce?0:clk.getElapsedTime();
  S.rotation.y=Math.sin(t*.2)*.12+mx*.25;
- const tx=wide?2.3:-.4;cam.position.set(tx+1.2+mx*.6,4.4-my*.8,wide?14:10.5);cam.lookAt(tx,wide?1.9:1.0,0);
+ const tx=wide?1.9:-.55;cam.position.set(tx+1.0+mx*.6,4.0-my*.8,wide?11.6:10.4);cam.lookAt(tx,wide?1.5:1.0,0);
  p1.position.y=1.68+Math.sin(t*.8)*.02;
  r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}
 frame();

@@ -98,7 +98,7 @@ footer{padding:30px 0 100px;font-size:13px;color:var(--mute)}
 <div class="wrap grid hero">
  <div class="idx">Sádrokartonář<br>Nedakonice</div>
  <h1>Stropy, příčky a podkroví <span>ze sádrokartonu</span></h1>
- <div class="side">Nabízíme montáž sádrokartonů – půdní vestavby, stropy, příčky i minerální podhledy.<br><a class="btn" href="tel:+420604774553">Zavolat</a></div>
+ <div class="side">Nabízíme montáž sádrokartonů: půdní vestavby, stropy, příčky i minerální podhledy.<br><a class="btn" href="tel:+420604774553">Zavolat</a></div>
 </div>
 <div id="scene">
  <svg class="fb" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="500" fill="#f0efeb"/><g stroke="#d6361c" stroke-width="4"><path d="M300 150H900M300 210H900M400 120V240M600 120V240M800 120V240"/></g><g fill="#fff" stroke="#ddd"><rect x="420" y="280" width="360" height="150" rx="6"/></g></svg>
@@ -159,7 +159,7 @@ r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=T
 host.prepend(r.domElement);
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
-const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
 const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(-5,10,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sun.shadow.radius=5;sun.shadow.bias=-.0005;scene.add(sun);
 const root=new THREE.Group();scene.add(root);
@@ -177,13 +177,14 @@ for(let i=0;i<=N;i++){
  const a=M(RB(.06,.08,N*S+.06,.02),red);a.position.x=-half+i*S;ceil.add(a);
  const b=M(RB(N*S+.06,.08,.06,.02),red);b.position.z=-half+i*S;ceil.add(b);
 }
-for(let i=0;i<3;i++){const w=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,2.2,6),steel);w.position.set(-half+S*(i*2+.5),1.1,0);ceil.add(w)}
+for(let i=0;i<3;i++){const w=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.9,8),steel);w.position.set(-half+S*(i*2+.5),.45,0);ceil.add(w)}
 const tiles=[];
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){
  if((i===3&&j===1)||(i===1&&j===3))continue;
  const t=M(RB(S-.08,.05,S-.08,.02),tileM);t.position.set(-half+S*(i+.5),.02,-half+S*(j+.5));ceil.add(t);
  tiles.push({o:t,d:(i+j)*.12,ph:Math.random()*6});
 }
+const slab=M(RB(N*S+.8,.18,N*S+.8,.04),new THREE.MeshStandardMaterial({color:0xb9b6ae,roughness:.95}));slab.position.y=4.3;slab.castShadow=false;root.add(slab);
 // příčka – CW profily a desky
 const wall=new THREE.Group();wall.position.set(0,0,.6);root.add(wall);
 const ud=M(RB(4.6,.06,.12,.015),steel);ud.position.y=.03;wall.add(ud);
@@ -191,9 +192,9 @@ const ud2=ud.clone();ud2.position.y=2.75;wall.add(ud2);
 for(let i=0;i<=7;i++){const c=M(RB(.06,2.72,.1,.015),steel);c.position.set(-2.3+i*4.6/7,1.39,0);wall.add(c)}
 const boards=[];
 for(let i=0;i<3;i++){const b=M(RB(1.2,2.68,.06,.02),board);b.position.set(-2.3+.6+i*1.22,1.39,.1);wall.add(b);boards.push({o:b,d:.6+i*.35})}
-const cam0=new THREE.Vector3(6.4,6.2,8.6);
+const cam0=new THREE.Vector3(7.4,5.6,11.2);
 function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
- const k=Math.max(1,1.45/(w/h));cam.position.copy(cam0).multiplyScalar(k);cam.lookAt(0,1.5,0);cam.updateProjectionMatrix()}
+ const k=Math.max(1,1.45/(w/h));cam.position.copy(cam0).multiplyScalar(k);cam.lookAt(0,2.0,0);cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const clock=new THREE.Clock();

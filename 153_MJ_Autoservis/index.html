@@ -234,17 +234,17 @@ const cer=new THREE.Mesh(new THREE.LatheGeometry(ins,40),new THREE.MeshPhysicalM
 const hex=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.32,6),new THREE.MeshPhysicalMaterial({color:0xd5dde6,metalness:.9,roughness:.25}));hex.position.y=.4;hex.castShadow=true;sp.add(hex);
 const thr=[];for(let i=0;i<=24;i++){const y=i*.016;thr.push(new THREE.Vector2(.15+(i%2?.025:0),y));}thr.push(new THREE.Vector2(0,.38));thr.unshift(new THREE.Vector2(0,0));
 const th=new THREE.Mesh(new THREE.LatheGeometry(thr,32),new THREE.MeshPhysicalMaterial({color:0xc8ccd2,metalness:.9,roughness:.3}));sp.add(th);
-sp.position.set(-1.75,.9,-.9);sp.rotation.set(.25,0,.45);
+sp.position.set(-1.9,.9,.5);sp.rotation.set(.25,0,.45);sp.scale.setScalar(.9);grp.add(sp);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function size(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
- const f=r.width/r.height<1.05?1.25:1;cam.position.set(4.2*f,3.4*f,6.4*f);cam.lookAt(.3,1,0);cam.updateProjectionMatrix();}
+ const f=(r.width/r.height<1.05?1.25:1)*1.12;cam.position.set(4.2*f,3.4*f,6.4*f);cam.lookAt(.3,.8,0);cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 const clock=new THREE.Clock();
 function frame(){const tt=reduce?1.2:clock.getElapsedTime();
  grp.rotation.y=-.25+Math.sin(tt*.25)*.12+mx*.25;grp.rotation.x=my*.06;
  pulses.forEach((p,i)=>{const u=((tt*.28)+i/4)%1;p.position.copy(curve.getPointAt(u));p.scale.setScalar(.7+Math.sin(u*Math.PI)*.6);});
  pl.position.copy(pulses[0].position);
- sp.position.y=1.0+Math.sin(tt*.8)*.08;sp.rotation.y=tt*.3;
+ sp.position.y=.55+Math.sin(tt*.8)*.08;sp.rotation.y=tt*.3;
  renderer.render(scene,cam);}
 if(reduce){frame();}else{renderer.setAnimationLoop(frame);}
 frame();host.classList.add('ready');

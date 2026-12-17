@@ -151,7 +151,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="sluzby">
  <div class="wrap">
-  <div class="nadpis"><h2>Dvě věci, se kterými vám pomůžu</h2><p>Krátce a jasně: pneuservis a opravy karoserií. Podrobnosti rád probere Karel Matuška po telefonu.</p></div>
+  <div class="nadpis"><h2>Dvě věci, se kterými vám pomůžu</h2><p>Krátce a jasně: pneuservis a opravy karoserií. Podrobnosti rád probereme po telefonu.</p></div>
   <div class="pas">
    <article>
     <svg class="ikona" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#0f2a4a" stroke-width="6"/><circle cx="32" cy="32" r="14" fill="none" stroke="#2f6fb3" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="#2f6fb3"/></svg>
@@ -169,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="provoz" id="provozovna">
  <div class="wrap">
-  <div class="nadpis"><h2>Provozovna v Rackové</h2><p>Pneuservis najdete v Rackové u Zlína, na adrese Racková 40.</p></div>
+  <div class="nadpis"><h2>Provozovna v Rackové</h2><p>Pneuservis najdete v Rackové, na adrese Racková 40.</p></div>
   <div class="provoz-mrizka">
    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/XVIBKAQ.jpeg?fl=res,1200,,3" alt="Vstup do pneuservisu s nápisem PNEUSERVIS ve výloze" loading="lazy" width="1200" height="750"><figcaption>Vstup do pneuservisu</figcaption></figure>
    <div class="info">
@@ -263,21 +263,27 @@ function disk(R){
  for(let i=0;i<5;i++){const a=i*Math.PI*2/5+Math.PI/5;const sr=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.05,16),inkoust);sr.position.set(Math.cos(a)*R*.2,.15,Math.sin(a)*R*.2);g.add(sr);}
  return g;
 }
-// vyvažovačka
-const stroj=new THREE.Group();sc.add(stroj);
-const skrin=new THREE.Mesh(new RoundedBoxGeometry(1.5,1.25,1.1,6,.14),modra);skrin.position.set(-.95,.63,0);skrin.castShadow=true;skrin.receiveShadow=true;stroj.add(skrin);
-const deska=new THREE.Mesh(new RoundedBoxGeometry(1.6,.08,1.2,4,.03),inkoust);deska.position.set(-.95,1.29,0);stroj.add(deska);
-const hridel=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.1,32),alu);hridel.rotation.z=Math.PI/2;hridel.position.set(.2,.95,0);stroj.add(hridel);
-const kryt=new THREE.Mesh(new THREE.TorusGeometry(.9,.04,12,80,Math.PI),inkoust);kryt.position.set(.55,.95,0);kryt.rotation.y=Math.PI/2;kryt.rotation.x=-.25;stroj.add(kryt);
-// kolo na hřídeli
-const kolo=new THREE.Group();kolo.position.set(.62,.95,0);stroj.add(kolo);
-const k1=new THREE.Group();k1.add(pneu(.78,.5,true));const d1=disk(.5);d1.position.y=0;k1.add(d1);
-k1.rotation.z=Math.PI/2;kolo.add(k1);
-// stoh pneumatik vzadu
-const stoh=new THREE.Group();stoh.position.set(-1.6,0,-1.9);sc.add(stoh);
-for(let i=0;i<4;i++){const t=pneu(.7,.42,false);t.position.y=.21+i*.43;t.rotation.y=i*.7;stoh.add(t);}
-const stoh2=new THREE.Group();stoh2.position.set(1.7,0,-1.6);sc.add(stoh2);
-for(let i=0;i<2;i++){const t=pneu(.7,.42,false);t.position.y=.21+i*.43;stoh2.add(t);}
+// jedno velké kolo: pneumatika s hliníkovým diskem, pomalu se otáčí
+const wheel=new THREE.Group();
+const prof=[];const W=0.36,Ri=0.64,Ro=1.02;
+for(let i=0;i<=40;i++){const a=-Math.PI/2+i/40*Math.PI;const c=Math.cos(a),sn=Math.sin(a);prof.push(new THREE.Vector2(Ri+(Ro-Ri)*Math.pow(Math.abs(c),0.45),W*Math.sign(sn)*Math.pow(Math.abs(sn),0.45)));}
+const karkas=new THREE.Mesh(new THREE.LatheGeometry(prof,128),guma);karkas.rotation.x=Math.PI/2;karkas.castShadow=true;wheel.add(karkas);
+const blokG=new RoundedBoxGeometry(.15,.08,.3,3,.03);
+const bloky=new THREE.InstancedMesh(blokG,guma,120);
+const mm=new THREE.Object3D();let bi=0;
+for(let i=0;i<60;i++){const a=i/60*Math.PI*2;for(const z of [-.17,.17]){const aa=a+(z>0?.5:0)/60*Math.PI*2;mm.position.set(Math.cos(aa)*(Ro+.03),Math.sin(aa)*(Ro+.03),z);mm.rotation.set(0,0,aa-Math.PI/2);mm.updateMatrix();bloky.setMatrixAt(bi++,mm.matrix);}}
+bloky.castShadow=true;wheel.add(bloky);
+const rimP=[[0.2,-0.3],[0.64,-0.3],[0.67,-0.26],[0.64,-0.2],[0.6,-0.12],[0.6,0.12],[0.64,0.2],[0.67,0.26],[0.64,0.3],[0.58,0.3]].map(q=>new THREE.Vector2(q[0],q[1]));
+const barel=new THREE.Mesh(new THREE.LatheGeometry(rimP,96),alu);barel.rotation.x=Math.PI/2;wheel.add(barel);
+const celo=new THREE.Mesh(new THREE.LatheGeometry([[0.001,0.2],[0.12,0.2],[0.16,0.18],[0.2,0.1],[0.56,0.08],[0.6,0.14]].map(q=>new THREE.Vector2(q[0],q[1])),96),inkoust);celo.rotation.x=Math.PI/2;wheel.add(celo);
+const sp=new THREE.Shape();sp.moveTo(-0.05,0.14);sp.lineTo(0.05,0.14);sp.lineTo(0.1,0.56);sp.lineTo(-0.1,0.56);sp.closePath();
+const spG=new THREE.ExtrudeGeometry(sp,{depth:0.05,bevelEnabled:true,bevelThickness:0.025,bevelSize:0.025,bevelSegments:4,curveSegments:8});
+for(let k=0;k<5;k++){const q=new THREE.Mesh(spG,alu);q.rotation.z=k/5*Math.PI*2;q.position.z=0.17;q.castShadow=true;wheel.add(q);}
+const vicko=new THREE.Mesh(new THREE.LatheGeometry([[0.001,0.29],[0.08,0.285],[0.13,0.25],[0.15,0.2]].map(q=>new THREE.Vector2(q[0],q[1])),64),modra);vicko.rotation.x=-Math.PI/2;wheel.add(vicko);
+const kolo=new THREE.Group();kolo.add(wheel);kolo.scale.setScalar(1.15);kolo.position.set(0,1.31,0);sc.add(kolo);
+const spin=wheel;
+// modrý stojan pod kolem
+const stojan=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.62,.12,64),modra);stojan.position.y=.06;stojan.receiveShadow=true;sc.add(stojan);
 // světla
 const klic=new THREE.DirectionalLight(0xffffff,2.3);klic.position.set(4,8,6);klic.castShadow=true;
 klic.shadow.mapSize.set(mobil?1024:2048,mobil?1024:2048);klic.shadow.radius=7;klic.shadow.bias=-.0005;
@@ -291,10 +297,10 @@ function rozmer(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.se
 addEventListener('resize',rozmer);rozmer();
 function snimek(t){
  mx+=(tx-mx)*.04;my+=(ty-my)*.04;
- kolo.rotation.x=klid?.4:t*.0012;
- sc.rotation.y=-.5+mx*.35+(klid?0:Math.sin(t*.0002)*.08);
- cam.position.set(.4,2.6-my*.7,6.6);
- cam.lookAt(-.2,.85,-.3);
+ spin.rotation.z=klid?.4:-t*.0006;
+ sc.rotation.y=-.55+mx*.35+(klid?0:Math.sin(t*.0002)*.08);
+ cam.position.set(0,2.3-my*.7,7.4);
+ cam.lookAt(0,1.2,0);
  r.render(sc,cam);
 }
 if(klid){snimek(0);addEventListener('resize',()=>snimek(0));}

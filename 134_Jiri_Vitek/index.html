@@ -134,7 +134,7 @@ function start(){
  const metal=new THREE.MeshPhysicalMaterial({color:0xcfd3d6,metalness:1,roughness:.25});
  const rfr=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[1.05,0,0],[1.2,0,0],[1.2,-.4,.25],[.6,-1.0,.5],[.4,-1.3,.6]].map(p=>new THREE.Vector3(...p))),60,.045,12),metal);roller.add(rfr);
  const grip=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.9,8,20),new THREE.MeshStandardMaterial({color:0x6b4a2f,roughness:.55}));grip.position.set(.25,-1.8,.75);grip.rotation.set(.45,0,-.25);roller.add(grip);
- roller.traverse(o=>o.castShadow=true);roller.position.set(-.4,0,-.62);rig.add(roller);
+ roller.traverse(o=>o.castShadow=true);roller.position.set(-.4,0,-.8);rig.add(roller);
  // plechovka
  const can=new THREE.Group();
  const prof=[[0,0],[.9,0],[.95,.05],[.95,1.25],[.98,1.32],[.9,1.35]].map(p=>new THREE.Vector2(...p));
@@ -163,10 +163,10 @@ function start(){
  function frame(){const t=reduce?2.2:clk.getElapsedTime();
   const y=Math.sin(t*.7)*1.9+.7;roller.position.y=y;nap.rotation.x=-y*2.2;
   const cy=(1-(y+4.5)/9)*768;const cx=(roller.position.x+3)/6*512;
-  g.fillStyle='rgba(196,112,74,.9)';if(last!==null){g.fillRect(cx-110,Math.min(last,cy)-34,190,Math.abs(cy-last)+68);}last=cy;tex.needsUpdate=true;
+  g.strokeStyle='rgba(196,112,74,.92)';g.lineCap='round';g.lineWidth=186;if(last!==null){g.beginPath();g.moveTo(cx-15,last);g.lineTo(cx-15,cy);g.stroke();}last=cy;tex.needsUpdate=true;
   rig.rotation.y+=((mx*.3-.12)-rig.rotation.y)*.05;rig.rotation.x+=((my*.08)-rig.rotation.x)*.05;
   r.render(sc,cam);}
- g.fillStyle='rgba(196,112,74,.9)';g.fillRect((roller.position.x+3)/6*512-110,130,190,420);tex.needsUpdate=true;
+ g.strokeStyle='rgba(196,112,74,.92)';g.lineCap='round';g.lineWidth=186;g.beginPath();g.moveTo((roller.position.x+3)/6*512-15,160);g.lineTo((roller.position.x+3)/6*512-15,520);g.stroke();tex.needsUpdate=true;
  if(reduce){frame();}else r.setAnimationLoop(frame);
 }
 try{start();}catch(e){host.classList.remove('ok');}

@@ -281,8 +281,8 @@ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){rend
 if(!renderer||!renderer.getContext()){stage.classList.add('nogl');}
 else{
   const mobile=innerWidth<900;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.localClippingEnabled=true;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   host.appendChild(renderer.domElement);
   const scene=new THREE.Scene();
@@ -296,6 +296,9 @@ else{
   floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
   const rig=new THREE.Group();scene.add(rig);
 
+  // výřez: odříznutá přední čtvrtina, aby bylo vidět do komína
+  const cut=[new THREE.Plane(new THREE.Vector3(-1,0,0),0),new THREE.Plane(new THREE.Vector3(0,0,-1),0)];
+  const cutify=m=>{m.clippingPlanes=cut;m.clipIntersection=true;m.side=THREE.DoubleSide;return m;};
   // plášť: zaoblená tvárnice s kruhovým otvorem, po segmentech
   const S=.56,R=.13;
   const sh=new THREE.Shape();
@@ -305,7 +308,7 @@ else{
   const segH=.4;
   const shellGeo=new THREE.ExtrudeGeometry(sh,{depth:segH-.06,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:4,curveSegments:40});
   shellGeo.rotateX(-Math.PI/2);
-  const concrete=new THREE.MeshPhysicalMaterial({color:0xb4bbc6,roughness:.82,metalness:0});
+  const concrete=cutify(new THREE.MeshPhysicalMaterial({color:0x8f9aab,roughness:.82,metalness:0}));
   const shell=new THREE.Group();
   for(let i=0;i<4;i++){const m=new THREE.Mesh(shellGeo,concrete);m.position.y=.03+i*segH;m.castShadow=m.receiveShadow=true;shell.add(m);}
   rig.add(shell);
@@ -314,12 +317,12 @@ else{
   const tube=(rIn,rOut,h,rim)=>{const p=[];p.push(new THREE.Vector2(rIn,0));p.push(new THREE.Vector2(rOut-.01,0));p.push(new THREE.Vector2(rOut,.01));
     if(rim){p.push(new THREE.Vector2(rOut,h-.12));p.push(new THREE.Vector2(rOut+.035,h-.09));p.push(new THREE.Vector2(rOut+.035,h-.005));}else p.push(new THREE.Vector2(rOut,h-.01));
     p.push(new THREE.Vector2((rim?rOut+.025:rOut-.01),h));p.push(new THREE.Vector2(rIn,h));return new THREE.LatheGeometry(p,72);};
-  const insul=new THREE.Mesh(tube(.3,.385,1.6,false),new THREE.MeshPhysicalMaterial({color:0xa9c2e6,roughness:.95,sheen:1,sheenColor:new THREE.Color(0xdfeaff),sheenRoughness:.8}));
+  const insul=new THREE.Mesh(tube(.3,.385,1.6,false),cutify(new THREE.MeshPhysicalMaterial({color:0x6f9fe0,roughness:.95,sheen:1,sheenColor:new THREE.Color(0xdfeaff),sheenRoughness:.8})));
   insul.castShadow=insul.receiveShadow=true;rig.add(insul);
 
   // keramická vložka ze segmentů s hrdly
   const liner=new THREE.Group();
-  const cer=new THREE.MeshPhysicalMaterial({color:0xf4f1ea,roughness:.35,clearcoat:.6,clearcoatRoughness:.3});
+  const cer=cutify(new THREE.MeshPhysicalMaterial({color:0xf4f1ea,roughness:.35,clearcoat:.6,clearcoatRoughness:.3}));
   const lg=tube(.2,.26,.5,true);
   for(let i=0;i<4;i++){const m=new THREE.Mesh(lg,cer);m.position.y=i*.49;m.castShadow=m.receiveShadow=true;liner.add(m);}
   const inner=new THREE.Mesh(new THREE.CylinderGeometry(.199,.199,1.96,48,1,true),new THREE.MeshStandardMaterial({color:0x2a3346,roughness:.9,side:THREE.BackSide}));
@@ -352,11 +355,11 @@ else{
   function frame(){
     const t=clock.getElapsedTime();
     mx+=(tx-mx)*.04;my+=(ty-my)*.04;
-    layout(.55+.45*Math.sin(t*.45));
-    rig.rotation.y=-.5+t*.12+mx*.5;rig.rotation.x=my*.08;
+    layout(.25+.2*Math.sin(t*.45));
+    rig.rotation.y=-.5+Math.sin(t*.3)*.3+mx*.4;rig.rotation.x=my*.08;
     renderer.render(scene,cam);requestAnimationFrame(frame);
   }
-  if(still){layout(.8);renderer.render(scene,cam);}else frame();
+  if(still){layout(.3);renderer.render(scene,cam);}else frame();
 }
 </script>
 </body>

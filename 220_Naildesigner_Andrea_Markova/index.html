@@ -197,7 +197,7 @@ let renderer=null;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
 if(renderer){
  const mobile=matchMedia('(max-width: 760px)').matches;
- renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;renderer.outputColorSpace=THREE.SRGBColorSpace;
  host.appendChild(renderer.domElement);
@@ -231,7 +231,7 @@ if(renderer){
  const pearlM=new THREE.MeshPhysicalMaterial({color:0xfffaf3,roughness:.15,sheen:1,sheenColor:new THREE.Color(0xf6d1df),clearcoat:1});
  const pearls=[];for(let i=0;i<7;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.07+Math.random()*.05,32,16),pearlM);p.position.set(-1.6+Math.random()*3.2,-.5-Math.random()*.5,.3+Math.random()*.5);p.castShadow=true;scene.add(p);pearls.push(p);}
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-  camera.position.set(0,.5,w/h<.8?10.5:8.8);camera.lookAt(0,.7,0);camera.updateProjectionMatrix();}
+  camera.position.set(0,.5,8.8*Math.max(1,1.1/(w/h)));camera.lookAt(0,.7,0);camera.updateProjectionMatrix();}
  new ResizeObserver(size).observe(host);size();
  fan.position.y=-.35;
  let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});

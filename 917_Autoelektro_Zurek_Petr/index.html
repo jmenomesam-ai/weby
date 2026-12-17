@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoelektro – Žůrek Petr – autoalarmy, GPS, tažná zařízení, Přerov</title>
+<meta name="description" content="Autoelektro – Žůrek Petr, Přerov: GSM autoalarmy, GPS monitoring vozidel, tažná zařízení, parkovací senzory, LED světla a opravy elektroinstalací vozidel. Ukázka nového webu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0e0f2b;--bg2:#171847;--glow:#79e3ff;--vio:#b18cff;--txt:#e9e9ff;--mut:#a3a5d6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Lexend',system-ui,sans-serif;font-weight:300;background:radial-gradient(1200px 700px at 50% -10%,#2b2b78 0%,var(--bg) 60%);color:var(--txt);line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.bar{background:#07081c;color:#b9bcf0;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.08)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px clamp(18px,4vw,56px);max-width:1280px;margin:0 auto}
+.logo{text-decoration:none;font-weight:500;font-size:17px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 16px 4px rgba(121,227,255,.6)}
+.tel-top{text-decoration:none;font-weight:500;border:1px solid rgba(121,227,255,.6);border-radius:99px;padding:0 22px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 0 18px rgba(121,227,255,.18) inset}
+.tel-top:hover{background:rgba(121,227,255,.14)}
+.hero{text-align:center;padding:clamp(16px,3vw,40px) clamp(18px,4vw,56px) 0;max-width:1000px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--glow)}
+h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(40px,6.4vw,88px);line-height:1.02;letter-spacing:-.025em;margin:16px 0 18px}
+h1 i{font-style:italic;background:linear-gradient(90deg,var(--glow),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:40em;margin:0 auto;color:var(--mut);font-size:18px}
+.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:99px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--glow);color:var(--bg);background:var(--glow);box-shadow:0 0 28px rgba(121,227,255,.45);cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--txt);box-shadow:none;border-color:rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-2px)}
+.arch{position:relative;width:min(900px,94vw);height:min(560px,62vw);min-height:290px;margin:clamp(28px,5vw,56px) auto 0;border-radius:999px 999px 0 0;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#3a3a9e 0%,#1b1c55 45%,#0e0f2b 100%);border:1px solid rgba(177,140,255,.4);border-bottom:0;box-shadow:0 0 90px rgba(121,227,255,.12),inset 0 0 60px rgba(177,140,255,.12)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl #fb{display:flex}
+.rate{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;font-size:13px;color:#d7d9ff;background:rgba(14,15,43,.7);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:6px 16px;white-space:nowrap;backdrop-filter:blur(6px)}
+section{padding:clamp(56px,8vw,110px) clamp(18px,4vw,56px)}
+.w{max-width:1100px;margin:0 auto}
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(30px,4.2vw,56px);line-height:1.08;letter-spacing:-.02em}
+h2 i{color:var(--vio)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:17px;backdrop-filter:blur(4px)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 2px rgba(121,227,255,.7)}
+.chip:nth-child(3n)::before{background:var(--vio);box-shadow:0 0 10px 2px rgba(177,140,255,.7)}
+.note{margin-top:30px;color:var(--mut);max-width:44em}
+.contact{background:linear-gradient(180deg,transparent,rgba(121,227,255,.05))}
+.cgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
+.phone{font-family:'Fraunces',serif;font-size:clamp(34px,6vw,76px);text-decoration:none;display:block;margin:16px 0;line-height:1;white-space:nowrap;background:linear-gradient(90deg,#fff,var(--glow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.info{display:grid;gap:6px;font-size:17px;color:#d4d6ff}
+.info a{text-decoration-color:var(--vio);text-underline-offset:5px}
+form{display:grid;gap:12px;padding:clamp(20px,3vw,32px);border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+input,textarea{width:100%;font:inherit;font-weight:300;font-size:16px;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(7,8,28,.6);color:#fff;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--glow);box-shadow:0 0 0 3px rgba(121,227,255,.25)}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:26px 18px 100px;border-top:1px solid rgba(255,255,255,.08)}
+.fab{display:none}
+@media (max-width:860px){
+ .cgrid{grid-template-columns:1fr}
+ .tel-top{display:none}
+ .rate{font-size:11px;bottom:10px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--glow);color:var(--bg);min-height:52px;padding:0 26px;border-radius:99px;align-items:center;font-weight:500;text-decoration:none;box-shadow:0 0 28px rgba(121,227,255,.55)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Autoelektro – Žůrek Petr – návrh k nezávaznému posouzení</div>
+<nav>
+  <a class="logo" href="#"><span class="dot"></span>Autoelektro – Žůrek Petr</a>
+  <a class="tel-top" href="tel:+420602551639">+420 602 551 639</a>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Přerov · autoelektro</div>
+  <h1>Vaše auto je <i>pod dohledem.</i></h1>
+  <p class="lead">Prodej, montáž a servis autoalarmů, GPS monitoringu a dalších doplňků. K tomu opravy elektroinstalací a elektroniky vozidel.</p>
+  <div class="cta"><a class="btn" href="tel:+420602551639">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+</header>
+
+<div class="arch">
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: automobil v noci, kolem něj se šíří signál GPS a obíhá družice">
+    <div id="fb"><svg viewBox="0 0 400 220" width="min(70%,420px)" aria-hidden="true"><path d="M40 160 Q50 110 120 100 L170 60 Q200 50 250 60 L300 100 Q360 110 365 160Z" fill="#8a7dff"/><circle cx="110" cy="165" r="26" fill="#111"/><circle cx="296" cy="165" r="26" fill="#111"/><circle cx="200" cy="20" r="10" fill="#79e3ff"/></svg></div>
+  </div>
+  <div class="rate">100 % spokojenosti · 7 hodnocení na Firmy.cz</div>
+</div>
+
+<main>
+<section>
+  <div class="w">
+    <h2>Co všechno <i>zajistíme.</i></h2>
+    <div class="chips">
+      <span class="chip">GSM autoalarmy</span>
+      <span class="chip">Zamykání řazení</span>
+      <span class="chip">GPS monitoring vozidel</span>
+      <span class="chip">Elektronická kniha jízd</span>
+      <span class="chip">Tažná zařízení</span>
+      <span class="chip">Parkovací senzory</span>
+      <span class="chip">LED světla</span>
+      <span class="chip">Dálková ovládání</span>
+      <span class="chip">Opravy elektroinstalací a elektroniky vozidel</span>
+    </div>
+    <p class="note">A mnoho dalších doplňků. Prodej, montáž i servis: stačí zavolat a říct, co potřebujete.</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="w cgrid">
+    <div>
+      <div class="kicker">Kontakt</div>
+      <a class="phone" href="tel:+420602551639">+420 602 551 639</a>
+      <div class="info">
+        <a href="mailto:petrzurek@email.cz">petrzurek@email.cz</a>
+        <span>U Hřbitova 2906, 750 02 Přerov I-Město</span>
+        <a href="https://mapy.cz/zakladni?q=U Hřbitova 2906, 750 02 Přerov I-Město" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="jm">Jméno</label><input id="jm" autocomplete="name"></div>
+      <div><label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel"></div>
+      <div><label for="zp">Co potřebujete?</label><textarea id="zp"></textarea></div>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Autoelektro – Žůrek Petr · U Hřbitova 2906, 750 02 Přerov I-Město · Ukázkový návrh webu.</footer>
+<a class="fab" href="tel:+420602551639" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value.trim()};
+ var body='Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp');
+ location.href='mailto:petrzurek@email.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=.55;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,80);cam.position.set(0,2.2,12.5);cam.lookAt(0,.5,0);
+ const key=new THREE.DirectionalLight(0xbfc6ff,1.6);key.position.set(-4,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ key.shadow.camera.left=-6;key.shadow.camera.right=6;key.shadow.camera.top=6;key.shadow.camera.bottom=-6;key.shadow.radius=6;scene.add(key);
+ const rimL=new THREE.PointLight(0x79e3ff,22,14);rimL.position.set(3.5,2,-2);scene.add(rimL);
+ const rimV=new THREE.PointLight(0xb18cff,18,14);rimV.position.set(-3.5,1.2,2.5);scene.add(rimV);
+ const root=new THREE.Group();scene.add(root);
+ // auto – boční profil
+ const sh=new THREE.Shape();
+ sh.moveTo(-2.2,.12);sh.lineTo(-2.28,.5);sh.quadraticCurveTo(-2.3,.74,-2.0,.78);sh.lineTo(-1.45,.84);
+ sh.quadraticCurveTo(-1.0,1.0,-.75,1.28);sh.quadraticCurveTo(-.6,1.42,-.15,1.42);sh.lineTo(.35,1.42);
+ sh.quadraticCurveTo(.75,1.38,1.05,1.0);sh.lineTo(1.2,.88);sh.lineTo(2.0,.8);sh.quadraticCurveTo(2.34,.76,2.36,.48);
+ sh.lineTo(2.34,.16);sh.quadraticCurveTo(2.3,.1,2.2,.1);sh.lineTo(1.75,.1);sh.absarc(1.45,.1,.3,0,Math.PI,false);sh.lineTo(-1.15,.1);sh.absarc(-1.45,.1,.3,0,Math.PI,false);sh.lineTo(-2.1,.1);sh.closePath();
+ const D=1.4,B=.16;
+ const bg=new THREE.ExtrudeGeometry(sh,{depth:D,bevelEnabled:true,bevelSize:B,bevelThickness:B,bevelSegments:8,curveSegments:32});bg.translate(0,0,-D/2);
+ const paint=new THREE.MeshPhysicalMaterial({color:0x7e6cf0,metalness:.7,roughness:.28,clearcoat:1,clearcoatRoughness:.05});
+ const car=new THREE.Group();const body=new THREE.Mesh(bg,paint);body.castShadow=true;car.add(body);
+ // okna
+ const ws=new THREE.Shape();ws.moveTo(-1.38,.92);ws.quadraticCurveTo(-1.0,1.02,-.7,1.28);ws.quadraticCurveTo(-.58,1.36,-.15,1.36);ws.lineTo(.33,1.36);ws.quadraticCurveTo(.7,1.32,.98,.98);ws.lineTo(-1.38,.92);
+ const wg=new THREE.ExtrudeGeometry(ws,{depth:D+2*B+.02,bevelEnabled:false});wg.translate(0,0,-(D+2*B+.02)/2);
+ const glass=new THREE.Mesh(wg,new THREE.MeshPhysicalMaterial({color:0x0b0d26,metalness:.3,roughness:.08,clearcoat:1}));car.add(glass);
+ // kola
+ const tireM=new THREE.MeshStandardMaterial({color:0x0b0b12,roughness:.85});
+ const rimM=new THREE.MeshPhysicalMaterial({color:0xdfe6ff,metalness:1,roughness:.2});
+ const wheels=[];
+ [[1.45,.1],[-1.45,.1]].forEach(w=>[-1,1].forEach(side=>{
+  const g=new THREE.Group();const tire=new THREE.Mesh(new THREE.TorusGeometry(.26,.1,24,48),tireM);g.add(tire);tire.castShadow=true;
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.1,36),rimM);rim.rotation.x=Math.PI/2;g.add(rim);
+  for(let i=0;i<5;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.04,.34,.04),rimM);sp.rotation.z=i/5*Math.PI*2+.3;sp.position.z=.05*side;g.add(sp);}
+  g.position.set(w[0],w[1]+.04,side*(D/2+B-.06));wheels.push(g);car.add(g);}));
+ // světla
+ const hl=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xd8f4ff,emissiveIntensity:2.2});
+ [-.45,.45].forEach(z=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.12,24,16),hl);h.scale.set(.6,.8,1.5);h.position.set(2.32,.58,z);car.add(h);});
+ const tl=new THREE.MeshStandardMaterial({color:0xff3a5c,emissive:0xff2a4a,emissiveIntensity:1.6});
+ [-.5,.5].forEach(z=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.1,24,16),tl);h.scale.set(.5,.7,1.8);h.position.set(-2.3,.55,z);car.add(h);});
+ car.position.y=.0;car.rotation.y=-.55;root.add(car);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x14153f,metalness:.3,roughness:.6}));floor.rotation.x=-Math.PI/2;floor.position.y=-.3;floor.receiveShadow=true;root.add(floor);
+ // vlny GPS
+ const ripples=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.RingGeometry(.98,1,96),new THREE.MeshBasicMaterial({color:0x79e3ff,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=-.28;root.add(m);ripples.push(m);}
+ // špendlík
+ const pin=new THREE.Group();
+ const pinM=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x79e3ff,emissiveIntensity:1.4,roughness:.3});
+ const pb=new THREE.Mesh(new THREE.SphereGeometry(.24,32,24),pinM);pb.position.y=.3;pin.add(pb);
+ const pc=new THREE.Mesh(new THREE.ConeGeometry(.2,.5,32),pinM);pc.rotation.x=Math.PI;pc.position.y=-.02;pin.add(pc);
+ pin.position.set(.2,2.4,0);root.add(pin);
+ // orbita + družice
+ const orbit=new THREE.Group();
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.6,.012,8,160),new THREE.MeshBasicMaterial({color:0xb18cff,transparent:true,opacity:.7}));ring.rotation.x=Math.PI/2;orbit.add(ring);
+ const sat=new THREE.Group();const sb=new THREE.Mesh(new THREE.BoxGeometry(.22,.22,.22),new THREE.MeshStandardMaterial({color:0xd9defb,metalness:1,roughness:.25}));sat.add(sb);
+ [-1,1].forEach(s=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.4,.02,.2),new THREE.MeshStandardMaterial({color:0x3a4cff,metalness:.8,roughness:.3,emissive:0x1e2aa8,emissiveIntensity:.6}));p.position.x=s*.33;sat.add(p);});
+ orbit.add(sat);orbit.rotation.set(.35,0,.25);orbit.position.y=1.1;root.add(orbit);
+ // hvězdy
+ const sp=new Float32Array(300*3);for(let i=0;i<300;i++){sp[i*3]=(Math.random()-.5)*26;sp[i*3+1]=Math.random()*10-1;sp[i*3+2]=-4-Math.random()*8;}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+ scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.05,transparent:true,opacity:.8})));
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=12.5*Math.max(1,1.6/cam.aspect);cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function frame(t){const s=t/1000;
+  ripples.forEach((r,i)=>{const u=(s*.3+i/3)%1;r.scale.setScalar(.6+u*5.6);r.material.opacity=.6*(1-u);});
+  pin.position.y=2.4+Math.sin(s*1.6)*.12;pin.rotation.y=s*.8;
+  const a=s*.6;sat.position.set(Math.cos(a)*3.6,0,Math.sin(a)*3.6);sat.rotation.y=-a;
+  car.rotation.y=-.55+Math.sin(s*.3)*.18+mx*.5;car.position.y=Math.sin(s*1.2)*.01;
+  wheels.forEach(w=>{});
+  root.rotation.x=my*.08;
+  renderer.render(scene,cam);}
+ if(reduce)frame(1200);else renderer.setAnimationLoop(frame);
+ document.getElementById('fb').remove();
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

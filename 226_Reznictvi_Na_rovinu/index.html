@@ -150,7 +150,7 @@ const host=document.getElementById('scene');const reduce=matchMedia('(prefers-re
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){}
 if(R){
 R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.85;R.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(R.domElement);host.classList.add('gl');
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.9;R.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(R.domElement);host.classList.add('gl');
 const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(R),0.04).texture;S.environmentIntensity=0.45;
 const cam=new THREE.PerspectiveCamera(30,1,0.1,100);
 const spot=new THREE.SpotLight(0xffd9a6,80,30,Math.PI/6,0.6,1.6);spot.position.set(2,9,4);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.radius=6;spot.shadow.bias=-0.0004;S.add(spot);
@@ -168,13 +168,13 @@ const sh=new THREE.Shape();const pts=[[-1.6,0.2],[-1.4,0.95],[-0.6,1.3],[0.5,1.2
 sh.moveTo(...pts[0]);const cps=new THREE.SplineCurve(pts.concat([pts[0]]).map(p=>new THREE.Vector2(...p)));sh.setFromPoints(cps.getPoints(80));
 // textura mramorování
 const mc=document.createElement('canvas');mc.width=mc.height=512;const mg=mc.getContext('2d');
-const gr=mg.createRadialGradient(256,256,30,256,256,300);gr.addColorStop(0,'#5a0e0b');gr.addColorStop(.75,'#4a0b09');gr.addColorStop(1,'#380807');mg.fillStyle=gr;mg.fillRect(0,0,512,512);
+const gr=mg.createRadialGradient(256,256,30,256,256,300);gr.addColorStop(0,'#6c1612');gr.addColorStop(.75,'#5a100e');gr.addColorStop(1,'#450c0b');mg.fillStyle=gr;mg.fillRect(0,0,512,512);
 mg.lineCap='round';mg.filter='blur(1.6px)';for(let i=0;i<38;i++){mg.strokeStyle=`rgba(240,214,198,${0.18+Math.random()*0.3})`;mg.lineWidth=1+Math.random()*2.5;mg.beginPath();let x=Math.random()*512,y=Math.random()*512;mg.moveTo(x,y);for(let k=0;k<3;k++){const cx=x+(Math.random()-.5)*90,cy=y+(Math.random()-.5)*90;x+=(Math.random()-.5)*110;y+=(Math.random()-.5)*110;mg.quadraticCurveTo(cx,cy,x,y);}mg.stroke();}
 for(let i=0;i<60;i++){mg.fillStyle=`rgba(236,206,190,${0.15+Math.random()*0.25})`;mg.beginPath();mg.ellipse(Math.random()*512,Math.random()*512,2+Math.random()*6,1+Math.random()*3,Math.random()*3,0,7);mg.fill();}
 mg.filter='none';
 const mTex=new THREE.CanvasTexture(mc);mTex.colorSpace=THREE.SRGBColorSpace;mTex.repeat.set(1/3.6,1/2.7);mTex.offset.set(0.45,0.43);
 const meatTop=new THREE.MeshPhysicalMaterial({map:mTex,roughness:0.55,clearcoat:0.25,clearcoatRoughness:0.5});
-const meatSide=new THREE.MeshPhysicalMaterial({color:0x4a1714,roughness:0.65,sheen:0.3,sheenColor:new THREE.Color(0xffd2c0)});
+const meatSide=new THREE.MeshPhysicalMaterial({color:0x58201a,roughness:0.65,sheen:0.3,sheenColor:new THREE.Color(0xffd2c0)});
 const steakGeo=new THREE.ExtrudeGeometry(sh,{depth:0.3,bevelEnabled:true,bevelSize:0.12,bevelThickness:0.12,bevelSegments:6,curveSegments:48});
 const steak=new THREE.Mesh(steakGeo,[meatTop,meatSide]);steak.rotation.x=-Math.PI/2;steak.position.set(-0.6,0.06,0.2);steak.rotation.z=0.25;steak.castShadow=true;steak.receiveShadow=true;all.add(steak);
 const steak2=steak.clone();steak2.scale.set(0.78,0.78,0.9);steak2.position.set(1.55,0.06,-0.75);steak2.rotation.z=-0.9;all.add(steak2);
@@ -196,13 +196,13 @@ all.add(new THREE.Mesh(new THREE.TubeGeometry(stemC,20,0.02,6),new THREE.MeshSta
 for(let i=0;i<28;i++){const p=stemC.getPoint(i/28);const l=new THREE.Mesh(new THREE.CapsuleGeometry(0.025,0.22,4,8),leaf);l.position.copy(p);l.rotation.set(Math.PI/2,0,(i%2?1:-1)*0.9+i*0.05);l.castShadow=true;all.add(l);}
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 const desk=()=>innerWidth>900;
-function resize(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();all.position.x=desk()?3.9:0;}
+function resize(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();all.position.x=desk()?3.4:0;}
 addEventListener('resize',resize);resize();
 const clk=new THREE.Clock();
 function frame(){const t=reduce?0:clk.getElapsedTime();
  all.rotation.y=Math.sin(t*0.18)*0.22+mx*0.3-0.15;
- const d=desk()?17:Math.max(12,4.6/(Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect));
- cam.position.set(0,7.5-my*1.5,d);cam.lookAt(desk()?1.6:0,-0.2,0);
+ const d=desk()?19:Math.max(12,4.6/(Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect));
+ cam.position.set(0,7-my*1.5,d);cam.lookAt(0,-0.4,0);
  R.render(S,cam);}
 if(reduce)frame();else R.setAnimationLoop(frame);
 }

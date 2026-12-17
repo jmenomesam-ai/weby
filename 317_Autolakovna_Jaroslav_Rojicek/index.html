@@ -70,7 +70,7 @@ nav a:hover{border-color:var(--red)}
 .photo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
 .photo figure{grid-column:1/9;border-radius:6px;overflow:hidden;background:var(--g2)}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.photo .side{grid-column:9/13;padding-bottom:6px}
+.photo .side{grid-column:4/13;padding-bottom:6px}
 .photo .side p{color:#4a4d52;margin-top:16px}
 .rating{display:flex;align-items:baseline;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
 .rating b{white-space:nowrap;font-family:"Schibsted Grotesk";font-size:44px;font-weight:600;color:var(--red);line-height:1}
@@ -96,7 +96,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   header .wrap{grid-template-columns:1fr auto}
   .lab,.body{grid-column:1/-1}
   .facts{grid-template-columns:1fr 1fr}
-  .photo figure,.photo .side{grid-column:1/-1}
+  .photo .side{grid-column:1/-1}
   .callbox,.addr{grid-column:1/-1}
 }
 @media (max-width:680px){
@@ -189,10 +189,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="grid12" style="margin-bottom:40px"><div class="lab"><span>02</span> Provozovna</div><div class="body"><h2>Tady nás <em>najdete</em>.</h2></div></div>
     <div class="photo">
-      <figure><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54C4syrUSxrVx/c42a.jpeg?fl=res,1200,,3" alt="Budova autolakovny ve Skašticích s nápisem Autolakovna" loading="lazy" width="1200" height="800"></figure>
       <div class="side">
         <h3 class="sg" style="font-size:26px;font-weight:600">Skaštice 163</h3>
-        <p>Bílá budova s červeným nápisem Autolakovna. Než přijedete, zavolejte a domluvte si termín.</p>
+        <p>Než přijedete, zavolejte a domluvte si termín.</p>
         <div class="rating"><b>94,8 %</b><span>spokojenosti · 2 hodnocení na Firmy.cz</span></div>
       </div>
     </div>
@@ -290,7 +289,7 @@ const mist=new THREE.Points(mg,new THREE.PointsMaterial({color:0xd3301c,size:0.0
 let mx=0,my=0,tx=0,ty=0;
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
 let mobile=false;
-function size(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;mobile=cam.aspect<1.1;cam.fov=mobile?40:30;cam.updateProjectionMatrix();}
+function size(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;mobile=cam.aspect<1.6;cam.fov=mobile?40:30;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 const clock=new THREE.Clock();
 const col=new THREE.Color();const doorCols=[0xd3301c,0x1f3a63,0xd3301c,0x3b3f46,0xd3301c,0xe8c9a0];
@@ -306,8 +305,8 @@ function frame(t){
   col.setHex(doorCols[a]).lerp(new THREE.Color(doorCols[b]),f);paint.color.copy(col);
   for(let i=0;i<N;i++){const s=seed[i],q=(s[0]+t*0.08)%1;pos[i*3]=0.9+(s[1]-.5)*4.6;pos[i*3+1]=0.6+q*2.6;pos[i*3+2]=(s[2]-.5)*2.4+Math.sin(t*0.6+s[1]*9)*0.08;}
   mg.attributes.position.needsUpdate=true;mist.material.color.copy(col);
-  const cx=mobile?0.2:-1.6, cz=mobile?13.5:9.2;
-  cam.position.set(cx+mx*1.0,3.0-my*0.6,cz);cam.lookAt(mobile?-0.2:-0.9,mobile?1.25:1.1,0);
+  const cx=mobile?0.4:-1.6, cz=mobile?9.5:9.2;
+  cam.position.set(cx+mx*1.0,3.0-my*0.6,cz);cam.lookAt(mobile?0.5:-0.9,mobile?1.2:1.1,0);
   renderer.render(scene,cam);
 }
 if(reduce){frame(0);addEventListener('resize',()=>frame(0));}

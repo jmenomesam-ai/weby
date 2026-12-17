@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektroservis Jaroslav Klvaňa – auto-moto elektrika, Býškovice</title>
+<meta name="description" content="Elektroservis Jaroslav Klvaňa, Býškovice: opravy a montáž auto-moto elektriky. Ukázka nového webu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--navy:#0b2358;--blue:#2f6df6;--sky:#dbe8fb;--sky2:#eef4fd;--line:#9db9e6;--ink:#0d1b3a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',system-ui,sans-serif;background:var(--sky2);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bar{background:var(--navy);color:#cfe0ff;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35}
+.hero{position:relative;min-height:min(820px,calc(100vh - 34px));background:linear-gradient(180deg,#f4f8ff 0%,#cfe0fa 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl #fb{display:flex}
+nav{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,56px);gap:12px}
+.logo{font-weight:800;text-decoration:none;font-size:17px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.bolt{width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center}
+.tel-top{font-weight:700;text-decoration:none;background:#fff;border:1.5px solid var(--navy);border-radius:99px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.tel-top:hover{background:var(--navy);color:#fff}
+.panel{position:absolute;left:clamp(18px,4vw,56px);top:50%;transform:translateY(-46%);z-index:4;width:min(500px,calc(100% - 36px));background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:clamp(24px,3.4vw,42px);box-shadow:0 30px 80px rgba(11,35,88,.2)}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+h1{font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:12px 0 16px;color:var(--navy)}
+h1 span{color:var(--blue)}
+.lead{font-family:'Literata',serif;font-size:19px;line-height:1.55;max-width:30em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;font-weight:700;text-decoration:none;font-size:15px;background:var(--blue);color:#fff;border:2px solid var(--blue);cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn:hover{filter:brightness(1.1)}
+.hint{position:absolute;right:clamp(18px,4vw,56px);bottom:22px;z-index:4;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:10px}
+.hint i{width:34px;height:2px;background:var(--navy);display:block}
+.rail-sec{padding:clamp(56px,8vw,100px) 0 clamp(40px,6vw,70px)}
+.rail-h{padding:0 clamp(18px,4vw,56px);max-width:1200px;margin:0 auto 30px}
+.rail-h h2{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;line-height:1.06;color:var(--navy)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px clamp(18px,4vw,56px) 28px;scrollbar-width:thin}
+.card{flex:0 0 min(380px,82vw);scroll-snap-align:start;background:#fff;border-radius:24px;padding:30px;position:relative;border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column}
+.card .no{font-weight:800;font-size:14px;color:var(--blue);letter-spacing:.1em}
+.card h3{font-size:26px;letter-spacing:-.02em;margin:14px 0 10px;color:var(--navy);line-height:1.15}
+.card p{font-family:'Literata',serif;font-size:17px}
+.card svg{margin-top:auto;align-self:flex-end}
+.card.dark{background:var(--navy);color:#dbe8ff;border-color:var(--navy)}
+.card.dark h3{color:#fff}.card.dark .no{color:#8db4ff}
+.contact{background:var(--navy);color:#e3edff;padding:clamp(52px,8vw,104px) clamp(18px,4vw,56px)}
+.cwrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px)}
+.contact h2{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;color:#fff;line-height:1.06}
+.phone{font-size:clamp(30px,5.6vw,68px);font-weight:800;letter-spacing:-.04em;color:#fff;text-decoration:none;display:block;margin:18px 0 18px;line-height:1;white-space:nowrap}
+.phone:hover{color:#8db4ff}
+.info{display:grid;gap:6px;font-family:'Literata',serif;font-size:18px}
+.info a{text-decoration-color:var(--blue);text-underline-offset:4px}
+form{display:grid;gap:12px}
+label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9ebcf3}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:1.5px solid #3c5a99;background:#0f2d6a;color:#fff;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:#8db4ff;outline:none}
+.contact .btn{background:#fff;color:var(--navy);border-color:#fff}
+footer{background:#07173c;color:#8da6d6;font-size:14px;text-align:center;padding:26px 18px 96px}
+.fab{display:none}
+@media (max-width:860px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:340px;order:1}
+ nav{position:relative;order:0;padding:12px 18px}
+ .panel{position:relative;order:2;left:auto;top:auto;transform:none;width:auto;margin:-40px 12px 22px;}
+ .hint{display:none}
+ .tel-top{display:none}
+ .cwrap{grid-template-columns:1fr}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--blue);color:#fff;min-height:52px;padding:0 26px;border-radius:99px;align-items:center;font-weight:700;text-decoration:none;box-shadow:0 10px 28px rgba(11,35,88,.4)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Elektroservis Jaroslav Klvaňa – návrh k nezávaznému posouzení</div>
+<header class="hero">
+  <nav>
+    <a class="logo" href="#"><span class="bolt"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#8db4ff"/></svg></span>Elektroservis J. Klvaňa</a>
+    <a class="tel-top" href="tel:+420602965003">+420 602 965 003</a>
+  </nav>
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: autobaterie s kabely, pojistková skříňka a světelné impulzy putující vodiči">
+    <div id="fb"><svg viewBox="0 0 400 260" width="min(70%,420px)" aria-hidden="true"><rect x="40" y="90" width="150" height="90" rx="16" fill="#0b2358"/><circle cx="80" cy="84" r="9" fill="#d93a3a"/><circle cx="150" cy="84" r="9" fill="#111"/><path d="M190 140 C240 140 250 80 310 80" stroke="#2f6df6" stroke-width="8" fill="none"/><path d="M190 150 C240 150 260 190 330 190" stroke="#2f6df6" stroke-width="8" fill="none"/><circle cx="318" cy="80" r="14" fill="#ffd24a"/><circle cx="338" cy="190" r="14" fill="#ffd24a"/></svg></div>
+  </div>
+  <div class="panel">
+    <div class="kicker">Býškovice · auto-moto elektrika</div>
+    <h1>Elektrika vozidel <span>pod kontrolou.</span></h1>
+    <p class="lead">Provádíme opravy a montáž auto-moto elektriky.</p>
+    <div class="cta"><a class="btn" href="tel:+420602965003">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="hint"><i></i>pohybujte myší, scéna se natáčí</div>
+</header>
+
+<main>
+<section class="rail-sec">
+  <div class="rail-h"><div class="kicker">Co děláme</div><h2>Od akumulátoru až ke každému světlu.</h2></div>
+  <div class="rail" tabindex="0" aria-label="Služby, posouvejte do strany">
+    <article class="card"><div class="no">01</div><h3>Opravy auto-moto elektriky</h3><p>Když něco přestane svítit, startovat nebo reagovat, jde o elektriku. Poruchu najdeme a opravíme.</p>
+      <svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><path d="M2 20h24l8-14 12 28 8-14h34" stroke="#2f6df6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+    <article class="card dark"><div class="no">02</div><h3>Montáž</h3><p>Zabýváme se také montáží auto-moto elektriky: nová zařízení na vaše vozidlo.</p>
+      <svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><circle cx="20" cy="20" r="8" stroke="#8db4ff" stroke-width="3" fill="none"/><path d="M28 20h40" stroke="#8db4ff" stroke-width="3"/><circle cx="76" cy="20" r="8" fill="#8db4ff"/></svg></article>
+    <article class="card"><div class="no">03</div><h3>Auta i motocykly</h3><p>Elektroinstalace aut a motorek mají svoje zvláštnosti. Obojí patří do našeho oboru.</p>
+      <svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><circle cx="16" cy="28" r="9" stroke="#2f6df6" stroke-width="3" fill="none"/><circle cx="72" cy="28" r="9" stroke="#2f6df6" stroke-width="3" fill="none"/><path d="M16 28 30 10h20l22 18" stroke="#2f6df6" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></article>
+    <article class="card dark"><div class="no">04</div><h3>Zavolejte první</h3><p>Popište závadu po telefonu. Ušetříte si zbytečné jízdy a dozvíte se, jak postupovat.</p>
+      <svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><path d="M20 6h14l4 10-6 4a24 24 0 0 0 12 12l4-6 10 4v14C34 44 2 24 20 6Z" transform="translate(0 -6) scale(.9)" fill="#8db4ff"/></svg></article>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cwrap">
+    <div>
+      <div class="kicker" style="color:#8db4ff">Kontakt</div>
+      <h2>Ozvěte se, poradíme.</h2>
+      <a class="phone" href="tel:+420602965003">+420 602 965 003</a>
+      <div class="info">
+        <a href="mailto:jkb.elektro@seznam.cz">jkb.elektro@seznam.cz</a>
+        <span>Býškovice 127, 753 53</span>
+        <a href="https://mapy.cz/zakladni?q=Býškovice 127, 753 53" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="jm">Jméno</label><input id="jm" autocomplete="name"></div>
+      <div><label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel"></div>
+      <div><label for="zp">Co se děje s elektrikou?</label><textarea id="zp"></textarea></div>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Elektroservis Jaroslav Klvaňa · Býškovice 127, 753 53 · Ukázkový návrh webu.</footer>
+<a class="fab" href="tel:+420602965003" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value.trim()};
+ var body='Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp');
+ location.href='mailto:jkb.elektro@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,80);cam.position.set(0,2.2,13);cam.lookAt(0,0,0);
+ const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(4,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.radius=7;
+ scene.add(key);scene.add(new THREE.HemisphereLight(0xdfeaff,0x8ea6cf,.6));
+ const root=new THREE.Group();scene.add(root);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.5;floor.receiveShadow=true;root.add(floor);
+ // baterie
+ const bat=new THREE.Group();
+ const casing=new THREE.Mesh(new RoundedBoxGeometry(3,1.9,1.6,6,.14),new THREE.MeshPhysicalMaterial({color:0x14264f,roughness:.45,clearcoat:.5}));casing.castShadow=true;casing.receiveShadow=true;bat.add(casing);
+ const top=new THREE.Mesh(new RoundedBoxGeometry(2.8,.12,1.4,4,.05),new THREE.MeshPhysicalMaterial({color:0x2c4a8f,roughness:.5}));top.position.y=.97;bat.add(top);
+ const stripe=new THREE.Mesh(new RoundedBoxGeometry(3.02,.34,1.62,4,.06),new THREE.MeshPhysicalMaterial({color:0x2f6df6,roughness:.3,clearcoat:1}));stripe.position.y=-.3;bat.add(stripe);
+ const lead=new THREE.MeshPhysicalMaterial({color:0xaab2c0,metalness:1,roughness:.22});
+ function terminal(x,col){const g=new THREE.Group();const post=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.34,32),lead);post.position.y=.2;g.add(post);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.2,.045,16,40),new THREE.MeshPhysicalMaterial({color:col,roughness:.4,clearcoat:.6}));ring.rotation.x=Math.PI/2;ring.position.y=.02;g.add(ring);g.position.set(x,1.1,.3);return g;}
+ bat.add(terminal(-1,0xd93a3a));bat.add(terminal(1,0x16181c));
+ for(let i=0;i<6;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.06,24),new THREE.MeshStandardMaterial({color:0x7e90b8,roughness:.5}));c.position.set(-1.1+i*.44,1.02,-.35);bat.add(c);}
+ bat.position.set(-3.1,-.5,0);root.add(bat);
+ // pojistková skříňka
+ const fuse=new THREE.Group();
+ const fb=new THREE.Mesh(new RoundedBoxGeometry(2.2,1.5,.7,6,.12),new THREE.MeshPhysicalMaterial({color:0xe8eef9,roughness:.35,clearcoat:.4}));fb.castShadow=true;fuse.add(fb);
+ const cols=[0xffd24a,0xe84a4a,0x4aa3ff,0x39c07a,0xffd24a,0xe84a4a,0x4aa3ff,0x39c07a];
+ cols.forEach((c,i)=>{const f=new THREE.Mesh(new RoundedBoxGeometry(.3,.4,.1,3,.03),new THREE.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:.8}));f.position.set(-.75+(i%4)*.5,i<4?.3:-.3,.4);fuse.add(f);});
+ fuse.position.set(.6,.6,0);fuse.rotation.y=-.3;root.add(fuse);
+ // kabely + světla
+ const lampMats=[];const curves=[];
+ const ends=[[3.8,2.4,-.5],[4.2,.5,.8],[3.6,-1.1,.2],[2.4,3.0,.6]];
+ ends.forEach((e,i)=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(1.5,.6+(i-1.5)*.18,0),new THREE.Vector3(2.2,.6+(i-1.5)*.5,.3*(i%2?1:-1)),new THREE.Vector3(e[0]-.7,e[1],e[2]),new THREE.Vector3(e[0],e[1],e[2])]);curves.push(c);
+  const t=new THREE.Mesh(new THREE.TubeGeometry(c,60,.05,12,false),new THREE.MeshPhysicalMaterial({color:[0xe84a4a,0x2f6df6,0xffd24a,0x39c07a][i],roughness:.35,clearcoat:.5}));t.castShadow=true;root.add(t);
+  const lm=new THREE.MeshStandardMaterial({color:0xfff2c2,emissive:0xffc94a,emissiveIntensity:.2,roughness:.3});lampMats.push(lm);
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.26,32,24),lm);lamp.position.set(e[0],e[1],e[2]);lamp.castShadow=true;root.add(lamp);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.16,24),new THREE.MeshStandardMaterial({color:0x8a94a8,metalness:1,roughness:.3}));cap.position.set(e[0]-.2,e[1],e[2]);cap.rotation.z=Math.PI/2;root.add(cap);});
+ // kabely z baterie do skříňky
+ [[-1,0xd93a3a,.45],[1,0x16181c,-.1]].forEach(a=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(-3.1+a[0],.65,.3),new THREE.Vector3(-3.1+a[0],1.7,.5),new THREE.Vector3(-.9,1.9,a[2]),new THREE.Vector3(-.4,.95,.3)]);curves.push(c);
+  const t=new THREE.Mesh(new THREE.TubeGeometry(c,50,.07,12,false),new THREE.MeshPhysicalMaterial({color:a[1],roughness:.35,clearcoat:.5}));t.castShadow=true;root.add(t);});
+ // impulzy
+ const pulses=[];const pm=new THREE.MeshBasicMaterial({color:0x9fd0ff});
+ for(let i=0;i<curves.length;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),pm);root.add(p);pulses.push(p);}
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const wide=w>860;cam.position.z=14;const upp=2*Math.tan(Math.PI/12)*cam.position.z/h;
+  if(wide){const sc=Math.min(1,(w-600)*.96*upp/10);root.scale.setScalar(sc);root.position.x=300*upp-.4*sc;}
+  else{root.scale.setScalar(Math.min(1,w*upp*.96/10));root.position.x=0;}
+  cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function frame(t){const s=t/1000;
+  pulses.forEach((p,i)=>{const u=(s*.28+i*.23)%1;const idx=i<4?i:i;p.position.copy(curves[idx].getPointAt(u));p.scale.setScalar(.7+.5*Math.sin(u*Math.PI));
+   if(i<4)lampMats[i].emissiveIntensity=.2+Math.max(0,(u-.82)/.18)*2.2;});
+  root.rotation.y+=((-.3+mx*.8)-root.rotation.y)*.04;root.rotation.x+=((my*.3)-root.rotation.x)*.04;
+  bat.rotation.y=Math.sin(s*.4)*.05;
+  renderer.render(scene,cam);}
+ if(reduce)frame(900);else renderer.setAnimationLoop(frame);
+ document.getElementById('fb').remove();
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

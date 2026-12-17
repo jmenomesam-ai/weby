@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scamnumpe, s.r.o. – kovářské, zámečnické a stavební práce | Bernartice</title>
+<meta name="description" content="Kovářské, zámečnické i stavební práce. Mříže, zábradlí, posuvné a křídlové brány na dálkové ovládání i oplocení areálů a domů. Bernartice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--uhel:#14110e;--uhel2:#1d1913;--mosaz:#c9a45c;--mosaz-s:#e6c98a;--kost:#ece3d2;--tlum:#9b927f;--h:"Bodoni Moda",serif;--b:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--uhel);color:var(--kost);font-family:var(--b);font-weight:400;font-size:18px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mosaz-s);outline-offset:3px}
+.pruh{background:#0b0907;color:var(--tlum);font-size:13px;text-align:center;padding:8px 16px;letter-spacing:.02em}
+header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,64px)}
+.znak{font-family:var(--h);font-size:22px;font-weight:600;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.znak svg{width:28px;height:28px}
+.hl{display:flex;align-items:center;gap:34px;font-size:15px}
+.hl a{text-decoration:none;opacity:.85}.hl a:hover{opacity:1;color:var(--mosaz-s)}
+.hl .tel{opacity:1;font-weight:500;border:1px solid var(--mosaz);padding:10px 20px;border-radius:40px;min-height:44px;display:inline-flex;align-items:center}
+.hl .tel:hover{background:var(--mosaz);color:var(--uhel)}
+.uvod{position:relative;min-height:max(680px,calc(100vh - 34px));overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#2b2218 0%,#14110e 65%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage .nogl{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#stage.bez .nogl{display:flex}
+.nogl svg{width:min(640px,80%);height:auto}
+.uvod::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,14,.92) 0%,rgba(20,17,14,.55) 38%,rgba(20,17,14,0) 62%),linear-gradient(0deg,rgba(20,17,14,.8),rgba(20,17,14,0) 35%);pointer-events:none}
+.text{position:absolute;z-index:3;left:clamp(20px,4vw,64px);bottom:clamp(60px,10vh,120px);max-width:620px}
+.stitek{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--mosaz);margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.stitek::before{content:"";width:46px;height:1px;background:var(--mosaz)}
+h1{font-family:var(--h);font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1.04;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--mosaz-s)}
+.pod{margin:26px 0 34px;font-size:19px;color:#cfc6b4;max-width:520px;font-weight:300}
+.tl{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 32px;border-radius:60px;font-weight:500;font-size:17px;text-decoration:none;border:1px solid var(--mosaz);cursor:pointer;font-family:var(--b);transition:.25s}
+.btn-z{background:var(--mosaz);color:var(--uhel)}.btn-z:hover{background:var(--mosaz-s)}
+.btn-o{background:transparent;color:var(--kost)}.btn-o:hover{background:rgba(201,164,92,.15)}
+.rating{position:absolute;z-index:3;right:clamp(20px,4vw,64px);bottom:clamp(60px,10vh,120px);text-align:right;font-size:15px;color:var(--tlum)}
+.rating b{display:block;font-family:var(--h);font-weight:400;font-size:64px;line-height:1;color:var(--mosaz-s)}
+section{padding:clamp(70px,10vw,140px) clamp(20px,4vw,64px)}
+.obal{max-width:1180px;margin:0 auto}
+h2{font-family:var(--h);font-weight:400;font-size:clamp(32px,4vw,56px);line-height:1.1;margin-bottom:18px}
+h2 em{font-style:italic;color:var(--mosaz-s)}
+.uvodni{max-width:640px;color:#bdb4a2;font-weight:300;margin-bottom:56px}
+.rad{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:24px;align-items:baseline;padding:30px 0;border-top:1px solid rgba(201,164,92,.28)}
+.rad:last-child{border-bottom:1px solid rgba(201,164,92,.28)}
+.rad .n{font-family:var(--h);font-size:34px;color:var(--mosaz);font-style:italic}
+.rad h3{font-family:var(--h);font-weight:400;font-size:clamp(26px,2.6vw,38px);line-height:1.15}
+.rad p{color:#bdb4a2;font-weight:300}
+.brany{background:var(--uhel2);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.brany .rama{aspect-ratio:4/3;border-radius:200px 200px 12px 12px;border:1px solid rgba(201,164,92,.4);position:relative;background:radial-gradient(circle at 50% 30%,#3a2d1c,#17130e);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.rama svg{width:78%;height:auto}
+.brany ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.brany li{padding-left:30px;position:relative;color:#d8cfbd}
+.brany li::before{content:"";position:absolute;left:0;top:.7em;width:14px;height:1px;background:var(--mosaz)}
+.kontakt{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,96px)}
+.velky{display:block;font-family:var(--h);font-size:clamp(34px,5vw,68px);line-height:1.05;color:var(--mosaz-s);text-decoration:none;margin:10px 0 26px;white-space:nowrap}
+.velky:hover{color:#fff}
+.kk{display:grid;gap:18px;margin-top:20px}
+.kk div{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:17px;border-top:1px solid rgba(201,164,92,.2);padding-top:14px}
+.kk span{color:var(--tlum);font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding-top:4px}
+.kk a{overflow-wrap:anywhere}
+form{background:var(--uhel2);padding:clamp(24px,3vw,40px);border-radius:20px;border:1px solid rgba(201,164,92,.25)}
+form h3{font-family:var(--h);font-weight:400;font-size:28px;margin-bottom:20px}
+label{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tlum);margin:16px 0 6px}
+input,textarea{width:100%;background:#0f0d0a;border:1px solid rgba(201,164,92,.3);border-radius:10px;color:var(--kost);font:inherit;padding:14px 16px;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+form .btn{margin-top:22px;width:100%}
+footer{padding:36px clamp(20px,4vw,64px) 100px;color:var(--tlum);font-size:14px;text-align:center;border-top:1px solid rgba(201,164,92,.15)}
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:20;background:var(--mosaz);color:var(--uhel);min-height:56px;padding:0 26px;border-radius:60px;align-items:center;gap:10px;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rev.v{opacity:1;transform:none}
+@media(max-width:860px){
+ .hl a:not(.tel){display:none}
+ .uvod{min-height:0;display:flex;flex-direction:column;padding-top:78px}
+ .uvod::after{display:none}
+ #stage{position:relative;inset:auto;height:clamp(300px,44svh,420px);flex:none}
+ .text{position:static;padding:8px 20px 90px;max-width:none}
+ .rating{display:none}
+ .rad{grid-template-columns:50px 1fr;gap:6px 14px}.rad p{grid-column:2}
+ .brany,.kontakt{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+ .velky{white-space:normal;font-size:clamp(30px,9vw,44px)}
+ .kk div{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Scamnumpe, s.r.o. – návrh k nezávaznému posouzení</div>
+
+
+<main>
+<div class="uvod">
+ <header>
+ <a class="znak" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="#c9a45c" stroke-width="1.6" aria-hidden="true"><path d="M4 26V12a12 12 0 0 1 24 0v14M16 6v20M4 26h24M10 26V13M22 26V13"/></svg>Scamnumpe</a>
+ <nav class="hl" aria-label="Hlavní nabídka"><a href="#co">Co děláme</a><a href="#brany">Brány</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+420602521230">602 521 230</a></nav>
+</header>
+ <div id="stage" aria-label="Trojrozměrná kovaná brána">
+  <div class="nogl"><svg viewBox="0 0 400 300" fill="none" stroke="#c9a45c" stroke-width="3" aria-hidden="true"><path d="M60 270V70M340 270V70M60 270h280M60 90h280M60 230h280M130 270V90M200 270V90M270 270V90M130 90l0-16M200 90l0-16M270 90l0-16"/><path d="M130 160c0-30 40-30 40 0s-30 30-30 10M270 160c0-30-40-30-40 0s30 30 30 10"/></svg></div>
+ </div>
+ <div class="text">
+  <div class="stitek">Kovářství · Bernartice</div>
+  <h1>Brány, mříže a zábradlí <em>z kovu, který vydrží.</em></h1>
+  <p class="pod">Kovářské, zámečnické i stavební práce. Vyrábíme mříže, zábradlí, posuvné a křídlové brány na dálkové ovládání i oplocení areálů a domů.</p>
+  <div class="tl"><a class="btn btn-z" href="tel:+420602521230">Zavolat 602 521 230</a><a class="btn btn-o" href="#kontakt">Napsat poptávku</a></div>
+ </div>
+ <div class="rating"><b>100 %</b>spokojenosti · 1 hodnocení na Firmy.cz</div>
+</div>
+
+<section id="co">
+ <div class="obal">
+  <h2 class="rev">Co pro vás <em>zhotovíme</em></h2>
+  <p class="uvodni rev">Tři obory pod jednou střechou. Kov, který se dá vykovat, svařit i osadit na stavbě.</p>
+  <div class="rad rev"><span class="n">I.</span><h3>Kovářské práce</h3><p>Mříže a zábradlí vyrobené na míru domu i areálu.</p></div>
+  <div class="rad rev"><span class="n">II.</span><h3>Zámečnické práce</h3><p>Posuvné a křídlové brány na dálkové ovládání a oplocení areálů i rodinných domů.</p></div>
+  <div class="rad rev"><span class="n">III.</span><h3>Stavební práce</h3><p>Kovové prvky nemusíte řešit zvlášť. Firma nabízí také práce stavební.</p></div>
+ </div>
+</section>
+
+<section id="brany" class="brany">
+ <div class="rama rev" aria-hidden="true"><svg viewBox="0 0 300 240" fill="none" stroke="#c9a45c" stroke-width="2.2" stroke-linecap="round"><path d="M30 220V60M270 220V60M30 220h240M150 70v150M30 70h240M30 190h240"/><path d="M70 220V80M110 220V80M190 220V80M230 220V80"/><path d="M70 80l0-12M110 80l0-12M190 80l0-12M230 80l0-12"/><path d="M60 150c0-22 32-22 32 0s-24 22-24 8M240 150c0-22-32-22-32 0s24 22 24 8M110 135c0-16 28-16 28 0M190 135c0-16-28-16-28 0"/></svg></div>
+ <div class="rev">
+  <h2>Brány, které se <em>otevřou stiskem tlačítka</em></h2>
+  <p class="uvodni" style="margin-bottom:0">Posuvné i křídlové brány vyrábí firma s možností dálkového ovládání. Hodí se k rodinnému domu stejně jako k uzavřenému areálu.</p>
+  <ul><li>posuvné brány na dálkové ovládání</li><li>křídlové brány na dálkové ovládání</li><li>oplocení areálů a domů</li><li>mříže a zábradlí</li></ul>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="obal kontakt">
+  <div class="rev">
+   <h2>Ozvěte se, <em>probereme to</em></h2>
+   <a class="velky" href="tel:+420602521230">+420 602 521 230</a>
+   <div class="kk">
+    <div><span>E-mail</span><a href="mailto:scamnumpe@seznam.cz">scamnumpe@seznam.cz</a></div>
+    <div><span>Adresa</span><a href="https://mapy.cz/zakladni?q=Bernartice%20363%2C%20790%2057" rel="noopener" target="_blank">Bernartice 363, 790 57 · zobrazit na Mapy.cz</a></div>
+    <div><span>Hodnocení</span><span style="text-transform:none;letter-spacing:0;font-size:17px;color:var(--kost);padding:0">100 % spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+   </div>
+  </div>
+  <form id="f" class="rev" autocomplete="on">
+   <h3>Poptávka</h3>
+   <label for="j">Jméno</label><input id="j" name="j" required autocomplete="name">
+   <label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel">
+   <label for="z">Co potřebujete</label><textarea id="z" name="z" required placeholder="Například brána, zábradlí, oplocení…"></textarea>
+   <button class="btn btn-z" type="submit">Otevřít e-mail s poptávkou</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Scamnumpe, s.r.o. · Bernartice 363, 790 57 · scamnumpe@seznam.cz</footer>
+<a class="fab" href="tel:+420602521230" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ const v=n=>document.getElementById(n).value.trim();
+ const body='Jméno: '+v('j')+'\nTelefon: '+v('t')+'\n\n'+v('z');
+ location.href='mailto:scamnumpe@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(34,1,.1,60);
+ const metal=new THREE.MeshStandardMaterial({color:0x1b1a19,metalness:.9,roughness:.34,envMapIntensity:2.2});
+ const brass=new THREE.MeshStandardMaterial({color:0xc9a45c,metalness:1,roughness:.28,envMapIntensity:1.1});
+ const stone=new THREE.MeshStandardMaterial({color:0x77705f,metalness:0,roughness:.9,envMapIntensity:.9});
+ const tube=(pts,r,mat,seg=90)=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg,r,10,false),mat);m.castShadow=true;return m};
+ const cyl=(r,h,mat,rs=16)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,rs),mat);m.castShadow=true;m.receiveShadow=true;return m};
+ const spiral=(cx,cy,r0,turns,dir,mat,rad=.014)=>{const p=[];for(let i=0;i<=40;i++){const t=i/40,a=dir*t*turns*Math.PI*2,r=r0*(1-t*.88);p.push(new THREE.Vector3(cx+Math.cos(a)*r,cy+Math.sin(a)*r,0))}return tube(p,rad,mat,60)};
+ // křídlo brány
+ function leaf(w,h,side){
+  const g=new THREE.Group();
+  const top=cyl(.032,w,metal);top.rotation.z=Math.PI/2;top.position.set(w/2,h,0);g.add(top);
+  const top2=cyl(.022,w,metal);top2.rotation.z=Math.PI/2;top2.position.set(w/2,h-.17,0);g.add(top2);
+  const bot=cyl(.032,w,metal);bot.rotation.z=Math.PI/2;bot.position.set(w/2,.12,0);g.add(bot);
+  const bot2=cyl(.022,w,metal);bot2.rotation.z=Math.PI/2;bot2.position.set(w/2,.32,0);g.add(bot2);
+  const n=8;
+  for(let i=0;i<=n;i++){
+   const x=i*(w/n);const st=cyl(i===0||i===n?.034:.017,h-.1,metal);st.position.set(x,(h+.12)/2,0);g.add(st);
+   const sp=new THREE.Mesh(new THREE.ConeGeometry(.042,.15,4),brass);sp.position.set(x,h+.09,0);sp.rotation.y=Math.PI/4;sp.castShadow=true;g.add(sp);
+   const bl=new THREE.Mesh(new THREE.SphereGeometry(.026,16,12),brass);bl.position.set(x,h-.1,0);g.add(bl);
+  }
+  // ornamenty ve středním poli
+  const m1=h*.52;
+  for(let i=0;i<n;i++){const cx=(i+.5)*(w/n);g.add(spiral(cx-.055,m1,.075,1.6,1,metal,.011));g.add(spiral(cx+.055,m1,.075,1.6,-1,metal,.011));}
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.2,.014,10,48),brass);ring.position.set(w/2,m1,.02);ring.castShadow=true;g.add(ring);
+  if(side<0)g.scale.x=-1;
+  return g;
+ }
+ const gate=new THREE.Group();
+ const W=1.7,H=1.9;
+ const L=leaf(W,H,1),R=leaf(W,H,-1);
+ const pl=new THREE.Group(),pr=new THREE.Group();
+ pl.position.x=-W;pr.position.x=W;pl.add(L);pr.add(R);gate.add(pl,pr);
+ // sloupky
+ const pillar=x=>{const g=new THREE.Group();
+  const sh=new THREE.Shape();const s=.34,r=.05;sh.moveTo(-s+r,-s);sh.lineTo(s-r,-s);sh.absarc(s-r,-s+r,r,-Math.PI/2,0);sh.lineTo(s,s-r);sh.absarc(s-r,s-r,r,0,Math.PI/2);sh.lineTo(-s+r,s);sh.absarc(-s+r,s-r,r,Math.PI/2,Math.PI);sh.lineTo(-s,-s+r);sh.absarc(-s+r,-s+r,r,Math.PI,Math.PI*1.5);
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:2.3,bevelEnabled:true,bevelSize:.025,bevelThickness:.025,bevelSegments:4,curveSegments:10});
+  geo.rotateX(-Math.PI/2);const m=new THREE.Mesh(geo,stone);m.castShadow=m.receiveShadow=true;g.add(m);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.46,.4,.1,32),new THREE.MeshStandardMaterial({color:0x2a2622,roughness:.6,metalness:.2}));cap.position.y=2.4;cap.castShadow=true;g.add(cap);
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(.17,32,24),brass);ball.position.y=2.65;ball.castShadow=true;g.add(ball);
+  const lat=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.12,0],[.1,.05],[.14,.12],[.04,.2],[0,.22]].map(p=>new THREE.Vector2(p[0],p[1])),24),brass);lat.position.y=2.78;g.add(lat);
+  g.position.x=x;return g};
+ gate.add(pillar(-W-.42),pillar(W+.42));
+ // zem
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x2c261d,roughness:.8,metalness:.1}));
+ floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+ gate.position.set(0,0,0);scene.add(gate);
+ // světla
+ const key=new THREE.SpotLight(0xffe0b0,260,40,.55,.6,1.3);key.position.set(-4,7,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key);
+ const rim=new THREE.PointLight(0xff8a3c,14,14);rim.position.set(3.5,1.6,-1.5);scene.add(rim);
+ const fill=new THREE.AmbientLight(0x6a5a44,1.1);scene.add(fill);
+ // jiskry
+ const N=140,pa=new Float32Array(N*3),pv=[];
+ for(let i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*7;pa[i*3+1]=Math.random()*3;pa[i*3+2]=(Math.random()-.5)*3;pv.push(.15+Math.random()*.35)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffa24a,size:.03,transparent:true,opacity:.85,depthWrite:false}));scene.add(pts);
+ let mx=0,my=0,tx=0,ty=0;
+ addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const wide=innerWidth>860;const fd=Math.max(8,5.8/(2*Math.tan(20*Math.PI/180)*cam.aspect));cam.position.set(wide?2.0:0,wide?1.8:2.2,wide?10.5:fd);gate.position.x=wide?3.4:0;cam.fov=wide?34:40;cam.updateProjectionMatrix();}
+ addEventListener('resize',size);size();
+ const clock=new THREE.Clock();
+ function frame(){
+  const t=still?2.2:clock.getElapsedTime();
+  const open=still?.45:(.5-.5*Math.cos(t*.35))*.95;
+  pl.rotation.y=open;pr.rotation.y=-open;
+  mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  const wd=innerWidth>860;cam.position.x=(wd?2.0:0)+mx*1.4;cam.position.y=(wd?1.7:2.4)-my*.6;
+  cam.lookAt(wd?2.0:0,wd?1.3:0.2,0);
+  const a=pg.attributes.position;for(let i=0;i<N;i++){let y=a.getY(i)+pv[i]*.012;if(y>3.2)y=0;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(t+i)*.0015)}a.needsUpdate=true;
+  rim.intensity=13+Math.sin(t*5)*2;
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(frame);
+ }
+ frame();
+}
+</script>
+</body>
+</html>

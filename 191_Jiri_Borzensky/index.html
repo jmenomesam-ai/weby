@@ -66,7 +66,7 @@ form .btn{width:100%}
 .pozn{font-size:13px;color:var(--tlum);margin:10px 0 0}
 footer{padding:24px 0 34px;font-size:13.5px;color:var(--tlum);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--rud);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
-@media(max-width:900px){.cover,.pull,.kontakt{grid-template-columns:1fr}.cover figure{order:-1}.fab{display:inline-flex}.mtop .d{display:none}.htel .t{display:none}}
+@media(max-width:900px){.cover,.pull,.kontakt{grid-template-columns:1fr}.cover figure{order:-1}.fab{display:inline-flex}footer{padding-bottom:90px}.mtop .d{display:none}.htel .t{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -151,33 +151,32 @@ const wool=new THREE.MeshPhysicalMaterial({color:0xf0d78f,roughness:1,sheen:1,sh
 const tile=new THREE.MeshPhysicalMaterial({color:0xfbf8f1,roughness:.85});
 const tgrid=new THREE.MeshPhysicalMaterial({color:0xf2efe8,metalness:.3,roughness:.35});
 const add=(g,m,x,y,z,p=G)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
-const H=3,L=3.2;const W=new THREE.Group();G.add(W);W.scale.x=3.4;
-// wall: studs + wool + 2x2 boards (staggered layers, cut steps)
-for(let i=0;i<4;i++)add(new RoundedBoxGeometry(.05,H,.1,2,.01),metal,0,H/2,-L/2+.2+i*(L-.4)/3,W);
-add(new RoundedBoxGeometry(.09,H-.08,L-.3,6,.02),wool,0,H/2,0,W);
-const layers=[[.06,-.45],[.085,-.9],[-.06,-.45],[-.085,-.9]];
-layers.forEach(([x,cut],i)=>{const len=L+cut;const b=add(new RoundedBoxGeometry(.024,H-.02,len,2,.008),new THREE.MeshPhysicalMaterial({color:i%2?0xdc8f84:0xe9aaa0,roughness:.7}),x,H/2,(L-len)/2*-1,W)});
-// fire-board label stripe
-// ceiling Thermatex grid
-const C=new THREE.Group();G.add(C);C.position.y=H+.02;
-const n=4,s=.62;
+const H=3,L=3.2;const W=G;
+// podlaha pod stěnou a podhledem
+add(new RoundedBoxGeometry(4.6,.12,L+.8,3,.03),new THREE.MeshPhysicalMaterial({color:0xd8cfbd,roughness:.9}),1.2,-.06,0);
+// stěna: svislé profily, izolace mezi nimi, dvojité opláštění z obou stran (řez, tloušťka zvětšena)
+const zs=[];for(let i=0;i<4;i++)zs.push(-L/2+.2+i*(L-.4)/3);
+zs.forEach(z=>{add(new RoundedBoxGeometry(.36,H,.06,2,.012),metal,0,H/2,z,W);add(new RoundedBoxGeometry(.3,H,.02,2,.006),metal,0,H/2,z-.04,W);add(new RoundedBoxGeometry(.3,H,.02,2,.006),metal,0,H/2,z+.04,W)});
+for(let i=0;i<3;i++){const gap=zs[i+1]-zs[i]-.16;add(new RoundedBoxGeometry(.32,H-.1,gap,5,.03),wool,0,H/2,(zs[i]+zs[i+1])/2,W)}
+const layers=[[.21,-.45],[.3,-.9],[-.21,-.45],[-.3,-.9]];
+layers.forEach(([x,cut],i)=>{const len=L+cut;add(new RoundedBoxGeometry(.085,H-.02,len,2,.012),new THREE.MeshPhysicalMaterial({color:i%2?0xdc8f84:0xe9aaa0,roughness:.7}),x,H/2,-(L-len)/2,W)});
+// kazetový podhled Thermatex navazuje na stěnu
+const C=new THREE.Group();G.add(C);C.position.set(2.15,H+.02,0);
+const n=5,s=.62;
 for(let i=0;i<=n;i++){add(new RoundedBoxGeometry(n*s+.04,.04,.03,2,.01),tgrid,0,0,-n*s/2+i*s,C);add(new RoundedBoxGeometry(.03,.04,n*s+.04,2,.01),tgrid,-n*s/2+i*s,0,0,C)}
-const tiles=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++){const t=add(new RoundedBoxGeometry(s-.05,.035,s-.05,3,.012),tile,-n*s/2+s/2+i*s,.0,-n*s/2+s/2+j*s,C);t.userData={k:i*n+j,by:t.position.y};tiles.push(t)}
+const tiles=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++){const t=add(new RoundedBoxGeometry(s-.05,.035,s-.05,3,.012),tile,-n*s/2+s/2+i*s,.0,-n*s/2+s/2+j*s,C);t.userData={k:i+j,by:0};tiles.push(t)}
 // floor slab hint
 const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.16}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
 const key=new THREE.DirectionalLight(0xfff5e6,2.4);key.position.set(5,9,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;Object.assign(key.shadow.camera,{left:-5,right:5,top:6,bottom:-4});sc.add(key);
 sc.add(new THREE.HemisphereLight(0xfffaf0,0xd9cbb0,.7));
-const glow=new THREE.PointLight(0xff7a3a,6,4);glow.position.set(-.9,.6,2.1);sc.add(glow);
-const ember=new THREE.Mesh(new THREE.SphereGeometry(.18,32,20),new THREE.MeshStandardMaterial({color:0xffb27a,emissive:0xff6a2a,emissiveIntensity:2.2,transparent:true,opacity:.85}));ember.position.set(-.9,.3,2.1);sc.add(ember);
-G.position.y=0;ember.visible=false;
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 const t0=performance.now();
 function frame(){const t=(performance.now()-t0)/1000;
- const a=.28+Math.sin(t*.2)*.16+mx*.3;cam.position.set(Math.sin(a)*8.6,4.4-my*1.2,Math.cos(a)*8.6);cam.lookAt(0,1.55,.4);
+ const a=.28+Math.sin(t*.2)*.16+mx*.3;cam.position.set(1.1+Math.sin(a)*10.5,4.6-my*1.2,Math.cos(a)*10.5);cam.lookAt(1.1,1.5,0);
  tiles.forEach(tl=>{const ph=(t*.35-tl.userData.k*.06)%3;tl.position.y=ph>0&&ph<.6?Math.sin(ph/.6*Math.PI)*.35:0});
- ember.scale.setScalar(1+Math.sin(t*3)*.08);glow.intensity=5+Math.sin(t*3.3)*1.2;
+
  r.render(sc,cam);if(!reduce)requestAnimationFrame(frame)}
 frame();
 }

@@ -33,15 +33,15 @@ nav a:hover{color:var(--brass2)}
 .hphone::before{content:"";width:22px;height:1px;background:var(--brass)}
 
 /* úvod: scéna v oblouku, text pod ním symetricky */
-.hero{padding:56px 0 40px;text-align:center}
-.arch{position:relative;margin:0 auto;width:min(640px,100%);aspect-ratio:1/0.92;border-radius:320px 320px 18px 18px;overflow:hidden;
+.hero{padding:44px 0 40px;text-align:center}
+.arch{position:relative;margin:0 auto;width:min(520px,100%);aspect-ratio:1/0.98;border-radius:260px 260px 18px 18px;overflow:hidden;
   background:radial-gradient(ellipse 80% 60% at 50% 35%,#3a3029 0%,#201d1a 60%,#161412 100%);border:1px solid #4a4036;box-shadow:inset 0 0 0 10px #191715,inset 0 0 0 11px #3d352c}
 #scene{position:absolute;inset:0}
 #scene canvas{display:block;width:100%!important;height:100%!important}
 .fallback{position:absolute;inset:0;display:none;place-items:center}
 .fallback svg{width:70%;height:auto}
 .arch.nogl .fallback{display:grid}
-.arch .tag{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);white-space:nowrap;pointer-events:none}
+.arch .tag{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);white-space:nowrap;pointer-events:none}
 .eyebrow{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-top:46px}
 h1{font-family:var(--hf);font-weight:500;font-size:clamp(40px,5.6vw,78px);line-height:1.04;letter-spacing:-.01em;margin:18px auto 22px;max-width:15ch}
 h1 em{color:var(--brass2)}
@@ -119,7 +119,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .hphone::before{display:none}
   .hphone{font-size:15px}
   .hero{padding-top:30px}
-  .arch{border-radius:200px 200px 14px 14px}
+  .arch{border-radius:180px 180px 14px 14px}
   form{padding:26px 20px}
   .fab{display:inline-flex}
 }
@@ -237,7 +237,7 @@ try {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   if (!renderer.getContext()) throw new Error('no gl');
 } catch (e) { arch.classList.add('nogl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -251,7 +251,7 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture
 scene.environmentIntensity = 0.7;
 
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-camera.position.set(0, 0.9, 9); camera.lookAt(0, 0.1, 0);
+camera.position.set(0, 1.2, 10.4); camera.lookAt(0, -0.1, 0);
 const key = new THREE.SpotLight(0xffe2b5, 60, 30, 0.5, 0.6);
 key.position.set(2.5, 7, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 8; key.shadow.bias = -0.0005;
 scene.add(key);
@@ -286,7 +286,7 @@ cap.rotation.x = Math.PI / 2; cap.scale.y = -1; wheel.add(cap);
 const trim = new THREE.Mesh(new THREE.TorusGeometry(rr - 0.02, 0.03, 16, 120), chrome);
 trim.position.z = 0.16; wheel.add(trim);
 wheel.position.set(-0.75, 1.12 + 0.0, 0.1);
-wheel.rotation.y = 0.5;
+wheel.rotation.y = 0.8;
 turn.add(wheel);
 
 /* měch vzduchového odpružení */
@@ -317,7 +317,7 @@ ground.rotation.x = -Math.PI / 2; ground.position.y = 0.002; ground.receiveShado
 function layout() {
   const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  camera.fov = w < 420 ? 36 : 30; camera.updateProjectionMatrix();
+  camera.fov = w < 420 ? 38 : 31; camera.updateProjectionMatrix();
 }
 new ResizeObserver(layout).observe(host); layout();
 let mx = 0, my = 0;
@@ -331,7 +331,7 @@ else {
   renderer.setAnimationLoop(() => {
     const t = clock.getElapsedTime();
     turn.rotation.y = -0.35 + Math.sin(t * 0.25) * 0.35 + mx * 0.15;
-    camera.position.y += ((0.9 - my * 0.4) - camera.position.y) * 0.04; camera.lookAt(0, 0.1, 0);
+    camera.position.y += ((1.2 - my * 0.4) - camera.position.y) * 0.04; camera.lookAt(0, -0.1, 0);
     wheel.rotation.z = -t * 0.3;
     setBellows(0.9 + 0.1 * Math.sin(t * 1.1));
     renderer.render(scene, camera);

@@ -192,16 +192,15 @@ try{
  const sc=new THREE.Scene();
  sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
- const sun=new THREE.DirectionalLight(0xfff6e8,2.4);sun.position.set(-7,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;
- Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});sun.shadow.bias=-.0004;sc.add(sun,new THREE.HemisphereLight(0xffffff,0xd8c6a8,.55));
+ const sun=new THREE.DirectionalLight(0xfff6e8,2.4);sun.position.set(-3,13,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;
+ Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});sun.shadow.camera.far=40;sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0004;sc.add(sun,new THREE.HemisphereLight(0xffffff,0xd8c6a8,.55));
  // wood grain texture
  const cv=document.createElement('canvas');cv.width=512;cv.height=128;const g=cv.getContext('2d');
  g.fillStyle='#dcc29b';g.fillRect(0,0,512,128);
  for(let i=0;i<60;i++){g.strokeStyle=`rgba(${150+Math.random()*30|0},${110+Math.random()*20|0},70,${.08+Math.random()*.12})`;g.lineWidth=1+Math.random()*2.5;g.beginPath();const y=Math.random()*128;g.moveTo(0,y);for(let x=0;x<=512;x+=32)g.lineTo(x,y+Math.sin(x*.02+i)*3+Math.random()*1.5);g.stroke();}
  const wt=new THREE.CanvasTexture(cv);wt.colorSpace=THREE.SRGBColorSpace;wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.anisotropy=8;
  const oak=new THREE.MeshPhysicalMaterial({map:wt,roughness:.5,clearcoat:.35,clearcoatRoughness:.4});
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
- const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.ShadowMaterial({opacity:.08}));wall.position.z=-3.2;wall.receiveShadow=true;sc.add(wall);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
  const bed=new THREE.Group();sc.add(bed);
  const L=4.4,W=3.2;
  const rb=(w,h,d,m,x,y,z,rad=.06)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,rad),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o;};
@@ -239,7 +238,7 @@ try{
  function frame(ms){const t=still?0:ms/1000;mx+=(tx-mx)*.04;my+=(ty-my)*.04;
   dr.position.z=.46+(Math.sin(t*.6)*.5+.5)*.32;knob.position.z=dr.position.z+.06;
   const wide=host.clientWidth/host.clientHeight>1.2;
-  const a=.25+mx*.25+Math.sin(t*.15)*.05;const d=wide?15:11.5;cam.position.set(Math.sin(a)*d+(wide?1.6:0),5.4-my*1.2,Math.cos(a)*d);cam.lookAt(wide?2.4:0,wide?.6:1,0);
+  const a=.25+mx*.25+Math.sin(t*.15)*.05;const d=wide?12.8:11.5;cam.position.set(Math.sin(a)*d+(wide?1.6:0),5.4-my*1.2,Math.cos(a)*d);cam.lookAt(wide?2.4:0,wide?.6:1,0);
   r.render(sc,cam);if(!still)requestAnimationFrame(frame);}
  requestAnimationFrame(frame);
 }catch(e){host.classList.remove('gl');}

@@ -26,7 +26,7 @@ nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:cente
 nav a:hover{color:var(--ink)}
 .hphone{text-decoration:none;font-weight:500;white-space:nowrap;border-bottom:1.5px solid var(--sage-d);min-height:44px;display:inline-flex;align-items:center;color:var(--sage-d)}
 .hero{display:grid;grid-template-columns:1.25fr 1fr;min-height:min(84vh,740px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.vis{position:relative;background:linear-gradient(180deg,#f1ede5 0%,#e9e3d8 100%);border-right:1px solid var(--line)}
+.vis{position:relative;background:linear-gradient(180deg,#e6ebe1 0%,#cfd9ca 100%);border-right:1px solid var(--line)}
 #scene{position:absolute;inset:0}
 #scene canvas{display:block;width:100%;height:100%}
 #scene .fb{position:absolute;inset:0;display:grid;place-items:center}
@@ -159,14 +159,14 @@ S.add(new THREE.HemisphereLight(0xffffff,0xd9c2a0,0.5));
 const room=new THREE.Group();S.add(room);
 // podlaha z prken
 const fc=document.createElement('canvas');fc.width=fc.height=1024;const fg=fc.getContext('2d');
-for(let r=0;r<10;r++){let x=-Math.random()*300;while(x<1024){const w=280+Math.random()*260;const l=200+Math.random()*30;fg.fillStyle=`rgb(${l+10},${l-14},${l-52})`;fg.fillRect(x,r*102.4,w,102.4);
+for(let r=0;r<10;r++){let x=-Math.random()*300;while(x<1024){const w=280+Math.random()*260;const l=166+Math.random()*30;fg.fillStyle=`rgb(${l+10},${l-14},${l-52})`;fg.fillRect(x,r*102.4,w,102.4);
  for(let k=0;k<6;k++){fg.strokeStyle=`rgba(150,110,60,${0.08+Math.random()*0.08})`;fg.lineWidth=1+Math.random()*2;fg.beginPath();const y=r*102.4+8+Math.random()*86;fg.moveTo(x,y);fg.bezierCurveTo(x+w*0.3,y+4,x+w*0.6,y-4,x+w,y+2);fg.stroke();}
  fg.strokeStyle='rgba(120,90,50,.35)';fg.lineWidth=2;fg.strokeRect(x,r*102.4,w,102.4);x+=w;}}
 const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=8;
 const floor=new THREE.Mesh(new RoundedBoxGeometry(7,0.25,6,4,0.08),[0,0,0,0,0,0].map((_,i)=>i===2?new THREE.MeshPhysicalMaterial({map:ft,roughness:0.55,clearcoat:0.3}):new THREE.MeshPhysicalMaterial({color:0xcbb38c,roughness:.6})));
 floor.position.y=-0.125;floor.receiveShadow=true;room.add(floor);
 // stěna
-const wall=new THREE.Mesh(new RoundedBoxGeometry(7,3.6,0.2,4,0.06),new THREE.MeshPhysicalMaterial({color:0xf6f3ee,roughness:0.9}));wall.position.set(0,1.8,-2.9);wall.receiveShadow=true;room.add(wall);
+const wall=new THREE.Mesh(new RoundedBoxGeometry(7,3.6,0.2,4,0.06),new THREE.MeshPhysicalMaterial({color:0xfbf9f5,roughness:0.9}));wall.position.set(0,1.8,-2.9);wall.receiveShadow=true;room.add(wall);
 const oak=new THREE.MeshPhysicalMaterial({color:0xd8bd94,roughness:0.5,clearcoat:0.25});
 const sage=new THREE.MeshPhysicalMaterial({color:0x9fb19a,roughness:0.45,clearcoat:0.35});
 const stone=new THREE.MeshPhysicalMaterial({color:0xf4f1ec,roughness:0.2,clearcoat:0.8});
@@ -208,7 +208,7 @@ function resize(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,fal
 addEventListener('resize',resize);resize();
 const clk=new THREE.Clock();
 function frame(){const t=reduce?0:clk.getElapsedTime();room.rotation.y=-0.45+Math.sin(t*0.15)*0.18+mx*0.3;lamp.rotation.z=Math.sin(t*0.7)*0.02;
- const d=Math.max(12.5,4.6/(Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect));cam.position.set(0,6.2-my*1.2,d);cam.lookAt(0,0.9,0);R.render(S,cam);}
+ const d=Math.max(11,4.3/(Math.tan(THREE.MathUtils.degToRad(15))*cam.aspect));cam.position.set(-0.4,6.2-my*1.2,d);cam.lookAt(-0.4,1.0,0);R.render(S,cam);}
 if(reduce)frame();else R.setAnimationLoop(frame);
 }
 </script>

@@ -47,10 +47,10 @@ nav a:hover{color:var(--moss)}
 .peb:nth-child(2){background:#e7e2c6;border-radius:56% 44% 60% 40%/44% 58% 42% 56%;transform:translateY(30px)}
 .peb b{font-family:"Young Serif";font-weight:400;font-size:22px;color:var(--forest)}
 .peb span{font-size:15px;color:var(--mute)}
-.place{margin-top:clamp(80px,9vw,130px);display:grid;grid-template-columns:1fr 1.1fr;gap:0;align-items:stretch;background:#e7eedc;border-radius:40px;overflow:hidden}
+.place{margin-top:clamp(80px,9vw,130px);display:grid;grid-template-columns:1fr;gap:0;align-items:stretch;background:#e7eedc;border-radius:40px;overflow:hidden}
 .place figure{position:relative;min-height:420px}
 .place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.place .in{padding:clamp(30px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.place .in{padding:clamp(34px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:14px}
 .place h2{font-size:clamp(30px,3.2vw,44px);color:var(--forest)}
 .contact{padding:clamp(80px,9vw,130px) 0 120px;text-align:center}
 .contact h2{font-size:clamp(34px,4vw,56px);color:var(--forest)}
@@ -68,7 +68,6 @@ footer{background:var(--forest);color:#b9c8b0;font-size:14px;text-align:center;p
   #scene{position:relative;height:56vh;min-height:340px}
   .blob{position:relative;left:auto;bottom:auto;margin:-60px auto 30px;border-radius:40px}
   .about,.place{grid-template-columns:1fr}
-  .place figure{min-height:280px}
   .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:50;background:var(--sun);color:var(--forest);text-decoration:none;font-weight:800;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 30px rgba(36,64,47,.35)}
 }
 @media (max-width:520px){.brand{font-size:18px}.htel{padding:0 14px;font-size:14px}.bigtel{font-size:clamp(28px,9.5vw,40px)}.pebbles{grid-template-columns:1fr}.peb:nth-child(2){transform:none}.callbig{padding:0 30px}}
@@ -106,7 +105,6 @@ footer{background:var(--forest);color:#b9c8b0;font-size:14px;text-align:center;p
 </section>
 
 <section class="place" id="kde">
-  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/FHYJau.jpeg?fl=res,1200,,3" alt="Vchod do domu Svárov 323 ve Vsetíně" loading="lazy"></figure>
   <div class="in">
     <h2>Kde mě najdete</h2>
     <p>Svárov 323<br>755 01 Vsetín</p>
@@ -158,13 +156,11 @@ const inner=new THREE.Mesh(new THREE.LatheGeometry(capPts.map(v=>V(v.x*.96,v.y*.
 lidG.position.z=-.95;pod.add(lidG);top.position.z=.95;inner.position.z=.95;
 const pl=new THREE.PointLight(0xffc777,8,6,2);pl.position.set(0,.6,0);pod.add(pl);
 pod.position.set(1.6,.75,0);sc.add(pod);
-// listy
-const leafM=M(0x6e9b5c,{roughness:.5,side:THREE.DoubleSide});
-for(let i=0;i<9;i++){const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(.35,.4,.3,1.0,0,1.5);s.bezierCurveTo(-.3,1.0,-.35,.4,0,0);
-  const l=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.01,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2}),leafM);
-  const a=i/9*Math.PI*2;l.position.set(1.6+Math.cos(a)*2.2,.42,Math.sin(a)*1.9);l.rotation.set(-1.25,-a+Math.PI/2,.0);l.scale.setScalar(.6+(i%3)*.25);l.castShadow=true;sc.add(l)}
+// keře
+const bushM=M(0x6e9b5c,{roughness:.8});
+[[-.9,1.6,0,.5],[.4,2.2,0,.4],[4.1,1.5,0,.45],[4.6,.2,0,.35],[3.2,-1.9,0,.5],[-.3,-1.8,0,.4]].forEach(([x,z,y,k],n)=>{const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1,5),bushM);b.position.set(x+0,.0,z);b.scale.set(k*.8,k*.6,k*.8);b.position.y=k*.35;b.castShadow=true;b.receiveShadow=true;sc.add(b)});
 // slunce
-const sun=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshBasicMaterial({color:0xf6c15f}));sun.position.set(6.5,4.2,-12);sc.add(sun);
+const sun=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshBasicMaterial({color:0xf6c15f}));sun.position.set(3.5,4.6,-12);sc.add(sun);
 const halo=new THREE.Mesh(new THREE.SphereGeometry(1.6,48,32),new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,opacity:.35}));halo.position.copy(sun.position);sc.add(halo);
 const key=new THREE.DirectionalLight(0xfff0d0,2.2);key.position.set(4,9,-2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-7});sc.add(key);
 sc.add(new THREE.HemisphereLight(0xf6f3dc,0x4f7a52,.8));
@@ -175,7 +171,7 @@ const clock=new THREE.Clock();
 function frame(){const t=reduce?2:clock.getElapsedTime();mx+=(tx-mx)*.05;my+=(ty-my)*.05;
   lidG.rotation.x=-.55-Math.sin(t*.4)*.15;innerM.emissiveIntensity=1.4+Math.sin(t*1.3)*.2;
   halo.scale.setScalar(1+Math.sin(t*.8)*.05);
-  const cx=narrow?1.6:-.6;cam.position.set(cx+mx*1.5,3.6-my*.8,11);cam.lookAt(narrow?1.6:-.2,1.3,0);
+  const cx=narrow?1.6:-1.2;cam.position.set(cx+mx*1.5,3.6-my*.8,11);cam.lookAt(narrow?1.6:-.8,1.3,0);
   r.render(sc,cam);if(!reduce)requestAnimationFrame(frame)}
 frame();
 </script>

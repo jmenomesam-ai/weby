@@ -233,7 +233,7 @@ const world = new THREE.Group(); scene.add(world);
 
 scene.add(new THREE.HemisphereLight(0xfff6ff, 0xffe2d4, 0.7));
 const key = new THREE.DirectionalLight(0xffffff, 2.0);
-key.position.set(3, 7, 4); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 8;
+key.position.set(3, 7, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 8; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03;
 Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
 scene.add(key);
 
@@ -255,7 +255,7 @@ const basin = new THREE.Mesh(new THREE.LatheGeometry(prof, 96),
 basin.castShadow = true; basin.receiveShadow = true; world.add(basin);
 
 /* hladina vody s vlnkami */
-const waterGeo = new THREE.CircleGeometry(R + 0.08, 96, 0, Math.PI * 2);
+const waterGeo = new THREE.CircleGeometry(R - 0.02, 96, 0, Math.PI * 2);
 const wpos = waterGeo.attributes.position; const wbase = wpos.array.slice();
 const water = new THREE.Mesh(waterGeo, new THREE.MeshPhysicalMaterial({ color: 0xbfeee0, transmission: 0.7, roughness: 0.06, thickness: 0.6, ior: 1.33, transparent: true, opacity: 0.92, clearcoat: 1 }));
 water.rotation.x = -Math.PI / 2; water.position.y = 0.72; world.add(water);

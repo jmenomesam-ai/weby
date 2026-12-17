@@ -72,7 +72,7 @@ textarea{min-height:130px;resize:vertical}
 form .btn{border:0;cursor:pointer;width:100%;font-size:17px;font-family:inherit}
 .pozn{font-size:13px;color:var(--tlum);margin:12px 0 0}
 footer{padding:34px clamp(18px,5vw,80px);border-top:1px solid #2c2d31;color:var(--tlum);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:20;min-height:56px;padding:0 24px;border-radius:40px;background:linear-gradient(135deg,#d9bb85,#a9844d);color:#16171a;font-weight:600;text-decoration:none;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fab{display:none;transition:opacity .25s,transform .25s;position:fixed;right:16px;bottom:16px;z-index:20;min-height:56px;padding:0 24px;border-radius:40px;background:linear-gradient(135deg,#d9bb85,#a9844d);color:#16171a;font-weight:600;text-decoration:none;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media (max-width:860px){
  .intro,.kontakt,.duo{grid-template-columns:1fr}
  .kroky{grid-template-columns:1fr;gap:34px}
@@ -85,6 +85,7 @@ footer{padding:34px clamp(18px,5vw,80px);border-top:1px solid #2c2d31;color:var(
  .duo article{padding:34px 24px}
 }
 @media (max-width:420px){header{padding:18px 16px}.logo{font-size:19px}.htel{padding:0 14px}}
+.fab.skryt{opacity:0;pointer-events:none;transform:translateY(12px)}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -147,6 +148,7 @@ footer{padding:34px clamp(18px,5vw,80px);border-top:1px solid #2c2d31;color:var(
 <footer><span>© Karel Hoza · stěhování těžkých strojů a trezorů</span><span>Nad Ovčírnou IV 344, Zlín</span></footer>
 <a class="fab" href="tel:+420606719669">Zavolat</a>
 <script>
+(function(){var fb=document.querySelector('.fab'),b=document.querySelector('.btns');if(fb&&b&&'IntersectionObserver' in window){fb.classList.add('skryt');new IntersectionObserver(function(e){fb.classList.toggle('skryt',e[0].isIntersecting)}).observe(b)}})();
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
 var b='Jméno: '+f.jm.value+'\nTelefon: '+f.tl.value+'\n\n'+f.zp.value;
 location.href='mailto:hozakarel@seznam.cz?subject='+encodeURIComponent('Poptávka stěhování')+'&body='+encodeURIComponent(b);});
@@ -166,8 +168,8 @@ host.appendChild(r.domElement);host.classList.add('gl-on');
 const sc=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(32,1,.1,100);
-const steel=new THREE.MeshPhysicalMaterial({color:0x454a53,metalness:.7,roughness:.32,clearcoat:.6,clearcoatRoughness:.25});
-const steel2=new THREE.MeshPhysicalMaterial({color:0x50555f,metalness:.75,roughness:.26,clearcoat:.8});
+const steel=new THREE.MeshPhysicalMaterial({color:0x6a707b,metalness:.6,roughness:.3,clearcoat:.6,clearcoatRoughness:.25});
+const steel2=new THREE.MeshPhysicalMaterial({color:0x7a808b,metalness:.65,roughness:.24,clearcoat:.8});
 const brass=new THREE.MeshPhysicalMaterial({color:0xc9a66b,metalness:1,roughness:.24});
 const rubber=new THREE.MeshStandardMaterial({color:0x111214,roughness:.8});
 const plate=new THREE.MeshPhysicalMaterial({color:0x50545c,metalness:.9,roughness:.45});
@@ -195,7 +197,7 @@ const handle=new THREE.Mesh(new THREE.TorusGeometry(.32,.025,16,60,Math.PI),plat
 // floor
 const fl=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.55}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
 const key=new THREE.DirectionalLight(0xffe7c2,2.4);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;sc.add(key);
-const rim=new THREE.PointLight(0xc9a66b,8,12);rim.position.set(-3,3,-2);sc.add(rim);
+const fill=new THREE.PointLight(0xdfe6f5,22,16);fill.position.set(3,3,6);sc.add(fill);const rim=new THREE.PointLight(0xc9a66b,14,12);rim.position.set(-3,3,-2);sc.add(rim);
 sc.add(new THREE.AmbientLight(0xffffff,.15));
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;

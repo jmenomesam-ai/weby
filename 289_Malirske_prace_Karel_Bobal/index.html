@@ -59,7 +59,7 @@ input,textarea{font:400 17px Jost;border:1px solid var(--line);border-radius:4px
 textarea{min-height:130px;resize:vertical}
 footer{padding:34px 0;color:var(--mut);font-family:Jost;font-size:14px;border-top:1px solid var(--line)}
 .fcall{display:none;position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;text-decoration:none;font:500 16px Jost;padding:0 24px;min-height:54px;border-radius:4px;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
-@media (max-width:900px){.hero{grid-template-columns:1fr}.room{height:420px;order:2}.copy{padding:40px 0 48px}.calm,.ct{grid-template-columns:1fr;gap:36px}section{padding:76px 0}.hs-head{flex-direction:column;align-items:start}.fcall{display:inline-flex}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.room{height:420px;order:2}.copy{padding:40px 0 48px}.calm,.ct{grid-template-columns:1fr;gap:36px}section{padding:76px 0}.hs-head{flex-direction:column;align-items:start}.fcall{display:inline-flex}footer{padding-bottom:90px}}
 @media (max-width:520px){.wrap{padding:0 18px}.logo{font-size:16px}.tel{font-size:15px}.tel::before{width:14px}.room{height:340px;margin:0 -18px}.panel{padding:30px 24px;min-height:250px}.big{font-size:30px}}
 @media (max-width:380px){.logo{font-size:15px}.tel{font-size:14px}.tel::before{display:none}}
 </style>
@@ -154,6 +154,8 @@ bk.position.set(-.3,4.51,0);bk.traverse(m=>{if(m.isMesh)m.castShadow=true});g.ad
 const brush=new THREE.Group();const hp=[];for(let i=0;i<=10;i++){const t=i/10;hp.push(new THREE.Vector2(.05+Math.sin(t*Math.PI)*.035,t*1.1));}
 brush.add(new THREE.Mesh(new THREE.LatheGeometry(hp,24),oak));const bb=new THREE.Mesh(new RoundedBoxGeometry(.34,.38,.12,3,.04),M(0xf2efe8,.8));bb.position.y=-.15;brush.add(bb);
 brush.position.set(-.1,4.9,.12);brush.rotation.set(.2,0,-.45);brush.traverse(m=>{if(m.isMesh)m.castShadow=true});g.add(brush);
+// vzorniky barev na stene
+[[0xfbfaf7,.9],[0xe3cfae,1.85],[0xc9ab7e,2.8]].forEach(([c,x],i)=>{const k=new THREE.Mesh(new RoundedBoxGeometry(.8,1.25,.05,3,.02),M(c,.8));k.position.set(x,4.3-(i%2)*.3,-1.96);k.rotation.z=(1-i)*.05;k.castShadow=true;k.receiveShadow=true;g.add(k);});
 // latka na zemi
 const cloth=new THREE.Mesh(new RoundedBoxGeometry(3,.04,2.2,3,.02),M(0xf8f6f0,.95,{sheen:1,sheenColor:0xffffff}));cloth.position.set(-.5,.03,.3);cloth.receiveShadow=true;g.add(cloth);
 const resize=()=>{const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const narrow=w/h<1;cam.position.set(9,3.8,narrow?13:9.5);cam.lookAt(-.4,2.6,0);cam.updateProjectionMatrix();};

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jan Adámek – malířské a natěračské práce, Prostějov</title>
+<meta name="description" content="Malířské a natěračské práce, tapetování, nátěry fasád a střech, opravy omítek a úklid po malování. Jan Adámek, Prostějov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f4ecdc;--paper2:#eadfc8;--ink:#1d1a16;--red:#a8321f;--mut:#5e554a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#e7dcc3;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem clamp(1rem,4vw,3.5rem) .6rem;border-bottom:3px double var(--ink);margin:0 clamp(1rem,4vw,3.5rem)}
+.mast .t{font-family:'DM Serif Display';font-size:clamp(1.4rem,3.4vw,2.2rem)}
+.mast .m{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:center}
+.mast a.tel{font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem}
+.band{position:relative;height:clamp(300px,48vw,560px);margin:1.2rem clamp(1rem,4vw,3.5rem) 0;border-radius:6px;overflow:hidden;background:#e9e0cc}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:none;place-items:center}.nogl .fb{display:grid}.nogl #scene{display:none}
+.cap{position:absolute;right:1rem;bottom:.8rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.head{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,5vw,4rem);padding:2.5rem clamp(1rem,4vw,3.5rem) 1rem;align-items:end}
+.head h1{font-size:clamp(2.8rem,8vw,6.6rem);letter-spacing:-.015em}
+.head h1 i{color:var(--red)}
+.head p{font-size:1.15rem;color:var(--mut)}
+.head .btns{margin-top:1.4rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 1.6rem;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-family:inherit;font-size:1rem;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.f{background:var(--ink);color:var(--paper)}
+section{padding:clamp(2.5rem,6vw,5rem) clamp(1rem,4vw,3.5rem)}
+.cols{column-count:2;column-gap:3rem;column-rule:1px solid rgba(29,26,22,.25);font-size:1.12rem}
+.cols p{margin-bottom:1rem}
+.cols p:first-child:first-letter{font-family:'DM Serif Display';float:left;font-size:4.6rem;line-height:.8;padding:.3rem .6rem 0 0;color:var(--red)}
+.sec-h{display:flex;align-items:baseline;gap:1.2rem;border-top:3px solid var(--ink);padding-top:.8rem;margin-bottom:1.8rem}
+.sec-h span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.sec-h h2{font-size:clamp(1.9rem,4vw,3rem)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 2.4rem}
+.list article{border-top:1px solid rgba(29,26,22,.4);padding-top:.9rem}
+.list h3{font-size:1.6rem;margin:.2rem 0 .4rem}.list p{color:var(--mut);font-size:.98rem}
+.list b{font-family:'DM Serif Display';font-weight:400;color:var(--red);font-size:1rem}
+.plate{display:grid;grid-template-columns:5fr 6fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;background:var(--paper2);padding:clamp(1.2rem,3vw,2.5rem);margin:0 clamp(1rem,4vw,3.5rem)}
+.plate img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;box-shadow:10px 10px 0 rgba(29,26,22,.9)}
+.plate figcaption{font-size:.8rem;color:var(--mut);margin-top:1rem;letter-spacing:.06em}
+.plate h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:1rem}.plate p{font-size:1.1rem;color:var(--mut)}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem)}
+.bigtel{display:block;font-family:'DM Serif Display';font-size:clamp(2.2rem,6.6vw,4.4rem);text-decoration:none;color:var(--red);white-space:nowrap;margin:.2rem 0 1rem}
+.line{font-size:1.1rem;margin:.2rem 0}.line a{display:inline-flex;align-items:center;min-height:44px}
+form{display:grid;gap:.9rem}
+label{font-size:.85rem;font-weight:700;letter-spacing:.04em}
+input,textarea{width:100%;min-height:48px;margin-top:.3rem;padding:.7rem .9rem;border:2px solid var(--ink);background:#fbf6ea;font:inherit;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+footer{background:var(--ink);color:#b8ad96;text-align:center;font-size:.85rem;padding:1.4rem 1rem 5.5rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;align-items:center;min-height:52px;padding:0 1.4rem;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:860px){.head,.plate,.contact .grid{grid-template-columns:1fr}.list{grid-template-columns:1fr 1fr}.cols{column-count:1}.mast .m{display:none}.fab{display:inline-flex}}
+@media(max-width:560px){.list{grid-template-columns:1fr}.mast a.tel{display:none}.mast{justify-content:center}}
+@media(max-width:400px){.bigtel{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jan Adámek – malířské a natěračské práce – návrh k nezávaznému posouzení</div>
+<div class="mast"><div class="t">Jan Adámek</div><div class="m">Malířské a natěračské práce · Prostějov</div><a class="tel" href="tel:+420732719351">732 719 351</a></div>
+
+<div class="band">
+ <canvas id="scene" aria-hidden="true"></canvas>
+ <div class="fb" aria-hidden="true"><svg width="300" viewBox="0 0 300 160" fill="none" stroke="#1d1a16" stroke-width="3"><rect x="20" y="20" width="200" height="60" rx="8" fill="#c8553d"/><path d="M220 50h40v50H150v30"/><rect x="140" y="130" width="20" height="24" rx="4" fill="#1d1a16"/></svg></div>
+ <div class="cap">Každá stěna začíná čistým tahem</div>
+</div>
+
+<header class="head">
+ <h1>Barva, která <i>drží</i> a vypadá dobře</h1>
+ <div><p>Nabízím malířské a natěračské práce pro byty, domy i výrobní haly. Od tapetování po nátěry fasád a střech.</p>
+ <div class="btns"><a class="btn f" href="tel:+420732719351">Zavolat 732 719 351</a><a class="btn" href="#kontakt">Napsat e-mail</a></div></div>
+</header>
+
+<section><div class="cols">
+ <p>Malování a natěračské práce patří k věcem, na kterých je poznat pečlivost. Nabízím malířské a natěračské práce od interiéru po fasádu a podle zakázky je doplňuji tapetováním nebo opravami omítek.</p>
+ <p>Provádím nátěry zárubní a radiátorů, opravy omítek, nátěry fasád a střech. Po malování zajišťuji také úklid, aby se do čistého prostoru dalo hned nastěhovat. Pro firmy nabízím stříkání a malování výrobních hal.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="sec-h"><span>Rozsah prací</span><h2>Co nabízím</h2></div>
+ <div class="list">
+  <article><b>01</b><h3>Malířské a natěračské práce</h3><p>Malování a nátěry v bytech, domech i dalších prostorách.</p></article>
+  <article><b>02</b><h3>Tapetování</h3><p>Pečlivé lepení tapet na připravené stěny.</p></article>
+  <article><b>03</b><h3>Zárubně a radiátory</h3><p>Nátěry zárubní a radiátorů.</p></article>
+  <article><b>04</b><h3>Omítky a fasády</h3><p>Opravy omítek a nátěry fasád a střech.</p></article>
+  <article><b>05</b><h3>Úklid po malování</h3><p>Po práci za sebou uklidím.</p></article>
+  <article><b>06</b><h3>Výrobní haly</h3><p>Stříkání a malování výrobních hal.</p></article>
+ </div>
+</section>
+
+<figure class="plate">
+ <div><img src="https://d48-a.sdn.cz/d_48/c_img_QR_p/v5cqkr.jpeg?fl=res,1200,,3" alt="Interiér s tapetou a obloukem v místnosti" loading="lazy"><figcaption>Z realizace: tapeta a čisté hrany stěn.</figcaption></div>
+ <div><h2>Detail rozhoduje</h2><p>Na tapetě i na hladké omítce je vidět, jestli byl podklad připravený. Proto počítám s přípravou stěn, opravou omítek a čistými hranami.</p></div>
+</figure>
+
+<section class="contact" id="kontakt"><div class="sec-h"><span>Kontakt</span><h2>Domluvme si schůzku</h2></div>
+ <div class="grid">
+  <div>
+   <a class="bigtel" href="tel:+420732719351">+420 732 719 351</a>
+   <p class="line"><a href="mailto:adamek.jan23@seznam.cz">adamek.jan23@seznam.cz</a></p>
+   <p class="line">Daliborka 3007/7, 796 01 Prostějov</p>
+   <p class="line"><a href="https://mapy.cz/zakladni?q=Daliborka%203007%2F7%2C%20796%2001%20Prost%C4%9Bjov" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jm" required autocomplete="name"></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete vymalovat nebo natřít?<textarea name="msg" required></textarea></label>
+   <button class="btn f" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+<footer>© Jan Adámek – malířské a natěračské práce · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420732719351">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ const b='Jméno: '+f.jm.value+'\nTelefon: '+f.tel.value+'\n\n'+f.msg.value;
+ location.href='mailto:adamek.jan23@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const cv=document.getElementById('scene');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){document.body.classList.add('nogl')}
+if(renderer){
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.setClearColor(0xe9e0cc);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9e0cc);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.8;
+const cam=new THREE.PerspectiveCamera(30,1,.1,80);cam.position.set(0,.4,12);
+const dl=new THREE.DirectionalLight(0xfff0d8,2.4);dl.position.set(-5,6,7);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.radius=7;
+Object.assign(dl.shadow.camera,{left:-8,right:8,top:6,bottom:-6,far:30});scene.add(dl);
+// stěna s plátnem
+const W=7.4,H=3.6,cw=1480,ch=720;
+const c2=document.createElement('canvas');c2.width=cw;c2.height=ch;const ctx=c2.getContext('2d');
+ctx.fillStyle='#f3efe6';ctx.fillRect(0,0,cw,ch);
+const tex=new THREE.CanvasTexture(c2);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+const wall=new THREE.Mesh(new RoundedBoxGeometry(W,H,.3,6,.08),[0,1,2,3,5,4].map((_,i)=>new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.9})));
+wall.material[4]=new THREE.MeshStandardMaterial({map:tex,roughness:.85});
+wall.position.set(0,.2,0);wall.receiveShadow=true;wall.castShadow=true;scene.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,10),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.62;floor.receiveShadow=true;scene.add(floor);
+// váleček
+const R=new THREE.Group();scene.add(R);
+const fz=document.createElement('canvas');fz.width=256;fz.height=64;const fc=fz.getContext('2d');fc.fillStyle='#f2f0ea';fc.fillRect(0,0,256,64);
+for(let i=0;i<2600;i++){fc.fillStyle='rgba('+(150+Math.random()*80|0)+','+(150+Math.random()*80|0)+','+(140+Math.random()*80|0)+',.55)';fc.fillRect(Math.random()*256,Math.random()*64,2,2)}
+const ft=new THREE.CanvasTexture(fz);
+const rollerMat=new THREE.MeshStandardMaterial({map:ft,roughness:1});
+const roller=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,1.5,48),rollerMat);roller.rotation.z=Math.PI/2;roller.castShadow=true;R.add(roller);
+const capM=new THREE.MeshPhysicalMaterial({color:0x2a2a30,roughness:.3,clearcoat:1});
+[-.78,.78].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.08,24),capM);c.rotation.z=Math.PI/2;c.position.x=x;R.add(c)});
+const wireM=new THREE.MeshStandardMaterial({color:0xc9ccd4,metalness:1,roughness:.25});
+const fc2=new THREE.CatmullRomCurve3([new THREE.Vector3(-.84,0,0),new THREE.Vector3(-.9,0,.25),new THREE.Vector3(-.5,0,.55),new THREE.Vector3(.2,0,.5),new THREE.Vector3(.85,0,.4),new THREE.Vector3(.85,0,0)]);
+R.add(new THREE.Mesh(new THREE.TubeGeometry(fc2,40,.03,8),wireM));
+const hcurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,.5),new THREE.Vector3(0,-.5,.7),new THREE.Vector3(0,-1.3,.95)]);
+R.add(new THREE.Mesh(new THREE.TubeGeometry(hcurve,20,.035,8),wireM));
+const hp=[[0,0],[.1,0],[.12,.2],[.1,1.2],[.14,1.3],[.12,1.45],[0,1.45]].map(p=>new THREE.Vector2(p[0],p[1]));
+const grip=new THREE.Mesh(new THREE.LatheGeometry(hp,24),new THREE.MeshPhysicalMaterial({color:0xa8321f,roughness:.35,clearcoat:.8}));grip.position.set(0,-1.3-1.35,.95);grip.rotation.x=0;R.add(grip);
+// plechovka
+const can=new THREE.Group();scene.add(can);
+const cp=[[0,0],[.52,0],[.55,.03],[.55,.82],[.5,.86],[.46,.86],[.46,.82],[.0,.82]].map(p=>new THREE.Vector2(p[0],p[1]));
+const cm=new THREE.Mesh(new THREE.LatheGeometry(cp,48),new THREE.MeshPhysicalMaterial({color:0xd0d3da,metalness:1,roughness:.3}));cm.castShadow=true;can.add(cm);
+const pt=new THREE.Mesh(new THREE.CircleGeometry(.46,40),new THREE.MeshPhysicalMaterial({color:0xc8553d,roughness:.1,clearcoat:1}));pt.rotation.x=-Math.PI/2;pt.position.y=.74;can.add(pt);
+const lab=new THREE.Mesh(new THREE.CylinderGeometry(.555,.555,.4,48,1,true),new THREE.MeshStandardMaterial({color:0xa8321f,roughness:.6}));lab.position.y=.4;can.add(lab);
+const bail=new THREE.Mesh(new THREE.TorusGeometry(.52,.02,8,40,Math.PI),wireM);bail.position.y=.82;can.add(bail);
+can.position.set(3.9,-1.62,1.2);
+const colors=['#c8553d','#6f9475','#e1b256','#46688b','#b57aa0'];let ci=0,pass=0;
+let prevY=null,t0=0;
+const L=1.5;const sx=cw/W,sy=ch/H;
+function paint(x,y){ // svět -> plátno
+ const px=(x+W/2)*sx,py=(H/2-(y-.2))*sy;return[px,py]}
+let cx=-W/2+L/2,dir=1,yy=1.4,x0=cx;
+function stepSim(dt){
+ yy+=dir*dt*1.7*1.0;
+ if(yy>1.55||yy<-1.3){dir*=-1;yy=Math.max(-1.3,Math.min(1.55,yy));cx+=L*.85;if(cx>W/2-L/2+.4){cx=-W/2+L/2;ci=(ci+1)%colors.length}}
+}
+function draw(y0,y1,cxx){const[a,b]=paint(cxx,y0),[c,d]=paint(cxx,y1);ctx.fillStyle=colors[ci];
+ const top=Math.min(b,d)-14,hh=Math.abs(d-b)+28;ctx.fillRect(a-L*sx/2,top,L*sx,hh);}
+let last=0;const clock=new THREE.Clock();
+function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=30;cam.position.z=Math.max(8.6,10.8/(0.536*(w/h)));cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);size();
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+function frame(){const t=clock.getElapsedTime();const dt=Math.min(t-last,.05);last=t;
+ if(reduce){// statický snímek: do poloviny natřeno
+  if(!reduce.done){reduce.done=1;ci=0;for(let k=0;k<5;k++){let y0=-1.3,y1=1.55;draw(y0,y1,-W/2+L/2+k*L*.85)}cx=-W/2+L/2+4*L*.85;yy=.3;tex.needsUpdate=true}
+ }else{const y0=yy;stepSim(dt);draw(y0,yy,cx);tex.needsUpdate=true}
+ R.position.set(cx,yy,.38);R.rotation.y=0;roller.rotation.x-=dir*dt*3;
+ can.rotation.y=Math.sin(t*.4)*.3;
+ scene.rotation.y=-.12+mx*.2;
+ renderer.render(scene,cam);}
+if(reduce){frame();addEventListener('resize',frame)}else renderer.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

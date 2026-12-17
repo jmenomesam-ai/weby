@@ -98,12 +98,12 @@ footer{padding:30px 0 110px;text-align:center;color:var(--mute);font-size:15px}
 <section class="hero"><div class="wrap">
  <div class="htop">
   <div><span class="lbl">Zlín – Louky</span><h1>Vývoj a výroba <b>modelů kopyt</b></h1></div>
-  <div><p>Poskytuji služby v oblasti vývoje a výroby modelů kopyt. Zavolejte nebo napište a domluvíme se, co potřebujete.</p>
+  <div><p>Vyvíjím a vyrábím modely kopyt. Zavolejte nebo napište a domluvíme se, co potřebujete.</p>
   <div class="btns"><a class="btn" href="tel:+420777555772">Zavolat</a><a class="btn o" href="#kontakt">Napsat poptávku</a></div></div>
  </div>
  <div class="draw">
   <div id="scene" aria-hidden="true"></div>
-  <svg class="dims" viewBox="0 0 1160 560" preserveAspectRatio="none" aria-hidden="true">
+  <svg class="dims" viewBox="0 0 1160 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
    <g stroke="#5f8fd0" stroke-width="1" fill="none">
     <path d="M190 500H970"/><path d="M190 490v20M970 490v20"/>
     <path d="M190 500l12-5v10zM970 500l-12-5v10z" fill="#5f8fd0"/>
@@ -178,13 +178,23 @@ for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i);const nx=v.x;
  const wp=.36+.1*Math.sin((nx+1)/2*Math.PI*.95)-.08*Math.pow(Math.max(0,nx),3);
  let Z=v.z*wp+.07*Math.pow(Math.max(0,nx),2);
  let Y;
- if(v.y>=0){const hp=.3+.82*ss(.55,-.55,nx);Y=Math.min(v.y*hp,.98-.25*ss(-.3,.4,nx));}
+ if(v.y>=0){const hp=.3+1.0*ss(.6,-.6,nx);Y=Math.min(v.y*hp,.98-.25*ss(-.3,.4,nx));}
  else Y=v.y*.14;
  Y+=.22*Math.pow(Math.max(0,nx),2.6)+.04*Math.pow(Math.max(0,-nx),3);
  pa.setXYZ(i,X,Y,Z);}
 g.computeVertexNormals();return g;}
 const last=new THREE.Mesh(lastGeo(180,120),new THREE.MeshPhysicalMaterial({color:0xece2d0,roughness:.42,clearcoat:.5,clearcoatRoughness:.3,sheen:.2}));last.castShadow=true;last.receiveShadow=true;P.add(last);
-const wire=new THREE.Mesh(lastGeo(28,16),new THREE.MeshBasicMaterial({color:0x2d64b8,wireframe:true,transparent:true,opacity:.1}));wire.scale.setScalar(1.012);P.add(wire);
+// vrstevnice podél modelu
+const cm=new THREE.LineBasicMaterial({color:0x2d64b8,transparent:true,opacity:.28});
+for(let k=-8;k<=8;k++){ // řez rovinou x=k*.19: vybereme vrcholy blízko roviny podle poledníků
+ const seg=96,ring=[];for(let i=0;i<=seg;i++){const ang=i/seg*Math.PI*2;const nx=k/8*.97;const rr=Math.sqrt(Math.max(0,1-nx*nx));
+  const v=new THREE.Vector3(nx,Math.sin(ang)*rr,Math.cos(ang)*rr);
+  const X=nx*1.65;const wp=.36+.1*Math.sin((nx+1)/2*Math.PI*.95)-.08*Math.pow(Math.max(0,nx),3);
+  let Z=v.z*wp+.07*Math.pow(Math.max(0,nx),2),Y;
+  if(v.y>=0){const hp=.3+1.0*ss(.6,-.6,nx);Y=Math.min(v.y*hp,.98-.25*ss(-.3,.4,nx));}else Y=v.y*.14;
+  Y+=.22*Math.pow(Math.max(0,nx),2.6)+.04*Math.pow(Math.max(0,-nx),3);
+  ring.push(new THREE.Vector3(X,Y+.004,Z*1.006));}
+ P.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring),cm));}
 // kovová destička nahoře
 const plate=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.025,48),new THREE.MeshPhysicalMaterial({color:0xb8c4d4,metalness:1,roughness:.25}));plate.position.set(-.95,.875,0);P.add(plate);
 const hole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.03,32),new THREE.MeshBasicMaterial({color:0x1a2333}));hole.position.set(-.95,.88,0);P.add(hole);

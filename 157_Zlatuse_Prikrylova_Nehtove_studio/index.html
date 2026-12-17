@@ -30,7 +30,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:1.2
 #scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .9s}
 #scene.ready canvas{opacity:1}#scene.ready .fb{opacity:0}
 .fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s}.fb svg{width:56%}
-.panel{position:relative;z-index:3;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:36px;padding:2.6rem;margin-right:-7rem;box-shadow:0 30px 60px -36px rgba(91,61,99,.5);border:1px solid rgba(255,255,255,.9)}
+.panel{position:relative;z-index:3;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:36px;padding:2.6rem;margin-right:-3rem;box-shadow:0 30px 60px -36px rgba(91,61,99,.5);border:1px solid rgba(255,255,255,.9)}
 .pill{display:inline-block;background:var(--rose);color:var(--berry);font-weight:700;font-size:.85rem;padding:.35rem .9rem;border-radius:999px}
 .panel h1{font-size:clamp(2.1rem,4.2vw,3.4rem);margin:1rem 0}
 .panel h1 span{background:linear-gradient(90deg,#c25b7d,#8f6fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -156,6 +156,7 @@ location.href='mailto:zlatka@pikservis.cz?subject='+encodeURIComponent('Objedná
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 const host=document.getElementById('scene');const tc=document.createElement('canvas');
 if(tc.getContext('webgl2')||tc.getContext('webgl')){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -169,9 +170,9 @@ const gnd=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial
 const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
 function bottle(col,x,z,h){const g=new THREE.Group();
  const glassP=V([[0,0],[.42,0],[.5,.06],[.52,.2],[.52,h-.25],[.45,h-.08],[.22,h],[.2,h+.12],[0,h+.12]]);
- const glass=new THREE.Mesh(new THREE.LatheGeometry(glassP,64),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,roughness:.05,thickness:.5,ior:1.45,clearcoat:1}));glass.castShadow=true;g.add(glass);
+ const glass=new THREE.Mesh(new THREE.LatheGeometry(glassP,64),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.28,roughness:.05,clearcoat:1,depthWrite:false}));glass.castShadow=true;g.add(glass);
  const liqP=V([[0,.07],[.4,.07],[.46,.14],[.46,h-.3],[0,h-.3]]);
- const liq=new THREE.Mesh(new THREE.LatheGeometry(liqP,48),new THREE.MeshPhysicalMaterial({color:col,roughness:.15,clearcoat:1,sheen:.3}));g.add(liq);
+ const liq=new THREE.Mesh(new THREE.LatheGeometry(liqP,48),new THREE.MeshPhysicalMaterial({color:col,roughness:.15,clearcoat:1,sheen:.3,side:THREE.DoubleSide}));g.add(liq);
  const capP=V([[0,0],[.26,0],[.28,.04],[.27,.9],[.22,1.0],[0,1.02]]);
  const cap=new THREE.Mesh(new THREE.LatheGeometry(capP,48),new THREE.MeshPhysicalMaterial({color:0xf6dde3,metalness:.15,roughness:.3,clearcoat:1,sheen:.5,sheenColor:0xffffff}));cap.position.y=h+.1;cap.castShadow=true;g.add(cap);
  g.position.set(x,0,z);S.add(g);return g;}
@@ -179,10 +180,10 @@ const b1=bottle(0xe58aa6,-.75,0,1.35),b2=bottle(0xb79be6,.55,-.45,1.15),b3=bottl
 b3.scale.setScalar(.85);
 // nehtove tipy (mandlovy tvar, zakriveny)
 function nail(col){const s=new THREE.Shape();s.moveTo(-.22,0);s.lineTo(-.22,.42);s.bezierCurveTo(-.22,.72,-.06,.86,0,.9);s.bezierCurveTo(.06,.86,.22,.72,.22,.42);s.lineTo(.22,0);s.quadraticCurveTo(0,-.06,-.22,0);
- const g=new THREE.ExtrudeGeometry(s,{depth:.02,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:24});
- const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,p.getZ(i)-x*x*1.6);}g.computeVertexNormals();
+ let g=new THREE.ExtrudeGeometry(s,{depth:.02,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:24});
+ const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,p.getZ(i)-x*x*1.6);}g=toCreasedNormals(g,1.4);
  const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:col,roughness:.08,clearcoat:1,clearcoatRoughness:.03,sheen:.4,sheenColor:0xffffff}));m.castShadow=true;return m;}
-const nails=[];[[0xe58aa6,-1.75,1.6,.6],[0xb79be6,1.75,1.9,-.2],[0xf3b48e,-1.45,.8,1.3],[0xf6d9de,1.5,.85,.4]].forEach(([c,x,y,r],i)=>{const n=nail(c);const h=new THREE.Group();h.add(n);n.position.y=-.45;h.position.set(x,y,.6);h.rotation.set(.3,r,.4*(i%2?1:-1));S.add(h);nails.push(h);});
+const nails=[];[[0xe58aa6,-1.2,1.9,.6],[0xb79be6,1.75,1.9,-.2],[0xf3b48e,-1.3,.9,1.3],[0xf6d9de,1.5,.85,.4]].forEach(([c,x,y,r],i)=>{const n=nail(c);const h=new THREE.Group();h.add(n);n.position.y=-.45;h.position.set(x,y,.6);h.rotation.set(.3,r,.4*(i%2?1:-1));S.add(h);nails.push(h);});
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function size(){const r=host.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
