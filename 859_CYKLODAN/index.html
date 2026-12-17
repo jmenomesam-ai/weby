@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYKLODAN – cykloservis a prodej kol, Kunovice</title>
+<meta name="description" content="CYKLODAN, Kunovice: cykloservis, zakázková montáž a přestavby kol, prodej elektrokol, jízdních kol, doplňků a náhradních dílů, svářečské práce CO2 a letování mosazí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#2b2540;--soft:#6a6382;--peach:#ffd9c7;--lilac:#dccdf7;--mint:#c9efe0;--coral:#ff7e67;--card:rgba(255,255,255,.72)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:linear-gradient(160deg,#fff3ec 0%,#f1eafd 45%,#e6f7f0 100%);background-attachment:fixed;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.demo{background:var(--ink);color:#efe9ff;text-align:center;font-size:13px;padding:7px 12px}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,5vw,60px);position:relative;z-index:3}
+.brand{display:inline-block;padding:9px 0;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.5rem;text-decoration:none;letter-spacing:.01em}
+.brand i{font-style:normal;color:var(--coral)}
+.nt{font-family:Fredoka,sans-serif;font-weight:500;text-decoration:none;background:var(--card);backdrop-filter:blur(10px);border-radius:99px;padding:10px 22px;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 6px 20px rgba(80,60,140,.12);white-space:nowrap}
+.hero{position:relative;min-height:clamp(560px,78vh,760px);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;right:6%;top:6%;width:48%;height:88%}
+#scene.nogl .fb{display:block}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.7;pointer-events:none}
+.card{position:relative;z-index:2;margin:clamp(10px,3vw,50px) clamp(16px,5vw,60px);max-width:520px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:clamp(24px,3.4vw,42px);border-radius:36px;box-shadow:0 30px 70px rgba(90,60,150,.18)}
+.chip{display:inline-block;background:var(--mint);border-radius:99px;padding:5px 16px;font-size:.85rem;font-weight:700}
+h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.05;margin:14px 0}
+.card p{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:99px;font-family:Fredoka,sans-serif;font-weight:500;font-size:1.05rem;text-decoration:none;background:#fff;box-shadow:0 6px 18px rgba(80,60,140,.12)}
+.btn.p{background:var(--coral);color:#fff;box-shadow:0 10px 26px rgba(255,126,103,.45)}
+.sec{max-width:1200px;margin:auto;padding:clamp(40px,7vw,90px) clamp(16px,5vw,60px)}
+h2{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.1;text-align:center}
+.sub{text-align:center;color:var(--soft);max-width:34em;margin:10px auto 0}
+.bub{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+.bub span{border-radius:99px;padding:14px 26px;font-weight:700;box-shadow:0 8px 22px rgba(90,60,150,.1)}
+.bub span:nth-child(4n+1){background:var(--peach)}.bub span:nth-child(4n+2){background:var(--lilac)}.bub span:nth-child(4n+3){background:var(--mint)}.bub span:nth-child(4n){background:#fff}
+.pics{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:stretch}
+.pics figure{margin:0;position:relative;border-radius:34px;overflow:hidden;box-shadow:0 24px 50px rgba(90,60,150,.2);min-height:260px}
+.pics img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pics figcaption{position:absolute;left:14px;bottom:14px;background:var(--card);backdrop-filter:blur(8px);border-radius:99px;padding:6px 16px;font-size:.88rem;font-weight:500}
+.rate{display:flex;justify-content:center;margin-top:26px}
+.rate span{background:#fff;border-radius:99px;padding:10px 24px;font-weight:700;box-shadow:0 8px 22px rgba(90,60,150,.12)}
+.kon{background:rgba(255,255,255,.6);backdrop-filter:blur(8px);border-radius:48px 48px 0 0}
+.kon .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,80px)}
+.kon h2{text-align:left}
+.bigtel{min-height:44px;display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(2rem,5.4vw,3.6rem);color:var(--coral);text-decoration:none;margin:14px 0;white-space:nowrap}
+.kon a.l{font-weight:700;color:#d6503c}
+.kon p{margin-top:6px}
+form{display:grid;gap:10px}
+label{font-size:.88rem;font-weight:700}
+input,textarea{width:100%;font:inherit;padding:13px 18px;border:2px solid #e2d9f7;background:#fff;border-radius:20px;min-height:48px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+button.btn{border:0;cursor:pointer;font-family:Fredoka,sans-serif}
+footer{text-align:center;font-size:.85rem;color:var(--soft);padding:22px 16px 96px;background:rgba(255,255,255,.6)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;background:var(--coral);color:#fff;font-family:Fredoka,sans-serif;font-weight:500;font-size:1.05rem;text-decoration:none;padding:14px 28px;border-radius:99px;min-height:48px;box-shadow:0 10px 28px rgba(255,126,103,.55)}
+@media(max-width:860px){.pics,.kon .sec{grid-template-columns:1fr}.fab{display:inline-flex}.bigtel{white-space:normal}.hero{min-height:0}#scene{position:relative;height:340px;order:2}.hero{display:flex;flex-direction:column}.card{margin-bottom:0}.kon h2{text-align:left}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: CYKLODAN – návrh k nezávaznému posouzení</div>
+<nav><a class="brand" href="#top">CYKLO<i>DAN</i></a><a class="nt" href="tel:+420604701698">604 701 698</a></nav>
+<main id="top">
+<div class="hero">
+  <span class="blob" style="width:360px;height:360px;background:var(--peach);left:-80px;top:40px"></span><span class="blob" style="width:420px;height:420px;background:var(--lilac);right:-60px;top:-40px"></span>
+  <div id="scene" role="img" aria-label="Trojrozměrné kolo s paprsky a ozubeným převodníkem"><svg class="fb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#2b2540" stroke-width="12"/><circle cx="100" cy="100" r="70" fill="none" stroke="#ff7e67" stroke-width="3"/><path d="M100 100L100 30M100 100L170 100M100 100L30 100M100 100L100 170M100 100L150 50M100 100L50 150M100 100L150 150M100 100L50 50" stroke="#aaa" stroke-width="2"/></svg></div>
+  <div class="card">
+    <span class="chip">Kunovice · cykloservis</span>
+    <h1>Kola, která jedou, jak mají.</h1>
+    <p>Provozujeme cykloservis. Nabízíme zakázkovou montáž, přestavby, prodej elektrokol a jízdních kol, doplňků a sportovních potřeb i náhradních dílů.</p>
+    <div class="row"><a class="btn p" href="tel:+420604701698">Zavolat 604 701 698</a><a class="btn" href="#kontakt">Napsat</a></div>
+  </div>
+</div>
+
+<section class="sec">
+  <h2>S čím vám pomůžeme</h2>
+  <p class="sub">Servis, stavba i prodej na jednom místě v Kunovicích.</p>
+  <div class="bub"><span>Cykloservis</span><span>Zakázková montáž</span><span>Přestavby kol</span><span>Prodej elektrokol</span><span>Prodej jízdních kol</span><span>Doplňky a sportovní potřeby</span><span>Náhradní díly</span><span>Svářečské práce CO2</span><span>Letování mosazí</span></div>
+  <div class="rate"><span>95 % spokojenosti · 2 hodnocení na Firmy.cz</span></div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="pics">
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_F_L/TCQDzI.jpeg?fl=res,1200,,3" width="1200" height="800" loading="lazy" alt="Dílna cykloservisu s kolem Trek ve stojanu a nářadím na stěně"><figcaption>Dílna cykloservisu</figcaption></figure>
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gT_t/CTXERO.jpeg?fl=res,1200,,3" width="1200" height="760" loading="lazy" alt="Vjezd do provozovny CYKLODAN s cedulí a kolem opřeným o zeď"><figcaption>Provozovna ve V Zátiší</figcaption></figure>
+  </div>
+</section>
+
+<section class="kon" id="kontakt"><div class="sec">
+  <div><h2>Přijeďte nebo zavolejte.</h2>
+    <a class="bigtel" href="tel:+420604701698">+420 604 701 698</a>
+    <p><a class="l" href="mailto:info@cyklodan.cz">info@cyklodan.cz</a></p><br>
+    <p>V Zátiší 909<br>686 04 Kunovice<br><a class="l" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=V%20Z%C3%A1ti%C5%A1%C3%AD%20909%2C%20686%2004%20Kunovice">Zobrazit na Mapy.cz →</a></p></div>
+  <form id="f"><label for="n">Jméno</label><input id="n" required autocomplete="name"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"><label for="m">Co potřebuje vaše kolo?</label><textarea id="m" required></textarea><button class="btn p">Odeslat e-mailem</button></form>
+</div></section>
+</main>
+<footer>CYKLODAN · V Zátiší 909, 686 04 Kunovice · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420604701698">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
+location.href='mailto:info@cyklodan.cz?subject='+encodeURIComponent('Dotaz z webu – '+g('n'))+'&body='+encodeURIComponent(g('m')+'\n\nJméno: '+g('n')+'\nTelefon: '+g('t'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(R.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(-4,6,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});scene.add(key);
+const root=new THREE.Group();scene.add(root);
+const wheel=new THREE.Group();root.add(wheel);
+const tire=new THREE.Mesh(new THREE.TorusGeometry(1.9,.2,32,128),new THREE.MeshStandardMaterial({color:0x2a2733,roughness:.8,metalness:0}));tire.castShadow=true;wheel.add(tire);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(1.73,.07,24,128),new THREE.MeshStandardMaterial({color:0xff7e67,metalness:.55,roughness:.28}));rim.castShadow=true;wheel.add(rim);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.5,40),new THREE.MeshStandardMaterial({color:0xe8e4f2,metalness:1,roughness:.25}));hub.rotation.x=Math.PI/2;hub.castShadow=true;wheel.add(hub);
+for(const z of[-.22,.22]){const fl=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.05,40),new THREE.MeshStandardMaterial({color:0xe8e4f2,metalness:1,roughness:.25}));fl.rotation.x=Math.PI/2;fl.position.z=z;wheel.add(fl)}
+const sm=new THREE.MeshStandardMaterial({color:0xd5d3de,metalness:1,roughness:.25});
+const up=new THREE.Vector3(0,1,0);
+const N=32;
+for(let i=0;i<N;i++){const a=i/N*Math.PI*2,side=i%2?1:-1,off=(i%4<2?1:-1)*.28;
+const p1=new THREE.Vector3(Math.cos(a+off)*.3,Math.sin(a+off)*.3,side*.22),p2=new THREE.Vector3(Math.cos(a)*1.68,Math.sin(a)*1.68,0);
+const d=p2.clone().sub(p1),len=d.length();
+const sp=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,len,6),sm);sp.position.copy(p1).addScaledVector(d,.5);sp.quaternion.setFromUnitVectors(up,d.normalize());wheel.add(sp)}
+// ozubený převodník
+function ring(teeth,ro,ri){const s=new THREE.Shape();for(let i=0;i<teeth;i++){const a=i/teeth*Math.PI*2,w=Math.PI*2/teeth;
+const P=(r,o)=>[Math.cos(a+o*w)*r,Math.sin(a+o*w)*r];const q=[P(ri,0),P(ro,.2),P(ro,.45),P(ri,.65)];q.forEach((p,j)=>{if(!i&&!j)s.moveTo(...p);else s.lineTo(...p)})}
+s.closePath();const h=new THREE.Path();h.absarc(0,0,ri*.55,0,Math.PI*2,true);s.holes.push(h);
+for(let k=0;k<5;k++){const a=k/5*Math.PI*2,q=new THREE.Path();q.absarc(Math.cos(a)*ri*.78,Math.sin(a)*ri*.78,ri*.12,0,Math.PI*2,true);s.holes.push(q)}
+return new THREE.ExtrudeGeometry(s,{depth:.08,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2,curveSegments:16})}
+const cr=new THREE.Mesh(ring(34,.95,.86),new THREE.MeshStandardMaterial({color:0xb9a6f0,metalness:.9,roughness:.3}));cr.position.set(2.7,-1.3,.4);cr.castShadow=true;root.add(cr);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+const wide=w>800;cam.position.set(0,.4,wide?15:14);cam.lookAt(0,0,0);root.position.set(wide?2.9:-.9,wide?-.4:0,0);root.scale.setScalar(wide?1.2:1)}
+new ResizeObserver(size).observe(host);size();
+let ry=0,rx=0;
+function frame(t){const s=t/1000;
+if(!reduce){wheel.rotation.z=-s*.5;cr.rotation.z=s*.9;ry+=((mx*.8)-ry)*.05;rx+=((my*.3)-rx)*.05}
+root.rotation.y=-.5+ry;root.rotation.x=rx;R.render(scene,cam)}
+if(reduce){setTimeout(()=>frame(0),50);setTimeout(()=>frame(0),900)}else R.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

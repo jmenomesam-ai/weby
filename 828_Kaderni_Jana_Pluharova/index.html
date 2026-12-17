@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadeřnictví Jana Pluhařová – Zdounky</title>
+<meta name="description" content="Dámské a pánské kadeřnictví ve Zdounkách. Zavolejte a domluvte se na termínu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--kraft:#e6d3b1;--kraft2:#d9c19a;--wood:#4a3020;--ink:#2f2016;--green:#3f5b3a;--rust:#b4572c}
+*{box-sizing:border-box;margin:0}
+body{font-family:Alegreya,Georgia,serif;font-size:1.2rem;color:var(--ink);background:var(--kraft);line-height:1.55;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3{font-weight:800;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:3px}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--rust)}
+.bar{background:var(--wood);color:#f3e5c8;text-align:center;font-size:.9rem;padding:.45rem 1rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.hero{position:relative;background:linear-gradient(180deg,#5a3b27 0%,#3b2417 100%);color:#f6ead2;min-height:660px;overflow:hidden;border-bottom:10px solid var(--wood)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.18) 118px 120px);pointer-events:none}
+#stage{position:absolute;inset:0;z-index:1}
+#stage canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:none;place-items:center}
+.nogl .fb{display:grid}.fb svg{width:min(280px,50%)}
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font:800 1.5rem Alegreya;text-decoration:none}
+.brand small{display:block;font:700 1.35rem Caveat;color:#f0b68a;margin-top:-6px}
+.call-s{border:2px solid #f6ead2;padding:.4rem 1.1rem;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;border-radius:4px;white-space:nowrap}
+.call-s:hover{background:#f6ead2;color:var(--wood)}
+.copy{position:relative;z-index:3;max-width:520px;padding:70px 0 90px}
+.copy .hand{font-size:2rem;color:#f0b68a;display:block;transform:rotate(-3deg);margin-bottom:6px}
+.copy h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:16px}
+.copy p{font-size:1.3rem;color:#ead9ba;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.7rem;font:800 1.15rem Alegreya;text-decoration:none;border-radius:4px;border:2px solid transparent}
+.btn.p{background:var(--rust);color:#fff6e4;box-shadow:0 4px 0 #6f3216}
+.btn.p:hover{transform:translateY(2px);box-shadow:0 2px 0 #6f3216}
+.btn.s{border-color:#f6ead2;color:#f6ead2}
+.btn.s:hover{background:#f6ead2;color:var(--wood)}
+.story{padding:80px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.paper{background:#f2e5c9;padding:34px 30px 38px;border:2px solid var(--wood);position:relative;box-shadow:6px 6px 0 rgba(74,48,32,.3)}
+.paper:nth-child(1){transform:rotate(-1deg)}.paper:nth-child(2){transform:rotate(1deg)}
+.paper::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(190,150,90,.6);transform:rotate(-2deg)}
+.paper h2{font-size:2.2rem;margin-bottom:8px;color:var(--green)}
+.note{text-align:center;padding:70px 0 20px}
+.note .hand{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;display:block}
+.note p{max-width:34em;margin:14px auto 0}
+.contact{margin:50px 0 60px;background:var(--wood);color:#f6ead2;padding:50px 40px;border-radius:6px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;outline:3px dashed rgba(246,234,210,.4);outline-offset:-14px}
+.contact h2{font-size:2.3rem;margin-bottom:6px}
+.bigtel{display:block;font:800 clamp(1.65rem,8vw,3.6rem)/1.05 Alegreya;color:#fff;text-decoration:none;margin:10px 0;white-space:nowrap}
+.contact address{font-style:normal;color:#e6d3b1}
+.col{display:flex;flex-direction:column;gap:14px}
+.col p{color:#e6d3b1}
+footer{text-align:center;padding:0 0 110px;font-size:.95rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;min-height:56px;padding:0 26px;background:var(--rust);color:#fff6e4;font:800 1.15rem Alegreya;text-decoration:none;border-radius:4px;box-shadow:0 4px 0 #6f3216,0 10px 22px rgba(0,0,0,.35)}
+@media(max-width:820px){
+ .hero{min-height:0}
+ #stage{position:relative;height:320px;z-index:1}
+ .hero{display:flex;flex-direction:column}
+ .top{order:-2;padding:16px 22px}.hero>.wrap-in{order:2}
+ .copy{padding:20px 0 50px}
+ .story,.contact{grid-template-columns:1fr}
+ .contact{padding:34px 22px}.paper:nth-child(n){transform:none}
+ .fab{display:inline-flex}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Kadeřnictví Jana Pluhařová – návrh k nezávaznému posouzení</div>
+<header class="hero" id="top">
+ <div id="stage" aria-hidden="true"><div class="fb"><svg viewBox="0 0 120 200" fill="none" stroke="#e6d3b1" stroke-width="6" stroke-linecap="round"><path d="M60 100L25 10M60 100L95 10"/><circle cx="35" cy="150" r="22"/><circle cx="85" cy="150" r="22"/></svg></div></div>
+ <div class="wrap top" style="width:100%"><a class="brand" href="#top">Kadeřnictví<small>Jana Pluhařová</small></a><a class="call-s" href="tel:+420737620273">737 620 273</a></div>
+ <div class="wrap wrap-in" style="width:100%">
+  <div class="copy">
+   <span class="hand">dámské i pánské</span>
+   <h1>Kadeřnictví ve Zdounkách</h1>
+   <p>Provozuji dámské a pánské kadeřnictví. Domluvte si termín telefonicky.</p>
+   <div class="btns"><a class="btn p" href="tel:+420737620273">Zavolat 737 620 273</a><a class="btn s" href="#kontakt">Kde mě najdete</a></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="story" id="sluzby">
+  <article class="paper"><h2>Dámské kadeřnictví</h2><p>Pro ženy, které chtějí mít vlasy upravené podle sebe.</p></article>
+  <article class="paper"><h2>Pánské kadeřnictví</h2><p>Pro muže, kteří chtějí mít upravený střih.</p></article>
+ </section>
+ <section class="note">
+  <span class="hand">Stačí zavolat.</span>
+  <p>Najdete mě ve Zdounkách na Nádražní ulici. Nejrychleji se domluvíte po telefonu.</p>
+ </section>
+ <section class="contact" id="kontakt">
+  <div>
+   <h2>Kontakt</h2>
+   <a class="bigtel" href="tel:+420737620273">+420 737 620 273</a>
+   <address>Kadeřnictví Jana Pluhařová<br>Nádražní 395, 768 02 Zdounky</address>
+  </div>
+  <div class="col">
+   <p>E-mail nemám uvedený, zavolejte prosím.</p>
+   <a class="btn p" href="tel:+420737620273">Zavolat</a>
+   <a class="btn s" href="https://mapy.cz/zakladni?q=N%C3%A1dra%C5%BEn%C3%AD%20395%2C%20768%2002%20Zdounky" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+  </div>
+ </section>
+</main>
+<footer>Kadeřnictví Jana Pluhařová · Zdounky</footer>
+<a class="fab" href="tel:+420737620273">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){document.getElementById('top').classList.add('nogl')}
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ stage.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const L=new THREE.SpotLight(0xffe2b8,260,40,.6,.6,1.6);L.position.set(-4,7,8);L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=6;scene.add(L);
+ const steel=new THREE.MeshPhysicalMaterial({color:0xdfe3e8,metalness:1,roughness:.16,clearcoat:.5});
+ const dark=new THREE.MeshPhysicalMaterial({color:0x9aa1aa,metalness:1,roughness:.3});
+ const rig=new THREE.Group();scene.add(rig);
+ const sc=new THREE.Group();rig.add(sc);
+ const ex={depth:.07,bevelEnabled:true,bevelSize:.035,bevelThickness:.035,bevelSegments:5,curveSegments:16};
+ function half(sign){
+  const g=new THREE.Group();
+  const b=new THREE.Shape();b.moveTo(-.06,-.1);b.lineTo(.26,-.1);b.bezierCurveTo(.24,.9,.16,2.0,0,3.3);b.bezierCurveTo(-.02,2,-.06,1,-.06,-.1);
+  const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(b,ex),steel);blade.castShadow=true;g.add(blade);
+  const s=new THREE.Shape();s.moveTo(-.06,.05);s.lineTo(.26,.05);s.lineTo(.5,-1.05);s.lineTo(.2,-1.1);s.closePath();
+  const shank=new THREE.Mesh(new THREE.ExtrudeGeometry(s,ex),steel);shank.castShadow=true;g.add(shank);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.095,24,64),steel);ring.scale.set(1,1.25,1);ring.position.set(.78,-1.85,.035);ring.castShadow=true;g.add(ring);
+  const rest=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.28,6,12),dark);rest.position.set(.56,-1.15,.035);rest.rotation.z=.2;g.add(rest);
+  g.scale.x=sign;g.position.z=sign>0?0:.12;
+  return g;
+ }
+ const A=half(1),B=half(-1);sc.add(A,B);
+ const screw=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.34,32),new THREE.MeshPhysicalMaterial({color:0xc9a15b,metalness:1,roughness:.25}));screw.rotation.x=Math.PI/2;screw.position.set(.1,.1,.06);sc.add(screw);
+ sc.position.set(0,.4,0);sc.rotation.z=-.5;
+ // holicí štětka
+ const comb=new THREE.Group();rig.add(comb);
+ const wood=new THREE.MeshPhysicalMaterial({color:0x7a3d1c,roughness:.35,clearcoat:.8,clearcoatRoughness:.25});
+ const pts=[[0,0],[.28,0],[.36,.12],[.3,.5],[.2,.95],[.26,1.2],[.4,1.4],[.46,1.5],[0,1.5]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const handle=new THREE.Mesh(new THREE.LatheGeometry(pts,48),wood);handle.castShadow=true;comb.add(handle);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.43,.05,16,48),new THREE.MeshPhysicalMaterial({color:0xc9a15b,metalness:1,roughness:.25}));ring.rotation.x=Math.PI/2;ring.position.y=1.52;comb.add(ring);
+ const hair=new THREE.MeshPhysicalMaterial({color:0xe8dcc0,roughness:.8,sheen:1});
+ const bristles=new THREE.Mesh(new THREE.SphereGeometry(.5,40,24,0,Math.PI*2,0,Math.PI/1.7),hair);bristles.scale.set(.9,1.5,.9);bristles.position.y=1.55;bristles.castShadow=true;comb.add(bristles);
+ comb.scale.setScalar(1.0);comb.position.set(1.6,-2.5,.6);comb.rotation.z=-.3;
+ const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,30),new THREE.ShadowMaterial({opacity:.3}));wall.position.z=-1.2;wall.receiveShadow=true;scene.add(wall);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+ const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const wide=w>820;cam.position.set(0,.2,wide?14:16);cam.lookAt(0,0,0);rig.position.x=wide?w/h*1.9:0;cam.updateProjectionMatrix()};
+ new ResizeObserver(resize).observe(stage);resize();
+ const clock=new THREE.Clock();
+ const frame=()=>{const t=reduce?1:clock.getElapsedTime();
+  const open=.16+.14*Math.sin(t*1.4);A.rotation.z=-open;B.rotation.z=open;
+  rig.rotation.y=Math.sin(t*.45)*.5+mx*.2;rig.rotation.x=my*.08;
+  comb.rotation.y=t*.5;
+  renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)};
+ frame();
+}
+</script>
+</body>
+</html>

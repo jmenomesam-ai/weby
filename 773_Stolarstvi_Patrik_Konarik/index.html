@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stolařství Patrik Koňařík – nábytek na zakázku, Velké Karlovice</title>
+<meta name="description" content="Stolařství Patrik Koňařík z Velkých Karlovic: výroba nábytku na zakázku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f5f2ea;--sage:#a9b59d;--sage2:#dfe5d6;--wood:#d8bd96;--ink:#26302a;--mute:#5c675f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #3f5a46;outline-offset:3px;border-radius:4px}
+.strip{background:var(--ink);color:#e9eee3;font-size:.78rem;text-align:center;padding:.4rem .8rem}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.stage{position:relative;height:min(86vh,800px);min-height:560px;background:linear-gradient(180deg,#eef0e6 0%,#f5f2ea 100%);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,4vw,3.5rem);gap:1rem}
+nav .mark{font-family:'Instrument Serif',serif;font-size:1.5rem;text-decoration:none;white-space:nowrap}
+nav a.tel{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:99px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);white-space:nowrap}
+.card{position:absolute;z-index:2;left:clamp(1rem,4vw,3.5rem);bottom:clamp(1.2rem,5vh,3.2rem);width:min(460px,calc(100% - 2rem));background:rgba(250,248,242,.86);backdrop-filter:blur(14px);border-radius:28px;padding:2rem 2rem 1.8rem;box-shadow:0 20px 60px rgba(38,48,42,.14)}
+.card small{letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;font-size:.72rem}
+.card h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.6rem,5vw,3.9rem);line-height:1;margin:.5rem 0 .8rem}
+.card p{margin:0 0 1.3rem;color:var(--mute)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.5rem;border-radius:99px;text-decoration:none;font-weight:700;background:var(--ink);color:#f5f2ea;border:2px solid var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:#3f5a46;border-color:#3f5a46;color:#fff}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:flex-end;padding-right:8%}
+.nogl .fallback{display:flex}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.intro{padding-block:5rem 3rem;display:grid;grid-template-columns:5fr 6fr;gap:4rem;align-items:start}
+.intro h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.05;margin:0}
+.intro p{margin:0 0 1rem;color:var(--mute);font-size:1.12rem}
+.hl{padding:1rem 0 4rem}
+.hl h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.9rem;margin:0 0 1rem;padding:0 clamp(1rem,4vw,2.5rem);max-width:1120px;margin-inline:auto}
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem clamp(1rem,4vw,2.5rem) 1.2rem;scrollbar-width:thin}
+.q{flex:0 0 min(290px,78vw);scroll-snap-align:start;border-radius:26px;padding:1.6rem;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.q:nth-child(1){background:var(--sage2)}.q:nth-child(2){background:#ece1cf}.q:nth-child(3){background:#e6e9e1}.q:nth-child(4){background:#e8dccb}
+.q b{font-family:'Instrument Serif',serif;font-weight:400;font-size:2.8rem;line-height:1;color:#7d8c72}
+.q p{margin:.5rem 0 0;font-size:1.08rem;line-height:1.4}
+.contact{background:var(--sage2);padding:4.5rem 0;border-radius:40px 40px 0 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.contact h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.05;margin:0 0 1rem}
+.bigtel{display:block;font-family:'Instrument Serif',serif;font-size:clamp(2.1rem,9.4vw,3.8rem);line-height:1.1;text-decoration:none;white-space:nowrap;margin:.3rem 0 1rem}
+.bigtel:hover{text-decoration:underline}
+.kv{margin:.25rem 0;overflow-wrap:anywhere}
+.map{display:inline-flex;min-height:44px;align-items:center;font-weight:700;margin-top:.4rem}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
+input,textarea{font:inherit;font-weight:400;padding:.8rem 1rem;border-radius:16px;border:1.5px solid #b9c4ae;background:#fbfaf6;color:var(--ink);width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
+footer{background:var(--sage2);text-align:center;font-size:.85rem;color:var(--mute);padding:0 1rem 6rem}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 1.4rem;border-radius:99px;background:var(--ink);color:#f5f2ea;font-weight:800;text-decoration:none;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:860px){
+ body{font-size:16.5px}
+ .stage{height:auto;min-height:0;display:flex;flex-direction:column}
+ .stage canvas{position:relative;height:56vh;min-height:360px;order:1}
+ nav{position:relative;order:0;padding:.8rem 1rem}
+ nav a.tel{display:none}
+ .card{position:relative;order:2;left:auto;bottom:auto;width:auto;margin:-2.5rem 1rem 1.5rem;padding:1.6rem 1.4rem}
+ .intro,.cgrid{grid-template-columns:1fr;gap:1.6rem}
+ .intro{padding-top:3rem}
+ .fab{display:inline-flex}
+ .fallback{position:relative;height:300px;order:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Stolařství Patrik Koňařík – návrh k nezávaznému posouzení</div>
+<header class="stage" id="stage">
+ <canvas id="gl" role="img" aria-label="Trojrozměrná scéna: jídelní stůl, židle, komoda a závěsná lampa ze světlého dřeva"></canvas>
+ <div class="fallback" aria-hidden="true"><svg viewBox="0 0 320 240" width="320" height="240"><rect x="60" y="100" width="200" height="14" rx="6" fill="#d8bd96"/><g fill="#b99b72"><rect x="76" y="114" width="10" height="90"/><rect x="234" y="114" width="10" height="90"/></g><rect x="110" y="140" width="40" height="12" rx="5" fill="#a9b59d"/></svg></div>
+ <nav>
+  <a class="mark" href="#top">Stolařství Patrik Koňařík</a>
+  <a class="tel" href="tel:+420606110348">606 110 348</a>
+ </nav>
+ <div class="card" id="top">
+  <small>Velké Karlovice</small>
+  <h1>Nábytek na zakázku</h1>
+  <p>Stolařství Patrik Koňařík se zabývá výrobou nábytku na zakázku.</p>
+  <div class="row">
+   <a class="btn" href="tel:+420606110348">Zavolat 606 110 348</a>
+   <a class="btn ghost" href="#kontakt">Napsat</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<div class="wrap intro">
+ <h2>Kus nábytku, který <em>sedí</em> do vašeho prostoru.</h2>
+ <div>
+  <p>Nábytek na zakázku vzniká tak, aby sloužil přesně tam, kde ho potřebujete: ve výšce, šířce a barvě, které vám vyhovují.</p>
+  <p>Stačí zavolat nebo napsat, co hledáte. Třeba stůl, židle, komodu nebo policy. Probereme to společně.</p>
+ </div>
+</div>
+
+<section class="hl" aria-labelledby="qh">
+ <h3 id="qh">Čtyři otázky na začátek</h3>
+ <div class="rail" tabindex="0" aria-label="Čtyři otázky">
+  <div class="q"><b>01</b><p>Kam bude nábytek patřit a k čemu ho budete používat?</p></div>
+  <div class="q"><b>02</b><p>Jaký prostor máte a jaký rozměr potřebujete?</p></div>
+  <div class="q"><b>03</b><p>Z jakého dřeva a v jakém odstínu se vám líbí?</p></div>
+  <div class="q"><b>04</b><p>Do kdy ho chcete mít doma?</p></div>
+ </div>
+</section>
+</main>
+
+<section class="contact" id="kontakt">
+ <div class="wrap cgrid">
+  <div>
+   <h2>Ozvěte se</h2>
+   <a class="bigtel" href="tel:+420606110348">+420 606 110 348</a>
+   <p class="kv">E-mail: <a href="mailto:konarik.patrik@seznam.cz">konarik.patrik@seznam.cz</a></p>
+   <p class="kv">Velké Karlovice 219, 756 06</p>
+   <a class="map" href="https://mapy.cz/zakladni?q=Velk%C3%A9%20Karlovice%20219%2C%20756%2006" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a>
+  </div>
+  <form id="f" novalidate>
+   <label>Jméno<input id="fn" autocomplete="name"></label>
+   <label>Telefon nebo e-mail<input id="fc" autocomplete="tel"></label>
+   <label>Co byste chtěli vyrobit?<textarea id="fm"></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+<footer>Stolařství Patrik Koňařík · Velké Karlovice 219, 756 06</footer>
+<a class="fab" href="tel:+420606110348" aria-label="Zavolat Stolařství Patrik Koňařík">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();
+ var n=document.getElementById('fn').value,c=document.getElementById('fc').value,m=document.getElementById('fm').value;
+ location.href='mailto:konarik.patrik@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Dobrý den,\n\n'+m+'\n\nJméno: '+n+'\nKontakt: '+c);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage'),canvas=document.getElementById('gl');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<800?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,80);
+
+ function grain(base,dark,seed,vertical){
+  const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');
+  g.fillStyle=base;g.fillRect(0,0,512,512);let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<120;i++){const p=r()*512,w=.6+r()*2;g.globalAlpha=.04+r()*.1;g.fillStyle=dark;
+   if(vertical)g.fillRect(p,0,w,512);else g.fillRect(0,p,512,w);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+ const oak=new THREE.MeshPhysicalMaterial({map:grain('#d9bf98','#8a6a3f',5,false),roughness:.6,clearcoat:.15});
+ const oak2=new THREE.MeshPhysicalMaterial({map:grain('#cfb084','#7a5a30',9,true),roughness:.6,clearcoat:.15});
+ const sage=new THREE.MeshPhysicalMaterial({color:0xa9b59d,roughness:.7});
+ const white=new THREE.MeshPhysicalMaterial({color:0xf3f1ea,roughness:.55});
+ const flo=grain('#e4d3b4','#a98b5a',3,true);flo.repeat.set(3,2);
+ const floorM=new THREE.MeshStandardMaterial({map:flo,roughness:.7});
+ const wallM=new THREE.MeshStandardMaterial({color:0xe9ece0,roughness:.95});
+ const world=new THREE.Group();scene.add(world);
+ const add=(g,m,x,y,z,p=world)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;};
+ const rb=(w,h,d,r=.02)=>new RoundedBoxGeometry(w,h,d,4,r);
+ const leg=(rt,rbm,h)=>new THREE.CylinderGeometry(rt,rbm,h,20);
+
+ // podlaha a stěna
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,14),floorM);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;world.add(floor);
+ const wall=new THREE.Mesh(new THREE.PlaneGeometry(50,6),wallM);wall.position.set(0,3,-2.6);wall.receiveShadow=true;world.add(wall);
+ add(rb(50,.12,.05,.02),white,0,.06,-2.57);
+ // koberec
+ add(new THREE.CylinderGeometry(2.0,2.0,.02,64),sage,0,.012,.1).scale.z=.72;
+
+ // stůl
+ add(rb(2.1,.07,1.0,.03),oak,0,.78,0);
+ add(rb(1.8,.1,.7,.03),oak2,0,.70,0);
+ [[-.9,-.4],[.9,-.4],[-.9,.4],[.9,.4]].forEach(([x,z])=>add(leg(.05,.032,.74),oak2,x,.37,z));
+ // židle
+ function chair(x,z,ry){
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;world.add(g);
+  add(rb(.5,.055,.48,.025),oak,0,.46,0,g);
+  [[-.2,-.19],[.2,-.19],[-.2,.19],[.2,.19]].forEach(([lx,lz],i)=>{const l=add(leg(.032,.02,.45),oak2,lx,.225,lz,g);});
+  [-.2,.2].forEach(lx=>{const p=add(leg(.026,.024,.58),oak2,lx,.74,-.22,g);p.rotation.x=-.1;});
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.21,.99,-.25),new THREE.Vector3(-.1,1.02,-.28),new THREE.Vector3(.1,1.02,-.28),new THREE.Vector3(.21,.99,-.25)]);
+  add(new THREE.TubeGeometry(curve,24,.03,10,false),oak,0,0,0,g);
+  const cur2=new THREE.CatmullRomCurve3([new THREE.Vector3(-.21,.8,-.235),new THREE.Vector3(0,.82,-.26),new THREE.Vector3(.21,.8,-.235)]);
+  add(new THREE.TubeGeometry(cur2,20,.025,10,false),oak,0,0,0,g);
+  add(rb(.44,.025,.44,.012),sage,0,.5,0,g);
+  return g;}
+ chair(-.5,.95,Math.PI);chair(.55,.95,Math.PI-.15);chair(-.45,-.95,0.1);
+ // vaza na stole
+ const vp=[[0,0],[.07,0],[.11,.1],[.08,.22],[.04,.3],[.05,.34],[0,.34]].map(p=>new THREE.Vector2(p[0],p[1]));
+ add(new THREE.LatheGeometry(vp,28),white,.1,.83,0);
+ [[.1,.5,.0,.05],[.12,.46,.05,.04],[.07,.44,-.05,.04]].forEach(([x,y,z,r])=>{add(leg(.004,.004,.45),sage,x,.83+.52,z).rotation.z=(x-.1)*3;add(new THREE.IcosahedronGeometry(r*1.4,1),sage,.1+(x-.1)*1.7,.83+.78,z*1.2);});
+ // komoda u stěny
+ const KX=2.0;
+ add(rb(2.0,.62,.46,.03),oak2,KX,.62,-2.3);
+ [[-.5,0],[.5,0]].forEach(([dx])=>{add(rb(.94,.5,.02,.01),oak,KX+dx,.62,-2.06);add(new THREE.CylinderGeometry(.018,.018,.05,14),white,KX+dx*.12,.62,-2.03).rotation.x=Math.PI/2;});
+ [[-.85,-2.1],[.85,-2.1],[-.85,-2.5],[.85,-2.5]].forEach(([dx,z])=>add(leg(.03,.02,.3),oak,KX+dx,.15,z));
+ add(rb(1.4,.04,.22,.015),oak,KX,1.9,-2.48);
+ add(rb(.26,.34,.02,.01),sage,KX-.4,2.15,-2.56);
+ add(rb(.2,.26,.02,.01),white,KX+.2,2.1,-2.56);
+ // závěsná lampa
+ const lp=[[0,.0],[.1,.0],[.3,.12],[.38,.32],[.0,.34]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const shade=add(new THREE.LatheGeometry(lp,48),white,0,2.0,0);shade.material=new THREE.MeshPhysicalMaterial({color:0xf3f1ea,roughness:.5,side:THREE.DoubleSide});
+ add(new THREE.CylinderGeometry(.006,.006,2.3,6),oak2,0,3.5,0).castShadow=false;
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.08,20,16),new THREE.MeshBasicMaterial({color:0xfff2cf}));bulb.position.set(0,2.08,0);world.add(bulb);
+ const pl=new THREE.PointLight(0xffe3b0,6,9,2);pl.position.set(0,1.9,0);world.add(pl);
+
+ const sun=new THREE.DirectionalLight(0xfff4e0,2.0);sun.position.set(-4,6,5);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);const c=sun.shadow.camera;c.left=-6;c.right=6;c.top=5;c.bottom=-4;c.near=1;c.far=22;sun.shadow.radius=6;sun.shadow.bias=-.0005;scene.add(sun);
+ scene.add(new THREE.AmbientLight(0xffffff,.35));
+
+ let mx=0,my=0,tx=0,ty=0;
+ addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+ let wide=true;
+ function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;wide=w/h>1.1;cam.fov=wide?30:42;cam.updateProjectionMatrix();}
+ new ResizeObserver(size).observe(canvas);size();
+ const clock=new THREE.Clock();
+ function frame(){
+  const t=reduce?0:clock.getElapsedTime();
+  mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  const a=.0+Math.sin(t*.18)*.16+mx*.22;
+  const R=wide?11.5:8.6;
+  cam.position.set(Math.sin(a)*R+(wide?-2.3:0),(wide?3.6:3.0)-my*.8,Math.cos(a)*R);
+  cam.lookAt(wide?-2.3:0.7,wide?1.1:1.0,0);
+  renderer.render(scene,cam);
+  if(!reduce)requestAnimationFrame(frame);
+ }
+ frame();
+}catch(err){stage.classList.add('nogl');}
+</script>
+</body>
+</html>

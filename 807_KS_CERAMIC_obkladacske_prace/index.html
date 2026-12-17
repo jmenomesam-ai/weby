@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KŠ CERAMIC | obkladačské práce | Nivnice</title>
+<meta name="description" content="Obkladačské práce. Nivnice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0d0b24;--bg2:#161236;--card:rgba(28,24,66,.72);--glow:#8f7bff;--teal:#5fd6d0;--pearl:#ece9ff;--text:#e6e3fa;--muted:#a49fc9;--line:rgba(160,150,255,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:1.06rem;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.02em}
+.strip{background:#06051a;color:#cfc9f5;text-align:center;font-size:.82rem;padding:.5rem 1rem;line-height:1.4}
+.hero{position:relative;min-height:min(92vh,800px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(70% 70% at 70% 40%,#2a2068 0%,#12103a 55%,#0b0920 100%)}
+#scene,#scene canvas,.fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:grid;place-items:center}.fb svg{width:min(480px,60%);margin-left:28%}.gl .fb{display:none}
+.nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;max-width:1240px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2rem)}
+.logo{font-family:Sora,sans-serif;font-weight:700;letter-spacing:.04em;text-decoration:none;font-size:1.25rem;display:flex;align-items:center;gap:.6rem}
+.logo i{display:block;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--glow),var(--teal));transform:rotate(12deg)}
+.nav-tel{display:inline-flex;align-items:center;min-height:46px;padding:0 1.3rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);text-decoration:none;font-weight:600;white-space:nowrap}
+.nav-tel:hover{background:var(--pearl);color:#1a1445}
+.panel-w{position:relative;z-index:3;max-width:1240px;width:100%;margin:auto auto 0;padding:2rem clamp(1rem,4vw,2rem) clamp(2rem,5vw,4rem)}
+.panel{width:min(520px,100%);background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:clamp(1.5rem,3vw,2.4rem);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+.pill{display:inline-flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--teal);border:1px solid rgba(95,214,208,.4);border-radius:999px;padding:.25rem .9rem;margin-bottom:1rem}
+.pill b{color:#fff}
+.panel h1{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+.panel h1 span{background:linear-gradient(90deg,var(--glow),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel p{color:var(--muted);margin-top:.9rem;font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6rem;border-radius:16px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid var(--line);cursor:pointer;font-family:inherit;color:var(--text);background:transparent}
+.btn-p{background:linear-gradient(135deg,#7d68f5,#4fc9cc);color:#0a0828;border:0;font-weight:700}
+.btn-p:hover{filter:brightness(1.12)}
+.btn-o:hover{background:rgba(255,255,255,.1)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.what{padding:clamp(4rem,8vw,6.5rem) 0 3rem}
+.what h2{font-size:clamp(1.9rem,4vw,3rem);text-align:center;margin-bottom:.6rem}
+.what .sub{text-align:center;color:var(--muted);max-width:32rem;margin:0 auto 3rem}
+.feature{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.2rem,3vw,2.4rem);align-items:center;background:linear-gradient(135deg,rgba(125,104,245,.22),rgba(79,201,204,.12));border:1px solid var(--line);border-radius:32px;padding:clamp(1.5rem,4vw,3rem);box-shadow:0 0 80px -30px rgba(125,104,245,.8)}
+.mosaic{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);gap:5px}
+.mosaic i{display:block;border-radius:6px;background:var(--glow)}
+.mosaic i:nth-child(2n){background:var(--teal)}
+.mosaic i:nth-child(3n){background:var(--pearl)}
+.mosaic i:nth-child(5){background:#3a2f9c}
+.feature h3{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.4rem}
+.feature p{color:var(--muted)}
+.rate{margin:2rem auto 0;text-align:center;color:var(--muted)}
+.rate b{color:var(--teal)}
+.contact{padding:2rem 0 clamp(3rem,7vw,5rem)}
+.cpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);background:var(--card);border:1px solid var(--line);border-radius:36px;padding:clamp(1.5rem,4vw,3.5rem);backdrop-filter:blur(10px);align-items:start}
+.cpanel h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:1rem}
+.tel-big{display:inline-block;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(1.8rem,6.6vw,3.2rem);line-height:1.15;color:var(--teal);text-decoration:none;white-space:nowrap;margin:.2rem 0 1rem}
+.tel-big:hover{color:#fff}
+.cl{list-style:none;display:grid;gap:.45rem;color:var(--muted)}.cl a{color:var(--text);text-underline-offset:4px;overflow-wrap:anywhere}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem;color:var(--pearl)}
+input,textarea{font:inherit;padding:.75rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(8,6,30,.6);color:#fff;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%}
+form small{color:var(--muted)}
+footer{background:#06051a;color:#8e89b3;text-align:center;font-size:.85rem;padding:1.3rem 1rem 6rem}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{min-height:0}
+ #scene{position:relative;height:340px;order:1}
+ .fb{position:relative;height:340px;inset:auto;order:1}.fb svg{margin-left:0}
+ .nav{order:0}.panel-w{order:2;margin-top:-2rem;padding-top:0}
+ .cpanel{grid-template-columns:minmax(0,1fr)}
+ .fab{display:flex;position:fixed;right:1rem;bottom:1rem;z-index:50;min-height:56px;padding:0 1.6rem;align-items:center;background:linear-gradient(135deg,#7d68f5,#4fc9cc);color:#0a0828;font-weight:700;text-decoration:none;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+}
+@media(max-width:560px){.btn{width:100%}.nav-tel{padding:0 .9rem;font-size:.94rem}.logo{font-size:1.05rem}.feature{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: KŠ CERAMIC – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" role="img" aria-label="Trojrozměrná stěna z lesklých keramických obkladaček, které se vlnovitě převracejí"></div>
+ <div class="fb" aria-hidden="true"><svg viewBox="0 0 300 220"><g><rect x="30" y="20" width="60" height="60" rx="8" fill="#7d68f5"/><rect x="96" y="20" width="60" height="60" rx="8" fill="#4fc9cc"/><rect x="162" y="20" width="60" height="60" rx="8" fill="#ece9ff"/><rect x="63" y="86" width="60" height="60" rx="8" fill="#4fc9cc"/><rect x="129" y="86" width="60" height="60" rx="8" fill="#3a2f9c"/><rect x="195" y="86" width="60" height="60" rx="8" fill="#7d68f5"/></g></svg></div>
+ <header class="nav"><a class="logo" href="#"><i></i>KŠ CERAMIC</a><a class="nav-tel" href="tel:+420737146164" aria-label="Zavolat 737 146 164">737 146 164</a></header>
+ <div class="panel-w"><div class="panel">
+  <span class="pill"><b>100 %</b> spokojenosti · 1 hodnocení na Firmy.cz</span>
+  <h1>Obklady, <span>které sedí</span></h1>
+  <p>Provádím obkladačské práce.</p>
+  <div class="btns"><a class="btn btn-p" href="tel:+420737146164">Zavolat 737 146 164</a><a class="btn btn-o" href="#kontakt">Napsat zprávu</a></div>
+ </div></div>
+</div>
+
+<main>
+<section class="what" id="sluzby">
+ <div class="wrap">
+  <h2>Jedno řemeslo, pečlivě</h2>
+  <p class="sub">Specializace na obkladačské práce.</p>
+  <div class="feature">
+   <div class="mosaic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div><h3>Obkladačské práce</h3><p>Obkladačské práce prováděné pečlivě a na zakázku.</p></div>
+  </div>
+  <p class="rate"><b>100 %</b> spokojenosti · 1 hodnocení na Firmy.cz</p>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div class="cpanel">
+   <div>
+    <h2>Domluvme si obklad</h2>
+    <a class="tel-big" href="tel:+420737146164">737 146 164</a>
+    <ul class="cl">
+     <li><a href="mailto:sprtel.karel@seznam.cz">sprtel.karel@seznam.cz</a></li>
+     <li>KŠ CERAMIC, K Vodojemu 296, 687 51 Nivnice</li>
+     <li><a href="https://mapy.cz/zakladni?q=K%20Vodojemu%20296%2C%20687%2051%20Nivnice" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></li>
+    </ul>
+   </div>
+   <form id="f">
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co chcete obložit<textarea name="zprava"></textarea></label>
+    <button class="btn btn-p" type="submit">Připravit e-mail</button>
+    <small>Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</small>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© KŠ CERAMIC · K Vodojemu 296, 687 51 Nivnice · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420737146164" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+ var body='Dobrý den,\n\n'+(d.get('zprava')||'')+'\n\nJméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'');
+ location.href='mailto:sprtel.karel@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;
+ host.appendChild(r.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=.7;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);cam.position.set(0,0,24);
+ const key=new THREE.DirectionalLight(0xdcd6ff,2.4);key.position.set(-6,8,12);scene.add(key);
+ const glow=new THREE.PointLight(0x7d68f5,120,40,1.6);glow.position.set(6,2,8);scene.add(glow);
+ const teal=new THREE.PointLight(0x4fc9cc,80,40,1.6);teal.position.set(-8,-3,6);scene.add(teal);
+ const root=new THREE.Group();scene.add(root);
+ const COLS=9,ROWS=6,S=1.12;
+ const geo=new RoundedBoxGeometry(1,1,.16,3,.045);
+ const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.12,metalness:0,clearcoat:1,clearcoatRoughness:.04});
+ const mesh=new THREE.InstancedMesh(geo,mat,COLS*ROWS);root.add(mesh);
+ const pal=[0x6a56e8,0x4fc9cc,0xece9ff,0x3a2f9c,0x8f7bff,0x2a9aa8].map(c=>new THREE.Color(c));
+ const tiles=[];
+ for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const n=j*COLS+i;tiles.push({x:(i-(COLS-1)/2)*S,y:(j-(ROWS-1)/2)*S,d:(i*.55+j*.35)});
+  const h=Math.abs(Math.sin(i*12.9898+j*78.233)*43758.5453)%1;mesh.setColorAt(n,pal[Math.floor(h*pal.length)])}
+ mesh.instanceColor.needsUpdate=true;
+ const dummy=new THREE.Object3D();
+ function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const wide=w>900;root.scale.setScalar(wide?.95:Math.min(1.25,w/h*.85));root.position.set(wide?4.6:0,wide?.2:0,0);}
+ size();new ResizeObserver(size).observe(host);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const t0=performance.now();
+ function frame(now){
+  const t=reduce?0:(now-t0)/1000;
+  tiles.forEach((o,n)=>{const ph=((t*.9-o.d*.25)%6+6)%6;const f=ph<1?(.5-.5*Math.cos(ph*Math.PI)):0;
+   dummy.position.set(o.x,o.y,Math.sin(f*Math.PI)*.6);dummy.rotation.set(0,f*Math.PI*2,0);dummy.scale.setScalar(.96);dummy.updateMatrix();mesh.setMatrixAt(n,dummy.matrix)});
+  mesh.instanceMatrix.needsUpdate=true;
+  root.rotation.y=-.35+mx*.3;root.rotation.x=.1+my*.1;
+  glow.position.x=6+Math.sin(t*.6)*4;
+  cam.lookAt(0,0,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ document.documentElement.classList.add('gl');
+}catch(err){console.warn('WebGL nedostupné',err)}
+</script>
+</body>
+</html>

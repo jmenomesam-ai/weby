@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucidé, s.r.o. – fotovoltaika a tepelná čerpadla, Březnice</title>
+<meta name="description" content="Instalace fotovoltaických elektráren a termodynamických tepelných čerpadel. Březnice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#2a2652;--mute:#625f86;--peach:#ffd9c4;--lilac:#d9d3ff;--sky:#cfe6ff;--mint:#cdf0e0;--coral:#ff7a5c;--indigo:#4a3fd6;--white:#fffdfb}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.65;overflow-x:hidden;font-size:1.08rem}
+h1,h2,h3{font-family:'Lexend',sans-serif;font-weight:600;line-height:1.14;letter-spacing:-.015em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:10px}
+.demo{background:var(--ink);color:#e3e0ff;font-size:.78rem;text-align:center;padding:.4rem .8rem;line-height:1.35}
+.hero{position:relative;overflow:hidden;background:linear-gradient(170deg,#ffe6d3 0%,#f5dcef 42%,#d5dcff 78%,#cfe6ff 100%);padding-bottom:110px}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3.5rem);position:relative;z-index:4}
+.logo{font-family:'Lexend';font-weight:600;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#ffb347)}
+.hc{display:inline-flex;align-items:center;min-height:46px;padding:0 1.3rem;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);font-weight:700;text-decoration:none;white-space:nowrap}
+.hc:hover{background:#fff}
+.stage{position:relative;height:clamp(440px,62vh,620px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fb{position:absolute;inset:0;display:grid;place-items:center}
+.stage .fb svg{width:min(60%,420px)}
+html.gl .stage .fb{display:none}
+.title{position:absolute;z-index:3;left:clamp(1rem,4vw,3.5rem);top:clamp(.5rem,5vh,3rem);max-width:560px}
+.title .k{display:inline-block;padding:.3rem 1rem;border-radius:999px;background:rgba(255,255,255,.75);font-weight:700;font-size:.85rem;color:var(--indigo)}
+.title h1{font-size:clamp(2rem,5vw,3.8rem);margin:1rem 0 .9rem}
+.title h1 span{background:linear-gradient(90deg,#ff7a5c,#8a5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title p{color:var(--mute);max-width:28em}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.7rem;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.p{background:var(--ink);color:#fff;box-shadow:0 14px 28px -10px rgba(42,38,82,.6)}
+.btn.p:hover{background:var(--indigo)}
+.btn.s{background:rgba(255,255,255,.75)}
+@media(max-width:820px){.stage{height:auto}.stage canvas,.stage .fb{position:relative;height:340px}.title{position:relative;left:auto;top:auto;padding:0 1rem 1rem;max-width:none}.stage{display:flex;flex-direction:column-reverse}.hc{display:none}.hero{padding-bottom:60px}}
+.bento{position:relative;z-index:5;max-width:1180px;margin:-90px auto 0;padding:0 clamp(1rem,4vw,3.5rem);display:grid;gap:1rem}
+@media(min-width:820px){.bento{grid-template-columns:1.2fr 1fr}}
+@media(max-width:820px){.bento{margin-top:-40px}}
+.tile{padding:2rem;border-radius:36px;box-shadow:0 30px 50px -28px rgba(42,38,82,.4)}
+.tile.a{background:linear-gradient(145deg,#fff,#ffe9dc)}
+.tile.b{background:linear-gradient(145deg,#fff,#dfe5ff)}
+.tile .ic{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;margin-bottom:1.1rem;font-size:1.6rem}
+.tile.a .ic{background:#ffd2bd}
+.tile.b .ic{background:#cbd5ff}
+.tile h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.5rem}
+.tile p{color:var(--mute)}
+section.contact{max-width:1180px;margin:0 auto;padding:clamp(3.5rem,8vw,6rem) clamp(1rem,4vw,3.5rem)}
+.cwrap{display:grid;gap:1.5rem}
+@media(min-width:880px){.cwrap{grid-template-columns:1fr 1fr}}
+.cbox{padding:clamp(1.5rem,3vw,2.4rem);border-radius:40px;background:linear-gradient(150deg,#e6defc,#cfe6ff);min-width:0}
+.cbox h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:.7rem}
+.tel{display:inline-block;font-family:'Lexend';font-weight:600;font-size:clamp(1.3rem,6.4vw,2.6rem);text-decoration:none;color:var(--indigo);white-space:nowrap;margin:.3rem 0 1rem}
+.tel:hover{color:var(--ink)}
+.cbox dl{display:grid;gap:.9rem}
+.cbox dt{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.cbox dd{word-break:break-word}
+.cbox a{text-underline-offset:4px}
+form{display:grid;gap:.9rem;padding:clamp(1.5rem,3vw,2.4rem);border-radius:40px;background:linear-gradient(150deg,#ffe6d6,#f8dcee);min-width:0}
+label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+input,textarea{font:inherit;padding:.8rem 1.1rem;border-radius:18px;border:2px solid transparent;background:rgba(255,255,255,.85);color:var(--ink);min-height:48px;width:100%}
+input:focus,textarea:focus{border-color:var(--indigo);outline:none}
+textarea{min-height:110px;resize:vertical}
+form button{font:inherit;font-weight:700;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer}
+form button:hover{background:var(--indigo)}
+footer{text-align:center;padding:1.4rem 1rem 5.5rem;color:var(--mute);font-size:.88rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 1.5rem;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -6px rgba(255,122,92,.7)}
+@media(max-width:820px){.fab{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Lucidé, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="hero">
+  <header>
+    <a class="logo" href="#top"><i></i>Lucidé, s.r.o.</a>
+    <a class="hc" href="tel:+420607857058">Zavolat</a>
+  </header>
+  <div class="stage" id="scene" role="img" aria-label="Trojrozměrný model solárních panelů, slunce a zásobníku tepelného čerpadla">
+    <div class="fb"><svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="230" cy="50" r="24" fill="#ffb347"/><g fill="#4a3fd6"><path d="M30 150l40-50h80l-40 50z"/><path d="M110 150l40-50h80l-40 50z"/></g></svg></div>
+    <main class="title" id="top">
+      <span class="k">Březnice</span>
+      <h1>Energie ze slunce <span>a ze vzduchu</span></h1>
+      <p>Provádíme instalace fotovoltaických elektráren a termodynamických tepelných čerpadel.</p>
+      <div class="row"><a class="btn p" href="tel:+420607857058">Zavolat 607 857 058</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div>
+    </main>
+  </div>
+</div>
+
+<div class="bento" id="sluzby">
+  <div class="tile a"><div class="ic" aria-hidden="true">☀</div><h2>Fotovoltaické elektrárny</h2><p>Instalace fotovoltaických elektráren.</p></div>
+  <div class="tile b"><div class="ic" aria-hidden="true">♨</div><h2>Termodynamická tepelná čerpadla</h2><p>Instalace termodynamických tepelných čerpadel.</p></div>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="cwrap">
+    <div class="cbox">
+      <h2>Ozvěte se nám</h2>
+      <a class="tel" href="tel:+420607857058">+420 607 857 058</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:lucidecz@gmail.com">lucidecz@gmail.com</a></dd></div>
+        <div><dt>Adresa</dt><dd>Březnice 112, 760 01<br><a href="https://mapy.cz/zakladni?q=B%C5%99ezn%C3%ADce%20112%2C%20760%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jm" autocomplete="name" required></label>
+      <label>Telefon nebo e-mail<input name="ko" required></label>
+      <label>Zpráva<textarea name="zp" required></textarea></label>
+      <button type="submit">Připravit e-mail</button>
+    </form>
+  </div>
+</section>
+<footer>Lucidé, s.r.o. · Březnice 112, 760 01</footer>
+<a class="fab" href="tel:+420607857058">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jm')+'\nKontakt: '+d.get('ko')+'\n\n'+d.get('zp');
+location.href='mailto:lucidecz@gmail.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const wrap=document.getElementById('scene');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+wrap.insertBefore(R.domElement,wrap.firstChild);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const G=new THREE.Group();scene.add(G);
+const cv=wrap.querySelector('canvas');
+function size(){const w=cv.clientWidth||wrap.clientWidth,h=cv.clientHeight||wrap.clientHeight,a=w/h;R.setSize(w,h,false);cam.aspect=a;
+ if(a>1.4&&innerWidth>820){cam.position.set(0,5,17);G.position.set(3.6,-.8,0);G.scale.setScalar(1)}else{cam.position.set(0,5,18);G.position.set(0,-.7,0);G.scale.setScalar(.82)}
+ cam.lookAt(0,.8,0);cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const sun=new THREE.DirectionalLight(0xfff0dc,2.6);sun.position.set(-6,9,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});sun.shadow.radius=7;sun.shadow.bias=-.0005;scene.add(sun);
+// podstava
+const base=new THREE.Mesh(new RoundedBoxGeometry(9.4,.5,5.6,6,.22),new THREE.MeshPhysicalMaterial({color:0xfff1e6,roughness:.7}));base.position.y=-.25;base.receiveShadow=true;base.castShadow=true;G.add(base);
+// panely
+const tex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=160;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,256,160);gr.addColorStop(0,'#3a35b8');gr.addColorStop(1,'#1d1a6b');g.fillStyle=gr;g.fillRect(0,0,256,160);g.strokeStyle='rgba(200,210,255,.7)';g.lineWidth=2;for(let i=1;i<6;i++){g.beginPath();g.moveTo(i*256/6,0);g.lineTo(i*256/6,160);g.stroke()}for(let j=1;j<4;j++){g.beginPath();g.moveTo(0,j*40);g.lineTo(256,j*40);g.stroke()}g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;for(let i=0;i<24;i++){g.beginPath();g.moveTo(i*256/24,0);g.lineTo(i*256/24,160);g.stroke()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t})();
+const frame=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.3,metalness:.5});
+const glass=new THREE.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:0xffffff,emissiveIntensity:.55,roughness:.3,metalness:0});
+const panels=[];
+for(let r=0;r<2;r++)for(let c=0;c<3;c++){const g=new THREE.Group();g.position.set(-3.3+c*1.65,.0,-1.3+r*1.75);
+ const p=new THREE.Group();p.position.y=.62;p.rotation.x=.62;const fr0=new THREE.Mesh(new RoundedBoxGeometry(1.5,.09,1.5,3,.04),frame);fr0.castShadow=true;p.add(fr0);const gl0=new THREE.Mesh(new THREE.PlaneGeometry(1.36,1.36),glass);gl0.rotation.x=-Math.PI/2;gl0.position.y=.047;p.add(gl0);g.add(p);
+ const leg=new THREE.Mesh(new RoundedBoxGeometry(.08,.62,.08,2,.02),frame);leg.position.set(-.5,.31,-.3);g.add(leg);const leg2=leg.clone();leg2.position.x=.5;g.add(leg2);
+ G.add(g);panels.push(g)}
+// zásobník (termodynamické TČ)
+const tank=new THREE.Group();tank.position.set(3.0,0,.9);G.add(tank);
+const prof=[[0,0],[.78,0],[.86,.06],[.86,2.3],[.8,2.42],[.5,2.5],[0,2.52]].map(p=>new THREE.Vector2(p[0],p[1]));
+const tb=new THREE.Mesh(new THREE.LatheGeometry(prof,64),new THREE.MeshPhysicalMaterial({color:0xfdfaf6,roughness:.3,clearcoat:.9}));tb.castShadow=true;tank.add(tb);
+const band=new THREE.Mesh(new THREE.CylinderGeometry(.875,.875,.3,64,1,true),new THREE.MeshPhysicalMaterial({color:0xff7a5c,roughness:.3,clearcoat:.6,side:THREE.DoubleSide}));band.position.y=1.5;tank.add(band);
+const band2=band.clone();band2.material=new THREE.MeshPhysicalMaterial({color:0x6a5cff,roughness:.3,clearcoat:.6,side:THREE.DoubleSide});band2.position.y=.9;tank.add(band2);
+const copper=new THREE.MeshPhysicalMaterial({color:0xd98255,roughness:.25,metalness:1});
+const pc=new THREE.CatmullRomCurve3([new THREE.Vector3(.2,2.5,0),new THREE.Vector3(.2,3.0,0),new THREE.Vector3(-1.2,3.0,-.4),new THREE.Vector3(-1.8,2.2,-.9)]);
+tank.add(new THREE.Mesh(new THREE.TubeGeometry(pc,40,.06,10),copper));
+const pc2=new THREE.CatmullRomCurve3([new THREE.Vector3(-.5,.3,.84),new THREE.Vector3(-1.4,.1,1.3),new THREE.Vector3(-2.2,.1,1.5)]);
+tank.add(new THREE.Mesh(new THREE.TubeGeometry(pc2,30,.06,10),copper));
+// vzduch (termodynamika) - kroužky
+const rings=[];for(let i=0;i<4;i++){const rg=new THREE.Mesh(new THREE.TorusGeometry(1.1,.015,8,64),new THREE.MeshBasicMaterial({color:0x6a5cff,transparent:true,opacity:.5}));rg.rotation.x=Math.PI/2;rg.position.set(3,.2+i*.6,.9);G.add(rg);rings.push(rg)}
+// slunce
+const spr=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,240,190,1)');gr.addColorStop(.3,'rgba(255,200,120,.55)');gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
+const sunG=new THREE.Group();sunG.position.set(-3.8,5,-2);G.add(sunG);
+const core=new THREE.Mesh(new THREE.SphereGeometry(.6,40,40),new THREE.MeshBasicMaterial({color:0xffb43a,toneMapped:false}));sunG.add(core);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:spr,transparent:true,depthWrite:false,toneMapped:false}));glow.scale.set(5,5,1);sunG.add(glow);
+const rays=new THREE.Group();sunG.add(rays);
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const ry=new THREE.Mesh(new RoundedBoxGeometry(.5,.07,.07,2,.03),new THREE.MeshBasicMaterial({color:0xff9d2e,toneMapped:false}));ry.position.set(Math.cos(a)*1.15,Math.sin(a)*1.15,0);ry.rotation.z=a;rays.add(ry)}
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+function fr(t){t*=.001;
+ G.rotation.y=-.38+Math.sin(t*.25)*.16+mx*.25;
+ rays.rotation.z=t*.3;sunG.position.y=5+Math.sin(t*.7)*.15;
+ rings.forEach((r,i)=>{const p=(t*.3+i/4)%1;r.position.y=.2+p*2.6;r.material.opacity=.55*(1-p);r.scale.setScalar(.8+p*.3)});
+ R.render(scene,cam)}
+document.documentElement.classList.add('gl');
+if(reduce){fr(800)}else{R.setAnimationLoop(fr)}
+}catch(e){console.warn('WebGL náhradní obrázek',e)}
+</script>
+</body>
+</html>

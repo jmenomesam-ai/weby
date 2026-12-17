@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Martin Knotek – svařování TIG a zámečnické práce, Vlčnov</title>
+<meta name="description" content="Martin Knotek, Vlčnov: svářečské práce metodou TIG, nerez, hliník i černý materiál, zámečnické práce, malá sériová výroba, ploty, brány a zábradlí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#2a2d2a;--soft:#6d7268;--sage:#a9bca4;--sage2:#dfe8dc;--wood:#e8d8bf;--white:#fbfaf6;--moss:#4f6b50}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--white);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.demo{background:var(--sage2);color:var(--ink);text-align:center;font-size:13px;padding:7px 12px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:22px clamp(16px,6vw,90px)}
+.brand{display:inline-block;padding:9px 0;font-family:'Instrument Serif',serif;font-size:1.6rem;text-decoration:none}
+.hd{text-decoration:none;font-weight:500;border-bottom:2px solid var(--sage);padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);align-items:end;max-width:1300px;margin:auto;padding:clamp(20px,4vw,50px) clamp(16px,6vw,90px) 0}
+.kick{color:var(--moss);font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1;letter-spacing:-.02em;margin:16px 0 20px}
+h1 i{color:var(--moss)}
+.lead{color:var(--soft);max-width:28em}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 clamp(30px,5vw,70px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--ink);color:#fff}
+.arch{position:relative;border-radius:999px 999px 0 0;background:linear-gradient(180deg,var(--sage2),var(--wood));aspect-ratio:4/5;max-height:640px;width:100%;overflow:hidden;justify-self:center}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:25% 10%;width:80%;height:50%}
+#scene.nogl .fb{display:block}
+.wrap{max-width:1100px;margin:auto;padding:clamp(56px,9vw,120px) clamp(16px,6vw,90px)}
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1}
+.mats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.mat{border-radius:999px 999px 24px 24px;padding:70px 22px 34px;text-align:center}
+.mat:nth-child(1){background:#e4e8e6}.mat:nth-child(2){background:var(--sage2)}.mat:nth-child(3){background:var(--wood)}
+.mat b{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.9rem;display:block}
+.mat span{color:var(--soft);font-size:.95rem}
+.list{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 50px}
+.list div{padding:20px 0;border-top:1px solid #dcdcd2;display:flex;gap:16px;align-items:baseline}
+.list div:before{content:"";flex:0 0 10px;height:10px;border-radius:50% 0;background:var(--sage);transform:translateY(1px)}
+.list b{font-weight:600}
+.kon{background:var(--sage2)}
+.kon .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,80px)}
+.bigtel{min-height:44px;display:block;font-family:'Instrument Serif',serif;font-size:clamp(2.4rem,6vw,4.2rem);text-decoration:none;margin:14px 0;white-space:nowrap;line-height:1.1}
+.kon a.l{font-weight:600;color:var(--moss)}
+.kon p{margin-top:6px}
+form{display:grid;gap:10px}
+label{font-size:.88rem;font-weight:500}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border:1.5px solid #c8d3c4;background:#fff;border-radius:16px;min-height:48px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+button.btn{cursor:pointer;font:inherit;font-weight:600;background:var(--ink);color:#fff}
+footer{text-align:center;font-size:.85rem;color:var(--soft);padding:24px 16px 96px;background:var(--sage2)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:99px;min-height:48px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+@media(max-width:860px){.hero,.kon .wrap{grid-template-columns:1fr}.mats{grid-template-columns:1fr}.mat{border-radius:60px 60px 24px 24px;padding:40px 22px 30px}.list{grid-template-columns:1fr}.fab{display:inline-flex}.bigtel{white-space:normal}.arch{aspect-ratio:1;max-width:460px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Martin Knotek – návrh k nezávaznému posouzení</div>
+<header><a class="brand" href="#top">Martin Knotek</a><a class="hd" href="tel:+420725109273">725 109 273</a></header>
+<main id="top">
+<section class="hero">
+  <div>
+    <div class="kick">Vlčnov · svařování TIG</div>
+    <h1>Čisté svary,<br><i>pevné spoje.</i></h1>
+    <p class="lead">Provádíme svářečské práce metodou TIG na nerezu, hliníku i černém materiálu a také zámečnické práce.</p>
+    <div class="row"><a class="btn p" href="tel:+420725109273">Zavolat 725 109 273</a><a class="btn" href="#kontakt">Napsat</a></div>
+  </div>
+  <div class="arch"><div id="scene" role="img" aria-label="Trojrozměrné nerezové zábradlí s pečlivě svařenými spoji"><svg class="fb" viewBox="0 0 200 100" aria-hidden="true"><path d="M30 90V40q0-30 30-30h110" fill="none" stroke="#4f6b50" stroke-width="16" stroke-linecap="round"/></svg></div></div>
+</section>
+
+<section class="wrap">
+  <h2>Tři materiály, jedna metoda</h2>
+  <div class="mats"><div class="mat"><b>Nerez</b><span>nerezový materiál</span></div><div class="mat"><b>Hliník</b><span>svařování hliníku</span></div><div class="mat"><b>Černý materiál</b><span>klasická ocel</span></div></div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <h2>Co u nás zakázkově vznikne</h2>
+  <div class="list"><div><b>Ploty</b></div><div><b>Brány</b></div><div><b>Zábradlí</b></div><div><b>Malá sériová výroba</b></div><div><b>Zámečnické práce</b></div><div><b>A další podle zadání</b></div></div>
+</section>
+
+<section class="kon" id="kontakt"><div class="wrap">
+  <div><h2>Ozvěte se.</h2>
+    <a class="bigtel" href="tel:+420725109273">+420 725 109 273</a>
+    <p><a class="l" href="mailto:knotek.mar@email.cz">knotek.mar@email.cz</a></p><br>
+    <p>Vlčnov 913<br>687 61 Vlčnov<br><a class="l" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Vl%C4%8Dnov%20913%2C%20687%2061">Zobrazit na Mapy.cz →</a></p></div>
+  <form id="f"><label for="n">Jméno</label><input id="n" required autocomplete="name"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"><label for="m">Co potřebujete vyrobit?</label><textarea id="m" required></textarea><button class="btn">Odeslat e-mailem</button></form>
+</div></section>
+</main>
+<footer>Martin Knotek · Vlčnov 913, 687 61 · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420725109273">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
+location.href='mailto:knotek.mar@email.cz?subject='+encodeURIComponent('Dotaz z webu – '+g('n'))+'&body='+encodeURIComponent(g('m')+'\n\nJméno: '+g('n')+'\nTelefon: '+g('t'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(R.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(-4,7,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;
+Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff,0xd9ccb4,1.2));
+const root=new THREE.Group();scene.add(root);
+const inox=new THREE.MeshStandardMaterial({color:0xf2f4f6,metalness:.9,roughness:.28,envMapIntensity:2.4});
+const bead=new THREE.MeshPhysicalMaterial({color:0xd9c9a0,metalness:1,roughness:.22,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[200,600],envMapIntensity:1.4});
+const r=.34,R0=1.3,L=3.2;
+const elbow=new THREE.Group();root.add(elbow);
+const arc=new THREE.Mesh(new THREE.TorusGeometry(R0,r,32,64,Math.PI/2),inox);arc.castShadow=true;elbow.add(arc);
+const v=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,40),inox);v.position.set(R0,-L/2,0);v.castShadow=true;elbow.add(v);
+const h=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,40),inox);h.rotation.z=Math.PI/2;h.position.set(-L/2,R0,0);h.castShadow=true;elbow.add(h);
+// svary jako „přeložené mince“
+function weld(axis,pos){const g=new THREE.Group();const N=52,sph=new THREE.SphereGeometry(.075,16,12);
+const im=new THREE.InstancedMesh(sph,bead,N*2);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),p=new THREE.Vector3();let k=0;
+for(let row=0;row<2;row++)for(let i=0;i<N;i++){const a=(i+row*.5)/N*Math.PI*2,rad=r+.012+row*.0;
+p.set(Math.cos(a)*rad,Math.sin(a)*rad,(row?.045:-.045));q.setFromEuler(new THREE.Euler(0,0,a));sc.set(.55,1.3,1.0);m.compose(p,q,sc);im.setMatrixAt(k++,m)}
+im.castShadow=true;g.add(im);g.position.copy(pos);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),axis);elbow.add(g)}
+weld(new THREE.Vector3(0,1,0),new THREE.Vector3(R0,0,0));
+weld(new THREE.Vector3(1,0,0),new THREE.Vector3(0,R0,0));
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.1;floor.receiveShadow=true;root.add(floor);
+elbow.position.set(.9,.5,0);
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+function size(){const w=host.clientWidth,hh=host.clientHeight;R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix();cam.position.set(0,1.2,w/hh<.9?17:15);cam.lookAt(0,.2,0)}
+new ResizeObserver(size).observe(host);size();
+let ry=0;
+function frame(t){const s=t/1000;
+if(!reduce){root.rotation.y=Math.sin(s*.4)*.5-.35+ry;ry+=((mx*.6)-ry)*.04;elbow.position.y=.5+Math.sin(s*1.2)*.08}else{root.rotation.y=-.5}
+R.render(scene,cam)}
+if(reduce){setTimeout(()=>frame(0),50);setTimeout(()=>frame(0),900)}else R.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

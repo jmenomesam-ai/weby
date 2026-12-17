@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AspBikeshop – servis a stavba kol na zakázku, Zlín-Kostelec</title>
+<meta name="description" content="AspBikeshop, Zlín-Kostelec: opravy a servis kol, stavba kol na zakázku, výroba rámů na přání, repase vidlic, tlumičů a hydraulických brzd.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0e0f2b;--bg2:#17174a;--cy:#6ee7f5;--vi:#a78bfa;--tx:#e6e6fb;--mu:#9a9cc8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:17px;line-height:1.7;color:var(--tx);background:var(--bg);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.demo{background:#06061a;color:var(--cy);text-align:center;font-size:13px;padding:7px 12px}
+.hero{position:relative;min-height:clamp(580px,82vh,780px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#2b2a7a 0%,#12123a 55%,#0e0f2b 100%)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;left:25%;top:25%;width:50%;height:60%}
+#scene.nogl .fb{display:block}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 78% 14%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 8%,#9ef,transparent),radial-gradient(1px 1px at 90% 60%,#fff6,transparent),radial-gradient(1px 1px at 6% 70%,#fff6,transparent),radial-gradient(1.5px 1.5px at 60% 85%,#c9b8ff,transparent);pointer-events:none}
+nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px clamp(16px,5vw,64px)}
+.brand{display:inline-block;padding:9px 0;font-family:Syne,sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none;letter-spacing:.01em}
+.brand i{font-style:normal;color:var(--cy)}
+.nt{text-decoration:none;font-weight:600;color:var(--cy);border:1px solid rgba(110,231,245,.5);border-radius:99px;padding:10px 22px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;background:rgba(110,231,245,.08)}
+.txt{position:relative;z-index:2;text-align:left;max-width:680px;padding:clamp(10px,3vw,40px) clamp(16px,5vw,64px) 0;pointer-events:none}
+.txt>*{pointer-events:auto}
+.kick{color:var(--vi);font-weight:600;letter-spacing:.16em;font-size:.8rem;text-transform:uppercase}
+h1{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.08;margin:12px 0 14px;max-width:14em;text-shadow:0 0 40px rgba(110,231,245,.25)}
+.txt p.lead{max-width:30em;margin:0;color:var(--mu)}
+.dock{position:relative;z-index:2;align-self:flex-start;margin:auto 0 clamp(22px,4vw,46px) clamp(16px,5vw,64px);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:14px;border-radius:99px;background:rgba(20,20,70,.6);backdrop-filter:blur(12px);border:1px solid rgba(167,139,250,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid rgba(167,139,250,.6)}
+.btn.p{background:linear-gradient(90deg,var(--cy),#8fd4ff);color:#06122a;border:0;box-shadow:0 0 30px rgba(110,231,245,.4)}
+.wrap{max-width:1100px;margin:auto;padding:clamp(56px,8vw,110px) clamp(16px,5vw,64px)}
+h2{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.1}
+.steps{margin-top:44px;position:relative;padding-left:38px}
+.steps:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cy),var(--vi),transparent)}
+.step{position:relative;padding-bottom:44px}
+.step:before{content:"";position:absolute;left:-38px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--cy);box-shadow:0 0 18px var(--cy)}
+.step:nth-child(2):before{border-color:var(--vi);box-shadow:0 0 18px var(--vi)}
+.step h3{font-family:Syne,sans-serif;font-weight:700;font-size:1.6rem}
+.step p{color:var(--mu);max-width:36em;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tags span{border:1px solid rgba(167,139,250,.5);border-radius:99px;padding:6px 16px;font-size:.92rem;color:#d4cbff}
+.kon{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.kon .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,80px)}
+.bigtel{min-height:44px;display:block;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2rem,5.2vw,3.6rem);color:var(--cy);text-decoration:none;margin:14px 0;white-space:nowrap;text-shadow:0 0 30px rgba(110,231,245,.35)}
+.kon a.l{color:var(--cy);font-weight:600}
+.kon p{margin-top:6px}
+form{display:grid;gap:10px}
+label{font-size:.88rem;color:var(--mu)}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border:1px solid rgba(167,139,250,.4);background:rgba(10,10,40,.7);color:#fff;border-radius:14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+button.btn{cursor:pointer;font:inherit;font-weight:600}
+footer{text-align:center;font-size:.85rem;color:var(--mu);padding:24px 16px 96px;background:var(--bg2)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;background:linear-gradient(90deg,var(--cy),#8fd4ff);color:#06122a;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:99px;min-height:48px;box-shadow:0 0 30px rgba(110,231,245,.5)}
+@media(max-width:860px){#scene{position:relative;height:380px;order:3}.dock{order:4;margin-top:0;align-self:center}.nt{padding:10px 16px}.kon .wrap{grid-template-columns:1fr}.fab{display:inline-flex}.bigtel{white-space:normal}.hero{min-height:0}.dock{border-radius:28px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: AspBikeshop – návrh k nezávaznému posouzení</div>
+<div class="hero">
+  <div class="stars"></div>
+  <div id="scene" role="img" aria-label="Trojrozměrný kotoučový brzdový systém s třmenem a hydraulickou hadicí"><svg class="fb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#6ee7f5" stroke-width="6"/><circle cx="100" cy="100" r="30" fill="none" stroke="#a78bfa" stroke-width="6"/></svg></div>
+  <nav><a class="brand" href="#top">Asp<i>Bikeshop</i></a><a class="nt" href="tel:+420774051282">774 051 282</a></nav>
+  <div class="txt" id="top">
+    <div class="kick">Zlín-Kostelec · servis kol</div>
+    <h1>Kolo, které zase drží stopu.</h1>
+    <p class="lead">Nabízíme opravu, servis a stavbu kol na zakázku. Na přání vyrábíme rámy.</p>
+  </div>
+  <div class="dock"><a class="btn p" href="tel:+420774051282">Zavolat 774 051 282</a><a class="btn" href="#kontakt">Napsat</a></div>
+</div>
+<main>
+<section class="wrap">
+  <h2>Od servisu po kolo na míru</h2>
+  <div class="steps">
+    <div class="step"><h3>Oprava a servis</h3><p>Pomůžeme, když kolo drhne, nebrzdí nebo prostě nejede jako dřív.</p></div>
+    <div class="step"><h3>Repase odpružení a brzd</h3><p>Provádíme repase vidlic, tlumičů i hydraulických brzd.</p><div class="tags"><span>vidlice</span><span>tlumiče</span><span>hydraulické brzdy</span></div></div>
+    <div class="step"><h3>Stavba na zakázku</h3><p>Postavíme kolo podle vašich představ. Na přání vyrobíme i rám.</p></div>
+  </div>
+</section>
+<section class="kon" id="kontakt"><div class="wrap">
+  <div><h2>Napište nebo zavolejte.</h2>
+    <a class="bigtel" href="tel:+420774051282">+420 774 051 282</a>
+    <p><a class="l" href="mailto:aspbikeshop@email.cz">aspbikeshop@email.cz</a></p><br>
+    <p>Na Rusavě 332<br>763 14 Zlín, Kostelec<br><a class="l" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Na%20Rusav%C4%9B%20332%2C%20763%2014%20Zl%C3%ADn">Zobrazit na Mapy.cz →</a></p></div>
+  <form id="f"><label for="n">Jméno</label><input id="n" required autocomplete="name"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"><label for="m">Co potřebuje vaše kolo?</label><textarea id="m" required></textarea><button class="btn p">Odeslat e-mailem</button></form>
+</div></section>
+</main>
+<footer>AspBikeshop · Na Rusavě 332, 763 14 Zlín, Kostelec · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420774051282">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
+location.href='mailto:aspbikeshop@email.cz?subject='+encodeURIComponent('Dotaz z webu – '+g('n'))+'&body='+encodeURIComponent(g('m')+'\n\nJméno: '+g('n')+'\nTelefon: '+g('t'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(R.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const key=new THREE.DirectionalLight(0xbfd8ff,2);key.position.set(-4,6,7);scene.add(key);
+const rim=new THREE.PointLight(0x6ee7f5,40,14,1.6);rim.position.set(3,2.5,3);scene.add(rim);
+const pur=new THREE.PointLight(0xa78bfa,36,14,1.6);pur.position.set(-3.5,-1.5,3);scene.add(pur);
+const root=new THREE.Group();scene.add(root);
+// kotouč
+const sh=new THREE.Shape();sh.absarc(0,0,1.7,0,Math.PI*2,false);
+const hole=(x,y,r)=>{const p=new THREE.Path();p.absarc(x,y,r,0,Math.PI*2,true);sh.holes.push(p)};
+hole(0,0,.5);
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2;hole(Math.cos(a)*.35,Math.sin(a)*.35,.06)}
+for(let ring=0;ring<2;ring++)for(let i=0;i<(ring?24:18);i++){const n=ring?24:18,a=i/n*Math.PI*2+ring*.1,r=ring?1.42:1.12;if(i%2||ring)hole(Math.cos(a)*r,Math.sin(a)*r,ring?.07:.09)}
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;const sx=Math.cos(a),sy=Math.sin(a);const q=new THREE.Path();
+const w=.17,x0=.85,x1=1.05;q.moveTo(sx*x0-sy*w,sy*x0+sx*w);q.lineTo(sx*x1-sy*w*.7,sy*x1+sx*w*.7);q.lineTo(sx*x1+sy*w*.7,sy*x1-sx*w*.7);q.lineTo(sx*x0+sy*w,sy*x0-sx*w);q.closePath();sh.holes.push(q)}
+const dg=new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2,curveSegments:48});dg.translate(0,0,-.04);
+const disc=new THREE.Mesh(dg,new THREE.MeshStandardMaterial({color:0xc9cfe8,metalness:1,roughness:.22,envMapIntensity:1.6}));root.add(disc);
+const hubM=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.34,48,1,true),new THREE.MeshStandardMaterial({color:0x6a5cc0,metalness:.9,roughness:.3,side:THREE.DoubleSide}));hubM.rotation.x=Math.PI/2;root.add(hubM);
+const hubF=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.04,48),new THREE.MeshStandardMaterial({color:0x6a5cc0,metalness:.9,roughness:.3}));hubF.rotation.x=Math.PI/2;hubF.position.z=.17;root.add(hubF);
+// třmen
+const cs=new THREE.Shape();const ri=1.45,ro=2.05,a0=-.42,a1=.42;
+cs.absarc(0,0,ro,a0,a1,false);cs.absarc(0,0,ri,a1,a0,true);cs.closePath();
+const cg=new THREE.ExtrudeGeometry(cs,{depth:.6,bevelEnabled:true,bevelThickness:.1,bevelSize:.1,bevelSegments:6,curveSegments:32});cg.translate(0,0,-.3);
+const cal=new THREE.Mesh(cg,new THREE.MeshPhysicalMaterial({color:0x7c5cff,metalness:.7,roughness:.25,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:1.4}));
+const calG=new THREE.Group();calG.add(cal);root.add(calG);
+// hadice
+const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(1.95,.1,.5),new THREE.Vector3(2.6,.3,.9),new THREE.Vector3(3.2,1.2,.7),new THREE.Vector3(3.0,2.4,.3),new THREE.Vector3(2.1,3.3,-.2)]);
+const hose=new THREE.Mesh(new THREE.TubeGeometry(curve,60,.06,12),new THREE.MeshStandardMaterial({color:0x6ee7f5,emissive:0x2bb6c6,emissiveIntensity:.7,roughness:.4}));root.add(hose);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.3,24),new THREE.MeshStandardMaterial({color:0xe0e4ff,metalness:1,roughness:.2}));cap.position.set(2.0,.08,.45);cap.rotation.z=Math.PI/2;root.add(cap);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+const wide=w>800;cam.position.set(0,0,wide?16:13);cam.lookAt(0,0,0);root.position.set(wide?2.5:-.3,wide?-1.2:-1.1,0);root.scale.setScalar(wide?1.05:.85)}
+new ResizeObserver(size).observe(host);size();
+let ry=0,rx=0;
+function frame(t){const s=t/1000;
+if(!reduce){disc.rotation.z=hubM.rotation.y=s*.5;ry+=((mx*.7)-ry)*.05;rx+=((my*.4)-rx)*.05;rim.intensity=40+Math.sin(s*2)*8}
+root.rotation.y=-.45+ry;root.rotation.x=.1+rx;R.render(scene,cam)}
+if(reduce){setTimeout(()=>frame(0),50);setTimeout(()=>frame(0),900)}else R.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

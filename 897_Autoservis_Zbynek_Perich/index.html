@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoservis Zbyněk Peřich – autoservis a pneuservis, Rožnov pod Radhoštěm</title>
+<meta name="description" content="Autoservis, pneuservis, autodoprava a odtahová služba. Prodej náhradních dílů. Autoservis Zbyněk Peřich, Rožnov pod Radhoštěm.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--navy:#10285c;--blue:#2c6cff;--ice:#e4eefc;--ice2:#f3f7fe;--mute:#546385;--line:#b8cbea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Onest,system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--navy);background:var(--ice2);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.strip{background:var(--navy);color:#dbe7ff;text-align:center;font-size:14px;padding:7px 12px;position:relative;z-index:50}
+.layout{display:grid;grid-template-columns:400px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:20px 0 20px 20px}
+.dock{height:100%;background:var(--navy);color:#fff;border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(16,40,92,.3)}
+.dock .logo{font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#9fc0ff}
+.dock h1{font-family:Literata,serif;font-weight:600;font-size:36px;line-height:1.1;margin:18px 0 14px}
+.dock p{margin:0 0 18px;color:#c3d4f5;font-size:17px}
+.dock .tel{display:block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;font-size:25px;text-align:center;padding:16px 10px;border-radius:16px;white-space:nowrap;margin-top:auto}
+.dock .addr{margin:16px 0 0;font-size:15px;color:#c3d4f5}
+.dock .addr a{color:#fff;font-weight:700}
+.dock nav{display:grid;gap:4px;margin-top:6px}
+.dock nav a{color:#c3d4f5;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(159,192,255,.25);font-size:16px}
+main{padding:20px 20px 0 30px;min-width:0}
+.stage{position:relative;height:min(78vh,720px);border-radius:28px;background:radial-gradient(circle at 50% 40%,#ffffff 0,#dce8fb 60%,#c4d7f5 100%);overflow:hidden;border:1px solid var(--line)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene svg{position:absolute;inset:0;width:100%;height:100%}
+#scene.ready svg{display:none}
+.cap{position:absolute;left:24px;bottom:20px;z-index:2;font-size:15px;color:var(--mute);font-family:Literata,serif;font-style:italic}
+section{padding:56px 6px 0}
+h2{font-family:Literata,serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:0 0 20px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.svc div{background:#fff;border-radius:20px;padding:22px 24px;border-left:5px solid var(--blue)}
+.svc h3{margin:0 0 4px;font-size:21px}.svc p{margin:0;color:var(--mute);font-size:16px}
+.pics{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:230px 230px;gap:14px}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.pics img:first-child{grid-row:span 2}
+.big{background:var(--navy);color:#fff;border-radius:28px;padding:44px clamp(22px,4vw,56px);margin-top:56px}
+.big h2{color:#fff}
+.bigtel{display:block;font-weight:800;font-size:clamp(30px,6.5vw,60px);letter-spacing:-.02em;text-decoration:none;color:#fff;line-height:1.1;white-space:nowrap}
+.big p{margin:10px 0 0;color:#c3d4f5}
+.big a.l{color:#9fc0ff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:16px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;margin-top:22px;font-size:20px}
+footer{padding:30px 6px 100px;font-size:15px;color:var(--mute)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:60;min-height:56px;padding:0 28px;align-items:center;border-radius:18px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 28px rgba(16,40,92,.4)}
+@media(max-width:1000px){
+.layout{grid-template-columns:1fr}
+aside{position:relative;height:auto;padding:14px 14px 0}
+.dock{padding:26px 22px}.dock .tel{margin-top:6px}.dock nav{display:none}.dock h1{font-size:32px}
+main{padding:14px}
+.stage{height:360px;border-radius:22px}
+.svc{grid-template-columns:1fr}
+.pics{grid-template-columns:1fr;grid-template-rows:auto}.pics img{height:210px}.pics img:first-child{grid-row:auto}
+.fab{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Autoservis Zbyněk Peřich – návrh k nezávaznému posouzení</div>
+<div class="layout">
+<aside><div class="dock">
+<div class="logo">Autoservis · Pneuservis</div>
+<h1>Zbyněk Peřich</h1>
+<p>Autoservis, pneuservis, autodoprava a odtahová služba v Rožnově pod Radhoštěm.</p>
+<nav><a href="#sluzby">Služby</a><a href="#dilna">Provozovna</a><a href="#kontakt">Kontakt</a></nav>
+<a class="tel" href="tel:+420777271650">777 271 650</a>
+<p class="addr">1. máje 571, Rožnov pod Radhoštěm<br><a href="https://mapy.cz/zakladni?q=1.%20m%C3%A1je%20571%2C%20756%2061%20Ro%C5%BEnov%20pod%20Radho%C5%A1t%C4%9Bm" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+</div></aside>
+<main id="top">
+<div class="stage" aria-label="Trojrozměrný rozložený model kola s pneumatikou, diskem a brzdovým kotoučem">
+<div id="scene"><svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kolo s pneumatikou"><rect width="800" height="560" fill="#dce8fb"/><circle cx="400" cy="290" r="190" fill="#1d2230"/><circle cx="400" cy="290" r="125" fill="#c9d3e4"/><circle cx="400" cy="290" r="30" fill="#10285c"/></svg></div>
+<div class="cap">Pneumatika, kolo a brzdový kotouč</div>
+</div>
+<section id="sluzby">
+<h2>Co v servisu najdete</h2>
+<div class="svc">
+<div><h3>Autoservis</h3><p>Opravy a servis osobních vozidel.</p></div>
+<div><h3>Pneuservis</h3><p>Práce s pneumatikami a koly.</p></div>
+<div><h3>Autodoprava</h3><p>Doprava a převozy.</p></div>
+<div><h3>Odtahová služba</h3><p>Když auto nejede dál.</p></div>
+<div><h3>Náhradní díly</h3><p>Prodej náhradních dílů.</p></div>
+</div>
+</section>
+<section id="dilna">
+<h2>Pneuservis a dílna</h2>
+<div class="pics">
+<img src="https://d48-a.sdn.cz/d_48/c_img_QN_T/AQBCkj.jpeg?fl=res,1200,,3" alt="Pneuservis s montážní a vyvažovací stanicí" loading="lazy">
+<img src="https://d48-a.sdn.cz/d_48/c_img_QP_T/7tOCgx.jpeg?fl=res,1200,,3" alt="Dílna s hydraulickým zvedákem" loading="lazy">
+<img src="https://d48-a.sdn.cz/d_48/c_img_QJ_T/yugCja.jpeg?fl=res,1200,,3" alt="Budova autoservisu s parkovištěm" loading="lazy">
+</div>
+</section>
+<section id="kontakt">
+<div class="big">
+<h2>Zavolejte do servisu</h2>
+<a class="bigtel" href="tel:+420777271650">+420 777 271 650</a>
+<p>Autoservis Zbyněk Peřich, 1. máje 571, 756 61 Rožnov pod Radhoštěm</p>
+<p><a class="l" href="https://mapy.cz/zakladni?q=1.%20m%C3%A1je%20571%2C%20756%2061%20Ro%C5%BEnov%20pod%20Radho%C5%A1t%C4%9Bm" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+<a class="btn" href="tel:+420777271650">Zavolat</a>
+</div>
+</section>
+<footer>Autoservis Zbyněk Peřich · 1. máje 571, 756 61 Rožnov pod Radhoštěm</footer>
+</main>
+</div>
+<a class="fab" href="tel:+420777271650">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const rubber=new THREE.MeshStandardMaterial({color:'#1b1e27',roughness:.85,side:THREE.DoubleSide});
+const alloy=new THREE.MeshStandardMaterial({color:'#d4dae6',roughness:.22,metalness:1});
+const alloyD=new THREE.MeshStandardMaterial({color:'#8b95a8',roughness:.35,metalness:1});
+const steel=new THREE.MeshStandardMaterial({color:'#b9bfca',roughness:.4,metalness:1});
+const red=new THREE.MeshStandardMaterial({color:'#2c6cff',roughness:.35,metalness:.3});
+const root=new THREE.Group();scene.add(root);
+const assembly=new THREE.Group();root.add(assembly);assembly.position.y=2.2;
+// pneumatika (rotace kolem osy z)
+const prof=[[.66,-.3],[.74,-.34],[.98,-.32],[1.08,-.24],[1.12,-.1],[1.13,0],[1.12,.1],[1.08,.24],[.98,.32],[.74,.34],[.66,.3]].map(p=>new THREE.Vector2(p[0],p[1]));
+const tire=new THREE.Mesh(new THREE.LatheGeometry(prof,96),rubber);tire.rotation.x=Math.PI/2;tire.castShadow=true;
+const wheel=new THREE.Group();assembly.add(wheel);wheel.add(tire);
+// dezén
+for(let i=0;i<48;i++){const a=i/48*Math.PI*2;const b=new THREE.Mesh(new RoundedBoxGeometry(.5,.16,.05,1,.02),rubber);b.position.set(Math.cos(a)*1.12,Math.sin(a)*1.12,0);b.rotation.z=a+Math.PI/2;b.scale.set(1,1,1);b.rotation.x=0;wheel.add(b);
+const b2=b.clone();b2.position.z=.0;b.position.z=.0;}
+// disk kola
+const rimProf=[[.62,-.28],[.7,-.3],[.72,-.1],[.64,.05],[.6,.3],[.54,.3],[.55,.05],[.58,-.1]].map(p=>new THREE.Vector2(p[0],p[1]));
+const barrel=new THREE.Mesh(new THREE.LatheGeometry(rimProf,64),alloy);barrel.rotation.x=Math.PI/2;barrel.castShadow=true;wheel.add(barrel);
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const sp=new THREE.Mesh(new RoundedBoxGeometry(.66,.2,.1,3,.04),alloy);sp.position.set(Math.cos(a)*.38,Math.sin(a)*.38,.12);sp.rotation.z=a;sp.castShadow=true;wheel.add(sp)}
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.22,.12,40),alloyD);hub.rotation.x=Math.PI/2;hub.position.z=.14;wheel.add(hub);
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;const n=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.06,6),steel);n.rotation.x=Math.PI/2;n.position.set(Math.cos(a)*.1,Math.sin(a)*.1,.21);wheel.add(n)}
+// brzdový kotouč
+const disc=new THREE.Group();assembly.add(disc);disc.position.z=-1.3;
+const sh=new THREE.Shape();sh.absarc(0,0,.52,0,Math.PI*2,false);const hole=new THREE.Path();hole.absarc(0,0,.2,0,Math.PI*2,true);sh.holes.push(hole);
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,h=new THREE.Path();h.absarc(Math.cos(a)*.36,Math.sin(a)*.36,.028,0,Math.PI*2,true);sh.holes.push(h)}
+const dg=new THREE.ExtrudeGeometry(sh,{depth:.07,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:32});dg.translate(0,0,-.035);
+const dm=new THREE.Mesh(dg,steel);dm.castShadow=true;disc.add(dm);
+const bell=new THREE.Mesh(new THREE.CylinderGeometry(.22,.24,.12,40),steel);bell.rotation.x=Math.PI/2;bell.position.z=-.1;disc.add(bell);
+const cal=new THREE.Mesh(new RoundedBoxGeometry(.3,.44,.18,4,.07),red);cal.position.set(.45,.1,0);cal.rotation.z=-.2;cal.castShadow=true;disc.add(cal);
+// náboj
+const axle=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.9,24),steel);axle.rotation.x=Math.PI/2;axle.position.z=-2.1;assembly.add(axle);
+// osa jako vodítko
+const guide=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,4.2,8),new THREE.MeshStandardMaterial({color:'#2c6cff',emissive:'#2c6cff',emissiveIntensity:.4}));guide.rotation.x=Math.PI/2;guide.position.z=-.9;assembly.add(guide);
+// podlaha + stoh pneu
+const floor=new THREE.Mesh(new THREE.CylinderGeometry(6,6.2,.3,96),new THREE.MeshStandardMaterial({color:'#e9f0fc',roughness:.9}));floor.position.y=-.15;floor.receiveShadow=true;root.add(floor);
+for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.62,.26,24,48),rubber);t.rotation.x=Math.PI/2;t.position.set(2.5,.28+i*.5,-.2);t.castShadow=true;root.add(t)}
+const sun=new THREE.DirectionalLight('#ffffff',2.6);sun.position.set(5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sc=sun.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-8;sc.far=30;sun.shadow.bias=-.0004;sun.shadow.radius=6;scene.add(sun);
+scene.add(new THREE.HemisphereLight('#e8f0ff','#9db6e0',.7));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+const t0=performance.now();
+function frame(now){const t=reduce?0:(now-t0)/1000;
+wheel.rotation.z=-t*.5;disc.rotation.z=-t*.5;
+assembly.rotation.y=-.5+Math.sin(t*.25)*.3+mx*.4;assembly.rotation.x=-my*.2;assembly.position.y=2.2+Math.sin(t*.8)*.06;
+const R=9.5*Math.max(1,1.15/cam.aspect);cam.position.set(0,2.9,R);cam.lookAt(0,1.9,-.8);
+renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+frame(t0);host.classList.add('ready');
+}catch(err){console.warn('WebGL nedostupné',err)}
+</script>
+</body>
+</html>

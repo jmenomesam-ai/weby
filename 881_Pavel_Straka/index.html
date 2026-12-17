@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavel Straka – zednické, obkladačské a dlažební práce, Tlumačov</title>
+<meta name="description" content="Pavel Straka, Tlumačov: zednické, obkladačské a dlažební práce, rekonstrukce bytových jader, pokládka zámkové dlažby a zateplení budov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--ink:#0a2455;--ink2:#18376f;--paper:#f3f7fd;--sky:#dbe8fb;--line:#b7cbec;--c:#2c6bf0;--mute:#51648a;--g:clamp(18px,4vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Albert Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background-image:linear-gradient(var(--sky) 1px,transparent 1px),linear-gradient(90deg,var(--sky) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:3px}
+.strip{background:var(--ink);color:#d6e3fa;text-align:center;font-size:13px;padding:8px var(--g)}
+.strip b{color:#fff}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px var(--g)}
+.mark{display:flex;gap:12px;align-items:center;text-decoration:none;min-width:0}
+.mark svg{flex:none}
+.mark span{font-weight:800;letter-spacing:-.01em;line-height:1.1;font-size:18px}
+.mark small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:2px}
+.tel-top{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;background:#fff}
+.tel-top:hover{background:var(--ink);color:#fff}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(10px,3vw,40px) var(--g) clamp(40px,6vw,90px)}
+.kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--c);display:flex;gap:12px;align-items:center}
+.kick::after{content:"";height:1px;width:60px;background:var(--c)}
+h1{font-size:clamp(2.3rem,4.8vw,4.6rem);line-height:1;letter-spacing:-.04em;font-weight:800;margin:20px 0 22px;text-wrap:balance}
+h1 em{font-family:"Literata",serif;font-style:italic;font-weight:500;color:var(--c);letter-spacing:-.02em}
+.lead{max-width:30em;color:#26437b;font-size:clamp(17px,1.3vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;min-height:52px;padding:0 26px;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:8px;font-weight:700;font-size:17px;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--c);border-color:var(--c);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.addr{margin-top:16px;color:var(--mute);font-size:14.5px}
+
+.dial{position:relative;width:min(100%,640px);aspect-ratio:1;justify-self:center}
+.disc{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 25%,#fff,#bcd3f7 70%,#9dbbef);box-shadow:0 30px 60px -20px rgba(10,36,85,.45),inset 0 0 0 2px var(--ink)}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene svg.fallback{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ring text{font-family:"Albert Sans";font-size:11.5px;letter-spacing:.32em;font-weight:700;fill:var(--ink2);text-transform:uppercase}
+
+.rail{padding:clamp(30px,5vw,70px) 0 clamp(40px,6vw,80px);background:var(--ink);color:#fff;position:relative}
+.rail h2{padding:0 var(--g);font-size:clamp(1.8rem,3.4vw,3.2rem);letter-spacing:-.035em;line-height:1.05;max-width:18em;text-wrap:balance}
+.rail h2 em{font-family:"Literata",serif;font-style:italic;font-weight:400;color:#8fb4ff}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px var(--g) 18px;scrollbar-width:thin;scrollbar-color:#8fb4ff transparent}
+.card{flex:0 0 min(78vw,320px);scroll-snap-align:start;border:1.5px solid #5d7fbe;border-radius:14px;padding:26px 24px 28px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.card .i{width:54px;height:54px;border:1.5px solid #8fb4ff;border-radius:50%;display:grid;place-items:center;font-family:"Literata",serif;font-style:italic;font-size:1.3rem;color:#8fb4ff}
+.card h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.15;margin-top:34px}
+.card p{font-size:14.5px;color:#b8cbee;margin-top:8px}
+.hint{padding:0 var(--g);font-size:13px;color:#8fa6d4;letter-spacing:.06em;margin-top:6px}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:clamp(44px,7vw,100px) var(--g);align-items:start}
+.contact h2{font-size:clamp(1.8rem,3.4vw,3.1rem);letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+.contact h2 em{font-family:"Literata",serif;font-style:italic;font-weight:400;color:var(--c)}
+.phone{display:block;margin:20px 0 6px;font-weight:800;font-size:clamp(1.9rem,4.6vw,3.9rem);letter-spacing:-.04em;white-space:nowrap;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--c);width:max-content;max-width:100%;padding-bottom:6px}
+dl.facts{margin-top:24px;border-top:2px solid var(--ink)}
+.facts div{display:flex;gap:16px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{flex:0 0 80px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px;font-weight:700}
+.facts a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+form{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:clamp(18px,3vw,32px);display:grid;gap:12px;box-shadow:8px 8px 0 var(--sky)}
+form h3{font-size:1.2rem}
+label{display:grid;gap:5px;font-weight:700;font-size:13px;letter-spacing:.04em}
+input,textarea{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid var(--ink);border-radius:8px;min-height:48px;width:100%;background:var(--paper)}
+textarea{min-height:110px;resize:vertical}
+form button{font:inherit;cursor:pointer}
+footer{padding:20px var(--g);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line)}
+.float-call{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 24px;align-items:center;background:var(--c);color:#fff;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(10,36,85,.4);border:2px solid #fff}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.dial{order:-1;width:min(100%,520px)}.contact{grid-template-columns:1fr}.float-call{display:inline-flex}body{padding-bottom:84px}}
+@media(max-width:520px){.mark small{display:none}.mark span{font-size:15px}.tel-top{padding:0 12px;font-size:13.5px}.btn{width:100%}.facts dt{flex-basis:100%}.ring text{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>Pavel Straka</b> – návrh k nezávaznému posouzení</div>
+<header class="top">
+ <a class="mark" href="#top" aria-label="Pavel Straka, úvod">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" rx="6" fill="none" stroke="#0a2455" stroke-width="2"/><path d="M6 12h22M6 22h22M14 6v6M22 12v10M14 22v6" stroke="#2c6bf0" stroke-width="2" fill="none"/></svg>
+  <span>Pavel Straka<small>zednické, obkladačské a dlažební práce</small></span></a>
+ <a class="tel-top" href="tel:+420603950844">+420 603 950 844</a>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div>
+  <div class="kick">Tlumačov</div>
+  <h1>Zámková dlažba, obklady, <em>bytová jádra.</em></h1>
+  <p class="lead">Provádím veškeré zednické, obkladačské a dlažební práce, rekonstrukce bytových jader, pokládku zámkové dlažby, zateplení budov a další.</p>
+  <div class="cta">
+   <a class="btn" href="tel:+420603950844">Zavolat +420 603 950 844</a>
+   <a class="btn ghost" href="#prace">Co dělám</a>
+  </div>
+  <p class="addr">Švermova 776, 763 62 Tlumačov</p>
+ </div>
+ <div class="dial" aria-label="Trojrozměrný řez podložím se zámkovou dlažbou">
+  <div class="disc"><div id="scene">
+   <svg class="fallback" viewBox="0 0 600 600" aria-hidden="true"><ellipse cx="300" cy="300" rx="190" ry="85" fill="#9aa4b4"/><path d="M110 300v70c0 47 85 85 190 85s190-38 190-85v-70" fill="#c9a87a"/><ellipse cx="300" cy="300" rx="190" ry="85" fill="#a9b3c4"/></svg>
+  </div></div>
+  <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="c" d="M200 200m-186 0a186 186 0 1 1 372 0a186 186 0 1 1-372 0"/></defs><text><textPath href="#c" startOffset="2%">Zámková dlažba · skladba vrstev · zhutněný štěrk · pískové lože · zámková dlažba ·</textPath></text></svg>
+ </div>
+</section>
+
+<section class="rail" id="prace">
+ <h2>Od rekonstrukce jádra <em>po dlažbu před domem.</em></h2>
+ <div class="track" tabindex="0" aria-label="Seznam prací, posouvejte do strany">
+  <article class="card"><span class="i">1</span><div><h3>Zednické práce</h3><p>Veškeré zednické práce.</p></div></article>
+  <article class="card"><span class="i">2</span><div><h3>Obklady a dlažby</h3><p>Obkladačské a dlažební práce.</p></div></article>
+  <article class="card"><span class="i">3</span><div><h3>Bytová jádra</h3><p>Rekonstrukce bytových jader.</p></div></article>
+  <article class="card"><span class="i">4</span><div><h3>Zámková dlažba</h3><p>Pokládka zámkové dlažby.</p></div></article>
+  <article class="card"><span class="i">5</span><div><h3>Zateplení budov</h3><p>Zateplení budov a další práce.</p></div></article>
+ </div>
+ <div class="hint">← posouvejte →</div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div>
+  <h2>Zavolejte, <em>probereme to.</em></h2>
+  <a class="phone" href="tel:+420603950844">+420 603 950 844</a>
+  <dl class="facts">
+   <div><dt>E-mail</dt><dd><a href="mailto:zamkovky@seznam.cz">zamkovky@seznam.cz</a></dd></div>
+   <div><dt>Adresa</dt><dd>Švermova 776, 763 62 Tlumačov</dd></div>
+   <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=%C5%A0vermova%20776%2C%20763%2062%20Tluma%C4%8Dov" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+  </dl>
+ </div>
+ <form id="f">
+  <h3>Napište mi</h3>
+  <label>Jméno<input name="j" autocomplete="name" required></label>
+  <label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+  <label>Co potřebujete udělat?<textarea name="z" required></textarea></label>
+  <button class="btn" type="submit">Odeslat e-mailem</button>
+ </form>
+</section>
+</main>
+<footer><span>© Pavel Straka, Švermova 776, 763 62 Tlumačov</span><span>Ukázka webu – návrh k nezávaznému posouzení</span></footer>
+<a class="float-call" href="tel:+420603950844" aria-label="Zavolat +420 603 950 844">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+ location.href='mailto:zamkovky@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'));});
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);return t;}
+const speck=(base,a,dots)=>tex(256,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<dots;i++){const v=Math.random();g.fillStyle=v>.5?`rgba(255,250,240,${a*Math.random()})`:`rgba(30,24,16,${a*Math.random()})`;const s=1+Math.random()*(dots>3000?3:6);g.fillRect(Math.random()*w,Math.random()*h,s,s);}},[3,1]);
+
+let renderer=null;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
+if(renderer){
+ const mobile=matchMedia('(max-width:900px)').matches;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const camera=new THREE.PerspectiveCamera(28,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xfff2e0,2.3);sun.position.set(-4,9,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:24});sun.shadow.radius=5;sun.shadow.bias=-.0005;scene.add(sun);
+
+ const G=new THREE.Group();scene.add(G);
+ const add=(geo,mat,x=0,y=0,z=0,p=G)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;};
+ const R=1.9;
+ // vrstvy podloží
+ const layers=[['#6b4a2f',.55,1],['#9c9a93',.42,0],['#d8be8a',.16,2],];
+ let y=0;
+ const lm=[
+  new THREE.MeshStandardMaterial({map:speck('#6a4a30',.5,2400),roughness:1}),
+  new THREE.MeshStandardMaterial({map:speck('#9b9a96',.9,5200),roughness:1}),
+  new THREE.MeshStandardMaterial({map:speck('#dcc48f',.5,5200),roughness:1})];
+ const hs=[.5,.42,.16];
+ hs.forEach((h,i)=>{add(new THREE.CylinderGeometry(R,R,h,96,1),lm[i],0,y+h/2,0);y+=h;});
+ const top=y;
+ // obrubník
+ const curb=new THREE.MeshStandardMaterial({color:0xcfd3d9,roughness:.8});
+ const rg=new THREE.TorusGeometry(R-.04,.06,16,128);rg.rotateX(Math.PI/2);
+ add(rg,curb,0,top+.06,0);
+ // zámková dlažba – košový vzor
+ const bw=.2,bh=.1,th=.06;
+ const gm=[0x8d949c,0x9aa1a9,0xa5766a,0x7e868f].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.8}));
+ const g1=new RoundedBoxGeometry(bw-.008,th,bh-.008,2,.008);
+ const g2=new RoundedBoxGeometry(bh-.008,th,bw-.008,2,.008);
+ const n=Math.ceil(R/(bw))+1;let k=0;
+ for(let bi=-n;bi<n;bi++)for(let bj=-n;bj<n;bj++){
+  const cx=bi*bw,cz=bj*bw; // blok 0.2x0.2 ze dvou cihel
+  const horiz=(bi+bj)%2===0;
+  const mat=gm[(Math.abs(bi*7+bj*13)+(bi&bj))%4];
+  const pts=horiz?[[cx+bw/2,cz+bh/2,g1],[cx+bw/2,cz+bw-bh/2,g1]]:[[cx+bh/2,cz+bw/2,g2],[cx+bw-bh/2,cz+bw/2,g2]];
+  for(const [px,pz,geo] of pts){if(Math.hypot(px,pz)>R-.12)continue;
+   add(geo,mat,px,top+th/2,pz);}
+ }
+ // palička a pytel
+ const mallet=new THREE.Group();mallet.position.set(.9,top+th+.01,-.8);mallet.rotation.y=.8;G.add(mallet);
+ add(new THREE.CylinderGeometry(.09,.09,.28,28),new THREE.MeshStandardMaterial({color:0x2f2f33,roughness:.5}),0,.09,0,mallet).rotation.z=Math.PI/2;
+ const hand=add(new THREE.CylinderGeometry(.022,.026,.55,16),new THREE.MeshStandardMaterial({color:0xc98f52,roughness:.7}),.25,.09,0,mallet);hand.rotation.z=Math.PI/2;
+ // stoh cihel nad kruhem (3 kusy)
+ const stackM=new THREE.MeshStandardMaterial({color:0xa5766a,roughness:.8});
+ for(let i=0;i<3;i++)add(new RoundedBoxGeometry(.2,.06,.1,2,.01),stackM,-.9,top+th+.03+i*.062,.7+i*.002).rotation.y=.4+i*.15;
+ // zhutněná deska – pohyblivá cihla, která se klade
+ const flying=add(new RoundedBoxGeometry(bw-.008,th,bh-.008,2,.008),new THREE.MeshStandardMaterial({color:0xb48274,roughness:.7}),.4,top+th/2+.5,.2);
+
+ G.position.y=-1.2;
+ const pivot=new THREE.Group();scene.add(pivot);scene.remove(G);pivot.add(G);
+ function fit(){const w=host.clientWidth||600,h=host.clientHeight||600;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,6.2,9.6);camera.lookAt(0,-.55,0);camera.updateProjectionMatrix();}
+ host.appendChild(renderer.domElement);const fb=host.querySelector('svg.fallback');fit();
+ let mx=0,tx=0;
+ function draw(time){const s=time*.001;
+  pivot.rotation.y=reduce?.4:s*.12+tx*.3;
+  const k=reduce?0:((s*.5)%1);const e=k<.7?1-Math.pow(1-k/.7,3):1;
+  flying.position.y=reduce?top+th/2+.3:top+th/2+.07+(1-e)*.9;flying.rotation.y=(1-e)*1.2;
+  renderer.render(scene,camera);if(fb&&fb.parentNode)fb.remove();}
+ addEventListener('resize',()=>{fit();draw(performance.now());});
+ if(reduce)draw(0);else{addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2;});
+  const loop=t=>{tx+=(mx-tx)*.04;draw(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}
+</script>
+</body>
+</html>

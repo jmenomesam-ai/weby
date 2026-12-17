@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Světla Kris – masáže a reflexní terapie, Zlín</title>
+<meta name="description" content="Studio Světla Kris ve Zlíně: reflexní terapie, sportovní a rekondiční masáže, masáž lávovými kameny, baňkování, masáž obličeje a další.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#14102b;--bg2:#1d1840;--ink:#ece8ff;--mute:#a9a3cf;--glow:#ffc98a;--lil:#a99bff;--line:rgba(169,155,255,.22)}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 'Nunito Sans',system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(900px 600px at 80% -10%,#2f2766 0,transparent 65%),radial-gradient(700px 500px at -10% 50%,#241c52 0,transparent 70%)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
+.strip{background:#08061a;color:#cfc9ee;font-size:13px;text-align:center;padding:7px 12px;line-height:1.35}
+header{max-width:1200px;margin:0 auto;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:400 23px 'Gilda Display',serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 16px 4px rgba(255,201,138,.7)}
+header nav{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+header nav a{text-decoration:none}header nav a:hover{color:var(--glow)}
+.hcall{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--glow);color:var(--glow);text-decoration:none;font-weight:700;white-space:nowrap}
+.hcall:hover{background:var(--glow);color:#241a05}
+.hero{max-width:1200px;margin:0 auto;padding:30px 26px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+.eyebrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+h1{font:400 clamp(42px,5.6vw,80px)/1.04 'Gilda Display',serif;margin:18px 0 20px}
+.lead{color:var(--mute);font-size:19px;max-width:26em;margin-bottom:30px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--glow);color:#2a1c06;font:700 18px 'Nunito Sans';text-decoration:none;box-shadow:0 0 34px -4px rgba(255,201,138,.55)}
+.go:hover{background:#ffd9a8}
+.ghost{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.ports{position:relative;aspect-ratio:1;max-width:620px;width:100%;margin-left:auto}
+.ports::before{content:"";position:absolute;inset:-5%;border-radius:50%;background:radial-gradient(circle,rgba(255,201,138,.22),transparent 65%)}
+#scene{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 60%,#2a2260,#120e2b 75%);box-shadow:0 0 0 1px var(--line),0 0 0 14px rgba(169,155,255,.07),0 40px 90px -30px rgba(0,0,0,.7)}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .fb{display:none;position:absolute;inset:0;place-items:center}
+#scene.nogl .fb{display:grid}
+section{max-width:1200px;margin:0 auto;padding:70px 26px}
+h2{font:400 clamp(30px,4vw,52px)/1.08 'Gilda Display',serif}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head p{color:var(--mute);max-width:30em}
+.menu{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.menu li{padding:22px 22px 24px;border-radius:22px;background:linear-gradient(160deg,rgba(169,155,255,.12),rgba(169,155,255,.03));border:1px solid var(--line);font-size:18px;position:relative;transition:transform .25s,border-color .25s}
+.menu li:hover{transform:translateY(-4px);border-color:var(--glow)}
+.menu li::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px 3px rgba(255,201,138,.55);margin-bottom:14px}
+.studio{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:stretch}
+.studio figure{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#2a2260;min-height:260px}
+.studio img{width:100%;height:100%;object-fit:cover;display:block}
+.studio figure:last-child{margin-top:46px}
+.contact{background:linear-gradient(180deg,transparent,#0d0a22 40%);padding-bottom:30px}
+.cgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px}
+.tel{display:block;font:400 clamp(34px,6vw,80px)/1.05 'Gilda Display',serif;color:var(--glow);text-decoration:none;white-space:nowrap;margin:16px 0 14px;text-shadow:0 0 30px rgba(255,201,138,.35)}
+dl{display:grid;gap:14px;margin-top:20px}
+dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+dd{font-size:19px;overflow-wrap:anywhere}
+form{display:grid;gap:12px;padding:28px;border-radius:26px;background:rgba(169,155,255,.08);border:1px solid var(--line)}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:rgba(8,6,26,.6);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--glow);border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+form button{min-height:54px;border:0;border-radius:999px;background:var(--glow);color:#2a1c06;font:700 18px 'Nunito Sans';cursor:pointer}
+form button:hover{background:#ffd9a8}
+footer{max-width:1200px;margin:0 auto;padding:10px 26px 100px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:14px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 28px;align-items:center;border-radius:999px;background:var(--glow);color:#2a1c06;font:700 18px 'Nunito Sans';text-decoration:none;box-shadow:0 0 30px rgba(255,201,138,.5)}
+@media(max-width:900px){header nav{display:none}.hero{grid-template-columns:1fr;padding-top:10px}.ports{order:-1;max-width:440px;margin:0 auto}.menu{grid-template-columns:1fr 1fr}.studio,.cgrid{grid-template-columns:1fr}.studio figure:last-child{margin-top:0}section{padding:46px 18px}.fab{display:inline-flex}header,.hero{padding-left:18px;padding-right:18px}}
+@media(max-width:520px){.menu{grid-template-columns:1fr}.hcall{padding:0 16px;font-size:15px}.logo{font-size:19px}.tel{font-size:clamp(26px,8.8vw,38px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu li{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Studio Světla Kris – návrh k nezávaznému posouzení</div>
+<header>
+  <div class="logo"><i></i>Studio Světla Kris</div>
+  <nav aria-label="Nabídka"><a href="#nabidka">Nabídka</a><a href="#studio">Studio</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="hcall" href="tel:+420608503897">608 503 897</a>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Masáže a terapie · Zlín</div>
+    <h1>Zpomalte. Světlo se vrátí.</h1>
+    <p class="lead">Reflexní terapie a masáže ve Zlíně. Sportovní, rekondiční, lávovými kameny, baňkování a další.</p>
+    <div><a class="go" href="tel:+420608503897">Zavolat 608 503 897</a> <a class="ghost" href="#nabidka">Co nabízím</a></div>
+  </div>
+  <div class="ports">
+    <div id="scene" role="img" aria-label="Trojrozměrná věž z lávových kamenů, svíčka a světelné kuličky nad hladinou">
+      <div class="fb"><svg viewBox="0 0 300 300" width="60%" aria-hidden="true"><ellipse cx="150" cy="240" rx="90" ry="16" fill="#3b2f7a"/><ellipse cx="150" cy="215" rx="60" ry="22" fill="#241a4a"/><ellipse cx="150" cy="180" rx="44" ry="17" fill="#2d2260"/><ellipse cx="150" cy="150" rx="28" ry="12" fill="#3b2f7a"/><circle cx="215" cy="205" r="9" fill="#ffc98a"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<section id="nabidka">
+  <div class="sec-head"><h2>Nabídka</h2><p>Reflexní terapie a masáže, doplněné o rekvenční terapii plazmovým generátorem a metamorfní techniku.</p></div>
+  <ul class="menu">
+    <li>Reflexní terapie</li><li>Sportovní masáž</li><li>Rekondiční masáž</li>
+    <li>Medová detoxikační masáž</li><li>Baňkování</li><li>Masáž lávovými kameny</li>
+    <li>Thajská masáž nohou</li><li>Olejovo-solná masáž</li><li>Anticelulitidová masáž</li>
+    <li>Masáž obličeje</li><li>Rekvenční terapie plazmovým generátorem</li><li>Metamorfní technika</li>
+  </ul>
+</section>
+
+<section id="studio" style="padding-top:20px">
+  <div class="sec-head"><h2>Studio v Kotěrově ulici</h2><p>Kotěrova 880, Zlín. Cihlový dům s květinami v oknech.</p></div>
+  <div class="studio">
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_G_B/PreZZH.jpeg?fl=res,1200,,3" alt="Cihlový dům, ve kterém sídlí Studio Světla Kris" loading="lazy" width="1200" height="900"></figure>
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_H_B/K1NZUd.jpeg?fl=res,1200,,3" alt="Čekárna studia s křesly a rostlinou" loading="lazy" width="1200" height="900"></figure>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cgrid">
+    <div>
+      <h2>Domluvte si termín</h2>
+      <a class="tel" href="tel:+420608503897">+420 608 503 897</a>
+      <a class="go" href="tel:+420608503897">Zavolat</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:kris@studiosvetlakris.cz">kris@studiosvetlakris.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Kotěrova 880, 760 01 Zlín<br><a href="https://mapy.cz/zakladni?q=Kot%C4%9Brova%20880%2C%20760%2001%20Zl%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" aria-label="Poptávka e-mailem">
+      <label>Jméno<input name="jm" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="zp" required></textarea></label>
+      <button type="submit">Připravit e-mail</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Studio Světla Kris · Zlín</span><span>Ukázkový návrh webu</span></footer>
+<a class="fab" href="tel:+420608503897">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+ const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+ location.href='mailto:kris@studiosvetlakris.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+const host=document.getElementById('scene');
+Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')])
+.then(([T,E])=>{try{start(T,E.RoomEnvironment)}catch(e){console.error(e);host.classList.add('nogl')}}).catch(()=>host.classList.add('nogl'));
+function start(THREE,RoomEnvironment){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  host.prepend(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+  scene.environmentIntensity=.35;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const moon=new THREE.DirectionalLight(0xb5a8ff,1.4);moon.position.set(-4,6,3);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);moon.shadow.radius=5;
+  Object.assign(moon.shadow.camera,{left:-5,right:5,top:5,bottom:-5});scene.add(moon);
+  const flame=new THREE.PointLight(0xffb066,14,9,1.6);flame.position.set(1.9,1.2,.9);flame.castShadow=false;scene.add(flame);
+  const root=new THREE.Group();scene.add(root);
+  const P=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.5},o));
+  // hladina
+  const water=new THREE.Mesh(new THREE.CircleGeometry(4.2,96),P(0x1a1546,{roughness:.08,metalness:.4,clearcoat:1}));water.rotation.x=-Math.PI/2;water.position.y=-.02;water.receiveShadow=true;root.add(water);
+  const rings=[];for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.RingGeometry(.98,1,96),new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,opacity:.4,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=0;root.add(r);rings.push(r)}
+  // kamenná věž: zploštělé, hladké koule
+  const stones=[[0,.3,1.15,.5,0x2a2730],[.12,1.12,.85,.36,0x34303b],[-.08,1.78,.6,.28,0x2b2830],[.06,2.22,.38,.22,0x3a3641]];
+  stones.forEach(([x,y,r,h,c],i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,64,48),P(c,{roughness:.28,clearcoat:.8,clearcoatRoughness:.3}));
+    m.scale.set(r,h,r*.92);m.position.set(x,y,0);m.rotation.y=i*1.3;m.castShadow=true;m.receiveShadow=true;root.add(m)});
+  // svíčka
+  const cand=new THREE.Group();
+  const wax=new THREE.Mesh(new THREE.CylinderGeometry(.34,.36,.5,48),P(0xf3e6d2,{roughness:.3,transmission:.2,thickness:.6}));wax.position.y=.25;wax.castShadow=true;cand.add(wax);
+  const fl=new THREE.Mesh(new THREE.SphereGeometry(.09,24,18),new THREE.MeshBasicMaterial({color:0xffd9a0}));fl.scale.y=1.9;fl.position.y=.67;cand.add(fl);
+  cand.position.set(1.9,0,.9);root.add(cand);
+  // světelné kuličky
+  const orbs=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.05+Math.random()*.05,16,12),new THREE.MeshBasicMaterial({color:i%3?0xffc98a:0xb9adff}));
+    m.userData={a:Math.random()*6.28,r:1.6+Math.random()*1.8,y:.4+Math.random()*2.6,s:.1+Math.random()*.2};root.add(m);orbs.push(m)}
+  const ptr={x:0,y:0};
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width-.5)*2;ptr.y=((e.clientY-r.top)/r.height-.5)*2},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(host);size();
+  const t0=performance.now();let vis=true,raf=0;
+  function loop(now){
+    const t=reduce?1.2:(now-t0)/1000;
+    root.rotation.y=Math.sin(t*.2)*.5+ptr.x*.35;
+    rings.forEach((r,i)=>{const k=((t*.25+i/4)%1);r.scale.setScalar(.6+k*3.4);r.material.opacity=.4*(1-k)});
+    orbs.forEach(o=>{const u=o.userData,a=u.a+t*u.s;o.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.8+u.a)*.18,Math.sin(a)*u.r)});
+    flame.intensity=13+Math.sin(t*9)*1.4+Math.sin(t*14)*.8;fl.scale.y=1.9+Math.sin(t*10)*.2;
+    cam.position.set(0,3.8-ptr.y*.6,10.5);cam.lookAt(0,1.3,0);
+    renderer.render(scene,cam);
+    if(!reduce&&vis)raf=requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}}).observe(host);
+  raf=requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

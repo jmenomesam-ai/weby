@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patrik Hejmalík – služby autojeřábem, Kroměříž</title>
+<meta name="description" content="Patrik Hejmalík, Kroměříž: služby za pomoci autojeřábu. Zavolejte a domluvte se.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--navy:#0b2a5b;--blue:#1d5fd1;--sky:#dbe9fb;--pale:#f1f6fd;--ink:#0d1b36;--mute:#51648a;--line:#b7cbea}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--pale);color:var(--ink);font:400 17px/1.65 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.strip{background:var(--navy);color:#cfe0fb;font-size:13px;text-align:center;padding:7px 12px;line-height:1.35}
+.stage{position:relative;height:min(88vh,820px);min-height:560px;background:linear-gradient(180deg,#e9f1fc,#cfe0f8);overflow:hidden;border-bottom:2px solid var(--navy)}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(29,95,209,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(29,95,209,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 92%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 92%)}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .fb{display:none;position:absolute;inset:0;place-items:center}
+#scene.nogl .fb{display:grid}
+header{position:absolute;z-index:3;left:0;right:0;top:0;max-width:1240px;margin:0 auto;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font:700 21px 'Sora',sans-serif;display:flex;align-items:center;gap:10px;color:var(--navy)}
+.logo svg{width:34px;height:34px}
+header nav{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+header nav a{text-decoration:none}header nav a:hover{color:var(--blue)}
+.hcall{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--navy);color:#fff;font:600 16px 'Sora',sans-serif;text-decoration:none;border-radius:6px;white-space:nowrap}
+.hcall:hover{background:var(--blue)}
+.copy{position:absolute;z-index:3;left:max(26px,calc((100% - 1240px)/2 + 26px));top:50%;transform:translateY(-44%);max-width:520px}
+.badge{display:inline-flex;align-items:center;gap:10px;font:600 13px 'Sora',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.badge::before{content:"";width:34px;height:2px;background:var(--blue)}
+h1{font:700 clamp(40px,5.2vw,74px)/1.03 'Sora',sans-serif;color:var(--navy);margin:16px 0 18px;letter-spacing:-.025em}
+.lead{font-size:19px;color:var(--mute);max-width:24em;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--blue);color:#fff;font:600 18px 'Sora',sans-serif;text-decoration:none;border-radius:6px;box-shadow:0 14px 26px -14px rgba(29,95,209,.9)}
+.btn:hover{background:var(--navy)}
+.btn.o{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);margin-left:8px}
+.btn.o:hover{background:var(--navy);color:#fff}
+.dim{position:absolute;z-index:2;right:max(26px,calc((100% - 1240px)/2 + 26px));bottom:22px;font:500 13px 'Sora',sans-serif;color:var(--mute);display:flex;align-items:center;gap:10px}
+.dim::before{content:"";width:60px;height:9px;border:1.5px solid var(--blue);border-top:0}
+section{max-width:1180px;margin:0 auto;padding:76px 26px}
+h2{font:700 clamp(28px,3.6vw,46px)/1.08 'Sora',sans-serif;color:var(--navy);letter-spacing:-.02em}
+.how{display:grid;grid-template-columns:4fr 7fr;gap:60px}
+.how p.l{color:var(--mute);margin-top:14px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:0;border-left:2px solid var(--line)}
+.steps li{counter-increment:s;padding:6px 0 28px 34px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 15px 'Sora'}
+.steps b{font:600 21px 'Sora',sans-serif;display:block;color:var(--navy)}
+.steps span{color:var(--mute)}
+.contact{max-width:none;background:var(--navy);color:#dbe9fb;padding:0}
+.contact .in{max-width:1180px;margin:0 auto;padding:70px 26px;display:grid;grid-template-columns:1.15fr 1fr;gap:56px}
+.contact h2{color:#fff}
+.tel{display:block;font:700 clamp(34px,6vw,78px)/1.05 'Sora',sans-serif;color:#8fb8ff;text-decoration:none;white-space:nowrap;margin:16px 0 20px;letter-spacing:-.03em}
+.contact .btn{background:#fff;color:var(--navy);box-shadow:none}
+.contact .btn:hover{background:var(--sky)}
+dl{display:grid;gap:14px;margin-top:22px}
+dt{font:600 12px 'Sora';letter-spacing:.16em;text-transform:uppercase;color:#8fb8ff}
+dd{font-size:19px;overflow-wrap:anywhere}
+form{display:grid;gap:12px;padding:26px;background:#fff;color:var(--ink);border-radius:10px;align-self:start}
+label{font-size:14px;color:var(--mute);display:grid;gap:5px;font-weight:500}
+input,textarea{font:inherit;color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:11px 13px;min-height:46px;width:100%;background:#f7faff}
+input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+textarea{min-height:100px;resize:vertical}
+form button{min-height:54px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:600 18px 'Sora';cursor:pointer}
+form button:hover{background:var(--navy)}
+footer{background:var(--navy);color:#8ea8d6;padding:0 26px 100px;font-size:14px}
+footer div{max-width:1180px;margin:0 auto;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:40;min-height:54px;padding:0 28px;align-items:center;background:var(--blue);color:#fff;font:600 18px 'Sora';text-decoration:none;border-radius:6px;box-shadow:0 12px 26px rgba(11,42,91,.5)}
+@media(max-width:900px){header nav{display:none}.stage{height:auto;min-height:0;display:flex;flex-direction:column}#scene{position:relative;height:62vw;min-height:280px;order:2}header{position:relative;order:1;padding:14px 18px}.copy{position:relative;order:1;transform:none;left:auto;top:auto;padding:6px 18px 24px;max-width:none}.dim{display:none}.how,.contact .in{grid-template-columns:1fr;gap:34px}section{padding:48px 18px}.contact .in{padding:52px 20px}.fab{display:inline-flex}.stage{border-bottom:0}}
+@media(max-width:420px){.tel{font-size:clamp(26px,8.6vw,38px)}.logo{font-size:17px}.hcall{padding:0 14px;font-size:14px}.btn.o{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Patrik Hejmalík – návrh k nezávaznému posouzení</div>
+<div class="stage">
+  <div id="scene" role="img" aria-label="Trojrozměrný autojeřáb s výsuvným ramenem, který zvedá betonový dílec">
+    <div class="fb"><svg viewBox="0 0 400 240" width="70%" aria-hidden="true"><rect x="60" y="160" width="230" height="30" rx="8" fill="#1d5fd1"/><rect x="250" y="130" width="60" height="40" rx="6" fill="#0b2a5b"/><path d="M100 150 L340 40" stroke="#0b2a5b" stroke-width="14" stroke-linecap="round"/><circle cx="110" cy="198" r="16" fill="#1b2a44"/><circle cx="260" cy="198" r="16" fill="#1b2a44"/></svg></div>
+  </div>
+  <header>
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0b2a5b"/><path d="M9 29V11M9 11l20 7M29 18v6" stroke="#8fb8ff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="29" cy="27" r="3" fill="#fff"/></svg>Patrik Hejmalík</div>
+    <nav aria-label="Nabídka"><a href="#jak">Jak to funguje</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="hcall" href="tel:+420606470564">606 470 564</a>
+  </header>
+  <div class="copy">
+    <div class="badge">Autojeřáb · Kroměříž</div>
+    <h1>Zvedneme, co je potřeba</h1>
+    <p class="lead">Služby za pomoci autojeřábu. Zavolejte, popište, co potřebujete zvednout, a domluvíme se.</p>
+    <a class="btn" href="tel:+420606470564">Zavolat 606 470 564</a><a class="btn o" href="#jak">Jak to probíhá</a>
+  </div>
+  <div class="dim">Chropyňská 2161/39, Kroměříž</div>
+</div>
+
+<main>
+<section id="jak" class="how">
+  <div><h2>Jednoduchá domluva</h2><p class="l">Služby s autojeřábem nabízí Patrik Hejmalík z Kroměříže.</p></div>
+  <ol class="steps">
+    <li><b>Zavoláte</b><span>Na čísle 606 470 564 popíšete, co je třeba zvednout a kam.</span></li>
+    <li><b>Domluvíme se</b><span>Společně probereme podrobnosti a termín.</span></li>
+    <li><b>Zvedneme</b><span>Práci provedeme pomocí autojeřábu.</span></li>
+  </ol>
+</section>
+
+<section class="contact" id="kontakt"><div class="in">
+  <div>
+    <h2>Zavolejte nebo napište</h2>
+    <a class="tel" href="tel:+420606470564">+420 606 470 564</a>
+    <a class="btn" href="tel:+420606470564">Zavolat</a>
+    <dl>
+      <div><dt>E-mail</dt><dd><a href="mailto:autojerabypatrik@seznam.cz">autojerabypatrik@seznam.cz</a></dd></div>
+      <div><dt>Adresa</dt><dd>Chropyňská 2161/39, 767 01 Kroměříž<br><a href="https://mapy.cz/zakladni?q=Chropy%C5%88sk%C3%A1%202161%2F39%2C%20767%2001%20Krom%C4%9B%C5%99%C3%AD%C5%BE" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+    </dl>
+  </div>
+  <form id="f" aria-label="Poptávka e-mailem">
+    <label>Jméno<input name="jm" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co je potřeba zvednout?<textarea name="zp" required></textarea></label>
+    <button type="submit">Připravit e-mail</button>
+  </form>
+</div></section>
+</main>
+<footer><div><span>Patrik Hejmalík · Kroměříž</span><span>Ukázkový návrh webu</span></div></footer>
+<a class="fab" href="tel:+420606470564">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+ const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+ location.href='mailto:autojerabypatrik@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+const host=document.getElementById('scene');
+Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js'),import('three/addons/geometries/RoundedBoxGeometry.js')])
+.then(([T,E,R])=>{try{start(T,E.RoomEnvironment,R.RoundedBoxGeometry)}catch(e){console.error(e);host.classList.add('nogl')}}).catch(()=>host.classList.add('nogl'));
+function start(THREE,RoomEnvironment,RBox){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  host.prepend(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+  const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-6,12,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;
+  Object.assign(sun.shadow.camera,{left:-12,right:12,top:10,bottom:-8,far:40});scene.add(sun);
+  const root=new THREE.Group();scene.add(root);
+  const P=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45},o));
+  const blue=P(0x1d5fd1,{roughness:.32,clearcoat:.7,metalness:.15}),navy=P(0x0b2a5b,{roughness:.4,metalness:.3}),white=P(0xf4f8ff,{roughness:.3,clearcoat:.6}),dark=P(0x1a2233,{roughness:.6,metalness:.2}),steel=P(0x9fb0c8,{metalness:.9,roughness:.3}),amber=P(0xf2a22a,{roughness:.35});
+  // podlaha
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');const gd=cx.createRadialGradient(128,128,10,128,128,128);gd.addColorStop(0,'rgba(255,255,255,1)');gd.addColorStop(.6,'rgba(255,255,255,.7)');gd.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=gd;cx.fillRect(0,0,256,256);
+  const gr=new THREE.Mesh(new THREE.CircleGeometry(18,64),new THREE.MeshStandardMaterial({color:0xf2f6fd,roughness:1,transparent:true,alphaMap:new THREE.CanvasTexture(cv)}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;root.add(gr);
+  const asphalt=new THREE.Mesh(new RBox(14,.1,3.6,4,.04),P(0x3a4358,{roughness:.9}));asphalt.position.set(0,.05,0);asphalt.receiveShadow=true;root.add(asphalt);
+  // podvozek a kabina
+  const truck=new THREE.Group();root.add(truck);
+  const chassis=new THREE.Mesh(new RBox(7.6,.5,1.9,4,.12),navy);chassis.position.set(0,.95,0);chassis.castShadow=true;truck.add(chassis);
+  const deck=new THREE.Mesh(new RBox(4.4,.5,1.95,4,.12),blue);deck.position.set(-1.5,1.45,0);deck.castShadow=true;truck.add(deck);
+  const cab=new THREE.Mesh(new RBox(1.7,1.55,1.9,6,.28),white);cab.position.set(3.1,1.8,0);cab.castShadow=true;truck.add(cab);
+  const win=new THREE.Mesh(new RBox(.1,.7,1.65,3,.04),P(0x18304f,{roughness:.05,metalness:.5,clearcoat:1}));win.position.set(3.98,2.1,0);truck.add(win);
+  const sideWin=new THREE.Mesh(new RBox(.9,.6,2,3,.04),P(0x18304f,{roughness:.05,metalness:.5,clearcoat:1}));sideWin.position.set(3.35,2.1,0);truck.add(sideWin);
+  const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.12,.14,.14,20),amber);beacon.position.set(3.0,2.65,0);truck.add(beacon);
+  [[-2.9,.52],[-1.6,.52],[1.4,.52],[3.2,.52]].forEach(([x,y])=>{[.98,-.98].forEach(z=>{
+    const tire=new THREE.Mesh(new THREE.TorusGeometry(.42,.2,20,40),dark);tire.position.set(x,y,z);truck.add(tire);tire.castShadow=true;
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.12,24),steel);hub.rotation.x=Math.PI/2;hub.position.set(x,y,z+(z>0?.04:-.04));truck.add(hub)})});
+  // opěrné nohy
+  [[-3.2,1],[-3.2,-1],[0,1],[0,-1]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.14,.7,.14),steel);l.position.set(x,.62,z*1.25);truck.add(l);const f=new THREE.Mesh(new THREE.CylinderGeometry(.3,.34,.08,24),dark);f.position.set(x,.1,z*1.25);f.castShadow=true;truck.add(f)});
+  // otočná věž a teleskopické rameno
+  const tower=new THREE.Mesh(new THREE.CylinderGeometry(.62,.7,.7,40),white);tower.position.set(-1.5,1.9,0);tower.castShadow=true;truck.add(tower);
+  const boom=new THREE.Group();boom.position.set(-1.5,2.4,0);truck.add(boom);
+  const seg=[[.62,.62,6.2,blue],[.52,.52,6,white],[.42,.42,5.8,blue],[.32,.32,5.6,white]];
+  const segs=seg.map(([w,h,l,m],i)=>{const g=new THREE.Mesh(new RBox(l,h,w,3,.08),m);g.castShadow=true;boom.add(g);return g});
+  const pivot=new THREE.Mesh(new THREE.SphereGeometry(.3,24,18),navy);boom.add(pivot);
+  const cylR=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,3,16),steel);cylR.castShadow=true;truck.add(cylR);
+  // lano, hák, náklad
+  const cable=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1,8),dark);root.add(cable);
+  const hook=new THREE.Mesh(new THREE.TorusGeometry(.17,.045,12,28,Math.PI*1.5),steel);root.add(hook);
+  const blockM=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.4),amber);root.add(blockM);
+  const load=new THREE.Mesh(new RBox(1.7,.95,1.1,3,.07),P(0xb9bfc9,{roughness:.9}));load.castShadow=true;root.add(load);
+  const sling=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1,6),dark),sling2=sling.clone();root.add(sling,sling2);
+  const ptr={x:0,y:0};
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width-.5)*2;ptr.y=((e.clientY-r.top)/r.height-.5)*2},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(host);size();
+  const t0=performance.now();let vis=true,raf=0;
+  const BP=new THREE.Vector3(-1.5,2.4,0);
+  function pose(t){
+    const ph=(Math.sin(t*.45)+1)/2;
+    const ang=.55+.35*ph;            // sklon ramene
+    const ext=.35+ph*.65;            // vysunuti
+    boom.rotation.z=ang;
+    let off=0;segs.forEach((g,i)=>{const L=[6.2,6,5.8,5.6][i];const sh=i?ext*(i*1.45):0;g.position.x=L/2+sh-.6;});
+    const total=6.2-.6+ext*(1.45*3)-.0;
+    const tipX=BP.x+Math.cos(ang)*(total+.3),tipY=BP.y+Math.sin(ang)*(total+.3);
+    // hydraulický válec
+    const a=new THREE.Vector3(-.4,1.55,0),b=new THREE.Vector3(BP.x+Math.cos(ang)*2.6,BP.y+Math.sin(ang)*2.6-.3,0);
+    const mid=a.clone().add(b).multiplyScalar(.5);cylR.position.copy(mid);cylR.scale.y=a.distanceTo(b)/3;cylR.rotation.z=Math.atan2(b.y-a.y,b.x-a.x)-Math.PI/2;
+    const drop=1.6+ (1-ph)*2.2+ (Math.sin(t*.45)>0? 0:0);
+    const sway=Math.sin(t*1.3)*.06;
+    const hx=tipX+sway,hy=Math.max(tipY-drop,.8+1.55);
+    cable.scale.y=tipY-hy;cable.position.set(tipX,(tipY+hy)/2,0);
+    blockM.position.set(hx,hy-.1,0);hook.position.set(hx,hy-.45,0);hook.rotation.z=Math.PI*.25;
+    // náklad: leží na zemi -> zvedá se
+    const ly=hy-1.9;load.position.set(hx,Math.max(ly,.1+.5),0);
+    const top=new THREE.Vector3(hx,hy-.45,0);
+    [[sling,-.7],[sling2,.7]].forEach(([s,dx])=>{const bt=new THREE.Vector3(hx+dx,load.position.y+.45,0);const d=top.distanceTo(bt);s.scale.y=d;s.position.copy(top).add(bt).multiplyScalar(.5);s.rotation.z=Math.atan2(top.x-bt.x,top.y-bt.y)*-1});
+  }
+  function loop(now){
+    const t=reduce?1.2:(now-t0)/1000;
+    pose(t);
+    root.rotation.y=-.25+ptr.x*.2;
+    const wide=innerWidth>900;const R=wide?33:31;
+    cam.position.set(0,7-ptr.y*1.2,R);cam.lookAt(wide?-2.6:-.3,4.4,0);
+    renderer.render(scene,cam);
+    if(!reduce&&vis)raf=requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}}).observe(host);
+  raf=requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
