@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio M &amp; K | Kosmetika a kadeřnictví, Brno-Královo Pole</title>
+<meta name="description" content="Nabídka kosmetických a kadeřnických služeb. Brno, Palackého třída, Královo Pole.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--peach:#ffd9cc;--lilac:#dcd0ff;--mint:#cdeee3;--rose:#f27a9a;--ink:#3a2b4a;--cream:#fff8f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:18px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.02}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:12px}
+.top{background:var(--ink);color:#f0e8ff;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35}
+.top b{color:#fff}
+.hero{position:relative;height:min(88vh,800px);min-height:620px;background:radial-gradient(60% 60% at 18% 18%,var(--peach),transparent 70%),radial-gradient(55% 60% at 88% 30%,var(--lilac),transparent 70%),radial-gradient(60% 60% at 55% 105%,var(--mint),transparent 70%),var(--cream);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+.nav{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)}
+.logo{font-family:'Baloo 2';font-weight:800;font-size:26px;text-decoration:none}
+.logo span{color:var(--rose)}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 24px -12px rgba(58,43,74,.5);white-space:nowrap}
+.panel{position:absolute;z-index:3;left:clamp(16px,6vw,90px);bottom:clamp(22px,6vh,64px);max-width:540px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:2px solid #fff;border-radius:44px;padding:clamp(24px,3.4vw,44px)}
+.panel .k{font-weight:700;color:var(--rose);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800;margin:6px 0 12px}
+h1 span{background:linear-gradient(90deg,#f27a9a,#9f7aea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel p{max-width:36ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:linear-gradient(90deg,#f27a9a,#b47af0);color:#fff;text-decoration:none;font-family:'Baloo 2';font-weight:700;font-size:20px;margin-top:20px;box-shadow:0 16px 30px -14px rgba(180,80,160,.8);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+section{padding:clamp(56px,8vw,110px) clamp(16px,5vw,64px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(34px,5vw,56px);font-weight:800}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.blob{border-radius:56px 56px 56px 120px;padding:clamp(28px,4vw,48px);min-height:260px;position:relative;overflow:hidden}
+.blob:nth-child(1){background:linear-gradient(150deg,var(--peach),#ffeee6)}
+.blob:nth-child(2){background:linear-gradient(150deg,var(--lilac),#efe9ff);border-radius:56px 120px 56px 56px;margin-top:40px}
+.blob h3{font-size:34px;margin-bottom:10px}
+.blob::after{content:"";position:absolute;right:-40px;bottom:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.55)}
+.blob p{max-width:30ch;position:relative;z-index:1}
+.contact{background:linear-gradient(160deg,var(--mint),#e9f7f2);border-radius:64px;max-width:1100px;margin:0 auto;padding:clamp(30px,5vw,70px);display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.bigtel{display:block;font-family:'Baloo 2';font-weight:800;font-size:clamp(34px,6.6vw,70px);text-decoration:none;color:var(--ink);white-space:nowrap;margin:10px 0}
+.rows{display:grid;gap:10px}
+.rows small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4b7a6b}
+.rows a{font-weight:700}
+.callcard{background:#fff;border-radius:44px;padding:32px;text-align:center;box-shadow:0 30px 60px -36px rgba(58,43,74,.5)}
+.callcard h3{font-size:30px;margin-bottom:8px}
+footer{padding:30px 16px 100px;text-align:center;font-size:14px;color:#7a6c88}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,#f27a9a,#b47af0);color:#fff;text-decoration:none;font-family:'Baloo 2';font-weight:700;font-size:20px;align-items:center;box-shadow:0 14px 30px -8px rgba(100,40,120,.6)}
+@media(max-width:860px){.duo,.contact{grid-template-columns:1fr}.blob:nth-child(2){margin-top:0}.fab{display:inline-flex}.pill.hide{display:none}.hero{min-height:760px}.panel{right:16px;left:16px;max-width:none;border-radius:34px}}
+@media(max-width:420px){.bigtel{font-size:clamp(26px,8.6vw,34px)}.contact{border-radius:40px}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>Studio M &amp; K</b> – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero" id="top">
+  <div id="stage"><div id="fallback"><svg viewBox="0 0 300 240" width="70%" style="max-width:420px" aria-hidden="true"><circle cx="100" cy="130" r="60" fill="#ffd9cc"/><circle cx="190" cy="110" r="46" fill="#dcd0ff"/><circle cx="230" cy="170" r="30" fill="#cdeee3"/></svg></div></div>
+  <div class="nav"><a class="logo" href="#top">Studio M <span>&amp;</span> K</a><a class="pill hide" href="tel:+420549210538">549 210 538</a></div>
+  <div class="panel">
+    <div class="k">Brno · Královo Pole</div>
+    <h1>Kosmetika <span>a vlasy</span></h1>
+    <p>Nabídka kosmetických a kadeřnických služeb na Palackého třídě.</p>
+    <a class="btn" href="tel:+420549210538">Zavolat 549 210 538</a>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Co nabízí</h2>
+  <div class="duo">
+    <div class="blob"><h3>Kosmetika</h3><p>Kosmetické služby ve studiu v Králově Poli.</p></div>
+    <div class="blob"><h3>Kadeřnictví</h3><p>Kadeřnické služby na jednom místě s kosmetikou.</p></div>
+  </div>
+</div></section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="contact">
+    <div>
+      <div style="font-weight:700;color:#4b7a6b;letter-spacing:.1em;text-transform:uppercase;font-size:14px">Kontakt</div>
+      <h2>Objednejte se</h2>
+      <a class="bigtel" href="tel:+420549210538">+420 549 210 538</a>
+      <div class="rows">
+        <div><small>Adresa</small>Palackého třída 179/46, 612 00 Brno, Královo Pole</div>
+        <a href="https://mapy.cz/zakladni?q=Palack%C3%A9ho%20t%C5%99%C3%ADda%20179%2F46%2C%20612%2000%20Brno" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+      </div>
+    </div>
+    <div class="callcard"><h3>Volejte</h3><p>Termín domluvíte telefonicky.</p><a class="btn" href="tel:+420549210538">Zavolat</a></div>
+  </div>
+</section>
+</main>
+<footer>Studio M &amp; K · Palackého třída 179/46, Brno</footer>
+<a class="fab" href="tel:+420549210538" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+  const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-4,6,6);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6});key.shadow.radius=8;scene.add(key);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.13}));ground.rotation.x=-Math.PI/2;ground.position.y=-2.1;ground.receiveShadow=true;scene.add(ground);
+
+  const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.3,clearcoat:1,clearcoatRoughness:.12},o));
+  const lathe=(pts,mat,seg=64)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat);m.castShadow=true;return m;};
+
+  // 1) cream jar
+  const jar=new THREE.Group();
+  jar.add(lathe([[.01,0],[.82,0],[.9,.06],[.95,.2],[.95,.7],[.9,.76],[.82,.8],[.01,.8]],M(0xffc2cf)));
+  const lid=lathe([[.01,.82],[.97,.82],[1.02,.88],[1.02,1.22],[.97,1.3],[.01,1.3]],M(0xfff6f0,{roughness:.2}));jar.add(lid);
+  const band=lathe([[1.021,.9],[1.025,.94],[1.025,1.1],[1.021,1.14]],M(0xe9b9a4,{metalness:.9,roughness:.2}),64);jar.add(band);
+  jar.position.set(-1.7,-.9,.5);scene.add(jar);
+
+  // 2) dropper bottle
+  const bot=new THREE.Group();
+  bot.add(lathe([[.01,0],[.55,0],[.62,.06],[.65,.2],[.65,1.2],[.58,1.4],[.3,1.55],[.26,1.7],[.01,1.7]],M(0xcdbaff,{transparent:true,opacity:.92,roughness:.15})));
+  const col=lathe([[.28,1.7],[.36,1.72],[.36,1.9],[.28,1.92]],M(0xf2d7a6,{metalness:1,roughness:.22}));bot.add(col);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.28,32,24),M(0xffb7a1,{roughness:.5,clearcoat:.3}));bulb.scale.set(1,1.9,1);bulb.position.y=2.35;bulb.castShadow=true;bot.add(bulb);
+  const liquid=lathe([[.01,.08],[.58,.08],[.6,.2],[.6,.85],[.01,.85]],M(0xf6b5d4,{roughness:.2,clearcoat:0}));bot.add(liquid);
+  bot.position.set(1.2,-1.3,-.4);scene.add(bot);
+
+  // 3) hand mirror
+  const hm=new THREE.Group();
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.85,.1,24,72),M(0xe8b6a0,{metalness:1,roughness:.18}));ring.castShadow=true;hm.add(ring);
+  const gl=new THREE.Mesh(new THREE.CircleGeometry(.84,64),new THREE.MeshPhysicalMaterial({color:0xf4eefc,metalness:.12,roughness:.05,clearcoat:1}));gl.position.z=.01;hm.add(gl);
+  const handle=new THREE.Mesh(new THREE.CapsuleGeometry(.12,1.3,8,24),M(0xe8b6a0,{metalness:1,roughness:.2}));handle.position.y=-1.5;handle.castShadow=true;hm.add(handle);
+  hm.position.set(.1,.9,-1.2);hm.rotation.z=.35;scene.add(hm);
+
+  // pearls
+  const pearlM=M(0xffffff,{roughness:.15,iridescence:1,sheen:1});
+  const pearls=[];
+  for(let i=0;i<14;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.1+Math.random()*.16,24,18),pearlM);
+    p.position.set((Math.random()-.5)*7,(Math.random()-.5)*4,(Math.random()-.5)*3-.5);p.userData={ph:Math.random()*6.28};p.castShadow=true;scene.add(p);pearls.push(p);}
+
+  const grp=[jar,bot,hm];
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  const world=new THREE.Group();[jar,bot,hm,...pearls].forEach(o=>world.add(o));scene.add(world);
+  let vw=1,vh=1;
+  function size(){vw=host.clientWidth;vh=host.clientHeight;renderer.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function render(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const a=vw/vh;
+    world.position.x=a>1.25?3.7:0;
+    world.position.y=a>1.25?0:1.2;
+    const fit=a<.8?1.85:(a<1.25?1.3:1);
+    cam.position.set(mx*1.2,my*.8+.6,12*fit);cam.lookAt(a>1.25?1.4:0,0,0);
+    world.rotation.y=mx*.35;
+    const T=reduce?0:t;
+    jar.rotation.y=T*.0006;jar.position.y=-.9+Math.sin(T*.0011)*.15;
+    bot.rotation.y=-T*.0005+.5;bot.position.y=-1.3+Math.sin(T*.0013+1)*.15;
+    hm.rotation.y=Math.sin(T*.0008)*.5;hm.position.y=.9+Math.sin(T*.001+2)*.18;
+    for(const p of pearls)p.position.y+=Math.sin(T*.001+p.userData.ph)*.0015;
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

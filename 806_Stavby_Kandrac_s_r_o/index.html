@@ -147,7 +147,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.08;
  host.appendChild(r.domElement);
@@ -185,7 +185,7 @@ try{
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  const t0=performance.now();
  function frame(now){
-  const t=reduce?1.5:(now-t0)/1000;
+  const t=reduce?0:(now-t0)/1000;
   roof.position.y=(.5-.5*Math.cos(t*.8))*.55;
   world.rotation.y=-.5+Math.sin(t*.25)*.3+mx*.5;world.rotation.x=my*.06;
   cam.lookAt(0,.8,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}

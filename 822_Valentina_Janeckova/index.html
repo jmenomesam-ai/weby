@@ -30,7 +30,7 @@ a{color:inherit}
 .tel-n:hover{background:#fff}
 .hero-txt{position:absolute;left:clamp(18px,4vw,60px);bottom:clamp(20px,4vw,56px);z-index:3;max-width:min(640px,calc(100% - 36px))}
 .chip{display:inline-block;background:rgba(255,255,255,.8);padding:6px 16px;border-radius:30px;font-weight:600;font-size:14px;color:var(--violet);margin-bottom:14px}
-.hero h1{font-size:clamp(40px,7.4vw,104px);margin-bottom:12px}
+.hero h1{text-wrap:balance;font-size:clamp(40px,7.4vw,104px);margin-bottom:12px}
 .hero h1 span{background:linear-gradient(90deg,var(--rose),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:clamp(17px,1.8vw,21px);color:var(--ink2);max-width:24em}
 .call-card{position:absolute;right:clamp(18px,3.5vw,48px);bottom:clamp(20px,4vw,56px);z-index:3;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:30px;padding:22px 26px;box-shadow:0 30px 60px -30px rgba(124,92,245,.6);max-width:330px}
@@ -73,7 +73,7 @@ footer{text-align:center;padding:30px 22px 96px;color:var(--ink2);font-size:14px
  .hero{min-height:0;height:auto;display:flex;flex-direction:column}
  #c,#fb{height:390px;bottom:auto}
  .nav{order:0}
- .spacer{height:290px}
+ .spacer{height:250px}
  .hero-txt,.call-card{position:relative;left:auto;right:auto;bottom:auto;max-width:none;margin:0 18px 18px}
  .call-card{display:none}
  .duo,.box{grid-template-columns:minmax(0,1fr)}
@@ -147,7 +147,7 @@ const hero=document.getElementById('hero'),canvas=document.getElementById('c');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
  const scene=new THREE.Scene();
@@ -194,8 +194,8 @@ try{
  let mx=0,my=0;
  addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5);my=((e.clientY-r.top)/r.height-.5)});
  function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);const a=w/h;cam.aspect=a;
-  const t=Math.tan(cam.fov*Math.PI/360);const dist=Math.max((a>1.2?7.4:5.8)/(t*a),(a>1.2?4.6:3.3)/t);
-  const wide=a>1.2;cam.position.set(0,dist*(wide?.5:.62),dist*.88);cam.lookAt(0,wide?-1.1:.9,0);cam.updateProjectionMatrix();
+  const t=Math.tan(cam.fov*Math.PI/360);const dist=Math.max((a>1.2?7.4:4.7)/(t*a),(a>1.2?4.6:3.3)/t);
+  const wide=a>1.2;cam.position.set(0,dist*(wide?.5:.62),dist*.88);cam.lookAt(0,wide?-1.1:.7,0);cam.updateProjectionMatrix();
   g.position.y=0}
  new ResizeObserver(size).observe(canvas);size();
  function frame(t){

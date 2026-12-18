@@ -70,8 +70,8 @@ footer{padding:26px 16px 100px;text-align:center;font-size:.88rem;color:var(--mu
 <main>
 <div class="story">
   <section class="step"><span class="dot">1</span><h2>Doprava do 3,5 tuny</h2><p>Poskytujeme vnitrostátní i mezinárodní dopravu do 3,5 tuny.</p></section>
-  <section class="step"><span class="dot">2</span><h2>Stěhování</h2><p>Nabízíme stěhování a vyklízení domů, bytů i nebytových prostor.</p></section>
-  <section class="step"><span class="dot">3</span><h2>Kontejnerová doprava</h2><p>Kontejner přistavíme a odvezeme, až bude plný.</p></section>
+  <section class="step"><span class="dot">2</span><h2>Stěhování</h2><p>Nabízíme stěhování a vyklízení.</p></section>
+  <section class="step"><span class="dot">3</span><h2>Kontejnerová doprava</h2><p>Zajišťujeme také kontejnerovou dopravu.</p></section>
   <section class="step"><span class="dot">★</span><h2>Spokojení zákazníci</h2><p>Autodopravu Jaroslava Minaříka hodnotí zákazníci na Firmy.cz.</p><span class="rate">86 % spokojenosti · 5 hodnocení na Firmy.cz</span></section>
 </div>
 <section class="contact" id="kontakt">
@@ -106,9 +106,9 @@ const cv=document.getElementById('c'),hero=document.getElementById('top');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
- const scene=new THREE.Scene();
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x1a1642,26,52);
  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.5;
  const cam=new THREE.PerspectiveCamera(30,1,.1,200);
  const moon=new THREE.DirectionalLight(0xaab4ff,2.2);moon.position.set(-6,9,6);moon.castShadow=true;moon.shadow.mapSize.set(1536,1536);moon.shadow.radius=6;
@@ -116,7 +116,7 @@ try{
  const lampL=new THREE.PointLight(0xffc978,45,14,1.8);lampL.position.set(3.6,4.6,.5);lampL.castShadow=true;lampL.shadow.mapSize.set(512,512);scene.add(lampL);
  const body=new THREE.MeshPhysicalMaterial({color:0xdfe3ff,roughness:.3,clearcoat:.8});
  const dark=new THREE.MeshStandardMaterial({color:0x14131f,roughness:.6});
- const glass=new THREE.MeshPhysicalMaterial({color:0x1c2a55,roughness:.05,metalness:.3,clearcoat:1});
+ const glass=new THREE.MeshPhysicalMaterial({color:0x2c3f80,roughness:.05,metalness:.3,clearcoat:1,side:THREE.DoubleSide});
  const van=new THREE.Group();
  // profil dodávky (osa x dopředu), vytlačený do šířky
  const s=new THREE.Shape();
@@ -124,10 +124,13 @@ try{
  const g=new THREE.ExtrudeGeometry(s,{depth:1.45,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:6,curveSegments:24});
  g.translate(0,0,-.725);
  const shell=new THREE.Mesh(g,body);shell.position.y=.35;shell.castShadow=shell.receiveShadow=true;van.add(shell);
- const wsh=new THREE.Shape();wsh.moveTo(1.0,1.15);wsh.lineTo(1.62,1.15);wsh.lineTo(1.1,1.75);wsh.lineTo(.95,1.75);wsh.lineTo(.9,1.5);
- [-1,1].forEach(z=>{const w=new THREE.Mesh(new THREE.ShapeGeometry(wsh),glass);w.position.set(0,.35,z*.86);if(z<0)w.rotation.y=Math.PI;w.position.z=z*.86;van.add(w)});
+ const wsh=new THREE.Shape();wsh.moveTo(.1,1.1);wsh.lineTo(1.5,1.1);wsh.lineTo(1.02,1.7);wsh.lineTo(.1,1.7);
+ [-1,1].forEach(z=>{const w=new THREE.Mesh(new THREE.ShapeGeometry(wsh),glass);w.position.set(0,.35,z*.86);w.position.z=z*.86;van.add(w)});
  const ws=new THREE.Mesh(new THREE.PlaneGeometry(.05,.55),glass);
  const wsf=new THREE.Mesh(new RoundedBoxGeometry(.08,.7,1.2,3,.03),glass);wsf.position.set(1.28,1.78,0);wsf.rotation.z=-.78;van.add(wsf);
+
+ const stripeM=new THREE.MeshPhysicalMaterial({color:0xffc978,roughness:.35,clearcoat:.6});
+ [-1,1].forEach(z=>{const st=new THREE.Mesh(new RoundedBoxGeometry(4.6,.14,.04,2,.015),stripeM);st.position.set(0,.98,z*.865);van.add(st)});
  const bump=new THREE.Mesh(new RoundedBoxGeometry(.2,.22,1.5,3,.06),dark);bump.position.set(2.5,.55,0);van.add(bump);
  const hl=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),new THREE.MeshBasicMaterial({color:0xfff2c8}));[-.5,.5].forEach(z=>{const h=hl.clone();h.position.set(2.5,1.05,z);van.add(h)});
  const wg=new THREE.CylinderGeometry(.42,.42,.3,40),hg=new THREE.CylinderGeometry(.22,.22,.32,24),hm=new THREE.MeshStandardMaterial({color:0xbfc4d8,metalness:1,roughness:.3});
@@ -148,7 +151,7 @@ try{
  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,12),dark);arm.rotation.z=Math.PI/2;arm.position.set(3.1,5,.5);scene.add(arm);
  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,24,18),new THREE.MeshBasicMaterial({color:0xffe3a8}));bulb.position.set(2.7,4.85,.5);scene.add(bulb);lampL.position.set(2.7,4.6,.8);
  // silnice a hvězdy
- const road=new THREE.Mesh(new THREE.PlaneGeometry(80,40),new THREE.MeshStandardMaterial({color:0x201e3a,roughness:.5,metalness:.2}));road.rotation.x=-Math.PI/2;road.position.set(0,-.01,0);road.receiveShadow=true;scene.add(road);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(80,40),new THREE.MeshStandardMaterial({color:0x0d0c1e,roughness:.7,metalness:0}));road.rotation.x=-Math.PI/2;road.position.set(0,-.01,0);road.receiveShadow=true;scene.add(road);
  const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<260;i++){sp.push((Math.random()-.5)*70,6+Math.random()*22,-14-Math.random()*20)}
  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xfff6e0,size:.16,sizeAttenuation:true}));scene.add(stars);
  const moonMesh=new THREE.Mesh(new THREE.SphereGeometry(1.5,48,32),new THREE.MeshBasicMaterial({color:0xfff2d2}));moonMesh.position.set(-9,12,-20);scene.add(moonMesh);

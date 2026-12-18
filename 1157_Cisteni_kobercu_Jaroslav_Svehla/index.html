@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čištění koberců – Jaroslav Švehla | Břeclav</title>
+<meta name="description" content="Čištění koberců, čalouněného nábytku a interiérů automobilů. Břeclav, Sušilova.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#e8381f;--ink:#161616;--bone:#f3efe8;--white:#fff;--grey:#6b6761}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--bone);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1;letter-spacing:-.035em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top{background:var(--ink);color:#e9e5dd;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35}
+.top b{color:#fff}
+/* split hero: left red column, right stage */
+.hero{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;min-height:min(88vh,780px)}
+.l{background:var(--red);color:#fff;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.brand{font-family:'Bricolage Grotesque';font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.brand a{text-decoration:none;border:2px solid #fff;border-radius:999px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+h1{font-size:clamp(40px,6.2vw,92px);font-weight:800}
+.l p{font-size:19px;max-width:30ch;margin-top:20px}
+.l .btn{margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:var(--ink);color:#fff;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;border-radius:0 18px 0 18px}
+.btn.w{background:#fff;color:var(--ink)}
+.r{position:relative;background:#e4dfd5;overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+.tag{position:absolute;right:20px;bottom:18px;font-size:13px;color:var(--grey);z-index:2}
+section{padding:clamp(56px,9vw,120px) clamp(16px,5vw,64px)}
+.wrap{max-width:1160px;margin:0 auto}
+.lab{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h2{font-size:clamp(34px,5.4vw,70px);font-weight:800;margin:10px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:3px solid var(--ink)}
+.three div{padding:28px 28px 8px 0}
+.three div+div{padding-left:28px;border-left:1px solid #cfc9bd}
+.three b{display:block;font-family:'Bricolage Grotesque';font-size:76px;line-height:.9;color:var(--red);letter-spacing:-.05em;margin-bottom:14px}
+.three h3{font-size:25px;margin-bottom:8px}
+.three p{color:#3b3935}
+.rate{background:var(--ink);color:#fff}
+.rate .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.rate b{font-family:'Bricolage Grotesque';font-size:clamp(64px,12vw,160px);line-height:.85;letter-spacing:-.05em;color:var(--red)}
+.rate span{font-size:22px;max-width:22ch}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px)}
+.bigtel{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(34px,6.4vw,80px);color:var(--red);text-decoration:none;letter-spacing:-.04em;margin:18px 0;white-space:nowrap}
+.rows{display:grid;gap:14px;margin-top:10px}
+.rows small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.rows a{text-decoration:none;border-bottom:2px solid var(--ink);display:inline-block}
+.callbox{background:#fff;padding:clamp(24px,4vw,44px);border-top:8px solid var(--red)}
+.callbox h3{font-size:30px;margin-bottom:12px}
+.callbox p{margin-bottom:22px;color:#3b3935}
+footer{padding:26px 16px 96px;text-align:center;font-size:14px;color:var(--grey)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--red);color:#fff;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;min-height:54px;padding:0 26px;align-items:center;border-radius:999px;box-shadow:0 12px 28px -6px rgba(0,0,0,.45)}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .r{height:62vh;min-height:340px;order:-1}
+ .l{gap:24px}
+ .three,.contact{grid-template-columns:1fr}
+ .three div,.three div+div{padding:24px 0;border-left:0;border-top:1px solid #cfc9bd}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.brand{font-size:13px}.bigtel{font-size:clamp(26px,8.6vw,36px)}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>Čištění koberců – Jaroslav Švehla</b> – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero" id="top">
+  <div class="l">
+    <div class="brand"><span>Jaroslav Švehla<br>Břeclav</span><a href="tel:+420602510315">Zavolat</a></div>
+    <div>
+      <h1>Čistý koberec.</h1>
+      <p>Čištění koberců, čalouněného nábytku a interiérů automobilů.</p>
+      <a class="btn" href="tel:+420602510315">602 510 315</a>
+    </div>
+  </div>
+  <div class="r">
+    <div id="stage"><div id="fallback"><svg viewBox="0 0 300 300" width="70%" style="max-width:420px" aria-hidden="true"><rect x="40" y="60" width="220" height="40" rx="20" fill="#e8381f"/><rect x="60" y="100" width="180" height="40" rx="20" fill="#c92d17"/><rect x="80" y="140" width="140" height="40" rx="20" fill="#e8381f"/><rect x="100" y="180" width="100" height="40" rx="20" fill="#c92d17"/></svg></div></div>
+    <div class="tag">Koberec se rozbaluje</div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <div class="lab">Služby</div>
+  <h2>Tři věci, které umí.</h2>
+  <div class="three">
+    <div><b>1</b><h3>Koberce</h3><p>Čištění koberců.</p></div>
+    <div><b>2</b><h3>Čalounění</h3><p>Čištění čalouněného nábytku.</p></div>
+    <div><b>3</b><h3>Auto</h3><p>Čištění interiérů automobilů.</p></div>
+  </div>
+</div></section>
+
+<section class="rate"><div class="wrap">
+  <b>100 %</b>
+  <span>spokojenosti · 3 hodnocení na Firmy.cz</span>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+  <div>
+    <div class="lab">Kontakt</div>
+    <h2>Zavolejte.</h2>
+    <a class="bigtel" href="tel:+420602510315">+420 602 510 315</a>
+    <div class="rows">
+      <div><small>Adresa</small>Sušilova 2121/12, 690 03 Břeclav</div>
+      <a href="https://mapy.cz/zakladni?q=Su%C5%A1ilova%202121%2F12%2C%20690%2003%20B%C5%99eclav" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+  </div>
+  <div class="callbox">
+    <h3>Domluvte si čištění</h3>
+    <p>Pan Švehla vyřídí vše po telefonu – stačí zavolat.</p>
+    <a class="btn" href="tel:+420602510315">Zavolat</a>
+  </div>
+</div></section>
+</main>
+<footer>Čištění koberců – Jaroslav Švehla · Sušilova 2121/12, Břeclav</footer>
+<a class="fab" href="tel:+420602510315" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.setClearColor(0xe4dfd5,1);
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-5,9,6);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sun.shadow.radius=6;scene.add(sun);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0xe4dfd5,roughness:1}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.805;floor.receiveShadow=true;scene.add(floor);
+
+  // texture of the carpet strip: red field, cream stripes, motifs
+  const cv=document.createElement('canvas');cv.width=512;cv.height=1024;const g=cv.getContext('2d');
+  g.fillStyle='#e8381f';g.fillRect(0,0,512,1024);
+  g.fillStyle='#f6efe2';g.fillRect(22,0,14,1024);g.fillRect(476,0,14,1024);
+  g.fillStyle='#161616';g.fillRect(48,0,6,1024);g.fillRect(458,0,6,1024);
+  for(let y=40;y<1024;y+=96){
+    g.fillStyle='#f6efe2';g.beginPath();g.moveTo(256,y-34);g.lineTo(300,y);g.lineTo(256,y+34);g.lineTo(212,y);g.closePath();g.fill();
+    g.fillStyle='#161616';g.beginPath();g.moveTo(256,y-18);g.lineTo(280,y);g.lineTo(256,y+18);g.lineTo(232,y);g.closePath();g.fill();
+    g.fillStyle='#f6efe2';for(const dx of[-130,130]){g.beginPath();g.arc(256+dx,y,9,0,7);g.fill();}
+  }
+  const id=g.getImageData(0,0,512,1024),d=id.data;let q=5;
+  for(let i=0;i<d.length;i+=4){q=(q*16807)%2147483647;const n=((q/2147483647)-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}
+  g.putImageData(id,0,0);
+  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;tex.wrapS=THREE.RepeatWrapping;
+  const back=new THREE.MeshStandardMaterial({color:0xb7280f,roughness:1,side:THREE.DoubleSide});
+  const front=new THREE.MeshStandardMaterial({map:tex,roughness:.95,side:THREE.DoubleSide});
+
+  // rolled carpet: a ribbon of constant length wound spirally, the rest laid flat towards the viewer
+  const WID=3.2, TH=.09, TOTAL=17;
+  const SEG=360;
+  const geo=new THREE.BufferGeometry();
+  const pos=new Float32Array((SEG+1)*2*3), uv=new Float32Array((SEG+1)*2*2), idx=[];
+  for(let i=0;i<SEG;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+  geo.setIndex(idx);
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  const mesh=new THREE.Mesh(geo,front);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
+  const edgeMat=new THREE.MeshStandardMaterial({color:0xf3efe8,roughness:.9});
+  const R0=.42;
+  // centre tube
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(R0-.02,R0-.02,WID+.1,40,1,true),new THREE.MeshStandardMaterial({color:0xcfc6b4,roughness:.8,side:THREE.DoubleSide}));
+  tube.rotation.z=Math.PI/2;scene.add(tube);
+  const cap1=new THREE.Mesh(new THREE.CylinderGeometry(R0+.001,R0+.001,.05,40),new THREE.MeshStandardMaterial({color:0xaaa08c,roughness:.8}));
+  function build(unroll){ // unroll 0..1 = fraction of length that is flat
+    // parametrise by arc length s from the free end (s=0) to the centre (s=TOTAL)
+    const flat=unroll*TOTAL*.62;                 // part lying on the floor
+    let p=0;
+    const pts=[];
+    // flat part: from far end at z=+flat to z=0 on the floor, then wind spiral
+    // spiral of radius r(theta)=R0+TH*theta/(2PI) starting at floor contact (theta=0 bottom)
+    const spiralLen=TOTAL-flat;
+    // arc length of the spiral up to theta: approx r*theta
+    let theta=0,len=0,r=R0;const out=[];
+    const step=.03;
+    while(len<spiralLen&&out.length<4000){
+      r=R0+TH*theta/(2*Math.PI);
+      out.push([theta,r]);
+      const dth=step/r;theta+=dth;len+=step;
+    }
+    // build from outer end of spiral (last) down to core; flat part joins at the outer end at the bottom contact
+    // Outer end of spiral should end at bottom (theta_end mod 2pi = 0) so flat part tangent leaves from the bottom.
+    const thEnd=out.length?out[out.length-1][0]:0;
+    const phase=-(thEnd%(2*Math.PI));              // rotate spiral so outer end sits at bottom
+    const rEnd=out.length?out[out.length-1][1]:R0;
+    const list=[];
+    // flat part first (free end), going toward roll
+    const nFlat=Math.max(2,Math.round(flat/.06));
+    for(let i=0;i<=nFlat;i++){const z=flat*(1-i/nFlat)+0;list.push([0,-rEnd+0,z+0,0]);list[list.length-1]=[0,-rEnd,z,1];}
+    // spiral outer -> core
+    for(let i=out.length-1;i>=0;i--){const th=out[i][0]+phase;const rr=out[i][1];
+      // bottom at th=0 -> angle about x axis: y=-rr*cos(th), z= rr*sin(th) (rolling towards -z)
+      list.push([0,-rr*Math.cos(th),-rr*Math.sin(th),2]);}
+    lastR=rEnd;return list;
+  }
+  let lastR=R0;
+  function fill(unroll){
+    const list=build(unroll);
+    // resample to SEG+1 points evenly by index
+    const n=list.length;let acc=0;const cum=[0];
+    for(let i=1;i<n;i++){acc+=Math.hypot(list[i][1]-list[i-1][1],list[i][2]-list[i-1][2]);cum.push(acc);}
+    for(let k=0;k<=SEG;k++){
+      const target=cum[n-1]*k/SEG;let j=1;while(j<n-1&&cum[j]<target)j++;
+      const t=(target-cum[j-1])/Math.max(1e-6,cum[j]-cum[j-1]);
+      const y=list[j-1][1]+(list[j][1]-list[j-1][1])*t,z=list[j-1][2]+(list[j][2]-list[j-1][2])*t;
+      for(let s=0;s<2;s++){const o=(k*2+s)*3;pos[o]=(s?1:-1)*WID/2;pos[o+1]=y;pos[o+2]=z;
+        const u=(k*2+s)*2;uv[u]=s;uv[u+1]=target/cum[n-1]*1.0*(TOTAL/ (WID*3.2));}
+    }
+    geo.attributes.position.needsUpdate=true;geo.attributes.uv.needsUpdate=true;geo.computeVertexNormals();
+    const oy=-.8+lastR;mesh.position.y=oy;tube.position.y=oy;
+  }
+  mesh.position.set(0,0,0);
+  let mx=0,tx=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.userData.a=w/h;}
+  new ResizeObserver(size).observe(host);size();
+  function render(t){
+    mx+=(tx-mx)*.05;
+    const k=reduce?.55:(Math.sin(t*.00045-1.2)*.5+.5);
+    fill(.12+k*.88);
+    const a=cam.userData.a,f=a<.9?1.45:1;
+    cam.position.set(mx*3+(a>1?3.4:1.8),4.2*f+1,9.2*f);cam.lookAt(0,-.4,1.6);
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

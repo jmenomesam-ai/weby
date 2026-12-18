@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlastimil Bednařík – sádrokartonářské práce, Březina</title>
+<meta name="description" content="Vlastimil Bednařík, Březina 187. Sádrokartonářské práce, zateplení fasád, sádrové omítky, montáže střešních oken a lité podlahy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--w:#fdfcf9;--sage:#b9c7b0;--sage2:#e4ebdf;--wood:#d3b48a;--wood2:#a98457;--ink:#252b25;--mut:#697068;--dk:#4d6048}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.7 'Onest',sans-serif;color:var(--ink);background:var(--w);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dk);outline-offset:3px;border-radius:6px}
+.strip{background:var(--sage2);color:var(--dk);text-align:center;font-size:13px;padding:8px 14px}
+.hero{position:relative;height:max(94svh,680px);background:linear-gradient(180deg,#f4f7f0,var(--sage2) 60%,#d3dec9);overflow:hidden}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fb[hidden]{display:none}
+#fb{position:absolute;right:12%;top:18%;width:min(380px,50vw)}
+header{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,60px)}
+.brand{font-family:'Instrument Serif',serif;font-size:27px;text-decoration:none}
+.htel{font-weight:600;text-decoration:none;border-bottom:2px solid var(--wood);min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.card{position:absolute;z-index:3;left:clamp(18px,4vw,60px);bottom:clamp(24px,6vh,64px);max-width:520px;background:rgba(253,252,249,.94);backdrop-filter:blur(8px);padding:clamp(24px,3vw,42px);border-radius:26px;box-shadow:0 24px 60px rgba(60,80,50,.18);border-bottom:6px solid var(--wood)}
+.eb{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dk);display:block;margin-bottom:12px}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,5.2vw,72px);line-height:1;letter-spacing:-.01em}
+h1 em{color:var(--dk)}
+.lead{margin:16px 0 24px;color:var(--mut)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font:600 16px 'Onest',sans-serif;text-decoration:none;border:2px solid var(--dk);border-radius:40px;cursor:pointer;background:transparent;color:var(--dk);transition:.2s}
+.btn.pri{background:var(--dk);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+section{padding:clamp(60px,9vw,120px) clamp(18px,4vw,60px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,4.6vw,62px);line-height:1.05;margin-bottom:40px}
+.rows{border-top:1px solid #d9ddd4}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid #d9ddd4}
+.row svg{width:52px;height:52px}
+.row h3{font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:-.01em}
+.row span{font-family:'Instrument Serif',serif;font-size:26px;color:var(--wood2)}
+.cont{background:var(--sage2)}
+.cg{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,6vw,90px);align-items:start}
+.cg h2{margin-bottom:12px}
+.tel{display:block;font-family:'Instrument Serif',serif;font-size:clamp(36px,6vw,82px);line-height:1.05;text-decoration:none;color:var(--dk);margin:10px 0 20px;white-space:nowrap}
+.info p{margin-bottom:8px}
+.info a.l{font-weight:600;border-bottom:2px solid var(--wood);text-decoration:none}
+form{display:grid;gap:12px;background:#fff;padding:clamp(22px,3vw,36px);border-radius:24px}
+label{font-weight:600;font-size:14px}
+input,textarea{width:100%;border:2px solid #dbe3d4;background:var(--w);border-radius:14px;padding:12px 14px;font:inherit;min-height:48px;margin-top:5px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 18px 100px}
+.call{display:none}
+@media(max-width:860px){
+ .hero{height:auto;min-height:0}
+ #scene{position:relative;height:96vw;max-height:520px;min-height:330px;inset:auto}
+ .card{position:relative;left:auto;bottom:auto;margin:-46px 14px 30px;max-width:none}
+ header{position:absolute}
+ .cg{grid-template-columns:1fr}
+ .row{grid-template-columns:52px 1fr;gap:16px}.row svg{width:40px;height:40px}.row span{display:none}
+ .brand{font-size:23px}.htel{font-size:15px}
+ .call{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 26px;border-radius:40px;background:var(--dk);color:#fff;font-weight:600;text-decoration:none;align-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+}
+@media(max-width:420px){.tel{font-size:clamp(28px,9.4vw,40px)}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Vlastimil Bednařík – návrh k nezávaznému posouzení</div>
+<div class="hero" id="top">
+ <div id="scene" aria-hidden="true"></div>
+ <svg id="fb" hidden viewBox="0 0 220 180" aria-hidden="true"><rect x="30" y="80" width="160" height="80" fill="#efe9dc"/><path d="M14 84 110 18l96 66Z" fill="#c9784f"/><rect x="92" y="34" width="36" height="30" fill="#9cc7e8" stroke="#fff" stroke-width="4"/><rect x="50" y="104" width="30" height="34" fill="#9cc7e8"/><rect x="140" y="104" width="30" height="34" fill="#9cc7e8"/></svg>
+ <header><a class="brand" href="#top">Vlastimil Bednařík</a><a class="htel" href="tel:+420721868608">721 868 608</a></header>
+ <div class="card">
+  <span class="eb">Březina</span>
+  <h1>Domov od <em>střechy</em> po podlahu</h1>
+  <p class="lead">Sádrokartonářské práce, zateplení fasád, sádrové omítky, střešní okna a lité podlahy.</p>
+  <div class="btns"><a class="btn pri" href="tel:+420721868608">Zavolat 721 868 608</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+<main>
+<section><div class="wrap">
+ <h2>S čím vám pomůžu</h2>
+ <div class="rows">
+  <div class="row"><svg viewBox="0 0 52 52" fill="none" stroke="#4d6048" stroke-width="2.5" aria-hidden="true"><rect x="8" y="6" width="36" height="40" rx="3"/><path d="M8 20h36M8 33h36M26 6v14"/></svg><h3>Sádrokartonářské práce</h3><span>01</span></div>
+  <div class="row"><svg viewBox="0 0 52 52" fill="none" stroke="#4d6048" stroke-width="2.5" aria-hidden="true"><path d="M6 46V16l20-10 20 10v30"/><path d="M14 46V22M20 46V22M26 46V22" stroke="#a98457"/></svg><h3>Zateplení fasád</h3><span>02</span></div>
+  <div class="row"><svg viewBox="0 0 52 52" fill="none" stroke="#4d6048" stroke-width="2.5" aria-hidden="true"><path d="M8 40 40 8l4 4L12 44z"/><path d="M6 46h40" stroke="#a98457"/></svg><h3>Sádrové omítky</h3><span>03</span></div>
+  <div class="row"><svg viewBox="0 0 52 52" fill="none" stroke="#4d6048" stroke-width="2.5" aria-hidden="true"><path d="M4 40 26 10l22 30z"/><rect x="21" y="22" width="10" height="12" stroke="#a98457"/></svg><h3>Montáže střešních oken</h3><span>04</span></div>
+  <div class="row"><svg viewBox="0 0 52 52" fill="none" stroke="#4d6048" stroke-width="2.5" aria-hidden="true"><path d="M4 34c8-6 14 6 22 0s14-6 22 0M4 42c8-6 14 6 22 0s14-6 22 0" stroke="#a98457"/><path d="M4 26h44"/></svg><h3>Lité podlahy</h3><span>05</span></div>
+ </div>
+</div></section>
+<section class="cont" id="kontakt"><div class="wrap cg">
+ <div class="info">
+  <h2>Ozvěte se</h2>
+  <a class="tel" href="tel:+420721868608">+420 721 868 608</a>
+  <p>E-mail: <a class="l" href="mailto:vlastimilbednarik@seznam.cz">vlastimilbednarik@seznam.cz</a></p>
+  <p>Březina 187, 679 05 Březina</p>
+  <p><a class="l" href="https://mapy.cz/zakladni?q=B%C5%99ezina%20187%2C%20679%2005" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+ </div>
+ <form id="f">
+  <div><label for="n">Jméno</label><input id="n" required autocomplete="name"></div>
+  <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+  <div><label for="m">S čím potřebujete pomoct?</label><textarea id="m" required></textarea></div>
+  <button class="btn pri" type="submit">Odeslat e-mailem</button>
+ </form>
+</div></section>
+</main>
+<footer>© Vlastimil Bednařík · Březina · Ukázkový návrh webu</footer>
+<a class="call" href="tel:+420721868608">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const body='Dobrý den,\n\n'+v('m')+'\n\nJméno: '+v('n')+'\nTelefon: '+v('t');
+ location.href='mailto:vlastimilbednarik@seznam.cz?subject='+encodeURIComponent('Poptávka z webu – stavební práce')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { start(); } catch (err) { document.getElementById('fb').hidden = false; }
+
+function tex(draw, rx, ry) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  draw(c.getContext('2d'));
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+
+  const brickT = tex(x => { x.fillStyle = '#c9a88f'; x.fillRect(0, 0, 256, 256); for (let r = 0; r < 8; r++) for (let k = 0; k < 4; k++) { x.fillStyle = `hsl(${14 + Math.random() * 10},${45 + Math.random() * 10}%,${48 + Math.random() * 10}%)`; x.fillRect(k * 64 + (r % 2 ? 32 : 0) - 32 + 2, r * 32 + 2, 60, 28); } }, 3, 3);
+  const woolT = tex(x => { x.fillStyle = '#e9ece4'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 2500; i++) { x.fillStyle = `rgba(${150 + Math.random() * 80},${160 + Math.random() * 70},${150 + Math.random() * 60},.35)`; x.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 6, 1); } }, 2, 2);
+  const tileT = tex(x => { x.fillStyle = '#b8603b'; x.fillRect(0, 0, 256, 256); for (let r = 0; r < 8; r++) for (let k = 0; k < 8; k++) { x.fillStyle = `hsl(${14 + Math.random() * 6},${55 + Math.random() * 8}%,${38 + Math.random() * 8}%)`; x.fillRect(k * 32 + 1, r * 32 + 1, 30, 28); } }, 4, 1.2);
+  const matBrick = new THREE.MeshStandardMaterial({ map: brickT, roughness: 0.95 });
+  const matWool = new THREE.MeshStandardMaterial({ map: woolT, color: 0xf0f2ea, roughness: 1 });
+  const matPlast = new THREE.MeshStandardMaterial({ color: 0xf5f0e4, roughness: 0.95 });
+  const matTile = new THREE.MeshStandardMaterial({ map: tileT, roughness: 0.7 });
+  const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xaed4f0, metalness: 0.5, roughness: 0.05, clearcoat: 1, envMapIntensity: 2.2 });
+  const matFrame = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.4 });
+
+  const house = new THREE.Group(); scene.add(house);
+  const W = 4.6, D = 3.2, WH = 2.3, T = 0.14;
+  const add = (g, m, x, y, z, p = house) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  // podstavec
+  add(new RoundedBoxGeometry(W + 1.4, 0.2, D + 1.4, 3, 0.05), new THREE.MeshStandardMaterial({ color: 0xd6dccd, roughness: 1 }), 0, -0.1, 0);
+  // boční a zadní stěny
+  add(new RoundedBoxGeometry(0.3, WH, D, 3, 0.03), matPlast, -W / 2 + 0.15, WH / 2, 0);
+  add(new RoundedBoxGeometry(0.3, WH, D, 3, 0.03), matPlast, W / 2 - 0.15, WH / 2, 0);
+  add(new RoundedBoxGeometry(W, WH, 0.3, 3, 0.03), matPlast, 0, WH / 2, -D / 2 + 0.15);
+  // podlaha
+  add(new THREE.BoxGeometry(W - 0.5, 0.08, D - 0.4), new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.5 }), 0, 0.04, 0);
+  // čelní stěna ve třech vrstvách s okny
+  const layers = [];
+  function wallLayer(mat, thick) {
+    const s = new THREE.Shape(); s.moveTo(-W / 2, 0); s.lineTo(W / 2, 0); s.lineTo(W / 2, WH); s.lineTo(-W / 2, WH); s.lineTo(-W / 2, 0);
+    [-1.2, 1.2].forEach(cx => { const h = new THREE.Path(); h.moveTo(cx - 0.4, 0.8); h.lineTo(cx - 0.4, 1.8); h.lineTo(cx + 0.4, 1.8); h.lineTo(cx + 0.4, 0.8); h.lineTo(cx - 0.4, 0.8); s.holes.push(h); });
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: thick, bevelEnabled: false }), mat);
+    m.castShadow = m.receiveShadow = true; house.add(m); return m;
+  }
+  const L1 = wallLayer(matBrick, 0.22), L2 = wallLayer(matWool, 0.14), L3 = wallLayer(matPlast, 0.06);
+  layers.push([L1, 0], [L2, 1], [L3, 2]);
+  const baseZ = D / 2 - 0.22;
+  [-1.2, 1.2].forEach(cx => {
+    add(new THREE.BoxGeometry(0.84, 1.04, 0.05), matFrame, cx, 1.3, baseZ + 0.1);
+    add(new THREE.BoxGeometry(0.7, 0.9, 0.03), matGlass, cx, 1.3, baseZ + 0.13);
+  });
+  // střecha
+  const rl = Math.hypot(D / 2 + 0.3, 1.7), ang = Math.atan2(1.7, D / 2 + 0.3);
+  [1, -1].forEach(sg => {
+    const slab = new THREE.Group(); slab.position.set(0, WH + 0.85, sg * (D / 4 + 0.15)); slab.rotation.x = sg * ang;
+    const sm = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.12, rl + 0.05), matTile); sm.castShadow = sm.receiveShadow = true; slab.add(sm);
+    house.add(slab);
+    if (sg === 1) {
+      const fr = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.06, 1.25), matFrame); fr.position.set(0.9, 0.08, 0.1); fr.castShadow = true; slab.add(fr);
+      const gl = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.04, 1.1), matGlass); gl.position.set(0.9, 0.12, 0.1); slab.add(gl);
+    }
+  });
+  [-1, 1].forEach(sx => {
+    const g = new THREE.Shape(); g.moveTo(-D / 2, 0); g.lineTo(D / 2, 0); g.lineTo(0, 1.7); g.lineTo(-D / 2, 0);
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(g, { depth: 0.22, bevelEnabled: false }), matPlast);
+    m.rotation.y = -Math.PI / 2; m.position.set(sx > 0 ? W / 2 : -W / 2 + 0.22, WH, 0); m.castShadow = true; house.add(m);
+  });
+  // stromek
+  const tree = new THREE.Group();
+  add(new THREE.CylinderGeometry(0.07, 0.1, 0.9, 12), new THREE.MeshStandardMaterial({ color: 0x7b5b3a }), 0, 0.45, 0, tree);
+  add(new THREE.SphereGeometry(0.62, 24, 18), new THREE.MeshStandardMaterial({ color: 0x8fa883, roughness: 0.9 }), 0, 1.3, 0, tree);
+  tree.position.set(3.4, 0, 1.6); house.add(tree);
+  house.position.y = -1.6;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.2 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -1.7; ground.receiveShadow = true; scene.add(ground);
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.8);
+  sun.position.set(-6, 10, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); scene.add(sun);
+
+  const mouse = { x: 0, y: 0 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth || 900, h = host.clientHeight || 700;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const a = w / h;
+    camera.position.set(0, 5.4, a > 1.4 ? 17 : a > 1 ? 19 : 22); camera.lookAt(0, 0.8, 0);
+    house.position.x = a > 1.5 ? 2.8 : 0;
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', () => { resize(); if (reduce) draw(1); });
+  resize();
+  const ease = x => x * x * (3 - 2 * x);
+  function draw(t) {
+    const c = (t % 10) / 10;
+    const o = c < 0.2 ? 0 : c < 0.45 ? ease((c - 0.2) / 0.25) : c < 0.7 ? 1 : c < 0.9 ? 1 - ease((c - 0.7) / 0.2) : 0;
+    const open = reduce ? 0 : o;
+    layers.forEach(([m, i]) => { m.position.z = D / 2 - 0.22 + (i === 0 ? 0 : 0) + open * (i * 0.75); });
+    house.rotation.y = -0.6 + Math.sin(t * 0.25) * 0.2 + mouse.x * 0.5;
+    house.rotation.x = mouse.y * 0.06;
+    renderer.render(scene, camera);
+  }
+  if (reduce) { draw(1); return; }
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => draw(clock.getElapsedTime()));
+}
+</script>
+</body>
+</html>

@@ -101,7 +101,6 @@ footer{text-align:center;color:#7d7ab8;padding:20px 16px 96px;font-size:15px}
    <a class="btn sec" href="#kontakt">Kontakt</a>
   </div>
  </div>
- <span class="hint">pohybuje se myší</span>
 </header>
 <main>
 <section class="story" aria-labelledby="co">
@@ -113,7 +112,7 @@ footer{text-align:center;color:#7d7ab8;padding:20px 16px 96px;font-size:15px}
 <section class="kon" id="kontakt">
  <div class="panel">
   <div>
-   <h2>Napište si o termín.</h2>
+   <h2>Zavolejte si o termín.</h2>
    <a class="bigtel" href="tel:+420603912490">+420 603 912 490</a>
    <address>Družstevní 1310, 765 02 Otrokovice<br><a href="https://mapy.cz/zakladni?q=Dru%C5%BEstevn%C3%AD%201310%2C%20765%2002%20Otrokovice" target="_blank" rel="noopener">Otevřít v Mapy.cz</a></address>
   </div>
@@ -131,7 +130,7 @@ const host=document.getElementById('scene'),fb=document.getElementById('fb');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  host.appendChild(renderer.domElement);
@@ -167,16 +166,16 @@ try{
  rig.add(new THREE.Mesh(new THREE.TubeGeometry(cab,120,.06,12),cabM));
  const pulses=[];for(let i=0;i<6;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.12,16,16),new THREE.MeshBasicMaterial({color:i%2?0xffffff:0xff8fc0}));rig.add(p);pulses.push(p)}
  // snímače nad pásem
- const sens=[];for(const x of[-1.6,1.9]){const s=new THREE.Group();s.position.set(x,1.2,-.9);
-  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.4,10),frameM);arm.position.y=-.2;s.add(arm);
-  const hd=new THREE.Mesh(new RoundedBoxGeometry(.34,.22,.28,3,.06),new THREE.MeshPhysicalMaterial({color:0x232245,metalness:.6,roughness:.3}));hd.position.set(0,-.9,.1);s.add(hd);
+ const sens=[];for(const x of[-1.6,1.9]){const s=new THREE.Group();s.position.set(x,2.1,-.9);
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.4,10),new THREE.MeshPhysicalMaterial({color:0x8a8fc8,metalness:.8,roughness:.3}));arm.position.y=-.2;s.add(arm);
+  const hd=new THREE.Mesh(new RoundedBoxGeometry(.34,.22,.28,3,.06),new THREE.MeshPhysicalMaterial({color:0x8f7dff,metalness:.5,roughness:.3,emissive:0x4a3dc0,emissiveIntensity:.8}));hd.position.set(0,-.9,.1);s.add(hd);
   const led=new THREE.Mesh(new THREE.SphereGeometry(.05,12,12),new THREE.MeshBasicMaterial({color:0x6bf0a0}));led.position.set(.0,-.9,.26);s.add(led);rig.add(s);sens.push(led)}
  rig.rotation.y=-.35;
  let mx=0,my=0,tx=0,ty=0;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const wide=innerWidth>860;cam.position.set(0,wide?4.4:3.6,wide?20:14.5);cam.lookAt(0,wide?.5:.7,0);
-  if(wide)cam.setViewOffset(w,h,-w*.17,-h*.2,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+  const wide=innerWidth>860;cam.position.set(0,wide?4.6:3.6,wide?22:14.5);cam.lookAt(0,wide?.5:.7,0);
+  if(wide)cam.setViewOffset(w,h,-w*.18,-h*.1,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()}
  size();new ResizeObserver(size).observe(host);
  const t0=performance.now();
  function frame(now){

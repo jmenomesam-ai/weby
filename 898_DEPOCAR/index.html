@@ -66,7 +66,7 @@ footer{text-align:center;padding:26px 16px 100px;font-size:15px;color:#6a5646}
 <section class="svc wrap" id="sluzby">
 <h2>S čím vám pomůžeme</h2>
 <ul>
-<li><b>1</b>Autoservis<span>Provozujeme autoservis.</span></li>
+<li><b>1</b>Autoservis<span>Opravy a servis vozidel.</span></li>
 <li><b>2</b>Oleje a filtry<span>Výměna olejů a filtrů.</span></li>
 <li><b>3</b>Chladicí směsi<span>Chladicí i nemrznoucí směs.</span></li>
 <li><b>4</b>STK<span>Příprava na STK včetně měření emisí.</span></li>
@@ -104,7 +104,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(renderer.domElement);
@@ -155,9 +155,9 @@ new ResizeObserver(size).observe(host);size();
 const t0=performance.now();
 function frame(now){const t=reduce?0:(now-t0)/1000;
 rip.scale.setScalar(1+((t*.9)%1)*1.1);rip.material.opacity=1;
-drops.forEach((d,i)=>{const p=((t*.9+i/3)%1);d.position.set(tip.x,tip.y-.2-p*(tip.y-.2),0);d.visible=!reduce});
+drops.forEach((d,i)=>{const p=((t*.9+i/3)%1);d.position.set(tip.x,tip.y-.2-p*(tip.y-.2),0);d.visible=false});
 can.rotation.z=reduce?0:Math.sin(t*.8)*.012;
-const a=Math.sin(t*.22)*.55+mx*.3;const R=9.6*Math.max(1,1.7/cam.aspect);cam.position.set(Math.sin(a)*R,3.2+R*.08-my,Math.cos(a)*R);cam.lookAt(0,.7,0);
+const a=Math.sin(t*.22)*.55+mx*.3;const R=8.6*Math.max(1,1.7/cam.aspect);cam.position.set(Math.sin(a)*R,3.2+R*.08-my,Math.cos(a)*R);cam.lookAt(0,.7,0);
 renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
 frame(t0);host.classList.add('ready');
 }catch(err){console.warn('WebGL nedostupné',err)}

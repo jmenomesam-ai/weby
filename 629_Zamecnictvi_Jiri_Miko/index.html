@@ -276,12 +276,12 @@ if(renderer){
  // horní podest
  const top=cast(new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.06,48),brass));top.position.y=colH;stair.add(top);
 
- let offX=0;
+ let offX=0,camShift=0;
  function size(){
   const w=host.clientWidth||900,h=host.clientHeight||700;renderer.setSize(w,h,false);
   camera.aspect=w/h;
   const wide=w/h>1.15;
-  offX=wide?2.3:0;
+  offX=wide?2.3:0;camShift=wide?2.6:0;
   camera.userData.d=wide?11.5:(w/h<.7?21:16);
   camera.updateProjectionMatrix();
   stair.position.set(offX,wide?-.2:1.4,0);
@@ -295,8 +295,8 @@ if(renderer){
  function draw(t){
   stair.rotation.y=t*.22;
   const d=camera.userData.d||11.5;
-  camera.position.set(offX+mouse.sx*1.4,3.6+d*.12-mouse.sy*.6,d);
-  camera.lookAt(offX,stair.position.y+camera.userData.ly,0);
+  camera.position.set(offX-camShift+mouse.sx*1.4,3.6+d*.12-mouse.sy*.6,d);
+  camera.lookAt(offX-camShift,stair.position.y+camera.userData.ly,0);
   renderer.render(scene,camera);
  }
  new ResizeObserver(size).observe(host);size();

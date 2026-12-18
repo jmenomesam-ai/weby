@@ -140,18 +140,18 @@ Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.j
 function start(THREE,RoomEnvironment,RBox){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   host.prepend(renderer.domElement);
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0xf1eee6);
-  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.7;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xd8d0bc);
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.45;
   const cam=new THREE.PerspectiveCamera(32,1,.1,60);
-  const sun=new THREE.DirectionalLight(0xfff0d0,4.2);sun.position.set(2.5,5.5,-9);sun.target.position.set(0,0,1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=3;sun.shadow.bias=-.0004;
+  const sun=new THREE.DirectionalLight(0xffe4b0,6);sun.position.set(2.5,5.5,-9);sun.target.position.set(0,0,1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=3;sun.shadow.bias=-.0004;
   Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:30});scene.add(sun,sun.target);
   const root=new THREE.Group();scene.add(root);
   const P=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.6},o));
-  const wallM=P(0xf6f3ec,{roughness:.95});
+  const wallM=P(0xe4ddcb,{roughness:.95});
   // stěna kolem okna: otvor 3.2 x 4.2 se středem v (0,2.4)
   const W=3.2,H=4.2,cy=2.5,T=.3;
   [[0,cy+H/2+1.2,0,12,2.4,T],[0,cy-H/2-.6,0,12,1.2,T],[-(W/2+3.4),cy,0,6.8,H,T],[W/2+3.4,cy,0,6.8,H,T]].forEach(([x,y,z,w,h,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),wallM);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;root.add(m)});
@@ -160,9 +160,9 @@ function start(THREE,RoomEnvironment,RBox){
   [[0,cy+H/2+.07,0,W+.3,.14,.34],[0,cy-H/2-.07,0,W+.3,.14,.34],[-(W/2+.07),cy,0,.14,H,.34],[W/2+.07,cy,0,.14,H,.34]].forEach(([x,y,z,w,h,d])=>{const m=new THREE.Mesh(new RBox(w,h,d,3,.03),fr);m.position.set(x,y,z);m.castShadow=true;root.add(m)});
   const sill=new THREE.Mesh(new RBox(W+.9,.1,.7,3,.04),fr);sill.position.set(0,cy-H/2-.15,.3);sill.castShadow=true;sill.receiveShadow=true;root.add(sill);
   // podlaha
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(12,10),P(0xd4b78c,{roughness:.55,clearcoat:.2}));fl.rotation.x=-Math.PI/2;fl.position.set(0,.0,3.6);fl.receiveShadow=true;root.add(fl);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(12,10),P(0xc49a62,{roughness:.5,clearcoat:.25}));fl.rotation.x=-Math.PI/2;fl.position.set(0,.0,3.6);fl.receiveShadow=true;root.add(fl);
   for(let i=-5;i<=5;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(.012,.002,10),P(0xa88a60));l.position.set(i*1.1,.002,3.6);root.add(l)}
-  const sky=new THREE.Mesh(new THREE.PlaneGeometry(W+3,H+3),new THREE.MeshBasicMaterial({color:0xcfe6f7}));sky.position.set(0,cy,-3.5);root.add(sky);
+  const sky=new THREE.Mesh(new THREE.PlaneGeometry(W+3,H+3),new THREE.MeshBasicMaterial({color:0x9fcdee}));sky.position.set(0,cy,-3.5);root.add(sky);
   // žaluzie
   const blind=new THREE.Group();blind.position.set(0,0,.12);root.add(blind);
   const N=30,slatM=P(0xe9e3d6,{roughness:.35,metalness:.1});

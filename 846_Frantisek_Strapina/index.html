@@ -155,13 +155,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){stage.classList.add('nogl')}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
 const cam=new THREE.PerspectiveCamera(34,1,.1,60);
-const sun=new THREE.DirectionalLight(0xffe2b5,3);sun.position.set(-4,7,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sun=new THREE.DirectionalLight(0xffe2b5,2.6);sun.position.set(-4,7,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:22});sun.shadow.radius=5;sun.shadow.bias=-.0005;scene.add(sun);
 const roof=new THREE.Group();roof.rotation.x=.62;scene.add(roof);
 // podklad střechy
@@ -177,7 +177,7 @@ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
  const inWin=Math.abs(x)<.62&&z>-1.4&&z<.25;
  if(inWin){tiles.count--;continue}
  o.position.set(x+(r%2?.12:-.12),.05+r*.012,z);o.rotation.set(.05,0,0);o.updateMatrix();tiles.setMatrixAt(n,o.matrix);
- col.setHSL(.035+((c*7+r*3)%5)*.006,.62,.27+((c*3+r*5)%4)*.025);tiles.setColorAt(n,col);n++}
+ col.setHSL(.035+((c*7+r*3)%5)*.006,.66,.2+((c*3+r*5)%4)*.02);tiles.setColorAt(n,col);n++}
 tiles.instanceMatrix.needsUpdate=true;tiles.instanceColor.needsUpdate=true;roof.add(tiles);
 // hřeben
 const ridge=new THREE.Mesh(new THREE.CapsuleGeometry(.14,6.1,6,16),new THREE.MeshStandardMaterial({color:0x9c4524,roughness:.6}));ridge.rotation.z=Math.PI/2;ridge.position.set(0,.14,-2.9);ridge.castShadow=true;roof.add(ridge);
@@ -207,7 +207,7 @@ function frame(now){
  hinge.rotation.x=-(.05+(Math.sin(t*.7)+1)/2*.75);
  m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;
  roof.rotation.y=-.5+m.x*.35+Math.sin(t*.2)*.08;
- cam.position.set(0,6.4-m.y,13.5);cam.lookAt(0,.1,.2);
+ cam.position.set(0,7.4-m.y,17.5);cam.lookAt(0,.1,.2);
  renderer.render(scene,cam);
  if(!reduce)requestAnimationFrame(frame)}
 if(reduce)frame(0);else requestAnimationFrame(frame);

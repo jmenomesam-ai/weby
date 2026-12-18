@@ -21,7 +21,7 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 .hero{position:relative;min-height:min(88vh,760px);background:linear-gradient(180deg,#f3efe6 0%,#ece4d3 100%);overflow:hidden}
 #scene,#scene canvas,.fb{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fb{display:grid;place-items:center}.fb svg{width:min(560px,60%);margin-left:30%}.gl .fb{display:none}
-.nav{position:relative;z-index:3;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem clamp(1rem,4vw,2.5rem)}
+.nav{position:relative;z-index:3;width:100%;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem clamp(1rem,4vw,2.5rem)}
 .logo{font-family:"Instrument Serif",serif;font-size:1.7rem;text-decoration:none;display:flex;align-items:center;gap:.6rem}
 .logo i{display:block;width:14px;height:34px;border-radius:7px;background:var(--sage)}
 .nav-tel{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:999px;background:#fff;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px -10px rgba(40,50,40,.4)}
@@ -140,7 +140,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
  host.appendChild(r.domElement);
@@ -167,12 +167,12 @@ try{
  const fm=new THREE.Mesh(new THREE.TubeGeometry(frame,80,.045,12),wire);fm.castShadow=true;rl.add(fm);
  const hd=new THREE.Mesh(new THREE.CapsuleGeometry(.11,1.9,8,20),new THREE.MeshStandardMaterial({color:0xc4a87c,roughness:.5}));hd.position.set(0,-.95,1.45);hd.rotation.x=-.4;hd.castShadow=true;rl.add(hd);
  // plechovka
- const tin=new THREE.Group();tin.position.set(5.4,-3.2,1.8);root.add(tin);
+ const tin=new THREE.Group();tin.position.set(5.0,-3.2,1.8);root.add(tin);
  const tb=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.9,0],[.95,.06],[.95,1.5],[1,1.56],[1,1.7],[.9,1.7],[.9,1.55]].map(p=>new THREE.Vector2(...p)),48),new THREE.MeshStandardMaterial({color:0xe8e6df,metalness:.7,roughness:.35,side:THREE.DoubleSide}));tb.castShadow=true;tin.add(tb);
  const lab=new THREE.Mesh(new THREE.CylinderGeometry(.96,.96,.8,48,1,true),new THREE.MeshStandardMaterial({color:0x8fa68c,roughness:.6}));lab.position.y=.8;tin.add(lab);
  const top=new THREE.Mesh(new THREE.CircleGeometry(.9,40),new THREE.MeshPhysicalMaterial({color:0x8fa68c,roughness:.2,clearcoat:1}));top.rotation.x=-Math.PI/2;top.position.y=1.45;tin.add(top);
  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  const wide=w>900;cam.position.set(0,1,wide?19:21);root.scale.setScalar(wide?.88:.85);root.position.set(wide?2.6:-.6,wide?-.4:.2,0)}
+  const wide=w>900;cam.position.set(0,1,wide?20:19);root.scale.setScalar(wide?.8:.95);root.position.set(wide?2.4:-.3,wide?-.4:.2,0)}
  size();new ResizeObserver(size).observe(host);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  const t0=performance.now();

@@ -68,7 +68,7 @@ footer{padding:20px 16px 100px;text-align:center;font-size:.88rem;color:#8a6a52}
  <section class="panel p2">
   <svg class="pin" viewBox="0 0 54 54" fill="none" stroke="#fbf3df" stroke-width="2.6" stroke-linecap="round"><path d="M27 50S10 33 10 21a17 17 0 0134 0c0 12-17 29-17 29z"/><circle cx="27" cy="21" r="6"/></svg>
   <h2>Specializace: balkánské státy</h2>
-  <p>Mezinárodní nákladní silniční doprava je naše práce. Trasy na Balkán patří k tomu, v čem se vyznáme nejlépe.</p>
+  <p>Naší prací je mezinárodní nákladní silniční doprava. Specializujeme se na balkánské státy.</p>
  </section>
  <section class="panel p3" id="kontakt">
   <h2>Domluvte si přepravu</h2>
@@ -100,7 +100,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(r.domElement);
  const scene=new THREE.Scene();
@@ -110,7 +110,7 @@ try{
  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});scene.add(sun);
  const world=new THREE.Group();scene.add(world);
  // moře
- const sea=new THREE.Mesh(new THREE.CylinderGeometry(6.8,7,.5,96),new THREE.MeshPhysicalMaterial({color:0x2c6e8e,roughness:.15,clearcoat:1,clearcoatRoughness:.1}));sea.position.y=-.45;sea.receiveShadow=true;world.add(sea);
+ const sea=new THREE.Mesh(new THREE.CylinderGeometry(5.5,5.7,.5,96),new THREE.MeshPhysicalMaterial({color:0x2c6e8e,roughness:.35,clearcoat:.25,clearcoatRoughness:.4}));sea.position.y=-.45;sea.receiveShadow=true;world.add(sea);
  // pevnina
  const sh=new THREE.Shape();
  const P=[[-4.2,1.4],[-3.2,2.9],[-1.2,3.2],[.6,2.6],[2.2,3.0],[3.8,2.0],[4.0,.2],[3.1,-1.2],[3.6,-2.8],[1.8,-3.4],[.4,-2.4],[-1,-3.2],[-2.4,-2.0],[-3.9,-.8]];
@@ -135,7 +135,7 @@ try{
  [tl,cb].forEach(m=>{m.castShadow=true;tr.add(m)});
  const wgm=new THREE.CylinderGeometry(.1,.1,.08,20);[[-.6,0],[-.3,0],[.38,0]].forEach(([x])=>[-.19,.19].forEach(z=>{const w=new THREE.Mesh(wgm,blk);w.rotation.x=Math.PI/2;w.position.set(x,.1,z);tr.add(w)}));
  tr.scale.setScalar(1.1);world.add(tr);
- function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,w/h<1?13:12,w/h<1?19:18);}
+ function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,w/h<1?13:12,w/h<1?19:18);cam.fov=2*Math.atan(Math.max(Math.tan(Math.PI/12),6.4/(cam.position.length()*(w/h))))*180/Math.PI;cam.updateProjectionMatrix();}
  size();addEventListener('resize',size);
  const mouse={x:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5});
  const clock=new THREE.Clock();

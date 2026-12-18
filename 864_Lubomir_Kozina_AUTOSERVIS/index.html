@@ -46,7 +46,7 @@ h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.9rem,3
 .s span{color:var(--soft);font-size:.97rem}
 .photo{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
 .photo figure{margin:0;position:relative}
-.photo img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:60% 55%;border-radius:200px 200px 16px 16px;background:var(--sand);border:10px solid #fff;box-shadow:0 20px 50px rgba(58,36,24,.22)}
+.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 100%;border-radius:140px 140px 16px 16px;background:var(--sand);border:10px solid #fff;box-shadow:0 20px 50px rgba(58,36,24,.22)}
 .photo figcaption{font-size:.9rem;color:var(--soft);text-align:center;margin-top:12px}
 .photo p{color:var(--soft);margin-top:14px}
 .kon{background:var(--olive);color:#f7f1dc}
@@ -119,7 +119,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
 if(R){
-R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(R.domElement);
 const scene=new THREE.Scene();
@@ -161,7 +161,7 @@ pg.position.y=pinY;rodG.position.set(0,pinY,0);rodG.rotation.z=Math.atan2(px,Mat
 function frame(t){const s=t/1000;
 pose(reduce?1:s*1.6);
 if(!reduce)ry+=((mx*.6)-ry)*.05;root.rotation.y=-.5+ry;R.render(scene,cam)}
-function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=innerWidth>860?14:15;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 if(reduce){setTimeout(()=>frame(0),50);setTimeout(()=>frame(0),900)}else R.setAnimationLoop(frame);
 }

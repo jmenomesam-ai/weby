@@ -126,7 +126,7 @@ scene.add(lamp,moon,new THREE.AmbientLight(0x3a3680,.9));
 const M=(c,r=.6,m=0,x={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,...x});
 const rb=(w,h,d,r,mat)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r),mat);m.castShadow=m.receiveShadow=true;return m};
 const W=2.2,H=3.0; // půlrozměry okna
-const ws=new THREE.Shape();ws.moveTo(-5,-5.5);ws.lineTo(5,-5.5);ws.lineTo(5,5.5);ws.lineTo(-5,5.5);ws.closePath();
+const ws=new THREE.Shape();ws.moveTo(-16,-12);ws.lineTo(16,-12);ws.lineTo(16,12);ws.lineTo(-16,12);ws.closePath();
 const hole=new THREE.Path();hole.moveTo(-W,-H);hole.lineTo(-W,H);hole.lineTo(W,H);hole.lineTo(W,-H);hole.closePath();ws.holes.push(hole);
 const wall=new THREE.Mesh(new THREE.ExtrudeGeometry(ws,{depth:.6,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),M(0x38326f,.9));
 wall.position.z=-.5;wall.castShadow=wall.receiveShadow=true;scene.add(wall);
@@ -145,7 +145,7 @@ for(let i=0;i<NS;i++){const s=new THREE.Mesh(new RoundedBoxGeometry(W*2-.4,.02,.
 const hr=rb(W*2-.4,.14,.16,.05,M(0xd9d6f0,.4));hr.position.set(0,H-.22,-.05);scene.add(hr);
 // síť proti hmyzu
 const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.clearRect(0,0,128,128);g.strokeStyle='rgba(205,215,255,.75)';g.lineWidth=2;g.beginPath();g.moveTo(0,1);g.lineTo(128,1);g.moveTo(1,0);g.lineTo(1,128);g.stroke();
-const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(W*2*7,H*2*7);tex.anisotropy=4;
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(W*2*4,H*2*4);tex.anisotropy=8;
 const mesh=new THREE.Mesh(new THREE.PlaneGeometry(W*2-.3,H*2-.3),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,opacity:.8}));mesh.position.z=.16;scene.add(mesh);
 const mf=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W*2-.3,H*2-.3,.04)),new THREE.LineBasicMaterial({color:0xcfd6ff}));mf.position.z=.16;scene.add(mf);
 // hvězdy

@@ -149,7 +149,7 @@ Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.j
 function start(THREE,RoomEnvironment,RBox){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
   host.prepend(renderer.domElement);
@@ -161,7 +161,7 @@ function start(THREE,RoomEnvironment,RBox){
   const root=new THREE.Group();scene.add(root);
   const P=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.7},o));
   // fasáda
-  const wall=new THREE.Mesh(new THREE.BoxGeometry(9,8,.5),P(0xc5683d,{roughness:.95}));wall.position.set(0,3.4,-.3);wall.receiveShadow=true;wall.castShadow=true;root.add(wall);
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(14,12,.5),P(0xc5683d,{roughness:.95}));wall.position.set(0,5.4,-.3);wall.receiveShadow=true;wall.castShadow=true;root.add(wall);
   // oblouková okenní výplň
   const W=1.7,Hh=2.4;
   const arch=new THREE.Shape();arch.moveTo(-W/2,0);arch.lineTo(-W/2,Hh);arch.absarc(0,Hh,W/2,Math.PI,0,true);arch.lineTo(W/2,0);arch.lineTo(-W/2,0);
@@ -182,7 +182,7 @@ function start(THREE,RoomEnvironment,RBox){
   for(let i=0;i<8;i++){c.fillStyle=i%2?'#f7eedc':'#b8532f';c.fillRect(i*32,0,32,64)}
   const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
   const AW=4.4;
-  const aw=new THREE.Group();aw.position.set(0,4.55,.35);root.add(aw);
+  const aw=new THREE.Group();aw.position.set(0,5.6,.35);root.add(aw);
   const box=new THREE.Mesh(new RBox(AW+.3,.24,.3,3,.08),P(0xf3e6c8,{roughness:.4}));box.castShadow=true;aw.add(box);
   const cg=new THREE.PlaneGeometry(AW,1,40,16);
   const canopy=new THREE.Mesh(cg,new THREE.MeshPhysicalMaterial({map:tex,roughness:.85,sheen:1,sheenColor:new THREE.Color(0xffe7c0),side:THREE.DoubleSide}));canopy.castShadow=true;canopy.receiveShadow=true;aw.add(canopy);
@@ -218,8 +218,8 @@ function start(THREE,RoomEnvironment,RBox){
   function loop(now){
     const t=reduce?1.6:(now-t0)/1000;
     pose(t);
-    const asp=host.clientWidth/host.clientHeight;const R=asp<.7?19:17;
-    root.rotation.y=-.55+ptr.x*.18;cam.position.set(0,8-ptr.y*.8,R);cam.lookAt(-.2,2.6,0);
+    const asp=host.clientWidth/host.clientHeight;const R=asp<.7?20:18;
+    root.rotation.y=-.55+ptr.x*.18;cam.position.set(0,8-ptr.y*.8,R);cam.lookAt(-.2,3.0,0);
     renderer.render(scene,cam);
     if(!reduce&&vis)raf=requestAnimationFrame(loop);
   }

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIKOLA spedition s.r.o. – kamionová doprava, Dubňany</title>
+<meta name="description" content="NIKOLA spedition s.r.o. Vnitrostátní a mezinárodní kamionová doprava. Destinace ČR, SK, PL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0d0f33;--bg2:#15184a;--lav:#b9b3ff;--amber:#ffd98a;--mint:#7de3d6;--txt:#c9cbf0;--white:#f3f2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-weight:300;color:var(--txt);background:var(--bg);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 8%,#fff7 50%,transparent 51%),radial-gradient(1.4px 1.4px at 44% 36%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 90% 52%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 70%,#fff5 50%,transparent 51%),radial-gradient(900px 600px at 85% -5%,#2a2d8a55,transparent 70%);
+ background-size:620px 700px,540px 640px,700px 760px,480px 560px,600px 680px,100% 100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.strip{background:#07081f;color:#a9aadb;font-size:12.5px;text-align:center;padding:7px 14px;border-bottom:1px solid #23265f}
+.strip b{color:var(--amber);font-weight:500}
+nav.top{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,5vw,72px);gap:12px}
+.logo{font-family:'Fraunces',serif;font-weight:500;font-size:21px;color:var(--white);text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.logo small{font-family:'Outfit';font-weight:300;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);margin-left:8px}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid #4a4ec0;color:var(--white);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;background:#ffffff0a}
+.tel:hover{background:var(--amber);color:#1a1650;border-color:var(--amber)}
+/* HERO: scena v kruhu */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(20px,4vw,70px);padding:clamp(10px,3vw,40px) clamp(18px,5vw,72px) clamp(50px,7vw,100px);max-width:1400px;margin:0 auto}
+.hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1.02;color:var(--white);letter-spacing:-.02em}
+.hero h1 em{display:inline-block;font-style:italic;font-weight:400;color:var(--amber)}
+.hero .lead{margin-top:22px;max-width:44ch;font-size:clamp(16px,1.5vw,19px)}
+.k{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mint);margin-bottom:20px;display:block}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:99px;font:500 16px 'Outfit',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #5357d6;color:var(--white);background:transparent}
+.btn.pri{background:var(--amber);border-color:var(--amber);color:#1a1650;box-shadow:0 0 40px -6px #ffd98a88}
+.btn:hover{transform:translateY(-2px)}
+.orbwrap{position:relative;justify-self:center;width:min(100%,640px);aspect-ratio:1}
+.orbwrap:before,.orbwrap:after{content:"";position:absolute;border-radius:50%;border:1px solid #6b70ff44}
+.orbwrap:before{inset:-3.5%}
+.orbwrap:after{inset:-8%;border-color:#6b70ff22;border-style:dashed}
+#scene{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#10133f;box-shadow:0 0 120px -20px #5a5fff88,inset 0 0 0 1px #8a8fff55}
+#scene canvas{width:100%;height:100%;display:block}
+.nogl canvas{display:none}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}
+.fb svg{width:88%}
+/* PRIBEH – svisla trasa */
+.story{position:relative;max-width:1000px;margin:0 auto;padding:clamp(40px,7vw,100px) clamp(18px,5vw,40px)}
+.story h2,.contact h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(32px,4.6vw,56px);line-height:1.08;color:var(--white);letter-spacing:-.01em}
+.story h2 em,.contact h2 em{font-style:italic;color:var(--lav)}
+.road{position:relative;margin-top:50px;padding-left:clamp(44px,8vw,92px)}
+.road:before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--amber),#6b70ff 60%,transparent);border-radius:2px}
+.road:after{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(180deg,#0d0f33 0 10px,transparent 10px 24px)}
+.stop{position:relative;padding-bottom:clamp(40px,6vw,70px)}
+.stop:last-child{padding-bottom:0}
+.stop:before{content:"";position:absolute;left:calc(-1*clamp(44px,8vw,92px) + 5px);top:8px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--amber);box-shadow:0 0 0 6px #ffd98a22,0 0 24px #ffd98a88;z-index:2}
+.stop .code{font-family:'Fraunces',serif;font-size:clamp(44px,8vw,96px);font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1px #8e93ff;letter-spacing:.02em}
+.stop h3{font-weight:500;font-size:22px;color:var(--white);margin:10px 0 6px}
+.stop p{max-width:52ch;font-size:17px}
+/* KONTAKT */
+.contact{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(18px,5vw,40px) clamp(70px,9vw,120px)}
+.cbox{margin-top:40px;display:grid;gap:30px;grid-template-columns:1fr;background:linear-gradient(160deg,#1b1e5c,#12154a);border:1px solid #3a3ea8;border-radius:34px;padding:clamp(24px,4vw,56px);box-shadow:0 40px 100px -40px #000}
+@media(min-width:900px){.cbox{grid-template-columns:1fr 1fr;gap:56px}}
+.bigtel{display:block;font-family:'Fraunces',serif;font-weight:400;font-size:clamp(32px,7.6vw,56px);color:var(--amber);text-decoration:none;line-height:1.1;margin-bottom:20px;white-space:nowrap}
+.bigtel:hover{color:#fff}
+.cl{display:grid;gap:14px;font-size:16.5px}
+.cl dt{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mint)}
+.cl dd{overflow-wrap:anywhere}
+.cl a{color:var(--white)}
+form label{display:block;font-size:13px;letter-spacing:.06em;color:var(--lav);margin:12px 0 6px}
+form input,form textarea{width:100%;font:300 16px 'Outfit',sans-serif;color:var(--white);background:#0d0f33;border:1px solid #3a3ea8;border-radius:14px;padding:12px 14px;min-height:46px}
+form textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;margin-top:18px}
+footer{border-top:1px solid #23265f;text-align:center;font-size:13px;color:#7f82c4;padding:26px 18px 96px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:var(--amber);color:#1a1650;font-weight:600;text-decoration:none;box-shadow:0 14px 40px -8px #000}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding-top:0}
+ .orbwrap{order:-1;width:min(86vw,440px)}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.logo small{display:none}.tel{font-size:14px;padding:0 14px}.bigtel{font-size:31px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>NIKOLA spedition s.r.o.</b> – návrh k nezávaznému posouzení</div>
+<nav class="top">
+  <a class="logo" href="#top">NIKOLA<small>spedition</small></a>
+  <a class="tel" href="tel:+420774403313" aria-label="Zavolat +420 774 403 313">+420 774 403 313</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <span class="k">Dubňany · kamionová doprava</span>
+    <h1>Váš náklad vyjíždí. <em>A dojede.</em></h1>
+    <p class="lead">Vnitrostátní a mezinárodní kamionová doprava. Naše destinace jsou Česko, Slovensko a Polsko.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+420774403313">Zavolat</a>
+      <a class="btn" href="#kontakt">Napsat poptávku</a>
+    </div>
+  </div>
+  <div class="orbwrap">
+    <div id="scene" aria-hidden="true">
+      <div class="fb">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Kamion v noci">
+          <circle cx="300" cy="60" r="26" fill="#ffd98a" opacity=".85"/>
+          <rect x="0" y="180" width="400" height="80" fill="#0b0d2d"/>
+          <rect x="40" y="92" width="200" height="82" rx="10" fill="#b9b3ff"/>
+          <path d="M248 174v-56q0-14 14-14h38l24 34v36z" fill="#3a3fa8"/>
+          <circle cx="90" cy="180" r="17" fill="#07081f"/><circle cx="140" cy="180" r="17" fill="#07081f"/><circle cx="280" cy="180" r="17" fill="#07081f"/>
+          <path d="M324 150l70 20v-40z" fill="#ffd98a" opacity=".35"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="trasa">
+  <span class="k" style="color:var(--mint)">Trasy</span>
+  <h2>Tři země, <em>jedna cesta</em></h2>
+  <div class="road">
+    <article class="stop">
+      <div class="code">CZ</div>
+      <h3>Česká republika</h3>
+      <p>Vnitrostátní kamionová doprava po celé republice. Vyjíždíme z Dubňan.</p>
+    </article>
+    <article class="stop">
+      <div class="code">SK</div>
+      <h3>Slovensko</h3>
+      <p>Mezinárodní kamionová doprava na Slovensko.</p>
+    </article>
+    <article class="stop">
+      <div class="code">PL</div>
+      <h3>Polsko</h3>
+      <p>Mezinárodní kamionová doprava do Polska.</p>
+    </article>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <span class="k">Kontakt</span>
+  <h2>Kam to <em>potřebujete dovézt?</em></h2>
+  <div class="cbox">
+    <div>
+      <a class="bigtel" href="tel:+420774403313">+420 774 403 313</a>
+      <dl class="cl">
+        <div><dt>E-mail</dt><dd><a href="mailto:nikolaspedition@seznam.cz">nikolaspedition@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>NIKOLA spedition s.r.o.<br>Na Dílech 531<br>696 03 Dubňany</dd></div>
+        <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Na%20D%C3%ADlech%20531%2C%20696%2003%20Dubňany" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f">
+      <label for="jm">Jméno nebo firma</label><input id="jm" autocomplete="name" required>
+      <label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel">
+      <label for="zp">Co a kam potřebujete přepravit</label><textarea id="zp" required></textarea>
+      <button class="btn pri" type="submit">Odeslat poptávku</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© NIKOLA spedition s.r.o. · Na Dílech 531, 696 03 Dubňany</footer>
+<a class="fab" href="tel:+420774403313" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value};
+location.href='mailto:nikolaspedition@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp'));});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FOG = 0x10133f;
+
+function makeTruck() {
+  const g = new THREE.Group();
+  const trailerMat = new THREE.MeshPhysicalMaterial({ color: 0xcfcaff, metalness: 0.3, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+  const cabMat = new THREE.MeshPhysicalMaterial({ color: 0x4047c9, metalness: 0.35, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x0a0b22, roughness: 0.6, metalness: 0.3 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x0a0e30, roughness: 0.05, metalness: 0.2, clearcoat: 1 });
+  const glow = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe6a8, emissiveIntensity: 2.2 });
+  const rim = new THREE.MeshStandardMaterial({ color: 0xdfe0ff, metalness: 0.9, roughness: 0.3 });
+  const tyreM = new THREE.MeshStandardMaterial({ color: 0x14152b, roughness: 0.9 });
+
+  const trailer = new THREE.Mesh(new RoundedBoxGeometry(6.6, 2.7, 2.5, 5, 0.18), trailerMat);
+  trailer.position.set(-2.6, 2.45, 0); trailer.castShadow = true; g.add(trailer);
+  const stripe = new THREE.Mesh(new RoundedBoxGeometry(6.65, 0.28, 2.54, 3, 0.1), new THREE.MeshStandardMaterial({ color: 0xffd98a, emissive: 0xffc861, emissiveIntensity: 0.5, roughness: 0.4 }));
+  stripe.position.set(-2.6, 2.0, 0); g.add(stripe);
+  const frame = new THREE.Mesh(new RoundedBoxGeometry(7.2, 0.28, 1.5, 3, 0.1), dark); frame.position.set(-2.3, 0.95, 0); g.add(frame);
+  const cab = new THREE.Mesh(new RoundedBoxGeometry(2.1, 2.3, 2.4, 6, 0.34), cabMat); cab.position.set(1.95, 1.95, 0); cab.castShadow = true; g.add(cab);
+  const hood = new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.9, 2.3, 5, 0.22), cabMat); hood.position.set(3.1, 1.4, 0); g.add(hood);
+  const ws = new THREE.Mesh(new RoundedBoxGeometry(0.12, 0.85, 2.0, 3, 0.05), glass); ws.position.set(2.95, 2.55, 0); ws.rotation.z = 0.14; g.add(ws);
+  [1.18, -1.18].forEach(z => { const s = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.8, 0.06, 3, 0.03), glass); s.position.set(1.95, 2.55, z); g.add(s); });
+  [0.8, -0.8].forEach(z => {
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), glow); l.scale.set(0.5, 1, 1.5); l.position.set(3.58, 1.4, z); g.add(l);
+  });
+  const bump = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.3, 2.3, 3, 0.1), dark); bump.position.set(3.58, 0.9, 0); g.add(bump);
+
+  const wheels = [];
+  [3.0, 1.2, -1.7, -2.8, -3.9].forEach(x => [0.78, -0.78].forEach(z => {
+    const w = new THREE.Group();
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.4, 40), tyreM); t.rotation.x = Math.PI / 2; t.castShadow = true; w.add(t);
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.44, 24), rim); h.rotation.x = Math.PI / 2; w.add(h);
+    const bolt = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.34, 0.46), dark); w.add(bolt);
+    w.position.set(x, 0.55, z); g.add(w); wheels.push(w);
+  }));
+  g.userData.wheels = wheels;
+  return g;
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(FOG); scene.fog = new THREE.Fog(FOG, 16, 52);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 200);
+
+  const moon = new THREE.DirectionalLight(0x9aa6ff, 1.5); moon.position.set(-8, 12, 6); moon.castShadow = true;
+  moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 }); moon.shadow.radius = 4;
+  scene.add(moon);
+  scene.add(new THREE.HemisphereLight(0x6a70ff, 0x10133f, 0.5));
+
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 8), new THREE.MeshStandardMaterial({ color: 0x15173f, roughness: 0.45, metalness: 0.3 }));
+  road.rotation.x = -Math.PI / 2; road.receiveShadow = true; scene.add(road);
+  const verge = new THREE.Mesh(new THREE.PlaneGeometry(120, 60), new THREE.MeshStandardMaterial({ color: 0x0c0e30, roughness: 1 }));
+  verge.rotation.x = -Math.PI / 2; verge.position.y = -0.02; scene.add(verge);
+  const edgeMat = new THREE.MeshBasicMaterial({ color: 0xc7c9ff });
+  [3.7, -3.7].forEach(z => { const e = new THREE.Mesh(new THREE.PlaneGeometry(120, 0.12), edgeMat); e.rotation.x = -Math.PI / 2; e.position.set(0, 0.01, z); scene.add(e); });
+
+  const items = new THREE.Group(); scene.add(items);
+  const dashMat = new THREE.MeshBasicMaterial({ color: 0xffe3a3 });
+  const postMat = new THREE.MeshStandardMaterial({ color: 0xe8e8ff, emissive: 0x9aa0ff, emissiveIntensity: 0.6 });
+  const SPAN = 4, COUNT = 30;
+  for (let i = 0; i < COUNT; i++) {
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.14), dashMat); d.rotation.x = -Math.PI / 2; d.position.set(i * SPAN - COUNT * SPAN / 2, 0.012, 0); items.add(d);
+    if (i % 2 === 0) [4.6, -4.6].forEach(z => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 8), postMat); p.position.set(i * SPAN - COUNT * SPAN / 2, 0.55, z); items.add(p); });
+  }
+  const lamp = new THREE.Group();
+  for (let i = 0; i < 6; i++) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 6, 10), new THREE.MeshStandardMaterial({ color: 0x252863, roughness: 0.5 }));
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffd98a, emissiveIntensity: 3 }));
+    pole.position.set(0, 3, -6); head.position.set(0, 6.1, -6); const gr = new THREE.Group(); gr.add(pole, head); gr.position.x = i * 16 - 48; lamp.add(gr);
+  }
+  items.add(lamp);
+
+  const truck = makeTruck(); truck.position.set(-0.4, 0, 0.5); scene.add(truck);
+  [0.8, -0.8].forEach(z => {
+    const sp = new THREE.SpotLight(0xfff0c8, 80, 28, 0.42, 0.7, 1.4); sp.position.set(3.6, 1.4, z + 0.5); sp.target.position.set(12, 0, z + 0.5); scene.add(sp, sp.target);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(1.7, 9, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe6a8, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    cone.rotation.z = Math.PI / 2; cone.position.set(3.7 + 4.5, 1.2, z + 0.5); scene.add(cone);
+  });
+
+  const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(1.7, 32, 24), new THREE.MeshBasicMaterial({ color: 0xfff3d6, fog: false }));
+  moonMesh.position.set(-18, 13, -34); scene.add(moonMesh);
+  const sp = []; for (let i = 0; i < 260; i++) { const a = Math.random() * Math.PI * 2, b = Math.random() * 0.9 + 0.1; sp.push(Math.cos(a) * 80, 8 + b * 40, -Math.abs(Math.sin(a)) * 80 - 20); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.35, fog: false, transparent: true, opacity: 0.8 })));
+
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const clock = new THREE.Clock(); let dist = 0;
+  function tick() {
+    const dt = still ? 0 : Math.min(clock.getDelta(), 0.05), t = still ? 2.2 : clock.elapsedTime;
+    dist += dt * 9; items.position.x = -(dist % SPAN);
+    truck.userData.wheels.forEach(w => { w.rotation.z -= dt * 9 / 0.55; });
+    truck.position.y = Math.sin(t * 9) * 0.008;
+    m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
+    camera.position.set(7.5 + Math.sin(t * 0.25) * 2 + m.x * 4, 3.2 - m.y * 1.4, 15);
+    camera.lookAt(0.3, 1.5, 0);
+    renderer.render(scene, camera);
+    if (!still) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+try { start(); } catch (e) { host.classList.add('nogl'); }
+</script>
+</body>
+</html>

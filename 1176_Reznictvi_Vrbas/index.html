@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Řeznictví Vrbas – maso a uzeniny, Olešnice</title>
+<meta name="description" content="Řeznictví Vrbas. Výroba a prodej masa a uzenin. Olešnice, náměstí Míru 113.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Karla:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#150a0c;--wine:#3b1219;--wine2:#241013;--gold:#d6b57c;--cream:#efe3d0;--mute:#a99a86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;font-weight:400;background:var(--bg);color:#d9ccb8;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.strip{background:#000;color:#b9ab94;font-size:12.5px;text-align:center;padding:7px 14px;border-bottom:1px solid #2a1c1f}
+.strip b{color:var(--gold);font-weight:500}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px clamp(18px,5vw,72px);gap:12px}
+.nav .l{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.logo{font-family:'Bodoni Moda',serif;font-size:clamp(24px,3vw,34px);color:var(--cream);text-decoration:none;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.logo small{display:block;font-family:'Karla';font-size:10.5px;letter-spacing:.5em;color:var(--gold);margin-top:2px}
+.tel{justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.tel:hover{background:var(--gold);color:#1a0d0f}
+/* HERO – symetricky: text, scena, text */
+.hero{display:grid;grid-template-columns:1fr minmax(0,1.25fr) 1fr;align-items:center;gap:clamp(16px,3vw,48px);max-width:1500px;margin:0 auto;padding:clamp(10px,3vw,40px) clamp(18px,4vw,60px) clamp(60px,8vw,110px);position:relative;overflow:hidden}
+.hero:before{content:"VRBAS";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-family:'Bodoni Moda',serif;font-size:clamp(120px,28vw,420px);letter-spacing:.04em;color:#ffffff05;line-height:1;pointer-events:none}
+h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(38px,4.6vw,68px);line-height:1.05;color:var(--cream)}
+h1 em{font-style:italic;color:var(--gold)}
+.k{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:block}
+.right p{font-size:clamp(17px,1.4vw,19px);color:#cdbfaa;max-width:34ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;font:500 15px 'Karla',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;transition:.25s}
+.btn.pri{background:var(--gold);color:#1a0d0f;font-weight:700}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px var(--gold)}
+.stage{position:relative;aspect-ratio:1/1;width:100%}
+.stage:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,#5a2530 0,#3b1219 45%,transparent 70%);filter:blur(10px)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.nogl canvas{display:none}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.fb svg{width:84%}
+/* VYROBA A PRODEJ */
+.duo{background:var(--wine2);border-block:1px solid #3a2226}
+.dw{max-width:1200px;margin:0 auto;padding:clamp(60px,8vw,120px) clamp(18px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);position:relative}
+.dw:before{content:"";position:absolute;left:50%;top:clamp(60px,8vw,120px);bottom:clamp(60px,8vw,120px);width:1px;background:linear-gradient(transparent,var(--gold),transparent);opacity:.5}
+.dw h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,4vw,54px);line-height:1.05;color:var(--cream);margin-bottom:14px}
+.dw h2 em{color:var(--gold)}
+.dw p{max-width:36ch;font-size:18px}
+.dw .no{font-family:'Bodoni Moda',serif;font-style:italic;font-size:22px;color:var(--gold);display:block;margin-bottom:8px}
+.rate{max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,70px) clamp(18px,5vw,72px) 0;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.rate b{font-family:'Bodoni Moda',serif;font-size:clamp(44px,6vw,76px);font-weight:400;color:var(--gold);line-height:1}
+.rate span{max-width:30ch;font-size:16px;color:var(--mute)}
+/* KONTAKT */
+.contact{max-width:1200px;margin:0 auto;padding:clamp(50px,7vw,100px) clamp(18px,5vw,72px) clamp(70px,9vw,120px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px)}
+.contact h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,4vw,54px);color:var(--cream);margin-bottom:12px}
+.bigtel{display:block;font-family:'Bodoni Moda',serif;font-size:clamp(32px,7vw,60px);line-height:1.1;color:var(--gold);text-decoration:none;margin:10px 0 20px;white-space:nowrap}
+.bigtel:hover{color:#fff}
+dl{display:grid;gap:14px;font-size:17px}
+dt{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+dd{overflow-wrap:anywhere}dd a{color:var(--cream)}
+form{border:1px solid #4a2d32;padding:clamp(22px,3vw,36px);background:#1b0e10}
+label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+input,textarea{width:100%;font:400 16px 'Karla',sans-serif;color:var(--cream);background:#0f0708;border:1px solid #4a2d32;padding:12px 14px;min-height:46px;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;margin-top:20px}
+footer{text-align:center;font-size:13px;color:#8c7e6c;padding:26px 18px 100px;border-top:1px solid #2a1c1f}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:54px;padding:0 26px;background:var(--gold);color:#1a0d0f;font-weight:700;letter-spacing:.06em;text-decoration:none;box-shadow:0 14px 34px -8px #000}
+@media(max-width:960px){
+ .hero{grid-template-columns:1fr;text-align:center;justify-items:center}
+ .stage{order:-1;width:min(86vw,440px)}
+ .right p{margin:0 auto}.btns{justify-content:center}
+ .nav{grid-template-columns:1fr auto}.nav .l{display:none}
+ .dw,.contact{grid-template-columns:1fr}
+ .dw:before{display:none}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.tel{font-size:14px;padding:0 14px}.logo{font-size:22px;letter-spacing:.08em}.bigtel{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>Řeznictví Vrbas</b> – návrh k nezávaznému posouzení</div>
+<nav class="nav">
+  <span class="l">Olešnice</span>
+  <a class="logo" href="#top">Vrbas<small>Řeznictví</small></a>
+  <a class="tel" href="tel:+420516463849" aria-label="Zavolat +420 516 463 849">+420 516 463 849</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="left">
+    <span class="k">Výroba a prodej</span>
+    <h1>Maso, které <em>má řemeslo</em></h1>
+  </div>
+  <div class="stage">
+    <div id="scene" aria-hidden="true">
+      <div class="fb">
+        <svg viewBox="0 0 300 300" role="img" aria-label="Uzenina na prkénku">
+          <ellipse cx="150" cy="190" rx="130" ry="70" fill="#3b1e14"/><ellipse cx="150" cy="180" rx="130" ry="70" fill="#5a3322"/>
+          <g fill="none" stroke="#b8573a" stroke-width="22" stroke-linecap="round"><ellipse cx="150" cy="178" rx="70" ry="34"/><ellipse cx="150" cy="178" rx="38" ry="16"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="right">
+    <p>Zabýváme se výrobou a prodejem masa a uzenin. Najdete nás na náměstí Míru v Olešnici.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+420516463849">Zavolat</a>
+      <a class="btn" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+</section>
+
+<section class="duo">
+  <div class="dw">
+    <div><span class="no">I.</span><h2>Výroba <em>masa a uzenin</em></h2><p>Maso a uzeniny sami vyrábíme.</p></div>
+    <div><span class="no">II.</span><h2>Prodej <em>v Olešnici</em></h2><p>Prodáváme maso a uzeniny na náměstí Míru.</p></div>
+  </div>
+</section>
+<div class="rate"><b>90,9 %</b><span>spokojenosti · 11 hodnocení na Firmy.cz</span></div>
+
+<section class="contact" id="kontakt">
+  <div>
+    <h2>Objednávky a dotazy</h2>
+    <a class="bigtel" href="tel:+420516463849">+420 516 463 849</a>
+    <dl>
+      <div><dt>E-mail</dt><dd><a href="mailto:jana@reznictvivrbas.cz">jana@reznictvivrbas.cz</a></dd></div>
+      <div><dt>Adresa</dt><dd>Řeznictví Vrbas<br>náměstí Míru 113<br>679 74 Olešnice</dd></div>
+      <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=n%C3%A1m%C4%9Bst%C3%AD%20M%C3%ADru%20113%2C%20679%2074%20Ole%C5%A1nice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+    </dl>
+  </div>
+  <form id="f">
+    <label for="jm">Jméno</label><input id="jm" autocomplete="name" required>
+    <label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel">
+    <label for="zp">Zpráva</label><textarea id="zp" required></textarea>
+    <button class="btn pri" type="submit">Odeslat zprávu</button>
+  </form>
+</section>
+</main>
+<footer>© Řeznictví Vrbas · náměstí Míru 113, 679 74 Olešnice</footer>
+<a class="fab" href="tel:+420516463849" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value};
+location.href='mailto:jana@reznictvivrbas.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp'));});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function grain(c1, c2) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = c1; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 90; i++) { g.strokeStyle = c2 + (0.08 + Math.random() * 0.2) + ')'; g.lineWidth = 1 + Math.random() * 3; g.beginPath(); const y = Math.random() * 512; g.moveTo(0, y); g.bezierCurveTo(150, y + Math.random() * 20 - 10, 350, y + Math.random() * 20 - 10, 512, y + Math.random() * 12 - 6); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+  const key = new THREE.DirectionalLight(0xffe0b0, 2.6); key.position.set(-5, 9, 6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 }); key.shadow.radius = 5; key.shadow.bias = -0.0003; scene.add(key);
+  const fill = new THREE.DirectionalLight(0xc0a0ff, 0.5); fill.position.set(6, 3, -5); scene.add(fill);
+  scene.add(new THREE.HemisphereLight(0xffeedd, 0x2a1014, 0.5));
+
+  const stage = new THREE.Group(); scene.add(stage);
+  const board = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 0.35, 96), new THREE.MeshPhysicalMaterial({ map: grain('#4a2a1a', 'rgba(20,8,2,'), roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 1.4 }));
+  board.position.y = 0.175; board.castShadow = true; board.receiveShadow = true; stage.add(board);
+  const rimGold = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.035, 12, 128), new THREE.MeshPhysicalMaterial({ color: 0xd6b57c, metalness: 1, roughness: 0.25, envMapIntensity: 2 })); rimGold.rotation.x = Math.PI / 2; rimGold.position.y = 0.34; stage.add(rimGold);
+
+  // spirala klobasy
+  const pts = []; const TURN = 3.2;
+  for (let i = 0; i <= 260; i++) { const t = i / 260, a = t * TURN * Math.PI * 2, r = 0.25 + t * 2.15; pts.push(new THREE.Vector3(Math.cos(a) * r, 0.62, Math.sin(a) * r)); }
+  const sausage = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 600, 0.27, 24, false), new THREE.MeshPhysicalMaterial({ map: grain('#b2522f', 'rgba(110,30,10,'), roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.18, envMapIntensity: 1.5 }));
+  sausage.castShadow = true; sausage.receiveShadow = true; stage.add(sausage);
+  const end = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), sausage.material); end.position.copy(pts[0]); stage.add(end);
+  const end2 = end.clone(); end2.position.copy(pts[pts.length - 1]); stage.add(end2);
+
+  // nuz
+  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(2.3, 0); sh.quadraticCurveTo(2.9, 0.1, 3.2, 0.55); sh.lineTo(0, 0.55); sh.closePath();
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.02, bevelSegments: 3 }), new THREE.MeshPhysicalMaterial({ color: 0xdde1e6, metalness: 1, roughness: 0.18, envMapIntensity: 2.2 }));
+  const knife = new THREE.Group(); blade.rotation.x = -Math.PI / 2; blade.position.set(0, 0, 0.27); knife.add(blade);
+  const handle = new THREE.Mesh(new RoundedBoxGeometry(1.2, 0.16, 0.3, 4, 0.06), new THREE.MeshPhysicalMaterial({ color: 0x1b1210, roughness: 0.35, clearcoat: 0.8 })); handle.position.set(-0.6, 0.1, 0.12); knife.add(handle);
+  [-0.9, -0.3].forEach(x => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.2, 16), new THREE.MeshStandardMaterial({ color: 0xd6b57c, metalness: 1, roughness: 0.3 })); r.position.set(x, 0.1, 0.12); knife.add(r); });
+  knife.position.set(-0.6, 0.38, 3.3 - 0.4); knife.rotation.y = 0.0; knife.position.set(-1.0, 0.36, 2.9); knife.rotation.y = -0.15; knife.scale.setScalar(0.62); knife.children.forEach(c => c.castShadow = true); stage.add(knife);
+
+  // rozmaryn a pepř
+  const green = new THREE.MeshStandardMaterial({ color: 0x4d6b3a, roughness: 0.6 });
+  for (let k = 0; k < 2; k++) {
+    const sp = new THREE.Group(); const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 1.2, 8), new THREE.MeshStandardMaterial({ color: 0x6b5a3a })); stem.rotation.z = Math.PI / 2; sp.add(stem);
+    for (let i = 0; i < 14; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.2, 6), green); const s = i % 2 ? 1 : -1; l.position.set(-0.55 + i * 0.085, 0.05 * s, 0.05 * s); l.rotation.set(0, 0, 0); l.rotation.x = s * 1.1; sp.add(l); }
+    sp.position.set(2.2 - k * 0.3, 0.55 + k * 0.03, -2 + k * 0.5); sp.rotation.y = 0.6 + k * 0.6; sp.castShadow = true; stage.add(sp);
+  }
+  const pep = new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.5 });
+  for (let i = 0; i < 12; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), pep); const a = Math.random() * 6.28, r = 2.6 + Math.random() * 0.5; p.position.set(Math.cos(a) * r, 0.4, Math.sin(a) * r); stage.add(p); }
+
+  const m = { x: 0, tx: 0, y: 0, ty: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const clock = new THREE.Clock();
+  function tick() {
+    const t = still ? 1.2 : clock.getElapsedTime();
+    m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
+    stage.rotation.y = t * 0.18 + m.x * 0.8; stage.position.y = Math.sin(t * 0.8) * 0.06;
+    camera.position.set(0, 7.6 - m.y * 1.6, 11.5); camera.lookAt(0, 0.4, 0);
+    renderer.render(scene, camera);
+    if (!still) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+try { start(); } catch (e) { host.classList.add('nogl'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedikúra – Martina Bílská · mobilní pedikúra Pivín</title>
+<meta name="description" content="Mobilní pedikúra – suchá i mokrá pedikúra a depilace. Pivín.">
+<meta name="theme-color" content="#ffd9cc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--coral:#ff7f6b;--coral-d:#e0593f;--lilac:#d9ccff;--mint:#c9efe0;--peach:#ffd9cc;--ink:#2b2340;--muted:#645c78}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:#fff8f4;line-height:1.6;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 14px;line-height:1.35}
+header{position:absolute;top:36px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px clamp(14px,4vw,48px);z-index:10}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.05rem;text-decoration:none;background:rgba(255,255,255,.75);padding:10px 16px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tel{font-weight:700;text-decoration:none;background:var(--coral);color:#fff;padding:10px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.tel:hover{background:var(--coral-d)}
+.hero{position:relative;min-height:min(760px,92vh);background:linear-gradient(160deg,#ffe7dc 0%,#e8defe 55%,#d3f3e7 100%);overflow:hidden;padding-top:90px}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.fb svg{width:min(70%,560px)}
+.panel{position:relative;z-index:5;margin:clamp(220px,34vh,330px) 0 40px clamp(16px,6vw,96px);max-width:520px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-radius:36px;padding:clamp(24px,3.4vw,42px);box-shadow:0 30px 70px -30px rgba(80,50,140,.45)}
+.tag{display:inline-block;background:var(--mint);color:#1f5a46;font-weight:700;font-size:.82rem;padding:5px 14px;border-radius:999px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.02;margin:14px 0 12px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--coral),#9a7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel p{color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-size:1rem;background:transparent;font-family:inherit;cursor:pointer}
+.btn.fill{background:var(--coral);border-color:var(--coral);color:#fff}.btn.fill:hover{background:var(--coral-d);border-color:var(--coral-d)}
+.btn.line:hover{background:#fff}
+section{padding:clamp(48px,7vw,96px) clamp(16px,5vw,72px)}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.08;letter-spacing:-.015em;margin-bottom:10px}
+.blobs{display:flex;flex-wrap:wrap;gap:20px;max-width:1150px;margin:34px auto 0;align-items:stretch}
+.blob{flex:1 1 260px;padding:34px 30px;border-radius:44px 44px 44px 12px}
+.blob:nth-child(1){background:var(--peach);flex-basis:320px}
+.blob:nth-child(2){background:var(--lilac);border-radius:44px 12px 44px 44px;margin-top:28px}
+.blob:nth-child(3){background:var(--mint);border-radius:12px 44px 44px 44px}
+.blob h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;margin-bottom:8px}
+.blob .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:3rem;line-height:1;opacity:.35}
+.intro{max-width:1150px;margin:auto}
+.intro p{color:var(--muted);max-width:40em}
+.contact{background:linear-gradient(150deg,#f1e9ff,#ffe9df)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);max-width:1150px;margin:auto;align-items:start}
+.bigtel{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,6.6vw,3.3rem);text-decoration:none;color:var(--coral-d);margin:8px 0 16px;white-space:nowrap;line-height:1.1}
+.info p{margin:6px 0;overflow-wrap:anywhere}
+.info a{font-weight:700}
+.rate{display:inline-block;margin-top:14px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+form{background:#fff;padding:28px;border-radius:32px;box-shadow:0 24px 60px -30px rgba(80,50,140,.4);display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+input,textarea{font:inherit;padding:12px 14px;border:2px solid #e3dcf3;border-radius:16px;background:#fdfbff;min-height:46px;width:100%}
+input:focus,textarea:focus{outline:3px solid var(--lilac);border-color:#9a7bff}
+footer{text-align:center;padding:22px;font-size:.85rem;color:var(--muted)}
+.float{display:none}
+@media (max-width:820px){
+ .hero{min-height:0;padding-top:0}
+ #scene{position:relative;height:min(78vw,380px);margin-top:0}
+ header{top:36px}
+ .panel{margin:-26px 14px 30px;max-width:none}
+ .cgrid{grid-template-columns:1fr}
+ .brand{font-size:.92rem;padding:9px 12px}.tel{padding:9px 13px;font-size:.9rem}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;padding:0 24px;min-height:52px;align-items:center;border-radius:999px;box-shadow:0 10px 26px rgba(60,30,90,.35)}
+ body{padding-bottom:76px}
+ .hero:before{content:"";display:block;height:70px}
+ #scene{margin-top:-70px}
+}
+@media (max-width:400px){.bigtel{font-size:1.8rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Pedikúra – Martina Bílská – návrh k nezávaznému posouzení</div>
+<div class="hero">
+<header>
+ <a class="brand" href="#top">Pedikúra – Martina Bílská</a>
+ <a class="tel" href="tel:+420775235697" aria-label="Zavolat na číslo +420 775 235 697">+420 775 235 697</a>
+</header>
+<div id="scene">
+ <div class="fb" id="fb"><svg viewBox="0 0 300 160" aria-hidden="true"><ellipse cx="150" cy="140" rx="110" ry="10" fill="#7d6bb5" opacity=".25"/><rect x="40" y="50" width="190" height="80" rx="24" fill="#ff9b8a"/><path d="M200 66 h40 q22 4 30 30 v34 h-70z" fill="#ffb3a5"/><rect x="214" y="76" width="34" height="26" rx="6" fill="#43395f"/><circle cx="90" cy="132" r="20" fill="#43395f"/><circle cx="90" cy="132" r="9" fill="#ddd"/><circle cx="230" cy="132" r="20" fill="#43395f"/><circle cx="230" cy="132" r="9" fill="#ddd"/></svg></div>
+</div>
+<main id="top">
+<div class="panel">
+ <span class="tag">Mobilní pedikúra · Pivín</span>
+ <h1>Pedikúra, která <span>přijede k vám</span></h1>
+ <p>Suchá i mokrá pedikúra a depilace. Pohodlně, bez cestování a v klidu domova.</p>
+ <div class="cta">
+  <a class="btn fill" href="tel:+420775235697">Zavolat</a>
+  <a class="btn line" href="#kontakt">Napsat zprávu</a>
+ </div>
+</div>
+</main>
+</div>
+
+<section>
+ <div class="intro">
+  <h2>Co nabízím</h2>
+  <p>Jednoduchá, pečlivá péče o nohy i hladkou pokožku.</p>
+  <div class="blobs">
+   <article class="blob"><div class="n">01</div><h3>Mobilní pedikúra</h3><p>Péče o vaše nohy přímo tam, kde se cítíte nejlépe.</p></article>
+   <article class="blob"><div class="n">02</div><h3>Suchá i mokrá pedikúra</h3><p>Podle toho, co vám nejlépe vyhovuje.</p></article>
+   <article class="blob"><div class="n">03</div><h3>Depilace</h3><p>Hladká pokožka bez zbytečného shonu.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="cgrid">
+  <div class="info">
+   <h2>Domluvme si termín</h2>
+   <a class="bigtel" href="tel:+420775235697">+420 775 235 697</a>
+   <p>E-mail: <a href="mailto:spackova.martina@seznam.cz">spackova.martina@seznam.cz</a></p>
+   <p>Pivín 283, 798 24</p>
+   <p><a href="https://mapy.cz/zakladni?q=Piv%C3%ADn%20283%2C%20798%2024" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+   <span class="rate">100 % spokojenosti · 1 hodnocení na Firmy.cz</span>
+  </div>
+  <form id="f" novalidate>
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Zpráva<textarea name="zprava" rows="4" placeholder="Např. kdy se vám termín hodí"></textarea></label>
+   <button class="btn fill" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+<footer>© Pedikúra – Martina Bílská · Pivín</footer>
+<a class="float" href="tel:+420775235697" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target;
+ var body='Jméno: '+f.jmeno.value+'\nTelefon: '+f.tel.value+'\n\n'+f.zprava.value;
+ location.href='mailto:spackova.martina@seznam.cz?subject='+encodeURIComponent('Dotaz z webu – pedikúra')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module" id="m">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+host.insertBefore(renderer.domElement,host.firstChild);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,0.1,80);
+const sun=new THREE.DirectionalLight(0xfff0e0,2.2);sun.position.set(-4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:6,bottom:-6,near:1,far:24});scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xf0e8ff,0xffe3d6,.6));
+
+const pastel=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.42,clearcoat:.5,clearcoatRoughness:.3});
+// dodávka
+const van=new THREE.Group();scene.add(van);
+const s=new THREE.Shape();
+s.moveTo(.15,0);s.lineTo(3.05,0);s.quadraticCurveTo(3.25,0,3.25,.2);s.lineTo(3.25,.65);s.quadraticCurveTo(3.25,.8,3.1,.85);s.lineTo(2.6,.95);s.lineTo(2.25,1.55);s.quadraticCurveTo(2.2,1.65,2.05,1.65);s.lineTo(.25,1.65);s.quadraticCurveTo(0,1.65,0,1.4);s.lineTo(0,.15);s.quadraticCurveTo(0,0,.15,0);
+const bg=new THREE.ExtrudeGeometry(s,{depth:1.4,bevelEnabled:true,bevelSize:.09,bevelThickness:.11,bevelSegments:8,curveSegments:20});
+const body=new THREE.Mesh(bg,pastel(0xff9d8b));body.position.set(-1.6,.42,-.7);body.castShadow=true;van.add(body);
+const roof=new THREE.Mesh(new RoundedBoxGeometry(2.1,.14,1.5,4,.06),pastel(0xd9ccff));roof.position.set(-.65,2.12,0);roof.castShadow=true;van.add(roof);
+const glassM=new THREE.MeshPhysicalMaterial({color:0x2c2a48,roughness:.05,metalness:.1,clearcoat:1,envMapIntensity:1.6});
+const ws=new THREE.Shape();ws.moveTo(1.8,.95);ws.lineTo(2.45,.95);ws.lineTo(2.2,1.5);ws.lineTo(1.8,1.5);
+const wg=new THREE.ShapeGeometry(ws);
+[1,-1].forEach(sd=>{const w=new THREE.Mesh(wg,glassM);w.position.set(sd>0?-1.6:-1.6+0,.42,sd*.82);if(sd<0){w.rotation.y=Math.PI;w.position.x=-1.6+2*0;}van.add(w);});
+// srdce na boku
+const h=new THREE.Shape();h.moveTo(0,-.3);h.bezierCurveTo(-.55,.1,-.3,.5,0,.28);h.bezierCurveTo(.3,.5,.55,.1,0,-.3);
+const hg=new THREE.ExtrudeGeometry(h,{depth:.03,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:3});
+[1,-1].forEach(sd=>{const m=new THREE.Mesh(hg,pastel(0xffffff));m.position.set(-.55,1.3,sd*.82);m.scale.setScalar(.8);if(sd<0)m.rotation.y=Math.PI;van.add(m);});
+// světla
+const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,24,16),new THREE.MeshStandardMaterial({color:0xfff1b0,emissive:0xffe38a,emissiveIntensity:.8}));
+[.45,-.45].forEach(z=>{const l=lamp.clone();l.position.set(1.7,.95,z);van.add(l);});
+// kola
+const tireM=new THREE.MeshStandardMaterial({color:0x2d2745,roughness:.7});
+const hubM=new THREE.MeshPhysicalMaterial({color:0xf2eefc,metalness:.4,roughness:.25});
+const wheels=[];
+[[-.85,.45],[.9,.45]].forEach(([x,y])=>[.78,-.78].forEach(z=>{
+ const g=new THREE.Group();const t=new THREE.Mesh(new THREE.TorusGeometry(.32,.16,20,40),tireM);t.castShadow=true;g.add(t);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.1,24),hubM);hub.rotation.x=Math.PI/2;g.add(hub);
+ const bolt=new THREE.Mesh(new THREE.BoxGeometry(.05,.3,.05),tireM);bolt.position.z=.06;g.add(bolt);
+ g.position.set(x,y,z);van.add(g);wheels.push(g);}));
+van.position.y=0;
+
+// silnice
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,30),new THREE.MeshStandardMaterial({color:0xcdeee0,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;ground.position.y=-.02;scene.add(ground);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(60,3),new THREE.MeshStandardMaterial({color:0xbdb4d6,roughness:.9}));
+road.rotation.x=-Math.PI/2;road.receiveShadow=true;scene.add(road);
+const world=[];
+const dashG=new THREE.BoxGeometry(.8,.01,.12),dashM=new THREE.MeshBasicMaterial({color:0xffffff});
+for(let i=0;i<14;i++){const d=new THREE.Mesh(dashG,dashM);d.position.set(-14+i*2,.01,0);scene.add(d);world.push({o:d,sp:1,w:28});}
+// stromy
+const cols=[0xa6e3c8,0xffc2d1,0xb9a6ff,0x9fdcb9];
+function tree(c,sc){const g=new THREE.Group();
+ const tr=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,.7,12),pastel(0xb08968));tr.position.y=.35;tr.castShadow=true;g.add(tr);
+ [[0,.95,0,.5],[.0,1.45,0,.36]].forEach(([x,y,z,r])=>{const b=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),pastel(c));b.position.set(x,y,z);b.castShadow=true;g.add(b);});
+ g.scale.setScalar(sc);return g;}
+for(let i=0;i<16;i++){const bush=i%4===0;const t=tree(cols[i%4],bush?.42:.9+((i*37)%10)/12);t.position.set(-13+i*1.75,0,bush?3.7:-(2.7+((i*53)%4)*.5));scene.add(t);world.push({o:t,sp:1,w:28});}
+// mraky
+const cloudM=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.9});
+for(let i=0;i<6;i++){const c=new THREE.Group();[[0,0,.55],[.6,.1,.42],[-.6,.05,.4],[.25,.3,.35]].forEach(([x,y,r])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),cloudM);m.position.set(x,y,0);c.add(m);});
+ c.position.set(-12+i*5,4.3+(i%3)*.5,-5-(i%2)*2);scene.add(c);world.push({o:c,sp:.25,w:30});}
+
+let mx=0,my=0;
+host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.userData.d=w/h<1.1?15.5:10.5;cam.updateProjectionMatrix();}
+size();new ResizeObserver(()=>{size();draw(last);}).observe(host);
+let last=0;
+function draw(t){
+ last=t;const wide=cam.aspect>1.1;
+ const k=reduce?0:t;
+ world.forEach(a=>{const x=((a.base??(a.base=a.o.position.x))-k*2.4*a.sp);a.o.position.x=((x+14)%a.w+a.w)%a.w-14;});
+ wheels.forEach(w=>w.rotation.z=-k*6);
+ van.position.y=reduce?0:Math.sin(k*8)*.015;van.rotation.z=reduce?0:Math.sin(k*5)*.004;
+ if(wide){cam.position.set(4+mx*2,2.6-my*.6,11);cam.lookAt(-1.9,1.1,0);}else{cam.position.set(3.4+mx*1.5,2.8-my*.5,14.5);cam.lookAt(.2,1,0);}
+ renderer.render(scene,cam);}
+let vis=true,on=false;
+function tick(t){if(!vis||reduce){on=false;return;}draw(t/1000);requestAnimationFrame(tick);}
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!reduce&&!on){on=true;requestAnimationFrame(tick);}}).observe(host);
+draw(0);document.getElementById('fb').remove();
+if(!reduce){on=true;requestAnimationFrame(tick);}
+}
+</script>
+</body>
+</html>

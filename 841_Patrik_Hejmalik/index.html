@@ -137,7 +137,7 @@ Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.j
 function start(THREE,RoomEnvironment,RBox){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   host.prepend(renderer.domElement);
@@ -152,7 +152,7 @@ function start(THREE,RoomEnvironment,RBox){
   // podlaha
   const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');const gd=cx.createRadialGradient(128,128,10,128,128,128);gd.addColorStop(0,'rgba(255,255,255,1)');gd.addColorStop(.6,'rgba(255,255,255,.7)');gd.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=gd;cx.fillRect(0,0,256,256);
   const gr=new THREE.Mesh(new THREE.CircleGeometry(18,64),new THREE.MeshStandardMaterial({color:0xf2f6fd,roughness:1,transparent:true,alphaMap:new THREE.CanvasTexture(cv)}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;root.add(gr);
-  const asphalt=new THREE.Mesh(new RBox(14,.1,3.6,4,.04),P(0x3a4358,{roughness:.9}));asphalt.position.set(0,.05,0);asphalt.receiveShadow=true;root.add(asphalt);
+  const asphalt=new THREE.Mesh(new THREE.CylinderGeometry(6.4,6.5,.1,96),P(0x4a5470,{roughness:.85}));asphalt.position.set(0,.05,0);asphalt.receiveShadow=true;root.add(asphalt);
   // podvozek a kabina
   const truck=new THREE.Group();root.add(truck);
   const chassis=new THREE.Mesh(new RBox(7.6,.5,1.9,4,.12),navy);chassis.position.set(0,.95,0);chassis.castShadow=true;truck.add(chassis);
@@ -210,8 +210,8 @@ function start(THREE,RoomEnvironment,RBox){
     const t=reduce?1.2:(now-t0)/1000;
     pose(t);
     root.rotation.y=-.25+ptr.x*.2;
-    const wide=innerWidth>900;const R=wide?33:31;
-    cam.position.set(0,7-ptr.y*1.2,R);cam.lookAt(wide?-2.6:-.3,4.4,0);
+    const wide=innerWidth>900;const R=wide?31:30;
+    cam.position.set(0,7-ptr.y*1.2,R);cam.lookAt(wide?-3.6:-.3,4.4,0);
     renderer.render(scene,cam);
     if(!reduce&&vis)raf=requestAnimationFrame(loop);
   }

@@ -234,7 +234,7 @@ if(renderer){
   function resize(){
     const w=hero.clientWidth,h=hero.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h;
     const a=w/h; cam.fov=a<0.9?52:a<1.4?40:32; cam.updateProjectionMatrix();
-    cam.userData.shift=a<0.9?0:-1.4;
+    cam.userData.mode=a<0.9?0:a<1.4?1:2;
   }
   new ResizeObserver(resize).observe(hero); resize();
 
@@ -248,9 +248,10 @@ if(renderer){
     const o=reduce?0.4:(Math.sin(t*0.4-1.0)+1)/2;               // 0 zavřená .. 1 otevřená
     gate.position.x=o*5.2;
     m.x+=(m.tx-m.x)*0.05; m.y+=(m.ty-m.y)*0.05;
-    const sh=cam.userData.shift||0;
-    cam.position.set(base.x+m.x*1.8,base.y-m.y*0.6,base.z);
-    cam.lookAt(0.6+sh*0.0+(sh? -0.6:0),1.1,0);
+    const md=cam.userData.mode||0;
+    const P=[[0,1.7,13.5,0,.3],[0,1.7,14,-.8,.6],[-1.0,1.7,13.5,-2.5,0.3]][md];
+    cam.position.set(P[0]+m.x*1.8,P[1]-m.y*0.6,P[2]);
+    cam.lookAt(P[3],P[4],0);
     fob.rotation.y=reduce?0.5:Math.sin(t*0.8)*0.5; fob.position.y=1.0+(reduce?0:Math.sin(t*1.1)*0.05);
     led.material.emissiveIntensity=reduce?1:0.4+0.8*(0.5+0.5*Math.sin(t*4));
     renderer.render(scene,cam);

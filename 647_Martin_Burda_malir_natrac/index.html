@@ -40,7 +40,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.08}
 .hero .stage{position:absolute;inset:0}
 .hero .tx{position:relative;z-index:3;padding:0 clamp(18px,5vw,64px) clamp(40px,8vh,90px);max-width:640px}
 .hero h1{font-size:clamp(44px,6.4vw,96px);letter-spacing:-.02em}
-.hero h1 i{color:#4f6b52}
+.hero h1 i{color:#4f6b52;padding-right:.1em}
 .hero p{margin:20px 0 28px;font-size:21px;max-width:440px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{background:var(--ink);color:#fff;border-radius:99px;font-size:18px}
@@ -76,9 +76,9 @@ footer{padding:24px clamp(18px,5vw,64px) 30px;font-size:15px;color:#5a6058;borde
 <div class="pal" aria-hidden="true"><i style="background:#9caf98"></i><i style="background:#d9bf98"></i><i style="background:#e7e1d3"></i><i style="background:#b9c7cf"></i><i style="background:#c9a88a"></i><i style="background:#27302a"></i></div>
 <main><section><div class="wrap"><h2>Čím se zabývám</h2><p class="hint">Posouvejte do strany →</p></div>
 <div class="h"><article><div><h3>Malířské práce</h3><p>Interiéry, které se hned líp obývají. Stěny a stropy v barvě, kterou si vyberete.</p></div><i class="sw" style="background:#9caf98"></i></article>
-<article><div><h3>Natěračské práce</h3><p>Nátěry, které chrání a vypadají dobře. Dřevo, kov i omítky.</p></div><i class="sw" style="background:#d9bf98"></i></article>
+<article><div><h3>Natěračské práce</h3><p>Nátěry, které chrání povrchy a dobře vypadají.</p></div><i class="sw" style="background:#d9bf98"></i></article>
 <article><div><h3>Z Valašského Meziříčí</h3><p>Sídlím na Luční ve Valašském Meziříčí. Stačí zavolat.</p></div><i class="sw" style="background:#b9c7cf"></i></article></div></section>
-<section class="contact" id="kontakt"><div class="wrap cg"><div><h2>Pojďme to probrat.</h2><a class="bigtel" href="tel:+420725280851">+420 725 280 851</a><ul class="facts"><li><b>Adresa</b>Luční 1153, 757 01 Valašské Meziříčí</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Lu%C4%8Dn%C3%AD%201153%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD">Otevřít na Mapy.cz</a></div><div class="form nomail"><h3>Zavolejte nám</h3><p>Nejrychlejší cesta je telefon.</p><a class="btn bigcall" href="tel:+420725280851">Zavolat +420 725 280 851</a></div></div></section></main>
+<section class="contact" id="kontakt"><div class="wrap cg"><div><h2>Pojďme to probrat.</h2><a class="bigtel" href="tel:+420725280851">+420 725 280 851</a><ul class="facts"><li><b>Adresa</b>Luční 1153, 757 01 Valašské Meziříčí</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Lu%C4%8Dn%C3%AD%201153%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD">Otevřít na Mapy.cz</a></div><div class="form nomail"><h3>Zavolejte mi</h3><p>Nejrychlejší cesta je telefon.</p><a class="btn bigcall" href="tel:+420725280851">Zavolat +420 725 280 851</a></div></div></section></main>
 <footer>Martin Burda · malíř, natěrač · Luční 1153, 757 01 Valašské Meziříčí</footer>
 <a class="fab" href="tel:+420725280851" aria-label="Zavolat">Zavolat</a>
 
@@ -89,7 +89,7 @@ const THREE=await import('three');
 const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 const scene=new THREE.Scene();
@@ -118,7 +118,7 @@ const pal=[0x9caf98,0xb7c4a8,0xd9bf98,0xe7e1d3,0xc9a88a,0xb9c7cf,0xa4b3bd,0x8e9e
 const fan=new THREE.Group();fan.position.set(0,.3,0);world.add(fan);
 const N=pal.length,cards=[];
 for(let i=0;i<N;i++){const g=new THREE.Group();const c=rbox(.95,4.2,.07,.12,M(pal[i],{roughness:.6,clearcoat:.2}),.025);c.position.y=2.0;
- const sw=rbox(.8,.9,.075,.06,M(pal[(i+5)%N],{roughness:.6,clearcoat:.2}),.02);sw.position.set(0,3.3,.012);g.add(c,sw);g.position.z=i*.012;fan.add(g);cards.push(g)}
+ const sw=rbox(.8,.9,.075,.06,M(pal[(i+5)%N],{roughness:.6,clearcoat:.2}),.02);sw.position.set(0,3.3,.012);g.add(c,sw);g.position.z=i*.075;fan.add(g);cards.push(g)}
 const rivet=cyl(.12,.12,.35,M(0xc9a85a,{metalness:1,roughness:.25}),24);rivet.rotation.x=Math.PI/2;rivet.position.set(0,.05,.1);fan.add(rivet);
 // brush
 const brush=new THREE.Group();world.add(brush);
@@ -126,7 +126,7 @@ const hm=lathe([[0,0],[.1,0],[.13,.3],[.13,1.6],[.09,2.4],[.07,2.9],[0,3]],M(0xd
 const fer=lathe([[.0,3],[.12,3],[.2,3.1],[.22,3.8],[.2,3.9],[0,3.9]],M(0xcfd3d6,{metalness:1,roughness:.3,clearcoat:0}),32);brush.add(fer);
 const br=lathe([[0,3.85],[.2,3.9],[.21,4.5],[.12,4.9],[0,5.0]],M(0xf0e6cf,{roughness:.9,clearcoat:0,sheen:1,sheenColor:new THREE.Color(0x9caf98)}),32);brush.add(br);
 const tip=lathe([[0,4.7],[.18,4.7],[.14,4.98],[0,5.05]],M(0x6f8a71,{roughness:.5}),32);brush.add(tip);
-brush.scale.setScalar(.72);brush.rotation.z=-1.3;brush.position.set(2.2,.35,3.4);brush.rotation.y=.35;
+brush.scale.setScalar(.72);brush.rotation.z=-1.3;brush.position.set(-.5,.35,4.4);brush.rotation.y=.35;
 // floor
 const fl=sh(new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.ShadowMaterial({opacity:.18})));fl.rotation.x=-Math.PI/2;world.add(fl);
 const orb=sh(new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.2,.08,96),M(0xe8dcc4,{roughness:.8,clearcoat:.1})));orb.position.y=-.06;world.add(orb);

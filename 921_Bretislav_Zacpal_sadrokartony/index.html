@@ -143,7 +143,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(renderer.domElement);
@@ -177,17 +177,21 @@ try{
   g.userData.x=-W/2+bw/2+i*bw+.0;g.position.set(g.userData.x+.15,bh/2+.05,3);root.add(g);boards.push(g);}
  // minerální dlaždice na strop (kazeta)
  const tiles=[];[[-.6,-.6],[.6,-.6],[-.6,.6],[.6,.6]].forEach(q=>{const tl=new THREE.Mesh(new RoundedBoxGeometry(1.1,.07,1.1,2,.02),new THREE.MeshStandardMaterial({color:0xf3f0e6,roughness:1}));tl.position.set(q[0]*1.0,4.6,q[1]);tl.castShadow=true;root.add(tl);tiles.push(tl);});
+ // závěsný rošt podhledu a závěsy
+ const gridM=new THREE.MeshPhysicalMaterial({color:0xf4f6f7,metalness:.6,roughness:.3});
+ [[0,0,.09,.06,2.5],[0,0,2.5,.06,.09],[-1.2,0,.06,.06,2.5],[1.2,0,.06,.06,2.5],[0,-1.2,2.5,.06,.06],[0,1.2,2.5,.06,.06]].forEach(g=>{const m=new THREE.Mesh(new THREE.BoxGeometry(g[2],g[3],g[4]),gridM);m.position.set(g[0],4.64,g[1]);m.castShadow=true;root.add(m);});
+ [[-1.2,0],[1.2,0],[0,-1.2],[0,1.2]].forEach(h=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.1,8),new THREE.MeshStandardMaterial({color:0x9aa3a6,metalness:1,roughness:.35}));w.position.set(h[0],5.2,h[1]);root.add(w);});
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=15*Math.max(1,.95/cam.aspect*.95);cam.position.set(0,3.2,cam.position.z);cam.lookAt(0,2.2,0);cam.updateProjectionMatrix();}
  size();addEventListener('resize',size);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  const k=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
  function frame(t){const s=t/1000;const u=(s%10)/10;
   boards.forEach((g,i)=>{const a0=.1+i*.2,a1=a0+.25;let p=k((u-a0)/(a1-a0));if(u>.82)p=1-k((u-.82)/.15);g.position.z=3*(1-p)+.2*p;g.position.y=bh/2+.05+Math.sin(p*Math.PI)*.0;g.rotation.y=(1-p)*.15*(i?-1:1);});
-  tiles.forEach((tl,i)=>{tl.position.y=4.6+Math.sin(s*.9+i)*.06});
+  tiles.forEach((tl,i)=>{let p=k((u-.35-i*.06)/.15);if(u>.82)p=1-k((u-.82)/.15);tl.position.y=4.6+(1-p)*1.1;});
   root.rotation.y=-.5+Math.sin(s*.3)*.1+mx*.4;
   root.rotation.x=my*.06;
   renderer.render(scene,cam);}
- if(reduce){frame(4500);}else renderer.setAnimationLoop(frame);
+ if(reduce){frame(7500);}else renderer.setAnimationLoop(frame);
  document.getElementById('fb').remove();
 }catch(err){host.classList.add('nogl')}
 </script>

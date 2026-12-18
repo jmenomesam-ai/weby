@@ -31,6 +31,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .top b{font-family:'Literata',serif;font-weight:600;font-size:18px}.top a{text-decoration:none;color:var(--acc);font-weight:700}
 .arch{position:relative;width:min(640px,calc(100% - 32px));aspect-ratio:4/4.6;margin:10px auto 0;border-radius:999px 999px 24px 24px;overflow:hidden;background:linear-gradient(#eef2ec,#f6efe2)}
 .arch .stage{position:absolute;inset:0}.arch .fb{position:absolute;inset:20% 12% 12%;width:76%;height:68%}
+@media(min-width:900px){.arch{aspect-ratio:4/3.1;width:600px}}
 .intro{text-align:center;max-width:640px;margin:0 auto;padding:44px 24px 20px}
 .intro small{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
 .intro h1{font-size:clamp(34px,5vw,58px);margin:14px 0 16px;font-weight:400}.intro h1 em{color:var(--acc)}
@@ -74,7 +75,7 @@ function boot(o){
   const cv=document.querySelector(o.canvas);let r;
   try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(!r.getContext())return}catch(e){return}
   document.documentElement.classList.add('gl');
-  r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  r.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
   r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
   r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure||1;r.outputColorSpace=THREE.SRGBColorSpace;
   const scene=new THREE.Scene();
@@ -98,7 +99,7 @@ function boot(o){
     (function loop(n){requestAnimationFrame(loop);if(vis)draw((n-t0)/1000)})(t0)}
 }
 
-boot({canvas:'#c',cam:[3.6,2.8,7.4],target:[0,.7,0],fov:32,key:1.8,hemi:.5,keyColor:0xfff4e2,narrow:.5,build(scene){
+boot({canvas:'#c',cam:[3.6,2.8,7.7],target:[0,.7,0],fov:32,key:1.8,hemi:.5,keyColor:0xfff4e2,narrow:.5,build(scene){
  const grp=new THREE.Group();scene.add(grp);
  const fab=std(0x93ad9b,{roughness:.95,sheen:1,sheenRoughness:.5,sheenColor:new THREE.Color(0xe6f1e9)}),fab2=std(0xe9c9a8,{roughness:.95,sheen:1,sheenRoughness:.5,sheenColor:new THREE.Color(0xffffff)}),wood=std(0xd9bb8c,{roughness:.55});
  const base=rbox(3.4,.55,1.4,.22,fab,6);base.position.y=.65;grp.add(base);

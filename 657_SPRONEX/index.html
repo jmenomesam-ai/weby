@@ -73,7 +73,7 @@ footer{padding:20px 0 30px;font-size:15px;color:#5d6a5f}
 <header class="hero" data-s="1"><h1>Stavíme. <em>Upravujeme.</em> Bouráme.</h1><p>Zajišťujeme provádění staveb, jejich změn a odstraňování.</p><div class="btns"><a class="btn" href="tel:+420571424241">Zavolat</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div></header>
 <main>
 <section class="ch" data-s="1"><b>01</b><h2>Provádění staveb</h2><p>Od základů po střechu. Stavba, na které záleží, začíná dobrým základem.</p></section>
-<section class="ch" data-s="2"><b>02</b><h2>Změny staveb</h2><p>Úpravy stávajících staveb, aby dům i firma vyhovovaly dalším letům.</p></section>
+<section class="ch" data-s="2"><b>02</b><h2>Změny staveb</h2><p>Úpravy stávajících staveb, aby budovy vyhovovaly dalšímu užívání.</p></section>
 <section class="ch" data-s="3"><b>03</b><h2>Odstraňování staveb</h2><p>Když budova dosloužila, odstraníme ji a uvolníme místo pro novou.</p></section>
 <section class="contact" id="kontakt" data-s="1"><h2>Napište nebo zavolejte.</h2><a class="bigtel" href="tel:+420571424241">+420 571 424 241</a><ul class="facts"><li><b>E-mail</b><a href="mailto:spronex@email.cz">spronex@email.cz</a></li><li><b>Adresa</b>Valašské Meziříčí, Poličná 61, 757 01</li></ul><p><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Poli%C4%8Dn%C3%A1%2061%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD">Otevřít na Mapy.cz</a></p><form class="form" id="f" novalidate><h3>Napište nám</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></section></main>
 <footer>SPRONEX, s.r.o. · Valašské Meziříčí, Poličná 61, 757 01</footer></div>
@@ -114,7 +114,7 @@ const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.
 let pose=function(t){};
 // ===SITE===
 
-CFG.cam=[5.2,3.6,10];CFG.camN=[5,3.6,11];CFG.look=[.6,1,0];CFG.fov=34;CFG.fovN=40;CFG.rot=-.15;CFG.sway=.3;CFG.nAsp=.9;CFG.tilt=.4;
+CFG.cam=[5.2,3.6,10];CFG.camN=[4.4,3.2,8.6];CFG.look=[.6,1,0];CFG.fov=34;CFG.fovN=36;CFG.rot=-.15;CFG.sway=.3;CFG.nAsp=.9;CFG.tilt=.4;
 renderer.toneMappingExposure=1;sun.position.set(-4,8,7);
 const wallM=M(0xf4f1ea,{roughness:.85,clearcoat:0}),roofM=M(0x5f6f63,{roughness:.6,clearcoat:.2}),concM=M(0xbdbdb5,{roughness:.95,clearcoat:0}),woodM=M(0xc89a64,{roughness:.55,clearcoat:.2}),glassM=M(0x7da2b5,{roughness:.08,clearcoat:1,metalness:.2});
 const gnd=sh(new THREE.Mesh(new THREE.CylinderGeometry(6.4,6.5,.3,72),M(0xa9c0a0,{roughness:1,clearcoat:0})));gnd.position.y=-.2;world.add(gnd);
@@ -139,7 +139,7 @@ const aw=rbox(.6,.6,.1,.03,glassM,.015);aw.position.set(0,.65,.83);ax.add(aw);
 const rub=new THREE.Group();world.add(rub);
 for(let i=0;i<16;i++){const r=rbox(.3+((i*7)%5)*.1,.2+((i*3)%4)*.08,.3+((i*5)%4)*.1,.03,i%3?concM:wallM,.015);r.position.set(-1.8+((i*37)%19)/19*4.2,.12+((i*11)%3)*.12,-.8+((i*13)%11)/11*2.2);r.rotation.set(.3*i%1,i,.2);rub.add(r)}
 const E=x=>x*x*(3-2*x),cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-let cur=0,tgt=1;
+let cur=1,tgt=1;
 const desk=matchMedia('(min-width:861px)');
 const els=document.querySelectorAll('[data-s]');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tgt=+e.target.dataset.s}),{rootMargin:'-45% 0px -45% 0px'});els.forEach(e=>io.observe(e));
@@ -154,13 +154,13 @@ function apply(u){
 pose=function(t){
  if(reduce){cur=1}
  else if(desk.matches){const dd=tgt-cur;cur+=Math.sign(dd)*Math.min(Math.abs(dd),Math.max(.004,Math.abs(dd)*.03))}
- else{const T=t%14;cur=T<3?T/3:T<5?1:T<7?1+(T-5)/2:T<9?2:T<11?2+(T-9)/2:T<12?3:T<13?3-(T-12)*2:T-13<1?0:0}
+ else{const T=(t+1.6)%14;cur=T<3?T/3:T<5?1:T<7?1+(T-5)/2:T<9?2:T<11?2+(T-9)/2:T<12?3:T<13?3-(T-12)*2:T-13<1?0:0}
  apply(cur);rig.rotation.y=-.15;world.position.y=0}
-cur=0;
+cur=1;
 
 // ===END===
 function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
- camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:(innerWidth<860?23:CFG.fov);camera.updateProjectionMatrix()}
 function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
 layout();addEventListener('resize',layout);
 let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});

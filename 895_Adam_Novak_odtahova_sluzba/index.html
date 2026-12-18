@@ -63,7 +63,7 @@ nav{position:relative;order:0}.call{display:none}
 <nav><a class="brand" href="#top">Adam Novák <span>· odtah</span></a><a class="call" href="tel:+420602722829">602 722 829</a></nav>
 <div id="scene" aria-label="Trojrozměrná ukázka odtahového vozu s majákem"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Odtahový vůz"><rect width="800" height="500" fill="#14123a"/><rect x="0" y="380" width="800" height="120" fill="#0b0a1d"/><rect x="330" y="270" width="190" height="90" rx="14" fill="#e8e6f7"/><rect x="480" y="240" width="90" height="80" rx="12" fill="#e8e6f7"/><circle cx="410" cy="370" r="32" fill="#222"/><circle cx="520" cy="370" r="32" fill="#222"/><circle cx="470" cy="228" r="12" fill="#ffb53d"/></svg></div>
 <div class="panel" id="top">
-<em>Tupesy a okolí</em>
+<em>Tupesy</em>
 <h1>Když auto nejede dál, stačí zavolat.</h1>
 <p>Provozuji odtahovou službu. Zavolejte a domluvíme, co dál.</p>
 <a class="btn" href="tel:+420602722829">Zavolat 602 722 829</a>
@@ -90,7 +90,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 host.appendChild(renderer.domElement);
@@ -121,7 +121,7 @@ rb(.18,.4,1.4,chrome,2.62,.85,0,.07,truck);
 rb(3.2,.16,1.55,white,-1.0,1.05,0,.06,truck);          // plošina
 rb(3.2,.06,1.58,amberM,-1.0,.96,0,.02,truck);
 rb(.2,.7,1.5,white,.6,1.4,0,.06,truck);
-wheel(truck,1.9,.45,.82,1.15);wheel(truck,1.9,.45,-.82,1.15);wheel(truck,-1.4,.45,.82,1.15);wheel(truck,-1.4,.45,-.82,1.15);wheel(truck,-2.2,.45,.82,1.15);wheel(truck,-2.2,.45,-.82,1.15);
+wheel(truck,1.9,.45,.82,1.15);wheel(truck,1.9,.45,-.82,1.15);wheel(truck,-1.4,.45,.82,1.15);wheel(truck,-1.4,.45,-.82,1.15);
 // maják
 const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.18,24),new THREE.MeshStandardMaterial({color:'#ffb53d',emissive:'#ff9a1f',emissiveIntensity:2}));beacon.position.set(1.8,2.42,0);truck.add(beacon);
 const glow=new THREE.Mesh(new THREE.SphereGeometry(.62,24,16),new THREE.MeshBasicMaterial({color:'#ffb53d',transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.copy(beacon.position);truck.add(glow);
@@ -133,8 +133,8 @@ rb(.5,.5,.9,navy,-2.05,1.3,0,.1,truck);
 // osobní auto za vozem
 const car=new THREE.Group();car.position.set(-7.0,.1,0);car.rotation.z=.3;root.add(car);
 const paint=new THREE.MeshPhysicalMaterial({color:'#8c7bff',roughness:.25,metalness:.55,clearcoat:1,clearcoatRoughness:.1,envMapIntensity:.7});
-rb(3.5,.62,1.6,paint,1.4,.62,0,.22,car);rb(1.9,.52,1.4,paint,1.2,1.12,0,.22,car);
-rb(1.5,.4,1.44,glass,1.2,1.15,0,.17,car);
+rb(3.5,.7,1.6,paint,1.4,.66,0,.24,car);
+rb(1.5,.4,1.42,glass,1.0,1.22,0,.08,car);rb(1.8,.1,1.4,paint,1.0,1.48,0,.05,car);rb(.14,.42,1.4,paint,.22,1.22,0,.05,car);rb(.14,.42,1.4,paint,1.78,1.22,0,.05,car);
 [[2.9,.3],[2.9,-.3]].forEach(p=>rb(.08,.16,.32,amberM,3.1,.78,p[1],.05,car));
 wheel(car,2.5,.34,.78,.95);wheel(car,2.5,.34,-.78,.95);wheel(car,0,.34,.78,.95);wheel(car,0,.34,-.78,.95);
 car.updateMatrixWorld(true);
@@ -148,11 +148,11 @@ scene.add(new THREE.HemisphereLight('#7468e0','#0b0a1d',.7));
 const rim=new THREE.DirectionalLight('#ff9d4d',1.2);rim.position.set(8,3,-6);scene.add(rim);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.setViewOffset(w,h,w>860?w*.2:0,0,w,h)}
-new ResizeObserver(size).observe(host);size();
+new ResizeObserver(()=>{size();if(reduce)renderer.render(scene,cam)}).observe(host);size();
 const t0=performance.now();
 function frame(now){const t=reduce?0:(now-t0)/1000;
 const pulse=reduce?1:(Math.sin(t*5)>0?1:.25);beacon.material.emissiveIntensity=2*pulse;glow.material.opacity=.18*pulse;bl.intensity=12*pulse;
-const a=.5+Math.sin(t*.2)*.4+mx*.3;const R=(innerWidth>860?22:17.5)*Math.max(1,1.3/cam.aspect);cam.position.set(Math.sin(a)*R*.5-2,5.2-my*1.4,Math.cos(a)*R);cam.lookAt(-2.4,1.2,0);
+const a=.5+Math.sin(t*.2)*.4+mx*.3;const R=(innerWidth>860?28:17.5)*Math.max(1,1.3/cam.aspect);cam.position.set(Math.sin(a)*R*.5-2,5.2-my*1.4,Math.cos(a)*R);cam.lookAt(-2.4,.2,0);
 renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
 frame(t0);host.classList.add('ready');
 }catch(err){console.warn('WebGL nedostupné',err)}

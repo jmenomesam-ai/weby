@@ -137,6 +137,7 @@ footer{background:var(--forest);color:#a9c58a;text-align:center;font-size:14px;p
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
 location.href='mailto:tesarstvirh@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+f.jmeno.value+'\nTelefon: '+f.tel.value+'\n\n'+f.zprava.value)});
 </script>
+<script>/*fab-io*/if('IntersectionObserver' in window){var fb=document.querySelector('.fab'),ct=document.querySelector('.btns');if(fb&&ct)new IntersectionObserver(function(en){fb.style.visibility=en[0].isIntersecting?'hidden':''},{threshold:.6}).observe(ct)}</script>
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -146,7 +147,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer=null;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.78;
  host.insertBefore(renderer.domElement,host.firstChild);host.classList.add('gl-ok');
@@ -200,7 +201,7 @@ if(renderer){
  for(const [x,z,s] of [[-4,2.6,.9],[2.6,3.6,.7],[-7.5,2.2,.8],[7.8,-1.5,1],[1.4,-3.6,.85],[-3.5,-3.8,.7],[9.3,2.5,.8]]){const b=new THREE.Group();b.position.set(x,0,z);
   for(let i=0;i<5;i++){const m=sh(new THREE.Mesh(new THREE.SphereGeometry(.5*s,16,12),new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.27+Math.random()*.03,.45,.28+Math.random()*.1),roughness:.9})));m.position.set((Math.random()-.5)*.8*s,.4*s+Math.random()*.3*s,(Math.random()-.5)*.8*s);b.add(m)}
   world.add(b);bushes.push(b)}
- function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;if(w/h<.8)cam.setViewOffset(w,h,0,h*.2,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();cam.userData.z=w/h<1?28:w/h<1.6?21:17.5;}
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;if(w/h<.8)cam.setViewOffset(w,h,0,h*.2,w,h);else if(w>900)cam.setViewOffset(w,h,-w*.16,0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();cam.userData.z=w/h<1?28:w/h<1.6?21:22;}
  size();addEventListener('resize',size);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  const t0=performance.now();

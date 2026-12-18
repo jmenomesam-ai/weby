@@ -50,6 +50,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:0 0 8px}
 .machines .kick{color:#f0a070}
 .mgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
 .mgrid figure{margin:0;position:relative}
+.mgrid .draw svg{width:100%;height:auto;display:block;border-radius:6px 40px 6px 40px;border:4px solid var(--paper);box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(1.2deg)}
 .mgrid img{width:100%;height:auto;display:block;border-radius:6px 40px 6px 40px;border:4px solid var(--paper);box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(1.2deg)}
 .mgrid figcaption{font-family:Caveat;font-size:26px;margin-top:12px}
 .spec{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
@@ -120,15 +121,28 @@ footer{padding:26px 16px 90px;text-align:center;font-size:15px;background:var(--
 
 <section class="machines" id="stroje">
  <div class="wrap mgrid">
-  <figure>
-   <img src="https://d48-a.sdn.cz/d_48/c_img_gW_e/zeXED.jpeg?fl=res,1200,,3" alt="Pásový bagr na stavbě rodinného domu" loading="lazy" width="1200" height="801">
-   <figcaption>Pásový bagr přímo na stavbě</figcaption>
+  <figure class="draw" role="img" aria-label="Ilustrace pásového bagru">
+   <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="520" height="340" rx="30" fill="#5c3b28"/>
+    <path d="M0 270 Q130 250 260 268 T520 262 V340 H0Z" fill="#7a4f33"/>
+    <path d="M0 300 Q140 284 270 298 T520 292 V340 H0Z" fill="#a8643a"/>
+    <rect x="90" y="214" width="190" height="46" rx="23" fill="#26221f"/>
+    <circle cx="115" cy="237" r="14" fill="#57534d"/><circle cx="255" cy="237" r="14" fill="#57534d"/>
+    <rect x="110" y="168" width="150" height="50" rx="14" fill="#d24a1e"/>
+    <rect x="96" y="176" width="40" height="40" rx="10" fill="#3a3632"/>
+    <rect x="158" y="108" width="78" height="66" rx="12" fill="#d24a1e"/>
+    <rect x="168" y="118" width="54" height="40" rx="8" fill="#a9cfdc" opacity=".75"/>
+    <path d="M250 176 L338 110 L410 190" fill="none" stroke="#d24a1e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M396 186 Q404 236 448 232 L452 214 Q424 206 424 178Z" fill="#9a9a98"/>
+    <ellipse cx="410" cy="268" rx="46" ry="9" fill="#3b2416"/>
+   </svg>
+   <figcaption>Pásový bagr a buldozer na zakázku</figcaption>
   </figure>
   <div>
    <p class="kick">naše stroje</p>
-   <h2>Správný stroj do každé zahrady</h2>
+   <h2>Dva stroje na vaši zakázku</h2>
    <ul class="spec">
-    <li><b>Pásový bagr Yanmar VIO 30</b>hmotnost 3,5 t, projede tam, kam velký stroj nedojede</li>
+    <li><b>Pásový bagr Yanmar VIO 30</b>kompaktní stroj o hmotnosti 3,5 t</li>
     <li><b>Buldozer DT 75</b>na terénní úpravy, lesní a příjezdové cesty</li>
    </ul>
    <div class="rate"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>100 % spokojenosti · 2 hodnocení na Firmy.cz</div>
@@ -171,7 +185,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -240,9 +254,9 @@ function frame(t){
  bucket.rotation.z=-.5+.7*Math.sin(c+2.2);
  clods.forEach(k=>{const p=((T*.5+k.o)%3)/3;bucket.getWorldPosition(v);
   k.m.position.set(v.x+Math.sin(k.o*9)*.25,v.y-p*p*3.2,v.z+Math.cos(k.o*7)*.2);k.m.visible=p>.05&&v.y-p*p*3.2>.15});
- const ang=.5+(reduce?0:Math.sin(t*.12)*.25)+mx*.4;const R=16.5;
+ const ang=.5+(reduce?0:Math.sin(t*.12)*.25)+mx*.4;const R=innerWidth<820?16.5:19.5;
  const hscale=innerWidth<820?.85:1;
- cam.position.set(Math.sin(ang)*R*hscale,7.4-my*1.2,Math.cos(ang)*R*hscale);cam.lookAt(innerWidth<820?0:-1.5,.4,0);
+ cam.position.set(Math.sin(ang)*R*hscale,7.4-my*1.2,Math.cos(ang)*R*hscale);cam.lookAt(innerWidth<820?0:-2.6,innerWidth<820?.4:-.6,0);
  diorama.rotation.y=0;
  renderer.render(scene,cam);
  if(!reduce)requestAnimationFrame(frame);

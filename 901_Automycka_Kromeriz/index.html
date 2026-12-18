@@ -28,7 +28,7 @@ header.top{position:absolute;z-index:5;left:0;right:0;top:34px;display:flex;just
 .fallback{position:absolute;inset:0;display:none;place-items:center;opacity:.9}
 .nogl .fallback{display:grid}.nogl #scene{display:none}
 .hero .ruler{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/80px 100%;mask-image:linear-gradient(180deg,transparent,#000 40%,transparent)}
-.hero .copy{position:relative;z-index:2;padding:7rem clamp(1rem,4vw,3.5rem) 3.2rem;max-width:760px;pointer-events:none}
+.hero .copy{position:relative;z-index:2;padding:7rem clamp(1rem,4vw,3.5rem) 3.2rem;max-width:640px;pointer-events:none}
 .hero .copy>*{pointer-events:auto}
 .kicker{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);font-weight:600;margin-bottom:1rem}
 .hero h1{font-size:clamp(2.2rem,5.4vw,4.3rem);font-weight:700;margin-bottom:1.1rem}
@@ -134,7 +134,7 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){document.body.classList.add('nogl');}
 if(renderer){
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
@@ -195,7 +195,7 @@ function updFoam(t){for(let i=0;i<220;i++){const f=fm[i];const x=f.x;const roofY
  dm.position.set(x,roofY+Math.sin(t*.6+f.p)*.03,f.z*.55);const s=f.s*(0.7+.3*Math.sin(t*.8+f.p));dm.scale.setScalar(s);dm.updateMatrix();foam.setMatrixAt(i,dm.matrix);}foam.instanceMatrix.needsUpdate=true;}
 foam.visible=false;
 function layout(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
- if(w<760){cam.position.set(0,3.4,13.5);cam.fov=46;stage.position.set(0,2.5,0);stage.scale.setScalar(.8);}else{cam.position.set(1.5,4.2,10.6);cam.fov=34;stage.position.set(3.1,0,0);stage.scale.setScalar(.92);}
+ if(w<760){cam.position.set(0,3.4,13.5);cam.fov=46;stage.position.set(0,2.5,0);stage.scale.setScalar(.8);}else{cam.position.set(1.5,4.4,13.2);cam.fov=34;stage.position.set(3.9,.2,0);stage.scale.setScalar(.78);}
  cam.updateProjectionMatrix();}
 new ResizeObserver(layout).observe(cv);layout();
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});

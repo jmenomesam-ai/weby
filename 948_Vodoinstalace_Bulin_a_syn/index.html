@@ -109,7 +109,7 @@ footer{background:#061737;color:#8fb2ea;font-family:var(--h);font-size:13px;text
   <div class="pan"><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M38 8s16 18 16 32a16 16 0 0 1-32 0C22 26 38 8 38 8z"/><path class="a" d="M28 42a10 10 0 0 0 10 10"/></svg><h3>Rozvody vody a topení</h3><p>Montáže vody a topení v plastu, železe a mědi.</p></div>
   <div class="pan"><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M10 52c14 0 14-12 28-12s14 12 28 12M10 36c14 0 14-12 28-12s14 12 28 12"/><path class="a" d="M10 20c14 0 14-12 28-12s14 12 28 12"/></svg><h3>Podlahové topení</h3><p>Provádíme montáž podlahového topení.</p></div>
   <div class="pan"><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M10 20h26v16h30M36 36v22h20"/><path class="a" d="M60 28l6 8-6 8M50 52l6 6-6 6"/></svg><h3>Kanalizace</h3><p>Montáž kanalizace.</p></div>
-  <div class="pan"><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M8 40h60v8a14 14 0 0 1-14 14H22A14 14 0 0 1 8 48zM14 40V20a6 6 0 0 1 12 0"/><path class="a" d="M26 20h6M24 14l4 4"/></svg><h3>Koupelny</h3><p>Kompletace koupelen včetně rekonstrukce.</p></div>
+  <div class="pan"><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M8 40h60v8a14 14 0 0 1-14 14H22A14 14 0 0 1 8 48zM14 40V20a6 6 0 0 1 12 0"/><path class="a" d="M26 20h6M24 14l4 4"/></svg><h3>Koupelny</h3><p>Kompletace koupelen.</p></div>
   <div class="pan"><svg viewBox="0 0 76 76" aria-hidden="true"><rect x="14" y="8" width="48" height="60" rx="3"/><path d="M14 26h48M14 44h48"/><path class="a" d="M26 34h8M42 34h8M26 54h8M42 54h8"/></svg><h3>Bytová jádra v panelácích</h3><p>Rekonstrukce vodoinstalací bytových jader v panelových bytech.</p></div>
  </div>
  <div class="pad"><div class="ob mat rev"><span>plast</span><span>železo</span><span>měď</span></div></div>
@@ -151,7 +151,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
  host.appendChild(renderer.domElement);
@@ -163,7 +163,6 @@ if(renderer){
  function rbox(w,h,d,r,b,mat){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);
   const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
  // deska
- const slab=rbox(6.6,.3,3.8,.08,.05,M(0xdfe9f7,0,.85,.6));slab.rotation.x=Math.PI/2;slab.position.y=-.15;
  const slab2=new THREE.Mesh(new THREE.BoxGeometry(6.6,.3,3.8),M(0xdfe9f7,0,.85,.6));slab2.position.y=-.15;slab2.castShadow=slab2.receiveShadow=true;G.add(slab2);
  // izolace s vyvýšeninami
  const iso=new THREE.Mesh(new THREE.BoxGeometry(6.4,.04,3.6),M(0x7fa6d8,0,.9,.4));iso.position.y=.02;iso.receiveShadow=true;G.add(iso);
@@ -208,7 +207,7 @@ if(renderer){
   for(let i=0;i<NP;i++){const u=((i/NP)+t*.04)%1;const p=curve.getPointAt(u);o.position.set(p.x,p.y+.06,p.z);o.scale.setScalar(1);o.updateMatrix();fl.setMatrixAt(i,o.matrix);col.setHSL(.02+(1-u)*0.0,1,.7);col.lerpColors(new THREE.Color(0xffb0a6),new THREE.Color(0xfff2ef),.5+.5*Math.sin(u*40));fl.setColorAt(i,col)}
   fl.instanceMatrix.needsUpdate=true;if(fl.instanceColor)fl.instanceColor.needsUpdate=true;
   G.rotation.y=-.55+Math.sin(t*.25)*.2+mx*.4;
-  const d=wide?15.5:Math.max(11.5,10/cam.aspect+3.5);
+  const d=wide?15.4:Math.max(11.5,10/cam.aspect+3.5);
   G.position.x=wide?4.2:.3;
   cam.position.set(0,d*.55,d);cam.lookAt(wide?1.5:0,.3,0);
   renderer.render(scene,cam);

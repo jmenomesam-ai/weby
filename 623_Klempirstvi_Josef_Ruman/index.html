@@ -179,6 +179,19 @@ try{
  const gable=new THREE.Shape();gable.moveTo(-3.1,0);gable.lineTo(3.1,0);gable.lineTo(0,1.65);gable.closePath();
  const gm=new THREE.Mesh(new THREE.ExtrudeGeometry(gable,{depth:D-.4,bevelEnabled:false}),wall);gm.position.z=-(D-.4)/2;gm.castShadow=gm.receiveShadow=true;house.add(gm);
 
+ // okna a dveře na čelní stěně
+ const zf=(D-.4)/2+.04;
+ const frameM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});
+ const glassM=new THREE.MeshPhysicalMaterial({color:0x8fb0cc,roughness:.08,metalness:.2,clearcoat:1});
+ const addWin=(x,y,ww,hh)=>{const f=new THREE.Mesh(new RoundedBoxGeometry(ww,hh,.1,3,.03),frameM);f.position.set(x,y,zf);f.castShadow=true;house.add(f);
+  const g=new THREE.Mesh(new RoundedBoxGeometry(ww-.2,hh-.2,.12,3,.02),glassM);g.position.set(x,y,zf+.01);house.add(g);
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(.05,hh-.2,.14),frameM);bar.position.set(x,y,zf+.02);house.add(bar)};
+ addWin(-1.9,-1.2,1.1,1.25);addWin(1.9,-1.2,1.1,1.25);
+ const door=new THREE.Mesh(new RoundedBoxGeometry(.95,1.9,.12,3,.03),wood);door.position.set(0,-2.05,zf);door.castShadow=true;house.add(door);
+ const knob=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),zinc);knob.position.set(.3,-2.05,zf+.09);house.add(knob);
+ const att=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.1,32),frameM);att.rotation.x=Math.PI/2;att.position.set(0,.55,zf-.02);house.add(att);
+ const attg=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.12,32),glassM);attg.rotation.x=Math.PI/2;attg.position.set(0,.55,zf);house.add(attg);
+
  // profil falcované plechové krytiny
  const w=.5;
  const prof=new THREE.Shape();
@@ -219,7 +232,7 @@ try{
  const flash=new THREE.Mesh(new RoundedBoxGeometry(.9,.05,.9,3,.02),zinc);flash.position.set(1.5,1.27,-1.1);house.add(flash);
 
  // země
- const ground=new THREE.Mesh(new THREE.CylinderGeometry(6.2,6.4,.3,96),new THREE.MeshStandardMaterial({color:0xe9f1fb,roughness:.95}));ground.position.y=-3.15;ground.receiveShadow=true;house.add(ground);
+ const ground=new THREE.Mesh(new THREE.CylinderGeometry(6.2,6.4,.3,96),new THREE.MeshStandardMaterial({color:0xd3e0f0,roughness:.95}));ground.position.y=-3.15;ground.receiveShadow=true;house.add(ground);
 
  const sun=new THREE.DirectionalLight(0xfff4e5,2.6);sun.position.set(-5,9,6);sun.castShadow=true;
  sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0004;

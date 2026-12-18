@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tomáš Skácel – Suché stavebnictví, Brno</title>
+<meta name="description" content="Tomáš Skácel – Suché stavebnictví, Brno-Židenice. Montáže suchých staveb, sádrokartonové příčky, podhledy, izolace, bytová jádra, půdní vestavby a zateplování.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#10285e;--blue:#1f4fd8;--sky:#dbe8fb;--sky2:#eef4fd;--line:#9db6e6;--tx:#14213d;--mut:#51628a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.7 'Red Hat Text',sans-serif;color:var(--tx);background:var(--sky2);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.strip{background:var(--ink);color:#dbe8fb;text-align:center;font-size:13px;padding:8px 14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sticky{position:sticky;top:0;height:100svh;background:radial-gradient(circle at 30% 30%,#e8f0fd,#c4d7f6);border-right:1px solid var(--line);background-image:linear-gradient(rgba(31,79,216,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(31,79,216,.08) 1px,transparent 1px),radial-gradient(circle at 30% 30%,#e8f0fd,#c4d7f6);background-size:40px 40px,40px 40px,auto}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fb[hidden]{display:none}
+#fb{position:absolute;left:10%;top:25%;width:80%}
+.cap{position:absolute;left:20px;bottom:20px;font-size:13px;color:var(--mut);background:rgba(255,255,255,.7);padding:6px 12px;border-radius:30px}
+.col{padding:0 clamp(20px,4vw,70px)}
+.blk{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:70px 0}
+nav{position:absolute;display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+.brand{font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:18px;text-decoration:none;color:var(--ink);line-height:1.1}
+.ntel{font-weight:700;text-decoration:none;color:var(--blue);min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;border:2px solid var(--blue);border-radius:30px;padding:0 18px}
+.eb{font-family:'Red Hat Display',sans-serif;font-weight:700;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;font-size:12px;display:block;margin-bottom:14px}
+h1,h2{font-family:'Red Hat Display',sans-serif;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+h1{font-size:clamp(40px,5.2vw,78px);line-height:1}
+h1 span{color:var(--blue)}
+h2{font-size:clamp(30px,3.6vw,50px);line-height:1.05;margin-bottom:26px}
+.lead{margin:20px 0 28px;font-size:19px;color:var(--mut);max-width:480px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font:700 17px 'Red Hat Display',sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:30px;cursor:pointer;background:transparent;color:var(--ink);transition:.2s}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.sv{list-style:none;counter-reset:s}
+.sv li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line);font-size:18px;font-weight:500}
+.sv li::before{content:counter(s,decimal-leading-zero);font-family:'Red Hat Display',sans-serif;font-weight:700;color:var(--blue)}
+.sv li:last-child{border-bottom:1px solid var(--line)}
+.tel{display:block;font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.03em;line-height:1.1;text-decoration:none;color:var(--blue);margin:8px 0 18px;white-space:nowrap}
+.info p{margin-bottom:6px}
+.info a.l{font-weight:700;color:var(--ink);border-bottom:2px solid var(--blue);text-decoration:none}
+form{display:grid;gap:10px;margin-top:26px;background:#fff;padding:clamp(20px,2.4vw,30px);border-radius:18px;box-shadow:0 14px 40px rgba(16,40,94,.1)}
+label{font-weight:700;font-size:14px;color:var(--ink)}
+input,textarea{width:100%;border:2px solid var(--sky);background:var(--sky2);border-radius:12px;padding:11px 14px;font:inherit;min-height:48px;margin-top:4px;color:var(--tx)}
+textarea{min-height:100px;resize:vertical}
+footer{background:var(--ink);color:#aebfe6;text-align:center;font-size:14px;padding:26px 18px 100px}
+.call{display:none}
+@media(max-width:900px){
+ .stage{grid-template-columns:1fr}
+ .sticky{position:relative;height:62vw;min-height:290px;max-height:440px;border-right:0;border-bottom:1px solid var(--line)}
+ .blk{min-height:0;padding:44px 0}
+ .blk.first{padding-top:6px}
+ .call{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 26px;border-radius:30px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 8px 22px rgba(16,40,94,.4)}
+}
+@media(max-width:420px){.tel{font-size:clamp(25px,8.6vw,34px)}h1{font-size:clamp(36px,11vw,50px)}.brand{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Tomáš Skácel – Suché stavebnictví – návrh k nezávaznému posouzení</div>
+<div class="stage" id="top">
+ <div class="sticky">
+  <div id="scene" aria-hidden="true"></div>
+  <svg id="fb" hidden viewBox="0 0 200 140" aria-hidden="true"><rect x="10" y="10" width="180" height="120" fill="none" stroke="#1f4fd8" stroke-width="3"/><path d="M40 10v120M80 10v120M120 10v120M160 10v120" stroke="#1f4fd8" stroke-width="3"/><rect x="10" y="10" width="86" height="120" fill="#fff" opacity=".85"/></svg>
+  <span class="cap">Příčka krok za krokem</span>
+ </div>
+ <div class="col">
+  <div class="top"><a class="brand" href="#top">Tomáš Skácel<br>Suché stavebnictví</a><a class="ntel" href="tel:+420736605765">736 605 765</a></div>
+  <div class="blk first">
+   <span class="eb">Brno, Židenice</span>
+   <h1>Suché stavby, které <span>drží tvar</span></h1>
+   <p class="lead">Montáže suchých staveb a sádrokartonových příček, podhledy, izolace i půdní vestavby.</p>
+   <div class="btns"><a class="btn pri" href="tel:+420736605765">Zavolat 736 605 765</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="blk" style="min-height:0">
+   <h2>Na co se zaměřujeme</h2>
+   <ul class="sv">
+    <li>Montáže suchých staveb</li>
+    <li>Sádrokartonové příčky</li>
+    <li>Minerální podhledy</li>
+    <li>Tepelné a hlukové izolace</li>
+    <li>Rekonstrukce bytových jader</li>
+    <li>Půdní vestavby</li>
+    <li>Zateplování budov</li>
+    <li>Sádrokartony atypických tvarů a světelné rampy</li>
+   </ul>
+  </div>
+  <div class="blk info" id="kontakt" style="min-height:0">
+   <h2>Kontakt</h2>
+   <a class="tel" href="tel:+420736605765">+420 736 605 765</a>
+   <p>E-mail: <a class="l" href="mailto:skacelmont@gmail.com">skacelmont@gmail.com</a></p>
+   <p>Svatoplukova 1313/86, 615 00 Brno, Židenice</p>
+   <p><a class="l" href="https://mapy.cz/zakladni?q=Svatoplukova%201313%2F86%2C%20615%2000%20Brno%2C%20%C5%BDidenice" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+   <form id="f">
+    <div><label for="n">Jméno</label><input id="n" required autocomplete="name"></div>
+    <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+    <div><label for="m">Co plánujete postavit nebo opravit?</label><textarea id="m" required></textarea></div>
+    <button class="btn pri" type="submit">Odeslat e-mailem</button>
+   </form>
+  </div>
+ </div>
+</div>
+<footer>© Tomáš Skácel – Suché stavebnictví · Brno · Ukázkový návrh webu</footer>
+<a class="call" href="tel:+420736605765">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const body='Dobrý den,\n\n'+v('m')+'\n\nJméno: '+v('n')+'\nTelefon: '+v('t');
+ location.href='mailto:skacelmont@gmail.com?subject='+encodeURIComponent('Poptávka z webu – suché stavby')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { start(); } catch (err) { document.getElementById('fb').hidden = false; }
+
+function cProfile(h, w, d, t) {
+  // průřez C-profilu (osa y nahoru)
+  const s = new THREE.Shape();
+  s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, d); s.lineTo(w / 2 - 0.012, d); s.lineTo(w / 2 - 0.012, t);
+  s.lineTo(-w / 2 + 0.012, t); s.lineTo(-w / 2 + 0.012, d); s.lineTo(-w / 2, d); s.lineTo(-w / 2, 0);
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2); g.translate(0, 0, d / 2);
+  return g;
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+
+  const zinc = new THREE.MeshPhysicalMaterial({ color: 0xcfd5de, metalness: 0.95, roughness: 0.32, envMapIntensity: 1.2 });
+  const wool = new THREE.MeshStandardMaterial({ color: 0xdde5ea, roughness: 1 });
+  const boardMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 0.9 });
+  const edgeMat = new THREE.MeshStandardMaterial({ color: 0xb8c2d6, roughness: 0.9 });
+  const screwMat = new THREE.MeshStandardMaterial({ color: 0x3a4660, metalness: 0.8, roughness: 0.4 });
+
+  const W = 5, H = 3.2, S = 0.625, nStud = 9;
+  const rig = new THREE.Group(); scene.add(rig);
+  const wall = new THREE.Group(); rig.add(wall);
+  wall.position.set(-W / 2, 0, 0);
+  const mesh = (g, m, x, y, z, cast = true) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; wall.add(o); return o; };
+  // U-profily
+  mesh(new THREE.BoxGeometry(W, 0.03, 0.08), zinc, W / 2, 0.015, 0);
+  mesh(new THREE.BoxGeometry(W, 0.03, 0.08), zinc, W / 2, H - 0.015, 0);
+  [0.04, -0.04].forEach(z => { mesh(new THREE.BoxGeometry(W, 0.05, 0.012), zinc, W / 2, 0.055, z); mesh(new THREE.BoxGeometry(W, 0.05, 0.012), zinc, W / 2, H - 0.055, z); });
+  // C-profily
+  const cg = cProfile(H - 0.1, 0.06, 0.07, 0.012);
+  for (let i = 0; i <= 8; i++) { const o = mesh(cg, zinc, i * S, 0.05, 0); }
+  // izolace
+  for (let i = 0; i < 8; i++) mesh(new RoundedBoxGeometry(S - 0.07, H - 0.2, 0.06, 3, 0.02), wool, i * S + S / 2, H / 2, 0, false);
+  // desky
+  const boards = [], screws = [];
+  const BW = 1.25, nB = 4;
+  for (let b = 0; b < nB; b++) {
+    const g = new THREE.Group();
+    const m = new THREE.Mesh(new RoundedBoxGeometry(BW - 0.01, H - 0.12, 0.0125 * 2, 2, 0.005), boardMat); m.castShadow = m.receiveShadow = true;
+    const e1 = new THREE.Mesh(new THREE.BoxGeometry(0.004, H - 0.12, 0.0126 * 2), edgeMat);
+    g.add(m);
+    g.userData.x = b * BW + BW / 2;
+    g.position.set(g.userData.x, H / 2, 0.06);
+    // šrouby
+    const sg = new THREE.Group();
+    for (let k = 0; k < 4; k++) for (let r = 0; r < 9; r++) {
+      const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.01, 10), screwMat);
+      sc.rotation.x = Math.PI / 2; sc.position.set(-BW / 2 + 0.1 + k * (BW - 0.2) / 3, -H / 2 + 0.25 + r * 0.33, 0.026); sg.add(sc);
+    }
+    g.add(sg); g.userData.screws = sg;
+    wall.add(g); boards.push(g);
+  }
+  // světelná rampa
+  const cove = new THREE.Mesh(new THREE.BoxGeometry(W, 0.06, 0.08), new THREE.MeshBasicMaterial({ color: 0x9fe7ff }));
+  cove.position.set(W / 2, H + 0.1, 0.02); wall.add(cove);
+  const coveLight = new THREE.PointLight(0x9fe7ff, 8, 5); coveLight.position.set(W / 2, H - 0.2, 0.4); wall.add(coveLight);
+  const coveBox = new THREE.Mesh(new THREE.BoxGeometry(W + 0.1, 0.12, 0.14), new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 0.9 }));
+  coveBox.position.set(W / 2, H + 0.12, -0.03); wall.add(coveBox);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.8);
+  sun.position.set(-4, 9, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); scene.add(sun);
+
+  const mouse = { x: 0, y: 0 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth || 700, h = host.clientHeight || 800;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const a = w / h, d = a > 1.35 ? 11.5 : a > 1 ? 13.5 : a > 0.8 ? 16 : 18;
+    camera.position.set(1.8, 2.6, d); camera.lookAt(0, 1.7, 0);
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', () => { resize(); if (reduce) draw(7); });
+  resize();
+  const ease = x => x * x * (3 - 2 * x);
+  function draw(t) {
+    const c = (t % 14);
+    boards.forEach((g, i) => {
+      let p;
+      if (reduce) p = i < 3 ? 1 : 0;
+      else {
+        const a = 1.0 + i * 1.5;
+        const inP = ease(Math.min(1, Math.max(0, (c - a) / 1.4)));
+        const outP = ease(Math.min(1, Math.max(0, (c - (10.8 + (3 - i) * 0.5)) / 1.0)));
+        p = inP * (1 - outP);
+        if (i === 3) p = Math.min(p, 0.0);
+      }
+      g.position.z = 0.06 + (1 - p) * 3.2; g.position.y = H / 2 + (1 - p) * 0.4;
+      g.userData.screws.visible = p > 0.99;
+      g.visible = p > 0.001;
+    });
+    cove.material.color.setHSL(0.52, 1, 0.78 + 0.05 * Math.sin(t * 2));
+    rig.rotation.y = -0.45 + Math.sin(t * 0.25) * 0.15 + mouse.x * 0.4;
+    rig.rotation.x = mouse.y * 0.06;
+    renderer.render(scene, camera);
+  }
+  if (reduce) { draw(7); return; }
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => draw(clock.getElapsedTime()));
+}
+</script>
+</body>
+</html>

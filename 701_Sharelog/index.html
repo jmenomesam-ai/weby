@@ -114,7 +114,7 @@ const cv=document.getElementById('c'),hero=document.getElementById('top');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;
@@ -122,7 +122,7 @@ try{
  const cam=new THREE.PerspectiveCamera(28,1,.1,100);
  const key=new THREE.SpotLight(0xffe2b0,1400,60,.6,.6);key.position.set(-6,14,8);key.castShadow=true;key.shadow.mapSize.set(1536,1536);key.shadow.radius=6;scene.add(key);
  const rim=new THREE.DirectionalLight(0xc9a35e,1.8);rim.position.set(8,4,-6);scene.add(rim);
- const charcoal=new THREE.MeshPhysicalMaterial({color:0x585b63,roughness:.32,metalness:.55,clearcoat:.8});
+ const charcoal=new THREE.MeshPhysicalMaterial({color:0x7d828d,roughness:.32,metalness:.5,clearcoat:.8});
  const brass=new THREE.MeshPhysicalMaterial({color:0xc9a35e,roughness:.25,metalness:1});
  const steel=new THREE.MeshPhysicalMaterial({color:0x8d9097,roughness:.3,metalness:1});
  const cargoM=new THREE.MeshPhysicalMaterial({color:0x7b7f89,roughness:.28,metalness:.85,clearcoat:.7});
@@ -152,13 +152,13 @@ try{
  const ring=new THREE.Mesh(new THREE.TorusGeometry(7.3,.04,12,128),brass);ring.rotation.x=Math.PI/2;ring.position.y=-.22;scene.add(ring);
  let wide=true;
  function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=innerWidth>860;
-  cam.position.set(0,wide?5:6,wide?25:26);scene.position.x=wide?4.6:0;scene.scale.setScalar(wide?.82:.9);}
+  cam.position.set(0,wide?6:7,wide?24:22);scene.position.x=wide?3.9:0;scene.scale.setScalar(wide?.82:.9);}
  size();addEventListener('resize',size);
  const mouse={x:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5});
  const clock=new THREE.Clock();
  function frame(){const t=reduce?0:clock.getElapsedTime();
   stage.rotation.y=reduce?-.6:-.9+Math.sin(t*.25)*.6+mouse.x*.4;
-  cam.lookAt(wide?1.2:0,1.4,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}
+  cam.lookAt(wide?1.2:0,wide?-.4:.8,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}
  frame();
 }catch(e){hero.classList.add('nogl');}
 </script>

@@ -22,7 +22,7 @@ nav{position:absolute;z-index:3;inset:0 0 auto 0;display:flex;justify-content:sp
 .logo{font:700 1.2rem "Familjen Grotesk";text-decoration:none;letter-spacing:.01em}
 .logo small{font-weight:400;color:#5d6a5d;margin-left:8px}
 .tel{background:var(--ink);color:#fff;font-weight:600;text-decoration:none;padding:0 20px;min-height:44px;border-radius:99px;display:inline-flex;align-items:center;white-space:nowrap}
-.copy{position:absolute;z-index:3;left:clamp(16px,5vw,64px);top:50%;transform:translateY(-46%);max-width:520px}
+.copy{position:absolute;z-index:3;left:clamp(16px,5vw,64px);top:50%;transform:translateY(-46%);max-width:470px}
 h1{font:400 clamp(2.2rem,4vw,3.4rem)/1.04 "Crimson Pro",serif;letter-spacing:-.01em}
 h1 em{color:var(--sage-d)}
 .copy p{margin:18px 0 28px;font-size:1.12rem;max-width:30em}
@@ -63,7 +63,7 @@ footer{padding:24px 16px 100px;text-align:center;font-size:.9rem;color:#667266}
   <nav><a class="logo" href="#top">ELSO system<small>stavební firma</small></a><a class="tel" href="tel:+420577912221">577 912 221</a></nav>
   <div class="copy">
     <h1>Stavby, koupelny a kuchyně od <em>jedné</em> firmy</h1>
-    <p>Provádíme veškeré stavební práce. Realizujeme stavby bytové, průmyslové a inženýrské ve Fryštáku a okolí.</p>
+    <p>Provádíme veškeré stavební práce. Realizujeme stavby bytové, průmyslové a inženýrské.</p>
     <a class="btn" href="tel:+420577912221">Zavolat 577 912 221</a><a class="btn o" href="#kontakt">Napsat nám</a>
   </div>
 </header>
@@ -112,7 +112,7 @@ const cv=document.getElementById('c'),hero=document.getElementById('top');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
@@ -120,7 +120,7 @@ try{
  const sun=new THREE.DirectionalLight(0xfff2dc,2.6);sun.position.set(-4,10,8);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.radius=6;
  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-6});scene.add(sun);
  const M=(c,ro=.45,cc=.2)=>new THREE.MeshPhysicalMaterial({color:c,roughness:ro,clearcoat:cc});
- const wall=M(0xfbfaf5,.9,0),wood=M(0xd9c09a,.55,.25),sage=M(0x9db398,.5,.3),white=M(0xffffff,.25,.6),dark=M(0x3b3f3a,.5);
+ const wall=M(0xdde5d3,.9,0),wood=M(0xcaa774,.55,.25),sage=M(0x9db398,.5,.3),white=M(0xffffff,.25,.6),dark=M(0x3b3f3a,.5);
  const R=new THREE.Group();scene.add(R);
  const floor=new THREE.Mesh(new RoundedBoxGeometry(9,.3,7,4,.08),wood);floor.position.y=-.15;floor.receiveShadow=true;R.add(floor);
  const w1=new THREE.Mesh(new RoundedBoxGeometry(9,4.6,.25,3,.05),wall);w1.position.set(0,2.15,-3.4);w1.castShadow=w1.receiveShadow=true;R.add(w1);
@@ -151,13 +151,13 @@ try{
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.12}));ground.rotation.x=-Math.PI/2;ground.position.y=-.32;ground.receiveShadow=true;scene.add(ground);
  let wide=true;
  function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=innerWidth>860;
-  cam.position.set(7,wide?8:9,wide?20:24);R.position.x=wide?6.4:0;R.scale.setScalar(wide?.88:1);}
+  cam.position.set(7,wide?8:8,wide?20:19);R.position.x=wide?7.4:0;R.scale.setScalar(wide?.86:1);}
  size();addEventListener('resize',size);
  const mouse={x:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5});
  const clock=new THREE.Clock();
  function frame(){const t=reduce?0:clock.getElapsedTime();
   R.rotation.y=Math.sin(t*.3)*.25+mouse.x*.3;lamp.rotation.z=Math.sin(t*.9)*.03;
-  cam.lookAt(wide?3.4:0,1.5,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}
+  cam.lookAt(wide?3.8:0,1.5,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}
  frame();
 }catch(e){hero.classList.add('nogl');}
 </script>

@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:24px var(--gut) 96px;font-size:1
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:linear-gradient(135deg,#e5a678,#c98253);color:#171211;font:600 16px 'Jost',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.6)}
 @media(max-width:900px){
  .hero{min-height:0}
- .hero canvas{height:calc(78vw + 70px)}
+ .hero canvas{height:calc(78vw + 70px);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
  .card{grid-template-columns:1fr;margin-top:calc(78vw + 80px)}
  .finish{grid-template-columns:1fr}.finish div{border-right:0;border-bottom:1px solid var(--line)}.finish div:last-child{border-bottom:0}
  .contact{grid-template-columns:1fr}
@@ -143,8 +143,8 @@ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironme
 scene.environmentIntensity=.8;
 const cam=new THREE.PerspectiveCamera(28,1,.1,80);
 const key=new THREE.SpotLight(0xffe2c4,260,30,.5,.6,1.4);key.position.set(0,10,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key);
-const rim=new THREE.PointLight(0xc98253,30,18,1.6);rim.position.set(-6,3,-3);scene.add(rim);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(14,80).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x1a1a1c,roughness:.3,metalness:.7}));floor.receiveShadow=true;scene.add(floor);
+const rim=new THREE.PointLight(0xc98253,9,18,1.6);rim.position.set(-6,3,-3);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(14,80).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x1a1a1c,roughness:.62,metalness:.5}));floor.receiveShadow=true;scene.add(floor);
 // perforovaná deska
 function plate(w,l,t,cols,rows,r){
  const s=new THREE.Shape();const x=-w/2,y=-l/2,rc=.12;
@@ -185,7 +185,7 @@ function frame(now){
  const wide=cam.aspect>=1.3;
  const sp=wide?4.2:3.7;pivots.forEach((p,i)=>p.position.x=(i-1)*sp);
  if(wide){cam.position.set(m.x*3,5.4-m.y*1.5,21);cam.lookAt(0,-.5,0)}
- else{cam.position.set(m.x*2,6.5,Math.max(20,5.6/(.249*cam.aspect)));cam.lookAt(0,.6,0)}
+ else{cam.position.set(m.x*2,6.5,Math.max(20,6.2/(.249*cam.aspect)));cam.lookAt(0,.6,0)}
  renderer.render(scene,cam);
  if(!reduce)requestAnimationFrame(frame)}
 if(reduce)frame(0);else requestAnimationFrame(frame);

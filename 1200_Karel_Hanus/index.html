@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karel Hanuš – CNC broušení skla, Letovice</title>
+<meta name="description" content="Přesné broušení skla ±0,1 mm na CNC strojích, bezpečnostní, borosilikátové a keramické sklo, CNC opracování kovů a plastů. Karel Hanuš, Letovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0a2a5e;--ink2:#143c80;--sky:#dbe8fa;--sky2:#eef4fc;--blue:#2f7cf0;--line:#b7cbe9;--tx:#13284a;--mu:#52688c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--sky2);color:var(--tx);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.demo{background:var(--ink);color:#d9e7ff;text-align:center;font-size:.8rem;padding:7px 12px}
+.hero{position:relative;height:min(92vh,840px);min-height:600px;background:linear-gradient(180deg,#e9f1fc,#cfe0f6 80%);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}
+.bar{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px clamp(18px,5vw,70px)}
+.logo{font-weight:600;font-size:1.15rem;text-decoration:none;display:flex;gap:10px;align-items:center;letter-spacing:.01em}
+.logo svg{width:28px;height:28px}
+.bar nav{display:flex;gap:26px;align-items:center}
+.bar nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+.hp{background:var(--ink);color:#fff!important;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600;white-space:nowrap}
+.copy{position:absolute;z-index:3;left:clamp(18px,5vw,70px);top:clamp(100px,17vh,170px);max-width:520px}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:14px}
+h1{font-weight:300;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.03em;color:var(--ink);margin-bottom:18px}
+h1 em{font-family:'IBM Plex Serif',serif;font-weight:400;color:var(--blue)}
+.lead{font-size:1.15rem;max-width:40ch;color:#27406a;margin-bottom:24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:6px;font:inherit;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;border:2px solid var(--ink);cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.o{background:rgba(255,255,255,.55);color:var(--ink)}
+.panel{position:absolute;z-index:3;right:clamp(18px,5vw,70px);bottom:clamp(24px,6vh,60px);width:min(310px,calc(100% - 36px));background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 20px 40px -26px rgba(10,42,94,.6)}
+.panel b{display:block;font-family:'IBM Plex Serif',serif;font-weight:500;font-size:2.7rem;color:var(--ink);line-height:1}
+.panel span{font-size:.9rem;color:var(--mu)}
+.panel .rule{height:1px;background:var(--line);margin:10px 0 8px;position:relative}
+.panel .rule::before,.panel .rule::after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:var(--ink)}
+.panel .rule::before{left:30%}.panel .rule::after{left:70%}
+section{padding:clamp(50px,8vw,110px) clamp(18px,5vw,70px)}
+.in{max-width:1200px;margin:0 auto}
+.spec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,6vw,100px);align-items:start}
+.big{position:sticky;top:30px}
+.big b{display:block;font-family:'IBM Plex Serif',serif;font-weight:500;font-size:clamp(3.6rem,9vw,7.6rem);line-height:.9;color:var(--ink);letter-spacing:-.04em}
+.big p{color:var(--mu);margin-top:10px;max-width:24ch}
+h2{font-weight:300;font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:26px;color:var(--ink)}
+.it{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:22px 0;border-top:1px solid var(--line)}
+.it:last-child{border-bottom:1px solid var(--line)}
+.it i{font-style:normal;color:var(--blue);font-weight:600;font-size:.9rem;padding-top:5px}
+.it h3{font-size:1.2rem;font-weight:500;color:var(--ink)}
+.it p{grid-column:2;color:var(--mu);max-width:52ch}
+.band{background:var(--ink);color:#e3edfd}
+.band .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.band h2{color:#fff}
+.tel{display:block;font-weight:300;font-size:clamp(2.3rem,5.4vw,4.6rem);letter-spacing:-.04em;line-height:1.05;text-decoration:none;margin:8px 0 20px;color:#fff;white-space:nowrap}
+.tel:hover{color:#9cc3ff}
+.fa p{margin:6px 0;font-size:1.08rem;color:#c8d9f5}
+.fa a{color:#fff;font-weight:600}
+form{background:#fff;color:var(--tx);border-radius:10px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+label{font-size:.85rem;font-weight:600;display:grid;gap:6px;color:var(--ink)}
+input,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--sky2);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+form .btn{background:var(--blue);border-color:var(--blue)}
+footer{background:#071f46;color:#8ea8d0;text-align:center;padding:24px 16px 100px;font-size:.85rem}
+.fab{display:none}
+@media(max-width:900px){
+ .bar nav a:not(.hp){display:none}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ #stage{position:relative;height:min(100vw,400px);order:2}
+ .bar{position:relative;order:0}
+ .copy{position:relative;left:auto;top:auto;padding:6px 18px 0;order:1}
+ .panel{position:relative;right:auto;bottom:auto;order:3;margin:-10px auto 24px}
+ .spec,.band .in{grid-template-columns:1fr}
+ .big{position:static}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--blue);color:#fff;min-height:52px;padding:0 26px;border-radius:8px;align-items:center;font-weight:600;text-decoration:none;box-shadow:0 10px 26px -8px rgba(0,0,0,.5)}
+}
+@media(max-width:430px){.tel{font-size:2rem}.hp{padding:0 12px;font-size:.88rem}.logo{font-size:1rem}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Karel Hanuš – návrh k nezávaznému posouzení</div>
+<main id="top">
+<div class="hero">
+  <div class="bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="3" fill="none" stroke="#0a2a5e" stroke-width="2"/><path d="M3 11 11 3M3 18 18 3M10 25 25 10" stroke="#2f7cf0" stroke-width="1.6"/></svg>Karel Hanuš</a>
+    <nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="hp" href="tel:+420603334224">603 334 224</a></nav>
+  </div>
+  <div id="stage" role="img" aria-label="Trojrozměrný model CNC stroje, který brousí hranu skleněné desky"></div>
+  <div class="fb" aria-hidden="true"><svg viewBox="0 0 220 140" width="55%"><rect x="20" y="50" width="180" height="70" rx="8" fill="rgba(47,124,240,.18)" stroke="#0a2a5e" stroke-width="3"/><rect x="95" y="8" width="30" height="50" rx="6" fill="#0a2a5e"/></svg></div>
+  <div class="copy">
+    <div class="eyebrow">Letovice · CNC opracování</div>
+    <h1>Sklo broušené <em>na desetinu</em> milimetru.</h1>
+    <p class="lead">Provádíme přesné broušení skla ±0,1 mm na CNC strojích.</p>
+    <div class="cta"><a class="btn" href="tel:+420603334224">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="panel"><b>±0,1 mm</b><div class="rule"></div><span>Přesnost broušení skla na CNC strojích</span></div>
+</div>
+
+<section id="nabidka">
+  <div class="in spec">
+    <div class="big"><b>±0,1<small style="font-size:.4em"> mm</small></b><p>Tolerance, kterou Karel Hanuš uvádí u broušení skla.</p></div>
+    <div>
+      <h2>Co vyrábíme a opracováváme</h2>
+      <div class="it"><i>01</i><h3>Přesné broušení skla</h3><p>Broušení skla s přesností ±0,1 mm na CNC strojích.</p></div>
+      <div class="it"><i>02</i><h3>Speciální skla</h3><p>Výroba bezpečnostního, borosilikátového a keramického skla.</p></div>
+      <div class="it"><i>03</i><h3>CNC opracování kovů a plastů</h3><p>Frézování a vrtání kovů a plastů na CNC strojích.</p></div>
+      <div class="it"><i>04</i><h3>Skla před displeje</h3><p>Přesná a antireflexní skla před displeje.</p></div>
+      <div class="it"><i>05</i><h3>Skla do strojů</h3><p>Skla do rozvaděčů a čerpacích stojanů.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="band">
+  <div class="in">
+    <div>
+      <div class="eyebrow" style="color:#8dbaff">Kontakt</div>
+      <h2>Pošlete výkres nebo <span style="font-family:'IBM Plex Serif',serif;font-style:italic;color:#8dbaff">zavolejte</span></h2>
+      <a class="tel" href="tel:+420603334224">603 334 224</a>
+      <div class="fa">
+        <p>E-mail: <a href="mailto:sklenarstvi.hanus@seznam.cz">sklenarstvi.hanus@seznam.cz</a></p>
+        <p>Brněnská 20/3, 679 61 Letovice</p>
+        <p><a href="https://mapy.cz/zakladni?q=Brn%C4%9Bnsk%C3%A1%2020%2F3%2C%20679%2061%20Letovice" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+      </div>
+    </div>
+    <form id="f">
+      <label>Jméno nebo firma<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete vyrobit<textarea name="zprava" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Karel Hanuš · Brněnská 20/3, 679 61 Letovice · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420603334224">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:sklenarstvi.hanus@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (err) { renderer = null; }
+if (!renderer) { host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function rrect(w, h, r) {
+  const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+}
+
+function boot() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-3, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; scene.add(sun);
+
+  const world = new THREE.Group(); scene.add(world);
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0x16335f, metalness: 0.75, roughness: 0.38, clearcoat: 0.4 });
+  const bed = new THREE.Mesh(new RoundedBoxGeometry(7.4, 0.5, 4.8, 4, 0.08), steel); bed.position.y = -0.25; bed.receiveShadow = true; bed.castShadow = true; world.add(bed);
+  for (let i = -2; i <= 2; i++) { const slot = new THREE.Mesh(new RoundedBoxGeometry(7.0, 0.03, 0.09, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x0a1c3a, roughness: 0.6 })); slot.position.set(0, 0.0, i * 0.85); world.add(slot); }
+
+  const PW = 3.6, PD = 2.3;
+  const plateShape = rrect(PW, PD, 0.14);
+  const plateGeo = new THREE.ExtrudeGeometry(plateShape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4, curveSegments: 14 });
+  plateGeo.rotateX(-Math.PI / 2);
+  const plate = new THREE.Mesh(plateGeo, new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.5, clearcoat: 1, envMapIntensity: 2.4, depthWrite: false }));
+  plate.position.set(0, 0.02, 0); plate.renderOrder = 2; plate.castShadow = true; world.add(plate);
+
+  // dráha nástroje
+  const Rr = 0.14, hw = PW / 2 + 0.09, hd = PD / 2 + 0.09;
+  const pts = []; const N = 160;
+  const pathShape = rrect(2 * hw, 2 * hd, Rr);
+  const at = (s) => { const v = pathShape.getPointAt(((s % 1) + 1) % 1); return [v.x, v.y]; };
+  for (let i = 0; i < N; i++) pts.push(at(i / N));
+  const trail = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 10, 8), new THREE.MeshBasicMaterial({ color: 0x57b0ff }), N);
+  world.add(trail);
+
+  // vřeteno
+  const spindle = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 1.3, 40), new THREE.MeshPhysicalMaterial({ color: 0x2f7cf0, metalness: 0.5, roughness: 0.3, clearcoat: 0.6 })); body.position.y = 1.2; body.castShadow = true; spindle.add(body);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.1, 40), steel); band.position.y = 1.35; spindle.add(band);
+  const chuck = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.18, 0.02], [0.22, 0.2], [0.14, 0.34], [0.1, 0.46], [0, 0.46]].map(([a, b]) => new THREE.Vector2(a, b)), 28), new THREE.MeshPhysicalMaterial({ color: 0xcfd8e6, metalness: 1, roughness: 0.2 })); chuck.position.y = 0.38; chuck.castShadow = true; spindle.add(chuck);
+  const tool = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.14, 28), new THREE.MeshPhysicalMaterial({ color: 0xe6c36a, metalness: 1, roughness: 0.25 })); tool.position.y = 0.23; spindle.add(tool);
+  const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.55, 8), new THREE.MeshStandardMaterial({ color: 0xcdd6e4, metalness: 0.9, roughness: 0.3 })); nozzle.position.set(0.28, 0.6, 0); nozzle.rotation.z = -0.6; spindle.add(nozzle);
+  const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.02, 0.4, 8), new THREE.MeshBasicMaterial({ color: 0x8fd1ff, transparent: true, opacity: 0.7 })); jet.position.set(0.18, 0.28, 0); jet.rotation.z = -0.9; spindle.add(jet);
+  spindle.position.y = 0.12; world.add(spindle);
+
+  // zadní stojící displejové sklo
+  const disp = new THREE.Group();
+  const dg = new THREE.Mesh(new RoundedBoxGeometry(1.7, 1.1, 0.06, 3, 0.02), new THREE.MeshPhysicalMaterial({ color: 0x0b1830, roughness: 0.05, metalness: 0.6, clearcoat: 1, envMapIntensity: 1.8 }));
+  dg.position.y = 0.62; dg.castShadow = true; disp.add(dg);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.9), new THREE.MeshBasicMaterial({ color: 0x2f7cf0, transparent: true, opacity: 0.45 })); screen.position.set(0, 0.62, 0.035); disp.add(screen);
+  const foot = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.05, 0.4, 2, 0.02), steel); foot.position.set(0, 0.03, -0.08); disp.add(foot);
+  disp.rotation.x = -0.18; disp.position.set(-2.3, 0, -1.55); disp.rotation.y = 0.5; world.add(disp);
+
+  const st = { mx: 0, my: 0 };
+  addEventListener('pointermove', (e) => { st.mx = e.clientX / innerWidth - 0.5; st.my = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth || 1, h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 40 : 30; camera.updateProjectionMatrix();
+    const nar = w < 800; world.position.x = nar ? 0 : 2.4; world.position.y = nar ? 0 : -0.3; world.scale.setScalar(nar ? 0.8 : 0.78);
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+  function update(t) {
+    const prog = reduce ? 0.18 : (t * 0.06) % 1;
+    const [sx, sz] = at(prog);
+    spindle.position.set(sx, 0.12, sz);
+    jet.visible = nozzle.visible = true;
+    for (let i = 0; i < N; i++) {
+      const u = i / N; let behind = (prog - u + 1) % 1;
+      const k = behind < 0.5 ? Math.max(0, 1 - behind * 2) : 0;
+      const sc = 0.2 + k * 1.3;
+      p3.set(pts[i][0], 0.1, pts[i][1]); s3.setScalar(sc);
+      m4.compose(p3, q, s3); trail.setMatrixAt(i, m4);
+    }
+    trail.instanceMatrix.needsUpdate = true;
+    world.rotation.y = (reduce ? -0.45 : -0.45 + Math.sin(t * 0.2) * 0.2) + st.mx * 0.3;
+    camera.position.set(0, 6.2 - st.my * 1.0, 10.2);
+    camera.lookAt(0, 0.6, 0);
+    renderer.render(scene, camera);
+  }
+  const clock = new THREE.Clock();
+  function tick() { update(clock.getElapsedTime()); requestAnimationFrame(tick); }
+  if (reduce) { update(0); } else { tick(); }
+}
+</script>
+</body>
+</html>

@@ -64,7 +64,7 @@ header.nav{display:flex;justify-content:space-between;align-items:center;padding
 .form input,.form textarea{background:#fff;border:0;border-radius:10px;padding:12px 14px;color:var(--ink)}
 .contact .btn{background:var(--blue)}
 footer{background:#06182b;color:#8ba6c4;text-align:center;font-size:14px;padding:20px 20px 90px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .stage{order:-1;height:48vh;min-height:340px}.srv ul{grid-template-columns:1fr 1fr}.contact .grid{grid-template-columns:1fr}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .stage{order:-1;height:42vh;min-height:320px}.srv ul{grid-template-columns:1fr 1fr}.contact .grid{grid-template-columns:1fr}}
 @media(max-width:520px){.nav .tel{display:none}.srv ul{grid-template-columns:1fr}.cta .btn{flex:1}}
 
 </style></head><body>
@@ -77,7 +77,7 @@ footer{background:#06182b;color:#8ba6c4;text-align:center;font-size:14px;padding
 <footer>Ukázka nového webu – Autoservis Martin Fusek</footer>
 <a class="call-fab" href="tel:+420604203256" aria-label="Zavolat">Zavolat</a>
 <script type="module">
-const CFG = {"cam": [0, 1.6, 6.6], "look": [0, 0.45, 0], "fov": 34, "fitW": 1.2, "env": 1.0, "key": 1.5};
+const CFG = {"cam": [0, 1.7, 7.6], "look": [0, 0.5, 0], "fov": 34, "fitW": 0.85, "env": 1.0, "key": 1.5};
 if (CFG.sx && innerWidth < 900) { CFG.cam[0] -= CFG.sx; CFG.look[0] -= CFG.sx; }
 
 function build(c){
@@ -97,9 +97,9 @@ function build(c){
   const nz=c.mesh(new THREE.CylinderGeometry(0.05,0.07,0.18,20),steel);nz.position.y=1.1;inner.add(nz);
   const hand=c.mesh(c.RBox(0.14,0.55,0.16,0.04),c.std(0x0a2540,{roughness:0.45}));hand.position.set(0,0.2,-0.3);hand.rotation.x=0.25;inner.add(hand);
   const trig=c.mesh(c.RBox(0.04,0.2,0.05,0.015),steel);trig.position.set(0,0.52,-0.15);trig.rotation.x=-0.5;inner.add(trig);
-  const cup=c.lathe([[0,0],[0.17,0],[0.21,0.05],[0.22,0.4],[0.2,0.42],[0,0.42]],c.std(0xf1f5fa,{roughness:0.2,clearcoat:1,transparent:true,opacity:0.92}),32);cup.position.set(0,0.6,0.25);inner.add(cup);
+  const cup=c.lathe([[0,0],[0.17,0],[0.21,0.05],[0.22,0.4],[0.2,0.42],[0,0.42]],c.std(0xf1f5fa,{roughness:0.2,clearcoat:1,transparent:true,opacity:0.92}),32);cup.position.set(0,0.6,0.25);cup.scale.setScalar(0.62);inner.add(cup);
   inner.rotation.x=-Math.PI/2;
-  gun.scale.setScalar(1.25);g.add(gun);
+  gun.scale.setScalar(0.95);g.add(gun);
   // mlha
   const NP=140;const pg=new THREE.BufferGeometry();const pp=new Float32Array(NP*3);pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
   const seeds=[];for(let i=0;i<NP;i++)seeds.push([Math.random(),Math.random()*6.28,Math.random()]);
@@ -115,14 +115,14 @@ function build(c){
     else{B.scale.x=Math.max(0.0001,prog);A.scale.x=1;B.position.z=0.046;A.position.z=0.043;}
     const dir=cyc<1?1:-1;const gx=(cyc<1?-1:1)*((W-0.1)/2)+dir*prog*(W-0.1)-0*dir;
     const gy=H/2+0.2+Math.sin(t*2.2)*0.12;
-    gun.position.set(gx-0.0,gy,1.05);
+    gun.position.set(gx-0.0,gy,1.35);
     gun.rotation.y=dir*0.0;
     const pa=pg.attributes.position.array;
     for(let i=0;i<NP;i++){const s=seeds[i];const u=(s[0]+t*0.9)%1;const r=u*0.32*s[2];
-      pa[i*3]=gx+Math.cos(s[1]+t)*r;pa[i*3+1]=gy+Math.sin(s[1]+t)*r;pa[i*3+2]=1.05-0.2-u*0.95;}
+      pa[i*3]=gx+Math.cos(s[1]+t)*r;pa[i*3+1]=gy+Math.sin(s[1]+t)*r;pa[i*3+2]=1.35-0.2-u*1.25;}
     pg.attributes.position.needsUpdate=true;
     mist.material.color.set(cyc<1?0x4f8bff:0xdfe6f2);
-    g.rotation.y=-0.28+Math.sin(t*0.25)*0.1+m.sx*0.2;g.rotation.x=m.sy*0.04;
+    g.rotation.y=-0.12+Math.sin(t*0.25)*0.1+m.sx*0.2;g.rotation.x=m.sy*0.04;
   };
 }
 
@@ -136,7 +136,7 @@ const mouse = {x:0,y:0,sx:0,sy:0};
 addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth*2-1; mouse.y = e.clientY/innerHeight*2-1; });
 try {
   const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = CFG.exposure || 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;

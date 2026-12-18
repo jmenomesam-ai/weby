@@ -74,7 +74,7 @@ footer{background:#244a2e;color:#cfe0c3;text-align:center;font-size:14px;padding
 <div class="leafrow">
   <div class="pill"><b>Prodej</b>švédské přírodní kosmetiky</div>
   <div class="pill"><b>Distribuce</b>přírodní kosmetiky ze Švédska</div>
-  <div class="pill"><b>Služby</b>kosmetické ošetření v salonu</div>
+  <div class="pill"><b>Služby</b>kosmetické služby v Holešově</div>
 </div>
 <section class="kon" id="kontakt">
   <div>
@@ -118,13 +118,13 @@ const body=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[1.5,0],[1.65,.1],[1.7,
 const cream=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.1,48),new THREE.MeshPhysicalMaterial({color:0xfff7e6,roughness:.5}));cream.position.y=1.95;jar.add(cream);
 const wood=new THREE.MeshPhysicalMaterial({color:0xb08655,roughness:.5,clearcoat:.3});
 const lid=new THREE.Mesh(new THREE.LatheGeometry([[0,2.3],[1.62,2.3],[1.72,2.4],[1.72,3],[1.6,3.12],[0,3.12]].map(p=>new THREE.Vector2(p[0],p[1])),64),wood);lid.castShadow=true;jar.add(lid);
-jar.position.y=-1.8;scene.add(jar);
+jar.position.y=-1.8;jar.scale.setScalar(1.15);scene.add(jar);
 // březové listy
 const ls=new THREE.Shape();ls.moveTo(0,0);ls.bezierCurveTo(.5,.4,.75,1.1,0,1.9);ls.bezierCurveTo(-.75,1.1,-.5,.4,0,0);
 const leafGeo=new THREE.ExtrudeGeometry(ls,{depth:.02,bevelEnabled:true,bevelSize:.03,bevelThickness:.02,bevelSegments:3,curveSegments:20});
 const leaves=[];const greens=[0x3f7a45,0x6fa05a,0x9fc16f,0x2f5d3a];
-for(let i=0;i<16;i++){const m=new THREE.Mesh(leafGeo,new THREE.MeshPhysicalMaterial({color:greens[i%4],roughness:.5,clearcoat:.3,side:THREE.DoubleSide}));
- m.castShadow=true;m.scale.setScalar(.6+Math.random()*.5);m.userData={a:i/16*Math.PI*2,r:2.8+Math.random()*1.4,y:Math.random()*5-2.2,s:.15+Math.random()*.2,t:Math.random()*6};leaves.push(m);scene.add(m)}
+for(let i=0;i<16;i++){const m=new THREE.Mesh(leafGeo,new THREE.MeshPhysicalMaterial({color:greens[i%4],roughness:.5,clearcoat:.3,side:THREE.DoubleSide,emissive:greens[i%4],emissiveIntensity:.25}));
+ m.scale.setScalar(.55+Math.random()*.4);m.userData={a:i/16*Math.PI*2,r:3.2+Math.random()*1.3,y:Math.random()*5-2.2,s:.15+Math.random()*.2,t:Math.random()*6};leaves.push(m);scene.add(m)}
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.8;floor.receiveShadow=true;scene.add(floor);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}

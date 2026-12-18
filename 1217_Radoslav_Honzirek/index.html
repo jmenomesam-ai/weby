@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radoslav Honzírek – sádrokartonář, Diváky</title>
+<meta name="description" content="Montáž sádrokartonových konstrukcí, předělení místností příčkami, podhledy, příčky a podkroví. Diváky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#fbfaf6;--ink:#2a2f2b;--sage:#8da38b;--sage2:#dfe8dc;--wood:#d8c19b;--mute:#6d7570}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-weight:300;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #3f6b46;outline-offset:3px;border-radius:6px}
+.strip{background:var(--sage2);color:#2a2f2b;font-size:13px;text-align:center;padding:8px 14px;font-weight:400;line-height:1.35}
+.top{position:absolute;z-index:5;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px)}
+.logo{font-family:'Young Serif',serif;font-size:21px;text-decoration:none}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#fff;box-shadow:0 2px 14px #0000001a;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}
+.hero{position:relative;height:min(88vh,800px);min-height:560px;background:linear-gradient(180deg,#eef2ea,#f7f3ea)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.fb svg{width:min(70%,560px)}
+.card{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(20px,5vw,56px);background:#fffffff2;backdrop-filter:blur(8px);border-radius:28px;padding:clamp(24px,3vw,40px);max-width:480px;box-shadow:0 20px 50px #2a2f2b1c;z-index:3}
+.tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4d6a4e;font-weight:500}
+h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.05;margin:10px 0 14px}
+.card p{font-size:18px;color:#454c47}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:99px;background:#3f6b46;color:#fff;font-weight:500;font-size:18px;text-decoration:none;margin-top:22px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#335838}
+section{padding:clamp(64px,9vw,130px) clamp(16px,4vw,56px)}
+.intro{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,6vw,90px);align-items:start}
+h2{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(30px,3.8vw,50px);line-height:1.1}
+.intro p{font-size:20px;color:#454c47}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);max-width:1200px;margin:0 auto}
+.three article{padding-top:28px;border-top:2px solid var(--sage)}
+.dot{width:54px;height:54px;border-radius:50%;background:var(--sage2);display:grid;place-items:center;margin-bottom:18px}
+.dot svg{width:26px;height:26px;stroke:#3f6b46;fill:none;stroke-width:1.6}
+.three h3{font-family:'Young Serif',serif;font-weight:400;font-size:24px;margin-bottom:8px}
+.three p{color:var(--mute);font-size:17px}
+.wood{background:linear-gradient(180deg,#efe6d4,#f6efe1);border-radius:40px;max-width:1200px;margin:0 auto;padding:clamp(34px,6vw,84px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.wood p.big{font-family:'Young Serif',serif;font-size:clamp(26px,3.4vw,44px);line-height:1.15}
+.wood .btn{margin-top:0;justify-self:end}
+.kon{max-width:1100px;margin:0 auto;text-align:center}
+.tel{display:block;font-family:'Young Serif',serif;font-size:clamp(34px,6vw,76px);text-decoration:none;margin:18px 0 10px;white-space:nowrap;line-height:1.1}
+.tel:hover{color:#3f6b46}
+.kon .btn{font-size:20px;min-height:60px;padding:0 44px}
+.addr{margin-top:34px;font-size:18px;color:#454c47}
+.addr a{text-underline-offset:4px}
+footer{padding:26px clamp(16px,4vw,56px) 96px;text-align:center;font-size:14px;color:var(--mute)}
+.fab{display:none}
+@media(max-width:860px){
+ .intro,.three,.wood{grid-template-columns:1fr}
+ .wood .btn{justify-self:start}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:56vh;min-height:360px;order:1}
+ .card{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;order:2;max-width:none}
+ .top{position:absolute}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 24px;border-radius:99px;background:#3f6b46;color:#fff;font-weight:500;font-size:18px;text-decoration:none;align-items:center;box-shadow:0 8px 24px #0004}
+}
+@media(max-width:420px){.logo{font-size:18px}.pill{padding:0 14px;font-size:15px}.tel{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Radoslav Honzírek – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero">
+  <div class="top"><a class="logo" href="#">Radoslav Honzírek</a><a class="pill" href="tel:+420739573797">739 573 797</a></div>
+  <div id="scene" aria-label="Trojrozměrná scéna: podkrovní místnost, do které se vsouvá sádrokartonová příčka a podhled se světly"></div>
+  <div class="fb" aria-hidden="true"><svg viewBox="0 0 400 260" fill="none" stroke="#3f6b46" stroke-width="2"><path d="M30 230V120l120-80h220v190z" fill="#fff"/><path d="M200 40v190M30 230h340"/><circle cx="110" cy="120" r="8" fill="#d8c19b"/></svg></div>
+  <div class="card">
+    <div class="tag">Sádrokartonář · Diváky</div>
+    <h1>Klidné prostory, rovné stěny.</h1>
+    <p>Příčky, podhledy i podkroví. Montujeme sádrokartonové konstrukce přesně podle vašeho prostoru.</p>
+    <a class="btn" href="tel:+420739573797">Zavolat 739 573 797</a>
+  </div>
+</div>
+
+<section>
+  <div class="intro">
+    <h2>Z jedné místnosti dvě. Ze šikmé střechy pokoj.</h2>
+    <p>Nabízíme montáž sádrokartonových konstrukcí, předělení místností sádrokartonovými příčkami a realizaci podhledů, příček a podkroví.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="three">
+    <article><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 20V6h16v14M4 20h16M12 6v14"/></svg></div><h3>Sádrokartonové konstrukce</h3><p>Montáž konstrukcí ze sádrokartonu.</p></article>
+    <article><div class="dot"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 19h18M12 5v14"/></svg></div><h3>Příčky a předělení</h3><p>Předělení místností sádrokartonovými příčkami.</p></article>
+    <article><div class="dot"><svg viewBox="0 0 24 24"><path d="M3 20 12 5l9 15zM8 20v-5h8v5"/></svg></div><h3>Podhledy a podkroví</h3><p>Realizace podhledů, příček a podkroví.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="wood">
+    <p class="big">Máte nápad, jak prostor rozdělit? Zavolejte, probereme to.</p>
+    <a class="btn" href="tel:+420739573797">Zavolat</a>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="kon">
+    <div class="tag">Kontakt</div>
+    <a class="tel" href="tel:+420739573797">+420 739 573 797</a>
+    <a class="btn" href="tel:+420739573797">Zavolat</a>
+    <p class="addr">Diváky 177, 691 71<br><a href="https://mapy.cz/zakladni?q=Div%C3%A1ky%20177%2C%20691%2071" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+  </div>
+</section>
+</main>
+<footer>Radoslav Honzírek · Diváky 177, 691 71 · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420739573797" aria-label="Zavolat Radoslavu Honzírkovi">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if(!hasGL()){ document.querySelector('.hero').classList.add('nogl'); } else { boot(); }
+
+function rgeo(w,h,d,r,b){
+  const iw=w-2*b, ih=h-2*b, x=-iw/2, y=-ih/2, s=new THREE.Shape();
+  s.moveTo(x+r,y); s.lineTo(x+iw-r,y); s.quadraticCurveTo(x+iw,y,x+iw,y+r);
+  s.lineTo(x+iw,y+ih-r); s.quadraticCurveTo(x+iw,y+ih,x+iw-r,y+ih);
+  s.lineTo(x+r,y+ih); s.quadraticCurveTo(x,y+ih,x,y+ih-r);
+  s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:8});
+  g.translate(0,0,-(d-2*b)/2); return g;
+}
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+
+function boot(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(32,1,0.1,60);
+
+  const sun=new THREE.DirectionalLight(0xfff3e0,2.4); sun.position.set(4,6,5); sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=7; sun.shadow.bias=-0.0005;
+  Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-4,near:1,far:20});
+  scene.add(sun);
+
+  const white=new THREE.MeshPhysicalMaterial({color:0xf8f6f0,roughness:0.9,sheen:0.5,sheenColor:new THREE.Color(0xffffff)});
+  const wall=new THREE.MeshStandardMaterial({color:0xefebe2,roughness:0.95,side:THREE.DoubleSide});
+  const wood=new THREE.MeshStandardMaterial({color:0xd8bd8e,roughness:0.5});
+  const sage=new THREE.MeshStandardMaterial({color:0x8da38b,roughness:0.7});
+  const glow=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffe2a8,emissiveIntensity:2.2});
+
+  const room=new THREE.Group(); scene.add(room);
+  function mesh(g,m,x,y,z,cast=true){ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.castShadow=cast; o.receiveShadow=true; room.add(o); return o; }
+
+  // podlaha – světlé dřevo, desky
+  mesh(rgeo(5.2,0.16,4.2,0.04,0.02),white,0,-0.08,0);
+  for(let i=0;i<9;i++){ const p=mesh(rgeo(5.0,0.015,0.43,0.004,0.002),i%2?wood:new THREE.MeshStandardMaterial({color:0xe3cda6,roughness:0.5}),0,0.01,-1.88+i*0.47,false); }
+
+  // zadní stěna s šikmým stropem (podkroví)
+  const sh=new THREE.Shape();
+  sh.moveTo(-2.5,0); sh.lineTo(2.5,0); sh.lineTo(2.5,1.1); sh.lineTo(0.6,2.7); sh.lineTo(-2.5,2.7); sh.closePath();
+  const bg=new THREE.ExtrudeGeometry(sh,{depth:0.1,bevelEnabled:false});
+  mesh(bg,wall,0,0,-2.1);
+  // levá stěna
+  mesh(rgeo(0.1,2.7,4.2,0.01,0.005),wall,-2.55,1.35,0);
+  // šikmá střecha vpravo (prkna zevnitř)
+  const roof=mesh(rgeo(2.6,0.08,4.2,0.01,0.004),new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:0.9,transparent:true,opacity:0.16,depthWrite:false}),1.55,1.9,0); roof.castShadow=false; roof.rotation.z=-Math.atan2(1.6,1.9); roof.position.set(1.55,1.9,0);
+  // střešní okno v šikmině
+  const win=mesh(rgeo(0.9,0.06,1.1,0.01,0.004),new THREE.MeshPhysicalMaterial({color:0xcfe6f2,roughness:0.05,transmission:0.8,thickness:0.1,transparent:true,opacity:0.8}),1.55,1.93,0.3,false);
+  win.rotation.z=roof.rotation.z;
+
+  // podhled s podsvícením (levá polovina)
+  const cei=mesh(rgeo(2.3,0.08,3.8,0.02,0.01),white,-1.35,2.55,0);
+  const lights=[];
+  [[-1.9,-1.0],[-1.9,0.4],[-0.9,-1.0],[-0.9,0.4],[-1.4,1.4]].forEach(([x,z])=>{
+    const l=mesh(new THREE.CylinderGeometry(0.09,0.09,0.02,28),glow,x,2.5,z,false); lights.push(l);
+  });
+  const pl=new THREE.PointLight(0xffe2b0,5,6,2); pl.position.set(-1.3,2.2,0.2); room.add(pl);
+
+  // příčka (stojky + deska), vsouvá se dovnitř
+  const part=new THREE.Group(); room.add(part);
+  function pmesh(g,m,x,y,z){ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.castShadow=true; o.receiveShadow=true; part.add(o); }
+  pmesh(rgeo(1.2,2.45,0.12,0.01,0.005),white,-0.55,1.225,0);
+  pmesh(rgeo(0.75,2.45,0.12,0.01,0.005),white,1.45,1.225,0);
+  pmesh(rgeo(0.8,0.6,0.12,0.01,0.005),white,0.45,2.15,0);
+  pmesh(rgeo(0.06,1.85,0.14,0.01,0.004),wood,0.05,0.925,0);
+  pmesh(rgeo(0.06,1.85,0.14,0.01,0.004),wood,0.85,0.925,0);
+  // zelený akcent: vypínač-květináč
+  mesh(new THREE.CylinderGeometry(0.22,0.17,0.3,40),sage,-2.0,0.15,1.5);
+  const leaves=new THREE.Group(); room.add(leaves);
+  for(let i=0;i<6;i++){ const l=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,12),sage); l.scale.set(0.5,1.6,0.3); l.position.set(-2.0+Math.cos(i)*0.07,0.55,1.5+Math.sin(i)*0.07); l.rotation.set(Math.sin(i)*0.4,0,Math.cos(i)*0.4); l.castShadow=true; leaves.add(l); }
+
+  room.position.set(0,-1.3,0);
+  const mouse={x:0,y:0}, cur={x:0,y:0};
+  addEventListener('pointermove',e=>{ mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5; },{passive:true});
+
+  function size(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov = w/h<0.9?58:(w/h<1.4?44:32); camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(host); size();
+  let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(host);
+  const clock=new THREE.Clock();
+  function render(){
+    const t=reduce?0:clock.getElapsedTime();
+    const cyc=(t%14)/14; const k = reduce?1:ease(Math.min(1,Math.sin(cyc*Math.PI)*2.4));
+    part.position.set(0,0,0); part.position.x=(1-k)*4; part.visible=k>0.01;
+    glow.emissiveIntensity = 1.8+(reduce?0:Math.sin(t*1.4)*0.3);
+    leaves.rotation.z=reduce?0:Math.sin(t*0.9)*0.02;
+    cur.x+=(mouse.x-cur.x)*0.04; cur.y+=(mouse.y-cur.y)*0.04;
+    const a=reduce?0.6:(Math.sin(t*0.16)*0.45+0.5);
+    camera.position.set(1.4+a*3.4+cur.x*1.2, 2.6-cur.y*0.8, 9.0-a*1.5);
+    camera.lookAt(-0.1,0.6,0);
+    renderer.render(scene,camera);
+  }
+  if(reduce){ render(); addEventListener('resize',render); }
+  else renderer.setAnimationLoop(()=>{ if(visible) render(); });
+}
+</script>
+</body>
+</html>

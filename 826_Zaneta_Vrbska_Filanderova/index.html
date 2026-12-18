@@ -153,7 +153,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start(){
  let renderer;
  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){document.getElementById('top').classList.add('nogl');return}
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  stage.appendChild(renderer.domElement);
@@ -170,7 +170,7 @@ function start(){
   const a=i/N*Math.PI*2*3.1,ph=i*.37,rr=.05+(i%7)*.03;
   const pts=[];
   for(let k=0;k<=40;k++){
-   const t=k/40,y=1.7-t*3.5,w=Math.sin(t*6.2+ph*.35)*(.12+.5*t)+Math.sin(t*3+i)*.04;
+   const t=k/40,y=1.7-t*3.5,w=Math.sin(t*5+ph*.2)*(.08+.22*t)+Math.sin(t*3+i)*.025;
    const r=rr+.5*t;
    pts.push(new THREE.Vector3(Math.cos(a+t*.7)*r+w,y,Math.sin(a+t*.7)*r*.8));
   }
@@ -181,6 +181,22 @@ function start(){
  // spona: perlový kroužek nahoře
  const band=new THREE.Mesh(new THREE.TorusGeometry(.46,.09,24,64),new THREE.MeshPhysicalMaterial({color:0xfff6ea,roughness:.2,metalness:.2,clearcoat:1,iridescence:1,iridescenceIOR:1.4}));
  band.rotation.x=Math.PI/2;band.position.y=1.38;band.castShadow=true;lock.add(band);
+
+ // nůžky: dvě zkřížené poloviny s prstenci a šroubem
+ const scis=new THREE.Group();rig.add(scis);
+ const steel=new THREE.MeshPhysicalMaterial({color:0xf2f4f8,metalness:.8,roughness:.3,clearcoat:.4});
+ const grip=new THREE.MeshPhysicalMaterial({color:0xd04f93,roughness:.25,clearcoat:1,clearcoatRoughness:.15});
+ function half(sign,mat){
+  const g=new THREE.Group();
+  const sh=new THREE.Shape();sh.moveTo(-.12,-.1);sh.lineTo(.12,-.1);sh.bezierCurveTo(.13,.8,.08,1.6,0,2.3);sh.bezierCurveTo(-.06,1.6,-.12,.8,-.12,-.1);
+  const bl=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.03,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:3,curveSegments:24}),steel);bl.castShadow=true;g.add(bl);
+  const sk=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.8,8,16),steel);sk.position.set(0,-.55,.02);sk.castShadow=true;g.add(sk);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.07,20,48),mat);ring.position.set(sign*.12,-1.35,.02);ring.scale.set(1,1.2,1);ring.castShadow=true;g.add(ring);
+  g.rotation.z=sign*.2;g.position.z=-sign*.04;return g;
+ }
+ scis.add(half(1,grip),half(-1,grip));
+ const screw=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.22,24),steel);screw.rotation.x=Math.PI/2;screw.position.z=0;scis.add(screw);
+ scis.position.set(-1.45,-.2,.3);scis.rotation.z=-.35;scis.scale.setScalar(.62);
  // plovoucí perly
  const pearls=[];
  for(let i=0;i<9;i++){
@@ -199,7 +215,7 @@ function start(){
  function frame(){
   const t=clock.getElapsedTime();
   lock.rotation.y=reduce?.6:t*.35+mx*.4;lock.rotation.x=reduce?0:Math.sin(t*.6)*.05+my*.08;
-  lock.position.y=reduce?0:Math.sin(t*.8)*.1;
+  lock.position.y=reduce?0:Math.sin(t*.8)*.1;scis.rotation.y=reduce?.5:Math.sin(t*.5)*.6+mx*.3;scis.position.y=-.2+(reduce?0:Math.sin(t*.7+1)*.08);
   pearls.forEach(p=>{const u=p.userData,a=u.an+(reduce?0:t*u.s*.4);p.position.set(Math.cos(a)*u.r+(reduce?0:0),u.y+(reduce?0:Math.sin(t+u.an*3)*.15),Math.sin(a)*u.r)});
   renderer.render(scene,cam);
   if(!reduce)requestAnimationFrame(frame);

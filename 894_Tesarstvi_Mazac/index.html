@@ -31,7 +31,7 @@ h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(36px,5.4vw,64
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:40px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;border:2px solid var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink)}
 .story{max-width:760px;margin:auto;padding:30px clamp(16px,4vw,40px) 20px;position:relative}
-.story:before{content:"";position:absolute;left:calc(clamp(16px,4vw,40px) + 9px);top:60px;bottom:60px;width:2px;background:linear-gradient(var(--sage),var(--wood))}
+.story:before{content:"";position:absolute;left:calc(clamp(16px,4vw,40px) + 9px);top:110px;bottom:60px;width:2px;background:linear-gradient(var(--sage),var(--wood))}
 .story h2{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(30px,4vw,44px);margin:0 0 30px;line-height:1.1}
 .step{position:relative;padding:0 0 30px 52px}
 .step:before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:5px solid var(--sage)}
@@ -51,6 +51,8 @@ input,textarea{font:inherit;font-weight:400;padding:12px 14px;border:2px solid #
 textarea{min-height:110px;resize:vertical}
 footer{text-align:center;padding:26px 16px 96px;font-size:15px;color:var(--mute)}
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 26px;align-items:center;border-radius:40px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+@media(min-width:1000px){.hero{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:48px;grid-template-rows:1fr auto auto auto 1fr;text-align:left;padding-top:16px;padding-bottom:50px;align-items:start}
+.hero .ring{grid-column:2;grid-row:1/6;margin:0;width:min(560px,100%);justify-self:center}.hero h1{grid-column:1;grid-row:2}.hero p.lead{grid-column:1;grid-row:3;margin-left:0}.hero .btns{grid-column:1;grid-row:4;justify-content:flex-start}}
 @media(max-width:780px){.cwrap{grid-template-columns:1fr}.fab{display:inline-flex}header .tel{display:none}body{font-size:18px}.ring{margin-bottom:-20px}}
 </style>
 </head>
@@ -76,7 +78,6 @@ footer{text-align:center;padding:26px 16px 96px;font-size:15px;color:var(--mute)
 <div class="step"><h3>Poradenství a cenová nabídka</h3><p>Poradí s řešením a připraví cenovou nabídku, včetně dodání a dopravy materiálu.</p></div>
 </section>
 
-<div class="photo"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavjliVY3xiWR/9593.jpeg?fl=res,1200,,3" alt="Budova s novou střechou a střešními okny" loading="lazy"></div>
 
 <section class="contact" id="kontakt">
 <div class="cwrap">
@@ -111,7 +112,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(renderer.domElement);
@@ -146,10 +147,10 @@ const sc=sun.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-8;sc.far=30
 scene.add(new THREE.HemisphereLight('#e6f0e2','#b7c4b0',.7));
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-new ResizeObserver(size).observe(host);size();
+new ResizeObserver(()=>{size();if(reduce)renderer.render(scene,cam)}).observe(host);size();
 const t0=performance.now();
 function frame(now){const t=reduce?0:(now-t0)/1000;
-const a=.8+t*.12+mx*.5;const R=17.5;cam.position.set(Math.sin(a)*R,8.2-my*2,Math.cos(a)*R);cam.lookAt(0,1.1,0);
+const a=.8+t*.12+mx*.5;const R=19;cam.position.set(Math.sin(a)*R,8.2-my*2,Math.cos(a)*R);cam.lookAt(0,1.1,0);
 renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
 frame(t0);host.classList.add('ready');
 }catch(err){console.warn('WebGL nedostupné',err)}

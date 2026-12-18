@@ -43,7 +43,7 @@ h2{font-family:'Bodoni Moda',serif;font-weight:800;font-size:clamp(32px,4.6vw,56
 .mos img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
 .mos figcaption{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--mute);margin-top:6px}
 .m1{grid-column:span 3}.m1 img{aspect-ratio:3/2}
-.m2{grid-column:span 3}.m2 img{aspect-ratio:3/2}
+.m2{grid-column:span 3}.m2 img{aspect-ratio:2/1;object-position:50% 0}
 .m3,.m4,.m5,.m6{grid-column:span 2}.m3 img,.m4 img,.m5 img,.m6 img{aspect-ratio:4/3}
 .contact{max-width:1100px;margin:70px auto 0;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;border-top:3px double var(--ink);padding-top:40px}
 .bigtel{display:block;font-family:'Bodoni Moda',serif;font-weight:800;font-size:clamp(34px,7.6vw,68px);text-decoration:none;color:var(--red);line-height:1;margin:4px 0 14px;white-space:nowrap}
@@ -132,7 +132,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 host.appendChild(renderer.domElement);
@@ -176,7 +176,7 @@ const t0=performance.now();
 function frame(now){const t=reduce?2:(now-t0)/1000;
 const sx=Math.sin(t*.7)*1.2;sponge.position.set(sx-.2,surfaceY(Math.min(Math.abs(sx-.2),3.4)*Math.sign(sx-.2),0.2)+.32,.2);sponge.rotation.y=Math.sin(t*.7)*.2;sponge.rotation.z=-Math.cos(t*.7)*.12;
 bubs.forEach(b=>{const u=b.userData;const p=((t*u.sp+u.ph)%1);b.position.set(u.x+Math.sin(t*.6+u.ph)*.3,.9+p*3.4,u.z);b.scale.setScalar(p>.92?1-(p-.92)*12:1)});
-const a=Math.sin(t*.2)*.5+mx*.3;const R=11.8*Math.max(1,1.8/cam.aspect);cam.position.set(Math.sin(a)*R,5.5+R*.08-my*1.2,Math.cos(a)*R);cam.lookAt(.4,1.2,0);
+const a=Math.sin(t*.2)*.5+mx*.3;const R=11.8*Math.max(1,1.8/cam.aspect);cam.position.set(Math.sin(a)*R,5.5+R*.08-my*1.2,Math.cos(a)*R);cam.lookAt(.4,.3,0);
 renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
 frame(t0);host.classList.add('ready');
 }catch(err){console.warn('WebGL nedostupné',err)}

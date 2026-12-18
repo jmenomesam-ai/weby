@@ -65,7 +65,7 @@ footer{background:var(--white);padding:24px 18px 96px;text-align:center;color:va
  .stage canvas{position:relative;height:72vw;min-height:300px;max-height:480px}
  .top{position:relative;padding:16px 18px 0}
  .fb{position:absolute;left:25%;top:20%;width:50%}
- .headline{position:relative;left:auto;bottom:auto;max-width:none;padding:6px 18px 84px}
+ .headline{position:relative;left:auto;bottom:auto;max-width:none;padding:22px 18px 84px}
  .replay{right:auto;left:18px;bottom:12px}
  .cols{grid-template-columns:1fr}
  .fab{display:inline-flex}
@@ -92,8 +92,8 @@ footer{background:var(--white);padding:24px 18px 96px;text-align:center;color:va
 <section class="sec" id="sluzby">
   <div class="pad"><h2 class="reveal">Co zhotovuji</h2><p class="lead reveal">Dřevo, které nese střechu i celou stavbu. Přejeďte do strany.</p></div>
   <div class="rail" tabindex="0" aria-label="Služby, posouvejte do strany">
-    <article class="reveal"><div><span class="n">01</span><h3>Dřevěné konstrukční systémy</h3><p>Nosné konstrukce ze dřeva pro stavby, od základního rámu až po hotový systém.</p></div></article>
-    <article class="reveal"><div><span class="n">02</span><h3>Krovy</h3><p>Střešní konstrukce, které nesou krytinu a odolávají počasí. Tesařská práce na míru střeše.</p></div></article>
+    <article class="reveal"><div><span class="n">01</span><h3>Dřevěné konstrukční systémy</h3><p>Realizace dřevěných konstrukčních systémů.</p></div></article>
+    <article class="reveal"><div><span class="n">02</span><h3>Krovy</h3><p>Realizace krovů.</p></div></article>
     <article class="reveal"><div><span class="n">03</span><h3>Domluva předem</h3><p>Zavolejte a popište, co stavíte. Společně probereme, jak na to.</p></div></article>
   </div>
 </section>
@@ -171,7 +171,7 @@ const ptr={x:0,y:0};let drag=0,lx=0,dr=false;
 addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width-.5;ptr.y=(e.clientY-r.top)/r.height-.5;if(dr){drag+=(e.clientX-lx)*.008;lx=e.clientX}});
 canvas.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX;canvas.setPointerCapture(e.pointerId)});addEventListener('pointerup',()=>dr=false);
 let asp=1;
-function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);asp=w/h;camera.aspect=asp;camera.updateProjectionMatrix();if(asp>1.3)camera.setViewOffset(w,h,-w*.17,-h*.02,w,h);else camera.clearViewOffset()}
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);asp=w/h;camera.aspect=asp;camera.updateProjectionMatrix();if(asp>1.3)camera.setViewOffset(w,h,-w*.21,-h*.02,w,h);else camera.clearViewOffset()}
 new ResizeObserver(size).observe(canvas);size();
 let t0=performance.now();document.getElementById('replay').onclick=()=>{t0=performance.now()};
 let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(stage);
@@ -182,7 +182,7 @@ function frame(){
  const kp=ease(cl((t-.4-NT*.45)/1.2));purl.position.y=(1-kp)*5;purl.position.x=0;
  laths.forEach((l,i)=>{const k=ease(cl((t-.4-NT*.45-1.1-i*.12)/.9));l.position.y=l.userData.y??(l.userData.y=l.position.y);l.position.y=l.userData.y+(1-k)*5});
  const a=.6+drag+(reduce?0:Math.sin(t*.18)*.3)+ptr.x*.5;
- camera.position.set(Math.sin(a)*17,6.2-ptr.y*1.5,Math.cos(a)*17);camera.lookAt(0,2.2,0);
+ camera.position.set(Math.sin(a)*19.5,6.6-ptr.y*1.5,Math.cos(a)*19.5);camera.lookAt(0,2.2,0);
  renderer.render(scene,camera)}
 if(reduce)frame();else renderer.setAnimationLoop(()=>{if(vis)frame()});
 }catch(e){console.warn(e);document.getElementById('fb').style.display='block'}

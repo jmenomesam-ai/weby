@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karel Sedláček | Čalounictví a autočalounictví, Hodějice</title>
+<meta name="description" content="Čalounictví, autočalounictví, výroba a opravy čalouněného nábytku na zakázku, kožené sedačky a kožené čalounění. Hodějice 203.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;0,700;1,400&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--char:#15151a;--char2:#1f1f26;--brass:#c8a35b;--brass2:#e6cf9a;--cream:#efe8da;--cog:#8a4a28}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',system-ui,sans-serif;background:var(--char);color:var(--cream);font-size:17.5px;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Spectral',serif;font-weight:300;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.top{background:#000;color:#d8cfbc;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35}
+.top b{color:#fff;font-weight:600}
+.split{display:grid;grid-template-columns:5fr 6fr;min-height:min(90vh,820px)}
+.left{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,56px);border-right:1px solid rgba(200,163,91,.35)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:'Spectral';font-size:20px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--brass2)}
+.tl{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--brass);color:var(--brass2);text-decoration:none;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.k{color:var(--brass);letter-spacing:.24em;font-size:12.5px;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(42px,6vw,88px);font-weight:300;margin:14px 0 20px;letter-spacing:-.01em}
+h1 em{color:var(--brass2);font-style:italic}
+.left p{max-width:34ch;color:#cfc7b8;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;background:var(--brass);color:#16130c;text-decoration:none;font-weight:700;letter-spacing:.06em;margin-top:26px;border:0;font-family:inherit;font-size:16px;cursor:pointer;text-transform:uppercase}
+.right{position:relative;background:radial-gradient(70% 70% at 55% 45%,#34343f,#15151a 75%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+section{padding:clamp(56px,8vw,110px) clamp(16px,5vw,64px)}
+.wrap{max-width:1160px;margin:0 auto}
+h2{font-size:clamp(32px,4.8vw,58px)}
+.rows{margin-top:36px;border-top:1px solid rgba(200,163,91,.4)}
+.rows a,.rows div.r{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid rgba(200,163,91,.4);align-items:baseline;text-decoration:none}
+.rows b{font-family:'Spectral';color:var(--brass);font-weight:300;font-size:28px}
+.rows span{font-family:'Spectral';font-size:clamp(24px,3.4vw,40px);font-weight:300}
+.rate{background:var(--char2);text-align:center;border-top:1px solid rgba(200,163,91,.3);border-bottom:1px solid rgba(200,163,91,.3)}
+.rate b{display:block;font-family:'Spectral';font-weight:300;font-size:clamp(80px,16vw,200px);line-height:.9;color:var(--brass2)}
+.rate span{color:#cfc7b8;letter-spacing:.04em}
+.contact{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,70px)}
+.bigtel{display:block;font-family:'Spectral';font-weight:300;font-size:clamp(32px,6vw,68px);color:var(--brass2);text-decoration:none;white-space:nowrap;margin:10px 0 14px}
+.info>*{margin-bottom:12px}
+.info small{display:block;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.info a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass)}
+form{display:grid;gap:14px;border:1px solid rgba(200,163,91,.4);padding:clamp(20px,3vw,36px);background:var(--char2)}
+label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;display:grid;gap:6px;color:var(--brass2)}
+input,textarea{font:inherit;font-size:17px;padding:12px 14px;border:1px solid rgba(200,163,91,.45);background:#0e0e12;color:var(--cream);min-height:48px;width:100%;letter-spacing:0;text-transform:none}
+textarea{min-height:110px}
+footer{padding:28px 16px 100px;text-align:center;color:#8f8777;font-size:14px;border-top:1px solid rgba(200,163,91,.25)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--brass);color:#16130c;text-decoration:none;font-weight:700;min-height:54px;padding:0 28px;align-items:center;box-shadow:0 12px 28px -8px #000;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:860px){.split,.contact{grid-template-columns:1fr}.split{min-height:0}.right{height:58vh;min-height:360px;order:-1}.left{border-right:0;gap:30px}.fab{display:inline-flex}.tl{display:none}}
+@media(max-width:420px){.bigtel{font-size:clamp(24px,8.2vw,32px)}.logo{font-size:16px}.rows a,.rows div.r{grid-template-columns:44px 1fr}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>Karel Sedláček</b> – návrh k nezávaznému posouzení</div>
+<main>
+<div class="split" id="top">
+  <div class="left">
+    <div class="bar"><a class="logo" href="#top">Karel Sedláček</a><a class="tl" href="tel:+420723009042">723 009 042</a></div>
+    <div>
+      <div class="k">Čalounictví · Hodějice</div>
+      <h1>Kůže a látka <em>na míru.</em></h1>
+      <p>Provozujeme čalounictví, autočalounictví, výrobu a opravy čalouněného nábytku na zakázku, kožené sedačky i kožené čalounění.</p>
+      <a class="btn" href="tel:+420723009042">Zavolat 723 009 042</a>
+    </div>
+    <div class="k" style="color:#8f8777">Hodějice 203 · 684 01</div>
+  </div>
+  <div class="right"><div id="stage"><div id="fallback"><svg viewBox="0 0 280 160" width="70%" aria-hidden="true"><rect x="30" y="50" width="220" height="60" rx="18" fill="#8a4a28"/><rect x="14" y="70" width="40" height="70" rx="16" fill="#6e381c"/><rect x="226" y="70" width="40" height="70" rx="16" fill="#6e381c"/><rect x="50" y="100" width="180" height="40" rx="14" fill="#9d5a33"/></svg></div></div></div>
+</div>
+
+<section><div class="wrap">
+  <div class="k">Co nabízí</div>
+  <h2 style="margin-top:8px">Řemeslo pro dům i auto</h2>
+  <div class="rows">
+    <div class="r"><b>I</b><span>Čalounictví</span></div>
+    <div class="r"><b>II</b><span>Autočalounictví</span></div>
+    <div class="r"><b>III</b><span>Výroba a opravy čalouněného nábytku na zakázku</span></div>
+    <div class="r"><b>IV</b><span>Kožené sedačky a kožené čalounění</span></div>
+    <div class="r"><b>V</b><span>Výroba čalouněného nábytku na míru</span></div>
+  </div>
+</div></section>
+
+<section class="rate"><div class="wrap"><b>96 %</b><span>spokojenosti · 3 hodnocení na Firmy.cz</span></div></section>
+
+<section id="kontakt"><div class="wrap contact">
+  <div>
+    <div class="k">Kontakt</div>
+    <h2 style="margin-top:8px">Domluvte si zakázku</h2>
+    <a class="bigtel" href="tel:+420723009042">+420 723 009 042</a>
+    <div class="info">
+      <a href="mailto:calounictvisedlacek@seznam.cz"><small>E-mail</small>calounictvisedlacek@seznam.cz</a>
+      <div><small>Adresa</small>Hodějice 203, 684 01</div>
+      <a href="https://mapy.cz/zakladni?q=Hod%C4%9Bjice%20203%2C%20684%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+  </div>
+  <form id="f">
+    <label>Jméno<input name="jm" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Vaše zakázka<textarea name="zp" required></textarea></label>
+    <button class="btn" style="margin-top:0" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+</main>
+<footer>Karel Sedláček · Hodějice 203</footer>
+<a class="fab" href="tel:+420723009042" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+  location.href='mailto:calounictvisedlacek@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.8;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const spot=new THREE.SpotLight(0xffe3b0,260,30,.55,.6,1.6);spot.position.set(-4,9,6);spot.target.position.set(0,1,0);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.bias=-.0004;scene.add(spot,spot.target);
+  const rim=new THREE.DirectionalLight(0xb9c6ff,.9);rim.position.set(5,3,-4);scene.add(rim);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshStandardMaterial({color:0x1d1d24,roughness:.35,metalness:.3}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const rug=new THREE.Mesh(new THREE.CircleGeometry(3.6,64),new THREE.MeshStandardMaterial({color:0x2a2420,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.y=.005;rug.receiveShadow=true;scene.add(rug);
+
+  // leather grain bump
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+  g.fillStyle='#808080';g.fillRect(0,0,256,256);let q=13;
+  for(let i=0;i<5200;i++){q=(q*16807)%2147483647;const x=q%256;q=(q*16807)%2147483647;const y=q%256;g.fillStyle=`rgba(${q%2?0:255},${q%2?0:255},${q%2?0:255},.22)`;g.beginPath();g.arc(x,y,1.5+(q%3),0,7);g.fill();}
+  const bump=new THREE.CanvasTexture(cv);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(6,3);
+  const leather=new THREE.MeshPhysicalMaterial({color:0x8a4a28,roughness:.42,clearcoat:.35,clearcoatRoughness:.35,bumpMap:bump,bumpScale:.9,sheen:.4,sheenColor:new THREE.Color(0xd49a6a)});
+  const brass=new THREE.MeshPhysicalMaterial({color:0xd4ac5a,metalness:1,roughness:.24});
+  const wood=new THREE.MeshPhysicalMaterial({color:0x2b1a10,roughness:.35,clearcoat:.7});
+  const sofa=new THREE.Group();scene.add(sofa);
+  const RB=(w,h,d,r,x,y,z,mat=leather)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,6,r),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;sofa.add(m);return m;};
+  RB(4.9,.7,2.0,.18,0,.95,0);
+  RB(2.2,.42,1.75,.17,-1.15,1.42,.18);RB(2.2,.42,1.75,.17,1.15,1.42,.18);
+  RB(4.9,1.9,.55,.2,0,2.15,-.78);
+  // arms with roll
+  for(const s of[-1,1]){RB(.6,1.2,2.0,.16,s*2.45,1.6,0);
+    const roll=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,2.0,40),leather);roll.rotation.x=Math.PI/2;roll.position.set(s*2.45,2.3,0);roll.castShadow=true;sofa.add(roll);
+    const face=new THREE.Mesh(new THREE.CircleGeometry(.36,40),leather);face.position.set(s*2.45,2.3,1.005);sofa.add(face);}
+  // tufted back panel: displaced plane
+  const BW=4.5,BH=1.55,SX=130,SY=44;
+  const pg=new THREE.PlaneGeometry(BW,BH,SX,SY);const pp=pg.attributes.position;
+  const cs=[];for(let r=0;r<3;r++)for(let c=0;c<8;c++){const x=-BW/2+.32+c*(BW-.64)/7+(r%2?.28:0);if(x<BW/2-.25&&x>-BW/2+.2)cs.push([x,-BH/2+.28+r*.5]);}
+  for(let i=0;i<pp.count;i++){
+    const x=pp.getX(i),y=pp.getY(i);
+    let m=9;for(const c of cs){const d=Math.hypot(x-c[0],(y-c[1])*1.0);if(d<m)m=d;}
+    const edge=Math.min(1,Math.min(BW/2-Math.abs(x),BH/2-Math.abs(y))/.18);
+    const pillow=.18*edge*(.65+.35*Math.cos(x*6.5)*Math.cos(y*7.2));
+    pp.setZ(i,pillow-.17*Math.exp(-Math.pow(m/.17,2))*edge);
+  }
+  pg.computeVertexNormals();
+  const panel=new THREE.Mesh(pg,leather);panel.position.set(0,2.2,-.5);panel.castShadow=true;panel.receiveShadow=true;sofa.add(panel);
+  const bt=new THREE.InstancedMesh(new THREE.SphereGeometry(.055,14,10),brass,cs.length);const m4=new THREE.Matrix4();
+  cs.forEach((c,i)=>{m4.setPosition(c[0],2.2+c[1],-.5-.0+.01);bt.setMatrixAt(i,m4);});sofa.add(bt);
+  // studs on the base front
+  const studs=new THREE.InstancedMesh(new THREE.SphereGeometry(.032,10,8),brass,48);
+  for(let i=0;i<48;i++){m4.setPosition(-2.35+i*(4.7/47),.78,1.012);studs.setMatrixAt(i,m4);}sofa.add(studs);
+  // legs
+  for(const x of[-2.2,2.2])for(const z of[-.8,.8]){
+    const leg=new THREE.Mesh(new THREE.LatheGeometry([[.01,0],[.08,0],[.1,.12],[.06,.3],[.1,.46],[.13,.6],[.01,.62]].map(p=>new THREE.Vector2(p[0],p[1])),20),wood);leg.position.set(x,0,z);leg.castShadow=true;sofa.add(leg);}
+  sofa.position.y=.2;sofa.rotation.y=-.35;
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  let aspect=1;
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function render(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const T=reduce?0:t;
+    sofa.rotation.y=-.4+Math.sin(T*.0004)*.3+mx*.5;
+    const f=aspect<.9?1.5:(aspect<1.3?1.2:1);
+    cam.position.set(mx*1.2,3.6*f+my*.6,12.8*f);cam.lookAt(0,1.7,0);
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

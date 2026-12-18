@@ -86,7 +86,7 @@ function boot(o){
   const cv=document.querySelector(o.canvas);let r;
   try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(!r.getContext())return}catch(e){return}
   document.documentElement.classList.add('gl');
-  r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  r.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
   r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
   r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure||1;r.outputColorSpace=THREE.SRGBColorSpace;
   const scene=new THREE.Scene();
@@ -117,7 +117,7 @@ function polish(col,glow){const g=new THREE.Group();
  const cap=lathe([[0,1.6],[.28,1.6],[.3,1.7],[.3,2.9],[.26,3.0],[0,3.0]],std(0x15121f,{roughness:.2,clearcoat:1,metalness:.5}));g.add(cap);
  g.add(mesh(new THREE.TorusGeometry(.31,.04,10,32),std(0xd6b36a,{metalness:1,roughness:.25}),0,1.75,0).rotateX(Math.PI/2));
  return g}
-boot({canvas:'#c',cam:[0,1.8,13.5],target:[innerWidth>860?-2.6:0,1.2,0],fov:34,key:1.2,keyColor:0xbfa8ff,hemi:.25,sky:0x6a5cff,gnd:0x22184f,narrow:.8,exposure:1.1,fog:0x120f2b,fogN:12,fogF:26,build(scene){
+boot({canvas:'#c',cam:[0,1.8,13.5],target:[innerWidth>860?-3.2:0,1.2,0],fov:34,key:1.2,keyColor:0xbfa8ff,hemi:.25,sky:0x6a5cff,gnd:0x22184f,narrow:.8,exposure:1.1,fog:0x120f2b,fogN:12,fogF:26,build(scene){
  const items=[[0xff5cb8,-1.9,.0,0,.5],[0x5fe3ff,0,.4,-.6,-.4],[0xb78bff,1.9,-.2,.2,.8]].map(([c,x,y,z,r])=>{const p=polish(c,.35);p.position.set(x,y,z);p.rotation.z=r*.3;scene.add(p);p.userData={y,r};return p});
  const l1=new THREE.PointLight(0xff5cb8,30,14);l1.position.set(-4,3,3);scene.add(l1);const l2=new THREE.PointLight(0x5fe3ff,30,14);l2.position.set(4,2,3);scene.add(l2);
  const st=[];const sm=std(0xffffff,{emissive:0xffffff,emissiveIntensity:2});for(let i=0;i<50;i++){const s=mesh(new THREE.SphereGeometry(.02+Math.random()*.03,8,6),sm);s.castShadow=false;s.position.set((Math.random()-.5)*14,Math.random()*7-1,(Math.random()-.5)*8-2);s.userData={o:Math.random()*6,s:.5+Math.random()*1.5};scene.add(s);st.push(s)}

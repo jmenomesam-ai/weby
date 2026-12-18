@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čalounictví Jaroslav Malý | Sedlec</title>
+<meta name="description" content="Opravy čalouněného nábytku s možností výběru z velkého množství látek. Sedlec 305.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--terra:#c4572f;--olive:#6b7240;--cream:#faf1e0;--sand:#ecd9b8;--deep:#3b2418;--sea:#2f6f86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya Sans',system-ui,sans-serif;background:var(--cream);color:var(--deep);font-size:19px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Alegreya',serif;font-weight:800;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:6px}
+.top{background:var(--deep);color:#f4e5c9;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35}
+.top b{color:#fff}
+.tiles{height:14px;background:repeating-linear-gradient(90deg,var(--terra) 0 28px,var(--cream) 28px 36px,var(--sea) 36px 64px,var(--cream) 64px 72px,var(--olive) 72px 100px,var(--cream) 100px 108px)}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:20px clamp(16px,4vw,40px)}
+.logo{font-family:'Alegreya';font-weight:800;font-size:25px;text-decoration:none}
+.logo i{color:var(--terra);font-style:italic}
+.tl{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--terra);color:#fff;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{max-width:1200px;margin:0 auto;padding:10px clamp(16px,4vw,40px) 80px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:end}
+.eb{font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);font-size:14px}
+h1{font-size:clamp(46px,7vw,96px);margin:12px 0 20px;letter-spacing:-.02em}
+h1 i{color:var(--terra);font-weight:500}
+.lead{font-size:22px;max-width:30ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;font-size:19px;border:2px solid var(--terra);font-family:inherit;cursor:pointer}
+.btn.o{background:transparent;color:var(--deep);border-color:var(--deep)}
+.window{position:relative;aspect-ratio:4/5;max-height:640px;margin-left:auto;width:100%;max-width:520px;border-radius:999px 999px 24px 24px;background:linear-gradient(180deg,#f9d9b0,#f3b68a 60%,#e59a6c);border:12px solid var(--sand);box-shadow:0 0 0 6px var(--terra),0 40px 60px -40px rgba(60,30,10,.6);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+section{padding:clamp(50px,7vw,100px) clamp(16px,5vw,64px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(34px,5vw,60px);margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.chips span{width:68px;height:68px;border-radius:50% 50% 50% 8px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
+.olive{background:var(--olive);color:#f5efd8}
+.olive h2{color:#fff}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.bigtel{display:block;font-family:'Alegreya';font-weight:800;font-size:clamp(34px,6.2vw,70px);color:var(--terra);text-decoration:none;white-space:nowrap;margin:8px 0 14px}
+.rows>*{margin-bottom:12px}
+.rows small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8b6b4a;font-weight:700}
+.rows a{text-decoration:underline;text-underline-offset:4px;font-weight:500}
+form{display:grid;gap:14px;background:#fff9ec;border:2px solid var(--sand);border-radius:28px;padding:clamp(20px,3vw,34px)}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border:2px solid var(--sand);background:#fff;border-radius:14px;min-height:48px;width:100%;color:var(--deep)}
+textarea{min-height:110px}
+footer{padding:26px 16px 100px;text-align:center;font-size:14px;color:#8b6b4a}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;min-height:54px;padding:0 28px;border-radius:999px;align-items:center;box-shadow:0 12px 28px -8px rgba(60,20,0,.6)}
+@media(max-width:860px){.hero,.two,.contact{grid-template-columns:1fr}.window{margin:0 auto;max-width:420px}.fab{display:inline-flex}.tl{display:none}}
+@media(max-width:420px){.bigtel{font-size:clamp(26px,8.6vw,34px)}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>Čalounictví Jaroslav Malý</b> – návrh k nezávaznému posouzení</div>
+<div class="tiles"></div>
+<nav><a class="logo" href="#top">Čalounictví <i>Jaroslav Malý</i></a><a class="tl" href="tel:+420773157077">773 157 077</a></nav>
+<main>
+<div class="hero" id="top">
+  <div>
+    <div class="eb">Sedlec · opravy nábytku</div>
+    <h1>Nová látka, <i>stará láska.</i></h1>
+    <p class="lead">Nabízím opravy čalouněného nábytku s možností výběru z velkého množství látek.</p>
+    <div class="btns"><a class="btn" href="tel:+420773157077">Zavolat 773 157 077</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="window"><div id="stage"><div id="fallback"><svg viewBox="0 0 200 240" width="60%" aria-hidden="true"><rect x="30" y="120" width="140" height="40" rx="20" fill="#c4572f"/><rect x="40" y="160" width="120" height="40" rx="20" fill="#6b7240"/><rect x="50" y="80" width="100" height="40" rx="20" fill="#2f6f86"/></svg></div></div></div>
+</div>
+
+<section class="olive"><div class="wrap two">
+  <div><h2>Velký výběr látek</h2><p style="font-size:21px">Čalouněný nábytek, který si zaslouží další roky. Látku na opravu si můžete vybrat z velkého množství.</p></div>
+  <div class="chips" aria-hidden="true"><span style="background:#c4572f"></span><span style="background:#e9c46a"></span><span style="background:#f4e3c1"></span><span style="background:#2f6f86"></span><span style="background:#8a9a5b"></span><span style="background:#8c3b26"></span><span style="background:#d9a27a"></span><span style="background:#3b2418"></span></div>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+  <div>
+    <div class="eb">Kontakt</div>
+    <h2 style="margin-top:8px">Ozvěte se</h2>
+    <a class="bigtel" href="tel:+420773157077">+420 773 157 077</a>
+    <div class="rows">
+      <a href="mailto:j.maly305@seznam.cz"><small>E-mail</small>j.maly305@seznam.cz</a>
+      <div><small>Adresa</small>Sedlec 305, 691 21</div>
+      <a href="https://mapy.cz/zakladni?q=Sedlec%20305%2C%20691%2021" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+  </div>
+  <form id="f">
+    <label>Jméno<input name="jm" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co potřebujete opravit<textarea name="zp" required></textarea></label>
+    <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+</main>
+<div class="tiles"></div>
+<footer>Čalounictví Jaroslav Malý · Sedlec 305</footer>
+<a class="fab" href="tel:+420773157077" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+  location.href='mailto:j.maly305@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fabric(kind){
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const P={
+    stripe:['#c4572f','#f4e3c1'],check:['#6b7240','#e9e2c0'],dots:['#2f6f86','#f4e3c1'],herring:['#d9a02b','#8c5a1c'],flower:['#f4e3c1','#c4572f'],plain:['#8c3b26','#7a3220']};
+  const [a,b]=P[kind];g.fillStyle=a;g.fillRect(0,0,256,256);g.fillStyle=b;
+  if(kind==='stripe'){for(let x=0;x<256;x+=64){g.fillRect(x+10,0,26,256);}}
+  if(kind==='check'){for(let y=0;y<256;y+=64)for(let x=0;x<256;x+=64){g.globalAlpha=.55;g.fillRect(x,y,32,32);g.fillRect(x+32,y+32,32,32);}g.globalAlpha=1;}
+  if(kind==='dots'){for(let y=16;y<256;y+=48)for(let x=(y/48%2)*24+16;x<256;x+=48){g.beginPath();g.arc(x,y,9,0,7);g.fill();}}
+  if(kind==='herring'){g.strokeStyle=b;g.lineWidth=7;for(let y=0;y<256;y+=32){for(let x=0;x<256;x+=32){g.beginPath();g.moveTo(x,y+30);g.lineTo(x+16,y+2);g.lineTo(x+32,y+30);g.stroke();}}}
+  if(kind==='flower'){for(let y=32;y<256;y+=64)for(let x=32+(y/64%2)*32;x<256;x+=64){for(let k=0;k<6;k++){g.beginPath();g.ellipse(x+Math.cos(k*1.047)*10,y+Math.sin(k*1.047)*10,8,5,k*1.047,0,7);g.fill();}g.fillStyle='#6b7240';g.beginPath();g.arc(x,y,5,0,7);g.fill();g.fillStyle=b;}}
+  const id=g.getImageData(0,0,256,256),d=id.data;let q=kind.length*7;
+  for(let i=0;i<d.length;i+=4){q=(q*16807)%2147483647;const n=((q/2147483647)-.5)*26;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}
+  g.putImageData(id,0,0);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;
+}
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xffe2b8,2.6);sun.position.set(-4,6,5);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.radius=6;sun.shadow.bias=-.0004;scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.3}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  const floorGlow=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),new THREE.MeshStandardMaterial({color:0xefd3a6,roughness:.9}));floorGlow.rotation.x=-Math.PI/2;floorGlow.position.y=-.01;floorGlow.receiveShadow=true;scene.add(floorGlow);
+
+  const stack=new THREE.Group();scene.add(stack);
+  const kinds=['stripe','check','dots','herring','flower','plain'];
+  const coreMat=new THREE.MeshStandardMaterial({color:0xd7c3a0,roughness:.8});
+  function bolt(kind,len,r){
+    const g=new THREE.Group();
+    const t=fabric(kind);t.repeat.set(len*.7,2.6);
+    const mat=new THREE.MeshPhysicalMaterial({map:t,roughness:.92,sheen:.6,sheenColor:new THREE.Color(0xffffff)});
+    const cyl=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,64,1,true),mat);cyl.rotation.z=Math.PI/2;cyl.castShadow=true;cyl.receiveShadow=true;g.add(cyl);
+    for(const s of[-1,1]){const cap=new THREE.Mesh(new THREE.RingGeometry(.09,r,48),new THREE.MeshStandardMaterial({map:t,roughness:.95,side:THREE.DoubleSide}));cap.position.x=s*len/2;cap.rotation.y=Math.PI/2;g.add(cap);
+      const core=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,len+.18,16),coreMat);core.rotation.z=Math.PI/2;g.add(core);}
+    return g;
+  }
+  const LEN=2.6,RR=.56;
+  const layout=[[-1.2,RR,0,0],[0,RR,0,1],[1.2,RR,0,2],[-.6,RR+.98,0,3],[.6,RR+.98,0,4],[0,RR+1.96,0,5]];
+  layout.forEach(([x,y,z,k],i)=>{const b=bolt(kinds[k],LEN,RR);b.position.set(x*1.0,y,z);b.rotation.y=(i%2?.06:-.05);stack.add(b);});
+  stack.position.set(-.3,0,0);
+
+  // swatch fan
+  const fan=new THREE.Group();
+  const FN=7;
+  for(let i=0;i<FN;i++){
+    const t=fabric(kinds[i%6]);t.repeat.set(1.2,2.8);
+    const sw=new THREE.Mesh(new RoundedBoxGeometry(.5,2.5,.04,3,.02),new THREE.MeshPhysicalMaterial({map:t,roughness:.9}));
+    const arm=new THREE.Group();sw.position.y=1.25;sw.castShadow=true;arm.add(sw);
+    arm.rotation.z=(i-(FN-1)/2)*.19;arm.position.z=i*.045;fan.add(arm);
+  }
+  const rivet=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.45,20),new THREE.MeshPhysicalMaterial({color:0xcfa14a,metalness:1,roughness:.25}));rivet.rotation.x=Math.PI/2;rivet.position.z=.15;fan.add(rivet);
+  fan.position.set(2.3,.35,1.7);fan.rotation.set(-.25,-.35,.0);scene.add(fan);
+  const fanBase=fan.position.clone();
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  let aspect=1;
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function render(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const T=reduce?0:t;
+    stack.rotation.y=Math.sin(T*.0004)*.3-.25+mx*.4;
+    fan.rotation.z=Math.sin(T*.001)*.06;fan.position.y=fanBase.y+Math.sin(T*.0012)*.1;
+    cam.position.set(mx*.8,4.2+my*.5,14.8);cam.lookAt(.5,1.7,0);
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

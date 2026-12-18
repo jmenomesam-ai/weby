@@ -143,7 +143,7 @@ if(hasGL()){try{start()}catch(e){console.error(e)}}
 function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;if(rep)t.repeat.set(...rep);return t}
 function start(){
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
 host.appendChild(r.domElement);
 const scene=new THREE.Scene();
@@ -196,7 +196,7 @@ let mx=0,my=0;host.addEventListener('pointermove',e=>{const b=host.getBoundingCl
 const clock=new THREE.Clock();
 function tick(){const t=reduce?9:clock.getElapsedTime();
  const a=-.35+Math.sin(t*.25)*.28+mx*.5;
- const d=host.clientWidth/host.clientHeight<1?14:16;
+ const d=host.clientWidth/host.clientHeight<1?18:17;
  cam.position.set(Math.sin(a)*d,5.4-my*1.4,Math.cos(a)*d);cam.lookAt(.5,1.0,0);
  for(const s of stones){const k=THREE.MathUtils.clamp((t-.5-s.userData.t*3)/.5,0,1);const e=1-Math.pow(1-k,3);s.scale.setScalar(Math.max(e,.001))}
  r.render(scene,cam)}

@@ -137,7 +137,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -189,7 +189,7 @@ if(renderer){
  let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
  let wide=true;
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;wide=innerWidth>860;
-  if(wide){grp.position.x=2.4;cam.position.set(0,2.6,10.5);}else{grp.position.x=0;cam.position.set(0,2.6,Math.max(10.5,7.4/(cam.aspect*.6)))}
+  if(wide){grp.position.x=3.0;cam.position.set(0,2.6,10.5);}else{grp.position.x=0;cam.position.set(0,2.6,Math.max(10.5,7.4/(cam.aspect*.6)))}
   cam.updateProjectionMatrix()}
  addEventListener('resize',size);size();
  const clock=new THREE.Clock();
@@ -198,7 +198,7 @@ if(renderer){
   grp.rotation.y=-.55+Math.sin(t*.35)*.3+mx*.5;
   lidPivot.rotation.x=-1.85+Math.sin(t*.8)*.04;
   fl.forEach(([o,p,sp,am])=>{o.position.y+=Math.sin(t*sp+p)*.0035;o.rotation.z+=.003*(p%2?1:-1);o.rotation.y=t*.4+p});
-  cam.position.y=2.6-my*.8;cam.lookAt(wide?1.6:0,.5,0);
+  cam.position.y=2.6-my*.8;cam.lookAt(wide?1.8:0,.5,0);
   renderer.render(scene,cam);
   if(!still)requestAnimationFrame(frame);
  }

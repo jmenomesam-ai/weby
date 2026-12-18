@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zdanica Milan, s.r.o. – malířské a natěračské práce, Přerov</title>
+<meta name="description" content="Malířské a natěračské práce. Přerov I-Město.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--blue:#1b44d8;--ink:#0c0d12;--paper:#fafaf8;--grey:#e8e8e4;--mute:#62646e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Epilogue',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:18px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.strip{background:var(--blue);color:#fff;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35}
+header{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;padding:16px clamp(16px,4vw,56px);border-bottom:2px solid var(--ink);gap:10px}
+.logo{grid-column:1/8;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.hp{grid-column:8/13;justify-self:end;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hp:hover{color:var(--blue)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:2px solid var(--ink)}
+.txt{grid-column:1/6;padding:clamp(28px,4vw,64px) clamp(16px,3vw,48px) clamp(28px,4vw,64px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.kick{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1{font-weight:800;font-size:clamp(42px,5.4vw,86px);line-height:.95;letter-spacing:-.05em;margin:14px 0 22px}
+h1 em{font-family:'Lora',serif;font-weight:400;font-style:italic;letter-spacing:-.03em;color:var(--blue)}
+.lead{font-size:20px;color:#2d2f38;max-width:30ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--blue);color:#fff;font-weight:600;font-size:19px;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{grid-column:6/13;position:relative;min-height:560px;border-left:2px solid var(--ink);background:var(--grey)}
+.stage::before{content:"";position:absolute;left:8%;top:12%;width:56%;aspect-ratio:1;border-radius:50%;background:var(--blue)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.fb svg{width:60%}
+.chips{display:grid;grid-template-columns:repeat(12,1fr);height:44px}
+.chips i{display:block}
+section{padding:clamp(56px,8vw,110px) clamp(16px,4vw,56px)}
+.head{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-bottom:40px}
+.head h2{grid-column:1/8;font-weight:800;font-size:clamp(32px,4.6vw,68px);line-height:.98;letter-spacing:-.045em}
+.head p{grid-column:9/13;align-self:end;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.two article{padding:clamp(24px,4vw,56px) clamp(16px,3vw,40px) clamp(30px,4vw,60px) 0;border-bottom:2px solid var(--ink)}
+.two article+article{padding-left:clamp(16px,3vw,40px);border-left:2px solid var(--ink)}
+.two b{font-size:clamp(70px,9vw,140px);font-weight:800;letter-spacing:-.07em;line-height:.9;color:var(--blue);display:block}
+.two h3{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;margin:18px 0 8px}
+.two p{color:var(--mute);max-width:34ch}
+.contact{background:var(--ink);color:#fff}
+.cg{display:grid;grid-template-columns:repeat(12,1fr);gap:30px 20px}
+.cg .l{grid-column:1/8}
+.cg .r{grid-column:9/13}
+.tel{display:block;font-weight:800;font-size:clamp(34px,5.6vw,88px);letter-spacing:-.05em;text-decoration:none;line-height:1;white-space:nowrap;margin:14px 0 26px}
+.tel:hover{color:#8aa4ff}
+.contact h2{font-weight:800;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.04em}
+.contact .btn{font-size:22px;min-height:64px;padding:0 44px}
+.rows p{margin-bottom:16px;overflow-wrap:anywhere}
+.rows b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8aa4ff;font-weight:600}
+.rows a{text-underline-offset:4px}
+footer{background:var(--ink);color:#9a9caa;padding:0 clamp(16px,4vw,56px) 100px;font-size:14px}
+.fab{display:none}
+@media(max-width:900px){
+ header .logo{grid-column:1/9}.hp{grid-column:9/13}
+ .txt,.stage{grid-column:1/13}
+ .stage{border-left:0;border-top:2px solid var(--ink);min-height:440px}
+ .head h2,.head p{grid-column:1/13}
+ .two{grid-template-columns:1fr}
+ .two article+article{border-left:0;padding-left:0}
+ .two article{padding-right:0}
+ .cg .l,.cg .r{grid-column:1/13}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--blue);color:#fff;font-weight:800;font-size:18px;text-decoration:none;align-items:center;box-shadow:0 8px 24px #0006}
+}
+@media(max-width:420px){.logo{font-size:15px}.hp{font-size:15px}.tel{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Zdanica Milan, s.r.o. – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Zdanica Milan, s.r.o.</a><a class="hp" href="tel:+420603981527">603 981 527</a></header>
+<main>
+<div class="hero">
+  <div class="txt">
+    <div>
+      <div class="kick">Malíř pokojů · Přerov</div>
+      <h1>Každá stěna <em>v pravé barvě.</em></h1>
+      <p class="lead">Provádím malířské a natěračské práce.</p>
+    </div>
+    <div class="cta"><a class="btn" href="tel:+420603981527">Zavolat 603 981 527</a><a class="btn o" href="#prace">Co dělám</a></div>
+  </div>
+  <div class="stage">
+    <div id="scene" aria-label="Trojrozměrná scéna: vějíř vzorníku barev se pomalu otevírá, kolem něj krouží barevné kapky a štětec"></div>
+    <div class="fb" aria-hidden="true"><svg viewBox="0 0 120 120"><g transform="translate(60 100)"><rect x="-6" y="-90" width="12" height="90" rx="3" fill="#1b44d8" transform="rotate(-50)"/><rect x="-6" y="-90" width="12" height="90" rx="3" fill="#0c0d12" transform="rotate(-25)"/><rect x="-6" y="-90" width="12" height="90" rx="3" fill="#e8e8e4" stroke="#0c0d12" transform="rotate(0)"/><rect x="-6" y="-90" width="12" height="90" rx="3" fill="#6f8cff" transform="rotate(25)"/><rect x="-6" y="-90" width="12" height="90" rx="3" fill="#1b44d8" transform="rotate(50)"/></g></svg></div>
+  </div>
+</div>
+<div class="chips" aria-hidden="true"><i style="background:#1b44d8"></i><i style="background:#3b63ea"></i><i style="background:#6f8cff"></i><i style="background:#a9bcff"></i><i style="background:#e8e8e4"></i><i style="background:#cfcfc8"></i><i style="background:#9a9a92"></i><i style="background:#62646e"></i><i style="background:#3a3c46"></i><i style="background:#1d1f27"></i><i style="background:#0c0d12"></i><i style="background:#1b44d8"></i></div>
+
+<section id="prace">
+  <div class="head"><h2>Co dělám</h2><p>Dvě věci, ale pořádně.</p></div>
+  <div class="two">
+    <article><b>01</b><h3>Malířské práce</h3><p>Provádím malířské práce.</p></article>
+    <article><b>02</b><h3>Natěračské práce</h3><p>Provádím natěračské práce.</p></article>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cg">
+    <div class="l">
+      <h2>Zavolejte, domluvíme se.</h2>
+      <a class="tel" href="tel:+420603981527">+420 603 981 527</a>
+      <a class="btn" href="tel:+420603981527">Zavolat</a>
+    </div>
+    <div class="r rows">
+      <p><b>Adresa</b>Interbrigadistů 232/17, 750 02 Přerov I-Město<br><a href="https://mapy.cz/zakladni?q=Interbrigadist%C5%AF%20232%2F17%2C%20750%2002%20P%C5%99erov%20I-M%C4%9Bsto" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Zdanica Milan, s.r.o. · Interbrigadistů 232/17, 750 02 Přerov I-Město · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420603981527" aria-label="Zavolat do firmy Zdanica Milan">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if(!hasGL()){ host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function cardGeo(w,h,d,r,b){
+  const iw=w-2*b, ih=h-2*b, x=-iw/2, y=0, s=new THREE.Shape();
+  s.moveTo(x+r,y); s.lineTo(x+iw-r,y); s.quadraticCurveTo(x+iw,y,x+iw,y+r);
+  s.lineTo(x+iw,y+ih-r); s.quadraticCurveTo(x+iw,y+ih,x+iw-r,y+ih);
+  s.lineTo(x+r,y+ih); s.quadraticCurveTo(x,y+ih,x,y+ih-r);
+  s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+  const hole=new THREE.Path(); hole.absarc(0,0.2,0.05,0,Math.PI*2,true); s.holes.push(hole);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:12});
+  g.translate(0,0,-(d-2*b)/2); return g;
+}
+function rgeo(w,h,d,r,b){
+  const iw=w-2*b, ih=h-2*b, x=-iw/2, y=-ih/2, s=new THREE.Shape();
+  s.moveTo(x+r,y); s.lineTo(x+iw-r,y); s.quadraticCurveTo(x+iw,y,x+iw,y+r);
+  s.lineTo(x+iw,y+ih-r); s.quadraticCurveTo(x+iw,y+ih,x+iw-r,y+ih);
+  s.lineTo(x+r,y+ih); s.quadraticCurveTo(x,y+ih,x,y+ih-r);
+  s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:10});
+  g.translate(0,0,-(d-2*b)/2); return g;
+}
+const sm=t=>t<0?0:t>1?1:t*t*(3-2*t);
+
+function boot(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,60);
+  const key=new THREE.DirectionalLight(0xffffff,2.3); key.position.set(-3,5,6); key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024); key.shadow.radius=6; key.shadow.bias=-0.0004;
+  Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20}); scene.add(key);
+
+  const palette=[0x1b44d8,0x2f58e6,0x4a72f0,0x6f8cff,0x9fb3ff,0xdfe5ff,0xf3f1ea,0xcfcfc8,0x9a9a92,0x62646e,0x3a3c46,0x15161c];
+  const g=new THREE.Group(); scene.add(g);
+  const fan=new THREE.Group(); fan.position.set(0,-0.6,0); g.add(fan);
+  const cards=[];
+  palette.forEach((c,i)=>{
+    const pivot=new THREE.Group(); fan.add(pivot);
+    const L=2.4, Wd=0.46;
+    const body=new THREE.Mesh(cardGeo(Wd,L,0.035,0.06,0.012),new THREE.MeshPhysicalMaterial({color:0xfbfaf6,roughness:0.7}));
+    body.castShadow=true; body.receiveShadow=true; pivot.add(body);
+    const tip=new THREE.Mesh(cardGeo(Wd-0.04,L*0.58,0.012,0.05,0.004),new THREE.MeshPhysicalMaterial({color:c,roughness:0.4,clearcoat:0.3}));
+    tip.position.set(0,L*0.4,0.03); tip.castShadow=false; pivot.add(tip);
+    pivot.position.z=i*0.04; pivot.userData={i}; cards.push(pivot);
+  });
+  const pin=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.6,24),new THREE.MeshStandardMaterial({color:0x15161c,metalness:0.8,roughness:0.3})); pin.rotation.x=Math.PI/2; pin.position.set(0,0.2-0.6,0.2); pin.castShadow=true; g.add(pin);
+
+  // kapky
+  const drops=[]; const dg=new THREE.SphereGeometry(1,32,24);
+  palette.slice(0,6).forEach((c,i)=>{ const m=new THREE.Mesh(dg,new THREE.MeshPhysicalMaterial({color:c,roughness:0.2,clearcoat:1})); const s=0.11+((i*37)%5)*0.025; m.scale.set(s,s*1.25,s); m.castShadow=true; m.userData={a:i/6*Math.PI*2,r:2.4+(i%3)*0.35,y:0.9+((i*53)%7)*0.2,s:0.3+(i%3)*0.1}; g.add(m); drops.push(m); });
+  // štětec
+  const brush=new THREE.Group(); g.add(brush);
+  const hd=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.07,1.5,20),new THREE.MeshStandardMaterial({color:0xe8d6b0,roughness:0.5})); hd.castShadow=true; brush.add(hd); hd.position.y=0.75;
+  const fe=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.085,0.35,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,metalness:1,roughness:0.25})); fe.position.y=-0.1; brush.add(fe); fe.castShadow=true;
+  const br=new THREE.Mesh(rgeo(0.22,0.4,0.09,0.03,0.01),new THREE.MeshPhysicalMaterial({color:0x1b44d8,roughness:0.5})); br.position.y=-0.46; br.castShadow=true; brush.add(br);
+  brush.position.set(2.4,-0.6,0.4); brush.rotation.z=-0.25;
+
+  g.position.y=-0.3;
+  const mouse={x:0,y:0},cur={x:0,y:0};
+  addEventListener('pointermove',e=>{ mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5; },{passive:true});
+  function size(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w/h<0.9?44:34; camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(host); size();
+  let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(host);
+  const clock=new THREE.Clock();
+  function render(){
+    const t=reduce?0:clock.getElapsedTime();
+    const open=reduce?1:sm(0.5-0.5*Math.cos(t*0.42))*1.0;
+    const spread=1.9*open+0.12;
+    cards.forEach(p=>{ const i=p.userData.i; p.rotation.z=(i/(cards.length-1)-0.5)*spread*-1; });
+    fan.rotation.y=reduce?-0.25:Math.sin(t*0.3)*0.3;
+    drops.forEach(d=>{ const u=d.userData; const a=u.a+(reduce?0:t*u.s); d.position.set(Math.cos(a)*u.r,u.y+(reduce?0:Math.sin(t*1.2+u.a)*0.12),Math.sin(a)*0.9); });
+    brush.rotation.z=-0.25+(reduce?0:Math.sin(t*0.9)*0.05);
+    cur.x+=(mouse.x-cur.x)*0.04; cur.y+=(mouse.y-cur.y)*0.04;
+    camera.position.set(cur.x*1.6,1.6-cur.y*0.8,10.5); camera.lookAt(0,0.6,0);
+    renderer.render(scene,camera);
+  }
+  if(reduce){ render(); addEventListener('resize',render); }
+  else renderer.setAnimationLoop(()=>{ if(visible) render(); });
+}
+</script>
+</body>
+</html>

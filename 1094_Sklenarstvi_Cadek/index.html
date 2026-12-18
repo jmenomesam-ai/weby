@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sklenářství Čadek – sklenářské práce, Brno-Židenice</title>
+<meta name="description" content="Sklenářské práce v Brně-Židenicích. Sklenářství Čadek, Táborská 3348/40. Tel. +420 548 531 628.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Libre+Franklin:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--navy:#0b2447;--blue:#1f5fbf;--ice:#e8f1fc;--line:#a7c3ea;--mute:#4c6288;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--white);color:var(--navy);line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.logo,.hph,.btn,.kick{font-family:'Manrope',system-ui,sans-serif}
+.bar{background:var(--navy);color:#cfe0f8;font-size:12.5px;text-align:center;padding:7px 14px;line-height:1.4;font-family:'Manrope'}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,56px)}
+.logo{text-decoration:none;font-weight:800;font-size:1.2rem;line-height:1.1;min-width:0}
+.logo span{color:var(--blue)}
+.hph{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,64px);align-items:center;max-width:1280px;margin:0 auto;padding:10px clamp(16px,4vw,56px) 70px}
+.disc{position:relative;width:100%;max-width:600px;aspect-ratio:1;justify-self:start}
+.disc::before,.disc::after{content:"";position:absolute;border-radius:50%;border:1px solid var(--line)}
+.disc::before{inset:-4%}
+.disc::after{inset:-9%;border-style:dashed}
+.in{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0,var(--ice) 55%,#cfe0f8 100%);overflow:hidden;box-shadow:0 40px 80px -40px rgba(11,36,71,.45)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%!important;height:100%!important;display:block}
+.nogl::before{content:"";position:absolute;left:30%;right:30%;top:22%;bottom:18%;border-radius:10px;background:linear-gradient(120deg,rgba(255,255,255,.9),#9fc4f0 60%,#6fa4e0);box-shadow:0 20px 40px -18px rgba(11,36,71,.5);border:3px solid #fff}
+.shop{margin:0;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,56px);align-items:center}
+.shop img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:60% 30%;border-radius:22px;box-shadow:0 40px 70px -40px rgba(11,36,71,.6);background:var(--ice)}
+.shop p{color:var(--mute);margin-top:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.kick{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:700}
+h1{font-weight:800;font-size:clamp(2.3rem,4.8vw,4rem);line-height:1.04;margin:14px 0 18px;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{color:var(--mute);max-width:28em;font-size:1.08rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
+.btn.o{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.rate{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:.92rem;font-weight:500;background:var(--ice);border-radius:999px;padding:8px 18px}
+.rate b{white-space:nowrap;font-family:'Manrope';color:var(--blue)}
+.sec{max-width:1180px;margin:0 auto;padding:60px clamp(16px,4vw,56px)}
+h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.02em}
+.dims{margin-top:34px;display:grid;gap:0}
+.dim{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:24px;padding:22px 0}
+.dim .ar{height:2px;background:var(--blue);position:relative}
+.dim .ar::before,.dim .ar::after{content:"";position:absolute;top:-6px;width:2px;height:14px;background:var(--blue)}
+.dim .ar::before{left:0}.dim .ar::after{right:0}
+.dim h3{font-size:1.25rem;margin-bottom:2px}
+.dim p{color:var(--mute)}
+.panel{margin:0 clamp(16px,4vw,56px);max-width:1180px;margin-inline:auto}
+.floating{margin:10px clamp(16px,4vw,56px) 60px;border-radius:28px;background:linear-gradient(135deg,var(--navy),#17408c);color:#fff;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);max-width:1180px;margin-inline:auto;box-shadow:0 50px 80px -40px rgba(11,36,71,.7)}
+.floating h2{color:#fff}
+.phone{display:block;font-family:'Manrope';font-weight:800;font-size:clamp(1.9rem,7.2vw,3.5rem);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;margin:8px 0}
+.mail,.map{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#cfe0f8}
+.addr{margin:10px 0;color:#cfe0f8}
+form{display:grid;gap:12px;background:#fff;color:var(--navy);border-radius:20px;padding:clamp(18px,3vw,28px)}
+label{font-size:.85rem;font-weight:600;display:grid;gap:5px;font-family:'Manrope'}
+input,textarea{font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--ice);min-height:46px;width:100%}
+textarea{min-height:100px;resize:vertical}
+form button{font-family:'Manrope';font-size:1rem;font-weight:700;min-height:52px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:16px 16px 96px}
+.fab{display:none}
+@media(max-width:900px){.shop{grid-template-columns:1fr}.hero,.floating{grid-template-columns:1fr}.disc{order:-1;max-width:420px;margin:14px auto 10px;justify-self:center;width:88%}.dim{grid-template-columns:70px 1fr;gap:16px}
+.fab{display:flex;position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--blue);align-items:center;justify-content:center;z-index:20;box-shadow:0 10px 26px rgba(11,36,71,.45)}}
+@media(max-width:420px){.logo{font-size:1rem}.hph{padding:0 15px;font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Sklenářství Čadek – návrh k nezávaznému posouzení</div>
+<header>
+<a class="logo" href="#top">Sklenářství <span>Čadek</span></a>
+<a class="hph" href="tel:+420548531628">548 531 628</a>
+</header>
+<main id="top">
+<section class="hero">
+<div class="disc"><div class="in" aria-label="Třírozměrná ukázka skleněné tabule měřené posuvným měřítkem"><div id="scene"></div></div></div>
+<div>
+<span class="kick">Sklenář · Brno-Židenice</span>
+<h1>Sklo, které <em>do rámu přesně sedne</em></h1>
+<p class="lead">Provádím sklenářské práce. Co přesně potřebujete, probereme spolu po telefonu.</p>
+<div class="btns"><a class="btn" href="tel:+420548531628">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+<p class="rate"><b>100 %</b> spokojenosti · 6 hodnocení na Firmy.cz</p>
+</div>
+</section>
+<section class="sec">
+<h2>Na čem záleží</h2>
+<div class="dims">
+<div class="dim"><div class="ar"></div><div><h3>Přesné rozměry</h3><p>U skla rozhodují milimetry. Rozměr se proto vždy předem ověří.</p></div></div>
+<div class="dim"><div class="ar"></div><div><h3>Sklenářské práce</h3><p>Provádím sklenářské práce v Brně a okolí.</p></div></div>
+<div class="dim"><div class="ar"></div><div><h3>Domluva po telefonu</h3><p>Zavolejte, popište, co potřebujete, a domluvíme se.</p></div></div>
+</div>
+</section>
+<section class="sec"><figure class="shop"><img src="https://d48-a.sdn.cz/d_48/c_img_oZ_A/nsLxLojIBzXhfJCrDPgyrY/8448.jpeg?fl=res,1200,,3" width="1200" height="675" loading="lazy" alt="Provozovna Sklenářství Čadek na Táborské ulici v Brně"><figcaption><h2>Najdete nás na Táborské</h2><p>Provozovna je v Brně-Židenicích, Táborská 3348/40. Před návštěvou raději zavolejte.</p></figcaption></figure></section>
+<section class="floating" id="kontakt">
+<div>
+<h2>Kontakt</h2>
+<a class="phone" href="tel:+420548531628">+420 548 531 628</a>
+<a class="mail" href="mailto:sklenarstvicadek@gmail.com">sklenarstvicadek@gmail.com</a>
+<p class="addr">Táborská 3348/40<br>615 00 Brno, Židenice<br><a class="map" href="https://mapy.cz/zakladni?q=T%C3%A1borsk%C3%A1%203348%2F40%2C%20615%2000%20Brno%2C%20%C5%BDidenice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p>
+</div>
+<form id="f">
+<label>Jméno<input name="n" required autocomplete="name"></label>
+<label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+<label>Zpráva<textarea name="m" required></textarea></label>
+<button type="submit">Odeslat e-mailem</button>
+</form>
+</section>
+</main>
+<footer>Sklenářství Čadek · Táborská 3348/40, 615 00 Brno, Židenice</footer>
+<a class="fab" href="tel:+420548531628" aria-label="Zavolat"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.4.56 3.5a1 1 0 01-.25 1z"/></svg></a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);
+location.href='mailto:sklenarstvicadek@gmail.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('m'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
+if(!ok){host.classList.add('nogl')}else{
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;
+host.appendChild(r.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+const sun=new THREE.DirectionalLight(0xffffff,1.9);sun.position.set(-4,7,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,far:30});scene.add(sun);
+const world=new THREE.Group();scene.add(world);
+const add=(geo,mat,x,y,z,p)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(p||world).add(m);return m};
+const glass=new THREE.MeshPhysicalMaterial({color:0xdcf1ff,roughness:.03,transmission:.95,thickness:.3,ior:1.5,attenuationColor:new THREE.Color(0x6fb2e6),attenuationDistance:1.2,transparent:true,envMapIntensity:1.8});
+const steel=new THREE.MeshStandardMaterial({color:0xdadfe6,metalness:1,roughness:.2});
+const blue=new THREE.MeshPhysicalMaterial({color:0x1f5fbf,roughness:.35,clearcoat:.6});
+// podstavec
+add(new RoundedBoxGeometry(3.4,.14,1.5,4,.05),new THREE.MeshPhysicalMaterial({color:0xf2f6fc,roughness:.5}),0,.07,0);
+// tabule (tenká v ose x)
+const pane=add(new RoundedBoxGeometry(.12,1.9,2.8,4,.025),glass,0,1.1,0);
+// posuvné měřítko
+const cal=new THREE.Group();cal.position.set(0,2.35,0);world.add(cal);
+add(new RoundedBoxGeometry(3.8,.16,.07,3,.025),steel,0,.0,0,cal);
+for(let i=0;i<24;i++){add(new THREE.BoxGeometry(.012,i%5?.05:.09,.075),new THREE.MeshBasicMaterial({color:0x1b2a44}),-1.7+i*.12,.0+(i%5?.03:.02),0,cal)}
+add(new RoundedBoxGeometry(.1,.62,.11,3,.03),steel,-.1,-.34,0,cal);
+const slide=new THREE.Group();cal.add(slide);
+add(new RoundedBoxGeometry(.1,.62,.11,3,.03),steel,.1,-.34,0,slide);
+add(new RoundedBoxGeometry(.5,.26,.13,4,.06),blue,.34,.03,0,slide);
+// kóty
+const lm=new THREE.LineBasicMaterial({color:0x1f5fbf});
+const dim=new THREE.Group();world.add(dim);
+const gap=new THREE.Mesh(new THREE.BoxGeometry(1,.012,.012),new THREE.MeshBasicMaterial({color:0x1f5fbf}));gap.position.set(0,2.05,.45);dim.add(gap);
+[-1,1].forEach(s=>{const t=new THREE.Mesh(new THREE.BoxGeometry(.012,.22,.012),new THREE.MeshBasicMaterial({color:0x1f5fbf}));t.position.set(s*.5,2.05,.45);t.userData.s=s;dim.add(t)});
+const gr=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.ShadowMaterial({opacity:.18}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const tn=Math.tan(cam.fov*Math.PI/360);cam.position.set(0,2.6,Math.max(2.6/tn,2.6/(tn*cam.aspect)));cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function tick(){const t=reduce?2:clock.getElapsedTime();
+ const g=.012+(.5-.5*Math.cos(t*.7))*.5;
+ slide.position.x=g-.0;
+ const x0=-.05,x1=.05+g;const cx=(x0+x1)/2;gap.scale.x=Math.max(.01,x1-x0);gap.position.x=cx;
+ dim.children[1].position.x=x0;dim.children[2].position.x=x1;
+ world.rotation.y=-.9+Math.sin(t*.25)*.12+mx*.25;world.rotation.x=my*.04;
+ cam.lookAt(0,1.4,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(tick)}
+tick();}
+</script>
+</body>
+</html>

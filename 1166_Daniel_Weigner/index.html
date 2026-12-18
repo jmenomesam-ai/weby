@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Weigner | Expresní doprava zásilek, Brno</title>
+<meta name="description" content="Expresní doprava zásilek do 20 kg. Po Brně do 1 hodiny od vyzvednutí, po Moravě do 3 hodin. Staré Brno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0b2150;--blue:#1b5de0;--sky:#d8e8ff;--cyan:#27c4ff;--paper:#f3f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Lexend',sans-serif;line-height:1.05;letter-spacing:-.03em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.top{background:var(--ink);color:#cfe0ff;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35}
+.top b{color:#fff}
+.hero{position:relative;height:min(94vh,860px);min-height:640px;background:linear-gradient(180deg,#eaf3ff,#cfe2ff 70%,#bcd6ff);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+.nav{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)}
+.logo{font-family:'Lexend';font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.tl{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:#fff;border-radius:12px;text-decoration:none;font-weight:700;white-space:nowrap}
+.head{position:absolute;z-index:3;left:clamp(16px,5vw,80px);top:clamp(90px,14vh,140px);max-width:620px}
+.k{font-weight:700;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(40px,6.4vw,88px);font-weight:800;margin:10px 0 16px}
+h1 em{font-style:normal;color:var(--blue)}
+.head p{max-width:40ch;font-size:20px;color:#243f78}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-family:'Lexend';font-weight:600;font-size:17px;margin-top:22px;border:0;cursor:pointer}
+.scn{position:absolute;inset:0}
+.stats{position:absolute;z-index:3;left:clamp(16px,5vw,80px);bottom:clamp(20px,5vh,50px);display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:20px;padding:14px 22px;min-width:210px;box-shadow:0 20px 40px -26px rgba(11,33,80,.6)}
+.stat b{display:block;font-family:'Lexend';font-size:46px;font-weight:800;color:var(--blue);line-height:1}
+.stat span{font-size:15px;color:#35508a}
+section{padding:clamp(56px,8vw,110px) clamp(16px,5vw,64px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(30px,4.6vw,54px);font-weight:800}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.cols div{background:#fff;border-radius:22px;padding:28px;border:1px solid #cddcf5;position:relative}
+.cols div::before{content:"";position:absolute;left:28px;top:0;width:46px;height:5px;background:var(--cyan);border-radius:0 0 4px 4px}
+.cols h3{font-size:22px;margin:8px 0 6px}
+.cols p{color:#35508a}
+.band{background:var(--ink);color:#fff}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band .k{color:#7fd4ff}
+.band p{color:#bcd1f8;font-size:21px;max-width:38ch}
+.rate b{font-family:'Lexend';font-size:clamp(50px,8vw,100px);color:var(--cyan);line-height:1}
+.contact{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,70px)}
+.bigtel{display:block;font-family:'Lexend';font-weight:800;font-size:clamp(30px,5.6vw,62px);color:var(--blue);text-decoration:none;white-space:nowrap;margin:10px 0 14px;letter-spacing:-.04em}
+.rows>*{margin-bottom:12px}
+.rows small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5873a8;font-weight:700}
+.rows a{text-decoration:underline;text-underline-offset:4px;font-weight:500}
+form{display:grid;gap:14px;background:#fff;border:1px solid #cddcf5;border-radius:24px;padding:clamp(20px,3vw,34px)}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border:1.5px solid #c5d6f2;border-radius:12px;background:var(--paper);min-height:48px;width:100%;color:var(--ink)}
+textarea{min-height:110px}
+footer{padding:26px 16px 100px;text-align:center;color:#5873a8;font-size:14px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--blue);color:#fff;text-decoration:none;font-family:'Lexend';font-weight:600;min-height:54px;padding:0 28px;border-radius:14px;align-items:center;box-shadow:0 14px 30px -8px rgba(11,33,80,.7)}
+@media(max-width:860px){.cols,.contact{grid-template-columns:1fr}.fab{display:inline-flex}.tl{display:none}.hero{height:auto;min-height:0;display:flex;flex-direction:column}.hero .scn{position:relative;inset:auto;height:340px;order:2}.head{position:relative;left:auto;top:auto;padding:90px 16px 10px;order:1}.stats{position:relative;left:auto;bottom:auto;padding:0 16px 16px;order:3;margin-top:-30px}.stat{flex:1 1 140px;min-width:0}.nav{z-index:6}}
+@media(max-width:420px){.bigtel{font-size:clamp(24px,8vw,32px)}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>Daniel Weigner</b> – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero" id="top">
+  <div class="scn"><div id="stage"><div id="fallback"><svg viewBox="0 0 300 200" width="70%" aria-hidden="true"><circle cx="150" cy="110" r="40" fill="none" stroke="#1b5de0" stroke-width="3"/><circle cx="150" cy="110" r="90" fill="none" stroke="#27c4ff" stroke-width="3"/><rect x="132" y="92" width="36" height="30" rx="6" fill="#d9b98a"/></svg></div></div></div>
+  <div class="nav"><a class="logo" href="#top">Daniel Weigner</a><a class="tl" href="tel:+420773049490">773 049 490</a></div>
+  <div class="head">
+    <div class="k">Expresní doprava · Brno</div>
+    <h1>Zásilka tam, <em>než se nadějete.</em></h1>
+    <p>Zajišťujeme expresní dopravu zásilek do 20 kg. Smluvní ceny pro stálé zákazníky.</p>
+    <a class="btn" href="tel:+420773049490">Zavolat 773 049 490</a>
+  </div>
+  <div class="stats"><div class="stat"><b>1 h</b><span>po Brně od vyzvednutí zásilky</span></div><div class="stat"><b>3 h</b><span>po Moravě od vyzvednutí zásilky</span></div></div>
+</div>
+
+<section><div class="wrap">
+  <div class="k">Jak to funguje</div>
+  <h2 style="margin-top:8px">Expresně, kam potřebujete</h2>
+  <div class="cols">
+    <div><h3>Zásilky do 20 kg</h3><p>Expresní doprava drobných i středních zásilek.</p></div>
+    <div><h3>Brno do 1 hodiny</h3><p>Po Brně do 1 hodiny od vyzvednutí zásilky.</p></div>
+    <div><h3>Morava do 3 hodin</h3><p>Po Moravě do 3 hodin od vyzvednutí zásilky až k zákazníkovi.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div><div class="k">Pro stálé zákazníky</div><h2 style="margin:8px 0 10px">Smluvní ceny</h2><p>Pro stálé zákazníky nabízíme smluvní ceny. Podmínky se domluví po telefonu.</p></div>
+  <div class="rate"><b>100 %</b><div style="color:#bcd1f8">spokojenosti · 1 hodnocení na Firmy.cz</div></div>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+  <div>
+    <div class="k">Kontakt</div>
+    <h2 style="margin-top:8px">Potřebujete něco odvézt?</h2>
+    <a class="bigtel" href="tel:+420773049490">+420 773 049 490</a>
+    <div class="rows">
+      <a href="mailto:daniel.weigner@seznam.cz"><small>E-mail</small>daniel.weigner@seznam.cz</a>
+      <div><small>Adresa</small>Křídlovická 362/60, 603 00 Brno, Staré Brno</div>
+      <a href="https://mapy.cz/zakladni?q=K%C5%99%C3%ADdlovick%C3%A1%20362%2F60%2C%20603%2000%20Brno" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+  </div>
+  <form id="f">
+    <label>Jméno<input name="jm" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Odkud a kam, co se veze<textarea name="zp" required></textarea></label>
+    <button class="btn" style="margin-top:0" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+</main>
+<footer>Daniel Weigner · Křídlovická 362/60, Brno</footer>
+<a class="fab" href="tel:+420773049490" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+  location.href='mailto:daniel.weigner@seznam.cz?subject='+encodeURIComponent('Poptávka dopravy z webu')+'&body='+encodeURIComponent(body);
+});
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function label(text){
+  const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');
+  g.fillStyle='#0b2150';g.beginPath();g.roundRect(8,8,240,80,40);g.fill();
+  g.fillStyle='#fff';g.font='700 46px Lexend, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,50);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.scale.set(1.9,.7,1);s.renderOrder=10;return s;
+}
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,5);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});sun.shadow.radius=5;scene.add(sun);
+  const map=new THREE.Group();scene.add(map);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(7,96),new THREE.MeshStandardMaterial({color:0xe7f1ff,roughness:.95}));disc.rotation.x=-Math.PI/2;disc.receiveShadow=true;map.add(disc);
+  const edge=new THREE.Mesh(new THREE.TorusGeometry(7,.05,8,128),new THREE.MeshStandardMaterial({color:0x1b5de0,roughness:.4}));edge.rotation.x=Math.PI/2;map.add(edge);
+  const R1=2.1,R2=5.6;
+  const mk=(r,col,op)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,96),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.01;map.add(m);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(r-.025,r+.025,128),new THREE.MeshBasicMaterial({color:0x1b5de0}));ring.rotation.x=-Math.PI/2;ring.position.y=.02;map.add(ring);};
+  mk(R2,0x27c4ff,.12);mk(R1,0x1b5de0,.2);
+  const l1=label('1 h');l1.position.set(R1*.72,.3,R1*.72);map.add(l1);
+  const l2=label('3 h');l2.position.set(R2*.72,.3,R2*.72);map.add(l2);
+  // pulse
+  const pulse=new THREE.Mesh(new THREE.RingGeometry(.97,1,96),new THREE.MeshBasicMaterial({color:0x27c4ff,transparent:true,opacity:.6,depthWrite:false}));pulse.rotation.x=-Math.PI/2;pulse.position.y=.03;map.add(pulse);
+  // hub
+  const hubM=new THREE.MeshPhysicalMaterial({color:0x1b5de0,roughness:.25,clearcoat:1});
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.32,.38,.3,40),hubM);hub.position.y=.15;hub.castShadow=true;map.add(hub);
+  const hubTop=new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3}));hubTop.position.y=.42;map.add(hubTop);
+  // destinations
+  const dests=[[3.0,-2.6],[-3.4,-3.4],[-4.7,1.2],[4.2,1.6],[0.5,4.7],[-1.8,5.0],[1.0,-5.0],[-5.2,-1.4]];
+  const routes=[];
+  dests.forEach(([x,z],i)=>{
+    const pin=new THREE.Group();
+    const stem=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.55,10),new THREE.MeshStandardMaterial({color:0x0b2150}));stem.position.y=.28;pin.add(stem);
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.17,20,14),new THREE.MeshPhysicalMaterial({color:0x27c4ff,roughness:.2,clearcoat:1}));head.position.y=.62;head.castShadow=true;pin.add(head);
+    pin.position.set(x,0,z);map.add(pin);
+    const a=new THREE.Vector3(0,.45,0),b=new THREE.Vector3(x,.45,z);
+    const mid=a.clone().lerp(b,.5);mid.y=1.2+a.distanceTo(b)*.12;
+    const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+    const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,48,.025,6),new THREE.MeshBasicMaterial({color:0x1b5de0,transparent:true,opacity:.5}));map.add(tube);
+    routes.push(curve);
+  });
+  // parcel
+  const parcel=new THREE.Group();
+  const box=new THREE.Mesh(new RoundedBoxGeometry(.7,.5,.55,4,.07),new THREE.MeshPhysicalMaterial({color:0xd9b98a,roughness:.7}));box.castShadow=true;parcel.add(box);
+  const tape=new THREE.Mesh(new RoundedBoxGeometry(.14,.52,.57,3,.02),new THREE.MeshPhysicalMaterial({color:0x1b5de0,roughness:.3,clearcoat:.8}));parcel.add(tape);
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(.24,.17),new THREE.MeshBasicMaterial({color:0xffffff}));lab.position.set(.2,.0,.281);parcel.add(lab);
+  map.add(parcel);
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  let aspect=1;
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  const prev=new THREE.Vector3(),nx=new THREE.Vector3();
+  function render(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const T=reduce?1400:t;
+    const cyc=3600;const k=T/cyc;const idx=Math.floor(k)%routes.length;const u=k%1;
+    const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    const c=routes[idx];parcel.position.copy(c.getPoint(e));parcel.position.y+=.3;
+    c.getTangent(e,nx);parcel.rotation.y=-Math.atan2(nx.z,nx.x);parcel.rotation.z=Math.sin(u*Math.PI*2)*.15;
+    const ps=(T%2400)/2400;pulse.scale.setScalar(.2+ps*R2);pulse.material.opacity=.6*(1-ps);
+    map.rotation.y=-.5+mx*.6+T*.00004;
+    const desk=innerWidth>860;
+    const f=desk?(aspect<1.4?1.3:1):(aspect<.9?1.7:1.08);
+    const wide=desk&&aspect>1.4;
+    cam.position.set(0,13.6*f+my,19.5*f);cam.lookAt(wide?-5.2:0,0,wide?1.2:0);
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(1400);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

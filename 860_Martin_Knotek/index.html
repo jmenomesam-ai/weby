@@ -104,7 +104,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
 if(R){
-R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(R.domElement);
 const scene=new THREE.Scene();
@@ -122,17 +122,23 @@ const arc=new THREE.Mesh(new THREE.TorusGeometry(R0,r,32,64,Math.PI/2),inox);arc
 const v=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,40),inox);v.position.set(R0,-L/2,0);v.castShadow=true;elbow.add(v);
 const h=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,40),inox);h.rotation.z=Math.PI/2;h.position.set(-L/2,R0,0);h.castShadow=true;elbow.add(h);
 // svary jako „přeložené mince“
-function weld(axis,pos){const g=new THREE.Group();const N=52,sph=new THREE.SphereGeometry(.075,16,12);
+function weld(axis,pos,r=.34){const g=new THREE.Group();const N=52,sph=new THREE.SphereGeometry(.075,16,12);
 const im=new THREE.InstancedMesh(sph,bead,N*2);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),p=new THREE.Vector3();let k=0;
 for(let row=0;row<2;row++)for(let i=0;i<N;i++){const a=(i+row*.5)/N*Math.PI*2,rad=r+.012+row*.0;
 p.set(Math.cos(a)*rad,Math.sin(a)*rad,(row?.045:-.045));q.setFromEuler(new THREE.Euler(0,0,a));sc.set(.55,1.3,1.0);m.compose(p,q,sc);im.setMatrixAt(k++,m)}
 im.castShadow=true;g.add(im);g.position.copy(pos);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),axis);elbow.add(g)}
 weld(new THREE.Vector3(0,1,0),new THREE.Vector3(R0,0,0));
 weld(new THREE.Vector3(1,0,0),new THREE.Vector3(0,R0,0));
-const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.1;floor.receiveShadow=true;root.add(floor);
+// svislé výplně zábradlí s pečlivě svařenými spoji a patními deskami
+const plateM=new THREE.MeshStandardMaterial({color:0xdfe3e6,metalness:.9,roughness:.35,envMapIntensity:1.8});
+function plate(x){const pl=new THREE.Mesh(new THREE.CylinderGeometry(.62,.66,.1,48),plateM);pl.position.set(x,-L+.05,0);pl.castShadow=true;pl.receiveShadow=true;elbow.add(pl)}
+plate(R0);
+[-1.1,-2.3].forEach(x=>{const rr=.13,top=R0-r+.05,len=top+L;const b=new THREE.Mesh(new THREE.CylinderGeometry(rr,rr,len,32),inox);b.position.set(x,top-len/2,0);b.castShadow=true;elbow.add(b);
+weld(new THREE.Vector3(0,1,0),new THREE.Vector3(x,R0-r+.02,0),rr);plate(x)});
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.78;floor.receiveShadow=true;root.add(floor);
 elbow.position.set(.9,.5,0);
 let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
-function size(){const w=host.clientWidth,hh=host.clientHeight;R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix();cam.position.set(0,1.2,w/hh<.9?17:15);cam.lookAt(0,.2,0)}
+function size(){const w=host.clientWidth,hh=host.clientHeight;R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix();cam.position.set(0,1.2,w/hh<.9?19:16);cam.lookAt(-.2,-1.3,0)}
 new ResizeObserver(size).observe(host);size();
 let ry=0;
 function frame(t){const s=t/1000;

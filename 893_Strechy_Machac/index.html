@@ -116,7 +116,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(renderer.domElement);
@@ -160,14 +160,14 @@ const sc=sun.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-8;sc.near=1
 scene.add(new THREE.HemisphereLight('#dfeaff','#bfc6cc',.55));
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-cam.setViewOffset(w,h,w>860?-w*.14:0,0,w,h)}
-new ResizeObserver(size).observe(host);size();
+cam.setViewOffset(w,h,w>860?-w*.19:0,0,w,h)}
+new ResizeObserver(()=>{size();if(reduce)renderer.render(scene,cam)}).observe(host);size();
 const t0=performance.now();
 function frame(now){const t=reduce?0:(now-t0)/1000;
 if(!reduce){const cyc=(t%16)/12;const f=Math.min(1,cyc);T1.m.count=T1.total;T2.m.count=Math.floor(T2.total*f);
 // pořadí od okapu k hřebeni: obrácený index
 }
-const a=Math.sin(t*.18)*1.05+mx*.4;const R=21;cam.position.set(Math.sin(a)*R,10-my*2,Math.cos(a)*R);cam.lookAt(0,.4,0);
+const a=Math.sin(t*.18)*1.05+mx*.4;const R=host.clientWidth<860?15.5:21;cam.position.set(Math.sin(a)*R,10-my*2,Math.cos(a)*R);cam.lookAt(0,.4,0);
 renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
 // tašky jedou od okapu (vyšší x) k hřebeni: otoč pořadí řádků
 [T1,T2].forEach(T=>{const arr=T.m.instanceMatrix.array,carr=T.m.instanceColor.array;const n=T.total,per=T.per,rows=n/per;

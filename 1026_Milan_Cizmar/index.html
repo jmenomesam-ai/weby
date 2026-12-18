@@ -109,7 +109,7 @@ footer{padding:26px 20px 100px;text-align:center;color:var(--mute);font-size:15p
   <p style="color:var(--mute);margin:0">Tři oblasti práce, které nabízím.</p>
   <div class="cards">
    <article class="card"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 8c12 17 18 25 18 34a18 18 0 01-36 0c0-9 6-17 18-34z" fill="#4fc3d4"/><path d="M25 44a9 9 0 009 9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg><h3>Vodoinstalatérské práce</h3><p>Instalace a opravy rozvodů vody.</p></article>
-   <article class="card"><svg viewBox="0 0 68 68" aria-hidden="true"><rect x="10" y="38" width="48" height="20" rx="6" fill="#ffb99b"/><path d="M10 26h48l-6 12H16z" fill="#ff9c78"/><rect x="28" y="10" width="12" height="16" rx="5" fill="#25314d"/></svg><h3>Zednické práce</h3><p>Nabízím zednické práce.</p></article>
+   <article class="card"><svg viewBox="0 0 68 68" aria-hidden="true"><rect x="10" y="38" width="48" height="20" rx="6" fill="#ffb99b"/><path d="M10 26h48l-6 12H16z" fill="#ff9c78"/><rect x="28" y="10" width="12" height="16" rx="5" fill="#25314d"/></svg><h3>Zednické práce</h3><p>Zednické práce v domě i bytě.</p></article>
    <article class="card"><svg viewBox="0 0 68 68" aria-hidden="true"><rect x="8" y="30" width="52" height="24" rx="12" fill="#b8a6ff"/><rect x="14" y="14" width="10" height="22" rx="5" fill="#25314d"/><circle cx="44" cy="22" r="6" fill="#d9d0ff"/></svg><h3>Rekonstrukce koupelen</h3><p>Realizuji rekonstrukce koupelen.</p></article>
   </div>
   <div class="rate">100 % spokojenosti · 1 hodnocení na Firmy.cz</div>
@@ -154,17 +154,17 @@ const host=document.getElementById('stage');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 host.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
-const camera=new THREE.PerspectiveCamera(32,1,.1,60);camera.position.set(0,2.6,8.4);camera.lookAt(0,1.25,-.2);
+const camera=new THREE.PerspectiveCamera(32,1,.1,60);camera.position.set(0,2.9,9.8);camera.lookAt(0,1.1,-.2);
 const root=new THREE.Group();scene.add(root);
 
 function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(rep)t.repeat.set(rep[0],rep[1]);return t;}
-const tileTex=tex(512,512,(x,w,h)=>{x.fillStyle='#f3fbfa';x.fillRect(0,0,w,h);const n=6,s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const g=x.createLinearGradient(i*s,j*s,i*s+s,j*s+s);g.addColorStop(0,'hsl(178,'+(40+Math.random()*10)+'%,'+(84+Math.random()*4)+'%)');g.addColorStop(1,'hsl(190,45%,'+(78+Math.random()*4)+'%)');x.fillStyle=g;const r=10;x.beginPath();x.roundRect(i*s+4,j*s+4,s-8,s-8,r);x.fill();}},[1,.75]);
+const tileTex=tex(512,512,(x,w,h)=>{x.fillStyle='#f3fbfa';x.fillRect(0,0,w,h);const n=6,s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const g=x.createLinearGradient(i*s,j*s,i*s+s,j*s+s);g.addColorStop(0,'hsl(180,'+(52+Math.random()*10)+'%,'+(72+Math.random()*5)+'%)');g.addColorStop(1,'hsl(192,55%,'+(64+Math.random()*4)+'%)');x.fillStyle=g;const r=10;x.beginPath();x.roundRect(i*s+4,j*s+4,s-8,s-8,r);x.fill();}},[1,.75]);
 const M={
  chrome:new THREE.MeshStandardMaterial({color:'#ffffff',metalness:.9,roughness:.16,envMapIntensity:2.2}),
  tile:new THREE.MeshPhysicalMaterial({map:tileTex,roughness:.25,clearcoat:.8,clearcoatRoughness:.15}),
@@ -205,7 +205,7 @@ const dropGeo=new THREE.SphereGeometry(.055,12,10);const dropMat=new THREE.MeshP
 const drops=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(dropGeo,dropMat);m.userData={a:Math.random()*6.28,s:.5+Math.random()*1.2,ph:Math.random()};root.add(m);drops.push(m);}
 const ripples=[0,1,2].map(i=>{const r=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));r.rotation.x=-Math.PI/2;r.position.y=.535;root.add(r);return r;});
 // bubbles
-const bub=[];for(let i=0;i<10;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.1+Math.random()*.1,20,16),new THREE.MeshPhysicalMaterial({color:'#e8f4ff',roughness:0,transmission:0,transparent:true,opacity:.35,clearcoat:1}));b.userData={x:(Math.random()-.5)*6,z:-1+Math.random()*1.5,ph:Math.random()*7};root.add(b);bub.push(b);}
+const bub=[];for(let i=0;i<10;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.1+Math.random()*.1,20,16),new THREE.MeshPhysicalMaterial({color:'#e8f4ff',roughness:0,transmission:0,transparent:true,opacity:.18,clearcoat:1}));b.userData={x:(Math.random()-.5)*6,z:-1+Math.random()*1.5,ph:Math.random()*7};root.add(b);bub.push(b);}
 // lights
 scene.add(new THREE.HemisphereLight('#ffffff','#d8cdfd',.55));
 const key=new THREE.DirectionalLight('#ffffff',2.4);key.position.set(3,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;key.shadow.bias=-.0004;

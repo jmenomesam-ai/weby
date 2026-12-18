@@ -68,8 +68,8 @@ footer{border-top:1px solid var(--rule);padding:22px 20px 92px;font-size:14px;co
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 28px;background:var(--ink);color:#fff;font-weight:700;font-size:19px;text-decoration:none;align-items:center;border-radius:2px;box-shadow:0 8px 20px rgba(0,0,0,.3);border:2px solid var(--red)}
 @media (max-width:900px){
  .hero{grid-template-columns:1fr;min-height:0}
- .right{order:-1;min-height:0;height:56vh}
- .left{border-right:0;padding-top:18px}
+ .right{order:-1;min-height:0;height:46vh}
+ .left{border-right:0;padding-top:18px;padding-bottom:96px}
  .lead-wrap{padding:24px 0 30px}
  .g{grid-template-columns:1fr}
  .facts{grid-template-columns:1fr}
@@ -80,6 +80,7 @@ footer{border-top:1px solid var(--rule);padding:22px 20px 92px;font-size:14px;co
 }
 @media (max-width:420px){.tel-top{padding:0 12px;font-size:15px}.phone{font-size:31px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.fab.off{opacity:0;pointer-events:none;transform:translateY(12px)}
 </style>
 </head>
 <body>
@@ -154,6 +155,8 @@ document.getElementById('f').addEventListener('submit',function(e){
  var body='Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp');
  location.href='mailto:j.dvorak.klempir@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
 });
+
+if('IntersectionObserver' in window){var fb=document.querySelector('.fab');new IntersectionObserver(function(en){fb.classList.toggle('off',en[0].isIntersecting)},{threshold:.6}).observe(document.querySelector('.hero .cta'))}
 </script>
 
 <script type="module">
@@ -165,7 +168,7 @@ try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getC
 
 function init(){
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  stage.appendChild(renderer.domElement);
@@ -174,7 +177,7 @@ function init(){
  scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
  const cam=new THREE.PerspectiveCamera(32,1,.1,60);
  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-3,6,5);sun.castShadow=true;
- sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;sun.shadow.radius=5;
+ sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.03;sun.shadow.radius=5;
  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});scene.add(sun);
 
  const world=new THREE.Group();scene.add(world);
@@ -200,7 +203,7 @@ function init(){
  for(const i of [0,N]){const a=V(i,0,0),c=V(i,0,1),e=V(i,1,0),g=V(i,1,1);idx.push(a,c,e,c,g,e)}
  const geo=new THREE.BufferGeometry();
  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(idx);
- const sheet=add(new THREE.Mesh(geo,zinc));
+ const sheet=add(new THREE.Mesh(geo,zinc));sheet.receiveShadow=false;
  function bend(k){
   for(let i=0;i<=N;i++){
    const s=(i/N-.5)*W;

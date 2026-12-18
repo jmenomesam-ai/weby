@@ -39,9 +39,8 @@ h2{font-family:Literata,serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);l
 .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .svc div{background:#fff;border-radius:20px;padding:22px 24px;border-left:5px solid var(--blue)}
 .svc h3{margin:0 0 4px;font-size:21px}.svc p{margin:0;color:var(--mute);font-size:16px}
-.pics{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:230px 230px;gap:14px}
+.pics{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:380px;gap:14px}
 .pics img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
-.pics img:first-child{grid-row:span 2}
 .big{background:var(--navy);color:#fff;border-radius:28px;padding:44px clamp(22px,4vw,56px);margin-top:56px}
 .big h2{color:#fff}
 .bigtel{display:block;font-weight:800;font-size:clamp(30px,6.5vw,60px);letter-spacing:-.02em;text-decoration:none;color:#fff;line-height:1.1;white-space:nowrap}
@@ -92,7 +91,6 @@ main{padding:14px}
 <h2>Pneuservis a dílna</h2>
 <div class="pics">
 <img src="https://d48-a.sdn.cz/d_48/c_img_QN_T/AQBCkj.jpeg?fl=res,1200,,3" alt="Pneuservis s montážní a vyvažovací stanicí" loading="lazy">
-<img src="https://d48-a.sdn.cz/d_48/c_img_QP_T/7tOCgx.jpeg?fl=res,1200,,3" alt="Dílna s hydraulickým zvedákem" loading="lazy">
 <img src="https://d48-a.sdn.cz/d_48/c_img_QJ_T/yugCja.jpeg?fl=res,1200,,3" alt="Budova autoservisu s parkovištěm" loading="lazy">
 </div>
 </section>
@@ -117,7 +115,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(renderer.domElement);
@@ -158,7 +156,7 @@ const axle=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.9,24),steel);axle.
 const guide=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,4.2,8),new THREE.MeshStandardMaterial({color:'#2c6cff',emissive:'#2c6cff',emissiveIntensity:.4}));guide.rotation.x=Math.PI/2;guide.position.z=-.9;assembly.add(guide);
 // podlaha + stoh pneu
 const floor=new THREE.Mesh(new THREE.CylinderGeometry(6,6.2,.3,96),new THREE.MeshStandardMaterial({color:'#e9f0fc',roughness:.9}));floor.position.y=-.15;floor.receiveShadow=true;root.add(floor);
-for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.62,.26,24,48),rubber);t.rotation.x=Math.PI/2;t.position.set(2.5,.28+i*.5,-.2);t.castShadow=true;root.add(t)}
+for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.62,.26,24,48),rubber);t.rotation.x=Math.PI/2;t.position.set(2.05,.28+i*.5,-.2);t.castShadow=true;root.add(t)}
 const sun=new THREE.DirectionalLight('#ffffff',2.6);sun.position.set(5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 const sc=sun.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-8;sc.far=30;sun.shadow.bias=-.0004;sun.shadow.radius=6;scene.add(sun);
 scene.add(new THREE.HemisphereLight('#e8f0ff','#9db6e0',.7));
@@ -169,7 +167,7 @@ const t0=performance.now();
 function frame(now){const t=reduce?0:(now-t0)/1000;
 wheel.rotation.z=-t*.5;disc.rotation.z=-t*.5;
 assembly.rotation.y=-.5+Math.sin(t*.25)*.3+mx*.4;assembly.rotation.x=-my*.2;assembly.position.y=2.2+Math.sin(t*.8)*.06;
-const R=9.5*Math.max(1,1.15/cam.aspect);cam.position.set(0,2.9,R);cam.lookAt(0,1.9,-.8);
+const R=9.5*Math.max(1,1.15/cam.aspect);cam.position.set(0,2.9,R);cam.lookAt(.5,1.9,-.8);
 renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
 frame(t0);host.classList.add('ready');
 }catch(err){console.warn('WebGL nedostupné',err)}

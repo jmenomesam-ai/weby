@@ -126,7 +126,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  host.appendChild(renderer.domElement);
@@ -170,11 +170,11 @@ if(renderer){
  const dashes=[];for(let i=0;i<20;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.12),new THREE.MeshBasicMaterial({color:0xcfc9ff}));d.rotation.x=-Math.PI/2;d.position.set(-14+i*1.6,.005,2.9);scene.add(d);dashes.push(d)}
  // lucerny
  const lamp=x=>{const g=new THREE.Group();const p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,3.2,10),dark);p.position.y=1.6;g.add(p);const a=new THREE.Mesh(new THREE.BoxGeometry(.6,.04,.04),dark);a.position.set(.28,3.2,0);g.add(a);const b=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),E(0xffd890,3));b.position.set(.56,3.15,0);g.add(b);g.position.set(x,0,-2.6);return g};
- [-6,-1.5,3,7.5].forEach(x=>scene.add(lamp(x)));
+ (innerWidth>860?[3,7.5,12]:[-6,-1.5,3,7.5]).forEach(x=>scene.add(lamp(x)));
  // hvězdy
  const sa=new Float32Array(600*3);for(let i=0;i<600;i++){sa[i*3]=(Math.random()-.5)*70;sa[i*3+1]=2+Math.random()*24;sa[i*3+2]=-20-Math.random()*15}
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sa,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.12,sizeAttenuation:true,transparent:true,opacity:.8})));
- const moon=new THREE.Mesh(new THREE.SphereGeometry(1.4,32,24),E(0xf4efd8,.9));moon.position.set(-9,10,-24);scene.add(moon);
+ const moon=new THREE.Mesh(new THREE.SphereGeometry(1.4,32,24),E(0xf4efd8,.9));moon.position.set(innerWidth>860?3:-9,10,-24);scene.add(moon);
  const mo=new THREE.DirectionalLight(0x8e8cff,1.2);mo.position.set(-4,8,6);mo.castShadow=true;mo.shadow.mapSize.set(1024,1024);Object.assign(mo.shadow.camera,{left:-6,right:6,top:5,bottom:-5});scene.add(mo);
  scene.add(new THREE.HemisphereLight(0x6a5dd6,0x150f3d,.7));
  let mx=0,tx=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5});

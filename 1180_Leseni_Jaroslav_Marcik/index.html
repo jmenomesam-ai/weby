@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lešení Jaroslav Marčík – Rousínov</title>
+<meta name="description" content="Lešení Jaroslav Marčík, Rousínov. Lešenářské, malířské a natěračské práce, zateplování fasád a pronájem lešení.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f3f2ee;--ink:#15171a;--mute:#5d6166;--red:#e2401b;--line:#d9d7d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#e9e7e1;font-size:12.5px;text-align:center;padding:7px 14px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.1}
+.logo i{width:30px;height:30px;background:var(--red);border-radius:50%;display:block;position:relative;flex:none}
+.logo i:after{content:"";position:absolute;inset:8px;background:var(--bg);border-radius:50%}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:99px;white-space:nowrap}
+.tel:hover{background:var(--ink)}
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:min(86vh,760px)}
+.hl{padding:clamp(28px,5vw,72px) clamp(18px,4vw,56px) 40px max(clamp(18px,4vw,56px),calc((100vw - 1360px)/2 + 56px));display:flex;flex-direction:column;justify-content:center}
+.kick{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+h1{font-weight:800;font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.035em}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--red)}
+.lead{margin-top:22px;font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:42ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font:700 16px 'Hanken Grotesk',sans-serif;border-radius:99px;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:#fff}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.hr{position:relative;background:linear-gradient(180deg,#dfe6ec 0%,#f0efe9 65%,#d6d3ca 100%);overflow:hidden;min-height:460px}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;width:100%;height:100%}
+.nogl canvas{display:none}.nogl .fb{display:block}
+.tag{position:absolute;left:18px;bottom:16px;font-size:12px;color:var(--mute);background:rgba(243,242,238,.85);padding:5px 12px;border-radius:99px}
+section{padding:clamp(54px,8vw,110px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,56px);margin-bottom:clamp(30px,4vw,56px)}
+.sh span{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h2{font-weight:800;font-size:clamp(30px,3.8vw,52px);line-height:1.05;letter-spacing:-.03em}
+h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border-top:2px solid var(--ink)}
+.cell{padding:26px 22px 30px 0;border-bottom:1px solid var(--line);grid-column:span 4;position:relative}
+.cell:nth-child(n){padding-right:28px}
+.cell b{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:44px;line-height:1;color:var(--red);display:block;margin-bottom:10px}
+.cell h3{font-size:20px;letter-spacing:-.015em;margin-bottom:6px}
+.cell p{color:var(--mute);font-size:15.5px;max-width:34ch}
+.rent{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,56px)}
+.rent ul{list-style:none;border-top:2px solid var(--ink)}
+.rent li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.02em}
+.rent li small{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
+.rent p{color:var(--mute);max-width:40ch;margin-top:18px}
+.contact{background:var(--ink);color:#f3f2ee;border-top:0}
+.contact h2 em{color:var(--red)}
+.cgrid{display:grid;grid-template-columns:6fr 6fr;gap:clamp(24px,5vw,80px);align-items:start}
+.bigtel{display:block;font-weight:800;font-size:clamp(30px,6.6vw,64px);letter-spacing:-.035em;line-height:1.05;text-decoration:none;color:#fff;margin:16px 0 22px;white-space:nowrap}
+.bigtel:hover{color:var(--red)}
+.info p{margin:6px 0;color:#c9c7c1}.info a{color:#fff}
+form{display:grid;gap:12px}
+label{font-size:13px;color:#c9c7c1;font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #3b3f44;background:#1f2226;color:#fff;border-radius:12px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form button{min-height:52px;border:0;border-radius:99px;background:var(--red);color:#fff;font:700 16px 'Hanken Grotesk',sans-serif;cursor:pointer;padding:0 28px;justify-self:start}
+form button:hover{background:#fff;color:var(--ink)}
+footer{background:#0d0e10;color:#8d9096;font-size:13px;padding:22px 0 90px}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}.hl{padding:34px 20px 24px}.hr{min-height:420px;order:2}
+ .sh,.rent,.cgrid{grid-template-columns:1fr}.cell{grid-column:span 12}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:52px;padding:0 22px;align-items:center;background:var(--red);color:#fff;font-weight:800;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+}
+@media(min-width:861px) and (max-width:1100px){.cell{grid-column:span 6}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Lešení Jaroslav Marčík – návrh k nezávaznému posouzení</div>
+<header><div class="wrap">
+ <a class="logo" href="#top"><i></i><span>Lešení<br>Jaroslav Marčík</span></a>
+ <a class="tel" href="tel:+420604571589">604 571 589</a>
+</div></header>
+<main id="top">
+<div class="hero">
+ <div class="hl">
+  <div class="kick">Rousínov</div>
+  <h1>Lešení, <em>nátěry</em> a fasády z jedné ruky.</h1>
+  <p class="lead">Lešenářské, malířské a natěračské práce, zateplování fasád i pronájem lešení. Zavolejte a domluvíme, co váš dům potřebuje.</p>
+  <div class="btns"><a class="btn p" href="tel:+420604571589">Zavolat 604 571 589</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="hr">
+  <div id="scene"></div>
+  <svg class="fb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e7e5de"/><rect x="90" y="60" width="220" height="200" fill="#d8b89a"/><g stroke="#8c9399" stroke-width="5" fill="none"><path d="M70 40v230M170 40v230M270 40v230M330 40v230M70 120h260M70 200h260M70 40h260M70 120l100 80M170 120l100 80"/></g></svg>
+  <div class="tag">Pohyblivý 3D model lešení – myší ho natočíte</div>
+ </div>
+</div>
+
+<section id="sluzby"><div class="wrap">
+ <div class="sh"><span>Co děláme</span><h2>Práce ve výšce, <em>od základu po poslední nátěr.</em></h2></div>
+ <div class="grid">
+  <div class="cell"><b>01</b><h3>Lešenářské práce</h3><p>Postavíme lešení pro fasády, střechy i opravy domů.</p></div>
+  <div class="cell"><b>02</b><h3>Zateplování fasád</h3><p>Zateplení fasády a nátěry fasád včetně příprav ve výšce.</p></div>
+  <div class="cell"><b>03</b><h3>Malířské práce</h3><p>Malířské práce uvnitř i vně budov.</p></div>
+  <div class="cell"><b>04</b><h3>Natěračské práce</h3><p>Nátěry střech a konstrukcí.</p></div>
+  <div class="cell"><b>05</b><h3>Nátěry fasád</h3><p>Nový nátěr, který dům ochrání i prosvětlí.</p></div>
+  <div class="cell"><b>06</b><h3>Vysokotlaké čištění</h3><p>K dispozici vysokotlak na přípravu povrchů.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap rent">
+ <div><div class="sh" style="display:block;margin-bottom:0"><span>Pronájem</span><h2 style="margin-top:12px">Půjčíme, <em>co potřebujete.</em></h2></div><p>Nabízíme pronájem lešení, vysokotlaku a řezačky Storch. Dostupnost a podmínky vám rádi sdělíme po telefonu.</p></div>
+ <ul><li>Lešení <small>pronájem</small></li><li>Vysokotlak <small>pronájem</small></li><li>Řezačka Storch <small>pronájem</small></li></ul>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap cgrid">
+ <div class="info">
+  <h2>Pojďme to <em>probrat.</em></h2>
+  <a class="bigtel" href="tel:+420604571589">604 571 589</a>
+  <p><a href="mailto:jaroslav.marcik@seznam.cz">jaroslav.marcik@seznam.cz</a></p>
+  <p>Skálova 479/28, 683 01 Rousínov</p>
+  <p><a href="https://mapy.cz/zakladni?q=Sk%C3%A1lova%20479%2F28%2C%20683%2001%20Rous%C3%ADnov" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" autocomplete="name" required></label>
+  <label>Telefon nebo e-mail<input name="k" required></label>
+  <label>Co potřebujete?<textarea name="z" required></textarea></label>
+  <button type="submit">Připravit e-mail</button>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap">Lešení Jaroslav Marčík · Skálova 479/28, 683 01 Rousínov</div></footer>
+<a class="fab" href="tel:+420604571589" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:jaroslav.marcik@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nKontakt: '+d.get('k')+'\n\n'+d.get('z'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){host.classList.add('nogl');}
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(max-width:860px)').matches?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(34,1,0.1,100);
+ const sun=new THREE.DirectionalLight(0xfff1dd,2.2);sun.position.set(5,9,6);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;sun.shadow.camera.left=-8;sun.shadow.camera.right=8;sun.shadow.camera.top=8;sun.shadow.camera.bottom=-8;
+ scene.add(sun);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.ShadowMaterial({opacity:.22}));
+ ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const steel=new THREE.MeshStandardMaterial({color:0xaeb4ba,metalness:.85,roughness:.32});
+ const wood=new THREE.MeshStandardMaterial({color:0xc79a62,roughness:.75});
+ const redM=new THREE.MeshStandardMaterial({color:0xe2401b,roughness:.45,metalness:.1});
+ const tube=(a,b,r,m)=>{const d=new THREE.Vector3().subVectors(b,a);const len=d.length();const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,14),m||steel);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());o.castShadow=true;return o;};
+ const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const rig=new THREE.Group();scene.add(rig);
+ // fasada domu
+ const wallTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#d9c9b2';g.fillRect(0,0,256,256);for(let i=0;i<2600;i++){g.fillStyle='rgba('+(120+Math.random()*80|0)+','+(100+Math.random()*70|0)+',80,'+Math.random()*.09+')';g.fillRect(Math.random()*256,Math.random()*256,2,2);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2);return t;})();
+ const wall=new THREE.Mesh(new RoundedBoxGeometry(7.2,5.6,.5,3,.04),new THREE.MeshStandardMaterial({map:wallTex,roughness:.95}));
+ wall.position.set(0,2.8,-.75);wall.castShadow=wall.receiveShadow=true;rig.add(wall);
+ const paint=new THREE.Mesh(new THREE.BoxGeometry(7.1,1,.04),new THREE.MeshStandardMaterial({color:0xf4efe6,roughness:.6}));
+ paint.geometry.translate(0,.5,0);paint.position.set(0,0,-.47);rig.add(paint);
+ for(const x of[-2,1.9]){const w=new THREE.Mesh(new RoundedBoxGeometry(1.1,1.5,.1,3,.03),new THREE.MeshStandardMaterial({color:0x6c8397,roughness:.15,metalness:.2}));w.position.set(x,3.1,-.46);rig.add(w);}
+ const door=new THREE.Mesh(new RoundedBoxGeometry(1.1,2.1,.1,3,.03),new THREE.MeshStandardMaterial({color:0x7a4a2c,roughness:.6}));door.position.set(-.1,1.05,-.46);rig.add(door);
+ // lesenarska konstrukce
+ const bays=3,bw=2.2,lv=3,lh=1.9,dz=.95;
+ for(let i=0;i<=bays;i++)for(const z of[0,-dz]){rig.add(tube(v(-bays*bw/2+i*bw,0,z),v(-bays*bw/2+i*bw,lv*lh+1,z),.04));}
+ for(let l=0;l<=lv;l++){const y=l*lh+.15;
+  for(let b=0;b<bays;b++){const x0=-bays*bw/2+b*bw;
+   for(const z of[0,-dz])rig.add(tube(v(x0,y,z),v(x0+bw,y,z),.035));
+   if(l>0){const d=new THREE.Mesh(new RoundedBoxGeometry(bw-.06,.06,dz-.04,2,.02),wood);d.position.set(x0+bw/2,y,-dz/2);d.castShadow=d.receiveShadow=true;rig.add(d);
+    for(const z of[0]){rig.add(tube(v(x0,y+.55,z),v(x0+bw,y+.55,z),.025));rig.add(tube(v(x0,y+1.0,z),v(x0+bw,y+1.0,z),.025));}}}
+  for(let i=0;i<=bays;i++)rig.add(tube(v(-bays*bw/2+i*bw,y,0),v(-bays*bw/2+i*bw,y,-dz),.03));
+ }
+ for(let l=0;l<lv;l++){const b=(l%3);const x0=-bays*bw/2+b*bw;rig.add(tube(v(x0,l*lh+.15,0),v(x0+bw,(l+1)*lh+.15,0),.025));}
+ for(let l=0;l<lv;l++){const x0=-bays*bw/2+(2-l%3)*bw;rig.add(tube(v(x0+bw,l*lh+.15,0),v(x0,(l+1)*lh+.15,0),.025,redM));}
+ // zebrik
+ const lad=new THREE.Group();for(const s of[-.22,.22])lad.add(tube(v(s,0,0),v(s,1.9,0),.025,redM));for(let k=1;k<7;k++)lad.add(tube(v(-.22,k*.27,0),v(.22,k*.27,0),.018,redM));lad.position.set(bw*1.5-.7,.15,.1);lad.rotation.x=.08;rig.add(lad);
+ // patky
+ for(let i=0;i<=bays;i++)for(const z of[0,-dz]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,.05,24),steel);p.position.set(-bays*bw/2+i*bw,.025,z);p.castShadow=true;rig.add(p);}
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.9?48:34;cam.updateProjectionMatrix();};
+ new ResizeObserver(resize).observe(host);resize();
+ let mx=0,my=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+ let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+ const t0=performance.now();
+ const draw=(t)=>{const a=still?.35:Math.sin(t*.00018)*.35+.25;const mxx=still?0:mx;
+  rig.rotation.y=a+mxx*.35;cam.position.set(0,3.6-my*1.2,17);cam.lookAt(0,2.9,0);
+  const k=still?.8:(Math.sin(t*.0004)*.5+.5);paint.scale.y=.2+k*5.1;
+  renderer.render(scene,cam);};
+ const tick=()=>{if(vis)draw(performance.now()-t0);requestAnimationFrame(tick);};
+ draw(0);if(!still)tick();
+}
+</script>
+</body>
+</html>

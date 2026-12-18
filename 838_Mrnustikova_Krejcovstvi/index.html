@@ -86,7 +86,7 @@ footer{border-top:3px double var(--ink);max-width:1180px;margin:30px auto 0;padd
   </div>
   <div id="scene" role="img" aria-label="Trojrozměrná krejčovská figurína s plynoucí látkou, cívkou nitě a krejčovským metrem">
     <div class="fallback"><svg viewBox="0 0 200 260" width="62%" aria-hidden="true"><path d="M100 30c-8 0-12 6-12 14l-34 20c-8 5-8 14 0 20l20 12c0 30-6 60-18 100h88c-12-40-18-70-18-100l20-12c8-6 8-15 0-20l-34-20c0-8-4-14-12-14z" fill="#d9c9a8" stroke="#7a2434" stroke-width="3"/><rect x="96" y="190" width="8" height="46" fill="#7a2434"/><ellipse cx="100" cy="240" rx="40" ry="8" fill="#5a3a2a"/></svg></div>
-    <div class="cap">Krejčovská figurína · potáhněte myší</div>
+    <div class="cap">Krejčovská figurína</div>
   </div>
 </div>
 
@@ -96,7 +96,7 @@ footer{border-top:3px double var(--ink);max-width:1180px;margin:30px auto 0;padd
   <div class="sec-head"><span>№ 1</span><h2>Co šijeme a opravujeme</h2></div>
   <div class="svc">
     <article><b>01</b><h3>Zakázkové šití oděvů</h3><p>Oděv ušitý podle vaší postavy a představy, ne podle konfekčních velikostí.</p></article>
-    <article><b>02</b><h3>Veškeré opravy</h3><p>Zkrácení, zúžení, výměna zipu i drobné záplaty. Provádíme veškeré opravy oděvů.</p></article>
+    <article><b>02</b><h3>Veškeré opravy</h3><p>Provádíme veškeré opravy oděvů. Co přesně jde spravit, vám řekne krejčová po telefonu.</p></article>
     <article><b>03</b><h3>Začištění metráže</h3><p>Přinesete látku z metru, my ji začistíme, aby se netřepila a vydržela.</p></article>
   </div>
 </section>
@@ -144,7 +144,7 @@ Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.j
 function start(THREE,RoomEnvironment){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   host.prepend(renderer.domElement);
@@ -194,12 +194,12 @@ function start(THREE,RoomEnvironment){
   thread.castShadow=true;g.add(thread);
 
   // plynoucí látka
-  const W=1.5,H=2.3,sx=40,sy=60;
+  const W=1.25,H=2.3,sx=40,sy=60;
   const cg=new THREE.PlaneGeometry(W,H,sx,sy);
   const cloth=new THREE.Mesh(cg,new THREE.MeshPhysicalMaterial({color:0x7a2434,roughness:.7,sheen:1,sheenColor:new THREE.Color(0xe8a0aa),sheenRoughness:.5,side:THREE.DoubleSide}));
-  cloth.position.set(-1.0,1.25,-.5);cloth.castShadow=true;g.add(cloth);
+  cloth.position.set(-.72,1.25,-.55);cloth.castShadow=true;g.add(cloth);
   const rod=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,W+.2,16),new THREE.MeshStandardMaterial({color:0xb8924a,metalness:.9,roughness:.3}));
-  rod.rotation.z=Math.PI/2;rod.position.set(-1.0,2.42,-.5);g.add(rod);
+  rod.rotation.z=Math.PI/2;rod.position.set(-.72,2.42,-.55);g.add(rod);
   const base0=cg.attributes.position.array.slice();
   function drape(t){
     const p=cg.attributes.position;
@@ -214,7 +214,7 @@ function start(THREE,RoomEnvironment){
   }
   const ptr={x:0,y:0};
   addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width-.5)*2;ptr.y=((e.clientY-r.top)/r.height-.5)*2;},{passive:true});
-  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,1.45,h>w?5.6:4.7);cam.fov=h>w?36:32;cam.updateProjectionMatrix();}
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,1.45,h>w?5.4:4.9);cam.fov=h>w?36:32;cam.updateProjectionMatrix();}
   new ResizeObserver(size).observe(host);size();
   let t0=performance.now(),vis=true,raf=0;
   function frame(now){

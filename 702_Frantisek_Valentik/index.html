@@ -62,7 +62,7 @@ footer{padding:10px 16px 100px;text-align:center;font-size:.88rem;opacity:.75}
 <section class="stage" id="stage">
   <canvas id="c" role="img" aria-label="Zeměkoule s nákladním autem, které ji obíhá"></canvas>
   <div class="float1">
-    <h1>Váš náklad <span>kamkoli</span> doveze</h1>
+    <h1>Váš náklad dojede <span>kam má</span></h1>
     <p>Zajišťujeme vnitrostátní a mezinárodní dopravu. Stačí zavolat.</p>
     <a class="btn" href="tel:+420608816600">Zavolat 608 816 600</a>
   </div>
@@ -94,7 +94,7 @@ const cv=document.getElementById('c'),stage=document.getElementById('stage');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
@@ -103,32 +103,34 @@ try{
  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});scene.add(sun);
  const clay=(c,ro=.55)=>new THREE.MeshPhysicalMaterial({color:c,roughness:ro,sheen:1,sheenColor:new THREE.Color(0xffffff),sheenRoughness:.5,clearcoat:.15});
  const W=new THREE.Group();scene.add(W);
- const globe=new THREE.Mesh(new THREE.SphereGeometry(2.2,96,64),clay(0x9cc8ff));globe.castShadow=globe.receiveShadow=true;W.add(globe);
- [[.2,.6,1.1,.8],[-1,.5,.9,.6],[1.4,-.4,.7,.7],[-.3,-.9,.8,.5],[.6,1.6,.5,.4],[-1.7,-.4,.5,.4]].forEach(([lon,lat,a,b])=>{
-  const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),clay(0xb9eccf));const v=new THREE.Vector3().setFromSphericalCoords(2.12,Math.PI/2-lat,lon*2);
-  m.position.copy(v);m.scale.set(a,b,.25);m.lookAt(0,0,0);m.castShadow=true;W.add(m);});
+ function earth(){const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const c=cv.getContext('2d');c.fillStyle='#5b9fe8';c.fillRect(0,0,1024,512);
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;c.fillStyle='#78d4a0';
+  [[180,170,110],[330,330,80],[560,170,95],[640,290,100],[800,190,90],[880,360,60],[90,330,50],[470,380,50]].forEach(([x,y,R])=>{for(let i=0;i<9;i++){const a=rnd()*6.28,d=rnd()*R*.7,rr=R*(.35+rnd()*.5);c.beginPath();c.ellipse(x+Math.cos(a)*d,y+Math.sin(a)*d*.7,rr,rr*.75,rnd()*3,0,6.3);c.fill();}});
+  c.fillStyle='#ffffff';c.fillRect(0,0,1024,22);c.fillRect(0,490,1024,22);
+  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+ const globe=new THREE.Mesh(new THREE.SphereGeometry(2.2,96,64),new THREE.MeshPhysicalMaterial({map:earth(),roughness:.55,clearcoat:.1}));globe.castShadow=globe.receiveShadow=true;W.add(globe);
  // orbita
  const orbit=new THREE.Group();orbit.rotation.z=.45;orbit.rotation.x=.25;W.add(orbit);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.7,.035,12,128),clay(0xffffff,.4));ring.rotation.x=Math.PI/2;orbit.add(ring);
  const pivot=new THREE.Group();orbit.add(pivot);
- const truck=new THREE.Group();pivot.add(truck);truck.position.x=3.7;truck.scale.setScalar(1.7);
+ const truck=new THREE.Group();pivot.add(truck);truck.position.x=3.7;truck.scale.setScalar(1.6);
  const box=new THREE.Mesh(new RoundedBoxGeometry(1.1,.62,.62,6,.18),clay(0xfff3e8));box.position.set(-.3,.45,0);
  const cab=new THREE.Mesh(new RoundedBoxGeometry(.5,.5,.62,6,.18),clay(0xff8fa3));cab.position.set(.5,.38,0);
  const wg=new THREE.CylinderGeometry(.17,.17,.12,28);
  [-.5,.3,.55].forEach(x=>[-.3,.3].forEach(z=>{const w=new THREE.Mesh(wg,clay(0x4a4770,.7));w.rotation.x=Math.PI/2;w.position.set(x,.12,z);truck.add(w)}));
  [box,cab].forEach(m=>{m.castShadow=true;truck.add(m)});
- truck.rotation.set(0,Math.PI,0);truck.rotation.z=Math.PI/2;truck.rotation.order='XYZ';
+ truck.rotation.set(0,-Math.PI/2,0);
  // balíky
  const parcels=[];
  [[-3.4,2,1,0xffd08a],[3.2,-1.8,.5,0xc7b8ff],[-2.6,-2.4,-1,0xffb5c4],[2.6,2.4,-.6,0xa8e6cf]].forEach(([x,y,z,c],i)=>{
   const p=new THREE.Mesh(new RoundedBoxGeometry(.45,.45,.45,5,.12),clay(c));p.position.set(x,y,z);p.castShadow=true;p.userData={y,i};W.add(p);parcels.push(p);});
  function size(){const w=stage.clientWidth,h=cv.clientHeight||stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  const wide=innerWidth>860;cam.position.set(0,1.5,wide?16.5:19);W.position.x=wide?3.2:0;W.scale.setScalar(wide?1:.9);}
+  const wide=innerWidth>860;cam.position.set(0,1.5,wide?16.5:19);W.position.x=wide?3.6:0;W.scale.setScalar(wide?1:.9);}
  size();addEventListener('resize',size);
  const mouse={x:0,y:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
  const clock=new THREE.Clock();
  function frame(){const t=reduce?0:clock.getElapsedTime();
-  globe.rotation.y=t*.15;pivot.rotation.y=-t*.5+(reduce?1:0);
+  globe.rotation.y=t*.15;pivot.rotation.y=-t*.5-(reduce?1.3:.4);
   parcels.forEach(p=>{p.position.y=p.userData.y+Math.sin(t*1.1+p.userData.i)*.18;p.rotation.y=t*.4});
   W.rotation.y=mouse.x*.3;W.rotation.x=mouse.y*.15;
   cam.lookAt(W.position.x*.2,0,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}

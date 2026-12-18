@@ -140,7 +140,7 @@ const host=document.getElementById('scene'),fb=document.getElementById('fb');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -215,6 +215,11 @@ try{
  }
  if(reduce){frame(0);addEventListener('resize',()=>frame(0))}else renderer.setAnimationLoop(frame);
 }catch(e){console.warn('WebGL nedostupné',e);fb.style.display='flex'}
+</script>
+<script>
+(function(){var f=document.querySelector('.float'),els=[document.querySelector('.cta'),document.querySelector('#kontakt')],v=[0,0];
+if(!f||!('IntersectionObserver' in window))return;
+els.forEach(function(e,i){new IntersectionObserver(function(en){v[i]=en[0].isIntersecting;f.style.opacity=(v[0]||v[1])?'0':'';f.style.pointerEvents=(v[0]||v[1])?'none':''}).observe(e)});})();
 </script>
 </body>
 </html>

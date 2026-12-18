@@ -158,8 +158,8 @@ const roof=new THREE.Mesh(new RoundedBoxGeometry(W+.5,.22,D+.5,3,.06),std(0x6f6a
 const frameM=std(0xfffaf3,.5),glassM=new THREE.MeshPhysicalMaterial({color:0x6b83a6,roughness:.05,metalness:.2,clearcoat:1});
 for(let r=1;r<ROWS;r++)for(let c=0;c<3;c++){
  const x=(c-1)*1.6,y=r*CS+.4;
- const f=new THREE.Mesh(new RoundedBoxGeometry(.78,.92,.12,3,.03),frameM);f.position.set(x,y,D/2+.34);f.castShadow=true;world.add(f);
- const g=new THREE.Mesh(new RoundedBoxGeometry(.6,.74,.05,2,.02),glassM);g.position.set(x,y,D/2+.41);world.add(g);
+ const f=new THREE.Mesh(new RoundedBoxGeometry(.7,.66,.12,3,.03),frameM);f.position.set(x,y,D/2+.34);f.castShadow=true;world.add(f);
+ const g=new THREE.Mesh(new RoundedBoxGeometry(.54,.5,.05,2,.02),glassM);g.position.set(x,y,D/2+.41);world.add(g);
 }
 const door=new THREE.Mesh(new RoundedBoxGeometry(.9,1.2,.12,3,.03),std(0x5a4fa0,.4,.2));door.position.set(0,.6,D/2+.34);world.add(door);
 // buňky: izolační deska + finální vrstva
@@ -174,9 +174,9 @@ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
  world.add(b,f);cells.push({b,f,x,y,i:cells.length})}
 // křoví
 const bush=std(0x6fa882,.9);
-[[-4.2,1.6,.5],[-3.6,2.3,.4],[4.0,2.0,.55],[4.6,1.2,.4],[-5,.3,.5]].forEach(([x,z,r])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),bush);s.position.set(x,r*.8,z);s.castShadow=true;world.add(s)});
+[[-4.2,.4,.5],[-3.6,1.0,.4],[4.0,.6,.5],[4.6,0,.4]].forEach(([x,z,r])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),bush);s.position.set(x,r*.8,z);s.castShadow=true;world.add(s)});
 const ease=x=>1-Math.pow(1-x,3),cl=(x)=>Math.min(1,Math.max(0,x));
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.1?44:32;cam.updateProjectionMatrix()}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.1?40:34;cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
 const m={x:0,tx:0,ty:0,y:0};
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();m.tx=(e.clientX-r.left)/r.width-.5;m.ty=(e.clientY-r.top)/r.height-.5});
@@ -190,8 +190,8 @@ function frame(now){
   f.position.z=D/2+.2+(1-ease(pf))*5+ease(q)*5;f.visible=pf>0&&q<1});
  m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;
  const a=.5+m.x*.5+(reduce?0:Math.sin(cyc*.57)*.1);
- const R=cam.aspect<1.1?16:12.5;
- cam.position.set(Math.sin(a)*R,5.2-m.y*2,Math.cos(a)*R);cam.lookAt(0,Hh/2,0);
+ const R=cam.aspect<1.1?12.5:13.5;
+ cam.position.set(Math.sin(a)*R,5.2-m.y*2,Math.cos(a)*R);cam.lookAt(0,Hh/2-.1,0);
  renderer.render(scene,cam);
  if(!reduce)requestAnimationFrame(frame)}
 if(reduce)frame(0);else requestAnimationFrame(frame);

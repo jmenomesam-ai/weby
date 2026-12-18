@@ -104,7 +104,7 @@ footer{background:#061230;color:#8fb0e0;text-align:center;font-size:14px;padding
   <h1>Střecha, která drží.<b>Klempířství Vlček &amp; Mouka</b></h1>
  </div>
  <aside class="hero-panel">
-  <p>Metlov, Tlumačov. Zavolejte nám a domluvíme se na střeše.</p>
+  <p>Metlov, Tlumačov. Zavolejte nám a řekněte, co potřebujete.</p>
   <a class="big-tel" href="tel:+420604281769">+420 604 281 769</a>
   <a class="btn" href="#kontakt">Napsat zprávu</a>
  </aside>
@@ -261,6 +261,13 @@ function init(){
   const gable=add(new THREE.Mesh(new THREE.ExtrudeGeometry(gs,{depth:.05,bevelEnabled:false}),plaster),world);
   gable.rotation.y=Math.PI/2;gable.position.set(s*(Wd/2+.04)-.025+(s<0?.05:0)*0,WALL,0);
  }
+
+ // podstavec, dveře a okna
+ const base=add(new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.3,.16,96),new THREE.MeshPhysicalMaterial({color:0x1d3566,metalness:.4,roughness:.5,clearcoat:.5})),world);base.position.y=-.08;base.castShadow=false;
+ const fz=L*Math.cos(TH)-.04;
+ const doorM=add(new THREE.Mesh(new RoundedBoxGeometry(.8,1.7,.08,3,.03),new THREE.MeshStandardMaterial({color:0x5b4631,roughness:.6})),world);doorM.position.set(-1.0,.85,fz);
+ for(const x of [.5,1.7,-2.0]){const w=add(new THREE.Mesh(new RoundedBoxGeometry(.7,.8,.08,3,.03),frameM),world);w.position.set(x,1.35,fz);
+  const g=new THREE.Mesh(new THREE.BoxGeometry(.56,.66,.03),glass);g.position.set(x,1.35,fz+.04);world.add(g);}
  world.rotation.y=-.55;
  const target=new THREE.Vector3(0,2.1,0);let mx=0,my=0,tx=0,ty=0;
  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});

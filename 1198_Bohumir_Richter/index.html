@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohumír Richter – zasklívání balkonů, lodžií a altánů, Brno</title>
+<meta name="description" content="Zasklívání balkonů, lodžií a altánů, dělicí příčky, rekonstrukce zábradlí, světlíky a práce s polykarbonátem. Bohumír Richter, Brno-Žabovřesky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Spectral:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f3f4e6;--leaf:#6aa56b;--forest:#23462c;--moss:#a9c48a;--bark:#6b4f3a;--ink:#1b2a1e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.demo{background:var(--forest);color:#e8f1d8;text-align:center;font-size:.82rem;padding:7px 12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px clamp(18px,5vw,70px)}
+.logo{font-weight:800;font-size:1.25rem;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:24px;align-items:center}
+nav a{text-decoration:none;font-weight:600}
+.hp{background:var(--forest);color:#fff!important;border-radius:999px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;font-weight:800;white-space:nowrap}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1340px;margin:0 auto;padding:clamp(14px,3vw,40px) clamp(18px,5vw,70px) clamp(50px,7vw,100px)}
+.kicker{display:inline-block;background:var(--moss);color:var(--forest);padding:5px 14px;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:16px}
+h1{font-weight:800;font-size:clamp(2.5rem,5.3vw,4.7rem);line-height:1;letter-spacing:-.035em;margin-bottom:20px}
+h1 em{font-family:Spectral,serif;font-weight:600;color:var(--leaf)}
+.lead{font-size:1.2rem;max-width:38ch;margin-bottom:26px;color:#33463a}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font:inherit;font-weight:800;text-decoration:none;background:var(--forest);color:#fff;border:2px solid var(--forest);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:scale(1.04)}
+.btn.o{background:transparent;color:var(--forest)}
+.blob{position:relative;aspect-ratio:1/.92;min-height:300px}
+.blob::before{content:"";position:absolute;inset:-4% -4% 4% 4%;background:var(--moss);border-radius:58% 42% 51% 49% / 46% 58% 42% 54%;animation:morph 14s ease-in-out infinite alternate}
+.blob-in{position:absolute;inset:0;border-radius:42% 58% 47% 53% / 52% 44% 56% 48%;overflow:hidden;background:linear-gradient(160deg,#d8ecd6,#b9d9b8 60%,#97c29a);box-shadow:0 40px 60px -40px rgba(35,70,44,.6);animation:morph2 16s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:44% 56% 40% 60% / 56% 42% 58% 44%}}
+@keyframes morph2{to{border-radius:56% 44% 55% 45% / 44% 56% 44% 56%}}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}
+.leaf{position:absolute;pointer-events:none;opacity:.9}
+.leaf.a{left:-2%;bottom:8%;width:90px;transform:rotate(-20deg)}
+.leaf.b{right:-1%;top:2%;width:70px;transform:rotate(40deg)}
+section{padding:clamp(48px,7vw,100px) clamp(18px,5vw,70px)}
+.in{max-width:1180px;margin:0 auto}
+h2{font-weight:800;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:34px}
+h2 em{font-family:Spectral,serif;font-weight:600;color:var(--leaf)}
+.org{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.c{padding:28px 30px;background:#fff;border-radius:36px 80px 36px 80px;box-shadow:0 18px 30px -24px rgba(35,70,44,.5);position:relative}
+.c:nth-child(even){margin-top:34px;border-radius:80px 36px 80px 36px;background:#eaf2dc}
+.c svg{width:34px;height:34px;stroke:var(--forest);fill:none;stroke-width:1.8;margin-bottom:12px}
+.c h3{font-size:1.25rem;margin-bottom:4px;font-weight:800}
+.c p{color:#41564a}
+.dark{background:var(--forest);color:#eef6df;border-radius:60px 60px 0 0;margin-top:30px}
+.dark h2 em{color:var(--moss)}
+.kg{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.tel{display:block;font-weight:800;font-size:clamp(2.3rem,5.4vw,4.6rem);letter-spacing:-.04em;line-height:1;text-decoration:none;margin:6px 0 18px;white-space:nowrap;color:#fff}
+.tel:hover{color:var(--moss)}
+.fa p{margin:6px 0;font-size:1.1rem}
+.fa a{font-weight:800;color:var(--moss)}
+form{background:var(--cream);color:var(--ink);padding:clamp(20px,3vw,32px);border-radius:34px;display:grid;gap:14px}
+label{font-weight:800;font-size:.9rem;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 16px;border:2px solid #cfdcb9;border-radius:18px;background:#fff;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--forest)}
+footer{background:var(--forest);color:#bcd0a6;text-align:center;padding:24px 16px 100px;font-size:.88rem}
+.fab{display:none}
+@media(max-width:900px){
+ nav a:not(.hp){display:none}
+ .hero{grid-template-columns:1fr}
+ .blob{order:-1}
+ .org{grid-template-columns:1fr}
+ .c:nth-child(even){margin-top:0}
+ .kg{grid-template-columns:1fr}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--leaf);color:#0f2414;min-height:52px;padding:0 26px;border-radius:999px;align-items:center;font-weight:800;text-decoration:none;box-shadow:0 10px 26px -8px rgba(0,0,0,.5)}
+}
+@media(max-width:430px){.tel{font-size:2rem}.hp{padding:0 14px;font-size:.9rem}.logo{font-size:1.05rem}.logo svg{display:none}}
+@media(prefers-reduced-motion:reduce){.blob::before,.blob-in{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Bohumír Richter – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C6 24 4 14 7 5c9 1 17 6 9 24z" fill="#6aa56b"/><path d="M16 29C15 20 13 14 8 8" stroke="#23462c" stroke-width="1.6" fill="none"/></svg>Bohumír Richter</a>
+  <nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="hp" href="tel:+420604453051">604 453 051</a></nav>
+</header>
+<main id="top">
+<div class="hero">
+  <div>
+    <span class="kicker">Brno · Žabovřesky</span>
+    <h1>Balkon, který můžete <em>užívat</em> celý rok.</h1>
+    <p class="lead">Provádím zasklívání balkonů, lodžií a altánů. Nabízím také dělicí příčky, rekonstrukce zábradlí a práce s polykarbonátem.</p>
+    <div class="cta"><a class="btn" href="tel:+420604453051">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="blob">
+    <div class="blob-in">
+      <div id="stage" role="img" aria-label="Trojrozměrný model balkonu, který se zasklívá posuvnými skleněnými tabulemi"></div>
+      <div class="fb" aria-hidden="true"><svg viewBox="0 0 200 150" width="70%"><rect x="20" y="30" width="160" height="90" rx="6" fill="rgba(255,255,255,.5)" stroke="#23462c" stroke-width="3"/><path d="M60 30v90M100 30v90M140 30v90" stroke="#23462c" stroke-width="2"/></svg></div>
+    </div>
+    <svg class="leaf a" viewBox="0 0 80 100" aria-hidden="true"><path d="M40 98C8 80 4 40 20 4c34 8 56 40 20 94z" fill="#6aa56b"/><path d="M40 98C40 66 34 36 20 10" stroke="#23462c" stroke-width="2" fill="none"/></svg>
+    <svg class="leaf b" viewBox="0 0 80 100" aria-hidden="true"><path d="M40 98C8 80 4 40 20 4c34 8 56 40 20 94z" fill="#a9c48a"/><path d="M40 98C40 66 34 36 20 10" stroke="#23462c" stroke-width="2" fill="none"/></svg>
+  </div>
+</div>
+
+<section id="nabidka">
+  <div class="in">
+    <h2>S čím vám <em>pomohu</em></h2>
+    <div class="org">
+      <div class="c"><svg viewBox="0 0 34 34"><rect x="4" y="8" width="26" height="20" rx="2"/><path d="M17 8v20M4 18h26M8 8V4h18v4"/></svg><h3>Zasklívání balkonů a lodžií</h3><p>Zasklívání balkonů, lodžií a také altánů.</p></div>
+      <div class="c"><svg viewBox="0 0 34 34"><path d="M5 5v24M13 5v24M21 5v24M29 5v24M3 12h28"/></svg><h3>Rekonstrukce zábradlí</h3><p>Rekonstrukce zábradlí na balkonech a lodžiích.</p></div>
+      <div class="c"><svg viewBox="0 0 34 34"><rect x="6" y="3" width="10" height="28" rx="1"/><rect x="19" y="3" width="10" height="28" rx="1"/></svg><h3>Dělicí příčky</h3><p>Dělicí příčky včetně jejich výměn.</p></div>
+      <div class="c"><svg viewBox="0 0 34 34"><path d="M3 22 17 6l14 16z"/><path d="M8 22v6h18v-6"/></svg><h3>Světlíky a lomanco</h3><p>Montáže světlíků a lomanco.</p></div>
+      <div class="c"><svg viewBox="0 0 34 34"><path d="M4 12c6-6 8 6 13 0s8 6 13 0M4 22c6-6 8 6 13 0s8 6 13 0"/></svg><h3>Polykarbonát</h3><p>Práce s polykarbonátem.</p></div>
+      <div class="c"><svg viewBox="0 0 34 34"><path d="M6 28V14l11-8 11 8v14z"/><path d="M13 28v-8h8v8"/></svg><h3>Dokončovací a zednické práce</h3><p>Zajišťuji dokončovací a zednické práce.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="dark">
+  <div class="kg">
+    <div>
+      <h2>Napište nebo <em>zavolejte</em></h2>
+      <a class="tel" href="tel:+420604453051">604 453 051</a>
+      <div class="fa">
+        <p>E-mail: <a href="mailto:balkonyrichter@centrum.cz">balkonyrichter@centrum.cz</a></p>
+        <p>Sirotkova 109/31, 616 00 Brno, Žabovřesky</p>
+        <p><a href="https://mapy.cz/zakladni?q=Sirotkova%20109%2F31%2C%20616%2000%20Brno" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+      </div>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co chcete zasklít nebo opravit<textarea name="zprava" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Bohumír Richter · Sirotkova 109/31, 616 00 Brno · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420604453051">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:balkonyrichter@centrum.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (err) { renderer = null; }
+if (!renderer) { host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function boot() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const sun = new THREE.DirectionalLight(0xfff2d6, 2.6); sun.position.set(5, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; scene.add(sun);
+
+  const g = new THREE.Group(); scene.add(g);
+  const plaster = new THREE.MeshPhysicalMaterial({ color: 0xf0ead8, roughness: 0.9 });
+  const concrete = new THREE.MeshPhysicalMaterial({ color: 0xcfcdc2, roughness: 0.85 });
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0x2c3a31, metalness: 0.7, roughness: 0.35 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xbfe6e0, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.3, clearcoat: 1, envMapIntensity: 2.4, side: THREE.DoubleSide, depthWrite: false });
+  const poly = new THREE.MeshPhysicalMaterial({ color: 0xf4f6ee, roughness: 0.35, transparent: true, opacity: 0.72, clearcoat: 0.5, side: THREE.DoubleSide });
+
+  const wall = new THREE.Mesh(new RoundedBoxGeometry(6.4, 4.2, 0.3, 3, 0.05), plaster); wall.position.set(0, 2.0, -1.35); wall.castShadow = true; wall.receiveShadow = true; g.add(wall);
+  const door = new THREE.Mesh(new RoundedBoxGeometry(1.2, 2.3, 0.06, 3, 0.02), new THREE.MeshPhysicalMaterial({ color: 0x24302a, roughness: 0.08, metalness: 0.6, clearcoat: 1 })); door.position.set(-1.7, 1.15, -1.18); g.add(door);
+  const win = new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.2, 0.06, 3, 0.02), new THREE.MeshPhysicalMaterial({ color: 0x24302a, roughness: 0.08, metalness: 0.6, clearcoat: 1 })); win.position.set(1.8, 1.55, -1.18); g.add(win);
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(5.6, 0.26, 2.7, 4, 0.06), concrete); slab.position.set(0, -0.13, 0); slab.castShadow = true; slab.receiveShadow = true; g.add(slab);
+  const deck = new THREE.Mesh(new RoundedBoxGeometry(5.2, 0.04, 2.4, 2, 0.015), new THREE.MeshPhysicalMaterial({ color: 0xb98a5a, roughness: 0.6 })); deck.position.set(0, 0.02, 0); deck.receiveShadow = true; g.add(deck);
+
+  // zábradlí + rám
+  const X0 = -2.6, X1 = 2.6, Z1 = 1.25, H = 2.55;
+  const post = (x, z, h, y0 = 0) => { const m = new THREE.Mesh(new RoundedBoxGeometry(0.08, h, 0.08, 2, 0.02), alu); m.position.set(x, y0 + h / 2, z); m.castShadow = true; g.add(m); };
+  [[X0, Z1], [X1, Z1], [X0, -1.1], [X1, -1.1]].forEach(([x, z]) => post(x, z, H));
+  for (let i = 1; i < 4; i++) post(X0 + i * (X1 - X0) / 4, Z1, H);
+  const rail = (len, ax, x, y, z) => { const m = new THREE.Mesh(new RoundedBoxGeometry(ax === 'x' ? len : 0.07, 0.07, ax === 'z' ? len : 0.07, 2, 0.02), alu); m.position.set(x, y, z); m.castShadow = true; g.add(m); };
+  rail(X1 - X0, 'x', 0, H, Z1); rail(X1 - X0, 'x', 0, 0.1, Z1); rail(X1 - X0, 'x', 0, 0.95, Z1);
+  [X0, X1].forEach((x) => { rail(2.4, 'z', x, H, 0.07); rail(2.4, 'z', x, 0.95, 0.07); });
+  // polykarbonátová střecha s žebry
+  const roof = new THREE.Mesh(new RoundedBoxGeometry(5.9, 0.07, 3.0, 2, 0.02), poly); roof.position.set(0, H + 0.12, 0.1); roof.rotation.x = 0.05; roof.castShadow = true; g.add(roof);
+  for (let i = 0; i < 13; i++) { const rb = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.05, 3.0, 2, 0.01), alu); rb.position.set(-2.8 + i * 0.4667, H + 0.17, 0.1); rb.rotation.x = 0.05; g.add(rb); }
+
+  // posuvné tabule (zasklení čela)
+  const PW = (X1 - X0) / 4, PH = H - 1.0 - 0.1;
+  const panes = [];
+  for (let i = 0; i < 4; i++) {
+    const grp = new THREE.Group();
+    const gl = new THREE.Mesh(new RoundedBoxGeometry(PW - 0.06, PH, 0.025, 2, 0.01), glass); gl.renderOrder = 2; grp.add(gl);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(PW - 0.03, 0.04, 0.05), alu); fr.position.y = PH / 2; grp.add(fr);
+    const fr2 = fr.clone(); fr2.position.y = -PH / 2; grp.add(fr2);
+    grp.position.set(0, 0.98 + PH / 2 + 0.02, Z1 + 0.04 * (i % 2) - 0.02);
+    g.add(grp); panes.push({ grp, slot: X0 + PW * (i + 0.5), idx: i });
+  }
+  // postranní tabule
+  const side = [];
+  [X0, X1].forEach((x, si) => {
+    const gl = new THREE.Mesh(new RoundedBoxGeometry(2.3, PH, 0.025, 2, 0.01), glass); gl.renderOrder = 2;
+    const grp = new THREE.Group(); grp.add(gl); grp.rotation.y = Math.PI / 2; grp.position.set(x, 0.98 + PH / 2 + 0.02, 0.07); g.add(grp); side.push(grp);
+  });
+
+  // květináče
+  const potMat = new THREE.MeshPhysicalMaterial({ color: 0xa4573b, roughness: 0.65 });
+  const lf = [0x4f9b5a, 0x6aa56b, 0x3d8a52].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 }));
+  [[-2.1, -0.75, 0.55], [2.1, -0.8, 0.65], [0.6, -0.85, 0.5]].forEach(([x, z, s], pi) => {
+    const pot = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.26 * s / 0.55, 0], [0.34 * s / 0.55, 0.36 * s / 0.55], [0.3 * s / 0.55, 0.38 * s / 0.55], [0, 0.34 * s / 0.55]].map(([a, b]) => new THREE.Vector2(a, b)), 32), potMat);
+    pot.position.set(x, 0.04, z); pot.castShadow = true; g.add(pot);
+    for (let n = 0; n < 14; n++) {
+      const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.17 + (n % 3) * 0.04, 1), lf[(n + pi) % 3]);
+      const a = n * 2.4; l.scale.set(1, 0.7, 1);
+      l.position.set(x + Math.cos(a) * 0.25 * (n % 4) / 3, 0.52 * s / 0.55 + (n % 5) * 0.12, z + Math.sin(a) * 0.25 * (n % 4) / 3); l.castShadow = true; g.add(l);
+    }
+  });
+
+  const st = { mx: 0, my: 0 };
+  addEventListener('pointermove', (e) => { st.mx = e.clientX / innerWidth - 0.5; st.my = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth || 1, h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 42 : 34; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const sm = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  function update(t) {
+    const cyc = reduce ? 3 : t % 14; // 0-1 otevřeno, 1-5 zavírání, 5-10 zavřeno, 10-14 otevírání
+    panes.forEach((p) => {
+      let k;
+      if (cyc < 1) k = 0; else if (cyc < 5) k = sm((cyc - 1 - p.idx * 0.6) / 1.3); else if (cyc < 10) k = 1; else k = 1 - sm((cyc - 10 - (3 - p.idx) * 0.5) / 1.3);
+      if (reduce) k = 1;
+      const open = X1 - 0.35 - (3 - p.idx) * 0.0;
+      p.grp.position.x = open + (p.slot - open) * k;
+    });
+    side.forEach((s) => { s.visible = true; });
+    g.rotation.y = -0.5 + Math.sin(t * 0.22) * 0.18 + st.mx * 0.3;
+    camera.position.set(0, 4.6 - st.my * 0.9, 12.8);
+    camera.lookAt(0, 1.55, 0);
+    renderer.render(scene, camera);
+  }
+  const clock = new THREE.Clock();
+  function tick() { update(clock.getElapsedTime()); requestAnimationFrame(tick); }
+  if (reduce) { update(3); } else { tick(); }
+}
+</script>
+</body>
+</html>

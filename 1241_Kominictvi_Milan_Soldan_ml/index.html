@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kominictví Milan Soldán ml. – Lužice</title>
+<meta name="description" content="Kominictví Milan Soldán ml. z Lužic: čištění a kontroly komínů, komínové vložky, revizní zprávy, odstranění dehtu a měření komínového tahu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0e2747;--blue:#2368c9;--sky:#d9e8f8;--mist:#eef5fc;--line:#b9cde6;--sans:'Sora',system-ui,sans-serif;--serif:'Lora',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);color:var(--ink);background:var(--mist);line-height:1.65;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.strip{background:var(--ink);color:#cfe1f7;font:400 13px var(--sans);text-align:center;padding:9px 14px}
+.hero{position:relative;min-height:min(100svh,860px);min-height:min(100vh,860px);background:linear-gradient(120deg,#e3effc 0%,#c6dcf4 55%,#a9c8ec 100%);overflow:hidden;display:flex;flex-direction:column}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{position:absolute;inset:0;display:none;align-items:center;justify-content:flex-end;padding-right:12%}
+#scene.nogl .fb{display:flex}
+nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(18px,4vw,56px)}
+.logo{font:600 15px/1.2 var(--sans);text-decoration:none;letter-spacing:.01em}
+.logo span{display:block;font-weight:300;color:var(--blue);font-size:13px}
+.navtel{font:600 15px var(--sans);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1.5px solid var(--ink);border-radius:30px;background:rgba(255,255,255,.6);white-space:nowrap}
+.navtel:hover{background:var(--ink);color:#fff}
+.card{position:relative;z-index:3;margin:auto 0 clamp(26px,6vh,70px) clamp(18px,4vw,56px);width:min(560px,calc(100% - 36px));background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:6px;padding:clamp(24px,3.4vw,44px);box-shadow:0 30px 60px -25px rgba(14,39,71,.45);border-top:5px solid var(--blue)}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+h1{font:700 clamp(32px,4.2vw,54px)/1.06 var(--sans);letter-spacing:-.025em;margin:12px 0 16px}
+.card p{font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:4px;font:600 16px var(--sans);text-decoration:none;background:var(--blue);color:#fff;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.sec{padding:clamp(54px,8vw,110px) 0}
+h2{font:700 clamp(28px,3.4vw,44px)/1.1 var(--sans);letter-spacing:-.02em;margin:10px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,54px)}
+.head p{font-size:18px;color:#2c4668}
+.list{list-style:none;border-top:1.5px solid var(--ink)}
+.list li{display:grid;grid-template-columns:78px minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list b{font:300 34px var(--sans);color:var(--blue)}
+.list h3{font:600 20px/1.25 var(--sans)}
+.list p{font-size:16.5px;color:#2c4668}
+.band{background:var(--ink);color:#e6f0fc}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.band h2{color:#fff}
+.band p{color:#b8cfea;margin-top:14px;font-size:18px}
+.score{justify-self:end;text-align:center;border:1.5px solid #4f78ab;border-radius:50%;width:min(300px,70vw);aspect-ratio:1;display:grid;place-content:center;background:radial-gradient(circle,#173a67,#0e2747)}
+.score strong{font:300 76px/1 var(--sans);color:#fff}
+.score span{display:block;font:400 14px/1.5 var(--sans);color:#a9c4e6;margin-top:8px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.bigtel{display:block;font:700 clamp(32px,4.2vw,56px)/1.1 var(--sans);letter-spacing:-.03em;text-decoration:none;color:var(--blue);margin:16px 0 14px;white-space:nowrap}
+.bigtel:hover{text-decoration:underline}
+.info{display:grid;gap:6px;font-size:18px}
+.info a{font-weight:600}
+form{display:grid;gap:14px;background:#fff;padding:clamp(20px,3vw,34px);border-radius:6px;box-shadow:0 20px 50px -28px rgba(14,39,71,.5)}
+label{display:grid;gap:5px;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#2c4668}
+input,textarea{font:400 17px var(--serif);padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:#f8fbff;color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+footer{padding:26px 0 96px;font:400 13px var(--sans);color:#4a6384;text-align:center}
+.fab{display:none}
+@media (max-width:860px){
+  .hero{display:block;min-height:0;background:linear-gradient(180deg,#e3effc,#a9c8ec)}
+  #scene{position:relative;height:56svh;min-height:340px;margin-top:-62px}
+  nav{position:relative;z-index:4}
+  .card{margin:-56px auto 0;width:calc(100% - 28px);position:relative}
+  .head,.band .wrap,.contact{grid-template-columns:1fr}
+  .list li{grid-template-columns:52px minmax(0,1fr);}
+  .list li p{grid-column:2}
+  .list b{font-size:26px}
+  .score{justify-self:center}
+  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 22px;align-items:center;background:var(--blue);color:#fff;border-radius:40px;font:600 16px var(--sans);text-decoration:none;box-shadow:0 8px 22px rgba(14,39,71,.4)}
+  .bigtel{font-size:clamp(28px,8.4vw,40px)}
+}
+@media (max-width:400px){.navtel{padding:0 12px;font-size:14px}.logo{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Kominictví Milan Soldán ml. – návrh k nezávaznému posouzení</div>
+<header class="hero">
+  <nav>
+    <a class="logo" href="#top">Kominictví Milan Soldán ml.<span>Lužice</span></a>
+    <a class="navtel" href="tel:+420732427378">732 427 378</a>
+  </nav>
+  <div id="scene" aria-label="Řez komínem s vložkou, proudění spalin a měřidlo tahu">
+    <div class="fb"><svg width="260" height="360" viewBox="0 0 260 360" aria-hidden="true"><rect x="60" y="10" width="130" height="340" fill="#c9d6e6" stroke="#0e2747" stroke-width="3"/><rect x="98" y="10" width="54" height="340" fill="#fff" stroke="#2368c9" stroke-width="3"/><path d="M125 330V30" stroke="#2368c9" stroke-width="3" stroke-dasharray="8 8"/></svg></div>
+  </div>
+  <div class="card" id="top">
+    <div class="eyebrow">Komíny · Lužice</div>
+    <h1>Komín v pořádku, tah naměřený.</h1>
+    <p>Čištění a kontroly komínů, montáže komínových vložek, revizní zprávy a měření komínového tahu.</p>
+    <div class="row">
+      <a class="btn" href="tel:+420732427378">Zavolat 732 427 378</a>
+      <a class="btn ghost" href="#kontakt">Napsat e-mail</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="sluzby">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Služby</div><h2>Od čištění po měření tahu</h2></div>
+      <p>Kominické práce kolem komína: od pravidelné kontroly přes vložky až po měření a poradenství.</p>
+    </div>
+    <ol class="list">
+      <li><b>01</b><h3>Čištění a kontroly komínů</h3><p>Komín čistý a prohlédnutý, aby spotřebič bezpečně pracoval.</p></li>
+      <li><b>02</b><h3>Montáže komínových vložek</h3><p>Vložka do stávajícího komína, když je třeba obnovit spalinovou cestu.</p></li>
+      <li><b>03</b><h3>Výchozí revizní zprávy</h3><p>Revizní zpráva k novému nebo upravenému komínu.</p></li>
+      <li><b>04</b><h3>Strojové odstranění dehtu</h3><p>Dehet z komína pryč strojově, bez zbytečného bourání.</p></li>
+      <li><b>05</b><h3>Měření komínového tahu</h3><p>Naměřené hodnoty místo odhadu, jak komín táhne.</p></li>
+      <li><b>06</b><h3>Poradenství</h3><p>Rada k vašemu komínu a spotřebiči, než začnete cokoli měnit.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sec">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#7fb0ee">Spokojenost</div>
+      <h2>Zákazníci, kteří doporučují</h2>
+      <p>Na Firmy.cz má kominictví 84 % spokojenosti od 6 hodnotících zákazníků.</p>
+    </div>
+    <div class="score" role="img" aria-label="84 procent spokojenosti, 6 hodnocení na Firmy.cz"><div><strong>84 %</strong><span>spokojenosti<br>6 hodnocení na Firmy.cz</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow">Kontakt</div>
+      <h2>Ozvěte se</h2>
+      <a class="bigtel" href="tel:+420732427378">+420 732 427 378</a>
+      <div class="info">
+        <a href="mailto:soldan.milan@seznam.cz">soldan.milan@seznam.cz</a>
+        <span>Lužice 138, 785 01</span>
+        <a href="https://mapy.cz/zakladni?q=Lu%C5%BEice%20138%2C%20785%2001" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+      </div>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="zprava" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Kominictví Milan Soldán ml. · Lužice 138, 785 01 · 84 % spokojenosti · 6 hodnocení na Firmy.cz</footer>
+<a class="fab" href="tel:+420732427378" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(this);
+  var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+  location.href='mailto:soldan.milan@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function dialTexture(){
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f7fbff'; g.fillRect(0,0,512,512);
+  g.translate(256,256);
+  for(let i=0;i<=40;i++){
+    const a = (-225 + i*(270/40)) * Math.PI/180;
+    const major = i%5===0;
+    g.strokeStyle = major ? '#0e2747' : '#6d8bb3';
+    g.lineWidth = major ? 7 : 3;
+    g.beginPath();
+    g.moveTo(Math.cos(a)*(major?170:184), Math.sin(a)*(major?170:184));
+    g.lineTo(Math.cos(a)*208, Math.sin(a)*208);
+    g.stroke();
+  }
+  g.strokeStyle = '#2368c9'; g.lineWidth = 12;
+  g.beginPath(); g.arc(0,0,150,(-225+135)*Math.PI/180,(-225+225)*Math.PI/180); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+
+function start(){
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch(e){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, innerWidth<700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.localClippingEnabled = true;
+  host.insertBefore(renderer.domElement, host.firstChild);
+
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.9;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(4, 7, 6); key.castShadow = true;
+  key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left=-5; key.shadow.camera.right=5; key.shadow.camera.top=7; key.shadow.camera.bottom=-5;
+  key.shadow.bias = -0.0005;
+  scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xdcecff, 0x7f9cc3, 0.5));
+
+  const rig = new THREE.Group(); scene.add(rig);
+  const clip = new THREE.Plane(new THREE.Vector3(0,0,-1), 0.02);
+
+  // komínový průřez: čtvercový prstenec s vybráním pro vložku
+  const sh = new THREE.Shape();
+  const S = 0.78;
+  sh.moveTo(-S,-S); sh.lineTo(S,-S); sh.lineTo(S,S); sh.lineTo(-S,S); sh.lineTo(-S,-S);
+  const hole = new THREE.Path(); hole.absarc(0,0,0.5,0,Math.PI*2,true); sh.holes.push(hole);
+  const hCh = 5.2;
+  const wallGeo = new THREE.ExtrudeGeometry(sh, {depth:hCh, bevelEnabled:true, bevelThickness:0.03, bevelSize:0.03, bevelSegments:2, curveSegments:48});
+  wallGeo.rotateX(-Math.PI/2);
+  const wall = new THREE.Mesh(wallGeo, new THREE.MeshStandardMaterial({color:0xd1c3b2, roughness:.85, side:THREE.DoubleSide, clippingPlanes:[clip]}));
+  wall.position.y = -hCh/2; wall.castShadow = true; wall.receiveShadow = true;
+  rig.add(wall);
+  // nerezová vložka
+  const liner = new THREE.Mesh(new THREE.CylinderGeometry(0.43,0.43,hCh+0.4,64,1,true), new THREE.MeshStandardMaterial({color:0xdfe6ee, metalness:.95, roughness:.22, side:THREE.DoubleSide, clippingPlanes:[clip]}));
+  liner.position.y = 0.2; rig.add(liner);
+  const lrim = new THREE.Mesh(new THREE.TorusGeometry(0.43,0.025,12,64), new THREE.MeshStandardMaterial({color:0xeef2f7, metalness:1, roughness:.2, clippingPlanes:[clip]}));
+  lrim.rotation.x = Math.PI/2; lrim.position.y = hCh/2+0.4; rig.add(lrim);
+
+  // proudění spalin
+  const N = 150;
+  const pGeo = new THREE.SphereGeometry(0.035, 10, 10);
+  const pMat = new THREE.MeshBasicMaterial({color:0xffffff});
+  const parts = new THREE.InstancedMesh(pGeo, pMat, N);
+  const seed = [];
+  for(let i=0;i<N;i++) seed.push({a:Math.random()*6.28, r:0.05+Math.random()*0.28, s:0.5+Math.random()*0.7, o:Math.random()});
+  const colA = new THREE.Color(0xff9a4d), colB = new THREE.Color(0x5db4ff), cc = new THREE.Color();
+  const dm = new THREE.Matrix4();
+  parts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  rig.add(parts);
+
+  // měřidlo
+  const gauge = new THREE.Group();
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75,0.07,24,80), new THREE.MeshStandardMaterial({color:0x1a3a63, metalness:.8, roughness:.28}));
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.72,64), new THREE.MeshStandardMaterial({map:dialTexture(), roughness:.6}));
+  face.position.z = -0.02;
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.72,64), new THREE.MeshPhysicalMaterial({color:0xffffff, transparent:true, opacity:.14, roughness:0, clearcoat:1}));
+  glass.position.z = 0.05;
+  const needlePivot = new THREE.Group();
+  const needle = new THREE.Mesh(new THREE.BoxGeometry(0.022,0.58,0.012), new THREE.MeshStandardMaterial({color:0xd8362b, roughness:.4}));
+  needle.position.y = 0.2; needlePivot.add(needle);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.06,20,20), new THREE.MeshStandardMaterial({color:0x0e2747, metalness:.6, roughness:.3}));
+  cap.position.z = 0.02; needlePivot.position.z = 0.03;
+  gauge.add(ring, face, glass, needlePivot, cap);
+  gauge.position.set(2.0, 1.1, 0.6);
+  rig.add(gauge);
+
+  // podstavec
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(4,64), new THREE.ShadowMaterial({opacity:.1}));
+  floor.rotation.x = -Math.PI/2; floor.position.y = -hCh/2 - 0.05; floor.receiveShadow = true;
+  scene.add(floor);
+
+  let wide = true;
+  function resize(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h; wide = w/h > 1.15;
+    camera.fov = wide ? 32 : 38;
+    camera.position.set(0, 1.0, wide ? 15 : 15.5);
+    rig.position.x = wide ? 2.4 : 0;
+    rig.scale.setScalar(wide ? 1.25 : 1);
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const mouse = {x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove', e => { mouse.tx = e.clientX/innerWidth-.5; mouse.ty = e.clientY/innerHeight-.5; }, {passive:true});
+  let vis = true;
+  new IntersectionObserver(es => vis = es[0].isIntersecting).observe(host);
+
+  function draw(t){
+    mouse.x += (mouse.tx-mouse.x)*0.05; mouse.y += (mouse.ty-mouse.y)*0.05;
+    rig.rotation.y = -0.55 + Math.sin(t*0.25)*0.12 + mouse.x*0.5;
+    rig.rotation.x = mouse.y*0.12;
+    camera.lookAt(wide ? 2.4 : 0, 0.4, 0);
+    for(let i=0;i<N;i++){
+      const s = seed[i];
+      const life = (t*0.16*s.s + s.o) % 1;
+      const y = -hCh/2 + life*(hCh+0.6);
+      const a = s.a + life*9;
+      dm.makeTranslation(Math.cos(a)*s.r, y, Math.sin(a)*s.r);
+      parts.setMatrixAt(i, dm);
+      cc.copy(colA).lerp(colB, life);
+      parts.setColorAt(i, cc);
+    }
+    parts.instanceMatrix.needsUpdate = true;
+    if(parts.instanceColor) parts.instanceColor.needsUpdate = true;
+    needlePivot.rotation.z = -0.35 + Math.sin(t*0.9)*0.45 + Math.sin(t*3.1)*0.03;
+    gauge.position.y = 1.1 + Math.sin(t*0.7)*0.08;
+    gauge.rotation.y = -0.3;
+    renderer.render(scene, camera);
+  }
+  const clock = new THREE.Clock();
+  function tick(){ requestAnimationFrame(tick); if(vis && !document.hidden) draw(clock.getElapsedTime()); }
+  if(reduce) draw(3); else tick();
+}
+try{ start(); }catch(e){ console.error(e); host.classList.add('nogl'); }
+</script>
+</body>
+</html>

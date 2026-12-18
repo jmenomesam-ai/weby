@@ -170,22 +170,22 @@ try{
  // klasy
  const gm=new THREE.MeshStandardMaterial({color:0xd6b25a,roughness:.5});
  const ear=new THREE.Group();
- const stem=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.8,8),gm);stem.position.y=-.9;ear.add(stem);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.5,8),gm);stem.position.y=-.25;ear.add(stem);
  for(let i=0;i<9;i++)for(const sd of [-1,1]){const gr=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),gm);gr.scale.set(.7,1.5,.7);gr.position.set(sd*.07,i*.13,0);gr.rotation.z=-sd*.4;ear.add(gr);}
- ear.position.set(2.0,.0,-1.1);ear.rotation.z=-.1;root.add(ear);
- const ear2=ear.clone();ear2.position.set(2.3,.1,-.9);ear2.rotation.z=.12;root.add(ear2);
+ ear.position.set(2.0,.1,-1.1);ear.rotation.z=-.1;root.add(ear);
+ const ear2=ear.clone();ear2.position.set(2.3,.2,-.9);ear2.rotation.z=.12;root.add(ear2);
  // pára
  const N=60,pa=new Float32Array(N*3),seed=[];for(let i=0;i<N;i++){seed.push([Math.random(),Math.random()*6.28]);}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
  const steam=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:.5,map:dot,transparent:true,opacity:.22,depthWrite:false}));root.add(steam);
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.22}));fl.rotation.x=-Math.PI/2;fl.position.y=-.25;fl.receiveShadow=true;scene.add(fl);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
- function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,5.4,8.2);cam.fov=w/h<1?50:40;cam.updateProjectionMatrix();}
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,5.3,8.3);cam.fov=w/h<1?50:40;cam.updateProjectionMatrix();}
  new ResizeObserver(size).observe(host);size();
  const clock=new THREE.Clock();
  function frame(){const t=clock.getElapsedTime();
   root.rotation.y=still?-.5:-.5+Math.sin(t*.3)*.4+mx*.6;
-  cam.position.y=5.4+(still?0:my*.8);
+  cam.position.y=5.3+(still?0:my*.8);
   const a=steam.geometry.attributes.position.array;
   for(let i=0;i<N;i++){const u=((still?0:t*.12)+seed[i][0])%1;a[i*3]=-.35+Math.sin(seed[i][1]+u*4)*.5*(.3+u);a[i*3+1]=.9+u*2.2;a[i*3+2]=-.15+Math.cos(seed[i][1]*2+u*3)*.4;}
   steam.geometry.attributes.position.needsUpdate=true;

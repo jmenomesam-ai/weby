@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ČABRA, v.o.s. – čalounictví Šumperk</title>
+<meta name="description" content="Provádíme čalounické práce. Šumperk, Dobrovského 1160/33.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0f2a55;--blue:#1d4ed8;--pale:#e8f0fb;--line:#b9cdee}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sora',system-ui,sans-serif;color:var(--ink);background:#f6f9fe;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.strip{background:var(--ink);color:#dce8ff;font-size:.8rem;text-align:center;padding:.45rem 1rem}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1rem,4vw,3rem);background:#f6f9fe;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;text-decoration:none;font-size:1.1rem;letter-spacing:.02em;display:flex;gap:.6rem;align-items:center}
+.brand svg{flex:none}
+.tel{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:.6rem 1.1rem;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{position:relative;min-height:min(78vh,720px);background:
+ linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(180deg,#eef4fd,#dbe8fa);border-bottom:2px solid var(--ink);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene{position:absolute;inset:0}
+.fb{position:absolute;inset:0;display:grid;place-items:center}.fb[hidden]{display:none}
+.panel{position:relative;z-index:2;max-width:520px;margin:clamp(1rem,5vw,4rem) clamp(1rem,4vw,3rem);background:rgba(246,249,254,.92);border:1px solid var(--ink);border-radius:14px;padding:1.8rem;backdrop-filter:blur(4px)}
+.tag{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1{margin:.3rem 0 .8rem;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.1}
+h1 i{font-family:'Newsreader',serif;font-weight:400;color:var(--blue)}
+.panel p{margin:.3rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.3rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-size:1.15rem}
+.hint{position:absolute;right:1.2rem;bottom:.8rem;z-index:2;font-size:.78rem;color:var(--ink);opacity:.7}
+section{padding:3.5rem clamp(1rem,4vw,3rem);max-width:1200px;margin:0 auto}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin:0 0 1.5rem;line-height:1.15}
+h2 i{font-family:'Newsreader',serif;font-weight:400;color:var(--blue)}
+.rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1.2rem;margin:0 -.2rem}
+.item{flex:0 0 min(320px,82%);scroll-snap-align:start;background:#fff;border:1px solid var(--ink);border-radius:14px;padding:1.5rem}
+.item b{display:block;color:var(--blue);font-size:.8rem;letter-spacing:.1em}
+.item h3{margin:.4rem 0}
+.item svg{display:block;margin-bottom:.7rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;border-top:2px solid var(--ink)}
+.bigtel{display:block;font-size:clamp(1.8rem,6vw,3rem);font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap;line-height:1.2}
+.contact p{margin:.5rem 0}
+form{display:grid;gap:.9rem;background:#fff;border:1px solid var(--ink);border-radius:14px;padding:1.5rem}
+label{font-weight:600;font-size:.9rem;display:grid;gap:.25rem}
+input,textarea{font:inherit;padding:.7rem;border:1.5px solid var(--ink);border-radius:8px;min-height:46px;width:100%;background:#f6f9fe;color:var(--ink)}
+footer{text-align:center;font-size:.85rem;padding:2rem 1rem 6rem;opacity:.75}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;padding:.9rem 1.3rem;min-height:52px;border-radius:99px;align-items:center;box-shadow:0 8px 20px rgba(15,42,85,.4)}
+@media(max-width:820px){.contact{grid-template-columns:1fr}.fab{display:inline-flex}.tel{display:none}.hero{min-height:auto;display:flex;flex-direction:column}#scene{position:relative;height:300px;order:2;inset:auto}.panel{margin:1rem;order:1}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: ČABRA, v.o.s. – návrh k nezávaznému posouzení</div>
+<nav><a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="12" width="26" height="12" rx="5" fill="#1d4ed8"/><rect x="5" y="5" width="20" height="9" rx="4" fill="#0f2a55"/></svg>ČABRA</a><a class="tel" href="tel:+420604204129">604 204 129</a></nav>
+<main id="top">
+<div class="hero">
+ <div id="scene" aria-label="Trojrozměrná sedací souprava, jejíž díly se pomalu rozcházejí a zase skládají"><div class="fb" id="fb"><svg viewBox="0 0 300 140" width="60%" role="img" aria-label="Sedačka"><rect x="30" y="50" width="240" height="60" rx="26" fill="#1d4ed8"/><rect x="48" y="20" width="204" height="48" rx="22" fill="#0f2a55"/></svg></div></div>
+ <div class="panel">
+  <div class="tag">Čalounictví · Šumperk</div>
+  <h1>Čalounické práce <i>přesně a se vším všudy.</i></h1>
+  <p>Provádíme čalounické práce. Napište nebo zavolejte a probereme, co potřebujete.</p>
+  <a class="btn main" href="tel:+420604204129">Zavolat 604 204 129</a>
+ </div>
+ <div class="hint">Pohybem myši si soupravu natočíte</div>
+</div>
+
+<section>
+ <h2>Co můžeme <i>společně vyřešit</i></h2>
+ <div class="rail" tabindex="0" aria-label="Přehled">
+  <article class="item"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="2" y="12" width="40" height="14" rx="6" fill="none" stroke="#1d4ed8" stroke-width="2"/><rect x="7" y="3" width="30" height="11" rx="5" fill="none" stroke="#1d4ed8" stroke-width="2"/></svg><b>01</b><h3>Čalounické práce</h3><p>Provádíme čalounické práce. Konkrétní zakázku rádi probereme po telefonu.</p></article>
+  <article class="item"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><circle cx="22" cy="15" r="11" fill="none" stroke="#1d4ed8" stroke-width="2"/><path d="M16 15h12M22 9v12" stroke="#1d4ed8" stroke-width="2"/></svg><b>02</b><h3>Ozvěte se</h3><p>Zavolejte nebo pošlete e-mail. Stačí stručně popsat, o jaký kus nábytku jde.</p></article>
+  <article class="item"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M4 26V10l18-7 18 7v16z" fill="none" stroke="#1d4ed8" stroke-width="2"/></svg><b>03</b><h3>Šumperk</h3><p>Dobrovského 1160/33, 787 01 Šumperk.</p></article>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div>
+  <h2>Kontakt <i>ČABRA, v.o.s.</i></h2>
+  <a class="bigtel" href="tel:+420604204129">+420 604 204 129</a>
+  <p><a href="mailto:cabracalounictvi@email.cz">cabracalounictvi@email.cz</a></p>
+  <p>Dobrovského 1160/33, 787 01 Šumperk<br><a href="https://mapy.cz/zakladni?q=Dobrovsk%C3%A9ho%201160%2F33%2C%20787%2001%20%C5%A0umperk" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" autocomplete="name"></label>
+  <label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+  <label>Zpráva<textarea name="z" rows="4"></textarea></label>
+  <button class="btn main" type="submit">Připravit e-mail</button>
+ </form>
+</section>
+</main>
+<footer>ČABRA, v.o.s. · Dobrovského 1160/33, Šumperk</footer>
+<a class="fab" href="tel:+420604204129">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:cabracalounictvi@email.cz?subject='+encodeURIComponent('Poptávka čalounických prací')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host = document.getElementById('scene'), fb = document.getElementById('fb');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function start() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  const small = matchMedia('(max-width: 820px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+  const sun = new THREE.DirectionalLight(0xffffff, 2);
+  sun.position.set(4, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6;
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 18 });
+  scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const fabric = new THREE.MeshPhysicalMaterial({ color: 0x2c55b8, roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0xbcd0ff), sheenRoughness: 0.5 });
+  const fabric2 = new THREE.MeshPhysicalMaterial({ color: 0x1b3a80, roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0x9db8f5), sheenRoughness: 0.5 });
+  const wood = new THREE.MeshPhysicalMaterial({ color: 0xc8a273, roughness: 0.4, clearcoat: 0.4 });
+  const sofa = new THREE.Group(); scene.add(sofa);
+  const parts = [];
+  const mk = (w, h, d, r, mat, x, y, z, ex) => {
+    const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 6, r), mat);
+    m.castShadow = m.receiveShadow = true; m.position.set(x, y, z); sofa.add(m);
+    parts.push({ m, base: m.position.clone(), ex }); return m;
+  };
+  mk(4.6, 0.4, 1.7, 0.12, fabric2, 0, 0.55, 0, new THREE.Vector3(0, -0.5, 0));
+  [-1.5, 0, 1.5].forEach(x => {
+    mk(1.4, 0.45, 1.5, 0.2, fabric, x, 0.98, 0.08, new THREE.Vector3(0, 0.55, 0.3));
+    mk(1.4, 1.0, 0.45, 0.2, fabric, x, 1.6, -0.62, new THREE.Vector3(0, 0.75, -0.55)).rotation.x = -0.12;
+  });
+  [-1, 1].forEach(s => mk(0.45, 1.05, 1.7, 0.18, fabric2, s * 2.45, 1.0, 0, new THREE.Vector3(s * 0.7, 0.2, 0)));
+  const leg = new THREE.CylinderGeometry(0.06, 0.04, 0.35, 16);
+  [[-2.1, -0.7], [2.1, -0.7], [-2.1, 0.7], [2.1, 0.7]].forEach(p => {
+    const l = new THREE.Mesh(leg, wood); l.position.set(p[0], 0.17, p[1]); l.castShadow = true; sofa.add(l);
+  });
+
+  const mouse = { x: 0, y: 0 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const wide = w / h > 1.2;
+    camera.position.set(wide ? 4.5 : 6.5, wide ? 3.6 : 4, wide ? 9 : 12.5);
+    camera.updateProjectionMatrix();
+    sofa.position.x = wide ? 3.3 : 0;
+  }
+  new ResizeObserver(resize).observe(host); resize(); fb.hidden = true;
+
+  const clock = new THREE.Clock();
+  function pose(t) {
+    const k = (Math.sin(t * 0.8) + 1) / 2;
+    parts.forEach(p => p.m.position.copy(p.base).addScaledVector(p.ex, k));
+    sofa.rotation.y = -0.35 + mouse.x * 0.7 + Math.sin(t * 0.25) * 0.15;
+    camera.lookAt(sofa.position.x * 0.8, 1.0 - mouse.y * 0.4, 0);
+    renderer.render(scene, camera);
+  }
+  function tick() { pose(clock.getElapsedTime()); requestAnimationFrame(tick); }
+  if (reduce) pose(0.5); else tick();
+}
+try { start(); } catch (e) { console.warn(e); host.querySelectorAll('canvas').forEach(c => c.remove()); }
+</script>
+</body>
+</html>

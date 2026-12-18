@@ -51,7 +51,8 @@ h2{font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:clamp(1.7
 .card p{color:var(--grey);font-size:.97rem}
 .work{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
 .work figure{grid-column:1/8;margin:0}
-.work img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:24px;background:#ddd}
+.work .ph{border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:#ddd}
+.work img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.55);transform-origin:100% 100%}
 .work figcaption{font-size:.88rem;color:var(--grey);margin-top:10px}
 .work div.t{grid-column:8/13}
 .work div.t p{margin-top:14px;color:#3d3d3a}
@@ -98,7 +99,7 @@ footer{text-align:center;font-size:.85rem;color:#8d8a82;background:var(--ink);pa
 </section>
 
 <section class="sec work">
-  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/aoJB9Gs.jpeg?fl=res,1200,,3" width="1200" height="800" loading="lazy" alt="Zámečník v dílně svařuje a skládá ocelový rám na vozíku"><figcaption>Z dílny: příprava ocelového rámu</figcaption></figure>
+  <figure><div class="ph"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/aoJB9Gs.jpeg?fl=res,1200,,3" width="1200" height="800" loading="lazy" alt="Ocelový rám na pracovním stole v dílně"></div><figcaption>Z dílny: příprava ocelového rámu</figcaption></figure>
   <div class="t"><h2 style="grid-column:auto">Konzultace zdarma.</h2><p>Než se pustíme do práce, rádi si s vámi projdeme, co potřebujete vyrobit nebo opravit.</p><span class="rate">100 % spokojenosti · 1 hodnocení na Firmy.cz</span></div>
 </section>
 
@@ -125,7 +126,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
 if(R){
-R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(R.domElement);
 const scene=new THREE.Scene();
@@ -153,7 +154,7 @@ for(let i=0;i<22;i++){const x=-W/2+.4+i*((W-.8)/21);const b=new THREE.Mesh(new T
 for(const x of[-2.5,2.5]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.12,24),gm);w.rotation.x=Math.PI/2;w.position.set(x,.15,0);gate.add(w)}
 gate.position.set(0,0,0);root.add(gate);
 let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
-function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,3.6,w/h<1.2?33:17);cam.lookAt(0,1.9,0)}
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,3.4,w/h<1.2?40:17);cam.lookAt(0,w/h<1.2?1.7:1.35,0)}
 new ResizeObserver(size).observe(host);size();
 let ry=0;
 function frame(t){const s=t/1000;

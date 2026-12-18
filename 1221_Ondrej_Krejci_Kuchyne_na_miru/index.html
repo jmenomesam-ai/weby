@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondřej Krejčí – Kuchyně na míru, Šumperk</title>
+<meta name="description" content="Zakázková výroba kuchyní, skříní, postelí a interiérů na míru. Od zaměření a 3D návrhu po finální montáž. Šumperk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f6f0e4;--ink:#1d1a16;--rule:#1d1a1633;--oak:#b98550;--mute:#6b6358;--red:#a8361f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:18px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#f6f0e4;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px clamp(16px,4vw,56px);border-bottom:3px double var(--ink);margin:0 clamp(0px,2vw,24px)}
+.mast .t{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(22px,3vw,34px);letter-spacing:-.01em;text-decoration:none}
+.mast .t i{font-weight:300}
+.mast a.p{font-weight:600;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.mast a.p:hover{color:var(--red)}
+.issue{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:8px clamp(16px,4vw,56px);margin:0 clamp(0px,2vw,24px);border-bottom:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:0;margin:0 clamp(0px,2vw,24px);border-bottom:1px solid var(--rule)}
+.hl{padding:clamp(28px,4vw,64px) clamp(16px,4vw,56px);border-right:1px solid var(--rule)}
+.kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600}
+h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(44px,6.4vw,100px);line-height:.96;letter-spacing:-.035em;margin:16px 0 22px}
+h1 em{font-weight:500;font-style:italic}
+.dek{font-family:'Fraunces',serif;font-size:clamp(19px,1.7vw,24px);font-weight:300;line-height:1.4;max-width:38ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--ink);color:var(--paper);font-weight:600;font-size:18px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-family:inherit;border-radius:0}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+.plate{position:relative;min-height:520px;background:linear-gradient(180deg,#ebe2cf,#e2d6bc)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.fb svg{width:70%}
+.cap{position:absolute;left:16px;bottom:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);z-index:2}
+section{padding:clamp(48px,7vw,100px) clamp(16px,4vw,56px);margin:0 clamp(0px,2vw,24px);border-bottom:1px solid var(--rule)}
+.cols{columns:2;column-gap:clamp(24px,4vw,60px);column-rule:1px solid var(--rule);max-width:1100px;margin:0 auto}
+.cols p{margin-bottom:1em;font-size:19px}
+.cols p:first-child::first-letter{font-family:'Fraunces',serif;font-weight:700;float:left;font-size:5.2em;line-height:.78;padding:.06em .1em 0 0;color:var(--red)}
+.sh{max-width:1100px;margin:0 auto 34px;display:flex;align-items:baseline;gap:18px}
+.sh h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(30px,4vw,56px);letter-spacing:-.025em;line-height:1}
+.sh span{flex:1;border-top:1px solid var(--ink);transform:translateY(-8px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);max-width:1100px;margin:0 auto;gap:0}
+.steps div{padding:0 clamp(16px,3vw,40px);border-left:1px solid var(--rule)}
+.steps div:first-child{border-left:0;padding-left:0}
+.steps b{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:64px;line-height:1;color:var(--red);display:block}
+.steps h3{font-family:'Fraunces',serif;font-size:24px;font-weight:500;margin:8px 0 6px}
+.steps p{color:var(--mute);font-size:17px}
+.pull{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(28px,4.4vw,64px);line-height:1.1;text-align:center;max-width:20ch;margin:0 auto;letter-spacing:-.02em}
+.pull small{display:block;font-family:'Albert Sans';font-style:normal;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-top:20px}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;max-width:1200px;margin:0 auto}
+.gal figure{position:relative;overflow:hidden;background:#d9cdb4}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:6px 14px 6px 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.g1{grid-column:1/8;aspect-ratio:3/2}.g2{grid-column:8/13;aspect-ratio:3/2}
+.g3{grid-column:1/6;aspect-ratio:1/1}.g4{grid-column:6/13;aspect-ratio:7/6}
+.kon{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);max-width:1100px;margin:0 auto}
+.tel{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(34px,4.8vw,66px);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;line-height:1.05;margin:6px 0 22px}
+.tel:hover{color:var(--red)}
+.rows p{margin-bottom:12px;overflow-wrap:anywhere}
+.rows b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600}
+form{display:grid;gap:12px}
+label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--ink);background:#fffdf8;color:var(--ink);min-height:48px;width:100%;border-radius:0}
+textarea{min-height:120px;resize:vertical}
+footer{padding:26px clamp(16px,4vw,56px) 96px;font-size:14px;color:var(--mute);text-align:center}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .hl{border-right:0}
+ .plate{min-height:420px}
+ .cols{columns:1}
+ .steps{grid-template-columns:1fr;gap:28px}
+ .steps div{border-left:0;padding:0;border-top:1px solid var(--rule);padding-top:20px}
+ .steps div:first-child{border-top:0;padding-top:0}
+ .g1,.g2,.g3,.g4{grid-column:1/13;aspect-ratio:4/3}
+ .kon{grid-template-columns:1fr}
+ .issue span:nth-child(2){display:none}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--red);color:#fff;font-weight:600;font-size:18px;text-decoration:none;align-items:center;box-shadow:0 8px 24px #0005}
+}
+@media(max-width:420px){.mast .t{font-size:19px}.mast a.p{font-size:15px}.tel{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Ondřej Krejčí – Kuchyně na míru – návrh k nezávaznému posouzení</div>
+<div class="mast"><a class="t" href="#">Ondřej Krejčí <i>Kuchyně na míru</i></a><a class="p" href="tel:+420702026412">702 026 412</a></div>
+<div class="issue"><span>Šumperk</span><span>Kuchyně · skříně · postele · interiéry</span><span>Na míru</span></div>
+<main>
+<div class="hero">
+  <div class="hl">
+    <div class="kicker">Zakázková výroba</div>
+    <h1>Kuchyně, která <em>sedí</em> do vašeho domova.</h1>
+    <p class="dek">Zakázková výroba kuchyní, skříní, postelí a interiérů na míru – od zaměření a 3D návrhu až po finální montáž.</p>
+    <div class="cta"><a class="btn" href="tel:+420702026412">Zavolat 702 026 412</a><a class="btn o" href="#galerie">Ukázky práce</a></div>
+  </div>
+  <div class="plate">
+    <div id="scene" aria-label="Trojrozměrná scéna: kuchyňská linka na míru s dubovou pracovní deskou, zásuvky se postupně vysouvají a horní skříňka se otevírá"></div>
+    <div class="fb" aria-hidden="true"><svg viewBox="0 0 300 160" fill="none" stroke="#1d1a16" stroke-width="3"><rect x="20" y="20" width="260" height="40"/><rect x="20" y="80" width="260" height="60"/><rect x="20" y="72" width="260" height="8" fill="#b98550"/><path d="M100 80v60M190 80v60"/></svg></div>
+    <div class="cap">Obr. 1 – linka na míru</div>
+  </div>
+</div>
+
+<section>
+  <div class="cols">
+    <p>Kompletní realizace od zaměření a 3D grafického návrhu až po finální montáž. Vyrábíme kuchyně, skříně, postele i další interiéry přesně na míru vašemu prostoru.</p>
+    <p>Důraz klademe na slušnost, poctivost a preciznost. Zavolejte, přijedeme se podívat a domluvíme další postup.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>Jak to probíhá</h2><span></span></div>
+  <div class="steps">
+    <div><b>1</b><h3>Zaměření</h3><p>Prostor nejdřív přesně zaměříme.</p></div>
+    <div><b>2</b><h3>3D grafický návrh</h3><p>Navrhneme interiér ve 3D, abyste viděli výsledek předem.</p></div>
+    <div><b>3</b><h3>Výroba a montáž</h3><p>Zakázkově vyrobíme a finálně namontujeme.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="pull">Slušnost, poctivost, preciznost.<small>Na tom si zakládáme</small></p>
+</section>
+
+<section id="galerie">
+  <div class="sh"><h2>Ukázky z realizací</h2><span></span></div>
+  <div class="gal">
+    <figure class="g1"><img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/nCXhmtHPUChHuMBZPgIMBww6/1852.jpeg?fl=res,1200,,3" alt="Bílá kuchyňská linka s dubovou pracovní deskou" width="1200" height="800" loading="lazy"><figcaption>Kuchyň</figcaption></figure>
+    <figure class="g2"><img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/kb4JgeTdkB87eWH76IMCFB9/8c96.jpeg?fl=res,1200,,3" alt="Dětský pokoj v podkroví s vestavěnými skříněmi" width="1200" height="780" loading="lazy"><figcaption>Dětský pokoj</figcaption></figure>
+    <figure class="g3"><img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/kb4JgeTdkCfcGaI12IMCHTC/be30.jpeg?fl=res,1200,,3" alt="Vestavěné skříně a pracovní stůl" width="1200" height="1130" loading="lazy"><figcaption>Vestavěné skříně</figcaption></figure>
+    <figure class="g4"><img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/kb4JgeTdkCJCefHOpIMCEmm/0c50.jpeg?fl=res,1200,,3" alt="Obývací skříňová sestava u krbu" width="675" height="1200" loading="lazy" style="object-position:50% 40%"><figcaption>Obývací sestava</figcaption></figure>
+  </div>
+</section>
+
+<section id="kontakt" style="border-bottom:0">
+  <div class="sh"><h2>Kontakt</h2><span></span></div>
+  <div class="kon">
+    <div class="rows">
+      <a class="tel" href="tel:+420702026412">+420 702 026 412</a>
+      <p><b>E-mail</b><a href="mailto:krejciondrej@seznam.cz">krejciondrej@seznam.cz</a></p>
+      <p><b>Adresa</b>Bohdíkovská 2382/10, 787 01 Šumperk<br><a href="https://mapy.cz/zakladni?q=Bohd%C3%ADkovsk%C3%A1%202382%2F10%2C%20787%2001%20%C5%A0umperk" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete vyrobit?<textarea name="zprava" placeholder="Kuchyně, skříň, postel…"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Ondřej Krejčí – Kuchyně na míru · Bohdíkovská 2382/10, 787 01 Šumperk · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420702026412" aria-label="Zavolat Ondřeji Krejčímu">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(this);
+  var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+  location.href='mailto:krejciondrej@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if(!hasGL()){ host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function rgeo(w,h,d,r,b){
+  const iw=w-2*b, ih=h-2*b, x=-iw/2, y=-ih/2, s=new THREE.Shape();
+  s.moveTo(x+r,y); s.lineTo(x+iw-r,y); s.quadraticCurveTo(x+iw,y,x+iw,y+r);
+  s.lineTo(x+iw,y+ih-r); s.quadraticCurveTo(x+iw,y+ih,x+iw-r,y+ih);
+  s.lineTo(x+r,y+ih); s.quadraticCurveTo(x,y+ih,x,y+ih-r);
+  s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:8});
+  g.translate(0,0,-(d-2*b)/2); return g;
+}
+function woodTex(){
+  const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d');
+  x.fillStyle='#c4925c'; x.fillRect(0,0,512,128);
+  for(let i=0;i<160;i++){ x.strokeStyle=i%3?'#a87642':'#d9a874'; x.globalAlpha=0.25; x.lineWidth=0.5+Math.random()*1.6; const y=Math.random()*128; x.beginPath(); x.moveTo(0,y); x.bezierCurveTo(150,y+Math.random()*10-5,350,y+Math.random()*10-5,512,y+Math.random()*6-3); x.stroke(); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function marbleTex(){
+  const c=document.createElement('canvas'); c.width=c.height=512; const x=c.getContext('2d');
+  x.fillStyle='#f3f1ee'; x.fillRect(0,0,512,512); x.globalAlpha=0.3;
+  for(let i=0;i<14;i++){ x.strokeStyle='#8c8a88'; x.lineWidth=0.6+Math.random()*2; x.beginPath(); let px=Math.random()*512,py=0; x.moveTo(px,py); for(let k=0;k<8;k++){ px+=Math.random()*80-40; py+=64; x.lineTo(px,py);} x.stroke(); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+const sm=t=>t<0?0:t>1?1:t*t*(3-2*t);
+
+function boot(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,60);
+  const key=new THREE.DirectionalLight(0xfff0dc,2.4); key.position.set(-3,5,6); key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024); key.shadow.radius=6; key.shadow.bias=-0.0004;
+  Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-3,near:1,far:20}); scene.add(key);
+
+  const white=new THREE.MeshPhysicalMaterial({color:0xf7f5f0,roughness:0.55,clearcoat:0.1});
+  const oak=new THREE.MeshStandardMaterial({map:woodTex(),roughness:0.5});
+  const black=new THREE.MeshStandardMaterial({color:0x101010,roughness:0.35,metalness:0.5});
+  const glassB=new THREE.MeshPhysicalMaterial({color:0x0a0a0c,roughness:0.08,clearcoat:1,metalness:0.2});
+  const marble=new THREE.MeshStandardMaterial({map:marbleTex(),roughness:0.3});
+  const wallM=new THREE.MeshStandardMaterial({color:0xeee8dc,roughness:0.95});
+  const floorM=new THREE.MeshStandardMaterial({map:woodTex(),roughness:0.6,color:0xd9c3a3});
+  const led=new THREE.MeshBasicMaterial({color:0xffe6b0});
+
+  const k=new THREE.Group(); scene.add(k);
+  function add(g,m,x,y,z,p=k,cast=true){ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.castShadow=cast; o.receiveShadow=true; p.add(o); return o; }
+  // podlaha a zeď
+  const fl=add(new THREE.BoxGeometry(6,0.1,3.6),floorM,0.2,-0.05,0.8); fl.material.map.repeat.set(1,1);
+  add(new THREE.BoxGeometry(6,3.4,0.1),wallM,0.2,1.65,-0.35,k,false);
+  add(new THREE.BoxGeometry(2.9,0.62,0.02),marble,0.5,1.15,-0.29,k,false);
+
+  // vysoká skříň vlevo s troubou
+  add(rgeo(0.7,2.3,0.62,0.02,0.01),white,-1.5,1.15,0.0);
+  add(rgeo(0.58,0.44,0.03,0.02,0.01),glassB,-1.5,1.65,0.32,k,false);
+  add(rgeo(0.58,0.5,0.03,0.02,0.01),glassB,-1.5,1.12,0.32,k,false);
+  add(rgeo(0.58,0.62,0.03,0.015,0.01),white,-1.5,0.4,0.32,k,false);
+  add(rgeo(0.58,0.5,0.03,0.015,0.01),white,-1.5,1.9+0.1,0.32,k,false);
+  // spodní skříňky
+  add(rgeo(2.6,0.78,0.58,0.015,0.008),white,0.5,0.41,0.0);
+  // pracovní deska
+  add(rgeo(2.8,0.045,0.68,0.012,0.006),oak,0.5,0.84,0.04);
+  // dřez + baterie
+  add(rgeo(0.55,0.01,0.4,0.03,0.005),black,0.95,0.868,0.05,k,false);
+  const faucet=new THREE.Group(); faucet.position.set(0.95,0.86,-0.22); k.add(faucet);
+  add(new THREE.CylinderGeometry(0.03,0.03,0.4,20),black,0,0.2,0,faucet);
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.4,0),new THREE.Vector3(0,0.5,0.0),new THREE.Vector3(0,0.52,0.12),new THREE.Vector3(0,0.4,0.2)]);
+  add(new THREE.TubeGeometry(curve,24,0.022,12,false),black,0,0,0,faucet);
+  // čelní panely – zásuvky vlevo, dvířka vpravo
+  const drawers=[]; [0.62,0.4,0.18].forEach((y,i)=>{ const d=new THREE.Group(); d.position.set(-0.3,y,0.29); k.add(d); add(rgeo(0.82,0.2,0.03,0.012,0.006),white,0,0,0,d); add(rgeo(0.3,0.016,0.03,0.006,0.003),black,0,0.05,0.03,d,false); add(rgeo(0.78,0.14,0.5,0.01,0.005),white,0,-0.01,-0.26,d,false); d.userData.home=0.29; drawers.push(d); });
+  add(rgeo(0.82,0.72,0.03,0.012,0.006),white,0.66,0.4,0.31); add(rgeo(0.016,0.3,0.03,0.006,0.003),black,0.3,0.6,0.34,k,false);
+  add(rgeo(0.82,0.72,0.03,0.012,0.006),white,1.5,0.4,0.31); add(rgeo(0.016,0.3,0.03,0.006,0.003),black,1.12,0.6,0.34,k,false);
+  // horní skříňky
+  add(rgeo(2.1,0.7,0.34,0.012,0.006),white,0.9,1.85,-0.12);
+  const up1=add(rgeo(0.68,0.66,0.025,0.01,0.005),white,-0.0,1.85,0.07,k,false);
+  const hingeG=new THREE.Group(); hingeG.position.set(1.95,1.85,0.07); k.add(hingeG);
+  add(rgeo(0.68,0.66,0.025,0.01,0.005),white,-0.34,0,0,hingeG,false);
+  add(rgeo(0.68,0.66,0.025,0.01,0.005),white,0.72,1.85,0.07,k,false);
+  add(rgeo(0.012,0.2,0.03,0.005,0.002),black,0.4,1.65,0.1,k,false);
+  // police uvnitř
+  add(rgeo(0.6,0.02,0.3,0.004,0.002),oak,1.62,1.85,-0.06,k,false);
+  // LED pod horními skříňkami
+  add(new THREE.BoxGeometry(2.0,0.012,0.04),led,0.9,1.49,0.0,k,false);
+  const lp=new THREE.PointLight(0xffd9a0,6,4,2); lp.position.set(0.9,1.4,0.2); k.add(lp);
+  // dřevěný akcent – prkénko + hrnek
+  add(rgeo(0.3,0.02,0.2,0.006,0.003),oak,0.25,0.88,0.1);
+  const cup=add(new THREE.CylinderGeometry(0.05,0.04,0.09,24),new THREE.MeshStandardMaterial({color:0xa8361f,roughness:0.4}),-0.65,0.9,0.1);
+
+  k.position.set(-0.2,-1.05,0);
+  const mouse={x:0,y:0},cur={x:0,y:0};
+  addEventListener('pointermove',e=>{ mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5; },{passive:true});
+  function size(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w/h<0.9?42:(w/h<1.2?36:30); camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(host); size();
+  let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(host);
+  const clock=new THREE.Clock();
+  function render(){
+    const t=reduce?0:clock.getElapsedTime();
+    const p=(t%12)/12;
+    drawers.forEach((d,i)=>{ const o=reduce?(i==1?1:0):sm(Math.sin((p*2-i*0.16)*Math.PI)*1.8); d.position.z=d.userData.home+o*0.38; });
+    hingeG.rotation.y=reduce?-0.9:-sm(Math.sin((p-0.12)*Math.PI*2)*1.6)*1.5;
+    cur.x+=(mouse.x-cur.x)*0.04; cur.y+=(mouse.y-cur.y)*0.04;
+    const a=reduce?0.5:Math.sin(t*0.22)*0.5;
+    camera.position.set(a*3.6+cur.x*1.5+1.4,1.8-cur.y*0.7,7.4);
+    camera.lookAt(0.2,0.2,0);
+    renderer.render(scene,camera);
+  }
+  if(reduce){ render(); addEventListener('resize',render); }
+  else renderer.setAnimationLoop(()=>{ if(visible) render(); });
+}
+</script>
+</body>
+</html>

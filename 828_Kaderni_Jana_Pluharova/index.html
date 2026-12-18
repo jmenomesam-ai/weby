@@ -126,7 +126,7 @@ if(renderer){
  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
  const L=new THREE.SpotLight(0xffe2b8,260,40,.6,.6,1.6);L.position.set(-4,7,8);L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=6;scene.add(L);
- const steel=new THREE.MeshPhysicalMaterial({color:0xdfe3e8,metalness:1,roughness:.16,clearcoat:.5});
+ const steel=new THREE.MeshPhysicalMaterial({color:0xf4f6f8,metalness:1,roughness:.2,clearcoat:.5,envMapIntensity:2.2});
  const dark=new THREE.MeshPhysicalMaterial({color:0x9aa1aa,metalness:1,roughness:.3});
  const rig=new THREE.Group();scene.add(rig);
  const sc=new THREE.Group();rig.add(sc);
@@ -144,7 +144,7 @@ if(renderer){
  }
  const A=half(1),B=half(-1);sc.add(A,B);
  const screw=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.34,32),new THREE.MeshPhysicalMaterial({color:0xc9a15b,metalness:1,roughness:.25}));screw.rotation.x=Math.PI/2;screw.position.set(.1,.1,.06);sc.add(screw);
- sc.position.set(0,.4,0);sc.rotation.z=-.5;
+ sc.position.set(0,-.2,0);sc.rotation.z=-.5;
  // holicí štětka
  const comb=new THREE.Group();rig.add(comb);
  const wood=new THREE.MeshPhysicalMaterial({color:0x7a3d1c,roughness:.35,clearcoat:.8,clearcoatRoughness:.25});
@@ -153,10 +153,10 @@ if(renderer){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.43,.05,16,48),new THREE.MeshPhysicalMaterial({color:0xc9a15b,metalness:1,roughness:.25}));ring.rotation.x=Math.PI/2;ring.position.y=1.52;comb.add(ring);
  const hair=new THREE.MeshPhysicalMaterial({color:0xe8dcc0,roughness:.8,sheen:1});
  const bristles=new THREE.Mesh(new THREE.SphereGeometry(.5,40,24,0,Math.PI*2,0,Math.PI/1.7),hair);bristles.scale.set(.9,1.5,.9);bristles.position.y=1.55;bristles.castShadow=true;comb.add(bristles);
- comb.scale.setScalar(1.0);comb.position.set(1.6,-2.5,.6);comb.rotation.z=-.3;
+ comb.scale.setScalar(1.0);comb.position.set(1.9,-2.6,.6);comb.rotation.z=-.3;
  const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,30),new THREE.ShadowMaterial({opacity:.3}));wall.position.z=-1.2;wall.receiveShadow=true;scene.add(wall);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
- const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const wide=w>820;cam.position.set(0,.2,wide?14:16);cam.lookAt(0,0,0);rig.position.x=wide?w/h*1.9:0;cam.updateProjectionMatrix()};
+ const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const wide=w>820;cam.position.set(0,.2,wide?17:14);cam.lookAt(0,0,0);rig.position.x=wide?w/h*1.9:0;cam.updateProjectionMatrix()};
  new ResizeObserver(resize).observe(stage);resize();
  const clock=new THREE.Clock();
  const frame=()=>{const t=reduce?1:clock.getElapsedTime();

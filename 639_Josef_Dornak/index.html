@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--ink);text-align:center;padding:16px 20px 90px;
 <footer>Ukázka nového webu – Josef Dorňák</footer>
 <a class="call-fab" href="tel:+420603152471" aria-label="Zavolat">Zavolat</a>
 <script type="module">
-const CFG = {"cam": [0, 0.4, 9.2], "look": [0, 0.2, 0], "fov": 34, "fitW": 0.8, "env": 1.0, "key": 1.4};
+const CFG = {"cam": [0, 0.3, 8.2], "look": [0, 0.2, 0], "fov": 34, "fitW": 0.8, "env": 1.0, "key": 1.4};
 
 function build(c){
   const {THREE, root} = c;
@@ -84,12 +84,16 @@ function build(c){
   const cols=[0xe0b020,0x3b82c4,0xc4413a,0xb87333,0xb87333]; const xs=[-0.64,-0.32,0,0.32,0.64];
   cols.forEach((col,i)=>{ const p = c.mesh(new THREE.CylinderGeometry(0.06,0.06,0.9,20), c.std(col,{metalness:col===0xb87333?1:0.2,roughness:0.3})); p.position.set(xs[i],-1.25,0.0); g.add(p);
     const n = c.mesh(new THREE.CylinderGeometry(0.1,0.1,0.1,6), c.std(0xcbb27a,{metalness:1,roughness:0.3})); n.position.set(xs[i],-0.82,0.0); g.add(n); });
-  const sun = c.mesh(new THREE.TorusGeometry(0.24,0.04,12,36), c.std(0xa3281f,{roughness:0.4})); sun.position.set(1.25,1.65,0.2); g.add(sun);
+  const sun = new THREE.Group(); sun.position.set(0.85,1.75,-0.1); sun.rotation.x=-0.35; sun.scale.setScalar(0.8); g.add(sun);
+  sun.add(c.mesh(c.RBox(0.8,1.05,0.07,0.03), c.std(0xcfd3d6,{metalness:0.8,roughness:0.3})));
+  const glass=c.mesh(c.RBox(0.7,0.95,0.03,0.015), c.std(0x16264a,{roughness:0.08,clearcoat:1,metalness:0.2})); glass.position.z=0.04; sun.add(glass);
+  for(let i=1;i<4;i++){ const l=new THREE.Mesh(new THREE.PlaneGeometry(0.01,0.93), new THREE.MeshBasicMaterial({color:0x6f86b8})); l.position.set(-0.35+i*0.175,0,0.06); sun.add(l); }
+  for(let i=1;i<5;i++){ const l=new THREE.Mesh(new THREE.PlaneGeometry(0.68,0.01), new THREE.MeshBasicMaterial({color:0x6f86b8})); l.position.set(0,-0.475+i*0.19,0.06); sun.add(l); }
   return (t,m)=>{
     g.rotation.y = Math.sin(t*0.4)*0.32+m.sx*0.28; g.rotation.x = m.sy*0.06;
     dial.rotation.y = Math.sin(t*0.8)*0.9; bar.scale.x = 0.6+0.4*Math.sin(t*1.3); bar.position.x = 0.1-(0.6-bar.scale.x)*0.3;
     led.material.color.setHex(Math.sin(t*3)>0?0x7dff9a:0x2f8f4a);
-    sun.rotation.y=t; sun.position.y=1.65+Math.sin(t)*0.06;
+    sun.position.y=1.75+Math.sin(t)*0.04;
   };
 }
 

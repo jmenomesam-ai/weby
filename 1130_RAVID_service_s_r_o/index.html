@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAVID service, s.r.o. – odtahová služba, Milotice</title>
+<meta name="description" content="RAVID service, s.r.o. – odtahová služba. Odvoz vozidel po nehodě, odtah na servis, dovoz aut ze zahraničí, působnost po celé EU. Milotice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0f0d26;--bg2:#1a1745;--amber:#ffb23e;--lilac:#a99cff;--txt:#ebe8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Lexend',system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.7;color:var(--txt);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.bar{background:#27215a;color:#d7d1ff;text-align:center;font-size:14px;padding:7px 12px}
+.hero{position:relative;height:min(88vh,780px);min-height:580px;overflow:hidden;background:linear-gradient(180deg,#0a0820 0,#1b1750 70%,#2a2268 100%)}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:12%}
+#scene.ready .fb{display:none}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px clamp(16px,4vw,48px)}
+.brand{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(18px,2.6vw,24px);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 3px rgba(255,178,62,.8);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.35}}
+.tel-s{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:30px;background:var(--amber);color:#1b1230;text-decoration:none;font-family:'Familjen Grotesk',sans-serif;font-weight:700;white-space:nowrap;box-shadow:0 0 28px -6px var(--amber)}
+.copy{position:absolute;z-index:4;left:clamp(16px,5vw,72px);top:21%;max-width:560px}
+.kick{color:var(--amber);font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px}
+h1{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(36px,5.4vw,74px);line-height:1.03;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 30px rgba(255,178,62,.45)}
+.copy p{margin:0 0 24px;max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:30px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:18px;text-decoration:none;border:1.5px solid var(--lilac);color:var(--txt);background:transparent;transition:transform .15s,box-shadow .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 26px -4px var(--lilac)}
+.btn.p{background:var(--amber);border-color:var(--amber);color:#1b1230}
+section{padding:clamp(48px,7vw,96px) clamp(16px,4vw,56px)}
+.in{max-width:1180px;margin:0 auto}
+h2{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.8vw,46px);line-height:1.1;margin:0 0 28px;letter-spacing:-.015em}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.s{padding:26px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(169,156,255,.17),rgba(169,156,255,.04));border:1px solid rgba(169,156,255,.28)}
+.s svg{width:44px;height:44px;color:var(--amber);margin-bottom:8px}
+.s h3{font-family:'Familjen Grotesk',sans-serif;font-size:21px;margin:0 0 4px;line-height:1.25}
+.s p{margin:0;font-size:16px}
+.photos{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.pol{margin:0;padding:12px 12px 14px;background:#1d1a4c;border-radius:20px;box-shadow:0 0 60px -18px rgba(255,178,62,.5)}
+.pol img{display:block;width:100%;height:auto;border-radius:12px;object-fit:cover}
+.pol.a{transform:rotate(-1.6deg)}.pol.b{transform:rotate(1.8deg)}
+.pol.a img{aspect-ratio:3/2}.pol.b img{aspect-ratio:3/4}
+.pol figcaption{font-size:14px;margin-top:8px;color:#c7c0ff;padding-left:4px}
+.rate{margin-top:34px;padding:26px 30px;border-radius:24px;border:1px solid var(--amber);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.rate b{font-family:'Familjen Grotesk',sans-serif;font-size:clamp(20px,3vw,30px);color:var(--amber)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.bigtel{display:block;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,6vw,60px);text-decoration:none;color:var(--amber);line-height:1.05;margin:0 0 16px;text-shadow:0 0 36px rgba(255,178,62,.4)}
+dl{margin:0 0 20px}dt{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--lilac);margin-top:12px;font-weight:500}dd{margin:0;overflow-wrap:anywhere}
+form{background:rgba(26,23,69,.85);padding:26px;border-radius:24px;border:1px solid rgba(169,156,255,.3)}
+label{display:block;font-size:15px;margin-bottom:4px;font-weight:400}
+input,textarea{width:100%;font:inherit;padding:12px 16px;border:1.5px solid rgba(169,156,255,.4);border-radius:14px;background:#0f0d26;color:var(--txt);margin-bottom:14px;min-height:46px}
+input:focus,textarea:focus{outline:none;border-color:var(--amber)}
+textarea{min-height:100px;resize:vertical}
+footer{text-align:center;padding:26px 16px 100px;font-size:15px;opacity:.6}
+.call{display:none}
+@media(max-width:860px){
+.hero{height:auto;min-height:0}
+#scene{position:relative;height:46vh;min-height:300px;margin-top:62px}
+.copy{position:relative;left:auto;top:auto;padding:0 18px 36px;max-width:none}
+.svc{grid-template-columns:1fr}.photos{grid-template-columns:1fr}.pol.b{max-width:340px;margin:0 auto}.contact{grid-template-columns:1fr}
+.call{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;border-radius:40px;background:var(--amber);color:#1b1230;font-family:'Familjen Grotesk',sans-serif;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 28px -4px var(--amber)}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+@media(max-width:430px){.tel-s span{display:none}.tel-s{padding:0 16px}.btn{width:100%}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: RAVID service, s.r.o. – návrh k nezávaznému posouzení</div>
+<main id="top">
+<div class="hero">
+<header class="top">
+<a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>RAVID service</a>
+<a class="tel-s" href="tel:+420736445720" aria-label="Zavolat 736 445 720"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.56 3.5a1 1 0 0 1-.25 1z"/></svg><span>736 445 720</span></a>
+</header>
+<div id="scene"><svg class="fb" viewBox="0 0 300 120" width="70%" aria-hidden="true"><rect x="20" y="40" width="70" height="46" rx="8" fill="#ffb23e"/><rect x="90" y="56" width="170" height="14" rx="4" fill="#a99cff"/><circle cx="60" cy="92" r="12" fill="#222"/><circle cx="220" cy="92" r="12" fill="#222"/><path d="M0 108h300" stroke="#a99cff" stroke-dasharray="12 10"/></svg></div>
+<div class="copy">
+<p class="kick">Milotice · odtahová služba</p>
+<h1>Když auto nejede, <em>přijedeme my</em></h1>
+<p>Zajistíme odvoz vozidla po nehodě nebo odtah na servis. Působíme po celé EU.</p>
+<div class="cta"><a class="btn p" href="tel:+420736445720">Zavolat 736 445 720</a><a class="btn" href="#kontakt">Napsat e-mail</a></div>
+</div>
+</div>
+
+<section>
+<div class="in">
+<h2>S čím vám pomůžeme</h2>
+<div class="svc">
+<div class="s"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 30l4-12h22l8 8v4H5zM12 30v0"/><circle cx="14" cy="32" r="4"/><circle cx="32" cy="32" r="4"/></svg><h3>Odvoz po nehodě</h3><p>Zajistíme odvoz vozidla po nehodě.</p></div>
+<div class="s"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 6l-3 8h9l-14 24 3-12h-9z"/></svg><h3>Odtah na servis</h3><p>Dovezeme vaše vozidlo do servisu.</p></div>
+<div class="s"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M6 22h32M22 6c-6 5-6 27 0 32M22 6c6 5 6 27 0 32"/></svg><h3>Dovoz aut ze zahraničí</h3><p>Působíme po celé EU.</p></div>
+<div class="s"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h24v20H5zM29 18h8l3 5v9H29z"/><circle cx="13" cy="33" r="3"/><circle cx="34" cy="33" r="3"/></svg><h3>Převoz většího materiálu</h3><p>Převezeme i větší náklad.</p></div>
+<div class="s"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 34V20l8-10 6 6h8l6 8v10z"/><circle cx="14" cy="36" r="3"/><circle cx="32" cy="36" r="3"/></svg><h3>Přeprava zvířat</h3><p>Přívěs na přepravu zvířat, koní i skotu.</p></div>
+<div class="s" style="background:linear-gradient(160deg,rgba(255,178,62,.16),rgba(255,178,62,.03));border-color:rgba(255,178,62,.5)"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36V16l14-8 14 8v20z"/><path d="M16 36V24h12v12"/></svg><h3>Sídlo v Miloticích</h3><p>Školní 65, 696 05 Milotice.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="in">
+<h2>Naše vozidla</h2>
+<div class="photos">
+<figure class="pol a"><img src="https://d48-a.sdn.cz/d_48/c_img_gR_6/wgdEW.jpeg?fl=res,1200,,3" width="1200" height="800" alt="Odtahový speciál s naloženým vozidlem" loading="lazy"><figcaption>Odtahový speciál s naloženým vozidlem</figcaption></figure>
+<figure class="pol b"><img src="https://d48-a.sdn.cz/d_48/c_img_QP_BK/FQQK5.jpeg?fl=res,1200,,3" width="1200" height="1600" alt="Odtahový speciál s naloženým strojem" loading="lazy"><figcaption>Přeprava pracovních strojů</figcaption></figure>
+</div>
+<div class="rate"><b>97 % spokojenosti · 4 hodnocení na Firmy.cz</b><span>Školní 65, 696 05 Milotice</span></div>
+</div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+<div class="in contact">
+<div>
+<h2>Zavolejte, kdykoli to potřebujete</h2>
+<a class="bigtel" href="tel:+420736445720">+420 736 445 720</a>
+<dl><dt>E-mail</dt><dd><a href="mailto:krist.r@seznam.cz">krist.r@seznam.cz</a></dd>
+<dt>Adresa</dt><dd>Školní 65, 696 05 Milotice</dd></dl>
+<a class="btn" href="https://mapy.cz/zakladni?q=%C5%A0koln%C3%AD%2065%2C%20696%2005%20Milotice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+</div>
+<form id="f" novalidate>
+<label for="n">Jméno</label><input id="n" autocomplete="name">
+<label for="t">Telefon nebo e-mail</label><input id="t" autocomplete="tel">
+<label for="m">Kam a co je potřeba odvézt?</label><textarea id="m"></textarea>
+<button class="btn p" type="submit" style="width:100%">Připravit e-mail</button>
+</form>
+</div>
+</section>
+</main>
+<footer>RAVID service, s.r.o. · Školní 65, 696 05 Milotice</footer>
+<a class="call" href="tel:+420736445720">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value.trim()};
+var b='Dobrý den,\n\n'+v('m')+'\n\nJméno: '+v('n')+'\nKontakt: '+v('t');
+location.href='mailto:krist.r@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(err){renderer=null}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,0.1,150);
+const moon=new THREE.DirectionalLight(0xb7b0ff,1.6);moon.position.set(-8,12,9);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);moon.shadow.radius=6;
+Object.assign(moon.shadow.camera,{left:-10,right:10,top:8,bottom:-6,far:60});scene.add(moon);
+scene.add(new THREE.AmbientLight(0x5b53c0,0.55));
+const world=new THREE.Group();scene.add(world);
+const add=(m,p)=>{m.castShadow=true;m.receiveShadow=true;(p||world).add(m);return m};
+function rbox(w,h,d,r,mat,parent,bevel=0.06){const s=new THREE.Shape(),x=w/2-bevel,y=h/2-bevel,rr=Math.min(r,x,y);
+s.moveTo(-x+rr,-y);s.lineTo(x-rr,-y);s.absarc(x-rr,-y+rr,rr,-Math.PI/2,0);s.lineTo(x,y-rr);s.absarc(x-rr,y-rr,rr,0,Math.PI/2);s.lineTo(-x+rr,y);s.absarc(-x+rr,y-rr,rr,Math.PI/2,Math.PI);s.lineTo(-x,-y+rr);s.absarc(-x+rr,-y+rr,rr,Math.PI,1.5*Math.PI);
+const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bevel,bevelEnabled:true,bevelSize:bevel,bevelThickness:bevel,bevelSegments:3,curveSegments:8});g.translate(0,0,-(d-2*bevel)/2);
+return add(new THREE.Mesh(g,mat),parent)}
+const silver=new THREE.MeshPhysicalMaterial({color:0xc9ccd6,metalness:0.8,roughness:0.3,clearcoat:0.6});
+const dark=new THREE.MeshPhysicalMaterial({color:0x2a2c3a,metalness:0.6,roughness:0.4,clearcoat:0.4});
+const glassM=new THREE.MeshPhysicalMaterial({color:0x0b0d1c,metalness:0.2,roughness:0.08,clearcoat:1});
+const tire=new THREE.MeshStandardMaterial({color:0x141414,roughness:0.9});
+const rim=new THREE.MeshPhysicalMaterial({color:0xdadde6,metalness:1,roughness:0.25});
+function wheel(x,z,r,parent){const g=new THREE.Group();const t=add(new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.5,40),tire),g);const h=add(new THREE.Mesh(new THREE.CylinderGeometry(r*0.6,r*0.6,0.52,32),rim),g);g.rotation.x=Math.PI/2;g.position.set(x,r,z);parent.add(g);return g}
+/* speciál */
+const truck=new THREE.Group();world.add(truck);
+rbox(9.0,0.4,2.5,0.15,dark,truck).position.set(-1.2,1.15,0);
+rbox(5.8,0.22,2.7,0.1,silver,truck).position.set(-1.9,1.55,0);
+for(const z of[-1.28,1.28]){rbox(5.8,0.22,0.12,0.04,silver,truck).position.set(-1.9,1.78,z)}
+const ramp=rbox(1.8,0.16,2.4,0.05,silver,truck);ramp.position.set(-5.2,1.1,0);ramp.rotation.z=0.2;
+rbox(1.6,2.2,2.4,0.3,silver,truck).position.set(3.3,1.9,0);
+const cab=rbox(1.9,1.8,2.4,0.4,silver,truck);cab.position.set(2.4,3.0,0);
+rbox(0.1,1.0,2.0,0.3,glassM,truck).position.set(3.34,3.2,0);
+rbox(1.0,0.9,0.1,0.15,glassM,truck).position.set(2.5,3.2,1.24);rbox(1.0,0.9,0.1,0.15,glassM,truck).position.set(2.5,3.2,-1.24);
+rbox(0.7,0.12,2.2,0.05,dark,truck).position.set(3.3,3.98,0);
+rbox(0.4,0.5,2.7,0.15,dark,truck).position.set(3.95,0.85,0);
+const hl=new THREE.MeshBasicMaterial({color:0xfff3cc});
+for(const z of[-0.85,0.85]){const m=new THREE.Mesh(new THREE.SphereGeometry(0.2,20,14),hl);m.position.set(4.12,1.55,z);m.scale.x=0.5;truck.add(m)}
+/* maják */
+const bm=new THREE.MeshStandardMaterial({color:0xffa11e,emissive:0xff8a00,emissiveIntensity:2});
+const beacon=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.2,0.3,20),bm);beacon.position.set(2.2,4.15,0);truck.add(beacon);
+const bl=new THREE.PointLight(0xffa11e,30,12);bl.position.set(2.2,4.4,0);truck.add(bl);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,4,64,64,64);r.addColorStop(0,'rgba(255,190,80,.9)');r.addColorStop(1,'rgba(255,190,80,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(g.canvas)})(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(3,3,1);halo.position.copy(beacon.position);truck.add(halo);
+/* kola */
+const wheels=[wheel(2.9,1.35,0.62,truck),wheel(2.9,-1.35,0.62,truck),wheel(-2.2,1.35,0.62,truck),wheel(-2.2,-1.35,0.62,truck),wheel(-3.5,1.35,0.62,truck),wheel(-3.5,-1.35,0.62,truck)];
+/* naložené auto */
+const car=new THREE.Group();car.position.set(-1.9,1.66,0);truck.add(car);
+const paint=new THREE.MeshPhysicalMaterial({color:0x3a3f9a,metalness:0.7,roughness:0.28,clearcoat:1});
+rbox(3.6,0.7,1.7,0.25,paint,car).position.y=0.7;
+rbox(1.9,0.6,1.5,0.25,paint,car).position.set(-0.1,1.28,0);
+rbox(1.6,0.4,1.55,0.2,glassM,car).position.set(-0.1,1.28,0);
+wheel(1.1,0.82,0.34,car).position.y=0.34;wheel(1.1,-0.82,0.34,car).position.y=0.34;wheel(-1.1,0.82,0.34,car).position.y=0.34;wheel(-1.1,-0.82,0.34,car).position.y=0.34;
+/* světelné kužele */
+const coneM=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0.1,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+for(const z of[-0.85,0.85]){const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,8,28,1,true),coneM);c.rotation.z=-Math.PI/2;c.position.set(8.2,1.4,z);truck.add(c)}
+/* silnice */
+const road=new THREE.Mesh(new THREE.PlaneGeometry(80,9),new THREE.MeshStandardMaterial({color:0x23244a,roughness:0.9}));road.rotation.x=-Math.PI/2;road.receiveShadow=true;world.add(road);
+const dashes=[];for(let i=0;i<20;i++){const d=new THREE.Mesh(new THREE.BoxGeometry(2,0.02,0.18),new THREE.MeshBasicMaterial({color:0xb8b2ff}));d.position.set(-38+i*4,0.02,3.4);world.add(d);dashes.push(d)}
+const edge=new THREE.Mesh(new THREE.BoxGeometry(80,0.03,0.12),new THREE.MeshBasicMaterial({color:0x6e66d6}));edge.position.set(0,0.02,-3.9);world.add(edge);
+/* hvězdy a kopce */
+const sp=new Float32Array(260*3);for(let i=0;i<260;i++){sp[i*3]=(Math.random()-.5)*90;sp[i*3+1]=8+Math.random()*30;sp[i*3+2]=-25-Math.random()*20}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xe6e1ff,size:0.28,transparent:true,opacity:0.85})));
+for(let i=0;i<5;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(10+i*2,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x17143a,roughness:1}));h.position.set(-30+i*16,0,-20-(i%2)*4);h.scale.y=0.5;scene.add(h)}
+const mn=new THREE.Mesh(new THREE.SphereGeometry(2,32,24),new THREE.MeshBasicMaterial({color:0xf4f0ff}));mn.position.set(-18,22,-35);scene.add(mn);
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;cam.position.set(a>1.4?-1:2,a>1.4?6:7,a>1.4?24:a>1?28:34);cam.lookAt(a>1.4?-4.2:0.5,a>1.4?1.6:1.8,0);cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
+function draw(t){truck.rotation.y=-0.45+Math.sin(t*0.0003)*0.15+mx*0.3;truck.position.y=Math.sin(t*0.004)*0.012;
+dashes.forEach((d,i)=>{d.position.x=((-38+i*4-t*0.006)%80+80)%80-40});
+wheels.forEach(w=>{w.rotation.y=-t*0.004});
+const b=0.5+0.5*Math.sin(t*0.008);bm.emissiveIntensity=0.8+b*2.4;bl.intensity=8+b*34;halo.material.opacity=0.3+b*0.7;
+renderer.render(scene,cam)}
+function tick(t){draw(t);requestAnimationFrame(tick)}
+draw(400);host.classList.add('ready');
+if(!reduce)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

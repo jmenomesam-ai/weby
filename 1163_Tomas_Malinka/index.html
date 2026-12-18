@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomáš Malinka | Čalounictví, Bavory</title>
+<meta name="description" content="Opravy a výroba čalouněného nábytku, čalounění a opravy interiérů aut, traktorů, nákladních vozů, motocyklů i veteránů. Bavory 123.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--n1:#0d0e2b;--n2:#1d1b4d;--n3:#2d2a73;--glow:#ffc978;--lav:#b9b4ff;--ink:#eceaff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--n1);color:var(--ink);font-size:18px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Syne',sans-serif;line-height:1.02}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
+.top{background:#06061a;color:#cfcbff;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35}
+.top b{color:#fff;font-weight:600}
+.hero{position:relative;height:min(92vh,840px);min-height:600px;overflow:hidden;background:
+ radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 47% 14%,#fff,transparent),radial-gradient(1px 1px at 63% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 18%,#fff,transparent),radial-gradient(1px 1px at 90% 52%,#fff,transparent),radial-gradient(1px 1px at 35% 85%,#fff,transparent),radial-gradient(60% 70% at 72% 55%,#3a3590 0%,transparent 70%),linear-gradient(180deg,#0d0e2b,#1d1b4d)}
+.scn{position:absolute;inset:0}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+.nav{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)}
+.logo{font-family:'Syne';font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em}
+.tl{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--glow);color:var(--glow);text-decoration:none;font-weight:600;white-space:nowrap}
+.copy{position:absolute;z-index:3;left:clamp(16px,6vw,96px);bottom:clamp(30px,8vh,90px);max-width:620px}
+.k{color:var(--glow);letter-spacing:.2em;text-transform:uppercase;font-size:13px;font-weight:600}
+h1{font-size:clamp(44px,7.4vw,104px);font-weight:800;margin:10px 0 18px;letter-spacing:-.03em;text-shadow:0 8px 40px rgba(0,0,10,.6)}
+h1 em{font-style:normal;color:var(--glow)}
+.copy p{max-width:40ch;color:#d9d6ff;font-weight:300;font-size:20px;text-shadow:0 2px 20px rgba(0,0,10,.8)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border-radius:999px;background:var(--glow);color:#1c1740;text-decoration:none;font-weight:600;margin-top:24px;font-size:18px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 0 40px -6px rgba(255,201,120,.7)}
+section{padding:clamp(56px,8vw,110px) 0}
+.pad{padding:0 clamp(16px,5vw,64px);max-width:1200px;margin:0 auto}
+h2{font-size:clamp(30px,4.6vw,56px);font-weight:700}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px clamp(16px,5vw,64px) 24px;scrollbar-width:thin;scrollbar-color:#4b46a8 transparent}
+.rail article{flex:0 0 min(270px,72vw);scroll-snap-align:start;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(185,180,255,.22);border-radius:32px;padding:26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.rail svg{width:54px;height:54px}
+.rail h3{font-size:24px;font-weight:700}
+.rail small{color:#a8a3e8;display:block;margin-top:4px;font-weight:300}
+.exp{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.exp b{font-family:'Syne';font-size:clamp(90px,16vw,220px);line-height:.8;color:var(--glow);letter-spacing:-.06em;font-weight:800}
+.exp p{font-size:clamp(20px,2.6vw,30px);font-weight:300}
+.contact{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,70px)}
+.bigtel{display:block;font-family:'Syne';font-weight:800;font-size:clamp(32px,6vw,68px);color:var(--glow);text-decoration:none;white-space:nowrap;letter-spacing:-.03em;margin:10px 0 14px}
+.rows>*{margin-bottom:12px}
+.rows small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a8a3e8;font-weight:600}
+.rows a{text-decoration:underline;text-underline-offset:4px}
+form{display:grid;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(185,180,255,.25);border-radius:32px;padding:clamp(20px,3vw,34px)}
+label{font-size:15px;font-weight:600;display:grid;gap:6px;color:#d9d6ff}
+input,textarea{font:inherit;padding:13px 16px;border:1.5px solid rgba(185,180,255,.35);background:rgba(8,8,34,.6);color:#fff;border-radius:16px;min-height:48px;width:100%}
+textarea{min-height:110px}
+footer{padding:28px 16px 100px;text-align:center;color:#8b86c9;font-size:14px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--glow);color:#1c1740;text-decoration:none;font-weight:700;min-height:54px;padding:0 28px;border-radius:999px;align-items:center;box-shadow:0 0 30px rgba(255,201,120,.6)}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.exp{grid-template-columns:1fr}.fab{display:inline-flex}.tl{display:none}.hero{height:auto;min-height:0}.hero .scn{position:relative;inset:auto;height:56vh;min-height:340px}.copy{position:relative;left:auto;bottom:auto;padding:0 16px 40px;margin-top:-20px}}
+@media(max-width:560px){.bigtel{font-size:clamp(18px,5.9vw,32px)}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>Tomáš Malinka</b> – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero" id="top">
+  <div class="scn"><div id="stage"><div id="fallback"><svg viewBox="0 0 240 220" width="55%" aria-hidden="true"><rect x="50" y="70" width="140" height="100" rx="26" fill="#2d2a73"/><rect x="36" y="110" width="40" height="70" rx="16" fill="#3a3590"/><rect x="164" y="110" width="40" height="70" rx="16" fill="#3a3590"/><circle cx="215" cy="40" r="14" fill="#ffc978"/></svg></div></div></div>
+  <div class="nav"><a class="logo" href="#top">Tomáš Malinka</a><a class="tl" href="tel:+420728486490">728 486 490</a></div>
+  <div class="copy">
+    <div class="k">Čalounictví · Bavory</div>
+    <h1>Starý kus, <em>nový život.</em></h1>
+    <p>Provádím opravy a výrobu veškerého čalouněného nábytku. Čalounění a oprava interiérů aut, traktorů, nákladních vozů, motocyklů ale i veteránů.</p>
+    <a class="btn" href="tel:+420728486490">Zavolat 728 486 490</a>
+  </div>
+</div>
+
+<section><div class="pad">
+  <h2>Co všechno čalouní</h2>
+  <p style="color:#bdb9f2;font-weight:300;margin-top:8px">Posouvejte do strany</p></div>
+  <div class="rail" tabindex="0" aria-label="Seznam oborů">
+    <article><svg viewBox="0 0 64 64" fill="none" stroke="#ffc978" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28c0-6 4-10 10-10h24c6 0 10 4 10 10v10H10z"/><rect x="6" y="36" width="52" height="12" rx="6"/><path d="M14 48v8M50 48v8"/></svg><div><h3>Čalouněný nábytek</h3><small>oprava i výroba</small></div></article>
+    <article><svg viewBox="0 0 64 64" fill="none" stroke="#ffc978" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40l6-14c1-3 3-4 6-4h24c3 0 5 1 6 4l6 14v10H8z"/><circle cx="19" cy="50" r="5"/><circle cx="45" cy="50" r="5"/></svg><div><h3>Interiéry aut</h3><small>čalounění a opravy</small></div></article>
+    <article><svg viewBox="0 0 64 64" fill="none" stroke="#ffc978" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 38V22h20l6 10h10v6"/><circle cx="20" cy="44" r="9"/><circle cx="48" cy="46" r="6"/></svg><div><h3>Traktory</h3><small>čalounění a opravy</small></div></article>
+    <article><svg viewBox="0 0 64 64" fill="none" stroke="#ffc978" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h34v26H4zM38 28h12l8 8v10H38z"/><circle cx="16" cy="48" r="5"/><circle cx="48" cy="48" r="5"/></svg><div><h3>Nákladní vozy</h3><small>čalounění a opravy</small></div></article>
+    <article><svg viewBox="0 0 64 64" fill="none" stroke="#ffc978" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="44" r="9"/><circle cx="50" cy="44" r="9"/><path d="M14 44l10-18h14l12 18M24 26l-4-6h-6"/></svg><div><h3>Motocykly</h3><small>čalounění a opravy</small></div></article>
+    <article><svg viewBox="0 0 64 64" fill="none" stroke="#ffc978" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 44c0-8 6-10 10-14l8-8h18l12 14c4 0 6 4 6 8z"/><circle cx="20" cy="46" r="6"/><circle cx="48" cy="46" r="6"/></svg><div><h3>Veteráni</h3><small>čalounění a opravy</small></div></article>
+  </div>
+</section>
+
+<section style="padding-top:0"><div class="pad exp">
+  <b>20+</b><p>Řemeslník s dlouholetou praxí více než 20 let. Neváhejte mě kontaktovat.</p>
+</div></section>
+
+<section id="kontakt"><div class="pad contact">
+  <div>
+    <div class="k">Kontakt</div>
+    <h2 style="margin-top:8px">Ozvěte se</h2>
+    <a class="bigtel" href="tel:+420728486490">+420 728 486 490</a>
+    <div class="rows">
+      <a href="mailto:tomislav.malinka@seznam.cz"><small>E-mail</small>tomislav.malinka@seznam.cz</a>
+      <div><small>Adresa</small>Bavory 123, 692 01</div>
+      <a href="https://mapy.cz/zakladni?q=Bavory%20123%2C%20692%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+  </div>
+  <form id="f">
+    <label>Jméno<input name="jm" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co potřebujete čalounit<textarea name="zp" required></textarea></label>
+    <button class="btn" style="margin-top:0" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+</main>
+<footer>Tomáš Malinka · Bavory 123</footer>
+<a class="fab" href="tel:+420728486490" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+  location.href='mailto:tomislav.malinka@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.45;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const moon=new THREE.DirectionalLight(0xaab4ff,1.6);moon.position.set(4,7,3);moon.castShadow=true;
+  moon.shadow.mapSize.set(1024,1024);Object.assign(moon.shadow.camera,{left:-7,right:7,top:7,bottom:-7});moon.shadow.radius=6;scene.add(moon);
+  const lampLight=new THREE.PointLight(0xffb55e,70,12,2);lampLight.castShadow=true;lampLight.shadow.mapSize.set(512,512);lampLight.shadow.bias=-.001;scene.add(lampLight);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x15163f,roughness:.55,metalness:.1}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+  const velvet=new THREE.MeshPhysicalMaterial({color:0x2b3a92,roughness:.88,sheen:1,sheenColor:new THREE.Color(0x8fa2ff),sheenRoughness:.35});
+  const brass=new THREE.MeshPhysicalMaterial({color:0xd7a850,metalness:1,roughness:.26});
+  const wood=new THREE.MeshPhysicalMaterial({color:0x3a2416,roughness:.4,clearcoat:.6});
+  const chair=new THREE.Group();scene.add(chair);
+  const RB=(w,h,d,r,mat,x,y,z)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,6,r),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;chair.add(m);return m;};
+  RB(2.3,.55,2.1,.22,velvet,0,.95,.05);                       // base
+  RB(1.85,.42,1.7,.2,velvet,0,1.36,.18);                      // cushion
+  const back=RB(2.3,2.8,.6,.28,velvet,0,2.55,-.82);back.rotation.x=-.1;
+  RB(.42,1.7,1.25,.19,velvet,-1.05,2.35,-.45);                // wings
+  RB(.42,1.7,1.25,.19,velvet,1.05,2.35,-.45);
+  for(const s of[-1,1]){                                      // rolled arms
+    const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.26,1.5,10,24),velvet);arm.rotation.x=Math.PI/2;arm.position.set(s*1.2,1.78,.25);arm.castShadow=true;chair.add(arm);
+    RB(.4,.7,1.5,.15,velvet,s*1.2,1.4,.25);
+  }
+  for(const x of[-.95,.95])for(const z of[-.8,.9]){
+    const leg=new THREE.Mesh(new THREE.CylinderGeometry(.1,.06,.7,16),wood);leg.position.set(x,.35,z);leg.castShadow=true;chair.add(leg);
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),brass);cap.position.set(x,.04,z);chair.add(cap);
+  }
+  // tufting buttons on the back
+  const bt=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,12,10),brass,14);const m4=new THREE.Matrix4();let ix=0;
+  for(let r=0;r<3;r++){const n=r%2?4:5;for(let c=0;c<n;c++){
+    const x=(c-(n-1)/2)*.42,y=2.0+r*.55,z=-.5-.0998*(y-2.55)+.02;
+    m4.setPosition(x,y,z);bt.setMatrixAt(ix++,m4);}}
+  chair.add(bt);
+  chair.position.set(0,0,0);chair.rotation.y=-.45;
+
+  // floor lamp
+  const lamp=new THREE.Group();
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.6,12),brass);pole.position.y=1.8;pole.castShadow=true;lamp.add(pole);
+  const lb=new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,.06,32),brass);lb.position.y=.03;lamp.add(lb);
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.45,.75,.8,40,1,true),new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffa648,emissiveIntensity:1.6,side:THREE.DoubleSide,roughness:.9}));
+  shade.position.y=3.7;lamp.add(shade);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),new THREE.MeshBasicMaterial({color:0xfff0c8}));bulb.position.y=3.6;lamp.add(bulb);
+  lamp.position.set(2.35,0,-1.1);scene.add(lamp);
+  lampLight.position.set(2.35,3.4,-.9);
+
+  // sparkles
+  const pts=[];for(let i=0;i<140;i++)pts.push((Math.random()-.5)*16,Math.random()*8,(Math.random()-.5)*8-2);
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffe6b0,size:.035,transparent:true,opacity:.7}));scene.add(dust);
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  let aspect=1;
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function render(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const T=reduce?0:t;
+    chair.rotation.y=-.5+Math.sin(T*.0004)*.25+mx*.5;
+    lampLight.intensity=68+Math.sin(T*.003)*3;
+    dust.rotation.y=T*.00004;
+    const f=aspect<.9?1.5:(aspect<1.3?1.2:1);
+    cam.position.set(mx*1.2,3.6*f+my*.6,12.5*f);cam.lookAt(aspect>1.3?-2.2:0,2.0,0);
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

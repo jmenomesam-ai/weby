@@ -169,7 +169,7 @@ function gauge(){const c=document.createElement('canvas');c.width=c.height=128;c
  g.fillStyle='#111';g.beginPath();g.arc(64,64,6,0,7);g.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -212,7 +212,7 @@ try{
  let mx=0,my=0,tx=0,ty=0;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const d=w/h>1?11:12.5;cam.position.set(0,4.3,d);cam.lookAt(.4,1.35,0);cam.updateProjectionMatrix()}
+  const d=Math.max(11,7.6/(.536*cam.aspect));cam.position.set(0,4.3+(d-11)*.2,d);cam.lookAt(.75,1.45,0);cam.updateProjectionMatrix()}
  size();new ResizeObserver(size).observe(host);
  const t0=performance.now();
  function frame(now){

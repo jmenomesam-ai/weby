@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyškovská pekárna, s.r.o. – čerstvé pečivo, Vyškov</title>
+<meta name="description" content="Vyškovská pekárna: prodej čerstvého pečiva. Jiřího Wolkera 416/1, Vyškov-Město.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f4e8d2;--paper2:#ecdcbc;--brown:#4a2e17;--crust:#b8742f;--wheat:#d9a441;--mute:#7a5c3c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya',Georgia,serif;font-size:19px;background:var(--paper);color:var(--brown);line-height:1.55;overflow-x:hidden;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px dashed #8a3d12;outline-offset:3px}
+.strip{background:var(--brown);color:#f4e8d2;font-size:14px;text-align:center;padding:8px 14px;line-height:1.35}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px clamp(16px,4vw,56px)}
+.logo{font-family:'Caveat',cursive;font-size:32px;font-weight:700;text-decoration:none;line-height:1}
+.hp{font-weight:700;text-decoration:none;font-size:18px;border:2px solid var(--brown);border-radius:40px;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;white-space:nowrap}
+.hp:hover{background:var(--brown);color:var(--paper)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(16px,4vw,56px);padding:10px clamp(16px,4vw,56px) 60px;align-items:center;max-width:1300px;margin:0 auto}
+.hand{font-family:'Caveat',cursive;font-size:clamp(26px,3vw,38px);color:#8a3d12;display:inline-block;transform:rotate(-3deg);margin-bottom:6px}
+h1{font-size:clamp(46px,6.6vw,96px);line-height:.95;font-weight:700;letter-spacing:-.02em}
+h1 span{display:block;font-style:italic;font-weight:400;color:var(--crust)}
+.lead{font-size:clamp(19px,2vw,24px);margin-top:22px;max-width:30ch}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:50px;background:var(--brown);color:var(--paper);font-weight:700;font-size:20px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--brown);box-shadow:inset 0 0 0 2px var(--brown)}
+.btn:hover{filter:brightness(1.25)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fbefd6,#e9cfa0);border:6px solid var(--brown);box-shadow:14px 14px 0 #c9a46a}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.fb svg{width:70%}
+.ribbon{background:var(--brown);color:var(--paper);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:'Caveat',cursive;font-size:30px;transform:rotate(-1.2deg);margin:20px -10px}
+.ribbon span{display:inline-block;padding-right:40px;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ribbon span{animation:none}}
+section{padding:clamp(50px,8vw,110px) clamp(16px,4vw,56px)}
+.say{max-width:900px;margin:0 auto;text-align:center}
+.say p{font-size:clamp(28px,4.4vw,58px);line-height:1.12;font-weight:500}
+.say em{color:var(--crust)}
+.say small{display:block;font-family:'Caveat',cursive;font-size:30px;color:#8a3d12;margin-top:18px}
+.kon{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--paper2);padding:clamp(24px,5vw,64px);border-radius:28px;border:2px dashed #a88252}
+h2{font-size:clamp(34px,4vw,56px);line-height:1;margin-bottom:18px}
+.tel{display:block;font-size:clamp(32px,4.6vw,58px);font-weight:700;text-decoration:none;line-height:1.05;margin-bottom:18px;white-space:nowrap}
+.tel:hover{color:#8a3d12}
+.lines p{margin-bottom:12px;overflow-wrap:anywhere}
+.lines b{font-family:'Caveat',cursive;font-size:24px;color:#8a3d12;display:block;line-height:1}
+form{display:grid;gap:12px}
+label{font-family:'Caveat',cursive;font-size:24px;display:grid;gap:2px}
+input,textarea{font:inherit;font-size:18px;padding:11px 14px;border:2px solid var(--brown);background:#fffaf0;border-radius:12px;color:var(--brown);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{text-align:center;padding:24px 16px 96px;font-size:15px;color:var(--mute)}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .arch{max-width:520px;width:100%;margin:0 auto}
+ .kon{grid-template-columns:1fr}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;border-radius:50px;background:#8a3d12;color:#fff;font-weight:700;font-size:20px;text-decoration:none;align-items:center;box-shadow:0 8px 22px #0005}
+}
+@media(max-width:420px){.logo{font-size:26px}.hp{font-size:16px;padding:0 12px}.tel{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Vyškovská pekárna, s.r.o. – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#">Vyškovská pekárna</a>
+  <a class="hp" href="tel:+420731508486">731 508 486</a>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <span class="hand">Vyškov-Město</span>
+    <h1>Čerstvé <span>pečivo.</span></h1>
+    <p class="lead">Nabízíme prodej čerstvého pečiva. Zastavte se, nebo zavolejte.</p>
+    <div class="btns">
+      <a class="btn" href="tel:+420731508486">Zavolat 731 508 486</a>
+      <a class="btn alt" href="#kontakt">Kde nás najdete</a>
+    </div>
+  </div>
+  <div class="arch">
+    <div id="scene" aria-label="Trojrozměrná scéna: na otáčivém dřevěném prkně leží bochník, bageta, rohlíky a croissant, nad nimi stoupá pára"></div>
+    <div class="fb" aria-hidden="true"><svg viewBox="0 0 300 200" fill="#b8742f" stroke="#4a2e17" stroke-width="4"><ellipse cx="150" cy="120" rx="110" ry="55"/><path d="M90 100q60-40 120 0" fill="none"/><path d="M110 90l20 20M150 80l20 20M190 90l20 20" fill="none"/></svg></div>
+  </div>
+</div>
+
+<div class="ribbon" aria-hidden="true"><span>čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ </span><span>čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ čerstvé pečivo ✦ </span></div>
+
+<section>
+  <div class="say">
+    <p>Prodáváme <em>čerstvé pečivo</em> pro každý den.</p>
+    <small>– zavolejte nebo se zastavte</small>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="kon">
+    <div class="lines">
+      <h2>Kontakt</h2>
+      <a class="tel" href="tel:+420731508486">+420 731 508 486</a>
+      <p><b>E-mail</b><a href="mailto:info@vyskovskapekarna.cz">info@vyskovskapekarna.cz</a></p>
+      <p><b>Adresa</b>Jiřího Wolkera 416/1, 682 01 Vyškov-Město<br><a href="https://mapy.cz/zakladni?q=Ji%C5%99%C3%ADho%20Wolkera%20416%2F1%2C%20682%2001%20Vy%C5%A1kov-M%C4%9Bsto" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="zprava"></textarea></label>
+      <button class="btn" type="submit">Odeslat zprávu</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Vyškovská pekárna, s.r.o. · Jiřího Wolkera 416/1, 682 01 Vyškov-Město · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420731508486" aria-label="Zavolat do Vyškovské pekárny">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(this);
+  var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+  location.href='mailto:info@vyskovskapekarna.cz?subject='+encodeURIComponent('Zpráva z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if(!hasGL()){ host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function noiseTex(base,spot,n){
+  const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+  x.fillStyle=base; x.fillRect(0,0,256,256);
+  for(let i=0;i<n;i++){ x.fillStyle=spot[i%spot.length]; x.globalAlpha=0.12+Math.random()*0.25; const r=1+Math.random()*5; x.beginPath(); x.arc(Math.random()*256,Math.random()*256,r,0,6.3); x.fill(); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+
+function boot(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(34,1,0.1,50);
+  const sun=new THREE.DirectionalLight(0xffe7c2,2.6); sun.position.set(-3,6,4); sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=6; sun.shadow.bias=-0.0004;
+  Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:15});
+  scene.add(sun);
+
+  const crustTex=noiseTex('#b8742f',['#8a4d1a','#d99b4f','#6e3a12'],700);
+  crustTex.repeat.set(2,2);
+  const crust=new THREE.MeshPhysicalMaterial({map:crustTex,bumpMap:crustTex,bumpScale:1.2,roughness:0.62,clearcoat:0.15,color:0xffffff});
+  const cut=new THREE.MeshStandardMaterial({color:0xe9c27b,roughness:0.8});
+  const woodTex=noiseTex('#c99a62',['#a87a45','#dcb27d'],400);
+  const wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:0.6});
+  const flour=new THREE.MeshStandardMaterial({color:0xfff6e4,roughness:1});
+
+  const turn=new THREE.Group(); scene.add(turn);
+  function add(m,x,y,z){ m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; turn.add(m); return m; }
+  // prkno
+  const board=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,0.14,72),wood); add(board,0,0,0);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(2.1,0.07,16,72),wood); rim.rotation.x=Math.PI/2; add(rim,0,0.07,0);
+  // bochník
+  const loaf=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),crust); loaf.scale.set(0.95,0.52,0.75); add(loaf,-0.55,0.5,0.1);
+  for(let i=-1;i<=1;i++){ const s=new THREE.Mesh(new THREE.SphereGeometry(0.2,16,12),cut); s.scale.set(0.2,0.04,1.15); s.rotation.y=0.9; s.position.set(-0.55+i*0.36,0.97-Math.abs(i)*0.07,0.1); turn.add(s); }
+  // bageta
+  const bag=new THREE.Mesh(new THREE.CapsuleGeometry(0.16,1.7,12,24),crust); bag.rotation.z=Math.PI/2; bag.rotation.y=0.35; add(bag,0.35,0.3,-1.05);
+  for(let i=0;i<5;i++){ const s=new THREE.Mesh(new THREE.SphereGeometry(0.1,12,10),cut); s.scale.set(1.6,0.25,0.4); const u=-0.7+i*0.35; s.position.set(0.35+u*Math.cos(0.35),0.47,-1.05-u*Math.sin(0.35)); s.rotation.y=0.35+0.7; turn.add(s); }
+  // rohlíky
+  [[1.1,0.8,0.2],[1.45,0.25,-0.3],[0.7,1.3,0.45]].forEach(([x,z,r])=>{
+    const rl=new THREE.Mesh(new THREE.SphereGeometry(0.3,32,20),crust); rl.scale.set(1,0.62,1); rl.rotation.y=r; add(rl,x,0.24,z);
+    const s=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.015,8,24),cut); s.rotation.x=Math.PI/2; s.position.set(x,0.43,z); turn.add(s);
+  });
+  // croissant z elipsoidů po oblouku
+  const cr=new THREE.Group();
+  for(let i=0;i<9;i++){ const u=i/8, ang=-1.15+u*2.3, r=0.26+Math.sin(u*Math.PI)*0.16;
+    const e=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),crust); e.scale.set(0.8,0.8,1.15);
+    e.position.set(Math.sin(ang)*0.72,0.0,-Math.cos(ang)*0.72+0.72); e.rotation.y=ang; e.castShadow=true; cr.add(e); }
+  cr.position.set(-1.0,0.35,1.3); cr.rotation.y=0.5; turn.add(cr);
+  // mouka
+  const dust=[]; for(let i=0;i<60;i++){ const p=new THREE.Mesh(new THREE.SphereGeometry(0.02+Math.random()*0.025,6,6),flour); p.position.set((Math.random()-.5)*4,0.8+Math.random()*2.2,(Math.random()-.5)*4); p.userData={s:0.05+Math.random()*0.12,o:Math.random()*6}; scene.add(p); dust.push(p); }
+  // pára nad bochníkem
+  const steam=[]; for(let i=0;i<14;i++){ const m=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,10),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false})); scene.add(m); steam.push(m); }
+
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(6,48),new THREE.ShadowMaterial({opacity:0.18})); ground.rotation.x=-Math.PI/2; ground.position.y=-0.07; ground.receiveShadow=true; scene.add(ground);
+  turn.position.y=-0.6; ground.position.y=-0.67;
+
+  const mouse={x:0,y:0},cur={x:0,y:0};
+  addEventListener('pointermove',e=>{ mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5; },{passive:true});
+  function size(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=34; camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(host); size();
+  let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(host);
+  const clock=new THREE.Clock();
+  function render(){
+    const t=reduce?0:clock.getElapsedTime();
+    turn.rotation.y=(reduce?0.5:t*0.22);
+    dust.forEach(p=>{ const u=p.userData; p.position.y=0.4+((p.position.y-0.4+u.s*0.016)%2.6); p.position.x+=Math.sin(t+u.o)*0.0015; });
+    steam.forEach((m,i)=>{ const k=((reduce?0.3:t*0.25)+i/steam.length)%1; m.position.set(-0.55+Math.sin(k*9+i)*0.12,0.25+k*1.8,0.1+Math.cos(k*7+i)*0.1); m.scale.setScalar(0.6+k*1.6); m.material.opacity=Math.sin(k*Math.PI)*0.16; });
+    cur.x+=(mouse.x-cur.x)*0.04; cur.y+=(mouse.y-cur.y)*0.04;
+    camera.position.set(cur.x*2.2,6.0-cur.y*1.2,8.8); camera.lookAt(0,0.1,0);
+    renderer.render(scene,camera);
+  }
+  if(reduce){ render(); addEventListener('resize',render); }
+  else renderer.setAnimationLoop(()=>{ if(visible) render(); });
+}
+</script>
+</body>
+</html>

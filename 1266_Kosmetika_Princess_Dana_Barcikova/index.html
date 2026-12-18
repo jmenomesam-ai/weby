@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kosmetika Princess – Dana Barčíková, Šumperk</title>
+<meta name="description" content="Kosmetika Princess v Šumperku: kosmetické služby, klasická a regenerační manikúra, mokrá pedikúra a relaxační masáž zad a šíje.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#121110;--bg2:#1b1916;--br:#c9a45c;--br2:#e8d3a0;--tx:#ece6da;--mut:#a39c8e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;font-size:17px;font-weight:300;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--br);outline-offset:3px}
+.demo{background:var(--br);color:#1a1409;text-align:center;font-size:13px;font-weight:500;padding:6px 12px}
+.top{position:absolute;left:0;right:0;top:30px;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px clamp(18px,4vw,56px)}
+.top .l,.top .r{display:flex;gap:30px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.top .r{justify-content:flex-end;align-items:center}
+.top a{text-decoration:none;color:var(--br2);display:inline-flex;align-items:center;min-height:44px}
+.top .mid{font-family:'Bodoni Moda',serif;font-size:26px;letter-spacing:.04em;text-align:center;line-height:1;color:var(--tx)}
+.top .mid small{display:block;font-family:'Jost';font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--br);margin-top:4px}
+.hero{position:relative;min-height:100vh;min-height:max(100vh,680px);display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#3a2f1e 0%,#171512 55%,#0e0d0c 100%)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%!important;height:100%!important;display:block}
+.fb{display:none;position:absolute;right:10%;top:20%;width:40%;height:60%}.nogl .fb{display:block}.nogl canvas{display:none}
+.card{position:relative;z-index:5;margin:0 0 clamp(36px,7vh,80px) clamp(18px,6vw,100px);max-width:560px;padding:40px 44px;background:rgba(18,17,16,.74);backdrop-filter:blur(10px);border:1px solid rgba(201,164,92,.4);border-radius:4px}
+.kick{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--br);margin-bottom:18px}
+h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(38px,5vw,66px);line-height:1.05;margin-bottom:20px}
+h1 em{color:var(--br2)}
+.card p{color:var(--mut);margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;background:var(--br);color:#1a1409;text-decoration:none;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:14px;border:1px solid var(--br);font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--br2)}
+.btn.g{background:none;color:var(--br2);margin-left:10px}.btn.g:hover{background:rgba(201,164,92,.15)}
+section{padding:clamp(60px,9vw,130px) clamp(18px,6vw,100px)}
+.hd{text-align:center;margin-bottom:60px}
+.hd h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,4.2vw,56px);line-height:1.1}
+.hd h2 em{color:var(--br2)}
+.hd p{color:var(--mut);max-width:34em;margin:16px auto 0}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--br);margin-bottom:18px;font-size:12px;letter-spacing:.3em}
+.orn::before,.orn::after{content:"";width:60px;height:1px;background:var(--br)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.col{padding:34px 28px 40px;border-left:1px solid rgba(201,164,92,.3)}
+.col:last-child{border-right:1px solid rgba(201,164,92,.3)}
+.col .n{font-family:'Bodoni Moda',serif;font-style:italic;color:var(--br);font-size:34px;margin-bottom:16px}
+.col h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:24px;line-height:1.2;margin-bottom:12px}
+.col p{color:var(--mut);font-size:16px}
+.rate{background:var(--bg2);text-align:center}
+.rate .st{color:var(--br);letter-spacing:.4em;font-size:22px;margin-bottom:12px}
+.rate q{display:block;font-family:'Bodoni Moda',serif;font-size:clamp(24px,3vw,38px);line-height:1.3;max-width:24em;margin:0 auto 20px;quotes:none}
+.rate span{color:var(--mut);font-size:15px;letter-spacing:.06em}
+.ct{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.big{display:block;font-family:'Bodoni Moda',serif;font-size:clamp(34px,5vw,66px);text-decoration:none;color:var(--br2);margin:14px 0 22px;white-space:nowrap;line-height:1}
+.ct p{margin-bottom:8px;color:var(--mut)}.ct p a{color:var(--tx)}
+form{display:grid;gap:14px}
+label{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--br)}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:transparent;border:0;border-bottom:1px solid rgba(201,164,92,.6);padding:12px 2px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--br);outline-offset:2px}
+footer{padding:28px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid rgba(201,164,92,.25)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:40;min-height:54px;padding:0 24px;background:var(--br);color:#1a1409;text-decoration:none;font-weight:600;align-items:center;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media(max-width:900px){
+ .top{grid-template-columns:1fr auto;top:30px}.top .l{display:none}.top .mid{text-align:left}.top .r a:not(.cl){display:none}
+ .cols{grid-template-columns:1fr 1fr}.col:nth-child(2){border-right:1px solid rgba(201,164,92,.3)}.col{border-top:1px solid rgba(201,164,92,.3)}
+ .ct{display:block}form{margin-top:40px}.fab{display:inline-flex}
+ .hero{align-items:flex-end}.card{margin:0 14px 24px;padding:28px 24px}
+ .big{font-size:clamp(26px,9vw,44px)}
+}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.col{border-right:1px solid rgba(201,164,92,.3)}.btn.g{margin:10px 0 0}.top .mid{font-size:21px}.hero{min-height:760px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Kosmetika Princess – Dana Barčíková – návrh k nezávaznému posouzení</div>
+<div class="hero" id="top">
+ <div class="top"><div class="l"><a href="#sluzby">Služby</a><a href="#hodnoceni">Hodnocení</a></div><div class="mid">Kosmetika Princess<small>Dana Barčíková</small></div><div class="r"><a href="#kontakt">Kontakt</a><a class="cl" href="tel:+420736726844">736 726 844</a></div></div>
+ <div id="scene" role="img" aria-label="Trojrozměrná mosazná koruna na sametovém podstavci a skleněná lahvička s olejem"><svg class="fb" viewBox="0 0 200 160" aria-hidden="true"><path d="M20 130 L30 50 L65 90 L100 30 L135 90 L170 50 L180 130Z" fill="none" stroke="#c9a45c" stroke-width="3"/></svg></div>
+ <div class="card">
+  <p class="kick">Šumperk · kosmetický salon</p>
+  <h1>Péče, která vám <em>sluší</em></h1>
+  <p>Široké kosmetické služby s kvalitní a účinnou kosmetikou. Manikúra, pedikúra a relaxační masáž zad.</p>
+  <a class="btn" href="tel:+420736726844">Zavolat</a><a class="btn g" href="#sluzby">Služby</a>
+ </div>
+</div>
+<main>
+<section id="sluzby">
+ <div class="hd"><div class="orn">SLUŽBY</div><h2>Co pro vás <em>připravíme</em></h2><p>Vše s využitím kvalitní a účinné kosmetiky.</p></div>
+ <div class="cols">
+  <div class="col"><div class="n">I.</div><h3>Kosmetické ošetření</h3><p>Široké kosmetické služby s kvalitní a účinnou kosmetikou.</p></div>
+  <div class="col"><div class="n">II.</div><h3>Manikúra</h3><p>Klasická, nebo regenerační pro poškozené nehty po odstranění umělých či gelových nehtů.</p></div>
+  <div class="col"><div class="n">III.</div><h3>Mokrá pedikúra</h3><p>Péče o chodidla a nehty na nohou.</p></div>
+  <div class="col"><div class="n">IV.</div><h3>Relaxační masáž</h3><p>Masáž zad a šíje kvalitními oleji, při které si můžete odpočinout.</p></div>
+ </div>
+</section>
+<section class="rate" id="hodnoceni">
+ <div class="st" aria-hidden="true">★ ★ ★ ★ ★</div>
+ <q>100 % spokojenosti</q>
+ <span>1 hodnocení na Firmy.cz</span>
+</section>
+<section id="kontakt">
+ <div class="ct">
+  <div>
+   <div class="orn" style="justify-content:flex-start">KONTAKT</div>
+   <a class="big" href="tel:+420736726844">+420 736 726 844</a>
+   <p>E-mail: <a href="mailto:kosmetikaprincess@seznam.cz">kosmetikaprincess@seznam.cz</a></p>
+   <p>Revoluční 1732/25, 787 01 Šumperk</p>
+   <p><a href="https://mapy.cz/zakladni?q=Revolu%C4%8Dn%C3%AD%201732%2F25%2C%20787%2001%20%C5%A0umperk" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+  </div>
+  <form id="f">
+   <div><label for="n">Jméno</label><input id="n" required autocomplete="name"></div>
+   <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+   <div><label for="m">Zpráva</label><textarea id="m"></textarea></div>
+   <button class="btn" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Kosmetika Princess – Dana Barčíková · Revoluční 1732/25, 787 01 Šumperk</footer>
+<a class="fab" href="tel:+420736726844" aria-label="Zavolat">☎ Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ location.href='mailto:kosmetikaprincess@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+n.value+'\nTelefon: '+t.value+'\n\n'+m.value);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{start();}catch(e){host.classList.add('nogl');}
+function start(){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.03).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,80);
+ const key=new THREE.SpotLight(0xffe6b8,380,30,.6,.6,1.5);key.position.set(-4,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;key.target.position.set(0,0,0);scene.add(key,key.target);
+ const root=new THREE.Group();scene.add(root);
+ const brass=new THREE.MeshStandardMaterial({color:0xe3b963,metalness:1,roughness:.28,envMapIntensity:2.6});
+ const fill=new THREE.DirectionalLight(0xfff0d0,1.6);fill.position.set(2,3,9);scene.add(fill);
+ // sametový podstavec
+ const ped=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[2.1,0],[2.2,.12],[2.2,.5],[1.95,.62],[0,.62]].map(p=>new THREE.Vector2(...p)),96),new THREE.MeshStandardMaterial({color:0x4a1220,roughness:.85,metalness:0}));ped.receiveShadow=true;ped.castShadow=true;root.add(ped);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(2.17,.05,16,120),brass);rim.rotation.x=Math.PI/2;rim.position.y=.12;root.add(rim);
+ // koruna: prstenec + 8 oblouků/hrotů + drahokamy
+ const crown=new THREE.Group();crown.position.y=.62+.05;root.add(crown);
+ const band=new THREE.Mesh(new THREE.LatheGeometry([[1.32,0],[1.38,.04],[1.38,.46],[1.32,.5],[1.26,.46],[1.26,.04]].map(p=>new THREE.Vector2(...p)),96),brass);band.castShadow=true;crown.add(band);
+ const N=8;
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2;const big=i%2===0;
+  const h=big?1.35:.85;
+  const s=new THREE.Shape();s.moveTo(-.34,0);s.bezierCurveTo(-.36,h*.45,-.12,h*.7,0,h);s.bezierCurveTo(.12,h*.7,.36,h*.45,.34,0);s.lineTo(-.34,0);
+  const geo=new THREE.ExtrudeGeometry(s,{depth:.07,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:6,curveSegments:24});geo.translate(0,.46,-.035);
+  const m=new THREE.Mesh(geo,brass);m.position.set(Math.sin(a)*1.32,0,Math.cos(a)*1.32);m.rotation.y=a;m.rotation.x=-.07;m.castShadow=true;crown.add(m);
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(big?.12:.09,32,24),new THREE.MeshPhysicalMaterial({color:0xfaf4e8,roughness:.05,clearcoat:1,metalness:.1}));orb.position.set(Math.sin(a)*1.34,.46+h+.1,Math.cos(a)*1.34);crown.add(orb);
+  if(big){const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.15,0),new THREE.MeshPhysicalMaterial({color:i%4===0?0xc2183d:0x2f6fd0,roughness:.05,metalness:.1,clearcoat:1,transmission:.4,thickness:.5,emissive:i%4===0?0x40050f:0x08182f}));gem.scale.y=1.3;gem.position.set(Math.sin(a)*1.4,.25,Math.cos(a)*1.4);gem.lookAt(gem.position.x*2,.25,gem.position.z*2);crown.add(gem);}
+ }
+ // lahvička masážního oleje
+ const oil=new THREE.Group();oil.position.set(1.7,.62,1.2);root.add(oil);
+ const op=[[0,0],[.34,0],[.4,.06],[.42,.2],[.42,.85],[.34,1.0],[.18,1.1],[.16,1.3],[0,1.3]].map(p=>new THREE.Vector2(...p));
+ const gl=new THREE.Mesh(new THREE.LatheGeometry(op,48),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:.5,roughness:.04,ior:1.45}));gl.castShadow=true;oil.add(gl);
+ const liq=new THREE.Mesh(new THREE.LatheGeometry([[0,.04],[.36,.04],[.38,.2],[.38,.62],[0,.62]].map(p=>new THREE.Vector2(...p)),48),new THREE.MeshPhysicalMaterial({color:0xe39a1c,roughness:.1,clearcoat:1,transparent:true,opacity:.92}));oil.add(liq);
+ const cork=new THREE.Mesh(new THREE.CylinderGeometry(.17,.14,.3,24),new THREE.MeshStandardMaterial({color:0x1b1916,metalness:.7,roughness:.3}));cork.position.y=1.45;oil.add(cork);
+ // jiskry
+ const sparks=[];const sg=new THREE.OctahedronGeometry(.05,0);
+ for(let i=0;i<22;i++){const m=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:0xf2d89a}));m.userData={a:Math.random()*6.28,r:1.2+Math.random()*1.8,y:.8+Math.random()*3,s:.15+Math.random()*.3};root.add(m);sparks.push(m);}
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.ShadowMaterial({opacity:.35}));fl.rotation.x=-Math.PI/2;fl.position.y=-.01;fl.receiveShadow=true;scene.add(fl);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+ function size(){const w=host.clientWidth||900,h=host.clientHeight||700;renderer.setSize(w,h,false);cam.aspect=w/h;const wide=w/h>1.1;
+  root.position.set(wide?3.3:0,wide?-1.5:-.2,0);root.scale.setScalar(wide?1:.72);cam.position.set(0,wide?3.1:4.4,wide?11.5:12.5);if(!wide)root.position.y=1.3;cam.lookAt(wide?2.5:0,wide?-.2:1.6,0);cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ const clock=new THREE.Clock();
+ function draw(){const t=reduce?3:clock.getElapsedTime();
+  crown.rotation.y=t*.28+mx*.5;oil.rotation.y=-t*.4;crown.position.y=.67+Math.sin(t*.9)*.06;
+  root.rotation.x=my*.03;
+  sparks.forEach(s=>{const u=s.userData;const a=u.a+t*u.s;s.position.set(Math.cos(a)*u.r,u.y+Math.sin(t+u.a)*.2,Math.sin(a)*u.r);s.rotation.y=t;});
+  renderer.render(scene,cam);if(!reduce)requestAnimationFrame(draw);}
+ draw();
+}
+</script>
+</body>
+</html>

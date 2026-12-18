@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HN Transport, s.r.o. | Autodoprava, Brno-Maloměřice</title>
+<meta name="description" content="Autodoprava. Brno, Maloměřice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--g:#0b8a5a;--gd:#06573a;--ink:#101513;--w:#fff;--l:#eef1ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--w);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Familjen Grotesk',sans-serif;line-height:.98;letter-spacing:-.04em;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top{background:var(--ink);color:#d9e2dd;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35}
+.top b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{padding:22px 0;border-bottom:3px solid var(--ink)}
+header .grid{align-items:center}
+.logo{grid-column:1/7;font-family:'Familjen Grotesk';font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.logo b{background:var(--g);color:#fff;padding:2px 8px;margin-right:6px}
+.tl{grid-column:9/13;justify-self:end;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero .grid{padding-top:clamp(28px,5vw,70px);padding-bottom:0}
+.hl{grid-column:1/6;align-self:start}
+.n{font-family:'Familjen Grotesk';color:var(--g);font-weight:700;font-size:15px;letter-spacing:.08em}
+h1{font-size:clamp(54px,9.6vw,148px);margin:14px 0 22px;color:var(--ink)}
+h1 span{color:var(--g)}
+.hl p{font-size:20px;max-width:24ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;background:var(--g);color:#fff;text-decoration:none;font-family:'Familjen Grotesk';font-weight:700;font-size:20px;margin-top:26px;border:0;cursor:pointer}
+.btn:hover{background:var(--gd)}
+.sc{grid-column:6/13;position:relative;height:clamp(360px,52vw,640px);background:var(--l)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+.bar{height:14px;background:var(--g);margin-top:0}
+section{padding:clamp(56px,8vw,110px) 0}
+.s1 .l{grid-column:1/5}
+.s1 .r{grid-column:6/13}
+h2{font-size:clamp(34px,5.4vw,72px)}
+.s1 p{font-size:clamp(20px,2.4vw,28px);line-height:1.35;font-family:'Familjen Grotesk';font-weight:500;letter-spacing:-.02em}
+.dark{background:var(--ink);color:#fff}
+.dark .l{grid-column:1/5}.dark .r{grid-column:6/13}
+.big{font-family:'Familjen Grotesk';font-weight:700;font-size:clamp(34px,6.2vw,86px);letter-spacing:-.05em;color:#fff;text-decoration:none;white-space:nowrap;display:block;margin-bottom:12px;line-height:1}
+.c .l{grid-column:1/6}.c .r{grid-column:7/13}
+.rows>*{margin-bottom:14px}
+.rows small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d6a64;font-weight:700}
+.rows a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+form{display:grid;gap:14px;border:3px solid var(--ink);padding:clamp(20px,3vw,34px)}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border:2px solid var(--ink);background:#fff;min-height:48px;width:100%;color:var(--ink);border-radius:0}
+textarea{min-height:110px}
+footer{padding:26px 16px 100px;text-align:center;color:#5d6a64;font-size:14px;border-top:3px solid var(--ink)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--g);color:#fff;text-decoration:none;font-family:'Familjen Grotesk';font-weight:700;font-size:19px;min-height:56px;padding:0 28px;align-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.5)}
+@media(max-width:860px){.hl,.sc,.s1 .l,.s1 .r,.dark .l,.dark .r,.c .l,.c .r{grid-column:1/13}.sc{margin-top:28px;height:340px}.fab{display:inline-flex}.tl{display:none}.logo{grid-column:1/13}.s1 .l{margin-bottom:14px}.dark .l,.c .l{margin-bottom:20px}.hl p{max-width:none}}
+@media(max-width:420px){.big{font-size:clamp(24px,8vw,32px)}.logo{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>HN Transport, s.r.o.</b> – návrh k nezávaznému posouzení</div>
+<header><div class="grid"><a class="logo" href="#top"><b>HN</b>Transport, s.r.o.</a><a class="tl" href="tel:+420775902038">775 902 038</a></div></header>
+<main>
+<div class="hero" id="top"><div class="grid">
+  <div class="hl">
+    <div class="n">01 — Brno · Maloměřice</div>
+    <h1>Auto&shy;doprava<span>.</span></h1>
+    <p>HN Transport, s.r.o. Zavolejte a domluvte, co a kam.</p>
+    <a class="btn" href="tel:+420775902038">Zavolat 775 902 038</a>
+  </div>
+  <div class="sc"><div id="stage"><div id="fallback"><svg viewBox="0 0 300 140" width="80%" aria-hidden="true"><rect x="10" y="30" width="180" height="70" fill="#fff" stroke="#0b8a5a" stroke-width="4"/><rect x="190" y="50" width="80" height="50" fill="#0b8a5a"/><circle cx="60" cy="108" r="16" fill="#101513"/><circle cx="130" cy="108" r="16" fill="#101513"/><circle cx="230" cy="108" r="16" fill="#101513"/></svg></div></div></div>
+</div></div>
+<div class="bar"></div>
+
+<section class="s1"><div class="grid">
+  <div class="l"><div class="n">02 — O firmě</div><h2 style="margin-top:12px">Doprava.</h2></div>
+  <div class="r"><p>HN Transport, s.r.o. se věnuje autodopravě. Podrobnosti o přepravě – co, kam a za kolik – vám řekneme po telefonu nebo e-mailem.</p></div>
+</div></section>
+
+<section class="dark" id="kontakt"><div class="grid">
+  <div class="l"><div class="n" style="color:#6fe0b2">03 — Telefon</div><h2 style="margin-top:12px">Ozvěte se.</h2></div>
+  <div class="r"><a class="big" href="tel:+420775902038">+420 775 902 038</a><p style="color:#c8d3ce;font-size:20px">Zavolejte nebo napište e-mail.</p></div>
+</div></section>
+
+<section class="c"><div class="grid">
+  <div class="l">
+    <div class="n">04 — Kontakt</div>
+    <h2 style="margin:12px 0 24px">Kde nás najdete</h2>
+    <div class="rows">
+      <a href="mailto:pnejezchleb@volny.cz"><small>E-mail</small>pnejezchleb@volny.cz</a>
+      <div><small>Adresa</small>Brno, Maloměřice ev. č. 853, 614 00</div>
+      <a href="https://mapy.cz/zakladni?q=Brno%2C%20Malom%C4%9B%C5%99ice%20ev.%20%C4%8D.%20853%2C%20614%2000" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+  </div>
+  <form class="r" id="f">
+    <label>Jméno<input name="jm" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co a kam potřebujete přepravit<textarea name="zp" required></textarea></label>
+    <button class="btn" style="margin-top:0" type="submit">Odeslat e-mailem</button>
+  </form>
+</div></section>
+</main>
+<footer>HN Transport, s.r.o. · Brno, Maloměřice ev. č. 853</footer>
+<a class="fab" href="tel:+420775902038" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+  location.href='mailto:pnejezchleb@volny.cz?subject='+encodeURIComponent('Poptávka dopravy z webu')+'&body='+encodeURIComponent(body);
+});
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(28,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-5,9,7);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-8,right:8,top:6,bottom:-6});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(60,5.2),new THREE.MeshStandardMaterial({color:0x2a2f2d,roughness:.9}));road.rotation.x=-Math.PI/2;road.receiveShadow=true;scene.add(road);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,30),new THREE.MeshStandardMaterial({color:0xdde3df,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.02;ground.receiveShadow=true;scene.add(ground);
+  const dashes=[];const dm=new THREE.MeshBasicMaterial({color:0xffffff});
+  for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.12),dm);d.rotation.x=-Math.PI/2;d.position.set(-14+i*2.4,.01,0);scene.add(d);dashes.push(d);}
+  for(const z of[-2.45,2.45]){const e=new THREE.Mesh(new THREE.PlaneGeometry(60,.1),dm);e.rotation.x=-Math.PI/2;e.position.set(0,.01,z);scene.add(e);}
+
+  const green=new THREE.MeshPhysicalMaterial({color:0x0b8a5a,roughness:.3,clearcoat:1,clearcoatRoughness:.15});
+  const white=new THREE.MeshPhysicalMaterial({color:0xf5f7f5,roughness:.45,clearcoat:.5});
+  const dark=new THREE.MeshStandardMaterial({color:0x1b1f1d,roughness:.6});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x10222a,roughness:.05,metalness:.2,clearcoat:1});
+  const steel=new THREE.MeshPhysicalMaterial({color:0xdadfdc,metalness:1,roughness:.25});
+  const truck=new THREE.Group();scene.add(truck);
+  const RB=(w,h,d,r,x,y,z,mat)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,5,r),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;truck.add(m);return m;};
+  RB(7.2,.3,1.7,.08,0,.95,0,dark);                              // chassis
+  RB(4.4,2.5,2.0,.07,-1.2,2.4,0,white);                        // cargo box
+  RB(4.42,.55,2.02,.05,-1.2,1.55,0,green);                     // stripe
+  RB(1.9,2.0,1.95,.16,2.1,2.1,0,green);                        // cab
+  RB(.95,.9,1.99,.06,2.5,2.45,0,glass).scale.set(1,1,1);        // windscreen band
+  RB(.5,.6,1.96,.06,3.0,1.55,0,dark);                          // grille
+  RB(.38,.32,2.05,.1,3.12,1.0,0,steel);                         // bumper
+  for(const s of[-1,1]){
+    const hl=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),new THREE.MeshStandardMaterial({color:0xfff6cc,emissive:0xfff0a0,emissiveIntensity:1.6}));hl.position.set(3.1,1.62,s*.74);hl.scale.x=.5;truck.add(hl);
+    RB(.1,.3,.22,.04,2.45,2.5,s*1.05,dark);                    // mirror
+    RB(1.0,.7,.02,.02,2.1,2.45,s*.985,glass);                   // side window
+  }
+  // wheels
+  const wheels=[];
+  const tire=new THREE.TorusGeometry(.42,.2,24,48);
+  const tireM=new THREE.MeshStandardMaterial({color:0x151515,roughness:.85});
+  for(const x of[2.4,-1.5,-2.6])for(const z of[-.98,.98]){
+    const w=new THREE.Group();
+    const t=new THREE.Mesh(tire,tireM);t.castShadow=true;w.add(t);
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,32),steel);hub.rotation.x=Math.PI/2;hub.position.z=z>0?.04:-.04;w.add(hub);
+    for(let k=0;k<5;k++){const b=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),dark);const a=k*1.2566;b.position.set(Math.cos(a)*.17,Math.sin(a)*.17,z>0?.15:-.15);w.add(b);}
+    w.position.set(x,.62,z);truck.add(w);wheels.push(w);
+  }
+  for(const x of[2.4,-1.5,-2.6]){const ax=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,2.0,12),dark);ax.rotation.x=Math.PI/2;ax.position.set(x,.62,0);truck.add(ax);}
+  truck.position.set(0,0,0);truck.rotation.y=.35;
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  let aspect=1;
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function render(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const T=reduce?0:t;
+    const sp=T*.006;
+    for(const w of wheels)w.rotation.z=-sp*1.5;
+    dashes.forEach((d,i)=>{let x=-14+i*2.4-(sp*.8)%2.4;d.position.x=x;});
+    truck.position.y=Math.sin(T*.01)*.012;
+    truck.rotation.y=.3+Math.sin(T*.0004)*.12+mx*.35;
+    const f=aspect<.9?1.7:(aspect<1.4?1.25:1);
+    cam.position.set(2+mx*1.2,3.4*f+my*.5,12.5*f);cam.lookAt(0,1.6,0);
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

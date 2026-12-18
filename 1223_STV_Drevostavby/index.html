@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STV Dřevostavby, s.r.o. – dřevěné stavby na míru, Kobylá nad Vidnavkou</title>
+<meta name="description" content="Dodáváme a montujeme garážová stání, dřevěné garáže, zahradní domky, dřevostavby, pergoly, altány, zimní zahrady a další. Zakázková výroba dřevěných staveb na míru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--forest:#1f4a33;--leaf:#4f8a56;--moss:#cfe3c4;--cream:#f7f4e8;--bark:#6b4a2c;--sun:#f2c66b;--mute:#58695c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--cream);color:#1d2e24;line-height:1.6;font-size:18px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:8px}
+.strip{background:var(--forest);color:#e4f0dc;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35}
+.hero{position:relative;min-height:min(94vh,860px);background:linear-gradient(180deg,#dff0e4 0%,#f3f1da 55%,#cfe3c4 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:flex-end;justify-content:center;padding-bottom:12%}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.fb svg{width:min(70%,480px)}
+.nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px)}
+.logo{font-family:'Crimson Pro',serif;font-weight:700;font-size:26px;text-decoration:none;color:var(--forest);display:flex;gap:10px;align-items:center;line-height:1}
+.logo svg{width:30px;height:30px}
+.np{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:30px 12px 30px 12px;background:var(--forest);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.np:hover{background:var(--leaf)}
+.head{position:relative;z-index:3;text-align:center;padding:clamp(10px,3vw,40px) 16px 0}
+.kick{display:inline-block;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);font-weight:700}
+h1{font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(42px,7vw,104px);line-height:.96;color:var(--forest);margin:10px auto 0;max-width:24ch;letter-spacing:-.02em}
+h1 em{font-weight:500;color:var(--leaf)}
+.below{position:absolute;z-index:3;left:clamp(16px,4vw,56px);bottom:clamp(18px,4vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:420px}
+.below p{font-size:20px;max-width:36ch;color:#2d4636;background:#f7f4e8cc;padding:6px 16px;border-radius:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:40px 14px 40px 14px;background:var(--forest);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--leaf)}
+.wave{display:block;width:100%;height:60px;margin-top:-1px}
+section{padding:clamp(40px,7vw,100px) clamp(16px,4vw,56px)}
+.story{max-width:980px;margin:0 auto;text-align:center}
+h2{font-family:'Crimson Pro',serif;font-weight:500;font-size:clamp(32px,4.6vw,62px);line-height:1.05;color:var(--forest);margin-bottom:18px;letter-spacing:-.02em}
+.story p.big{font-family:'Crimson Pro',serif;font-size:clamp(22px,2.6vw,34px);line-height:1.3;font-weight:300}
+.green{background:var(--moss);border-radius:60px 60px 0 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1000px;margin:30px auto 0}
+.chips span{padding:12px 22px;background:#fff;color:var(--forest);font-weight:600;font-size:18px;border-radius:30px 10px 30px 10px;box-shadow:0 6px 16px #1f4a3318;transition:transform .2s,background .2s}
+.chips span:nth-child(3n){border-radius:10px 30px 10px 30px;background:#eaf3df}
+.chips span:nth-child(4n){background:#fbf0d2}
+.chips span:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.made{max-width:900px;margin:34px auto 0;font-family:'Crimson Pro',serif;font-style:italic;font-size:clamp(24px,3vw,38px);color:var(--forest);text-align:center;line-height:1.2}
+.kon{background:var(--forest);color:#eef5e8;border-radius:60px 60px 0 0;padding-bottom:110px}
+.kon h2{color:#fff}
+.kgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.tel{display:block;font-family:'Crimson Pro',serif;font-weight:700;font-size:clamp(36px,5vw,70px);text-decoration:none;white-space:nowrap;line-height:1.05;margin:4px 0 20px}
+.tel:hover{color:var(--sun)}
+.rows p{margin-bottom:14px;overflow-wrap:anywhere}
+.rows b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a7d3a0}
+.rows a{text-underline-offset:4px}
+form{display:grid;gap:12px}
+label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a7d3a0;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:17px;padding:13px 16px;border:0;border-radius:16px;background:#f7f4e8;color:#1d2e24;min-height:50px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.kon .btn{background:var(--sun);color:#2d2208}
+.kon .btn:hover{background:#ffdb8a}
+footer{background:var(--forest);color:#a7c4a8;text-align:center;padding:0 16px 100px;font-size:14px}
+.fab{display:none}
+@media(max-width:860px){
+ .kgrid{grid-template-columns:1fr}
+ .hero{min-height:0;height:auto;display:flex;flex-direction:column}
+ .nav{order:1}.head{order:2}
+ #scene{position:relative;order:3;height:46vh;min-height:300px;margin-top:-10px}
+ .below{position:relative;order:4;bottom:auto;left:auto;align-items:center;text-align:center;max-width:none;padding:6px 16px 30px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;border-radius:30px 12px 30px 12px;background:var(--sun);color:#2d2208;font-weight:800;font-size:18px;text-decoration:none;align-items:center;box-shadow:0 8px 24px #0005}
+}
+@media(max-width:420px){.logo{font-size:20px}.np{padding:0 14px;font-size:15px}.tel{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: STV Dřevostavby, s.r.o. – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero">
+  <div class="nav"><a class="logo" href="#"><svg viewBox="0 0 30 30" fill="#4f8a56"><path d="M15 2c8 4 12 12 6 20-2 3-6 5-6 6 0-2-6-4-8-8C4 12 8 5 15 2z"/></svg>STV Dřevostavby</a><a class="np" href="tel:+420776771779">776 771 779</a></div>
+  <div class="head"><span class="kick">Kobylá nad Vidnavkou</span><h1>Stavby ze dřeva, <em>na míru.</em></h1></div>
+  <div id="scene" aria-label="Trojrozměrná scéna: zahradní srub se skládá z kulatých klád, na něj se usadí střecha a vedle stojí pergola mezi stromy"></div>
+  <div class="fb" aria-hidden="true"><svg viewBox="0 0 240 150" fill="#cfa66d" stroke="#6b4a2c" stroke-width="3"><rect x="50" y="70" width="140" height="70"/><path d="M40 75l80-50 80 50z" fill="#4f8a56"/><rect x="108" y="95" width="26" height="45" fill="#6b4a2c"/></svg></div>
+  <div class="below"><p>Dodáváme a montujeme dřevěné stavby podle vašich potřeb.</p><a class="btn" href="tel:+420776771779">Zavolat 776 771 779</a></div>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C240 60 480 60 720 30S1200 0 1440 40V60H0z" fill="#cfe3c4"/></svg>
+
+<section class="green">
+  <div class="story">
+    <h2>Co dodáváme a montujeme</h2>
+    <p class="big">Od garážového stání po zimní zahradu.</p>
+    <div class="chips">
+      <span>garážová stání</span><span>dřevěné garáže</span><span>zahradní domky</span><span>dřevostavby</span><span>euro okna</span><span>přístřešky pro auto</span><span>pergoly</span><span>altány</span><span>zimní zahrady</span><span>prodejní stánky</span><span>stáje</span><span>balkónové dveře</span><span>vchodové dveře</span>
+    </div>
+    <p class="made">Provádíme zakázkovou výrobu dřevěných staveb a konstrukcí na míru.</p>
+  </div>
+</section>
+
+<section class="kon" id="kontakt">
+  <div class="kgrid">
+    <div class="rows">
+      <h2>Ozvěte se nám</h2>
+      <a class="tel" href="tel:+420776771779">+420 776 771 779</a>
+      <a class="btn" href="tel:+420776771779">Zavolat</a>
+      <p style="margin-top:24px"><b>E-mail</b><a href="mailto:stv.wu.cz@seznam.cz">stv.wu.cz@seznam.cz</a></p>
+      <p><b>Adresa</b>Kobylá nad Vidnavkou 790 65<br><a href="https://mapy.cz/zakladni?q=Kobyl%C3%A1%20nad%20Vidnavkou%20790%2065" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete postavit?<textarea name="zprava" placeholder="Např. garáž, altán, zahradní domek…"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>STV Dřevostavby, s.r.o. · Kobylá nad Vidnavkou 790 65 · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420776771779" aria-label="Zavolat do STV Dřevostavby">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(this);
+  var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+  location.href='mailto:stv.wu.cz@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if(!hasGL()){ document.querySelector('.hero').classList.add('nogl'); } else { boot(); }
+
+function rgeo(w,h,d,r,b){
+  const iw=w-2*b, ih=h-2*b, x=-iw/2, y=-ih/2, s=new THREE.Shape();
+  s.moveTo(x+r,y); s.lineTo(x+iw-r,y); s.quadraticCurveTo(x+iw,y,x+iw,y+r);
+  s.lineTo(x+iw,y+ih-r); s.quadraticCurveTo(x+iw,y+ih,x+iw-r,y+ih);
+  s.lineTo(x+r,y+ih); s.quadraticCurveTo(x,y+ih,x,y+ih-r);
+  s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:8});
+  g.translate(0,0,-(d-2*b)/2); return g;
+}
+function barkTex(){
+  const c=document.createElement('canvas'); c.width=256; c.height=64; const x=c.getContext('2d');
+  x.fillStyle='#c9965a'; x.fillRect(0,0,256,64);
+  for(let i=0;i<70;i++){ x.strokeStyle=i%2?'#a8763c':'#e2b479'; x.globalAlpha=0.3; x.lineWidth=0.6+Math.random()*1.4; const y=Math.random()*64; x.beginPath(); x.moveTo(0,y); x.lineTo(256,y+Math.random()*6-3); x.stroke(); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; return t;
+}
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const seg=(u,a,b)=>ease((u-a)/(b-a));
+
+function boot(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,80);
+  const sun=new THREE.DirectionalLight(0xfff0cc,2.8); sun.position.set(-5,8,6); sun.castShadow=true;
+  sun.shadow.mapSize.set(1536,1536); sun.shadow.radius=6; sun.shadow.bias=-0.0003;
+  Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6,near:1,far:30}); scene.add(sun);
+
+  const bt=barkTex();
+  const log=new THREE.MeshStandardMaterial({map:bt,roughness:0.7});
+  const wood=new THREE.MeshStandardMaterial({color:0xd7a96a,roughness:0.55});
+  const dark=new THREE.MeshStandardMaterial({color:0x5b3d22,roughness:0.6});
+  const roofM=new THREE.MeshStandardMaterial({color:0x3f7a4c,roughness:0.75});
+  const glass=new THREE.MeshPhysicalMaterial({color:0xcfe6f0,roughness:0.05,transmission:0.9,thickness:0.05,transparent:true});
+  const grass=new THREE.MeshStandardMaterial({color:0x78b95a,roughness:1});
+  const leafM=new THREE.MeshStandardMaterial({color:0x4f9a52,roughness:0.85,flatShading:false});
+  const leafM2=new THREE.MeshStandardMaterial({color:0x72b45b,roughness:0.85});
+
+  const G=new THREE.Group(); scene.add(G);
+  function add(geo,m,x,y,z,p=G,cast=true){ const o=new THREE.Mesh(geo,m); o.position.set(x,y,z); o.castShadow=cast; o.receiveShadow=true; p.add(o); return o; }
+  // terén
+  const gg=new THREE.CircleGeometry(7,64); gg.rotateX(-Math.PI/2);
+  const gpos=gg.attributes.position; for(let i=0;i<gpos.count;i++){ const x=gpos.getX(i),z=gpos.getZ(i); gpos.setY(i,Math.sin(x*0.6)*0.05+Math.cos(z*0.5)*0.05-Math.hypot(x,z)*0.012); } gg.computeVertexNormals();
+  const ground=new THREE.Mesh(gg,grass); ground.receiveShadow=true; G.add(ground);
+  add(new THREE.BoxGeometry(2.7,0.12,2.1),new THREE.MeshStandardMaterial({color:0xb9b2a0,roughness:1}),0,0.06,0);
+
+  // srub – vrstvy kulatých klád
+  const layers=[]; const R=0.1, rows=11, W=2.5, D=1.9;
+  for(let r=0;r<rows;r++){
+    const L=new THREE.Group(); L.position.y=0.12+R+r*R*1.78; G.add(L);
+    const mk=(len,x,z,rot)=>{ const m=add(new THREE.CylinderGeometry(R,R,len,20),log,x,0,z,L); m.rotation.z=Math.PI/2*(rot?0:1); if(rot) m.rotation.x=Math.PI/2; m.rotation.z=rot?0:Math.PI/2; return m; };
+    const a=mk(W+0.2,0,D/2,false); const b=mk(W+0.2,0,-D/2,false);
+    const c=mk(D+0.2,W/2,0,true), d=mk(D+0.2,-W/2,0,true);
+    // posun rohů střídavě
+    L.userData={delay:r*0.05};
+    layers.push(L);
+  }
+  const wallTop=0.12+R+(rows-1)*R*1.78+R;
+  // štít (trojúhelník) předek a zadek
+  const gable=new THREE.Shape(); gable.moveTo(-W/2,0); gable.lineTo(W/2,0); gable.lineTo(0,1.0); gable.closePath();
+  const roofG=new THREE.Group(); roofG.position.set(0,wallTop,0); G.add(roofG);
+  const gm=new THREE.ExtrudeGeometry(gable,{depth:0.12,bevelEnabled:false});
+  [D/2-0.06,-D/2-0.06].forEach(z=>{ const o=add(gm,wood,0,0,z,roofG); });
+  // střecha dvě plochy
+  const ang=Math.atan2(1.0,W/2), len=Math.hypot(1.0,W/2)+0.35;
+  [-1,1].forEach(s=>{ const o=add(rgeo(len,0.08,D+0.5,0.03,0.015),roofM,s*(W/4+0.02),0.5+0.04,0,roofG); o.rotation.z=s*ang*(-1)*(-1); o.rotation.z=-s*ang; });
+  // hřeben
+  add(new THREE.CylinderGeometry(0.06,0.06,D+0.52,16),dark,0,1.02,0,roofG).rotation.x=Math.PI/2;
+
+  // dveře a okno (přední stěna)
+  const front=new THREE.Group(); G.add(front);
+  add(rgeo(0.6,1.2,0.05,0.02,0.01),dark,-0.4,0.12+0.6,D/2+R+0.0,front);
+  add(rgeo(0.5,0.5,0.04,0.03,0.015),glass,0.6,0.9,D/2+R+0.01,front,false);
+  add(rgeo(0.62,0.58,0.03,0.03,0.015),wood,0.6,0.9,D/2+R-0.01,front,false);
+  add(new THREE.SphereGeometry(0.035,16,12),wood,-0.2,0.8,D/2+R+0.05,front);
+
+  // pergola
+  const per=new THREE.Group(); per.position.set(3.0,0,0.4); G.add(per);
+  [[-0.9,-0.9],[0.9,-0.9],[-0.9,0.9],[0.9,0.9]].forEach(([x,z])=>add(rgeo(0.13,1.9,0.13,0.03,0.015),wood,x,0.95,z,per));
+  [-0.9,0.9].forEach(z=>add(rgeo(2.2,0.13,0.13,0.03,0.015),wood,0,1.9,z,per));
+  for(let i=0;i<9;i++) add(rgeo(0.07,0.07,2.1,0.02,0.01),wood,-0.9+i*0.225,2.0,0,per);
+  add(rgeo(1.1,0.07,0.38,0.02,0.01),wood,0,0.45,0.4,per); add(rgeo(1.1,0.07,0.38,0.02,0.01),wood,0,0.95,0.7,per).rotation.x=0.9;
+  // stromy
+  const trees=[]; [[-3.2,-1.2,1.0],[-2.4,1.8,0.8],[4.8,-1.8,1.1],[-4.4,0.4,0.9],[1.6,-3.0,1.0],[-0.5,-3.4,1.2]].forEach(([x,z,s],i)=>{
+    const t=new THREE.Group(); t.position.set(x,0,z); G.add(t);
+    add(new THREE.CylinderGeometry(0.1*s,0.14*s,1.0*s,12),dark,0,0.5*s,0,t);
+    [[0,1.5,0,0.7],[0.3,1.1,0.1,0.5],[-0.3,1.2,-0.1,0.5],[0,1.9,0,0.45]].forEach(([a,b,c,rr],k)=>add(new THREE.SphereGeometry(rr*s,28,20),k%2?leafM2:leafM,a*s,b*s,c*s,t)); trees.push(t); });
+
+  G.position.y=-1.0;
+  const mouse={x:0,y:0},cur={x:0,y:0};
+  addEventListener('pointermove',e=>{ mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5; },{passive:true});
+  function size(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w/h<0.9?44:(w/h<1.3?36:30); camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(host); size();
+  let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(host);
+  const clock=new THREE.Clock();
+  function render(){
+    const t=reduce?0:clock.getElapsedTime();
+    const ph=(t%22)/22; const u=reduce?1:Math.min(1,Math.sin(ph*Math.PI)*1.9);
+    layers.forEach((L,i)=>{ const k=seg(u,0.02+i*0.045,0.2+i*0.045); L.position.y=0.12+R+i*R*1.78+(1-k)*4.0; L.visible=k>0.001; });
+    const kr=seg(u,0.72,0.95); roofG.position.y=wallTop+(1-kr)*4.0; roofG.visible=kr>0.001;
+    front.visible=u>0.72;
+    trees.forEach((tr,i)=>{ tr.rotation.z=reduce?0:Math.sin(t*0.7+i)*0.012; });
+    cur.x+=(mouse.x-cur.x)*0.04; cur.y+=(mouse.y-cur.y)*0.04;
+    const a=reduce?0.6:Math.sin(t*0.18)*0.5+0.4;
+    camera.position.set(-3.6+a*5.0+cur.x*1.5,3.6-cur.y*0.8,13.5); camera.lookAt(0.6,host.clientWidth/host.clientHeight>1.3?1.4:0.9,0);
+    renderer.render(scene,camera);
+  }
+  if(reduce){ render(); addEventListener('resize',render); }
+  else renderer.setAnimationLoop(()=>{ if(visible) render(); });
+}
+</script>
+</body>
+</html>

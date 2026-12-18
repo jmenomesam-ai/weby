@@ -172,7 +172,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -182,7 +182,7 @@ if(renderer){
  const cam=new THREE.PerspectiveCamera(34,1,.1,60);
  const metal=new THREE.MeshStandardMaterial({color:0x1b1a19,metalness:.9,roughness:.34,envMapIntensity:2.2});
  const brass=new THREE.MeshStandardMaterial({color:0xc9a45c,metalness:1,roughness:.28,envMapIntensity:1.1});
- const stone=new THREE.MeshStandardMaterial({color:0x77705f,metalness:0,roughness:.9,envMapIntensity:.9});
+ const stone=new THREE.MeshStandardMaterial({color:0x5e584a,metalness:0,roughness:.85,envMapIntensity:.9});
  const tube=(pts,r,mat,seg=90)=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg,r,10,false),mat);m.castShadow=true;return m};
  const cyl=(r,h,mat,rs=16)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,rs),mat);m.castShadow=true;m.receiveShadow=true;return m};
  const spiral=(cx,cy,r0,turns,dir,mat,rad=.014)=>{const p=[];for(let i=0;i<=40;i++){const t=i/40,a=dir*t*turns*Math.PI*2,r=r0*(1-t*.88);p.push(new THREE.Vector3(cx+Math.cos(a)*r,cy+Math.sin(a)*r,0))}return tube(p,rad,mat,60)};

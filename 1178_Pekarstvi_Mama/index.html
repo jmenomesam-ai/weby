@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pekařství Mama – pečivo z Hustopečí</title>
+<meta name="description" content="Pekařství Mama. Provozujeme pekařství, nabízíme výrobu a prodej pečiva. Hustopeče, Brněnská 380/33.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--moss:#4e6b3d;--moss2:#35492a;--leaf:#a9c48a;--mist:#eef3e4;--wheat:#e3c47a;--earth:#6b4f33;--paper:#fbfaf3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Rubik',system-ui,sans-serif;font-weight:400;background:var(--paper);color:#2c3a24;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:8px}
+.strip{background:var(--moss2);color:#dfe9cf;font-size:12.5px;text-align:center;padding:7px 14px}
+.strip b{color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px clamp(18px,5vw,72px)}
+.logo{font-family:'Literata',serif;font-weight:600;font-size:23px;text-decoration:none;color:var(--moss2);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--moss);color:#fff;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.tel:hover{background:var(--moss2)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(20px,4vw,70px);max-width:1340px;margin:0 auto;padding:clamp(10px,3vw,40px) clamp(18px,5vw,72px) clamp(70px,9vw,130px)}
+.leaf{position:relative;aspect-ratio:1/1.02;width:100%;max-width:640px;border-radius:62% 38% 56% 44% / 46% 56% 44% 54%;overflow:hidden;background:radial-gradient(circle at 40% 30%,#f7f3dc,#e6efd2 60%,#c8dca8);box-shadow:0 50px 80px -50px rgba(53,73,42,.6);justify-self:center}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.nogl canvas{display:none}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.fb svg{width:80%}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mist);border:1px solid var(--leaf);color:var(--moss2);font-size:13.5px;font-weight:500;padding:6px 16px;border-radius:99px;margin-bottom:18px}
+h1{font-family:'Literata',serif;font-weight:600;font-size:clamp(40px,5.8vw,82px);line-height:1.03;color:var(--moss2);letter-spacing:-.015em}
+h1 em{font-weight:400;color:#a8741f}
+.lead{margin-top:20px;font-size:clamp(17px,1.5vw,20px);max-width:36ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;font:500 16px 'Rubik',sans-serif;text-decoration:none;border:2px solid var(--moss);color:var(--moss2);background:transparent;cursor:pointer;transition:.2s}
+.btn.pri{background:var(--moss);color:#fff;box-shadow:0 14px 28px -14px var(--moss)}
+.btn:hover{transform:translateY(-2px)}
+/* NABIDKA */
+.offer{background:var(--mist);position:relative;padding:clamp(60px,8vw,110px) clamp(18px,5vw,72px)}
+.offer:before,.contact:before{content:"";position:absolute;left:0;right:0;top:-1px;height:46px;background:var(--paper);-webkit-mask:radial-gradient(60px 46px at 50% 0,#000 98%,transparent 100%) 0 0/120px 100% repeat-x;mask:radial-gradient(60px 46px at 50% 0,#000 98%,transparent 100%) 0 0/120px 100% repeat-x;transform:scaleY(-1);top:-45px}
+.ow{max-width:1100px;margin:0 auto}
+.ow h2,.contact h2{font-family:'Literata',serif;font-weight:600;font-size:clamp(32px,4.2vw,56px);line-height:1.08;color:var(--moss2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:38px}
+.org{padding:clamp(26px,4vw,48px);position:relative;overflow:hidden;min-height:250px}
+.org.a{background:#fff;border-radius:60px 14px 60px 14px;border:1px solid #dbe6c8}
+.org.b{background:var(--moss);color:#eef3e4;border-radius:14px 60px 14px 60px}
+.org h3{font-family:'Literata',serif;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:10px}
+.org p{max-width:30ch;font-size:17px}
+.org svg{position:absolute;right:-6px;bottom:-10px;width:140px;height:140px;opacity:.9}
+.rating{margin-top:30px;display:inline-flex;align-items:baseline;gap:14px;background:#fff;border:1px solid var(--leaf);border-radius:99px;padding:10px 24px;font-size:15.5px}
+.rating b{font-family:'Literata',serif;font-size:30px;color:var(--moss);font-weight:600}
+/* KONTAKT */
+.contact{background:var(--moss2);color:#dfe9cf;position:relative}
+.contact:before{background:var(--mist)}
+.cw{max-width:1100px;margin:0 auto;padding:clamp(70px,9vw,120px) clamp(18px,5vw,72px) clamp(60px,8vw,110px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,80px)}
+.contact h2{color:#fff}
+.bigtel{display:block;font-family:'Literata',serif;font-weight:600;font-size:clamp(32px,7.2vw,60px);line-height:1.1;color:var(--wheat);text-decoration:none;margin:14px 0 20px;white-space:nowrap}
+.bigtel:hover{color:#fff}
+dl{display:grid;gap:12px;font-size:17px}
+dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);font-weight:500}
+dd{overflow-wrap:anywhere}dd a{color:#fff}
+form{background:#fbfaf3;color:#2c3a24;border-radius:30px 12px 30px 12px;padding:clamp(22px,3vw,36px)}
+label{display:block;font-size:13.5px;font-weight:500;margin:12px 0 6px;color:var(--moss2)}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #cfdcbb;border-radius:14px;background:#fff;color:#2c3a24;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;margin-top:18px}
+footer{background:#2a3b21;color:#a9b894;text-align:center;font-size:13px;padding:22px 18px 98px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:54px;padding:0 26px;border-radius:99px;background:var(--moss);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 16px 36px -10px rgba(30,50,20,.7);border:2px solid #fff}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .leaf{order:-1;width:min(88vw,440px)}
+ .two,.cw{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.logo{font-size:17px;gap:6px}.logo svg{width:22px;height:22px}.tel{font-size:13.5px;padding:0 12px}.bigtel{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>Pekařství Mama</b> – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 28 28" fill="none" stroke="#4e6b3d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 26V8M14 8c-4-1-5-5-5-6 4 0 5 3 5 6zM14 8c4-1 5-5 5-6-4 0-5 3-5 6zM14 15c-4-1-5-5-5-6 4 0 5 3 5 6zM14 15c4-1 5-5 5-6-4 0-5 3-5 6z"/></svg>Pekařství Mama</a>
+  <a class="tel" href="tel:+420519413408" aria-label="Zavolat +420 519 413 408">+420 519 413 408</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <span class="pill">Hustopeče · Brněnská 380/33</span>
+    <h1>Pečivo, které <em>voní domovem</em></h1>
+    <p class="lead">Provozujeme pekařství. Nabízíme výrobu a prodej pečiva.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+420519413408">Zavolat</a>
+      <a class="btn" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+  <div class="leaf">
+    <div id="scene" aria-hidden="true">
+      <div class="fb">
+        <svg viewBox="0 0 300 260" role="img" aria-label="Bochník chleba">
+          <ellipse cx="150" cy="205" rx="120" ry="18" fill="#000" opacity=".12"/>
+          <path d="M40 180c-4-60 40-100 110-100s114 40 110 100c0 14-20 22-110 22S40 194 40 180z" fill="#c98a43" stroke="#8a5a26" stroke-width="5"/>
+          <path d="M100 108l30 44M140 98l30 54M182 108l24 40" stroke="#f1d9a8" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="ow">
+    <h2>Dělá se to <em style="font-style:italic;font-weight:400;color:#a8741f">poctivě</em></h2>
+    <div class="two">
+      <article class="org a"><h3>Výroba pečiva</h3><p>Pečivo sami vyrábíme v našem pekařství.</p>
+        <svg viewBox="0 0 120 120" fill="none" stroke="#a9c48a" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M60 112V30M60 30c-14-4-18-16-18-20 14 0 18 10 18 20zM60 30c14-4 18-16 18-20-14 0-18 10-18 20zM60 62c-14-4-18-16-18-20 14 0 18 10 18 20zM60 62c14-4 18-16 18-20-14 0-18 10-18 20z"/></svg></article>
+      <article class="org b"><h3>Prodej pečiva</h3><p>Pečivo prodáváme v Hustopečích, na Brněnské 380/33.</p>
+        <svg viewBox="0 0 120 120" fill="none" stroke="#a9c48a" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M14 56c0-26 20-40 46-40s46 14 46 40c0 8-14 12-46 12S14 64 14 56z"/><path d="M40 34l12 22M62 30l12 24M84 36l8 18"/></svg></article>
+    </div>
+    <div class="rating"><b>82,3 %</b><span>spokojenosti · 8 hodnocení na Firmy.cz</span></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cw">
+    <div>
+      <h2>Přijďte nebo zavolejte</h2>
+      <a class="bigtel" href="tel:+420519413408">+420 519 413 408</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:pekarstvimachovsky@tiscali.cz">pekarstvimachovsky@tiscali.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Pekařství Mama<br>Brněnská 380/33<br>693 01 Hustopeče</dd></div>
+        <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Brn%C4%9Bnsk%C3%A1%20380%2F33%2C%20693%2001%20Hustope%C4%8De" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f">
+      <label for="jm">Jméno</label><input id="jm" autocomplete="name" required>
+      <label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel">
+      <label for="zp">Zpráva</label><textarea id="zp" required></textarea>
+      <button class="btn pri" type="submit">Odeslat zprávu</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Pekařství Mama · Brněnská 380/33, 693 01 Hustopeče</footer>
+<a class="fab" href="tel:+420519413408" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value};
+location.href='mailto:pekarstvimachovsky@tiscali.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp'));});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function crust() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#e2b066'); gr.addColorStop(0.55, '#c78437'); gr.addColorStop(1, '#a8651f'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(110,55,15,${Math.random() * 0.22})`; g.beginPath(); g.arc(Math.random() * 512, Math.random() * 512, Math.random() * 14 + 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(255,248,235,${Math.random() * 0.35})`; g.beginPath(); g.arc(Math.random() * 512, Math.random() * 512, Math.random() * 1.8 + 0.3, 0, 7); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const sun = new THREE.DirectionalLight(0xfff0d6, 2.2); sun.position.set(-5, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; scene.add(sun);
+
+  const table = new THREE.Group(); scene.add(table);
+  const board = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.3, 96), new THREE.MeshPhysicalMaterial({ color: 0x8b6841, roughness: 0.55, clearcoat: 0.25 }));
+  board.position.y = -0.15; board.receiveShadow = true; board.castShadow = true; table.add(board);
+  const cloth = new THREE.Mesh(new THREE.CylinderGeometry(3.7, 3.7, 0.03, 96), new THREE.MeshStandardMaterial({ color: 0xf1ead6, roughness: 1 }));
+  cloth.position.y = 0.02; cloth.receiveShadow = true; table.add(cloth);
+
+  const crustM = new THREE.MeshPhysicalMaterial({ map: crust(), roughness: 0.6, clearcoat: 0.2 });
+  const cutM = new THREE.MeshStandardMaterial({ color: 0xf1d8a2, roughness: 0.8 });
+
+  const dome = (x, z, rx, ry, rz, rot) => {
+    const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), crustM); m.scale.set(rx, ry, rz); m.position.y = ry * 0.55; m.castShadow = true; m.receiveShadow = true; g.add(m);
+    g.position.set(x, 0.03, z); g.rotation.y = rot; table.add(g); return { g, m, rx, ry, rz };
+  };
+  const slashes = (o, n, spread) => {
+    for (let i = 0; i < n; i++) {
+      const u = (i - (n - 1) / 2) * spread, pts = [];
+      for (let k = 0; k <= 12; k++) { const s = (k / 12 - 0.5) * 0.9; const x = u + s * 0.35, z = s * 0.9 * o.rz; const q = 1 - (x * x) / (o.rx * o.rx) - (z * z) / (o.rz * o.rz); if (q <= 0) continue; pts.push(new THREE.Vector3(x * 1, o.ry * 0.55 + o.ry * Math.sqrt(q) + 0.015, z)); }
+      if (pts.length > 3) { const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.05, 8, false), cutM); o.g.add(t); }
+    }
+  };
+  const boule = dome(-0.7, 0.3, 1.55, 1.05, 1.5, 0.3); slashes(boule, 3, 0.7);
+  const roll1 = dome(1.9, 1.5, 0.62, 0.45, 0.85, 0.6); slashes(roll1, 1, 0);
+  const roll2 = dome(2.1, -0.4, 0.62, 0.45, 0.85, -0.3); slashes(roll2, 1, 0);
+  // baget
+  const bag = new THREE.Group();
+  const bm = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 3.0, 12, 32), crustM); bm.rotation.z = Math.PI / 2; bm.scale.set(1, 1, 1.1); bm.position.y = 0.34; bm.castShadow = true; bag.add(bm);
+  for (let i = 0; i < 5; i++) { const x = -1.2 + i * 0.6; const pts = [new THREE.Vector3(x - 0.18, 0.66, -0.16), new THREE.Vector3(x, 0.72, 0), new THREE.Vector3(x + 0.18, 0.66, 0.16)]; bag.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, 0.035, 8, false), cutM)); }
+  bag.position.set(-0.9, 0.03, -2.1); bag.rotation.y = 0.15; table.add(bag);
+
+  // psenicne klasy
+  const stalk = new THREE.MeshStandardMaterial({ color: 0xcfb067, roughness: 0.7 });
+  const grain = new THREE.MeshStandardMaterial({ color: 0xe6c66a, roughness: 0.55 });
+  const gGeo = new THREE.SphereGeometry(0.055, 12, 10);
+  const awnGeo = new THREE.ConeGeometry(0.006, 0.55, 4);
+  function ear() {
+    const g = new THREE.Group(); const st = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 2.0, 8), stalk); st.position.y = -0.5; g.add(st);
+    for (let i = 0; i < 11; i++) for (const s of [-1, 1]) {
+      const m = new THREE.Mesh(gGeo, grain); m.scale.set(0.7, 1.6, 0.7); m.position.set(s * 0.045, 0.5 + i * 0.1, 0); m.rotation.z = -s * 0.4; m.castShadow = true; g.add(m);
+      const a = new THREE.Mesh(awnGeo, stalk); a.position.set(s * 0.09, 0.62 + i * 0.1, 0); a.rotation.z = -s * 0.2; g.add(a);
+    }
+    return g;
+  }
+  const ears = [];
+  [[3.0, -1.6, 1.25, 0.2], [3.3, -1.1, 1.1, 0.5], [-3.1, 1.8, 1.3, -0.3], [-2.8, 2.3, 1.1, -0.1]].forEach(([x, z, ry, rot]) => {
+    const e = ear(); e.rotation.z = Math.PI / 2 - 0.05; e.rotation.y = rot; e.position.set(x * 0.8, 0.07, z * 0.9); table.add(e); ears.push(e);
+  });
+
+  // mouka
+  const N = 140, pos = new Float32Array(N * 3), seeds = [];
+  for (let i = 0; i < N; i++) { seeds.push({ x: (Math.random() - 0.5) * 7, z: (Math.random() - 0.5) * 7, v: 0.1 + Math.random() * 0.2, ph: Math.random() * 7 }); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const flour = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, transparent: true, opacity: 0.8, depthWrite: false })); scene.add(flour);
+
+  const m = { x: 0, tx: 0, y: 0, ty: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const clock = new THREE.Clock();
+  function tick() {
+    const t = still ? 2.4 : clock.getElapsedTime();
+    m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
+    table.rotation.y = t * 0.12 + m.x * 0.8;
+    const p = pg.attributes.position;
+    seeds.forEach((s, i) => { const y = 5 - ((t * s.v * 3 + s.ph) % 5); p.setXYZ(i, s.x + Math.sin(t * 0.5 + s.ph) * 0.3, y, s.z); });
+    p.needsUpdate = true;
+    camera.position.set(0, 8.2 - m.y * 1.5, 15.2); camera.lookAt(0, 0.4, 0);
+    renderer.render(scene, camera);
+    if (!still) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+try { start(); } catch (e) { host.classList.add('nogl'); }
+</script>
+</body>
+</html>

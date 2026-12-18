@@ -127,6 +127,7 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
  const body='Dobrý den,\n\n'+d.get('zprava')+'\n\nJméno: '+d.get('jmeno')+'\nTelefon: '+(d.get('tel')||'');
  location.href='mailto:j.zgarba@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
 </script>
+<script>/*fab-io*/if('IntersectionObserver' in window){var fb=document.querySelector('.float'),ct=document.querySelector('.cta');if(fb&&ct)new IntersectionObserver(function(en){fb.style.visibility=en[0].isIntersecting?'hidden':''},{threshold:.6}).observe(ct)}</script>
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -134,7 +135,7 @@ const host=document.getElementById('scene'),fb=document.getElementById('fb');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -146,8 +147,11 @@ try{
  const rig=new THREE.Group();scene.add(rig);
  const gnd=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.ShadowMaterial({opacity:.22}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.95;gnd.receiveShadow=true;rig.add(gnd);
  // dřevěný podstavec
- const woodM=new THREE.MeshPhysicalMaterial({color:0xdcc093,roughness:.55,clearcoat:.15});
- const stand=new THREE.Mesh(new THREE.LatheGeometry([[0.001,-.95],[.9,-.95],[.95,-.9],[.95,-.2],[.9,-.15],[.001,-.15]].map(p=>new THREE.Vector2(p[0],p[1])),64),woodM);
+ const gc=document.createElement('canvas');gc.width=512;gc.height=64;const gx=gc.getContext('2d');gx.fillStyle='#d2b27c';gx.fillRect(0,0,512,64);
+ for(let i=0;i<150;i++){gx.fillStyle='rgba('+(110+i%40)+','+(70+i%30)+',35,'+(.08+(i%7)*.02)+')';gx.fillRect((i*37)%512,0,1+i%4,64)}
+ const grain=new THREE.CanvasTexture(gc);grain.colorSpace=THREE.SRGBColorSpace;grain.wrapS=THREE.RepeatWrapping;grain.anisotropy=4;
+ const woodM=new THREE.MeshPhysicalMaterial({color:0xffffff,map:grain,roughness:.5,clearcoat:.25});
+ const stand=new THREE.Mesh(new THREE.LatheGeometry([[0.001,-.95],[.72,-.95],[.78,-.9],[.9,-.3],[.94,-.2],[.9,-.15],[.001,-.15]].map(p=>new THREE.Vector2(p[0],p[1])),64),woodM);
  stand.castShadow=stand.receiveShadow=true;rig.add(stand);
  // umyvadlo
  const prof=[[.001,-.15],[.6,-.15],[.95,.05],[1.2,.5],[1.28,.78],[1.26,.84],[1.18,.86],[1.1,.8],[.95,.55],[.6,.15],[.001,.1]];

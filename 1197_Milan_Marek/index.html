@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sklenářství Milan Marek – zasklívání a zrcadla, Brno</title>
+<meta name="description" content="Zasklívání oken, dveří, střech i skleníků a lepení zrcadlových stěn. Sklenářství Milan Marek, Brno-Trnitá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--n1:#0c0922;--n2:#17123f;--n3:#241d5c;--lil:#b9a6ff;--cy:#86e3ff;--warm:#ffd28a;--tx:#e9e6fb;--mu:#a39fc7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,system-ui,sans-serif;background:var(--n1);color:var(--tx);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(ellipse 60% 40% at 80% 0%,rgba(134,227,255,.12),transparent),radial-gradient(ellipse 50% 40% at 10% 30%,rgba(185,166,255,.14),transparent)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.demo{background:var(--n3);color:#dcd7ff;text-align:center;font-size:.8rem;padding:7px 12px;border-bottom:1px solid rgba(185,166,255,.25)}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px clamp(18px,5vw,70px)}
+.logo{font-weight:700;text-decoration:none;font-size:1.1rem;display:flex;gap:10px;align-items:center}
+.logo i{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--cy),var(--lil));display:inline-block;transform:rotate(12deg);box-shadow:0 0 14px rgba(134,227,255,.6)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-size:.92rem;color:var(--mu)}
+nav a:hover{color:#fff}
+.hp{border:1px solid var(--lil);border-radius:999px;color:#fff!important;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;white-space:nowrap}
+.hp:hover{background:var(--lil);color:var(--n1)!important}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,60px);max-width:1300px;margin:0 auto;padding:clamp(10px,3vw,40px) clamp(18px,5vw,70px) clamp(40px,6vw,90px)}
+.eyebrow{color:var(--cy);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px}
+h1{font-weight:300;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.03em;margin-bottom:20px}
+h1 em{font-family:Newsreader,serif;font-weight:500;color:var(--lil)}
+.lead{color:var(--mu);font-size:1.15rem;max-width:40ch;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;color:var(--n1);background:linear-gradient(135deg,var(--cy),var(--lil));border:0;cursor:pointer;box-shadow:0 8px 30px -8px rgba(134,227,255,.6)}
+.btn.o{background:transparent;color:#fff;border:1px solid rgba(185,166,255,.6);box-shadow:none}
+.rate{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.92rem}
+.rate b{color:var(--warm)}
+.orb{position:relative;justify-self:center;width:min(100%,560px);aspect-ratio:1}
+.orb::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 200deg,var(--cy),var(--lil),transparent 60%,var(--cy));filter:blur(18px);opacity:.55}
+.orb-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2c2370,#0c0922 75%);border:1px solid rgba(185,166,255,.4)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}
+section{padding:clamp(48px,8vw,110px) clamp(18px,5vw,70px)}
+.in{max-width:1200px;margin:0 auto}
+h2{font-weight:300;font-size:clamp(1.9rem,3.8vw,3.2rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:34px}
+h2 em{font-family:Newsreader,serif;font-weight:500;color:var(--lil)}
+.glass{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.pane{position:relative;padding:28px 20px 26px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);min-height:210px;overflow:hidden;transition:transform .3s,border-color .3s}
+.pane::before{content:"";position:absolute;top:-40%;left:-30%;width:60%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:rotate(18deg);transition:left .8s}
+.pane:hover{transform:translateY(-6px);border-color:var(--cy)}
+.pane:hover::before{left:90%}
+.pane svg{width:34px;height:34px;margin-bottom:34px;stroke:var(--cy);fill:none;stroke-width:1.6}
+.pane h3{font-size:1.15rem;font-weight:600;line-height:1.25}
+.kontakt{background:linear-gradient(180deg,transparent,rgba(36,29,92,.7))}
+.kg{max-width:1100px;margin:0 auto;text-align:center}
+.tel{display:inline-block;font-weight:300;font-size:clamp(2.4rem,7vw,5.4rem);letter-spacing:-.04em;text-decoration:none;line-height:1.05;margin:8px 0 18px;white-space:nowrap;background:linear-gradient(135deg,var(--cy),var(--lil));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fa{display:flex;gap:10px 34px;justify-content:center;flex-wrap:wrap;margin:10px 0 30px;color:var(--mu)}
+.fa a{color:var(--tx);font-weight:600}
+footer{text-align:center;padding:24px 16px 100px;color:var(--mu);font-size:.86rem}
+.fab{display:none}
+@media(max-width:960px){
+ nav a:not(.hp){display:none}
+ .hero{grid-template-columns:1fr}
+ .orb{width:min(88vw,440px);order:-1}
+ .glass{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:linear-gradient(135deg,var(--cy),var(--lil));color:var(--n1);min-height:52px;padding:0 26px;border-radius:999px;align-items:center;font-weight:700;text-decoration:none;box-shadow:0 10px 30px -6px rgba(134,227,255,.55)}
+}
+@media(max-width:430px){.tel{font-size:2.1rem}.hp{padding:0 14px;font-size:.88rem}.logo{font-size:.95rem}.glass{grid-template-columns:1fr}.pane{min-height:0}.pane svg{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Sklenářství Milan Marek – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top"><i></i>Sklenářství Milan Marek</a>
+  <nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="hp" href="tel:+420602811740">602 811 740</a></nav>
+</header>
+<main id="top">
+<div class="hero">
+  <div>
+    <div class="eyebrow">Brno · Trnitá</div>
+    <h1>Sklo, které <em>zazáří</em> tam, kde má.</h1>
+    <p class="lead">Provádíme zasklívání oken, dveří, střech i skleníků a lepení zrcadlových stěn.</p>
+    <div class="cta"><a class="btn" href="tel:+420602811740">Zavolat</a><a class="btn o" href="#kontakt">Kontakt</a></div>
+    <div class="rate"><b>★</b> 100 % spokojenosti · 3 hodnocení na Firmy.cz</div>
+  </div>
+  <div class="orb">
+    <div class="orb-in">
+      <div id="stage" role="img" aria-label="Trojrozměrný model skleníku, jehož skleněné tabule se skládají do rámu"></div>
+      <div class="fb" aria-hidden="true"><svg viewBox="0 0 200 160" width="70%"><path d="M30 130V70l70-45 70 45v60z" fill="rgba(134,227,255,.18)" stroke="#86e3ff" stroke-width="3"/><path d="M30 70h140M100 25v105" stroke="#b9a6ff" stroke-width="2"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<section id="nabidka">
+  <div class="in">
+    <h2>Co <em>zasklíváme</em> a lepíme</h2>
+    <div class="glass">
+      <div class="pane"><svg viewBox="0 0 34 34"><rect x="5" y="4" width="24" height="26" rx="2"/><path d="M17 4v26M5 17h24"/></svg><h3>Okna</h3></div>
+      <div class="pane"><svg viewBox="0 0 34 34"><rect x="8" y="3" width="18" height="28" rx="2"/><circle cx="22" cy="18" r="1.5"/></svg><h3>Dveře</h3></div>
+      <div class="pane"><svg viewBox="0 0 34 34"><path d="M3 24 17 6l14 18z"/><path d="M10 24 17 14l7 10"/></svg><h3>Střechy</h3></div>
+      <div class="pane"><svg viewBox="0 0 34 34"><path d="M4 30V16L17 5l13 11v14z"/><path d="M4 16h26M17 5v25"/></svg><h3>Skleníky</h3></div>
+      <div class="pane"><svg viewBox="0 0 34 34"><rect x="6" y="3" width="22" height="28" rx="3"/><path d="M11 22 22 9M11 27 26 9"/></svg><h3>Lepení zrcadlových stěn</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="kontakt">
+  <div class="kg">
+    <div class="eyebrow">Kontakt</div>
+    <h2>Zavolejte, <em>domluvíme se</em></h2>
+    <a class="tel" href="tel:+420602811740">602 811 740</a>
+    <div class="fa">
+      <span>Špitálka 37/14, 602 00 Brno, Trnitá</span>
+      <a href="https://mapy.cz/zakladni?q=%C5%A0pit%C3%A1lka%2037%2F14%2C%20602%2000%20Brno" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a>
+    </div>
+    <a class="btn" href="tel:+420602811740" style="min-height:62px;padding:0 48px;font-size:1.2rem">Zavolat</a>
+  </div>
+</section>
+</main>
+<footer>Sklenářství Milan Marek · Špitálka 37/14, 602 00 Brno · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420602811740">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (err) { renderer = null; }
+if (!renderer) { host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function boot() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.7;
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+
+  const moon = new THREE.DirectionalLight(0xa9b8ff, 1.6); moon.position.set(-4, 7, 5); moon.castShadow = true;
+  moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); moon.shadow.radius = 4; scene.add(moon);
+  const warm = new THREE.PointLight(0xffc77a, 14, 9, 1.6); warm.position.set(0, 1.2, 0); warm.castShadow = false; scene.add(warm);
+
+  const world = new THREE.Group(); scene.add(world);
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.7, 0.2, 80), new THREE.MeshPhysicalMaterial({ color: 0x1b1650, roughness: 0.35, metalness: 0.2, clearcoat: 0.6 }));
+  ground.position.y = -0.1; ground.receiveShadow = true; world.add(ground);
+
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xcfd6ee, metalness: 0.9, roughness: 0.28 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x9fd8ff, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.26, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false });
+  const W = 4, D = 3, WH = 1.6, RH = 2.6;
+  const bar = (len, ax) => {
+    const dims = ax === 'x' ? [len, 0.06, 0.06] : ax === 'y' ? [0.06, len, 0.06] : [0.06, 0.06, len];
+    const m = new THREE.Mesh(new RoundedBoxGeometry(dims[0], dims[1], dims[2], 2, 0.02), alu); m.castShadow = true; return m;
+  };
+  const frame = new THREE.Group(); world.add(frame);
+  const put = (m, x, y, z, rz) => { m.position.set(x, y, z); if (rz) m.rotation.z = rz; frame.add(m); return m; };
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => {
+    put(bar(WH, 'y'), a * W / 2, WH / 2, b * D / 2);
+    put(bar(W, 'x'), 0, 0.03, b * D / 2); put(bar(D, 'z'), a * W / 2, 0.03, 0);
+    put(bar(D, 'z'), a * W / 2, WH, 0);
+  });
+  put(bar(D, 'z'), 0, RH, 0);
+  const th = Math.atan((RH - WH) / (W / 2)); const L = Math.hypot(W / 2, RH - WH);
+  for (let k = -1.5; k <= 1.5; k += 1) {
+    put(bar(L, 'x'), -W / 4, (WH + RH) / 2, k, th); put(bar(L, 'x'), W / 4, (WH + RH) / 2, k, -th);
+    if (Math.abs(k) === 1.5) put(bar(W, 'x'), 0, WH, k);
+  }
+
+  // skleněné tabule
+  const panes = [];
+  const add = (geo, x, y, z, rx, ry, rz, nx, ny, nz, delay) => {
+    const m = new THREE.Mesh(geo, glass); m.renderOrder = 2;
+    const g = new THREE.Group(); g.add(m); g.position.set(x, y, z); g.rotation.set(rx, ry, rz);
+    world.add(g); panes.push({ g, bx: x, by: y, bz: z, nx, ny, nz, delay });
+  };
+  const flat = (w, h) => new RoundedBoxGeometry(w, h, 0.02, 2, 0.008);
+  let dl = 0;
+  const roof = new RoundedBoxGeometry(L - 0.08, 0.02, 0.96, 2, 0.008);
+  for (let k = 0; k < 3; k++) {
+    add(flat(0.96, WH - 0.1), -W / 2, WH / 2, -1 + k, 0, Math.PI / 2, 0, -1, 0, 0, dl += 0.18);
+    add(flat(0.96, WH - 0.1), W / 2, WH / 2, -1 + k, 0, Math.PI / 2, 0, 1, 0, 0, dl += 0.18);
+    add(roof, -W / 4, (WH + RH) / 2, -1 + k, 0, 0, th, -0.5, 1, 0, dl += 0.18);
+    add(roof, W / 4, (WH + RH) / 2, -1 + k, 0, 0, -th, 0.5, 1, 0, dl += 0.18);
+  }
+  for (const s of [-1, 1]) {
+    add(flat(1.9, WH - 0.1), -1, WH / 2, s * D / 2, 0, 0, 0, 0, 0, s, dl += 0.18);
+    add(flat(1.9, WH - 0.1), 1, WH / 2, s * D / 2, 0, 0, 0, 0, 0, s, dl += 0.18);
+    const tri = new THREE.Shape(); tri.moveTo(-W / 2 + 0.05, 0); tri.lineTo(W / 2 - 0.05, 0); tri.lineTo(0, RH - WH - 0.05); tri.closePath();
+    add(new THREE.ExtrudeGeometry(tri, { depth: 0.02, bevelEnabled: false }), 0, WH + 0.02, s * D / 2 - 0.01, 0, 0, 0, 0, 0.4, s, dl += 0.18);
+  }
+
+  // rostliny uvnitř
+  const potMat = new THREE.MeshPhysicalMaterial({ color: 0xc9684a, roughness: 0.6 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x7fe0a4, roughness: 0.5, emissive: 0x0e3a24, emissiveIntensity: 0.6 });
+  [[-1.2, -0.6], [0.2, 0.7], [1.2, -0.4], [-0.5, 0.8]].forEach(([x, z], i) => {
+    const pot = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.18, 0], [0.24, 0.32], [0.26, 0.36], [0.22, 0.34], [0, 0.3]].map(([a, b]) => new THREE.Vector2(a, b)), 28), potMat);
+    pot.position.set(x, 0, z); pot.castShadow = true; world.add(pot);
+    for (let n = 0; n < 7; n++) {
+      const l = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), leafMat); l.scale.set(0.5, 1.5, 0.3);
+      const a = n * 0.9 + i; l.position.set(x + Math.cos(a) * 0.14, 0.62 + (n % 3) * 0.09, z + Math.sin(a) * 0.14);
+      l.rotation.set(Math.sin(a) * 0.5, a, Math.cos(a) * 0.5); l.castShadow = true; world.add(l);
+    }
+  });
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe2a8 })); bulb.position.copy(warm.position); world.add(bulb);
+
+  // hvězdy
+  const sp = []; for (let i = 0; i < 260; i++) { const r = 7 + Math.random() * 5, a = Math.random() * 6.283, e = (Math.random() - 0.2) * 1.2; sp.push(Math.cos(a) * r, 1 + Math.abs(Math.sin(e)) * 7 + Math.random() * 2, Math.sin(a) * r - 2); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xdfe6ff, size: 0.07, transparent: true, opacity: 0.9, sizeAttenuation: true })); scene.add(stars);
+
+  const st = { mx: 0, my: 0 };
+  addEventListener('pointermove', (e) => { st.mx = e.clientX / innerWidth - 0.5; st.my = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth || 1, h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const ease = (t) => { t = Math.min(1, Math.max(0, t)); return 1 - Math.pow(1 - t, 3); };
+  function update(t) {
+    panes.forEach((p) => {
+      const k = reduce ? 1 : ease((t - p.delay) / 1.0); const d = 1 - k;
+      p.g.position.set(p.bx + p.nx * d * 1.6, p.by + p.ny * d * 1.6, p.bz + p.nz * d * 1.6);
+      p.g.visible = k > 0.01;
+    });
+    warm.intensity = 14 + (reduce ? 0 : Math.sin(t * 2.1) * 1.2);
+    world.rotation.y = (reduce ? 0.6 : -0.5 + t * 0.12) + st.mx * 0.35;
+    stars.rotation.y = reduce ? 0 : t * 0.01;
+    camera.position.set(0, 4.3 - st.my * 0.8, 8.8);
+    camera.lookAt(0, 1.1, 0);
+    renderer.render(scene, camera);
+  }
+  const clock = new THREE.Clock();
+  function tick() { update(clock.getElapsedTime()); requestAnimationFrame(tick); }
+  if (reduce) { update(99); } else { tick(); }
+}
+</script>
+</body>
+</html>

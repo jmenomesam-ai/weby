@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nehtové studio Kroupová – manikúra a modeláž nehtů, Tištín</title>
+<meta name="description" content="Nehtové studio Kroupová v Tištíně: manikúra a modeláž nehtů. Objednejte se telefonicky.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#2d2742;--mut:#6c6785;--pink:#ff6fa3;--lil:#e5dcff;--peach:#ffe0d4;--mint:#d6f3e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden;background:linear-gradient(180deg,#fff6f1 0%,#f4eeff 45%,#eafaf3 100%);background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.strip{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:7px 12px}
+.pill{position:sticky;top:10px;z-index:30;margin:14px auto 0;width:min(1100px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 22px;border-radius:60px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(90,60,150,.12)}
+.pill b{font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.pill nav{display:flex;gap:6px;align-items:center}
+.pill nav a{text-decoration:none;padding:10px 14px;border-radius:30px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.pill nav a:hover{background:var(--lil)}
+.pill nav a.c{background:var(--ink);color:#fff;font-weight:600}
+.hero{overflow-x:clip;position:relative;width:min(1180px,100%);margin:0 auto;padding:30px 18px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+.hero .tx{position:relative;z-index:2;padding:40px 0 60px}
+.tag{display:inline-block;background:#fff;padding:7px 16px;border-radius:30px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(90,60,150,.1);margin-bottom:22px}
+h1{font-size:clamp(42px,6vw,84px);line-height:1;letter-spacing:-.04em;font-weight:800;margin-bottom:22px}
+h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;background:linear-gradient(90deg,#ff6fa3,#9a7bff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.lead{color:var(--mut);font-size:19px;max-width:28em;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:40px;background:linear-gradient(135deg,#ff6fa3,#9a7bff);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 28px rgba(154,123,255,.35);border:0;font-size:17px;font-family:inherit;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.blob{position:relative;aspect-ratio:1/1.05;width:100%;max-width:560px;margin-left:auto}
+.blob::before{content:"";position:absolute;inset:0;border-radius:62% 38% 55% 45%/48% 58% 42% 52%;background:linear-gradient(145deg,#ffc9dd 0%,#d9ccff 55%,#c6f0e0 100%);animation:morph 14s ease-in-out infinite}
+@keyframes morph{50%{border-radius:40% 60% 42% 58%/58% 42% 58% 42%}}
+#scene{position:absolute;inset:-6% -8%;z-index:1}
+#scene canvas{width:100%!important;height:100%!important;display:block}
+.fb{display:none;position:absolute;inset:0;place-items:center}.nogl .fb{display:grid}.nogl canvas{display:none}
+.fb svg{width:50%}
+.glass{position:absolute;left:-4%;bottom:-2%;z-index:3;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:22px;padding:14px 20px;box-shadow:0 12px 36px rgba(90,60,150,.18);font-size:15px;line-height:1.4}
+.glass b{display:block;font-size:22px}
+section{width:min(1100px,100%);margin:0 auto;padding:70px 18px}
+h2{font-size:clamp(30px,4.2vw,52px);letter-spacing:-.035em;line-height:1.05;margin-bottom:14px;font-weight:800}
+h2 em{font-family:'Fraunces',serif;font-weight:400;font-style:italic}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.card{border-radius:34px;padding:38px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.card.a{background:linear-gradient(150deg,#fff,#ffd9e8)}.card.b{background:linear-gradient(150deg,#fff,#dcd2ff)}
+.card h3{font-size:34px;letter-spacing:-.03em;line-height:1.05}
+.card p{color:var(--mut);max-width:24em}
+.card .ic{width:58px;height:58px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(90,60,150,.12);font-size:26px}
+.wide{border-radius:40px;background:#fff;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;box-shadow:0 20px 60px rgba(90,60,150,.1)}
+.wide .big{display:block;font-size:clamp(32px,5vw,58px);font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;margin:12px 0 22px;background:linear-gradient(90deg,#ff6fa3,#9a7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wide p{margin-bottom:8px}.wide a.u{text-decoration:underline;text-underline-offset:3px}
+.callbox{border-radius:30px;background:linear-gradient(150deg,var(--peach),var(--lil));padding:30px;text-align:center}
+.callbox p{margin-bottom:18px;color:var(--ink)}
+footer{text-align:center;padding:30px 18px 100px;font-size:14px;color:var(--mut)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:40;min-height:54px;padding:0 24px;border-radius:40px;align-items:center;background:linear-gradient(135deg,#ff6fa3,#9a7bff);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+@media(max-width:860px){
+ .hero{display:block;padding-top:10px}.hero .tx{padding:26px 0 0}
+ .blob{margin:10px auto 0;max-width:430px}#scene{inset:-6% 0}.glass{left:0;bottom:2%}
+ .cards,.wide{grid-template-columns:1fr}
+ .pill nav a:not(.c){display:none}.fab{display:inline-flex}
+ .wide .big{font-size:clamp(26px,8.6vw,40px)}
+ section{padding:50px 14px}.card{padding:28px;min-height:200px}
+}
+@media(max-width:400px){.pill{padding-left:14px}.pill b{font-size:15px}.pill nav a.c{padding:10px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Nehtové studio Kroupová – návrh k nezávaznému posouzení</div>
+<div class="pill">
+ <b>Nehtové studio Kroupová</b>
+ <nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="c" href="tel:+420608627509">Zavolat</a></nav>
+</div>
+<main>
+<div class="hero">
+ <div class="tx">
+  <span class="tag">Tištín · nehtové studio</span>
+  <h1>Krásné nehty, <em>hotové</em> v klidu</h1>
+  <p class="lead">Nabízím manikúru a modeláž nehtů. Domluvte si termín telefonicky a přijďte si pro ruce, které se budou líbit.</p>
+  <a class="btn" href="tel:+420608627509">📞 608 627 509</a>
+ </div>
+ <div class="blob">
+  <div id="scene" role="img" aria-label="Trojrozměrný lak na nehty s lesklými nehty v pastelových barvách"><div class="fb"><svg viewBox="0 0 100 160" aria-hidden="true"><rect x="28" y="70" width="44" height="80" rx="14" fill="#ff6fa3"/><rect x="38" y="20" width="24" height="52" rx="8" fill="#2d2742"/></svg></div></div>
+  <div class="glass"><b>Manikúra &amp; modeláž</b>Tištín 58</div>
+ </div>
+</div>
+
+<section id="nabidka">
+ <h2>Dvě věci, <em>které umím nejlépe</em></h2>
+ <p style="color:var(--mut);max-width:34em">Nabídka je jednoduchá a jasná. Přesný postup a vzhled nehtů si domluvíme při objednání.</p>
+ <div class="cards">
+  <article class="card a"><span class="ic">✿</span><div><h3>Manikúra</h3><p>Péče o ruce a nehty, aby vypadaly upraveně a cítily se dobře.</p></div></article>
+  <article class="card b"><span class="ic">✦</span><div><h3>Modeláž nehtů</h3><p>Nové tvary, délky i barvy podle toho, co se vám líbí a hodí k vašim rukám.</p></div></article>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wide">
+  <div>
+   <h2>Objednejte se <em>zavoláním</em></h2>
+   <a class="big" href="tel:+420608627509">+420 608 627 509</a>
+   <p>Tištín 58, 798 29 Tištín</p>
+   <p><a class="u" href="https://mapy.cz/zakladni?q=Ti%C5%A1t%C3%ADn%2058%2C%20798%2029" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+  </div>
+  <div class="callbox"><p>Máte-li chuť na nové nehty, stačí jeden telefonát.</p><a class="btn" href="tel:+420608627509">Zavolat do studia</a></div>
+ </div>
+</section>
+</main>
+<footer>Nehtové studio Kroupová · Tištín 58, 798 29</footer>
+<a class="fab" href="tel:+420608627509" aria-label="Zavolat">📞 Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{start();}catch(e){host.classList.add('nogl');}
+function start(){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);cam.position.set(0,.5,13);
+ const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-3,6,5);sun.castShadow=true;sun.shadow.radius=8;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});scene.add(sun);
+ const g=new THREE.Group();scene.add(g);
+ // lahvička laku
+ const prof=[[0,0],[1.0,0],[1.18,.15],[1.2,.5],[1.2,2.1],[1.12,2.35],[.55,2.55],[.5,2.7],[0,2.7]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const glass=new THREE.MeshPhysicalMaterial({color:0xffc2d8,roughness:.05,metalness:0,clearcoat:1,transmission:.55,thickness:1.2,ior:1.5});
+ const bot=new THREE.Mesh(new THREE.LatheGeometry(prof,72),glass);bot.castShadow=true;g.add(bot);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.62,.7,2.0,48),new THREE.MeshPhysicalMaterial({color:0x2d2742,roughness:.25,metalness:.2,clearcoat:1}));cap.position.y=3.65;cap.castShadow=true;g.add(cap);
+ const capTop=new THREE.Mesh(new THREE.SphereGeometry(.62,48,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x2d2742,roughness:.25,clearcoat:1}));capTop.position.y=4.65;g.add(capTop);
+ const band=new THREE.Mesh(new THREE.TorusGeometry(.68,.07,16,64),new THREE.MeshStandardMaterial({color:0xf5d9a8,metalness:1,roughness:.2}));band.rotation.x=Math.PI/2;band.position.y=2.75;g.add(band);
+ g.position.y=-2.3;g.scale.setScalar(.82);
+ // nehty – mandlový tvar vytlačený s bevelem
+ const sh=new THREE.Shape();sh.moveTo(-.45,0);sh.lineTo(-.5,.6);sh.bezierCurveTo(-.5,1.15,-.22,1.5,0,1.65);sh.bezierCurveTo(.22,1.5,.5,1.15,.5,.6);sh.lineTo(.45,0);sh.bezierCurveTo(.2,-.12,-.2,-.12,-.45,0);
+ const ng=new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:8,curveSegments:32});
+ ng.translate(0,-.8,0);
+ const cols=[0xff8fb8,0xb9a4ff,0x9de6cb,0xffc9a8,0xffffff];const nails=[];
+ cols.forEach((c,i)=>{const m=new THREE.Mesh(ng,new THREE.MeshPhysicalMaterial({color:c,roughness:.12,clearcoat:1,clearcoatRoughness:.05,metalness:.05}));m.castShadow=true;m.userData={a:i/cols.length*Math.PI*2,r:2.7+(i%2)*.35};g.add(m);nails.push(m);m.scale.setScalar(.62);});
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(3,64),new THREE.ShadowMaterial({opacity:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.3;floor.receiveShadow=true;scene.add(floor);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+ function size(){const w=host.clientWidth||600,h=host.clientHeight||600;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?16:14.5;cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ const clock=new THREE.Clock();
+ function draw(){const t=reduce?2:clock.getElapsedTime();
+  g.rotation.y=t*.22+mx*.5;g.rotation.x=my*.08;
+  nails.forEach((n,i)=>{const u=n.userData,a=u.a+t*.35;n.position.set(Math.cos(a)*u.r,.9+Math.sin(t*.8+i)*.35+i*.15,Math.sin(a)*u.r);n.rotation.set(Math.sin(t*.6+i)*.3,-a+Math.PI/2,Math.cos(t*.5+i)*.25);});
+  renderer.render(scene,cam);if(!reduce)requestAnimationFrame(draw);}
+ draw();
+}
+</script>
+</body>
+</html>

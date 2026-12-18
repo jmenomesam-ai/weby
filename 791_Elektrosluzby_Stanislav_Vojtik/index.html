@@ -201,7 +201,7 @@ try{
   const canvas=document.getElementById('gl');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   const scene=new THREE.Scene();
@@ -235,9 +235,9 @@ try{
   const so=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.05,40),plate);so.rotation.x=Math.PI/2;so.position.set(-1.4,.45,-1.58);so.castShadow=true;world.add(so);
   [-.05,.05].forEach(x=>{const h=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.06,12),M(0x2a2347,.6));h.rotation.x=Math.PI/2;h.position.set(-1.4+x,.45,-1.55);world.add(h)});
   // závěsná lampa
-  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.1,8),M(0x2a2347,.5));cord.position.set(1.6,2.55,-.35);world.add(cord);
+  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.1,8),M(0x2a2347,.5));cord.position.set(1.6,2.5,-.35);world.add(cord);
   const prof=[[0,0],[.12,0],[.2,.05],[.38,.22],[.52,.45],[.55,.5],[.5,.52],[.36,.3],[.2,.12],[0,.08]].map(p=>new THREE.Vector2(p[0]*.9,p[1]));
-  const shade=new THREE.Mesh(new THREE.LatheGeometry(prof,48),M(0xffb199,.35,.2,{side:THREE.DoubleSide,clearcoat:.6}));shade.position.set(1.6,1.45,-.35);shade.castShadow=true;world.add(shade);
+  const shade=new THREE.Mesh(new THREE.LatheGeometry(prof,48),M(0xffb199,.35,.2,{side:THREE.DoubleSide,clearcoat:.6}));shade.rotation.x=Math.PI;shade.position.set(1.6,1.95,-.35);shade.castShadow=true;world.add(shade);
   const bulb=new THREE.Mesh(new THREE.SphereGeometry(.14,24,16),new THREE.MeshBasicMaterial({color:0xfff2c8}));bulb.position.set(1.6,1.52,-.35);world.add(bulb);
   const lamp=new THREE.PointLight(0xffd08a,2.2,5);lamp.position.set(1.6,1.4,-.2);lamp.castShadow=false;world.add(lamp);
   // ohřev koule
@@ -256,7 +256,7 @@ try{
     cam.position.set(Math.sin(a)*d,5.2-my*1.2,Math.cos(a)*d);cam.lookAt(0,1.05,0);
     const k=.5+.5*Math.sin(t*.9);
     heatMat.emissiveIntensity=.7+k*.7;heatLight.intensity=1.1+k*1;ringM.emissiveIntensity=1.2+Math.sin(t*.6)*.2;
-    shade.rotation.y=Math.sin(t*.4)*.05;
+    
     renderer.render(scene,cam);
     if(!reduce)requestAnimationFrame(frame);
   }

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čalounictví Pavel Konečný | Bořetice</title>
+<meta name="description" content="Čalounické služby. Bořetice 284.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--kraft:#e8d9bd;--paper:#f5ecd8;--wine:#7b1e2b;--oak:#4a3320;--brass:#b98a3c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto Slab',Georgia,serif;color:var(--oak);font-size:17.5px;line-height:1.7;overflow-x:hidden;
+ background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .08 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+h1,h2,h3{font-weight:800;line-height:1.05}
+.hand{font-family:'Caveat',cursive;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.top{background:var(--oak);color:#f1e5cc;font-size:13.5px;text-align:center;padding:7px 14px;line-height:1.35;font-family:'Roboto Slab'}
+.top b{color:#fff}
+.hero{position:relative;height:min(86vh,760px);min-height:560px;background:radial-gradient(90% 80% at 70% 40%,#f1e3c6,#d9c39b);overflow:hidden;border-bottom:8px solid var(--oak)}
+.scn{position:absolute;inset:0}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:none;place-items:center}
+#stage.nogl #fallback{display:grid}
+.nav{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px)}
+.nav .l{font-size:24px;font-family:'Caveat';font-weight:700;text-decoration:none}
+.nav a.t{background:var(--wine);color:#fff;text-decoration:none;font-weight:600;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;border-radius:4px;white-space:nowrap}
+.tag{position:absolute;z-index:3;left:clamp(16px,6vw,90px);bottom:clamp(-60px,-4vw,-20px);max-width:520px;background:var(--paper);padding:clamp(24px,3vw,40px);transform:rotate(-1.5deg);box-shadow:0 24px 40px -20px rgba(40,25,10,.6),0 0 0 1px rgba(74,51,32,.2);clip-path:polygon(0 0,100% 0,100% 94%,96% 97%,92% 94%,88% 97%,84% 94%,80% 97%,76% 94%,72% 97%,68% 94%,64% 97%,60% 94%,56% 97%,52% 94%,48% 97%,44% 94%,40% 97%,36% 94%,32% 97%,28% 94%,24% 97%,20% 94%,16% 97%,12% 94%,8% 97%,4% 94%,0 97%)}
+.hero{overflow:visible;margin-bottom:60px}
+.tag .hand{font-size:30px;color:var(--wine);line-height:1}
+.tag h1{font-size:clamp(36px,5.2vw,62px);margin:6px 0 10px;letter-spacing:-.02em}
+.tag p{max-width:34ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--wine);color:#fff;text-decoration:none;font-weight:600;border-radius:4px;margin-top:18px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.o{background:transparent;color:var(--oak);border:2px solid var(--oak);margin-left:10px}
+section{padding:clamp(48px,7vw,100px) clamp(16px,5vw,64px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:12px}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.stitch{border:3px dashed var(--wine);border-radius:6px;padding:clamp(24px,4vw,44px);background:rgba(255,255,255,.35)}
+.stitch .hand{font-size:34px;color:var(--wine)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.bigtel{display:block;font-weight:800;font-size:clamp(32px,6vw,68px);color:var(--wine);text-decoration:none;white-space:nowrap;margin:8px 0 14px;letter-spacing:-.03em}
+.rows>*{margin-bottom:12px}
+.rows small{display:block;font-family:'Caveat';font-size:22px;color:var(--wine);line-height:1}
+.rows a{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+form{background:var(--paper);padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:0 20px 36px -24px rgba(40,25,10,.6),0 0 0 1px rgba(74,51,32,.25);transform:rotate(.6deg)}
+label{font-size:15px;font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border:2px solid #b9a37c;background:#fffaf0;min-height:48px;width:100%;color:var(--oak)}
+textarea{min-height:110px}
+footer{padding:28px 16px 100px;text-align:center;font-size:14px;color:#7c6850;border-top:3px double var(--oak)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--wine);color:#fff;text-decoration:none;font-weight:700;min-height:54px;padding:0 26px;align-items:center;border-radius:999px;box-shadow:0 12px 28px -8px rgba(0,0,0,.55)}
+@media(max-width:860px){.sheet,.contact{grid-template-columns:1fr}.fab{display:inline-flex}.hero{height:auto;min-height:0;display:flex;flex-direction:column}.tag{position:relative;left:auto;bottom:auto;margin:-40px 16px -50px;max-width:none}.hero .scn{height:58vh;min-height:340px;position:relative;inset:auto}.nav{padding-top:14px}.hero{margin-bottom:30px}.btn.o{margin-left:0;margin-top:10px}.nav a.t{display:none}}
+@media(max-width:420px){.bigtel{font-size:clamp(24px,8.2vw,32px)}}
+</style>
+</head>
+<body>
+<div class="top">Ukázka nového webu: <b>Čalounictví Pavel Konečný</b> – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero" id="top">
+  <div class="scn"><div id="stage"><div id="fallback"><svg viewBox="0 0 240 200" width="55%" aria-hidden="true"><ellipse cx="120" cy="150" rx="90" ry="24" fill="#4a3320" opacity=".25"/><rect x="40" y="70" width="160" height="80" rx="40" fill="#7b1e2b"/><circle cx="90" cy="100" r="5" fill="#b98a3c"/><circle cx="150" cy="100" r="5" fill="#b98a3c"/></svg></div></div></div>
+  <div class="nav"><a class="l" href="#top">Pavel Konečný · Bořetice</a><a class="t" href="tel:+420606135789">606 135 789</a></div>
+  <div class="tag">
+    <div class="hand">tradiční řemeslo</div>
+    <h1>Čalounictví Pavel Konečný</h1>
+    <p>Nabízím čalounické služby. Ozvěte se, domluvíme se na všem potřebném.</p>
+    <a class="btn" href="tel:+420606135789">Zavolat 606 135 789</a><a class="btn o" href="#kontakt">Napsat</a>
+  </div>
+</div>
+
+<section><div class="wrap sheet">
+  <div><h2>Čalounické služby</h2><p style="font-size:19px">Čalounictví z Bořetic. Co všechno se dá udělat s vaším kouskem, vám pan Konečný poradí osobně – po telefonu nebo e-mailem.</p></div>
+  <div class="stitch"><div class="hand">Zavolejte a domluvte se</div><p>Telefon i e-mail jsou níže. Odpověď dostanete od řemeslníka, ne od call centra.</p></div>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+  <div>
+    <h2>Kontakt</h2>
+    <a class="bigtel" href="tel:+420606135789">+420 606 135 789</a>
+    <div class="rows">
+      <a href="mailto:kone9@atlas.cz"><small>e-mail</small>kone9@atlas.cz</a>
+      <div><small>adresa</small>Bořetice 284, 691 08</div>
+      <a href="https://mapy.cz/zakladni?q=B%C5%99etice%20284%2C%20691%2008" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+  </div>
+  <form id="f">
+    <label>Jméno<input name="jm" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co potřebujete<textarea name="zp" required></textarea></label>
+    <button class="btn" type="submit" style="margin-top:0;justify-content:center">Odeslat e-mailem</button>
+  </form>
+</div></section>
+</main>
+<footer>Čalounictví Pavel Konečný · Bořetice 284</footer>
+<a class="fab" href="tel:+420606135789" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+  location.href='mailto:kone9@atlas.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xffe9c8,2.6);sun.position.set(-4,7,5);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sun.shadow.radius=6;sun.shadow.bias=-.0004;scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.28}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+  // fabric texture: wine twill
+  const cv=document.createElement('canvas');cv.width=cv.height=512;const g=cv.getContext('2d');
+  g.fillStyle='#7b1e2b';g.fillRect(0,0,512,512);
+  g.lineWidth=2;for(let i=-512;i<1024;i+=6){g.strokeStyle=i%12?'rgba(255,200,200,.10)':'rgba(40,0,10,.22)';g.beginPath();g.moveTo(i,0);g.lineTo(i+512,512);g.stroke();}
+  const id=g.getImageData(0,0,512,512),d=id.data;let q=9;
+  for(let i=0;i<d.length;i+=4){q=(q*16807)%2147483647;const n=((q/2147483647)-.5)*30;d[i]+=n;d[i+1]+=n*.5;d[i+2]+=n*.5;}
+  g.putImageData(id,0,0);
+  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(5,1.4);tex.anisotropy=8;
+  const fabric=new THREE.MeshPhysicalMaterial({map:tex,roughness:.82,sheen:1,sheenColor:new THREE.Color(0xff9aa6),sheenRoughness:.5});
+
+  // tufted pouf
+  const R=1.5,H=1.25;
+  const prof=[];
+  const N=40;
+  for(let i=0;i<=N;i++){
+    const t=i/N;                                 // 0 centre-top -> 1 bottom centre
+    let r,y;
+    if(t<.5){const u=t/.5;r=R*Math.sin(u*Math.PI/2*.98)*1.0;y=H+.1*Math.cos(u*Math.PI/2)-.1*u*u;}      // top dome
+    else if(t<.85){const u=(t-.5)/.35;r=R*(1+.05*Math.sin(u*Math.PI));y=H-.1-u*(H-.2);}                 // belly
+    else{const u=(t-.85)/.15;r=R*(1-u*.9);y=.1-u*.1+0.0;}                                                    // base
+    prof.push(new THREE.Vector2(Math.max(r,.001),y));
+  }
+  prof.reverse();const geo=new THREE.LatheGeometry(prof,144);
+  const pos=geo.attributes.position;
+  const centres=[[0,0]];
+  for(let k=0;k<6;k++){const a=k*Math.PI/3;centres.push([Math.cos(a)*.62,Math.sin(a)*.62]);}
+  for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6;centres.push([Math.cos(a)*1.12,Math.sin(a)*1.12]);}
+  function dimple(x,z){let m=9;for(const c of centres){const d=Math.hypot(x-c[0],z-c[1]);if(d<m)m=d;}return -.2*Math.exp(-Math.pow(m/.24,2));}
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);const r=Math.hypot(x,z);
+    if(y>H*.62&&r<R*.98){pos.setY(i,y+dimple(x,z)*Math.min(1,(R*.98-r)/.25+0)*1+0*r);}
+    if(y<H*.9){const th=Math.atan2(z,x);const s=1+.018*Math.cos(th*12);pos.setX(i,x*s);pos.setZ(i,z*s);}
+  }
+  geo.computeVertexNormals();
+  const pouf=new THREE.Group();
+  const body=new THREE.Mesh(geo,fabric);body.castShadow=true;body.receiveShadow=true;pouf.add(body);
+  const brass=new THREE.MeshPhysicalMaterial({color:0xc9983f,metalness:1,roughness:.28});
+  const btnM=new THREE.MeshPhysicalMaterial({color:0x6a1824,roughness:.7,sheen:1,sheenColor:new THREE.Color(0xff9aa6)});
+  for(const c of centres){const y=H+.1-.1*0+dimple(c[0],c[1])-0.02-(Math.hypot(c[0],c[1])/R)**2*.1;
+    const b=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),btnM);b.position.set(c[0],y+.02,c[1]);b.scale.y=.7;pouf.add(b);}
+  // brass nails around the belt
+  const nail=new THREE.InstancedMesh(new THREE.SphereGeometry(.034,10,8),brass,64);const mm=new THREE.Matrix4();
+  for(let i=0;i<64;i++){const a=i/64*6.2832;mm.setPosition(Math.cos(a)*R*1.015,.28,Math.sin(a)*R*1.015);nail.setMatrixAt(i,mm);}pouf.add(nail);
+  // legs
+  const wood=new THREE.MeshPhysicalMaterial({color:0x5a3a21,roughness:.45,clearcoat:.5});
+  const legGeo=new THREE.LatheGeometry([[.01,0],[.1,0],[.12,.1],[.07,.3],[.09,.45],[.15,.6],[.01,.62]].map(p=>new THREE.Vector2(p[0],p[1])),20);
+  for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;const l=new THREE.Mesh(legGeo,wood);l.position.set(Math.cos(a)*1.0,-.5,Math.sin(a)*1.0);l.castShadow=true;pouf.add(l);}
+  pouf.position.y=.55;scene.add(pouf);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(R*.995,.035,10,96),brass);rim.rotation.x=Math.PI/2;rim.position.y=.12+0.0;pouf.add(rim);
+
+  // tack hammer lying aside
+  const hm=new THREE.Group();
+  const hh=new THREE.Mesh(new THREE.CylinderGeometry(.06,.075,1.3,16),wood);hh.rotation.z=Math.PI/2;hm.add(hh);
+  const hd=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.5,24),new THREE.MeshPhysicalMaterial({color:0xcfd2d6,metalness:1,roughness:.25}));hd.position.x=.62;hm.add(hd);
+  hm.traverse(o=>o.castShadow=true);hm.position.set(2.2,.12,1.3);hm.rotation.y=-.5;scene.add(hm);
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  let aspect=1;
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function render(t){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const T=reduce?1500:t;
+    pouf.rotation.y=T*.0003+mx*.8;
+    const f=aspect<.9?1.5:(aspect<1.3?1.2:1);
+    const sx=aspect>1.3?2.6:0;
+    cam.position.set(sx*0+mx,4.8*f+my,8.4*f);cam.lookAt(aspect>1.3?-2.2:0,.9,0);
+    hm.position.x=aspect>1.3?2.4:2.0;
+    renderer.render(scene,cam);
+  }
+  if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+}catch(err){host.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

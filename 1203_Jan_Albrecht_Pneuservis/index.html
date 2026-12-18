@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jan Albrecht – Pneuservis, Popice</title>
+<meta name="description" content="Pneuservis Jana Albrechta v Popicích, Hlavní 395.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--coal:#0e0e0f;--coal2:#161617;--brass:#c9a468;--bone:#ebe6dc;--mu:#99948a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,sans-serif;background:var(--coal);color:var(--bone);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.demo{background:var(--brass);color:#16120b;text-align:center;font-size:.8rem;padding:7px 12px;font-weight:500}
+header{position:fixed;z-index:20;left:0;right:0;top:32px;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,4vw,56px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{font-family:Marcellus,serif;font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.hp{text-decoration:none;border:1px solid var(--brass);color:var(--brass)!important;padding:0 20px;min-height:46px;display:inline-flex;align-items:center;font-weight:500;letter-spacing:.06em;white-space:nowrap;background:rgba(14,14,15,.6);backdrop-filter:blur(6px)}
+.hp:hover{background:var(--brass);color:#111!important}
+.story{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.text section{min-height:100vh;padding:130px clamp(18px,4vw,70px) 70px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(2.8rem,6.2vw,5.6rem);line-height:1;letter-spacing:.01em;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--brass)}
+h2{font-family:Marcellus,serif;font-weight:400;font-size:clamp(2rem,4vw,3.4rem);line-height:1.08;margin-bottom:18px}
+.lead{font-weight:300;font-size:1.25rem;max-width:34ch;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;font:inherit;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.88rem;text-decoration:none;background:var(--brass);color:#14100a;border:1px solid var(--brass);cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--brass)}
+.btn.o{background:transparent;color:var(--bone);border-color:rgba(235,230,220,.45)}
+.scroll{margin-top:44px;color:var(--mu);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.scroll::before{content:"";width:46px;height:1px;background:var(--brass)}
+.stage-col{position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 55% 50%,rgba(201,164,104,.16),transparent 55%);pointer-events:none}
+.score{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.score b{font-family:Marcellus,serif;font-weight:400;font-size:clamp(4.5rem,12vw,9rem);line-height:.9;color:var(--brass)}
+.score span{font-size:1.2rem;font-weight:300;max-width:18ch}
+.tel{font-family:Marcellus,serif;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.05;text-decoration:none;color:var(--brass);margin:6px 0 20px;white-space:nowrap;display:block}
+.tel:hover{color:#e9cb94}
+.fa p{margin:5px 0;font-weight:300;font-size:1.1rem}
+.fa a{color:var(--brass);font-weight:500}
+form{border:1px solid #2d2c28;padding:clamp(20px,3vw,30px);display:grid;gap:14px;background:var(--coal2);margin-top:26px;max-width:520px}
+label{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);display:grid;gap:6px}
+input,textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--bone);background:#0e0e0f;border:1px solid #38362f;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--brass)}
+footer{text-align:center;padding:26px 16px 100px;color:var(--mu);font-size:.86rem;border-top:1px solid #222}
+.fab{display:none}
+@media(max-width:900px){
+ header{position:relative;top:0;pointer-events:auto}
+ .sticky{margin-top:0!important}
+ .story{grid-template-columns:1fr}
+ .stage-col{order:-1}
+ .sticky{position:relative;height:min(100vw,440px);margin-top:70px}
+ .text section{min-height:0;padding:30px 18px 50px}
+ .scroll{display:none}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--brass);color:#14100a;min-height:52px;padding:0 26px;align-items:center;font-weight:700;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 26px -8px rgba(0,0,0,.7)}
+}
+@media(max-width:430px){.tel{font-size:2rem}.hp{padding:0 12px;font-size:.82rem}.logo{font-size:1rem}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Jan Albrecht – Pneuservis – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top">Albrecht</a>
+  <a class="hp" href="tel:+420607511214">607 511 214</a>
+</header>
+<main class="story" id="top">
+  <div class="text">
+    <section>
+      <div class="eyebrow">Popice · Hlavní 395</div>
+      <h1>Pneuservis, kde <em>kolo</em> nezůstane bez péče.</h1>
+      <p class="lead">Provozuji pneuservis. Zavolejte a domluvte se na termínu.</p>
+      <div class="cta"><a class="btn" href="tel:+420607511214">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+      <div class="scroll">Posuňte dolů, kolo se točí s vámi</div>
+    </section>
+    <section>
+      <div class="eyebrow">Hodnocení</div>
+      <h2>Mluví za nás zákazníci</h2>
+      <div class="score"><b>90&nbsp;%</b><span>spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+    </section>
+    <section id="kontakt">
+      <div class="eyebrow">Kontakt</div>
+      <h2>Domluvte se na návštěvě</h2>
+      <a class="tel" href="tel:+420607511214">607 511 214</a>
+      <div class="fa">
+        <p>E-mail: <a href="mailto:janalbrecht242@seznam.cz">janalbrecht242@seznam.cz</a></p>
+        <p>Hlavní 395, 691 27 Popice</p>
+        <p><a href="https://mapy.cz/zakladni?q=Hlavn%C3%AD%20395%2C%20691%2027%20Popice" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+      </div>
+      <form id="f">
+        <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>S čím potřebujete poradit<textarea name="zprava" required></textarea></label>
+        <button class="btn" type="submit">Odeslat e-mailem</button>
+      </form>
+    </section>
+  </div>
+  <div class="stage-col">
+    <div class="sticky">
+      <div class="glow"></div>
+      <div id="stage" role="img" aria-label="Trojrozměrný model litého kola s pneumatikou, které se otáčí podle posunu stránky"></div>
+      <div class="fb" aria-hidden="true"><svg viewBox="0 0 200 200" width="60%"><circle cx="100" cy="100" r="90" fill="#1b1b1c"/><circle cx="100" cy="100" r="58" fill="none" stroke="#c9a468" stroke-width="4"/><g stroke="#c9a468" stroke-width="5"><path d="M100 100 100 48M100 100 150 84M100 100 140 138M100 100 60 138M100 100 50 84"/></g></svg></div>
+    </div>
+  </div>
+</main>
+<footer>Jan Albrecht – Pneuservis · Hlavní 395, 691 27 Popice · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420607511214">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:janalbrecht242@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (err) { renderer = null; }
+if (!renderer) { host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function boot() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.6;
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+  const key = new THREE.SpotLight(0xffe1b0, 180, 30, 0.55, 0.7, 1.5); key.position.set(-4, 5, 7); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xc9a468, 1.2); rim.position.set(5, 2, -3); scene.add(rim);
+
+  const wheel = new THREE.Group();
+  const prof = new THREE.SplineCurve([[0.68, -0.28], [0.84, -0.34], [0.98, -0.28], [1.05, -0.17], [1.06, 0], [1.05, 0.17], [0.98, 0.28], [0.84, 0.34], [0.68, 0.28], [0.64, 0.12], [0.64, -0.12], [0.68, -0.28]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(80);
+  const tire = new THREE.Mesh(new THREE.LatheGeometry(prof, 140), new THREE.MeshPhysicalMaterial({ color: 0x151517, roughness: 0.72, sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color(0x55524a) }));
+  tire.castShadow = true; wheel.add(tire);
+  const NB = 60, blockGeo = new RoundedBoxGeometry(0.06, 0.17, 0.15, 2, 0.02);
+  const blocks = new THREE.InstancedMesh(blockGeo, new THREE.MeshPhysicalMaterial({ color: 0x1b1b1d, roughness: 0.85 }), NB * 3);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(1, 1, 1), eu = new THREE.Euler();
+  let n = 0;
+  for (let row = -1; row <= 1; row++) for (let i = 0; i < NB; i++) {
+    const a = (i + (row % 2 ? 0.5 : 0)) / NB * Math.PI * 2; const r = 1.06 - Math.abs(row) * 0.01;
+    p.set(Math.cos(a) * r, row * 0.18, Math.sin(a) * r); eu.set(0, -a, row * 0.18); q.setFromEuler(eu); m4.compose(p, q, s); blocks.setMatrixAt(n++, m4);
+  }
+  wheel.add(blocks);
+
+  const alloy = new THREE.MeshPhysicalMaterial({ color: 0x2a2a2d, metalness: 1, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+  const brassM = new THREE.MeshPhysicalMaterial({ color: 0xc9a468, metalness: 1, roughness: 0.25 });
+  const barrel = new THREE.Mesh(new THREE.LatheGeometry([[0.52, -0.3], [0.68, -0.3], [0.7, -0.25], [0.64, -0.18], [0.64, 0.18], [0.7, 0.25], [0.68, 0.3], [0.52, 0.3]].map(([x, y]) => new THREE.Vector2(x, y)), 120), alloy);
+  barrel.material.side = THREE.DoubleSide; wheel.add(barrel);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.014, 12, 140), brassM); lip.rotation.x = Math.PI / 2; lip.position.y = 0.29; wheel.add(lip);
+  const disc = new THREE.Mesh(new THREE.LatheGeometry([[0.0, 0.14], [0.62, 0.14], [0.64, 0.22]].map(([x, y]) => new THREE.Vector2(x, y)), 100), new THREE.MeshPhysicalMaterial({ color: 0x0d0d0e, metalness: 0.6, roughness: 0.5, side: THREE.DoubleSide })); wheel.add(disc);
+  const spokeShape = new THREE.Shape(); spokeShape.moveTo(-0.05, 0.1); spokeShape.lineTo(-0.032, 0.64); spokeShape.lineTo(0.032, 0.64); spokeShape.lineTo(0.05, 0.1); spokeShape.closePath();
+  const spGeo = new THREE.ExtrudeGeometry(spokeShape, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3 }); spGeo.rotateX(-Math.PI / 2);
+  for (let i = 0; i < 10; i++) {
+    const pv = new THREE.Group(); pv.rotation.y = (i / 10) * Math.PI * 2;
+    const sp = new THREE.Mesh(spGeo, alloy); sp.position.y = 0.18; sp.castShadow = true; pv.add(sp); wheel.add(pv);
+  }
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.1, 48), brassM); hub.position.y = 0.26; wheel.add(hub);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.06, 8), alloy); l.position.set(Math.cos(a) * 0.1, 0.32, Math.sin(a) * 0.1); wheel.add(l); }
+  // brzdový kotouč za paprsky
+  const brake = new THREE.Mesh(new THREE.LatheGeometry([[0.2, 0.0], [0.5, 0.0], [0.5, 0.05], [0.2, 0.05]].map(([x, y]) => new THREE.Vector2(x, y)), 80), new THREE.MeshPhysicalMaterial({ color: 0x8a8a8e, metalness: 1, roughness: 0.35, side: THREE.DoubleSide })); brake.position.y = 0.03; wheel.add(brake);
+
+  const hold = new THREE.Group(); hold.add(wheel); wheel.rotation.x = Math.PI / 2;
+  // třmen (nerotuje)
+  const cal = new THREE.Mesh(new RoundedBoxGeometry(0.4, 0.28, 0.22, 3, 0.05), brassM); cal.position.set(0.5, 0.12, 0.12); cal.rotation.z = -0.6; cal.castShadow = true;
+  hold.add(cal);
+  scene.add(hold);
+
+  const st = { mx: 0, my: 0 };
+  addEventListener('pointermove', (e) => { st.mx = e.clientX / innerWidth - 0.5; st.my = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth || 1, h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.85 ? 38 : 28; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  function update(t) {
+    const sc = window.scrollY || 0;
+    wheel.rotation.y = reduce ? 0.6 : t * 0.25 + sc * 0.004;
+    hold.rotation.y = -0.6 + Math.sin(sc * 0.002) * 0.25 + st.mx * 0.4; hold.rotation.x = 0.08 + st.my * 0.25;
+    camera.position.set(0, 0.2, 7.8);
+    camera.lookAt(0, 0, 0);
+    key.position.x = -4 + st.mx * 2;
+    renderer.render(scene, camera);
+  }
+  const clock = new THREE.Clock();
+  function tick() { update(clock.getElapsedTime()); requestAnimationFrame(tick); }
+  if (reduce) { update(0); } else { tick(); }
+}
+</script>
+</body>
+</html>

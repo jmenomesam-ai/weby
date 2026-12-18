@@ -39,7 +39,7 @@ input,textarea{font:inherit;width:100%;padding:12px 14px;border:1px solid #4a403
 textarea{min-height:110px}
 footer{text-align:center;font-size:14px;color:#8d8372;padding:18px 16px 90px}
 .call{position:fixed;right:14px;bottom:14px;z-index:9;display:none;min-height:52px;padding:0 26px;background:var(--gold);color:#1a1307;align-items:center;text-decoration:none;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-@media(max-width:1000px){.split{grid-template-columns:1fr;min-height:0}.tall{width:100%;max-width:420px;margin:0 auto;order:-1;aspect-ratio:1/1.1}.side{align-self:auto}.kon{grid-template-columns:1fr}.call{display:inline-flex}.btn.l{margin:10px 0 0}.logo{font-size:17px}header a.t{padding:0 14px}}
+@media(max-width:1000px){.split{grid-template-columns:1fr;min-height:0}.tall{width:100%;max-width:420px;margin:0 auto;order:-1;aspect-ratio:1/1.1}.side{align-self:auto}.kon{grid-template-columns:1fr}.call{display:inline-flex}.btn.l{margin:0 0 0 10px}.logo{font-size:17px}header a.t{padding:0 14px}}
 @media(max-width:400px){.tel{font-size:29px}}
 </style>
 </head>
@@ -49,7 +49,7 @@ footer{text-align:center;font-size:14px;color:#8d8372;padding:18px 16px 90px}
 <section class="split">
   <div class="sp">
     <h1>Kosmetika, která <i>zdůrazní</i> vás</h1>
-    <p>Nabízím kosmetické služby španělskou značkou. Provádím základní ošetření, masáž obličeje a dekoltu, čištění pleti.</p>
+    <p>Nabízím kosmetické služby se španělskou značkou. Provádím základní ošetření, masáž obličeje a dekoltu, čištění pleti.</p>
     <a class="btn" href="tel:+420774502273">Zavolat</a><a class="btn l" href="#kontakt">Napsat</a>
   </div>
   <div class="tall" id="tall">
@@ -107,12 +107,14 @@ const pupil=new THREE.Mesh(new THREE.CircleGeometry(.27,32),new THREE.MeshBasicM
 const cornea=new THREE.Mesh(new THREE.SphereGeometry(.7,32,24,0,Math.PI*2,0,Math.PI/2).rotateX(Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.95,roughness:0,clearcoat:1,thickness:.2,ior:1.4,transparent:true}));cornea.position.z=.98;eye.add(cornea);
 // víčko (horní) a řasy
 const lidMat=new THREE.MeshPhysicalMaterial({color:0xcaa07a,roughness:.45,clearcoat:.3});
-const lid=new THREE.Mesh(new THREE.TorusGeometry(2.25,.12,24,64,Math.PI).scale(1,.62,.6),lidMat);lid.position.set(0,.05,.75);lid.castShadow=true;eye.add(lid);
-const lid2=new THREE.Mesh(new THREE.TorusGeometry(2.25,.09,24,64,Math.PI).scale(1,.4,.6).rotateZ(Math.PI),lidMat);lid2.position.set(0,-.05,.7);eye.add(lid2);
+const lz=a=>.3+.55*Math.sin(a);
+const up=[],lo=[];for(let i=0;i<=40;i++){const a=i/40*Math.PI;up.push(new THREE.Vector3(Math.cos(a)*2.25,Math.sin(a)*1.45,lz(a)));lo.push(new THREE.Vector3(Math.cos(a)*2.25,-Math.sin(a)*.95,lz(a)*.9))}
+const lid=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(up),80,.1,14),lidMat);lid.castShadow=true;eye.add(lid);
+const lid2=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lo),80,.08,14),lidMat);eye.add(lid2);
 const geos=[];
-for(let i=0;i<46;i++){const a=.08+(i/45)*(Math.PI-.16);const x=Math.cos(a)*2.25,y=Math.sin(a)*2.25*.62;
+for(let i=0;i<46;i++){const a=.08+(i/45)*(Math.PI-.16);const x=Math.cos(a)*2.25,y=Math.sin(a)*1.45;
  const out=Math.cos(a)*.5+ (Math.cos(a)>0?.2:-.2)*.2,len=.9+Math.sin(a)*.45+(i%3)*.08;
- const p0=new THREE.Vector3(x,y,.75),p1=new THREE.Vector3(x+out*.5,y+len*.5,.95+len*.15),p2=new THREE.Vector3(x+out*1.2+Math.cos(a)*.35,y+len*.95,1.25+len*.35);
+ const p0=new THREE.Vector3(x,y,lz(a)),p1=new THREE.Vector3(x+out*.5,y+len*.5,lz(a)+.2+len*.15),p2=new THREE.Vector3(x+out*1.2+Math.cos(a)*.35,y+len*.95,lz(a)+.5+len*.35);
  geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0,p1,p2]),14,.022,6,false))}
 const lashes=new THREE.Mesh(mergeGeometries(geos),new THREE.MeshPhysicalMaterial({color:0x0b0907,roughness:.35,clearcoat:.6}));lashes.castShadow=true;eye.add(lashes);
 // zlatý prstenec

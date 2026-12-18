@@ -23,9 +23,9 @@ a{color:inherit}
 .top nav{display:flex;align-items:center;gap:30px;font-size:.95rem}
 .top nav a{text-decoration:none}
 .tel{background:var(--red);color:#fff!important;font-weight:600;padding:10px 20px;border-radius:4px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-.head{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:40px clamp(18px,4vw,56px) 34px;max-width:1400px;margin:0 auto}
+.head{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:24px clamp(18px,4vw,56px) 24px;max-width:1400px;margin:0 auto}
 .tag{font-size:.82rem;font-weight:600;color:var(--red);padding-top:16px;line-height:1.4}
-h1{font-size:clamp(2.6rem,7vw,6.2rem);font-weight:800;letter-spacing:-.045em;line-height:.98}
+h1{font-size:clamp(2.6rem,5.4vw,4.8rem);font-weight:800;letter-spacing:-.045em;line-height:.98}
 h1 em{font-family:'Newsreader',serif;font-weight:400;letter-spacing:-.02em;color:var(--red)}
 .sub{grid-column:2;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-top:24px}
 .sub p{max-width:34em;color:var(--g);font-size:1.12rem}
@@ -64,7 +64,7 @@ footer{padding:26px clamp(18px,4vw,56px);color:var(--g);font-size:.85rem;border-
 @media(max-width:860px){
  .top nav a:not(.tel){display:none}
  .head,.sec,.lift .in{grid-template-columns:1fr;gap:8px}.sub{grid-column:1;grid-template-columns:1fr}
- .tag{padding-top:0}.sec{padding-top:64px}
+ .tag{padding-top:0}.sec{padding-top:64px}.stage{height:330px}
  .row{grid-template-columns:44px 1fr;}.row p{grid-column:2}
  .contact{grid-template-columns:1fr;gap:34px}
  .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:4px;min-height:52px;padding:0 26px;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
@@ -147,7 +147,7 @@ const cam=new THREE.PerspectiveCamera(28,1,.1,60);
 const sun=new THREE.DirectionalLight(0xfff2e4,.7);sun.position.set(-5,6,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,1024);sun.shadow.radius=6;
 Object.assign(sun.shadow.camera,{left:-9,right:9,top:6,bottom:-6,far:40});sc.add(sun);
 // wall with paintable canvas
-const CW=1024,CH=350,WW=13.5,WH=WW*CH/CW;
+const CW=1024,CH=350,WW=10.5,WH=WW*CH/CW;
 const pc=document.createElement('canvas');pc.width=CW;pc.height=CH;const x=pc.getContext('2d');
 const base=()=>{x.fillStyle='#f1efe9';x.fillRect(0,0,CW,CH);for(let i=0;i<1500;i++){x.fillStyle=`rgba(120,110,95,${Math.random()*.05})`;x.fillRect(Math.random()*CW,Math.random()*CH,2,2)}};
 base();
@@ -155,7 +155,7 @@ let dirty=false,fc=0;const tex=new THREE.CanvasTexture(pc);tex.colorSpace=THREE.
 const wall=new THREE.Mesh(new THREE.PlaneGeometry(WW,WH),new THREE.MeshStandardMaterial({map:tex,roughness:.92}));wall.receiveShadow=true;sc.add(wall);
 const plinth=new THREE.Mesh(new RoundedBoxGeometry(WW+.2,.22,.06,3,.02),new THREE.MeshStandardMaterial({color:0xf8f7f3,roughness:.6}));plinth.position.set(0,-WH/2+.11,.03);plinth.castShadow=true;sc.add(plinth);
 // roller
-const R=new THREE.Group();R.scale.setScalar(1.2);sc.add(R);
+const R=new THREE.Group();R.scale.setScalar(.95);sc.add(R);
 const fur=document.createElement('canvas');fur.width=256;fur.height=256;{const f=fur.getContext('2d');f.fillStyle='#888';f.fillRect(0,0,256,256);for(let i=0;i<5000;i++){f.fillStyle=`rgba(${Math.random()<.5?255:0},${Math.random()<.5?255:0},255,.07)`;f.fillStyle=Math.random()<.5?'rgba(255,255,255,.35)':'rgba(0,0,0,.3)';f.fillRect(Math.random()*256,Math.random()*256,2,3)}}
 const bump=new THREE.CanvasTexture(fur);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;
 const rl=.62;
@@ -170,35 +170,27 @@ const bot=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.38,10),core);bot.
 const hold=new THREE.Mesh(new RoundedBoxGeometry(.12,.9,.12,4,.05),new THREE.MeshPhysicalMaterial({color:0x1a1a1a,roughness:.5,clearcoat:.5}));hold.position.set(0,-.9,.38);hold.castShadow=true;R.add(hold);
 // split rotation: only nap spins
 const rows=3,rowH=WH/rows;
+const bc=document.createElement('canvas');bc.width=CW;bc.height=CH;bc.getContext('2d').drawImage(pc,0,0);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const place=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
- cam.userData.d=Math.max(6,13/(0.4986*(w/h)))};place();addEventListener('resize',place);
+ cam.userData.d=Math.max(10.4,12.4/(0.4986*(w/h)))};place();addEventListener('resize',place);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clk=new THREE.Clock();
 const PER=3.2,HOLD=2.6,TOTAL=rows*PER+HOLD;
-let last={row:-1,x:0};
-const paint=(row,xa,xb)=>{ // xa,xb in 0..1 across wall; roller covers vertical band of this row
- const y0=row*CH/rows,h=CH/rows;const a=xa*CW,b=xb*CW;
- x.fillStyle="#cf2f16";x.fillRect(a-2,y0-1,b-a+4,h+2);
- if(Math.random()<.3){x.fillStyle='rgba(255,255,255,.04)';x.fillRect(a+Math.random()*(b-a),y0,2,h)}
- dirty=true};
-const draw=()=>{const T=reduce?TOTAL-HOLD*.5:clk.getElapsedTime();const t=T%TOTAL;
- const ph=Math.min(t,rows*PER);const row=Math.min(rows-1,Math.floor(ph/PER));
- if(t<last.t-1||last.row<0&&t<.1){base();dirty=true;last={row:-1,x:0,t}}
- if(reduce&&!draw.done){base();for(let k=0;k<rows;k++)paint(k,0,k===rows-1?.62:1);draw.done=1}
- const e=t>=rows*PER?1:(ph-row*PER)/PER;const u=t>=rows*PER?1:(.5-.5*Math.cos(Math.PI*e));
- if(!reduce){ if(last.row!==row){if(last.row>=0)paint(last.row,last.x,1);last.row=row;last.x=0}
-  if(t<rows*PER){paint(row,last.x,u);last.x=u}else if(last.row===rows-1&&last.x<1){paint(rows-1,last.x,1);last.x=1}
-  last.t=t}
- const px=(-WW/2+ (reduce?.62:u)*WW);
- const ry=(WH/2)-(reduce?rows-1:row)*rowH-rowH/2;
- const hover=t>=rows*PER&&!reduce;
- R.position.set(Math.max(-WW/2+.1,Math.min(WW/2-.1,hover?WW/2+.6:px)),ry,.19);
- nap.rotation.y=0;nap.rotation.z=0;nap.rotation.x=0;
+const ease=e=>.5-.5*Math.cos(Math.PI*e);
+const draw=()=>{const t=reduce?TOTAL-HOLD:clk.getElapsedTime()%TOTAL;
+ x.drawImage(bc,0,0);
+ let cur=0,curU=0;
+ for(let k=0;k<rows;k++){const e=Math.min(1,Math.max(0,(t-k*PER)/PER));const u=reduce?(k===rows-1?.62:1):ease(e);
+  if(u>0){x.fillStyle='#cf2f16';x.fillRect(0,k*CH/rows-1,u*CW,CH/rows+2);x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,k*CH/rows+CH/rows*.3,u*CW,3)}
+  if(e>0&&e<1){cur=k;curU=u}else if(e>=1&&k===rows-1){cur=k;curU=1}}
+ tex.needsUpdate=true;
+ const hover=!reduce&&t>=rows*PER;
+ const px=-WW/2+curU*WW;
+ R.position.set(hover?WW/2+.35:Math.max(-WW/2+.1,Math.min(WW/2-.1,px)),WH/2-cur*rowH-rowH/2,.19);
  nap.material.bumpMap.offset.x=-px*.6;
- R.rotation.set(0,0,-.35*Math.sin(Math.PI*e)*0+.12);
+ R.rotation.set(0,0,.12);
  cam.position.set(mx*1.6,my*-.9,cam.userData.d);cam.lookAt(0,0,0);
-if(dirty&&(++fc%2===0||reduce)){tex.needsUpdate=true;dirty=false}
  r.render(sc,cam)};
 if(reduce){let k=0;const once=()=>{draw();if(++k<12)requestAnimationFrame(once)};once()}else r.setAnimationLoop(draw);
 }catch(e){cv.style.display='none';fb.style.display='flex'}

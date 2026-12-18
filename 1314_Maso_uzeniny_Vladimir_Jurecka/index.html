@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maso – uzeniny Vladimír Jurečka – Hlubočky</title>
+<meta name="description" content="Maso – uzeniny Vladimír Jurečka, Hlubočky: prodej masa a masných výrobků, uzenin a lahůdek. Zavolejte na +420 721 079 557.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f5f2e6;--leaf:#2d5a3a;--leaf2:#1f4029;--mint:#d3e6bc;--sap:#7fa94e;--clay:#d1643a;--ink:#1f2a21}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.65 Outfit,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.demo{background:var(--leaf2);color:#e8f1d9;text-align:center;font-size:14px;padding:8px 12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px);gap:12px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:400 20px/1.1 'Young Serif',serif;color:var(--leaf)}
+.logo svg{flex:none}
+.hc{background:var(--leaf);color:#fff;text-decoration:none;font-weight:500;border-radius:999px;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,60px);align-items:center;padding:20px clamp(16px,4vw,56px) 70px;max-width:1360px;margin:auto}
+.blob{position:absolute;z-index:0;filter:blur(.5px)}
+.b1{width:46vw;max-width:620px;aspect-ratio:1;right:-6%;top:-4%;background:var(--mint);border-radius:62% 38% 55% 45%/48% 58% 42% 52%}
+.b2{width:180px;aspect-ratio:1;left:-40px;bottom:30px;background:#e6d9a8;border-radius:50% 50% 40% 60%/60% 40% 60% 40%}
+.hero>*:not(.blob){position:relative;z-index:1}
+.tag{display:inline-block;background:var(--mint);color:var(--leaf);font-weight:600;font-size:15px;padding:6px 16px;border-radius:999px}
+h1{font:400 clamp(38px,5.2vw,72px)/1.06 'Young Serif',serif;color:var(--leaf);margin:.3em 0 .35em}
+h1 span{color:var(--clay)}
+.lead{max-width:30em;font-size:20px;color:#2e3b31}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;font:500 19px Outfit,sans-serif;text-decoration:none;border:2px solid var(--leaf);cursor:pointer}
+.btn.p{background:var(--leaf);color:#fff}.btn.p:hover{background:var(--leaf2)}
+.btn.g{color:var(--leaf);background:transparent}.btn.g:hover{background:#fff6}
+.rate{color:#4a5a4d;font-size:16px}
+.orb{aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 35%,#fdfbf2,#e3efce 70%);box-shadow:0 0 0 12px #fff8,0 40px 60px -30px rgba(31,64,41,.55);max-width:620px;justify-self:center;width:100%}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.orb.nogl .fb{display:flex}.orb.nogl canvas{display:none}
+section{max-width:1200px;margin:auto;padding:70px clamp(16px,4vw,56px)}
+h2{font:400 clamp(30px,4vw,50px)/1.1 'Young Serif',serif;color:var(--leaf);margin:0 0 .5em}
+.story{display:grid;gap:0}
+.step{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:26px 0;border-bottom:2px dotted #b9cfa2;align-items:start}
+.step i{font:normal 400 44px 'Young Serif',serif;color:var(--sap);line-height:1}
+.step h3{font:400 28px 'Young Serif',serif;margin:0 0 4px;color:var(--leaf)}
+.step p{margin:0;color:#3d4c40;max-width:34em}
+.shop{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,60px);align-items:center}
+.shop figure{margin:0}
+.shop img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 12%;border-radius:46% 54% 50% 50%/38% 42% 58% 62%;display:block;box-shadow:0 24px 40px -22px rgba(31,64,41,.6)}
+.shop figcaption{font-size:15px;color:#51615a;margin-top:10px;text-align:center}
+.contact{background:var(--leaf);color:#eaf2dc;border-radius:48px 48px 120px 48px;padding:clamp(26px,5vw,70px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.contact h2{color:#fff}
+.tel{display:block;font:400 clamp(32px,4.8vw,58px)/1.1 'Young Serif',serif;color:#fff;text-decoration:none;white-space:nowrap;margin-bottom:.3em}
+.contact p{margin:.5em 0}.contact a.l{color:#fff;text-underline-offset:4px}
+form{display:grid;gap:10px}
+label{font-size:15px;font-weight:500}
+input,textarea{width:100%;font:inherit;padding:12px 16px;border-radius:16px;border:2px solid transparent;background:#f7fbee;color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+form .btn{background:var(--clay);border-color:var(--clay);color:#fff}
+footer{text-align:center;color:#51615a;font-size:15px;padding:20px 16px 100px}
+.float{display:none}
+@media(max-width:860px){.hero,.shop,.contact{grid-template-columns:1fr}.hc{display:none}.orb{max-width:440px}.contact{border-radius:36px 36px 80px 36px}
+.float{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 24px;align-items:center;background:var(--clay);color:#fff;font-weight:600;border-radius:999px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}.step{grid-template-columns:56px 1fr}.step i{font-size:34px}}
+@media(max-width:420px){.tel{font-size:30px}.btn{padding:0 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Maso – uzeniny Vladimír Jurečka – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 29C5 14 14 5 29 5c0 15-9 24-24 24z" fill="#7fa94e"/><path d="M6 28L22 12" stroke="#1f4029" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Maso – uzeniny<br>Vladimír Jurečka</a>
+  <a class="hc" href="tel:+420721079557">Zavolat 721 079 557</a>
+</header>
+<main id="top">
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div>
+    <span class="tag">Hlubočky</span>
+    <h1>Maso, uzeniny a <span>lahůdky</span> v Hlubočkách</h1>
+    <p class="lead">Prodej masa a masných výrobků, uzenin a lahůdek. Přijďte se podívat do prodejny, nebo rovnou zavolejte.</p>
+    <div class="cta"><a class="btn p" href="tel:+420721079557">Zavolat +420 721 079 557</a><a class="btn g" href="#kontakt">Napsat zprávu</a></div>
+    <div class="rate">90 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+  </div>
+  <div class="orb" id="scene" aria-label="Trojrozměrná scéna: dřevěné prkénko s uzeninami, salámem a lahůdkami">
+    <canvas></canvas>
+    <div class="fb"><svg viewBox="0 0 300 300" width="80%" aria-hidden="true"><ellipse cx="150" cy="170" rx="120" ry="70" fill="#a97b45"/><ellipse cx="110" cy="160" rx="55" ry="26" fill="none" stroke="#7a2c1a" stroke-width="16"/><rect x="150" y="140" width="90" height="34" rx="17" fill="#a23a2a"/></svg></div>
+  </div>
+</div>
+
+<section>
+  <h2>Z naší nabídky</h2>
+  <div class="story">
+    <div class="step"><i>1</i><div><h3>Maso</h3><p>Prodej masa přímo v prodejně v Hlubočkách.</p></div></div>
+    <div class="step"><i>2</i><div><h3>Masné výrobky a uzeniny</h3><p>Masné výrobky a uzeniny z naší nabídky.</p></div></div>
+    <div class="step"><i>3</i><div><h3>Lahůdky</h3><p>K masu a uzeninám i lahůdky. Na aktuální nabídku se zeptejte telefonicky.</p></div></div>
+  </div>
+</section>
+
+<section class="shop">
+  <figure>
+    <img src="https://d48-a.sdn.cz/d_48/c_img_oV_A/kO7h3dRn21CrFjCTtCEf8CB/566d.jpeg?fl=res,1200,,3" alt="Vchod do prodejny Maso – uzeniny v Hlubočkách" loading="lazy" width="1200" height="600">
+    <figcaption>Prodejna Maso – uzeniny v Hlubočkách</figcaption>
+  </figure>
+  <div>
+    <h2>Kde nás najdete</h2>
+    <p>Dukelských hrdinů 502<br>783 61 Hlubočky</p>
+    <p><a href="https://mapy.cz/zakladni?q=Dukelsk%C3%BDch%20hrdin%C5%AF%20502%2C%20783%2061%20Hlubo%C4%8Dky" target="_blank" rel="noopener" style="color:var(--leaf);font-weight:600">Otevřít na Mapy.cz →</a></p>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="contact">
+    <div>
+      <h2>Ozvěte se nám</h2>
+      <a class="tel" href="tel:+420721079557">+420 721 079 557</a>
+      <p><a class="l" href="mailto:v.jurecka@seznam.cz">v.jurecka@seznam.cz</a></p>
+      <p>Dukelských hrdinů 502, 783 61 Hlubočky</p>
+    </div>
+    <form id="f">
+      <label for="n">Jméno</label><input id="n" autocomplete="name" required>
+      <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+      <label for="m">Zpráva</label><textarea id="m" required></textarea>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Maso – uzeniny Vladimír Jurečka, Hlubočky · Ukázkový návrh webu</footer>
+<a class="float" href="tel:+420721079557">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var b='Jméno: '+n.value+'\nTelefon: '+t.value+'\n\n'+m.value;
+location.href='mailto:v.jurecka@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene'), cv=host.querySelector('canvas');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(!hasGL()){host.classList.add('nogl')}else{setTimeout(start,0)}
+
+function cv2(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+const woodTex=()=>{const t=cv2(512,512,(g,w,h)=>{g.fillStyle='#b98a52';g.fillRect(0,0,w,h);for(let i=0;i<140;i++){g.strokeStyle='rgba('+(90+Math.random()*50|0)+','+(55+Math.random()*30|0)+',20,'+(.1+Math.random()*.2)+')';g.lineWidth=1+Math.random()*3;const y=Math.random()*h;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(150,y+Math.random()*14-7,350,y+Math.random()*14-7,w,y+Math.random()*10-5);g.stroke()}});return t};
+const salamiTop=()=>cv2(256,256,(g,w,h)=>{g.fillStyle='#b8453c';g.fillRect(0,0,w,h);for(let i=0;i<150;i++){g.fillStyle='rgba(250,230,220,'+(.5+Math.random()*.4)+')';g.beginPath();g.arc(Math.random()*w,Math.random()*h,1.5+Math.random()*4,0,7);g.fill()}for(let i=0;i<60;i++){g.fillStyle='rgba(90,20,20,.35)';g.beginPath();g.arc(Math.random()*w,Math.random()*h,2+Math.random()*5,0,7);g.fill()}g.strokeStyle='#4a3a30';g.lineWidth=14;g.beginPath();g.arc(w/2,h/2,w/2-4,0,7);g.stroke()});
+const skin=(c)=>cv2(128,128,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);for(let i=0;i<300;i++){g.fillStyle='rgba(255,210,170,'+Math.random()*.08+')';g.fillRect(Math.random()*w,Math.random()*h,2,2)}});
+function bulge(len,r,tip){const p=[];for(let i=0;i<=36;i++){const u=i/36,e=Math.abs(2*u-1);p.push(new THREE.Vector2(Math.max(.001,r*Math.sqrt(Math.max(0,1-Math.pow(e,tip)))),-len/2+u*len))}return new THREE.LatheGeometry(p,36)}
+
+function start(){
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,50);
+  const sun=new THREE.DirectionalLight(0xfff2da,2.4);sun.position.set(-3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});sun.shadow.radius=6;sun.shadow.bias=-.0004;scene.add(sun);
+  const rig=new THREE.Group();scene.add(rig);
+
+  // prkénko
+  const R=2.15,T=.22,bv=.07,wood=woodTex();
+  const prof=[[0,0],[R-bv,0],[R,bv],[R,T-bv],[R-bv,T],[0,T]].map(p=>new THREE.Vector2(...p));
+  const board=new THREE.Mesh(new THREE.LatheGeometry(prof,96),new THREE.MeshStandardMaterial({map:wood,roughness:.6,side:THREE.DoubleSide}));board.castShadow=board.receiveShadow=true;rig.add(board);
+  const bt=new THREE.Mesh(new THREE.CircleGeometry(R-bv,96),new THREE.MeshStandardMaterial({map:wood,roughness:.55}));bt.rotation.x=-Math.PI/2;bt.position.y=T+.001;bt.receiveShadow=true;rig.add(bt);
+  const hole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.3,24),new THREE.MeshStandardMaterial({color:0x2d5a3a}));hole.rotation.z=Math.PI/2;hole.position.set(R-.1,T/2,0);hole.visible=false;rig.add(hole);
+
+  const items=new THREE.Group();items.position.y=T;rig.add(items);
+  // klobásový kruh
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.17,32,96),new THREE.MeshPhysicalMaterial({map:skin('#8b3a24'),roughness:.45,clearcoat:.4}));
+  ring.rotation.x=Math.PI/2;ring.position.set(-.75,.17,.55);ring.castShadow=ring.receiveShadow=true;items.add(ring);
+  const tie=new THREE.Mesh(new THREE.TorusGeometry(.19,.03,10,24),new THREE.MeshStandardMaterial({color:0xd9c9a0}));tie.position.set(-.75,.35,-.17);tie.rotation.y=.3;items.add(tie);
+  // salám + plátky
+  const sal=new THREE.Mesh(bulge(1.9,.3,6),new THREE.MeshPhysicalMaterial({map:skin('#6e2c22'),roughness:.55,clearcoat:.2}));
+  sal.rotation.z=Math.PI/2;sal.position.set(.7,.31,-.85);sal.rotation.y=.22;sal.castShadow=true;items.add(sal);
+  const stex=salamiTop();
+  const sm=[new THREE.MeshStandardMaterial({color:0x7a2f24,roughness:.5}),new THREE.MeshStandardMaterial({map:stex,roughness:.45}),new THREE.MeshStandardMaterial({map:stex,roughness:.45})];
+  [[.15,.07,.65,.2],[.55,.07,.85,.5],[.95,.07,.5,.9]].forEach((q,i)=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.035,40),sm);s.position.set(q[0]+.1,.02+q[1]*.35+i*.0,q[2]+.25);s.rotation.y=q[3];s.castShadow=s.receiveShadow=true;items.add(s)});
+  // šunka (klínek)
+  const hs=new THREE.Shape();hs.moveTo(0,0);hs.quadraticCurveTo(.5,-.08,1,.02);hs.quadraticCurveTo(1.1,.35,.85,.62);hs.quadraticCurveTo(.4,.7,0,.5);hs.quadraticCurveTo(-.08,.25,0,0);
+  const ham=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.3,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:6,curveSegments:24}),new THREE.MeshPhysicalMaterial({color:0xe59a8a,roughness:.4,clearcoat:.5,sheen:.5,sheenColor:new THREE.Color(0xffd0c8)}));
+  ham.rotation.x=-Math.PI/2;ham.position.set(.35,.08,1.15);ham.rotation.z=.35;ham.castShadow=true;items.add(ham);
+  const fat=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.08,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3}),new THREE.MeshStandardMaterial({color:0xf6e6d4,roughness:.5}));
+  fat.rotation.x=-Math.PI/2;fat.position.set(.35,.4,1.15);fat.rotation.z=.35;fat.scale.set(.96,.96,1);items.add(fat);
+  // rajčata a bylinky
+  const tom=new THREE.MeshPhysicalMaterial({color:0xd62b1f,roughness:.25,clearcoat:.8});
+  [[-1.3,-.55,.2],[-1.05,-1.05,.17],[-1.55,-.9,.16]].forEach(q=>{const t=new THREE.Mesh(new THREE.SphereGeometry(q[2],32,24),tom);t.position.set(q[0],q[2]+.0,q[1]-.2);t.castShadow=true;items.add(t);const st=new THREE.Mesh(new THREE.SphereGeometry(q[2]*.3,12,8),new THREE.MeshStandardMaterial({color:0x3f7a3a}));st.scale.set(1,.3,1);st.position.set(q[0],q[2]*2-.02,q[1]-.2);items.add(st)});
+  const sprig=new THREE.Group();const cur=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(.5,.04,.12),new THREE.Vector3(1,.03,.0)]);
+  sprig.add(new THREE.Mesh(new THREE.TubeGeometry(cur,20,.012,6),new THREE.MeshStandardMaterial({color:0x5b4a2a})));
+  for(let i=0;i<22;i++){const t=i/21,p=cur.getPoint(t);for(const s of [-1,1]){const l=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),new THREE.MeshStandardMaterial({color:0x4a7a3a,roughness:.6}));l.scale.set(.4,.25,2.6);l.position.set(p.x,p.y+.01,p.z+s*.05);l.rotation.y=s*.7;sprig.add(l)}}
+  sprig.position.set(1.15,.04,.55);sprig.rotation.y=-.4;items.add(sprig);
+
+  const mouse={x:0,y:0};addEventListener('pointermove',e=>{mouse.x=(e.clientX/innerWidth-.5)*2;mouse.y=(e.clientY/innerHeight-.5)*2},{passive:true});
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(host);resize();
+  function draw(t){
+    rig.rotation.y=t*.22+mouse.x*.3;
+    cam.position.set(0,5.4-mouse.y*.4,6.6);cam.lookAt(0,0,.1);
+    renderer.render(scene,cam);
+  }
+  if(reduce){rig.rotation.y=.5;draw(2.2);}else{const clock=new THREE.Clock();renderer.setAnimationLoop(()=>draw(clock.getElapsedTime()))}
+}
+</script>
+</body>
+</html>

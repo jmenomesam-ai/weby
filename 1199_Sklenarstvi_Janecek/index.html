@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sklenářství Janeček – sklenářské práce, Vážany nad Litavou</title>
+<meta name="description" content="Zasklívání oken, dveří a výloh, broušení a vrtání skla, lepení zrcadel a zasklívání obrazů. Sklenářství Janeček, Vážany nad Litavou 125.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Libre+Franklin:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f4efe4;--paper2:#e9e1d0;--ink:#16130f;--red:#c0391d;--mute:#6d6558}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.demo{background:var(--ink);color:#f4efe4;text-align:center;font-size:.8rem;padding:7px 12px}
+.page{max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:3px double var(--ink);padding:14px 0 10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;flex-wrap:wrap}
+.mast nav{display:flex;gap:22px;align-items:center}
+.mast a{text-decoration:none}
+.mast .hp{background:var(--ink);color:var(--paper)!important;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.06em;white-space:nowrap;font-weight:700}
+.title{font-family:Gloock,serif;font-weight:400;text-align:center;font-size:clamp(2.6rem,9vw,8.4rem);line-height:.95;letter-spacing:-.02em;padding:clamp(16px,3vw,34px) 0 10px}
+.title em{color:var(--red);font-style:normal}
+.sub{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:7px 0;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.9fr);gap:0;margin-top:30px}
+.col{padding:0 clamp(14px,2.2vw,32px);border-left:1px solid var(--ink)}
+.col:first-child{border-left:0;padding-left:0}
+.col:last-child{padding-right:0}
+.kicker{color:var(--red);font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(1.9rem,3.3vw,3.1rem);line-height:1.04;margin-bottom:16px;letter-spacing:-.01em}
+.body p{font-size:1.04rem;margin-bottom:12px;color:#2c2820}
+.body p:first-of-type::first-letter{font-family:Gloock,serif;float:left;font-size:4.6rem;line-height:.82;padding:6px 10px 0 0;color:var(--red)}
+.fig{position:relative}
+.fig-box{position:relative;aspect-ratio:3/4;background:#e9e1d0;overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}
+figcaption{font-size:.78rem;font-style:italic;color:var(--mute);padding-top:8px;border-top:1px solid var(--ink);margin-top:8px}
+.toc h2{font-family:Gloock,serif;font-weight:400;font-size:1.5rem;margin-bottom:6px;border-bottom:3px double var(--ink);padding-bottom:8px}
+.toc ol{list-style:none;counter-reset:n}
+.toc li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;padding:13px 0;border-bottom:1px solid #b8ae9c;font-weight:500}
+.toc li::before{content:counter(n,decimal-leading-zero);font-family:Gloock,serif;color:var(--red);font-size:1.15rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--red);color:#fff;font:inherit;font-weight:700;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;border:0;margin-top:22px;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.quote{margin:clamp(40px,7vw,90px) 0 0;padding:clamp(28px,5vw,64px) 0;border-top:3px double var(--ink);border-bottom:3px double var(--ink);text-align:center}
+.quote small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:var(--red);font-weight:700;margin-bottom:12px}
+.tel{font-family:Gloock,serif;font-size:clamp(2.6rem,10vw,8rem);line-height:1;text-decoration:none;white-space:nowrap;display:inline-block}
+.tel:hover{color:var(--red)}
+.addr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:34px 0 0;text-align:left}
+.addr div{padding:0 clamp(14px,2vw,30px);border-left:1px solid var(--ink)}
+.addr div:first-child{border-left:0;padding-left:0}
+.addr b{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.addr a{font-weight:700}
+.big-call{display:flex;justify-content:center;padding:clamp(26px,4vw,50px) 0 20px}
+.big-call .btn{min-height:68px;padding:0 64px;font-size:1.15rem;margin:0}
+footer{padding:20px 0 100px;font-size:.82rem;color:var(--mute);border-top:1px solid var(--ink);margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fab{display:none}
+@media(max-width:960px){
+ .cols{grid-template-columns:1fr;gap:34px}
+ .col{border-left:0;padding:0}
+ .fig-box{aspect-ratio:1/1}
+ .addr{grid-template-columns:1fr;gap:16px}
+ .addr div{border-left:0;padding:0}
+ .mast nav a:not(.hp){display:none}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--red);color:#fff;min-height:52px;padding:0 26px;align-items:center;font-weight:700;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 26px -8px rgba(0,0,0,.5)}
+}
+@media(max-width:430px){.tel{font-size:2.3rem}.mast .hp{padding:0 12px;font-size:.72rem}.big-call .btn{padding:0 36px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Sklenářství Janeček – návrh k nezávaznému posouzení</div>
+<div class="page">
+  <div class="mast" id="top">
+    <span>Vážany nad Litavou</span>
+    <nav><a href="#obsah">Nabídka</a><a href="#kontakt">Kontakt</a><a class="hp" href="tel:+420722757619">722 757 619</a></nav>
+  </div>
+  <div class="title">Sklenářství <em>Janeček</em></div>
+  <div class="sub"><span>Zasklívání · broušení · lepení zrcadel</span><span>Vážany nad Litavou 125</span></div>
+
+  <main>
+  <div class="cols">
+    <div class="col body">
+      <div class="kicker">Sklenářské práce</div>
+      <h1>Sklo a zrcadla, která dobře sedí.</h1>
+      <p>Nabízím sklenářské práce. Zasklívání oken, dveří či výloh, broušení a vrtání skla, lepení zrcadel, zasklívání obrazů a další sklenářské práce.</p>
+      <p>Zavolejte a domluvte se na dalším postupu.</p>
+      <a class="btn" href="tel:+420722757619">Zavolat</a>
+    </div>
+    <div class="col">
+      <figure class="fig">
+        <div class="fig-box">
+          <div id="stage" role="img" aria-label="Trojrozměrný model stojícího zrcadla, které odráží okolní předměty"></div>
+          <div class="fb" aria-hidden="true"><svg viewBox="0 0 120 180" width="50%"><rect x="12" y="8" width="96" height="164" rx="10" fill="none" stroke="#16130f" stroke-width="5"/><rect x="24" y="20" width="72" height="140" rx="4" fill="#cfd6d6"/><path d="M34 150 70 30" stroke="#fff" stroke-width="6" opacity=".7"/></svg></div>
+        </div>
+        <figcaption>Model stojícího zrcadla.</figcaption>
+      </figure>
+    </div>
+    <div class="col toc" id="obsah">
+      <h2>V nabídce</h2>
+      <ol>
+        <li>Zasklívání oken a dveří</li>
+        <li>Zasklívání výloh</li>
+        <li>Broušení a vrtání skla</li>
+        <li>Lepení zrcadel</li>
+        <li>Zasklívání obrazů</li>
+        <li>Další sklenářské práce</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="quote" id="kontakt">
+    <small>Zavolejte</small>
+    <a class="tel" href="tel:+420722757619">722 757 619</a>
+    <div class="addr">
+      <div><b>Adresa</b>Vážany nad Litavou 125<br>684 01</div>
+      <div><b>Mapa</b><a href="https://mapy.cz/zakladni?q=V%C3%A1%C5%BEany%20nad%20Litavou%20125%2C%20684%2001" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></div>
+      <div><b>Jak se spojit</b>Telefonicky na čísle výše.</div>
+    </div>
+    <div class="big-call"><a class="btn" href="tel:+420722757619">Zavolat</a></div>
+  </section>
+  </main>
+  <footer><span>Sklenářství Janeček · Vážany nad Litavou 125, 684 01</span><span>Ukázkový návrh webu</span></footer>
+</div>
+<a class="fab" href="tel:+420722757619">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (err) { renderer = null; }
+if (!renderer) { host.parentElement.classList.add('nogl'); } else { boot(); }
+
+function rrect(w, h, r) {
+  const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+}
+
+function boot() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xe9e1d0);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 0.75, 0.1, 100);
+  const sun = new THREE.DirectionalLight(0xfff0dc, 2.4); sun.position.set(-4, 7, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; scene.add(sun);
+
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: 0xf1ebdd, roughness: 0.9 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  // stojací zrcadlo
+  const mir = new THREE.Group(); mir.position.set(0, 0, 0); scene.add(mir);
+  const MW = 1.7, MH = 2.7;
+  const mirror = new Reflector(new THREE.PlaneGeometry(MW, MH), { textureWidth: 512, textureHeight: 768, color: 0xe3e8e6, clipBias: 0.003 });
+  mirror.position.set(0, 2.15, 0.06); mir.add(mirror);
+  const frameShape = rrect(MW + 0.34, MH + 0.34, 0.18); frameShape.holes.push(new THREE.Path(rrect(MW, MH, 0.05).getPoints(12)));
+  const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(frameShape, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4, curveSegments: 16 }), new THREE.MeshPhysicalMaterial({ color: 0x3a2a1d, roughness: 0.38, clearcoat: 0.7 }));
+  frame.position.set(0, 2.15, -0.03); frame.castShadow = true; mir.add(frame);
+  const legMat = new THREE.MeshPhysicalMaterial({ color: 0x3a2a1d, roughness: 0.45, clearcoat: 0.5 });
+  [-0.7, 0.7].forEach((x) => {
+    const l = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.1, 1.2, 2, 0.03), legMat); l.position.set(x, 0.05, -0.35); l.castShadow = true; mir.add(l);
+    const pst = new THREE.Mesh(new RoundedBoxGeometry(0.12, 1.0, 0.12, 2, 0.03), legMat); pst.position.set(x, 0.55, 0); mir.add(pst);
+  });
+  mir.rotation.x = 0;
+
+  // předměty před zrcadlem
+  const red = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 32), new THREE.MeshPhysicalMaterial({ color: 0xc0391d, roughness: 0.15, clearcoat: 1 })); red.position.set(1.35, 0.42, 1.7); red.castShadow = true; scene.add(red);
+  const vase = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.3, 0], [0.42, 0.5], [0.22, 1.0], [0.2, 1.25], [0.3, 1.4], [0.19, 1.4], [0, 1.2]].map(([a, b]) => new THREE.Vector2(a, b)), 40), new THREE.MeshPhysicalMaterial({ color: 0xf4efe4, roughness: 0.25, clearcoat: 0.8, side: THREE.DoubleSide }));
+  vase.position.set(-1.3, 0, 1.6); vase.castShadow = true; scene.add(vase);
+  const stemM = new THREE.MeshStandardMaterial({ color: 0x8a6a44, roughness: 0.8 });
+  for (let i = 0; i < 7; i++) {
+    const a = i * 0.9; const s = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.014, 1.1 + (i % 3) * 0.2, 5), stemM);
+    s.position.set(-1.3 + Math.sin(a) * 0.12, 1.9 + (i % 3) * 0.1, 1.6 + Math.cos(a) * 0.12); s.rotation.set(Math.cos(a) * 0.25, 0, Math.sin(a) * 0.25); scene.add(s);
+    const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshStandardMaterial({ color: 0xe9d9b8, roughness: 0.9 })); tuft.scale.set(1, 2.2, 1);
+    tuft.position.set(-1.3 + Math.sin(a) * 0.32, 2.45 + (i % 3) * 0.2, 1.6 + Math.cos(a) * 0.32); scene.add(tuft);
+  }
+  const books = new THREE.Group();
+  [[0x3b5b52, 1.0], [0xc0391d, 0.9], [0xe0b45a, 0.8]].forEach(([c, w], i) => { const b = new THREE.Mesh(new RoundedBoxGeometry(w, 0.16, 0.7, 2, 0.02), new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.55 })); b.position.set(0, 0.08 + i * 0.17, 0); b.rotation.y = i * 0.25 - 0.2; b.castShadow = true; books.add(b); });
+  books.position.set(0.1, 0, 2.2); scene.add(books);
+
+  const st = { mx: 0, my: 0 };
+  addEventListener('pointermove', (e) => { st.mx = e.clientX / innerWidth - 0.5; st.my = e.clientY / innerHeight - 0.5; });
+  function resize() {
+    const w = host.clientWidth || 1, h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = 30; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  function update(t) {
+    mir.rotation.y = reduce ? 0.45 : Math.sin(t * 0.45) * 0.55 + 0.1 + st.mx * 0.3;
+    red.position.y = 0.42;
+    camera.position.set(0.8, 3.1 - st.my * 0.6, 11.6);
+    camera.lookAt(0, 1.85, 0.4);
+    renderer.render(scene, camera);
+  }
+  const clock = new THREE.Clock();
+  function tick() { update(clock.getElapsedTime()); requestAnimationFrame(tick); }
+  if (reduce) { update(0); } else { tick(); }
+}
+</script>
+</body>
+</html>

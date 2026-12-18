@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petr Studený – karosárna Prostějov</title>
+<meta name="description" content="Karosárna Petr Studený z Prostějova: opravy karosérií vozidel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f4f2ee;--ink:#141414;--red:#e2391f;--red2:#c22d16;--rule:#cfcac1;--sans:'Familjen Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55;font-size:18px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.strip{background:var(--ink);color:#e9e5dc;font:400 13px var(--sans);text-align:center;padding:9px 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(88svh,820px);min-height:min(88vh,820px)}
+.left{display:flex;flex-direction:column;padding:0 clamp(20px,4.5vw,72px) clamp(28px,5vh,56px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0;border-bottom:1.5px solid var(--ink)}
+.logo{font:700 18px var(--sans);text-decoration:none;letter-spacing:-.01em}
+.navtel{font:500 16px var(--sans);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;white-space:nowrap;border-bottom:2px solid var(--red)}
+.navtel:hover{color:var(--red)}
+.lead{margin:auto 0}
+.eyebrow{font:500 14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font:400 clamp(48px,7vw,112px)/.94 var(--serif);letter-spacing:-.02em;margin:18px 0 22px}
+h1 i{color:var(--red)}
+.lead p{font-size:21px;max-width:20em}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--red);color:#fff;font:700 18px var(--sans);text-decoration:none;border:0;border-radius:0;transition:background .15s}
+.btn:hover{background:var(--ink)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.right{position:relative;background:var(--red);overflow:hidden}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{display:none;position:absolute;inset:0;place-items:center}
+#scene.nogl .fb{display:grid}
+.cap{position:absolute;left:20px;bottom:16px;z-index:2;font:italic 400 24px var(--serif);color:#fff;pointer-events:none}
+.sec{padding:clamp(56px,8vw,120px) 0;border-top:1.5px solid var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.5vw,72px)}
+.g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px)}
+h2{font:400 clamp(36px,4.6vw,68px)/1 var(--serif);letter-spacing:-.015em}
+.items{list-style:none}
+.items li{display:grid;grid-template-columns:64px minmax(0,1fr);padding:24px 0;border-top:1px solid var(--rule)}
+.items li:first-child{border-top:0;padding-top:0}
+.items b{font:500 15px var(--sans);color:var(--red);padding-top:6px}
+.items h3{font:700 clamp(22px,2.2vw,30px)/1.15 var(--sans);letter-spacing:-.01em;margin-bottom:6px}
+.items p{color:#4a4640}
+.call{background:var(--red);color:#fff;border-top:0}
+.call .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.call h2{color:#fff}
+.bigtel{display:block;font:400 clamp(44px,8.6vw,148px)/1 var(--serif);letter-spacing:-.025em;text-decoration:none;color:#fff;white-space:nowrap}
+.bigtel:hover{text-decoration:underline;text-underline-offset:.08em}
+.call-row{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;margin-top:10px}
+.call .btn{background:#fff;color:var(--ink)}
+.call .btn:hover{background:var(--ink);color:#fff}
+.addr{font-size:19px}
+.addr a{font-weight:700}
+footer{padding:24px 0 100px;font-size:14px;color:#4a4640}
+.fab{display:none}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .right{order:-1;height:50svh;min-height:320px}
+  .g{grid-template-columns:1fr}
+  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 22px;align-items:center;background:var(--ink);color:#fff;font:700 17px var(--sans);text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .top{padding:16px 0}
+  .lead{margin:36px 0 10px}
+  .bigtel{font-size:clamp(34px,10.6vw,64px)}
+}
+@media (max-width:400px){.navtel{font-size:15px}.logo{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Petr Studený – návrh k nezávaznému posouzení</div>
+<header class="hero">
+  <div class="left">
+    <div class="top">
+      <a class="logo" href="#top">Petr Studený</a>
+      <a class="navtel" href="tel:+420602824254">602 824 254</a>
+    </div>
+    <div class="lead" id="top">
+      <div class="eyebrow">Karosárna · Prostějov</div>
+      <h1>Rovná <i>karoserie.</i><br>Čistý lak.</h1>
+      <p>Provádíme opravy karosérií vozidel. Zavolejte a domluvte se.</p>
+      <div class="row">
+        <a class="btn" href="tel:+420602824254">Zavolat 602 824 254</a>
+        <a class="btn line" href="#sluzby">Co děláme</a>
+      </div>
+    </div>
+  </div>
+  <div class="right">
+    <div id="scene" aria-label="Trojrozměrný model lesklého karosářského dílu, z něhož se vyklepává promáčklina">
+      <div class="fb"><svg width="300" height="200" viewBox="0 0 300 200" aria-hidden="true"><path d="M20 160 Q150 60 280 160 L280 180 L20 180Z" fill="#f4f2ee"/><circle cx="150" cy="112" r="16" fill="#e2391f" opacity=".5"/></svg></div>
+    </div>
+    <div class="cap">promáčklina mizí</div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="sluzby">
+  <div class="wrap g">
+    <h2>Co děláme</h2>
+    <ul class="items">
+      <li><b>01</b><div><h3>Opravy karosérií vozidel</h3><p>Karosárna se věnuje opravám karosérií. S čím přijedete, to si řekneme po telefonu.</p></div></li>
+      <li><b>02</b><div><h3>Domluva po telefonu</h3><p>Zavolejte na 602 824 254 a popište, co s vozidlem potřebujete.</p></div></li>
+      <li><b>03</b><div><h3>Prostějov, Za Olomouckou</h3><p>Karosárnu najdete u Prostějova. Přesnou polohu ukáže odkaz na Mapy.cz níže.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec call" id="kontakt">
+  <div class="wrap">
+    <h2>Zavolejte nám</h2>
+    <a class="bigtel" href="tel:+420602824254">+420 602 824 254</a>
+    <div class="call-row">
+      <a class="btn" href="tel:+420602824254">Zavolat teď</a>
+      <div class="addr">Za Olomouckou, 796 01 Prostějov<br><a href="https://mapy.cz/zakladni?q=Za%20Olomouckou%2C%20796%2001%20Prost%C4%9Bjov" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Petr Studený · Za Olomouckou, 796 01 Prostějov</div></footer>
+<a class="fab" href="tel:+420602824254" aria-label="Zavolat">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smooth = (a,b,x) => { const t = Math.min(1, Math.max(0, (x-a)/(b-a))); return t*t*(3-2*t); };
+
+function start(){
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch(e){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.insertBefore(renderer.domElement, host.firstChild);
+
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.02).texture;
+  scene.environmentIntensity = 1.5;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  key.position.set(-3,5,6); key.castShadow = true; key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left=-4; key.shadow.camera.right=4; key.shadow.camera.top=4; key.shadow.camera.bottom=-4;
+  scene.add(key);
+
+  // lakovaný plech s promáčklinou
+  const W = 4.6, Hh = 2.9, SX = 96, SY = 60, R = 5.2;
+  const geo = new THREE.PlaneGeometry(W, Hh, SX, SY);
+  const pos = geo.attributes.position;
+  const base = Float32Array.from(pos.array);
+  const dentX = 0.15, dentY = 0.1;
+  const paint = new THREE.MeshPhysicalMaterial({color:0xf3f1ec, metalness:.15, roughness:.3, clearcoat:.7, clearcoatRoughness:.08, side:THREE.DoubleSide});
+  const panel = new THREE.Mesh(geo, paint);
+  panel.castShadow = panel.receiveShadow = true;
+  scene.add(panel);
+  const frame = new THREE.Group(); scene.add(frame);
+  // lišta zespodu
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,W-0.2,20), new THREE.MeshStandardMaterial({color:0x2a2a2a, metalness:.9, roughness:.3}));
+  bar.rotation.z = Math.PI/2; bar.position.set(0,-Hh/2-0.15,-0.5); scene.add(bar);
+
+  function setDent(d){
+    for(let i=0;i<pos.count;i++){
+      const x = base[i*3], y = base[i*3+1];
+      const rx = x-dentX, ry = y-dentY, r2 = rx*rx+ry*ry;
+      const g = Math.exp(-r2/0.32);
+      const z = -(x*x)/(2*R) - d*g*(1 - 0.35*r2/0.32);
+      pos.setZ(i, z);
+    }
+    pos.needsUpdate = true;
+    geo.computeVertexNormals();
+  }
+
+  // kladivo
+  const hammer = new THREE.Group();
+  const L = 1.8;
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.065,L,16), new THREE.MeshStandardMaterial({color:0x7a4b26, roughness:.7}));
+  handle.position.y = -L/2; hammer.add(handle);
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.62,24), new THREE.MeshStandardMaterial({color:0x30343a, metalness:1, roughness:.28}));
+  head.rotation.z = Math.PI/2; head.position.y = -L; hammer.add(head);
+  hammer.position.set(0, 0, L+0.02);
+  hammer.traverse(o => { if(o.isMesh) o.castShadow = true; });
+  const arm = new THREE.Group(); arm.position.set(dentX, dentY, 0); arm.rotation.y = 0.85; arm.add(hammer);
+  scene.add(arm);
+
+  function resize(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h;
+    camera.fov = w/h < 1 ? 46 : 34;
+    camera.position.set(0, 0.2, w/h < 1 ? 9 : 9.4);
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const mouse = {x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove', e => { mouse.tx = e.clientX/innerWidth-.5; mouse.ty = e.clientY/innerHeight-.5; }, {passive:true});
+  let vis = true;
+  new IntersectionObserver(es => vis = es[0].isIntersecting).observe(host);
+  let lastD = -1;
+
+  function draw(t){
+    mouse.x += (mouse.tx-mouse.x)*0.05; mouse.y += (mouse.ty-mouse.y)*0.05;
+    const ph = (t % 9) / 9;
+    const depth = 0.34 * smooth(0.0, 0.12, ph) * (1 - smooth(0.3, 0.72, ph));
+    if(Math.abs(depth - lastD) > 0.002){ setDent(depth); lastD = depth; }
+    const working = ph > 0.2 && ph < 0.76;
+    const swing = working ? (0.5 + 0.5*Math.cos(t*7)) : 1;
+    hammer.rotation.x = Math.PI/2 + 0.5*swing + (working ? 0 : 0.35);
+    panel.rotation.y = -0.4 + Math.sin(t*0.3)*0.25 + mouse.x*0.5;
+    panel.rotation.x = mouse.y*0.2;
+    arm.rotation.y = 0.85 + panel.rotation.y;
+    camera.lookAt(0,0.1,0);
+    renderer.render(scene, camera);
+  }
+  const clock = new THREE.Clock();
+  function tick(){ requestAnimationFrame(tick); if(vis && !document.hidden) draw(clock.getElapsedTime()); }
+  if(reduce) draw(0.6); else tick();
+}
+try{ start(); }catch(e){ console.error(e); host.classList.add('nogl'); }
+</script>
+</body>
+</html>

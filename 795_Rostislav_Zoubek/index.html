@@ -24,8 +24,8 @@ a{color:inherit}
 #scene canvas{width:100%!important;height:100%!important;display:block}
 .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
 .fb svg{width:46%}
-.txt{padding:0 5vw 0 5vw;display:flex;flex-direction:column;justify-content:center}
-.txt header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 7vh}
+.txt{padding:0 5vw 40px 5vw;display:flex;flex-direction:column;justify-content:flex-start}
+.txt header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 min(12vh,110px);padding-top:22px}
 .logo{font-family:"Playfair Display",serif;font-weight:700;font-size:25px;text-decoration:none;color:var(--terra2)}
 .tel{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--olive2);color:var(--olive2);font-weight:700;text-decoration:none;white-space:nowrap}
 .tel:hover{background:var(--olive2);color:#fff}
@@ -135,7 +135,7 @@ function woodTex(){const c=document.createElement('canvas');c.width=256;c.height
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -160,7 +160,7 @@ try{
  const paint=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),paintM);paint.position.z=PZ;paint.receiveShadow=true;rig.add(paint);
  // štětec
  const brush=new THREE.Group();
- const hand=new THREE.Mesh(new THREE.LatheGeometry([[.001,.7],[.1,.72],[.17,.95],[.19,1.35],[.12,1.9],[.07,2.05],[.001,2.07]].map(p=>new THREE.Vector2(p[0],p[1])),32),new THREE.MeshPhysicalMaterial({color:0x68783a,roughness:.25,clearcoat:1}));hand.scale.z=.55;hand.castShadow=true;brush.add(hand);
+ const hand=new THREE.Mesh(new THREE.LatheGeometry([[.001,.7],[.1,.72],[.17,.95],[.19,1.35],[.12,1.9],[.07,2.05],[.001,2.07]].map(p=>new THREE.Vector2(p[0],p[1])),32),new THREE.MeshPhysicalMaterial({color:0x6b4126,roughness:.3,clearcoat:1}));hand.scale.z=.7;hand.castShadow=true;brush.add(hand);
  const fer=new THREE.Mesh(new THREE.CylinderGeometry(.2,.17,.34,32),new THREE.MeshPhysicalMaterial({color:0xd9dde0,metalness:1,roughness:.22}));fer.scale.z=.5;fer.position.y=.56;fer.castShadow=true;brush.add(fer);
  const bris=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.42,32),new THREE.MeshStandardMaterial({color:0xe8d9b0,roughness:.9}));bris.scale.z=.3;bris.position.y=.21;bris.castShadow=true;brush.add(bris);
  const tipM=new THREE.Mesh(new THREE.CylinderGeometry(.17,.14,.12,32),new THREE.MeshPhysicalMaterial({color:0xb4501f,roughness:.3,clearcoat:.8}));tipM.scale.z=.34;tipM.position.y=.05;brush.add(tipM);

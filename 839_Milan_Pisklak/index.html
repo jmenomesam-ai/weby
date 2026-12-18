@@ -67,7 +67,7 @@ input,textarea{font:inherit;padding:11px 13px;border:2px solid var(--ink);backgr
 textarea{min-height:120px;resize:vertical}
 footer{max-width:1240px;margin:0 auto;padding:20px 22px 96px;font-size:15px;color:var(--soft);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:2px dashed var(--soft)}
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 26px;background:var(--rust);color:#fff;font:800 20px 'Alegreya',serif;text-decoration:none;align-items:center;border:2px solid #5c230e;border-radius:6px;box-shadow:4px 4px 0 var(--ink)}
-@media(max-width:860px){.stage{min-height:0;height:auto;display:flex;flex-direction:column}.pin{position:relative;left:auto;top:auto;margin:-40px 16px 18px;max-width:none;order:2}#scene{position:relative;height:340px;order:1}.hint{bottom:56px}
+@media(max-width:860px){.stage{min-height:0;height:auto;display:flex;flex-direction:column}.pin{position:relative;left:auto;top:auto;margin:-40px 16px 18px;max-width:none;order:2}#scene{position:relative;height:340px;order:1}.hint{display:none}
  .contact{grid-template-columns:1fr}.winter div{grid-template-columns:1fr;gap:10px}.fab{display:inline-flex}.note,.note:nth-child(n){margin-top:0;transform:none}.top a.tl{font-size:18px;padding:6px 12px}.logo{font-size:19px}}
 @media(max-width:420px){.tel{font-size:clamp(26px,8.5vw,34px)}.card{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -140,7 +140,7 @@ Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.j
 function start(THREE,RoomEnvironment,RBox){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
   host.prepend(renderer.domElement);
@@ -200,15 +200,15 @@ function start(THREE,RoomEnvironment,RBox){
   g.position.y=.55;
   const ptr={x:0,y:0};
   addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();ptr.x=((e.clientX-r.left)/r.width-.5)*2;ptr.y=((e.clientY-r.top)/r.height-.5)*2;},{passive:true});
-  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.1?52:34;cam.updateProjectionMatrix();}
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.1?50:32;cam.updateProjectionMatrix();}
   new ResizeObserver(size).observe(host);size();
   const t0=performance.now();let vis=true,raf=0;
   function frame(now){
     const t=reduce?1.6:(now-t0)/1000;
     const az=-.5+Math.sin(t*.2)*.18+ptr.x*.3;
-    const R=cam.aspect<1.1?10.5:8.2;
+    const R=cam.aspect<1.1?10.5:9.2;
     cam.position.set(Math.sin(az)*R,3.2-ptr.y*.5,Math.cos(az)*R);
-    cam.lookAt(cam.aspect>1.5?-1.5:0,.1,0);
+    cam.lookAt(cam.aspect>1.5?-1.55:0,.0,0);
     arm(t);
     renderer.render(scene,cam);
     if(!reduce&&vis)raf=requestAnimationFrame(frame);

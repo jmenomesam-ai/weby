@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BP - CZ Transport, spol. s r.o. – nákladní silniční doprava, Brno</title>
+<meta name="description" content="BP - CZ Transport, spol. s r.o. Nákladní silniční doprava, Brno-Černovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#141417;--bg2:#1c1c21;--brass:#caa56a;--cu:#c07a43;--txt:#d6d1c7;--dim:#8f8a80;--white:#f3eee3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;font-weight:300;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.strip{background:#0b0b0d;color:#a39e93;font-size:12.5px;text-align:center;padding:7px 14px;border-bottom:1px solid #2a2a2f}
+.strip b{color:var(--brass);font-weight:500}
+/* HERO – delený úvod */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(100vh,860px)}
+.left{display:flex;flex-direction:column;padding:26px clamp(20px,5vw,80px) clamp(40px,6vw,80px)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Marcellus',serif;font-size:19px;color:var(--white);letter-spacing:.05em;white-space:nowrap}
+.mono{width:40px;height:40px;border-radius:50%;border:1px solid var(--brass);display:grid;place-items:center;font-size:13px;color:var(--brass);letter-spacing:.04em}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #4a4439;border-radius:99px;text-decoration:none;color:var(--white);font-weight:500;font-size:14.5px;white-space:nowrap}
+.tel:hover{border-color:var(--brass);color:var(--brass)}
+.intro{margin:auto 0;padding:clamp(34px,6vw,70px) 0 0}
+.k{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin-bottom:26px}
+.k:before{content:"";width:46px;height:1px;background:var(--brass)}
+h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(38px,5vw,72px);line-height:1.06;color:var(--white);letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--brass)}
+.lead{margin-top:24px;max-width:40ch;font-size:clamp(16px,1.4vw,18.5px);color:#bdb8ad}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid var(--brass);color:var(--brass);text-decoration:none;font:500 15px 'Manrope',sans-serif;letter-spacing:.06em;cursor:pointer;background:transparent;border-radius:2px;transition:.25s}
+.btn.pri{background:linear-gradient(135deg,#d8b778,#b88646);color:#17140f;border-color:transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px var(--brass)}
+.right{position:relative;background:radial-gradient(70% 60% at 55% 45%,#3a3022 0%,#1b1a1d 60%,#141417 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.nogl canvas{display:none}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.fb svg{width:90%}
+.right:before{content:"BP·CZ";position:absolute;right:-.05em;bottom:-.18em;font-family:'Marcellus',serif;font-size:clamp(90px,16vw,260px);color:#ffffff06;line-height:1;pointer-events:none;letter-spacing:.04em}
+/* MANIFEST */
+.man{max-width:1100px;margin:0 auto;padding:clamp(70px,10vw,140px) clamp(20px,5vw,60px)}
+.man p.big{font-family:'Marcellus',serif;font-size:clamp(26px,3.6vw,46px);line-height:1.3;color:var(--white)}
+.man p.big span{color:var(--brass)}
+.trio{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #34312b}
+.trio div{padding:28px 26px 8px 0;border-right:1px solid #2b2a2a}
+.trio div+div{padding-left:26px}
+.trio div:last-child{border-right:0}
+.trio small{display:block;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.trio b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.25;color:var(--white);margin-bottom:6px}
+/* KONTAKT */
+.contact{background:var(--bg2);border-top:1px solid #2e2d31}
+.cw{max-width:1100px;margin:0 auto;padding:clamp(60px,9vw,120px) clamp(20px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.cw h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,4vw,50px);line-height:1.1;color:var(--white);margin-bottom:22px}
+.bigtel{display:block;font-family:'Marcellus',serif;font-size:clamp(32px,6.8vw,54px);line-height:1.1;color:var(--brass);text-decoration:none;margin-bottom:22px;white-space:nowrap}
+.bigtel:hover{color:#fff}
+dl{display:grid;gap:14px;font-size:16px}
+dt{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+dd{overflow-wrap:anywhere}dd a{color:var(--white)}
+form{border:1px solid #3a372f;padding:clamp(22px,3vw,36px);background:#17171a}
+label{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:12px 0 6px}
+input,textarea{width:100%;font:300 16px 'Manrope',sans-serif;color:var(--white);background:#0f0f11;border:1px solid #3a372f;border-radius:2px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;margin-top:20px}
+footer{text-align:center;font-size:13px;color:#7b766c;padding:26px 18px 96px;border-top:1px solid #2a2a2f}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:linear-gradient(135deg,#d8b778,#b88646);color:#17140f;font-weight:700;text-decoration:none;box-shadow:0 16px 36px -10px #000}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .right{order:-1;height:min(86vw,420px)}
+ .left{padding-top:20px}
+ .hd{position:absolute;left:0;right:0;z-index:5;padding:16px 16px;top:33px}
+ .hero{position:relative}
+ .intro{padding-top:30px}
+ .cw{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+ .trio{grid-template-columns:1fr}
+ .trio div,.trio div+div{border-right:0;padding:20px 0 12px;border-bottom:1px solid #2b2a2a}
+}
+@media(max-width:420px){.logo{font-size:15px;gap:8px}.mono{width:34px;height:34px;font-size:12px}.tel{font-size:13px;padding:0 12px}.bigtel{font-size:31px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>BP - CZ Transport, spol. s r.o.</b> – návrh k nezávaznému posouzení</div>
+
+<main id="top">
+<section class="hero">
+  <div class="left">
+    <div class="hd">
+      <a class="logo" href="#top" aria-label="BP - CZ Transport"><span class="mono">BP</span><span>CZ Transport</span></a>
+      <a class="tel" href="tel:+420545211843" aria-label="Zavolat +420 545 211 843">+420 545 211 843</a>
+    </div>
+    <div class="intro">
+      <div class="k">Brno · Černovice</div>
+      <h1>Nákladní silniční doprava, <em>na kterou je spoleh</em></h1>
+      <p class="lead">Zabýváme se nákladní silniční dopravou. Napište nebo zavolejte a domluvíme se.</p>
+      <div class="btns">
+        <a class="btn pri" href="tel:+420545211843">Zavolat</a>
+        <a class="btn" href="#kontakt">Napsat poptávku</a>
+      </div>
+    </div>
+  </div>
+  <div class="right">
+    <div id="scene" aria-hidden="true">
+      <div class="fb">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Nákladní vůz s kontejnerem">
+          <ellipse cx="200" cy="205" rx="170" ry="14" fill="#000" opacity=".5"/>
+          <rect x="20" y="70" width="230" height="100" rx="6" fill="#b87a45"/>
+          <path d="M258 170v-70l22-6 36 16 22 8v52z" fill="#caa56a"/><path d="M286 100l26 14h-26z" fill="#1b1a1d"/>
+          <g fill="#0b0b0d"><circle cx="70" cy="178" r="18"/><circle cx="125" cy="178" r="18"/><circle cx="285" cy="178" r="18"/></g>
+          <g fill="#caa56a"><circle cx="70" cy="178" r="7"/><circle cx="125" cy="178" r="7"/><circle cx="285" cy="178" r="7"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="man">
+  <p class="big">Jeden obor, jedno místo. <span>Nákladní silniční doprava</span> z Brna-Černovic, bez zbytečných slov.</p>
+  <div class="trio">
+    <div><small>Obor</small><b>Nákladní silniční doprava</b></div>
+    <div><small>Sídlo</small><b>Brno-Černovice</b></div>
+    <div><small>Spojení</small><b>Telefon a e-mail</b></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cw">
+    <div>
+      <h2>Domluvme přepravu</h2>
+      <a class="bigtel" href="tel:+420545211843">+420 545 211 843</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:bpcztransport@seznam.cz">bpcztransport@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>BP - CZ Transport, spol. s r.o.<br>Vinohradská 1154/86<br>618 00 Brno, Černovice</dd></div>
+        <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Vinohradsk%C3%A1%201154%2F86%2C%20618%2000%20Brno" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f">
+      <label for="jm">Jméno nebo firma</label><input id="jm" autocomplete="name" required>
+      <label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel">
+      <label for="zp">Co a kam potřebujete přepravit</label><textarea id="zp" required></textarea>
+      <button class="btn pri" type="submit">Odeslat poptávku</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© BP - CZ Transport, spol. s r.o. · Vinohradská 1154/86, 618 00 Brno</footer>
+<a class="fab" href="tel:+420545211843" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value};
+location.href='mailto:bpcztransport@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp'));});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const mat = {
+  copper: new THREE.MeshPhysicalMaterial({ color: 0xb8764a, metalness: 0.85, roughness: 0.32, clearcoat: 0.5 }),
+  brass: new THREE.MeshPhysicalMaterial({ color: 0xcaa56a, metalness: 0.95, roughness: 0.25, clearcoat: 0.6 }),
+  graphite: new THREE.MeshPhysicalMaterial({ color: 0x25252b, metalness: 0.7, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0x07080b, metalness: 0.4, roughness: 0.04, clearcoat: 1 }),
+  tyre: new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.85 }),
+};
+
+Object.values(mat).forEach(m => { m.envMapIntensity = 2.2; });
+
+function cabGeometry() {
+  const s = new THREE.Shape();
+  s.moveTo(0, 0); s.lineTo(2.1, 0); s.lineTo(2.1, 1.1); s.lineTo(1.7, 1.35); s.lineTo(1.35, 2.3); s.lineTo(0.15, 2.3); s.lineTo(0, 2.1); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1.9, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.16, bevelSegments: 6, curveSegments: 12 });
+  g.translate(0, 0, -0.95); return g;
+}
+
+function buildTruck() {
+  const g = new THREE.Group();
+  const cab = new THREE.Mesh(cabGeometry(), mat.brass); cab.position.set(0, 0.95, 0); cab.castShadow = true; g.add(cab);
+  const win = new THREE.Shape(); win.moveTo(0.35, 1.5); win.lineTo(1.6, 1.5); win.lineTo(1.4, 2.15); win.lineTo(0.35, 2.15); win.closePath();
+  const wg = new THREE.ExtrudeGeometry(win, { depth: 2.32, bevelEnabled: false }); wg.translate(0, 0, -1.16);
+  const wm = new THREE.Mesh(wg, mat.glass); wm.position.set(0, 0.95, 0); g.add(wm);
+  const ws = new THREE.Mesh(new RoundedBoxGeometry(0.05, 1.0, 1.95, 3, 0.02), mat.glass); ws.position.set(1.57 + 0.97, 0.95 + 1.82 + 0.0, 0); ws.position.set(1.56, 2.77, 0); ws.rotation.z = 0.353; g.add(ws);
+  const grill = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.7, 1.6, 3, 0.03), mat.graphite); grill.position.set(2.42, 1.65, 0); g.add(grill);
+  [0.7, -0.7].forEach(z => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe2a0, emissiveIntensity: 1.6 })); l.scale.set(0.4, 1, 1.6); l.position.set(2.42, 1.2, z); g.add(l); });
+  const chassis = new THREE.Mesh(new RoundedBoxGeometry(8.4, 0.3, 1.2, 3, 0.1), mat.graphite); chassis.position.set(-3.2, 0.95, 0); chassis.castShadow = true; g.add(chassis);
+  const bed = new THREE.Mesh(new RoundedBoxGeometry(6.8, 0.16, 2.4, 3, 0.06), mat.graphite); bed.position.set(-4.3, 1.2, 0); g.add(bed);
+
+  // kontejner
+  const box = new THREE.Mesh(new RoundedBoxGeometry(6.4, 2.6, 2.4, 4, 0.1), mat.copper); box.position.set(-4.3, 2.6, 0); box.castShadow = true; g.add(box);
+  const ribGeo = new RoundedBoxGeometry(0.08, 2.4, 0.07, 2, 0.03);
+  for (let i = 0; i < 22; i++) { const x = -7.2 + i * 0.285; [1.21, -1.21].forEach(z => { const r = new THREE.Mesh(ribGeo, mat.copper); r.position.set(x, 2.6, z); g.add(r); }); }
+  [0, 1].forEach(i => { const f = new THREE.Mesh(new RoundedBoxGeometry(6.5, 0.1, 2.5, 2, 0.04), mat.brass); f.position.set(-4.3, i ? 3.92 : 1.3, 0); g.add(f); });
+
+  const wheels = [];
+  [1.35, -0.1, -4.9, -6.1, -7.3].forEach((x, i) => [0.85, -0.85].forEach(z => {
+    const w = new THREE.Group();
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.42, 44), mat.tyre); t.rotation.x = Math.PI / 2; t.castShadow = true; w.add(t);
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.46, 28), mat.brass); h.rotation.x = Math.PI / 2; w.add(h);
+    w.position.set(x, 0.58, z); g.add(w); wheels.push(w);
+  }));
+  return g;
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+
+  const key = new THREE.DirectionalLight(0xffe3b8, 2.8); key.position.set(-8, 14, 10); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 }); key.shadow.radius = 5; key.shadow.bias = -0.0003; scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xfff0dc, 0x2a2420, 0.7));
+  const rim = new THREE.DirectionalLight(0x9db4ff, 1.6); rim.position.set(10, 6, -8); scene.add(rim);
+
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(7, 7.3, 0.5, 96), mat.graphite); ped.position.y = -0.25; ped.receiveShadow = true; scene.add(ped);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(7.15, 0.05, 12, 128), mat.brass); lip.rotation.x = Math.PI / 2; lip.position.y = 0.0; scene.add(lip);
+  const truck = buildTruck(); truck.position.set(0.8, 0, 0); scene.add(truck);
+
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xcaa56a, transparent: true, opacity: 0.4 });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 0.018, 8, 200), ringMat); ring.rotation.x = Math.PI / 2; ring.position.y = 2.2; scene.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(10.4, 0.012, 8, 200), ringMat); ring2.rotation.set(Math.PI / 2 + 0.35, 0.2, 0); ring2.position.y = 2.6; scene.add(ring2);
+  const bead = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffc77a, emissiveIntensity: 3 })); scene.add(bead);
+
+  const m = { x: 0, tx: 0, y: 0, ty: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.userData.k = w / h > 1.1 ? 1 : 1.25; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const clock = new THREE.Clock();
+  function tick() {
+    const t = still ? 3.4 : clock.getElapsedTime();
+    m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
+    const a = 2.5 + t * 0.14 + m.x * 0.7, d = 23 * (camera.userData.k || 1);
+    camera.position.set(Math.sin(a) * d, 7 - m.y * 3, Math.cos(a) * d); camera.lookAt(0, 1.7, 0);
+    const b = t * 0.5; bead.position.set(Math.cos(b) * 9, 2.2, Math.sin(b) * 9);
+    ring.rotation.z = t * 0.05;
+    renderer.render(scene, camera);
+    if (!still) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+try { start(); } catch (e) { host.classList.add('nogl'); }
+</script>
+</body>
+</html>

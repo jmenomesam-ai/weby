@@ -159,7 +159,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  host.appendChild(renderer.domElement);
@@ -193,6 +193,15 @@ if(renderer){
  const curl=(cx,dir)=>{const pts=[];for(let k=0;k<=36;k++){const t=k/36,a=dir*t*Math.PI*2.4;const r=.2*(1-t*.85);pts.push(new THREE.Vector3(cx+Math.cos(a)*r*dir*-1+dir*.2*-1+dir*.0,.64+Math.sin(a)*r,0))}
   const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),70,.012,8),bright);m.castShadow=true;return m};
  [-L/4,L/4].forEach(cx=>{g.add(curl(cx-.0,1));g.add(curl(cx,-1))});
+ // betonový práh pod plotem
+ const conc=new THREE.MeshStandardMaterial({color:0x9a958d,roughness:.85,metalness:0});
+ const plinth=new THREE.Mesh(new THREE.BoxGeometry(L+.5,.1,.5),conc);plinth.position.set(0,-.03,0);plinth.castShadow=plinth.receiveShadow=true;g.add(plinth);
+ // kroužky mezi pruty a dvojitá C-volta
+ [-L/2+.7,-L/4,L/4,L/2-.7].forEach(cx=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.17,.014,10,40),bright);r.position.set(cx,.64,0);r.castShadow=true;g.add(r)});
+ // kované lístky nahoře
+ [-L/2+.5,-.6,.6,L/2-.5].forEach(cx=>{const lf=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),bright);lf.scale.set(.5,1.5,.4);lf.position.set(cx,H-.34,0);lf.castShadow=true;g.add(lf)});
+ // druhá řada: úchyt a zámek na středním sloupku
+ const plate=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.02,24),bright);plate.rotation.x=Math.PI/2;plate.position.set(0,.8,.075);g.add(plate);
  g.position.y=-.55;
  // podlaha ze stínem
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.28}));fl.rotation.x=-Math.PI/2;fl.position.y=-.55;fl.receiveShadow=true;scene.add(fl);

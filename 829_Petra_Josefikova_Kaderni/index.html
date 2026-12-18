@@ -63,7 +63,7 @@ footer{padding:26px clamp(16px,4vw,56px) 90px;color:var(--mute);font-size:14px;t
  #c3d{position:relative;height:56vh;min-height:340px;flex:none}
  .fallback{height:56vh;min-height:340px;bottom:auto}
  .hero .card{position:relative;left:auto;bottom:auto;max-width:none;margin:-60px 14px 26px;}
- header.top{top:32px}
+ header.top{top:62px}
  .tel-h{padding:10px 14px;font-size:14px}
  .step{grid-template-columns:60px 1fr}.step b{font-size:34px}
 }
@@ -109,7 +109,7 @@ footer{padding:26px clamp(16px,4vw,56px) 90px;color:var(--mute);font-size:14px;t
   <h2>Tři kroky <i>k novému účesu</i></h2>
   <div class="steps">
    <div class="step"><b>I</b><div><h3>Zavolejte</h3><p>Řekněte, co byste chtěli, a společně vybereme vhodný termín.</p></div></div>
-   <div class="step"><b>II</b><div><h3>Přijďte na náměstí</h3><p>Masarykovo nám. 72, Uherský Brod. Vstup z průchodu u domu.</p></div></div>
+   <div class="step"><b>II</b><div><h3>Přijďte na náměstí</h3><p>Masarykovo nám. 72, Uherský Brod. Přijďte v domluvený čas.</p></div></div>
    <div class="step"><b>III</b><div><h3>Odejděte spokojení</h3><p>Účes, se kterým se budete cítit dobře.</p></div></div>
   </div>
  </div>
@@ -148,13 +148,13 @@ try{
  const cam=new THREE.PerspectiveCamera(32,1,0.1,100);cam.position.set(0,0.4,9);
  const key=new THREE.DirectionalLight(0xffe2b0,2.2);key.position.set(3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
  key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;scene.add(key);
- const brass=new THREE.MeshPhysicalMaterial({color:0xc9a35e,metalness:1,roughness:.28,clearcoat:.4});
- const glass=new THREE.MeshPhysicalMaterial({color:0x9aa7ab,metalness:1,roughness:.06,emissive:0x2b3436});
+ const brass=new THREE.MeshPhysicalMaterial({color:0xe0bb74,metalness:1,roughness:.22,clearcoat:.4,envMapIntensity:2.6});
+ const glass=new THREE.MeshPhysicalMaterial({color:0xb9c6ca,metalness:.8,roughness:.05,emissive:0x4a5a5e,emissiveIntensity:.8});
  const dark=new THREE.MeshPhysicalMaterial({color:0x1d1814,roughness:.5,clearcoat:.6});
  const g=new THREE.Group();scene.add(g);
  // zrcadlo – oválný rám
  const mirror=new THREE.Group();
- const oval=(rx,ry,s=96)=>{const p=new THREE.Shape();for(let i=0;i<=s;i++){const a=i/s*Math.PI*2;const x=Math.cos(a)*rx,y=Math.sin(a)*ry;i?p.lineTo(x,y):p.moveTo(x,y)}return p};
+ const oval=(rx,ry,s=96)=>{const p=new THREE.Shape();for(let i=0;i<s;i++){const a=i/s*Math.PI*2;const x=Math.cos(a)*rx,y=Math.sin(a)*ry;i?p.lineTo(x,y):p.moveTo(x,y)}return p};
  const frameShape=oval(1.55,1.95);frameShape.holes.push(new THREE.Path(oval(1.28,1.68).getPoints(96).reverse()));
  const frame=new THREE.Mesh(new THREE.ExtrudeGeometry(frameShape,{depth:.16,bevelEnabled:true,bevelThickness:.07,bevelSize:.07,bevelSegments:8,curveSegments:64}),brass);
  frame.castShadow=true;mirror.add(frame);
@@ -178,7 +178,7 @@ try{
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.9;floor.receiveShadow=true;scene.add(floor);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const narrow=w<820;g.position.set(narrow?0:.15,narrow?-.1:.15,0);g.scale.setScalar(narrow?.62:.78);cam.position.z=narrow?10.5:9;cam.updateProjectionMatrix()}
+  const narrow=w<820;g.position.set(narrow?0:.15,narrow?-.1:.45,0);g.scale.setScalar(narrow?.62:.64);cam.position.z=narrow?10.5:9;cam.updateProjectionMatrix()}
  size();addEventListener('resize',size);
  const clock=new THREE.Clock();
  function frame_(){const t=clock.getElapsedTime();

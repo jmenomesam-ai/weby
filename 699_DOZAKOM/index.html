@@ -75,7 +75,7 @@ footer{padding:26px 16px 100px;text-align:center;font-size:.88rem;color:var(--mi
 <div class="rule"></div>
 <section class="facts">
   <h2>Vnitrostátní nákladní doprava</h2>
-  <p>DOZAKOM, s.r.o. zajišťuje nákladní dopravu po celé republice. Domluvíte si ji jedním telefonátem, a to přímo s dopravcem.</p>
+  <p>DOZAKOM, s.r.o. zajišťuje vnitrostátní nákladní dopravu. Domluvíte si ji jedním telefonátem přímo s dopravcem.</p>
 </section>
 <section class="steps">
   <div><b>01</b><h3>Zavoláte</h3></div>
@@ -115,12 +115,12 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(r.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
- const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,12.5,19.5);cam.lookAt(0,.2,0);
+ const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,11.5,18);cam.lookAt(0,.2,0);
  const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(6,12,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;
  Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});scene.add(sun);
  const white=new THREE.MeshPhysicalMaterial({color:0xfafafa,roughness:.3,clearcoat:.7});
@@ -142,14 +142,14 @@ try{
  const wg=new THREE.CylinderGeometry(.3,.3,.22,32),wm=new THREE.MeshStandardMaterial({color:0x111111,roughness:.7});
  const hub=new THREE.CylinderGeometry(.14,.14,.24,20),hm=new THREE.MeshStandardMaterial({color:0xcccccc,metalness:1,roughness:.3});
  [[-2,.32],[-1.4,.32],[1.1,.32],[.5,.32]].forEach(([x,y])=>[-.55,.55].forEach(z=>{const w=new THREE.Mesh(wg,wm);w.rotation.x=Math.PI/2;w.position.set(x,y,z);w.castShadow=true;const h=new THREE.Mesh(hub,hm);h.rotation.x=Math.PI/2;h.position.copy(w.position);truck.add(w,h);}));
- truck.scale.setScalar(.72);
+ truck.scale.setScalar(.84);
  const pivot=new THREE.Group();pivot.add(truck);truck.position.x=4.3;truck.rotation.y=-Math.PI/2;scene.add(pivot);
  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
  size();addEventListener('resize',size);
  const mouse={x:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5});
  const clock=new THREE.Clock();
  function frame(){const t=reduce?1.2:clock.getElapsedTime();
-  pivot.rotation.y=-t*.5;cam.position.x+=((mouse.x*4)-cam.position.x)*.03;cam.lookAt(0,.2,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}
+  pivot.rotation.y=-t*.5;cam.position.x+=((mouse.x*3)-cam.position.x)*.03;cam.lookAt(0,.2,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame);}
  frame();
 }catch(e){document.body.classList.add('nogl');}
 </script>

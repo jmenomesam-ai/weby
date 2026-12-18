@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAFFOLD, s.r.o. – půjčovna lešení, Brno-Maloměřice</title>
+<meta name="description" content="SCAFFOLD, s.r.o. Půjčovna trubkového a haki lešení, hliníkových věží, pojízdných věží a žebříků. Doprava a odborná montáž. Brno-Maloměřice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;1,400&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#ff4a1c;--ink:#111;--paper:#f6f5f1;--mute:#6b6b66;--rule:#d5d3cb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Onest',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#d8d6cd;font-size:12.5px;text-align:center;padding:7px 14px}
+.strip b{color:#fff;font-weight:600}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px clamp(18px,4vw,64px);border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:15px;text-decoration:none;white-space:nowrap}
+.logo i{width:14px;height:14px;background:var(--red);border-radius:50%;display:block}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.tel:hover{background:var(--red)}
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:min(86vh,780px)}
+.hl{padding:clamp(30px,5vw,70px) clamp(18px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
+.lab{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.06em;margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.lab:after{content:"";width:60px;height:1px;background:var(--red)}
+h1{font-weight:600;font-size:clamp(36px,4.6vw,68px);line-height:1.04;letter-spacing:-.025em}
+h1 span{color:var(--red)}
+.lead{margin-top:22px;font-size:clamp(16px,1.35vw,18.5px);color:#3b3b37;max-width:40ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;font:600 16px 'Onest',sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:.2s}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.hr{position:relative;background:#ecebe5;overflow:hidden}
+.hr:before{content:"";position:absolute;left:8%;top:10%;width:min(18vw,150px);aspect-ratio:1;border-radius:50%;background:var(--red);opacity:.95}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.nogl canvas{display:none}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.fb svg{width:80%}
+/* SEKCE */
+.sec{display:grid;grid-template-columns:3fr 9fr;gap:clamp(20px,4vw,64px);padding:clamp(50px,7vw,100px) clamp(18px,4vw,64px);border-top:1px solid var(--rule)}
+.sec .n{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.06em;padding-top:10px}
+.sec h2{font-weight:600;font-size:clamp(28px,3.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin-bottom:28px;max-width:20ch}
+.items{list-style:none;max-width:760px}
+.items li{display:grid;grid-template-columns:54px 1fr;padding:18px 0;border-top:1px solid var(--rule);font-size:clamp(19px,2vw,26px);font-weight:500;line-height:1.3}
+.items li:last-child{border-bottom:1px solid var(--rule)}
+.items li b{font-family:'Gelasio',serif;font-weight:400;font-style:italic;color:var(--red);font-size:20px}
+.items small{display:block;font-size:15px;font-weight:300;color:var(--mute);margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px)}
+.three div{border-top:3px solid var(--ink);padding-top:16px}
+.three div:first-child{border-color:var(--red)}
+.three h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.three p{font-size:16.5px;color:#3b3b37}
+.rating{margin-top:34px;font-size:15px;color:var(--mute);display:flex;gap:14px;align-items:baseline}
+.rating b{font-family:'Gelasio',serif;font-size:34px;color:var(--ink);font-weight:600}
+.contact{background:var(--ink);color:#e9e7de}
+.contact .sec{border-top:0}
+.contact h2{color:#fff}
+.bigtel{display:block;font-weight:600;font-size:clamp(32px,7vw,72px);letter-spacing:-.02em;line-height:1.05;text-decoration:none;color:#fff;margin:0 0 24px;white-space:nowrap}
+.bigtel:hover{color:var(--red)}
+dl{display:grid;gap:14px;font-size:17px;max-width:520px}
+dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9b9a92}
+dd{overflow-wrap:anywhere}dd a{color:#fff}
+.callbig{display:flex;align-items:center;justify-content:center;gap:14px;min-height:76px;max-width:520px;margin-top:34px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:clamp(20px,2.4vw,26px);transition:.2s}
+.callbig:hover{background:#fff;color:var(--ink)}
+footer{background:#000;color:#8d8c85;text-align:center;font-size:13px;padding:22px 18px 100px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:54px;padding:0 26px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 14px 34px -8px rgba(0,0,0,.6)}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .hr{order:-1;height:min(88vw,420px)}
+ .sec{grid-template-columns:1fr;gap:6px}
+ .three{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.logo{font-size:13px;letter-spacing:.1em}.tel{font-size:14px;padding:0 14px}.bigtel{font-size:31px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>SCAFFOLD, s.r.o.</b> – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top"><i></i>SCAFFOLD</a>
+  <a class="tel" href="tel:+420608700631" aria-label="Zavolat +420 608 700 631">+420 608 700 631</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hl">
+    <div class="lab">01 · Půjčovna lešení</div>
+    <h1>Lešení k pronájmu. <span>Doprava i montáž.</span></h1>
+    <p class="lead">Hlavní činností firmy je půjčovna trubkového lešení a haki lešení. Nabízíme půjčení lešení, jeho dopravu i odbornou montáž.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+420608700631">Zavolat</a>
+      <a class="btn" href="#nabidka">Co nabízíme</a>
+    </div>
+  </div>
+  <div class="hr">
+    <div id="scene" aria-hidden="true">
+      <div class="fb">
+        <svg viewBox="0 0 320 300" role="img" aria-label="Lešení">
+          <g stroke="#111" stroke-width="5" fill="none"><path d="M60 280V40M140 280V40M220 280V40M300 280V40"/><path d="M60 100h240M60 190h240M60 280h240" /><path d="M60 100l80 90M140 190l80-90M220 100l80 90" stroke="#ff4a1c"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nabidka">
+  <div class="n">02 — Nabídka</div>
+  <div>
+    <h2>Co si u nás můžete půjčit</h2>
+    <ul class="items">
+      <li><b>i.</b><span>Trubkové lešení</span></li>
+      <li><b>ii.</b><span>Haki lešení</span></li>
+      <li><b>iii.</b><span>Hliníkové věže a pojízdné věže</span></li>
+      <li><b>iv.</b><span>Hliníkové žebříky</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="n">03 — Služby</div>
+  <div>
+    <h2>Půjčení, doprava, montáž</h2>
+    <div class="three">
+      <div><h3>Půjčení</h3><p>Půjčíme vám lešení, věže i žebříky.</p></div>
+      <div><h3>Doprava</h3><p>Lešení k vám dovezeme.</p></div>
+      <div><h3>Odborná montáž</h3><p>Lešení také odborně namontujeme.</p></div>
+    </div>
+    <div class="rating"><b>100 %</b><span>spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+  </div>
+</section>
+
+<div class="contact" id="kontakt">
+  <section class="sec">
+    <div class="n">04 — Kontakt</div>
+    <div>
+      <h2>Zavolejte nám</h2>
+      <a class="bigtel" href="tel:+420608700631">+420 608 700 631</a>
+      <dl>
+        <div><dt>Adresa</dt><dd>SCAFFOLD, s.r.o.<br>Slaměníkova 1049/10<br>614 00 Brno, Maloměřice</dd></div>
+        <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Slam%C4%9Bn%C3%ADkova%201049%2F10%2C%20614%2000%20Brno" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+      <a class="callbig" href="tel:+420608700631">☎ Zavolat</a>
+    </div>
+  </section>
+</div>
+</main>
+<footer>© SCAFFOLD, s.r.o. · Slaměníkova 1049/10, 614 00 Brno</footer>
+<a class="fab" href="tel:+420608700631" aria-label="Zavolat">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-8, 14, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 45 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; scene.add(sun);
+
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.ShadowMaterial({ opacity: 0.2 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const wall = new THREE.Mesh(new RoundedBoxGeometry(9.6, 9.2, 1.0, 3, 0.05), new THREE.MeshStandardMaterial({ color: 0xf8f7f3, roughness: 0.95 }));
+  wall.position.set(0, 4.6, -1.9); wall.castShadow = true; wall.receiveShadow = true; scene.add(wall);
+  const winM = new THREE.MeshStandardMaterial({ color: 0x20262b, roughness: 0.2, metalness: 0.3 });
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const w = new THREE.Mesh(new RoundedBoxGeometry(1.0, 1.1, 0.1, 2, 0.03), winM); w.position.set(-3.45 + c * 2.3, 1.2 + r * 2.15, -1.38); scene.add(w); }
+
+  const tube = new THREE.MeshPhysicalMaterial({ color: 0xcfd4d9, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.6 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x2a2d31, metalness: 0.6, roughness: 0.5 });
+  const red = new THREE.MeshPhysicalMaterial({ color: 0xff4a1c, roughness: 0.4, clearcoat: 0.5 });
+
+  const rig = new THREE.Group(); scene.add(rig);
+  const parts = [];
+  const BX = 2.3, BAYS = 4, LV = 4, LH = 2.0, ZD = 1.1;
+  const R = 0.05;
+  const cyl = new THREE.CylinderGeometry(R, R, 1, 14);
+  const ball = new THREE.SphereGeometry(R * 1.7, 14, 10);
+  const add = (mesh, level, delay, mode) => { mesh.castShadow = true; rig.add(mesh); parts.push({ mesh, base: mesh.position.clone(), baseScale: mesh.scale.clone(), t0: 0.5 + level * 2.6 + delay, mode }); };
+  const tubeBetween = (a, b, mat, level, delay, mode) => {
+    const m = new THREE.Mesh(cyl, mat); const d = new THREE.Vector3().subVectors(b, a); m.scale.set(1, d.length(), 1);
+    m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); add(m, level, delay, mode); return m;
+  };
+  const x0 = -(BAYS * BX) / 2 + 0.0, X0 = -BAYS * BX / 2;
+  for (let l = 0; l < LV; l++) {
+    const y0 = 0.15 + l * LH, y1 = y0 + LH;
+    for (let i = 0; i <= BAYS; i++) for (let j = 0; j < 2; j++) {
+      const x = X0 + i * BX, z = j * ZD;
+      tubeBetween(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z), tube, l, (i + j) * 0.08, 'grow');
+      const b = new THREE.Mesh(ball, dark); b.position.set(x, y1, z); add(b, l, 0.5 + (i + j) * 0.05, 'pop');
+    }
+    for (let i = 0; i < BAYS; i++) for (let j = 0; j < 2; j++) {
+      tubeBetween(new THREE.Vector3(X0 + i * BX, y1, j * ZD), new THREE.Vector3(X0 + (i + 1) * BX, y1, j * ZD), tube, l, 0.6 + i * 0.1, 'slide');
+      const plank = new THREE.Mesh(new RoundedBoxGeometry(BX - 0.1, 0.06, ZD / 2 - 0.04, 2, 0.02), red); plank.position.set(X0 + (i + 0.5) * BX, y1 + 0.06, j * ZD / 2 + ZD / 4); add(plank, l, 1.1 + i * 0.12 + j * 0.05, 'drop');
+    }
+    for (let i = 0; i <= BAYS; i++) tubeBetween(new THREE.Vector3(X0 + i * BX, y1, 0), new THREE.Vector3(X0 + i * BX, y1, ZD), tube, l, 0.8 + i * 0.05, 'slide');
+    for (let i = 0; i < BAYS; i++) {
+      const a = (i + l) % 2 ? [y0, y1] : [y1, y0];
+      tubeBetween(new THREE.Vector3(X0 + i * BX, a[0], ZD), new THREE.Vector3(X0 + (i + 1) * BX, a[1], ZD), tube, l, 1.4 + i * 0.1, 'slide');
+    }
+  }
+  // zabradli nahore
+  [0, ZD].forEach(z => tubeBetween(new THREE.Vector3(X0, 0.15 + LV * LH + 1.0, z), new THREE.Vector3(-X0, 0.15 + LV * LH + 1.0, z), tube, LV, 0.2, 'slide'));
+  for (let i = 0; i <= BAYS; i++) [0, ZD].forEach(z => tubeBetween(new THREE.Vector3(X0 + i * BX, 0.15 + LV * LH, z), new THREE.Vector3(X0 + i * BX, 0.15 + LV * LH + 1.0, z), tube, LV, 0.1, 'grow'));
+  // podstavce
+  for (let i = 0; i <= BAYS; i++) for (let j = 0; j < 2; j++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.1, 20), dark); p.position.set(X0 + i * BX, 0.05, j * ZD); rig.add(p); }
+  rig.position.set(0, 0, 0);
+
+  // pojizdna vez
+  const tw = new THREE.Group(); tw.position.set(7.4, 0, 1.6); scene.add(tw);
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xe4e8ec, metalness: 0.95, roughness: 0.25, envMapIntensity: 1.8 });
+  const tp = (a, b) => { const m = new THREE.Mesh(cyl, alu); const d = new THREE.Vector3().subVectors(b, a); m.scale.set(1, d.length(), 1); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); m.castShadow = true; tw.add(m); };
+  const TW = 1.2, TH = 5.2;
+  [[0, 0], [TW, 0], [0, TW], [TW, TW]].forEach(([x, z]) => tp(new THREE.Vector3(x, 0.35, z), new THREE.Vector3(x, TH, z)));
+  for (let y = 0.9; y < TH; y += 0.5) { tp(new THREE.Vector3(0, y, 0), new THREE.Vector3(TW, y, 0)); tp(new THREE.Vector3(0, y, TW), new THREE.Vector3(TW, y, TW)); }
+  tp(new THREE.Vector3(0, 0.9, 0), new THREE.Vector3(TW, 2.9, 0)); tp(new THREE.Vector3(TW, 2.9, 0), new THREE.Vector3(0, 4.9, 0));
+  const deck = new THREE.Mesh(new RoundedBoxGeometry(TW + 0.1, 0.06, TW + 0.1, 2, 0.02), red); deck.position.set(TW / 2, 4.3, TW / 2); deck.castShadow = true; tw.add(deck);
+  [[0, 0], [TW, 0], [0, TW], [TW, TW]].forEach(([x, z]) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.1, 24), dark); w.rotation.z = Math.PI / 2; w.position.set(x, 0.18, z); tw.add(w); });
+
+  const m = { x: 0, tx: 0, y: 0, ty: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.userData.d = Math.max(34, 30 / Math.min(1, camera.aspect * 0.9)); camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const clock = new THREE.Clock(), P = 17;
+  function tick() {
+    const t = still ? 15 : clock.getElapsedTime(), c = t % P;
+    const out = ease((c - 15.4) / 1.2);
+    parts.forEach(p => {
+      const k = ease((c - p.t0) / 0.9), vis = (c > p.t0 - 0.02) && out < 0.99;
+      p.mesh.visible = vis;
+      const bp = p.base, bs = p.baseScale; const kk = Math.max(0.0001, k * (1 - out));
+      if (p.mode === 'grow') { p.mesh.scale.set(bs.x, bs.y * kk, bs.z); p.mesh.position.set(bp.x, bp.y - bs.y * (1 - kk) / 2, bp.z); }
+      else if (p.mode === 'slide') { p.mesh.scale.set(bs.x, bs.y * kk, bs.z); p.mesh.position.copy(bp); }
+      else if (p.mode === 'drop') { p.mesh.position.set(bp.x, bp.y + (1 - k) * 2.2 + out * 2.2, bp.z); }
+      else { p.mesh.scale.setScalar(kk); }
+    });
+    m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
+    const a = 0.5 + Math.sin(t * 0.15) * 0.25 + m.x * 0.5, d = camera.userData.d || 34;
+    camera.position.set(Math.sin(a) * d, 8.5 - m.y * 2, Math.cos(a) * d); camera.lookAt(1.2, 4.4, 0);
+    renderer.render(scene, camera);
+    if (!still) requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+try { start(); } catch (e) { host.classList.add('nogl'); }
+</script>
+</body>
+</html>

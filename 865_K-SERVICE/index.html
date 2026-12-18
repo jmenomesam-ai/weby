@@ -109,7 +109,7 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
 if(R){
-R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(R.domElement);
 const scene=new THREE.Scene();
@@ -119,36 +119,40 @@ const cam=new THREE.PerspectiveCamera(30,1,.1,100);
 const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-4,6,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;
 Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});scene.add(key);
 const root=new THREE.Group();scene.add(root);
-const chrome=new THREE.MeshStandardMaterial({color:0xe8ebee,metalness:.85,roughness:.22,envMapIntensity:2});
-const oxm=new THREE.MeshStandardMaterial({color:0x8c1c2b,metalness:.5,roughness:.3});
-const opt={depth:.3,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:4,curveSegments:40};
+const chrome=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.8,roughness:.24,envMapIntensity:2.6});
+const oxm=new THREE.MeshPhysicalMaterial({color:0x8c1c2b,metalness:.55,roughness:.25,clearcoat:.8,clearcoatRoughness:.2});
+const opt={depth:.34,bevelEnabled:true,bevelThickness:.07,bevelSize:.07,bevelSegments:6,curveSegments:48};
 const hex=(r,rot=0)=>{const a=[];for(let i=0;i<6;i++)a.push([Math.cos(i/6*Math.PI*2+rot)*r,Math.sin(i/6*Math.PI*2+rot)*r]);return a};
 const wr=new THREE.Group();
-// kruhová hlava s šestihrannou dírou
-const ring=new THREE.Shape();ring.absarc(0,0,.85,0,Math.PI*2,false);const hp=new THREE.Path();hex(.5).forEach((p,i)=>i?hp.lineTo(...p):hp.moveTo(...p));hp.closePath();ring.holes.push(hp);
-const g1=new THREE.ExtrudeGeometry(ring,opt);g1.translate(0,0,-.15);const m1=new THREE.Mesh(g1,chrome);m1.position.x=-3.4;m1.castShadow=true;wr.add(m1);
-// otevřená hlava
-const cx=3.4,rr=.82,hw=.36;const oe=new THREE.Shape();const a0=Math.asin(hw/rr);
-oe.absarc(0,0,rr,a0,Math.PI*2-a0,false);oe.lineTo(.0,-hw);oe.lineTo(.0,hw);oe.closePath();
-const g2=new THREE.ExtrudeGeometry(oe,opt);g2.translate(0,0,-.15);const m2=new THREE.Mesh(g2,chrome);m2.position.x=cx;m2.castShadow=true;wr.add(m2);
-// rukojeť
-const hs=new THREE.Shape(),L=6.9,hh=.3;hs.moveTo(-L/2,-hh);hs.lineTo(L/2,-hh);hs.lineTo(L/2,hh);hs.lineTo(-L/2,hh);hs.closePath();
-const hg=new THREE.ExtrudeGeometry(hs,{...opt,bevelSize:.06,bevelThickness:.06});hg.translate(0,0,-.15);const hm=new THREE.Mesh(hg,chrome);hm.castShadow=true;wr.add(hm);
-wr.rotation.z=.5;wr.position.set(0,1.3,0);root.add(wr);
+const HL=3.0;
+// uzavřená hlava s dvanáctihranným otvorem
+const ring=new THREE.Shape();ring.absarc(0,0,.98,0,Math.PI*2,false);
+const hp=new THREE.Path();for(let i=0;i<12;i++){const r=i%2?.56:.64,a=i/12*Math.PI*2;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?hp.lineTo(x,y):hp.moveTo(x,y)}hp.closePath();ring.holes.push(hp);
+const g1=new THREE.ExtrudeGeometry(ring,opt);g1.translate(0,0,-.17);const m1=new THREE.Mesh(g1,chrome);m1.position.x=-HL-.55;m1.castShadow=true;wr.add(m1);
+// otevřená hlava s čelistmi
+const rr=.95,hw=.4,oe=new THREE.Shape(),a0=Math.asin(hw/rr);
+oe.absarc(0,0,rr,a0,Math.PI*2-a0,false);oe.lineTo(.15,-hw);oe.lineTo(.15,hw);oe.closePath();
+const g2=new THREE.ExtrudeGeometry(oe,opt);g2.translate(0,0,-.17);const m2=new THREE.Mesh(g2,chrome);m2.position.x=HL+.55;m2.rotation.z=.26;m2.castShadow=true;wr.add(m2);
+// zúžená rukojeť
+const hs=new THREE.Shape(),N=24,hwf=x=>.27+.16*Math.pow(Math.abs(x)/(HL+.6),2.2);
+for(let i=0;i<=N;i++){const x=-HL-.6+i/N*(2*HL+1.2);i?hs.lineTo(x,hwf(x)):hs.moveTo(x,hwf(x))}
+for(let i=N;i>=0;i--){const x=-HL-.6+i/N*(2*HL+1.2);hs.lineTo(x,-hwf(x))}hs.closePath();
+const hg=new THREE.ExtrudeGeometry(hs,{...opt,depth:.28,bevelSize:.08,bevelThickness:.08});hg.translate(0,0,-.14);const hm=new THREE.Mesh(hg,chrome);hm.castShadow=true;wr.add(hm);
+wr.rotation.z=.95;wr.scale.setScalar(.75);wr.position.set(.3,.9,0);root.add(wr);
 // matice
 const ns=new THREE.Shape();hex(.9,Math.PI/6).forEach((p,i)=>i?ns.lineTo(...p):ns.moveTo(...p));ns.closePath();
 const nh=new THREE.Path();nh.absarc(0,0,.42,0,Math.PI*2,true);ns.holes.push(nh);
 const ng=new THREE.ExtrudeGeometry(ns,{depth:.7,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:5,curveSegments:40});ng.translate(0,0,-.35);
-const nut=new THREE.Mesh(ng,oxm);nut.castShadow=true;nut.position.set(-1.6,-2.2,0);nut.rotation.x=1.1;root.add(nut);
-const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,2.2,32),chrome);bolt.position.set(1.4,-2.3,.2);bolt.rotation.set(1.1,0,.6);bolt.castShadow=true;root.add(bolt);
+const nut=new THREE.Mesh(ng,oxm);nut.castShadow=true;nut.position.set(-2.0,-3.0,0);nut.rotation.x=1.1;root.add(nut);
+const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,2.2,32),chrome);bolt.position.set(1.6,-3.0,.2);bolt.rotation.set(1.1,0,.6);bolt.castShadow=true;root.add(bolt);
 const bh=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.35,6),chrome);bh.position.copy(bolt.position).add(new THREE.Vector3(-.55,.2,.25));bh.rotation.copy(bolt.rotation);root.add(bh);
-const fl=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.ShadowMaterial({opacity:.16}));fl.rotation.x=-Math.PI/2;fl.position.y=-3.2;fl.receiveShadow=true;root.add(fl);
+const fl=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.ShadowMaterial({opacity:.16}));fl.rotation.x=-Math.PI/2;fl.position.y=-4;fl.receiveShadow=true;root.add(fl);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,2.6,w/h>1.1?21:22);cam.lookAt(0,-.2,0)}
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,2.2,w/h>1.1?19:22);cam.lookAt(0,-.4,0)}
 new ResizeObserver(size).observe(host);size();
 let ry=0,rx=0;
 function frame(t){const s=t/1000;
-if(!reduce){ry+=((mx*.5)-ry)*.05;rx+=((my*.2)-rx)*.05;wr.rotation.z=.5+Math.sin(s*.7)*.08;nut.rotation.z=s*.6;root.position.y=Math.sin(s*1.1)*.12}
+if(!reduce){ry+=((mx*.5)-ry)*.05;rx+=((my*.2)-rx)*.05;wr.rotation.z=.95+Math.sin(s*.7)*.06;nut.rotation.z=s*.6;root.position.y=Math.sin(s*1.1)*.12}
 root.rotation.y=-.35+ry;root.rotation.x=rx;R.render(scene,cam)}
 if(reduce){setTimeout(()=>frame(0),50);setTimeout(()=>frame(0),900)}else R.setAnimationLoop(frame);
 }

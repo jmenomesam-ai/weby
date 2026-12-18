@@ -112,7 +112,7 @@ Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.j
 function start(THREE,RoomEnvironment){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
   host.prepend(renderer.domElement);
@@ -149,7 +149,7 @@ function start(THREE,RoomEnvironment){
   root.add(new THREE.Mesh(new THREE.TubeGeometry(thr,80,.022,6),P(0x8d1f2f,{roughness:.85})));
   // náprstek
   const thim=[[0,1.0],[.35,1.0],[.5,.9],[.56,.6],[.6,.1],[.62,0],[.7,-.05],[.7,-.12]];
-  const dm=new THREE.Mesh(new THREE.LatheGeometry(V([[0,.78],[.2,.77],[.34,.66],[.4,.4],[.43,.08],[.5,.04],[.5,0],[.0,0]].map(a=>[a[0],a[1]])),64),brass);dm.castShadow=true;dm.position.set(1.7,0,-1.1);dm.scale.setScalar(1.15);root.add(dm);
+  const dm=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[.5,0],[.5,.04],[.43,.08],[.4,.4],[.34,.66],[.2,.77],[0,.78]]),64),brass);dm.castShadow=true;dm.position.set(1.7,0,-1.1);dm.scale.setScalar(1.5);root.add(dm);
   // jiskry
   const sp=[];for(let i=0;i<18;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),new THREE.MeshBasicMaterial({color:0xf3d79a}));m.userData={a:Math.random()*6.28,r:1+Math.random()*2.2,y:.3+Math.random()*3.2,s:.1+Math.random()*.2};root.add(m);sp.push(m)}
   const ptr={x:0,y:0};
@@ -162,7 +162,7 @@ function start(THREE,RoomEnvironment){
     root.rotation.y=-.35+Math.sin(t*.25)*.5+ptr.x*.3;
     needle.position.y=1.75+Math.sin(t*.9)*.05;
     sp.forEach(m=>{const u=m.userData,a=u.a+t*u.s;m.position.set(Math.cos(a)*u.r,u.y+Math.sin(t+u.a)*.1,Math.sin(a)*u.r)});
-    const asp=host.clientWidth/host.clientHeight;const R=asp<1?18:Math.max(12,11/asp*1.2);
+    const asp=host.clientWidth/host.clientHeight;const R=asp<1?15.5:Math.max(11,11/asp*1.02);
     cam.position.set(0,3.2-ptr.y*.5,R);cam.lookAt(0,1.4,0);
     renderer.render(scene,cam);
     if(!reduce&&vis)raf=requestAnimationFrame(loop);

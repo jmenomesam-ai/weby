@@ -142,7 +142,7 @@ scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.
 const cam=new THREE.PerspectiveCamera(30,1,.1,100);
 const G=new THREE.Group();scene.add(G);
 function size(){const w=wrap.clientWidth,h=wrap.clientHeight,a=w/h;R.setSize(w,h,false);cam.aspect=a;
- cam.position.set(0,5.5,a>1?17:(a>.95?19:24));cam.lookAt(0,.8,0);cam.updateProjectionMatrix()}
+ const dz=Math.max(17,7.4/(Math.tan(THREE.MathUtils.degToRad(15))*a));cam.position.set(0,5.5+(dz-17)*.22,dz);cam.lookAt(0,1.2,0);cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 const sun=new THREE.DirectionalLight(0xfff2de,2.8);sun.position.set(-6,10,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
