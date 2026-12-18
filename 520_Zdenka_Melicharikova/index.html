@@ -80,7 +80,7 @@ footer{background:#14281a;color:#a9c192;text-align:center;font-size:14px;padding
 <div class="wrap"><nav><a class="logo" href="#top">Zdeňka Melichaříková</a><a class="btn" href="tel:+420604785598" style="min-height:46px;padding:0 20px">604 785 598</a></nav>
 <div class="card"><h1>Vše pro <span>zahrádku</span> na jednom místě</h1><p>Semena, cibuloviny, sadba hlívy i žampiónů, květináče a zahradní potřeby ve Vsetíně.</p><div class="cta"><a class="btn" href="tel:+420604785598">Zavolat 604 785 598</a><a class="btn line" href="#nabidka">Co nabízíme</a></div><span class="rate">100 % spokojenosti · 2 hodnocení na Firmy.cz</span></div></div></div>
 
-<section id="nabidka"><div class="wrap split"><div><div class="kicker">Prodejna ve Vsetíně</div><h2>Od semínka po hotový záhon</h2><p>Specializujeme se na prodej semen osiv, cibulovin, sadby hlívy i žampiónů, květináčů, užitné keramiky a aranžovacích potřeb. Nabízíme také hnojiva, substráty, plachty, fólie, zahradní nářadí, hadice a postřikovače.</p>
+<section id="nabidka"><div class="wrap split"><div><div class="kicker">Prodejna ve Vsetíně</div><h2>Od semínka po hotový záhon</h2><p>Specializujeme se na prodej semen a osiv, cibulovin, sadby hlívy i žampiónů, květináčů, užitné keramiky a aranžovacích potřeb. Nabízíme také hnojiva, substráty, plachty, fólie, zahradní nářadí, hadice a postřikovače.</p>
 <ul class="blobs"><li>Semena a osiva</li><li>Cibuloviny</li><li>Sadba hlívy a žampiónů</li><li>Květináče a užitná keramika</li><li>Aranžovací potřeby</li><li>Hnojiva a substráty</li><li>Plachty a fólie</li><li>Nářadí, hadice, postřikovače</li></ul></div>
 <div class="blobimg"><img src="img/f1.jpg" width="1200" height="800" alt="Vchod do prodejny ve Vsetíně s ukázkami sortimentu a tabulí u dveří" loading="lazy"></div></div></section>
 
@@ -133,7 +133,7 @@ plant.add(new THREE.Mesh(new THREE.TubeGeometry(curve,30,.07,10),leaf));
 const leaves=[];
 [[.5,1,.9],[.95,-1,1.0],[1.4,1,.8],[1.85,-1,.7],[2.3,1,.5]].forEach(([y,s,k],i)=>{const g=new THREE.Group();g.position.set(0,y,0);const m=new THREE.Mesh(new THREE.SphereGeometry(.5,24,16),i%2?leaf2:leaf);m.scale.set(1,.09,.52);m.position.x=.5*s*k;g.add(m);g.userData={s,i};plant.add(g);leaves.push(g)});
 // houby hlívy
-const mush=new THREE.Group();mush.position.set(2.8,0,.9);world.add(mush);
+const mush=new THREE.Group();mush.position.set(2.15,0,1.25);mush.scale.setScalar(.85);world.add(mush);
 [[0,0,.55,0xcfc2ad],[.75,.25,.42,0xb9a98f],[-.5,.55,.36,0xd9cdb8]].forEach(([x,z,r,col])=>{const g=new THREE.Group();g.position.set(x,0,z);
  const st=new THREE.Mesh(new THREE.CylinderGeometry(r*.22,r*.3,r*1.2,16),M(0xf3ead9,.6));st.position.y=r*.6;g.add(st);
  const cap=new THREE.Mesh(new THREE.SphereGeometry(r,32,16,0,Math.PI*2,0,Math.PI/2),M(col,.5,0,.4));cap.scale.set(1.25,.55,1.1);cap.position.y=r*1.2;g.add(cap);mush.add(g)});
@@ -159,7 +159,7 @@ const skip=new Set([floor]);
 world.traverse(o=>{if(o.isMesh&&!skip.has(o)&&!o.userData.nos){o.castShadow=true;o.receiveShadow=true}});
 const cl=new THREE.Clock();
 function size(){const w=host.clientWidth||420,h=host.clientHeight||520;renderer.setSize(w,h);cam.aspect=w/h;
- const k=w/h<.85?1.25:1;cam.position.set(S.cam[0],S.cam[1],S.cam[2]*k);cam.lookAt(...S.look);cam.fov=S.fov||32;cam.updateProjectionMatrix()}
+ const k=w/h<.85?1.25:(innerWidth<900&&w/h>1.2?.8:1);cam.position.set(S.cam[0],S.cam[1],S.cam[2]*k);cam.lookAt(...S.look);cam.fov=S.fov||32;cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 function frame(){mouse.x+=(tx-mouse.x)*.04;mouse.y+=(ty-mouse.y)*.04;S.update(cl.getElapsedTime()+3,mouse);renderer.render(scene,cam)}
 if(reduce){S.update(S.still||5,mouse);renderer.render(scene,cam)}else renderer.setAnimationLoop(frame);

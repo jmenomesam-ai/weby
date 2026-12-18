@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ŠETRA, spol. s r.o. – ručně vyráběné listové těsto, Brno-Husovice</title>
+<meta name="description" content="Výroba listového těsta ručním způsobem a pekařských výrobků z listového těsta. Brno-Husovice, Rotalova 801/85.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#faf8f3;--birch:#e6cfa8;--birch2:#f1e4cb;--sage:#8aa08a;--sage2:#e5ebe1;--ink:#33372f;--mut:#6b7066}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind',system-ui,sans-serif;font-size:1.08rem;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Spectral',Georgia,serif;font-weight:300;margin:0;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.strip{background:var(--ink);color:#eceee6;text-align:center;font-size:.82rem;padding:.45rem 1rem;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.6rem;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;white-space:nowrap;border-radius:2px}
+.btn:hover{background:var(--sage)}
+.btn.out{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.out:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;min-height:min(740px,calc(100vh - 28px))}
+.vis{position:relative;background:linear-gradient(180deg,#fdfcf9 0%,#f3ecdd 100%);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.txt{display:flex;flex-direction:column;padding:clamp(1.2rem,3vw,2rem) clamp(1.2rem,5vw,4.5rem) clamp(2rem,5vw,3.5rem)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{font-family:'Spectral',serif;font-size:1.6rem;letter-spacing:.14em;text-decoration:none}
+.copy{margin:auto 0;padding:2rem 0}
+.copy small{color:var(--sage);letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;font-weight:600}
+.copy h1{font-size:clamp(2.4rem,4.4vw,3.9rem);margin:.8rem 0 1rem}
+.copy h1 em{color:var(--sage)}
+.copy p{margin:0 0 1.8rem;color:var(--mut);max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.layers{background:var(--sage2);padding:clamp(2.5rem,6vw,5rem) 0}
+.layers h2{padding:0 clamp(1rem,5vw,4.5rem);font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:1.6rem}
+.track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem clamp(1rem,5vw,4.5rem) 1rem}
+.lay{flex:0 0 min(340px,80vw);scroll-snap-align:start;background:#fff;padding:1.8rem 1.6rem 2rem;border-bottom:6px solid var(--birch)}
+.lay:nth-child(2){border-color:var(--sage)}.lay:nth-child(3){border-color:#d8b27a}
+.lay span{font-family:'Spectral',serif;font-style:italic;color:var(--sage);font-size:1.3rem}
+.lay h3{font-size:1.5rem;margin:.4rem 0 .5rem;font-weight:400}
+.lay p{margin:0;color:var(--mut)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);max-width:1100px;margin:0 auto;padding:clamp(3rem,7vw,6rem) clamp(1rem,5vw,3rem)}
+.contact h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:1rem}
+.tel{display:block;font-family:'Spectral',serif;font-size:clamp(1.8rem,5.8vw,3.3rem);text-decoration:none;color:var(--ink);border-bottom:2px solid var(--sage);padding-bottom:.2rem;line-height:1.1;margin-bottom:1.2rem;width:fit-content;max-width:100%}
+address{font-style:normal;margin-bottom:.8rem}
+.contact p{margin:.3rem 0}
+form{display:grid;gap:1rem;padding:clamp(1.3rem,3vw,2rem);background:#fff;border:1px solid #e9e4d6}
+label{display:grid;gap:.3rem;font-size:.9rem;color:var(--mut)}
+input,textarea{font:inherit;padding:.75rem .9rem;border:1px solid #d8d3c3;background:var(--bg);min-height:46px;width:100%;color:var(--ink);border-radius:2px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--sage);outline:none}
+footer{padding:1.5rem 1rem 5.5rem;text-align:center;font-size:.88rem;color:var(--mut)}
+.float{position:fixed;right:1rem;bottom:1rem;z-index:20;display:none;min-height:52px;padding:0 1.6rem;box-shadow:0 8px 24px #0003}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .vis{height:360px;order:-1}
+ .contact{grid-template-columns:1fr}
+ .float{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: ŠETRA, spol. s r.o. – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero">
+ <div class="txt">
+  <div class="top"><a class="logo" href="#">ŠETRA</a><a class="btn" href="tel:+420736484466">Zavolat</a></div>
+  <div class="copy">
+   <small>Brno-Husovice</small>
+   <h1>Listové těsto, <em>vrstva po vrstvě</em>.</h1>
+   <p>Vyrábíme listové těsto ručním způsobem a také pekařské výrobky z listového těsta.</p>
+   <div class="acts"><a class="btn" href="tel:+420736484466">Zavolat 736 484 466</a><a class="btn out" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+ </div>
+ <div class="vis">
+  <div id="stage" aria-label="Trojrozměrná scéna: vrstvené listové těsto a váleček">
+   <canvas id="c"></canvas>
+   <div class="fb"><svg viewBox="0 0 240 200" width="60%" role="img" aria-label="Vrstvy těsta"><g fill="#f3e3c2" stroke="#d8b27a" stroke-width="2"><rect x="50" y="60" width="140" height="14" rx="6"/><rect x="50" y="82" width="140" height="14" rx="6"/><rect x="50" y="104" width="140" height="14" rx="6"/><rect x="50" y="126" width="140" height="14" rx="6"/></g></svg></div>
+  </div>
+ </div>
+</div>
+
+<section class="layers" aria-labelledby="l1">
+ <h2 id="l1">Co děláme</h2>
+ <div class="track" tabindex="0">
+  <article class="lay"><span>I.</span><h3>Listové těsto</h3><p>Výroba listového těsta ručním způsobem.</p></article>
+  <article class="lay"><span>II.</span><h3>Pekařské výrobky</h3><p>Pekařské výrobky z listového těsta.</p></article>
+  <article class="lay"><span>III.</span><h3>Pro firmy i pro vás</h3><p>Zavolejte a domluvíme, co potřebujete.</p></article>
+ </div>
+</section>
+
+<section id="kontakt" class="contact">
+ <div>
+  <h2>Kontakt</h2>
+  <a class="tel" href="tel:+420736484466">+420 736 484 466</a>
+  <address>Rotalova 801/85<br>614 00 Brno, Husovice</address>
+  <p><a href="mailto:rosicetesto@seznam.cz">rosicetesto@seznam.cz</a></p>
+  <p><a href="https://mapy.cz/zakladni?q=Rotalova%20801%2F85%2C%20614%2000%20Brno%2C%20Husovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <form id="f" data-mail="rosicetesto@seznam.cz" data-sub="Poptávka z webu">
+  <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Vaše zpráva<textarea name="zprava" required></textarea></label>
+  <button class="btn" type="submit">Odeslat poptávku</button>
+ </form>
+</section>
+</main>
+<footer>ŠETRA, spol. s r.o. · Rotalova 801/85, 614 00 Brno, Husovice</footer>
+<a class="btn float" href="tel:+420736484466" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,d=f.elements;
+var b='Jméno: '+d.jmeno.value+'\nTelefon: '+d.tel.value+'\n\n'+d.zprava.value;
+location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.sub)+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+const holder=document.getElementById('stage');
+try{
+  const THREE=await import('three');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
+  build(THREE,RoomEnvironment,RoundedBoxGeometry);
+}catch(err){holder.classList.add('nogl');}
+
+function build(THREE,RoomEnvironment,RBG){
+  const cv=document.getElementById('c');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xfff3e0,2.2);sun.position.set(-3,7,4);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=8;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:22});
+  scene.add(sun);
+
+  const mDough=new THREE.MeshStandardMaterial({color:0xf5e6c6,roughness:.85});
+  const mButter=new THREE.MeshStandardMaterial({color:0xf0cf79,roughness:.7});
+  const mWood=new THREE.MeshStandardMaterial({color:0xe2c291,roughness:.6});
+  const mWood2=new THREE.MeshStandardMaterial({color:0xc99f68,roughness:.6});
+  const mTable=new THREE.MeshStandardMaterial({color:0xefe0c3,roughness:.7});
+  const world=new THREE.Group();scene.add(world);
+  const add=(geo,mat,x,y,z,p=world)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;};
+  add(new RBG(7.6,.3,5.2,4,.08),mTable,0,-.15,0);
+  const N=26,layers=[];
+  for(let i=0;i<N;i++){const l=add(new RBG(3.3,.07,2.3,2,.025),i%2?mButter:mDough,0,.1+i*.075,0);layers.push(l);}
+  // váleček
+  const pin=new THREE.Group();pin.position.set(0,2.6,0);world.add(pin);
+  const roll=add(new THREE.CylinderGeometry(.34,.34,2.9,40),mWood,0,0,0,pin);roll.rotation.z=Math.PI/2;
+  [-1,1].forEach(s=>{const h=add(new THREE.CylinderGeometry(.1,.1,.9,16),mWood2,s*1.85,0,0,pin);h.rotation.z=Math.PI/2;add(new THREE.SphereGeometry(.14,16,12),mWood2,s*2.32,0,0,pin);});
+
+  // mouka
+  const fl=[];const fm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7});
+  for(let i=0;i<50;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.03,6,4),fm);s.userData={x:(Math.random()-.5)*4,z:(Math.random()-.5)*3,o:Math.random()};world.add(s);fl.push(s);}
+  world.position.y=-.6;world.rotation.y=-.5;
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){
+    const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;
+    cam.position.set(0,5.2,a<1.1?17:12.5);cam.lookAt(0,1,0);cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(holder);size();
+  const ease=t=>.5-.5*Math.cos(Math.PI*t);
+  function pose(t){
+    layers.forEach((l,i)=>{const k=i/N;const w=Math.max(0,Math.sin(t*.9-i*.28));l.position.y=.1+i*.075+w*k*.28;l.rotation.z=w*k*.05;l.position.x=w*k*.12;});
+    const p=(t*.18)%1,u=p<.5?ease(p*2):ease(2-p*2);
+    pin.position.set(0,2.15+.05,-1.1+u*2.2);pin.children[0].rotation.x=-t*2;
+    fl.forEach(s=>{const u2=(s.userData.o+t*.05)%1;s.position.set(s.userData.x,.4+u2*2.4,s.userData.z);s.material.opacity=Math.sin(u2*Math.PI)*.6;});
+    world.rotation.y=-.5+Math.sin(t*.25)*.25+mx*.3;world.rotation.x=my*.05;
+  }
+  const clock=new THREE.Clock();
+  function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){pose(1.5);renderer.render(scene,cam);}else tick();
+}
+</script>
+</body>
+</html>

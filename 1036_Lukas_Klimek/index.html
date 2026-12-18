@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lukáš Klímek – hodinový manžel, Olomouc</title>
+<meta name="description" content="Hodinový manžel v Olomouci: vrtání a montáž poliček, zavěšení obrazů, drobné opravy a údržba domácnosti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--wall:#f4f1ea;--oak:#d8b88b;--oak2:#b98f5c;--sage:#8fa58b;--sage-d:#4f6650;--ink:#25302a;--mut:#667068;--line:#e2dcd0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,sans-serif;background:var(--wall);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
+.strip{background:var(--sage-d);color:#f4f1ea;text-align:center;font-size:.82rem;padding:.45rem 1rem;letter-spacing:.01em}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1.2rem,5vw,4rem)}
+.logo{font-family:'Newsreader',serif;font-size:1.35rem;text-decoration:none;font-weight:500;display:flex;align-items:center;gap:.6rem}
+.logo i{width:.9rem;height:.9rem;border-radius:50% 50% 50% 0;background:var(--sage);display:inline-block;transform:rotate(-45deg)}
+.hdtel{font-weight:600;text-decoration:none;border:1.5px solid var(--sage-d);border-radius:99px;padding:.55rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hdtel:hover{background:var(--sage-d);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1rem,3vw,3rem);align-items:center;padding:1rem clamp(1.2rem,5vw,4rem) 4rem;max-width:1400px;margin:auto}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;color:var(--sage-d);font-weight:600}
+h1{font-family:'Newsreader',serif;font-weight:400;font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02;margin:.8rem 0 1.2rem;letter-spacing:-.02em}
+h1 em{color:var(--sage-d)}
+.lead{font-size:1.12rem;color:var(--mut);max-width:34rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.6rem;border-radius:99px;font-weight:600;text-decoration:none;background:var(--sage-d);color:#fff;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#3d513e}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+#scene{position:relative;aspect-ratio:1/1.05;max-height:78vh;width:100%;border-radius:2rem;background:linear-gradient(160deg,#ece7dc,#f9f6f0);overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,50,30,.35)}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{display:none;position:absolute;inset:0;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+.hint{position:absolute;left:1.2rem;bottom:1rem;font-size:.78rem;color:var(--mut);background:#ffffffb0;padding:.25rem .7rem;border-radius:99px}
+section{padding:4.5rem clamp(1.2rem,5vw,4rem);max-width:1400px;margin:auto}
+h2{font-family:'Newsreader',serif;font-weight:400;font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.1;letter-spacing:-.015em;margin-bottom:2rem}
+.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.sv article{background:#fff;border-radius:1.6rem;padding:2rem 1.8rem;box-shadow:0 12px 30px -20px rgba(60,50,30,.4)}
+.sv svg{width:52px;height:52px;margin-bottom:1.2rem}
+.sv h3{font-family:'Newsreader',serif;font-weight:500;font-size:1.5rem;margin-bottom:.5rem}
+.sv p{color:var(--mut)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split img{width:100%;border-radius:1.6rem;display:block;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 60px -30px rgba(60,50,30,.45)}
+.rate{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;background:#fff;padding:.6rem 1.1rem;border-radius:99px;font-weight:600}
+.rate b{color:var(--sage-d)}
+#kontakt{background:#fff;border-radius:2.4rem;margin-bottom:4rem}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.bigtel{display:block;font-family:'Newsreader',serif;font-size:clamp(2rem,4.4vw,3.6rem);text-decoration:none;color:var(--sage-d);line-height:1.1;margin-bottom:1.2rem;white-space:nowrap}
+.cl p{margin:.3rem 0}
+.cl a{text-underline-offset:3px;overflow-wrap:anywhere}
+form{display:grid;gap:.9rem}
+label{font-size:.85rem;font-weight:600;display:grid;gap:.3rem}
+input,textarea{font:inherit;border:1.5px solid var(--line);border-radius:1rem;padding:.8rem 1rem;background:var(--wall);min-height:46px;width:100%}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 1rem 6rem}
+.fab{display:none;position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--sage-d);color:#fff;text-decoration:none;font-weight:700;min-height:52px;padding:.9rem 1.5rem;border-radius:99px;box-shadow:0 10px 25px rgba(30,50,30,.4)}
+@media(max-width:900px){.hero,.split,.kgrid{grid-template-columns:minmax(0,1fr)}.sv{grid-template-columns:minmax(0,1fr)}#scene{aspect-ratio:1/1.1}.fab{display:inline-flex;align-items:center}.hdtel{font-size:.9rem;padding:.5rem .9rem}.split img{aspect-ratio:4/3}}
+@media(max-width:420px){.logo{font-size:1.1rem}.logo i{display:none}.bigtel{font-size:1.75rem}.hdtel{padding:.5rem .7rem;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Lukáš Klímek – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#"><i></i>Lukáš Klímek</a>
+  <a class="hdtel" href="tel:+420730622157">730 622 157</a>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <p class="eyebrow">Hodinový manžel · Olomouc</p>
+    <h1>Co je doma <em>křivě</em>, srovnám do vodováhy.</h1>
+    <p class="lead">Potřebujete doma něco opravit, namontovat nebo připevnit, ale nemáte na to čas nebo potřebné nářadí? Rád vám pomohu. Nabízím spolehlivé služby hodinového manžela pro byty a rodinné domy.</p>
+    <div class="btns"><a class="btn" href="tel:+420730622157">Zavolat 730 622 157</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: police, obraz a vodováha">
+    <svg class="fb" viewBox="0 0 400 420" aria-hidden="true"><rect width="400" height="420" fill="#f1ede6"/><g transform="rotate(-4 200 150)"><rect x="110" y="70" width="180" height="150" rx="6" fill="#d8b88b"/><rect x="122" y="82" width="156" height="126" fill="#fbf8f2"/><path d="M160 200v-60a40 40 0 0 1 80 0v60z" fill="#8fa58b"/></g><rect x="60" y="300" width="280" height="18" rx="8" fill="#d8b88b"/><rect x="120" y="270" width="160" height="22" rx="8" fill="#8fa58b"/><circle cx="200" cy="281" r="6" fill="#f4f1ea"/></svg>
+    <span class="hint">Pohybem myši nakloníte obraz</span>
+  </div>
+</div>
+
+<section id="sluzby">
+  <p class="eyebrow">S čím pomohu</p>
+  <h2>Drobné práce, které se doma hromadí.</h2>
+  <div class="sv">
+    <article>
+      <svg viewBox="0 0 52 52" fill="none" stroke="#4f6650" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="30" width="42" height="7" rx="3.5"/><path d="M14 30V18h10v12M31 30V12h8v18"/><path d="M10 37v5M42 37v5"/></svg>
+      <h3>Vrtání a montáž poliček</h3><p>Police a držáky pověsím tak, aby seděly rovně a pevně držely.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 52 52" fill="none" stroke="#4f6650" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="36" height="28" rx="3"/><path d="M26 4v10M20 8l6-4 6 4"/><path d="M15 36v-9a11 11 0 0 1 22 0v9"/></svg>
+      <h3>Zavěšení obrazu</h3><p>Obrazy a dekorace na stěnu ve správné výšce a bez překvapení.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 52 52" fill="none" stroke="#4f6650" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 44l20-20"/><path d="M30 10a10 10 0 0 0 11 14l-7-3-3-7z"/><path d="M26 26l-2 2"/><circle cx="12" cy="40" r="2"/></svg>
+      <h3>Drobné opravy a údržba domácnosti</h3><p>Pro byty i rodinné domy. Co potřebujete doma spravit, stačí říct.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <img src="https://d48-a.sdn.cz/d_48/c_img_qH_A/nQO0xPd86TCEwoKCd9EIWaWDR/5630.jpeg?fl=res,1200,,3" alt="Dvě dřevěné police na zdi s dekoracemi" loading="lazy">
+    <div>
+      <p class="eyebrow">Hotová práce</p>
+      <h2>Police, které drží a vypadají dobře.</h2>
+      <p class="lead">Šetřete si čas i nářadí. Přijedu, vyvrtám, namontuji a po sobě uklidím tak, aby vám zbyl jen hotový výsledek.</p>
+      <div class="rate"><b>100 %</b> spokojenosti · 1 hodnocení na Firmy.cz</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="kgrid">
+    <div class="cl">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Zavolejte, domluvíme termín.</h2>
+      <a class="bigtel" href="tel:+420730622157">+420 730 622 157</a>
+      <p><a href="mailto:Lukasklimek97@seznam.cz">Lukasklimek97@seznam.cz</a></p>
+      <p>Hraniční 20/27, 779 00 Olomouc, Nová Ulice</p>
+      <p><a href="https://mapy.cz/zakladni?q=Hrani%C4%8Dn%C3%AD%2020%2F27%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jm" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>S čím vám mám pomoci?<textarea name="zp" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Lukáš Klímek · Olomouc</footer>
+<a class="fab" href="tel:+420730622157" aria-label="Zavolat Lukáši Klímkovi">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+location.href='mailto:Lukasklimek97@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl')}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+host.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,50);
+const sun=new THREE.DirectionalLight(0xfff2de,2.2);sun.position.set(-3,4,5);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:15});scene.add(sun);
+const M=(c,r=.6,m=0)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m});
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,30),M(0xf1ede6,.95));wall.position.z=-.4;wall.receiveShadow=true;scene.add(wall);
+// police
+const shelf=new THREE.Mesh(new RoundedBoxGeometry(3.4,.14,.7,5,.05),M(0xd8b88b,.55));shelf.position.set(0,-.95,.0);shelf.castShadow=shelf.receiveShadow=true;scene.add(shelf);
+// květináč
+const pot=new THREE.Mesh(new THREE.LatheGeometry([[.0,0],[.26,0],[.3,.05],[.36,.45],[.33,.48],[.0,.46]].map(p=>new THREE.Vector2(p[0],p[1])),48),M(0xf5f1ea,.35));
+pot.position.set(-1.05,-.88,.05);pot.castShadow=true;scene.add(pot);
+const leafMat=M(0x7f9a7b,.5);const plant=new THREE.Group();plant.position.set(-1.05,-.4,.05);
+for(let i=0;i<11;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.22,24,16),leafMat);l.scale.set(.45,1.5,.14);const a=i/11*Math.PI*2;
+l.position.set(Math.cos(a)*.13,.25+(i%3)*.12,Math.sin(a)*.13);l.rotation.z=-Math.cos(a)*.7;l.rotation.x=Math.sin(a)*.7;l.castShadow=true;plant.add(l)}
+scene.add(plant);
+// vodováha
+const lvl=new THREE.Group();lvl.position.set(.55,-.78,.12);
+const lb=new THREE.Mesh(new RoundedBoxGeometry(1.5,.16,.14,4,.04),M(0x8fa58b,.4));lb.castShadow=true;lvl.add(lb);
+const vial=new THREE.Mesh(new THREE.CapsuleGeometry(.04,.34,8,16),new THREE.MeshPhysicalMaterial({color:0xe9f2e1,transmission:.7,roughness:.05,thickness:.1,transparent:true,opacity:.85}));
+vial.rotation.z=Math.PI/2;vial.position.z=.075;lvl.add(vial);
+const bub=new THREE.Mesh(new THREE.SphereGeometry(.036,16,12),M(0xffffff,.2));bub.position.z=.08;lvl.add(bub);scene.add(lvl);
+// váza
+const vase=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.1,0],[.14,.14],[.08,.3],[.06,.4],[.08,.43],[.0,.43]].map(p=>new THREE.Vector2(p[0],p[1])),40),M(0x6e7f6c,.25,.1));
+vase.position.set(1.35,-.88,.1);vase.castShadow=true;scene.add(vase);
+// obraz
+const art=document.createElement('canvas');art.width=256;art.height=320;const g=art.getContext('2d');
+g.fillStyle='#fbf8f2';g.fillRect(0,0,256,320);g.fillStyle='#d9c9ad';g.beginPath();g.arc(128,180,92,Math.PI,0);g.lineTo(220,300);g.lineTo(36,300);g.fill();
+g.fillStyle='#8fa58b';g.beginPath();g.arc(128,200,58,Math.PI,0);g.lineTo(186,300);g.lineTo(70,300);g.fill();
+g.fillStyle='#4f6650';g.beginPath();g.arc(128,225,26,Math.PI,0);g.lineTo(154,300);g.lineTo(102,300);g.fill();
+const tex=new THREE.CanvasTexture(art);tex.colorSpace=THREE.SRGBColorSpace;
+const pic=new THREE.Group();pic.position.set(-.2,.55,-.3);
+const fr=new THREE.Mesh(new RoundedBoxGeometry(1.7,2.1,.1,5,.03),M(0xc99f6a,.5));fr.castShadow=true;pic.add(fr);
+const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.42,1.82),new THREE.MeshStandardMaterial({map:tex,roughness:.9}));cv.position.z=.056;pic.add(cv);
+const nail=new THREE.Mesh(new THREE.SphereGeometry(.04,16,12),M(0xb9b3a8,.3,.8));nail.position.set(0,1.45,-.38);scene.add(nail);
+scene.add(pic);pic.position.z=.1;
+const mouse={x:0,y:0},cur={x:0,y:0};
+addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width-.5)*2;mouse.y=((e.clientY-r.top)/r.height-.5)*2});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,.2,w/h<.9?8.4:7.2);cam.lookAt(0,-.05,0);cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+function frame(t){
+ cur.x+=(mouse.x-cur.x)*.05;cur.y+=(mouse.y-cur.y)*.05;
+ const s=reduce?0:t/1000;
+ const tilt=reduce?-.09:-.07+Math.sin(s*.7)*.035+cur.x*.09;
+ pic.rotation.z+= (tilt-pic.rotation.z)*.12;
+ pic.position.y=.55-Math.abs(Math.sin(s*.7))*0;
+ bub.position.x=Math.max(-.14,Math.min(.14,-(pic.rotation.z)*2.2));
+ plant.rotation.z=Math.sin(s*.9)*.02;
+ cam.position.x=cur.x*.35;cam.position.y=.2-cur.y*.2;cam.lookAt(0,-.05,0);
+ renderer.render(scene,cam);
+}
+if(reduce){frame(0)}else{renderer.setAnimationLoop(t=>{if(vis)frame(t)})}
+}
+</script>
+</body>
+</html>

@@ -170,7 +170,7 @@ const THREE=await import('three');
 const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<860?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 const scene=new THREE.Scene();
@@ -227,7 +227,7 @@ for(let k=0;k<3;k++){const g=new THREE.Group();g.position.set(-3.1+k*1.55,.0,-2.
  g.userData={pm,frame};panels.push(g);world.add(g)}
 world.rotation.y=-.55;
 function layout(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
- const nar=w/h<1;camera.fov=nar?46:34;camera.position.set(0,nar?12:10.4,nar?20:17.5);camera.lookAt(0,.3,0);camera.updateProjectionMatrix()}
+ const nar=w/h<1;camera.fov=nar?49:36;camera.position.set(.6,nar?12.3:10.4,nar?20.5:17.5);camera.lookAt(.6,.3,0);camera.updateProjectionMatrix()}
 layout();addEventListener('resize',layout);
 let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
 function pose(t){
@@ -237,7 +237,7 @@ function pose(t){
  for(const p of pavers){const{bx,bz,i,j}=p.userData;const l=Math.max(0,Math.sin(t*1.1-(i*.45+j*.3)));p.position.y=.06+l*.14;p.rotation.z=0}
  panels.forEach((g,k)=>{const a=.8+Math.sin(t*.35+k*.4)*.14;g.userData.pm.rotation.x=a;g.userData.frame.rotation.x=a});
  mx+=(tx-mx)*.04;my+=(ty-my)*.04;world.rotation.y=-.55+mx*.3+Math.sin(t*.15)*.06;
- camera.position.y=(stage.clientWidth/stage.clientHeight<1?12:10.4)-my*.6;camera.lookAt(0,.3,0)}
+ camera.position.y=(stage.clientWidth/stage.clientHeight<1?12.5:10.4)-my*.6;camera.lookAt(.6,.3,0)}
 const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
 function frame(){if(vis){pose(clock.getElapsedTime()+.5);renderer.render(scene,camera)}requestAnimationFrame(frame)}
 pose(1.3);renderer.render(scene,camera);stage.classList.add('ready');

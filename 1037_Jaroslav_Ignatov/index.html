@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaroslav Ignatov – hodinový manžel, Velká Kraš</title>
+<meta name="description" content="Služby hodinového manžela: montáž spotřebičů, elektroniky a nábytku, opravy vypínačů a světel, zednické práce, údržba zeleně.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--navy:#0d2a5c;--blue:#2a63c7;--sky:#dce9f9;--pale:#f1f6fc;--ink:#0b1a33;--mut:#51648a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--pale);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.strip{background:var(--navy);color:#cfe0fa;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+.hero{position:relative;min-height:min(86vh,780px);background:linear-gradient(135deg,#e7f0fb,#c9dcf3);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{display:none;position:absolute;inset:0;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+nav.top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,5vw,4rem);gap:1rem}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--navy)}
+.hdtel{font-family:'Space Grotesk',sans-serif;font-weight:600;text-decoration:none;color:#fff;background:var(--navy);border-radius:8px;padding:.6rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.card{position:relative;z-index:2;margin:clamp(5.5rem,11vh,7rem) 0 3rem clamp(1.2rem,5vw,4rem);width:min(520px,calc(100% - 2.4rem));background:#fff;border-radius:18px;padding:clamp(1.6rem,3vw,2.6rem);box-shadow:0 30px 70px -30px rgba(13,42,92,.5)}
+.tag{font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.1rem,4.2vw,3.3rem);line-height:1.05;letter-spacing:-.03em;margin:.7rem 0 1rem;color:var(--navy)}
+.card p.l{color:var(--mut);font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.4rem;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--navy)}
+.btn.o{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.o:hover{background:var(--navy);color:#fff}
+.dim{position:absolute;z-index:1;right:clamp(1rem,6vw,6rem);bottom:1.2rem;display:flex;gap:.6rem;align-items:center}
+.dim button{font-family:'Space Grotesk',sans-serif;font-weight:600;min-height:44px;padding:.5rem 1.1rem;border-radius:99px;border:1.5px solid var(--navy);background:#ffffffcc;color:var(--navy);cursor:pointer}
+.dim button:hover{background:var(--navy);color:#fff}
+section{padding:4.5rem clamp(1.2rem,5vw,4rem);max-width:1300px;margin:auto}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.9rem,3.4vw,2.9rem);letter-spacing:-.025em;line-height:1.1;color:var(--navy);margin:.5rem 0 2rem}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem}
+.row{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.4rem 0;border-top:1.5px solid #b8cbe8}
+.row svg{width:44px;height:44px}
+.row h3{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;color:var(--navy);margin-bottom:.25rem}
+.row p{color:var(--mut)}
+.call{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;margin-bottom:4rem}
+.call h2{color:#fff;margin-bottom:1rem}
+.bigcall{display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:84px;padding:1rem 1.4rem;border-radius:18px;background:#fff;color:var(--navy);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.5rem,3.4vw,2.3rem);white-space:nowrap}
+.bigcall:hover{background:var(--sky)}
+.bigcall{flex-direction:column;gap:.1rem;line-height:1.1}.bigcall small{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.call p{color:#b9cdee;margin:.35rem 0}
+.call a.m{color:#fff;text-underline-offset:3px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 1rem 6rem}
+.fab{display:none;position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--blue);color:#fff;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;min-height:52px;padding:.9rem 1.5rem;border-radius:99px;box-shadow:0 10px 25px rgba(13,42,92,.4);align-items:center}
+@media(max-width:900px){.lines,.call{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}.hero{min-height:0;display:flex;flex-direction:column}#scene{position:relative;height:340px;order:-1}.card{margin:-3rem 1.2rem 2rem;width:auto}nav.top{position:absolute}.dim{display:none}}
+@media(max-width:420px){.brand{font-size:1rem}.hdtel{padding:.5rem .75rem;font-size:.9rem}.bigcall{font-size:1.35rem;padding:1rem .4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jaroslav Ignatov – návrh k nezávaznému posouzení</div>
+<header class="hero">
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: vypínač a žárovka">
+    <svg class="fb" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="400" fill="#d5e3f6"/><rect x="380" y="130" width="120" height="120" rx="18" fill="#fff"/><rect x="415" y="150" width="50" height="80" rx="10" fill="#e6eef9" stroke="#2a63c7" stroke-width="3"/><path d="M300 0v90" stroke="#0d2a5c" stroke-width="3"/><circle cx="300" cy="140" r="42" fill="#fff6d6" stroke="#2a63c7" stroke-width="3"/></svg>
+  </div>
+  <nav class="top"><a class="brand" href="#">Jaroslav Ignatov</a><a class="hdtel" href="tel:+420722511251">722 511 251</a></nav>
+  <div class="card">
+    <p class="tag">Hodinový manžel · Velká Kraš</p>
+    <h1>Namontuji, opravím, nastavím.</h1>
+    <p class="l">Nabízím služby hodinového manžela. Provádím montáž domácích spotřebičů, elektroniky i nábytku, opravy elektrických vypínačů či světel a údržbu zeleně.</p>
+    <div class="btns"><a class="btn" href="tel:+420722511251">Zavolat 722 511 251</a><a class="btn o" href="#sluzby">Co zvládnu</a></div>
+  </div>
+  <div class="dim"><button id="tg" type="button" aria-pressed="true">Zhasnout světlo</button></div>
+</header>
+
+<main>
+<section id="sluzby">
+  <p class="tag">Služby</p>
+  <h2>Čtyři věci, na které se můžete spolehnout.</h2>
+  <div class="lines">
+    <div class="row"><svg viewBox="0 0 44 44" fill="none" stroke="#2a63c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="30" height="34" rx="4"/><circle cx="22" cy="24" r="8"/><path d="M12 11h4"/></svg><div><h3>Montáž spotřebičů, elektroniky a nábytku</h3><p>Domácí spotřebiče, elektronika i nábytek, nainstalované a zapojené tak, aby fungovaly.</p></div></div>
+    <div class="row"><svg viewBox="0 0 44 44" fill="none" stroke="#2a63c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="26" height="32" rx="5"/><rect x="17" y="12" width="10" height="20" rx="3"/><path d="M22 12v9"/></svg><div><h3>Vypínače a světla</h3><p>Opravy elektrických vypínačů či světel a slaboproud.</p></div></div>
+    <div class="row"><svg viewBox="0 0 44 44" fill="none" stroke="#2a63c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 34h34M8 34V20h12v14M20 27h14v7M24 20l8-8 6 6"/></svg><div><h3>Zednické práce</h3><p>Menší zednické práce v domě i kolem něj.</p></div></div>
+    <div class="row"><svg viewBox="0 0 44 44" fill="none" stroke="#2a63c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 38V20M22 24c-8 0-12-5-12-12 8 0 12 4 12 12zM22 28c7 0 11-4 11-10-7 0-11 3-11 10z"/></svg><div><h3>Údržba zeleně</h3><p>Péče o zahradu a okolí domu.</p></div></div>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="call">
+    <div>
+      <p class="tag" style="color:#8fb4f0">Kontakt</p>
+      <h2>Zavolejte a domluvíme se.</h2>
+      <p>Velká Kraš 357, 790 58</p>
+      <p><a class="m" href="https://mapy.cz/zakladni?q=Velk%C3%A1%20Kra%C5%A1%20357%2C%20790%2058" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+    </div>
+    <a class="bigcall" href="tel:+420722511251"><small>Zavolat</small>+420 722 511 251</a>
+  </div>
+</section>
+</main>
+<footer>© Jaroslav Ignatov · Velká Kraš</footer>
+<a class="fab" href="tel:+420722511251" aria-label="Zavolat Jaroslavu Ignatovovi">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene'),btn=document.getElementById('tg');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+host.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+scene.environmentIntensity=.8;
+const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-4,5,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=5;
+Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:20});scene.add(key);
+const M=(c,r=.5,m=0)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m});
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,30),M(0x8fb0e6,.95));wall.material.emissive=new THREE.Color(0x6f93d0);wall.material.emissiveIntensity=.5;wall.position.z=-.3;wall.receiveShadow=true;scene.add(wall);
+const root=new THREE.Group();scene.add(root);
+// deska vypínače
+const plate=new THREE.Mesh(new RoundedBoxGeometry(1.5,1.5,.14,6,.07),M(0xffffff,.25));plate.position.set(1.3,-.5,0);plate.castShadow=plate.receiveShadow=true;root.add(plate);
+const bezel=new THREE.Mesh(new RoundedBoxGeometry(.8,1.0,.06,5,.04),M(0xe3ebf6,.3));bezel.position.set(1.3,-.5,.1);root.add(bezel);
+const rock=new THREE.Mesh(new RoundedBoxGeometry(.62,.82,.14,6,.06),M(0xffffff,.2));rock.position.set(1.3,-.5,.17);rock.castShadow=true;root.add(rock);
+// kabel + žárovka
+const cab=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.4,6,.2),new THREE.Vector3(-.4,3,.2),new THREE.Vector3(-.4,1.6,.2)]),20,.03,10),M(0x0d2a5c,.5));root.add(cab);
+const sock=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.16,0],[.17,.08],[.19,.2],[.19,.4],[.0,.42]].map(p=>new THREE.Vector2(p[0],p[1])),32),M(0x1b3a73,.35,.6));sock.position.set(-.4,1.2,.2);root.add(sock);
+const glass=new THREE.Mesh(new THREE.LatheGeometry([[0,-.02],[.2,-.02],[.34,-.25],[.5,-.62],[.52,-.95],[.4,-1.25],[.2,-1.42],[0,-1.46]].map(p=>new THREE.Vector2(p[0],p[1])),48),
+ new THREE.MeshPhysicalMaterial({color:0xa9ccff,roughness:.02,metalness:0,clearcoat:1,transparent:true,opacity:.5,side:THREE.DoubleSide}));
+glass.position.set(-.4,1.22,.2);glass.rotation.x=Math.PI;glass.position.y=1.22-0;root.add(glass);
+// po otočení o PI je baňka nad paticí; srovnáme: baňka dolů
+glass.rotation.x=0;glass.position.y=1.2;
+const coreMat=new THREE.MeshStandardMaterial({color:0xfff0c8,emissive:0xffd890,emissiveIntensity:3});
+const core=new THREE.Mesh(new THREE.SphereGeometry(.17,24,16),coreMat);core.position.set(-.4,.45,.2);root.add(core);
+const fil=new THREE.Mesh(new THREE.TorusGeometry(.12,.012,8,32),coreMat);fil.position.set(-.4,.5,.2);root.add(fil);
+const lamp=new THREE.PointLight(0xffd9a0,22,14,1.6);lamp.position.set(-.4,.45,.8);scene.add(lamp);
+const gc=document.createElement('canvas');gc.width=gc.height=128;const gg=gc.getContext('2d'),gr=gg.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,236,190,1)');gr.addColorStop(.35,'rgba(255,214,140,.45)');gr.addColorStop(1,'rgba(255,200,120,0)');gg.fillStyle=gr;gg.fillRect(0,0,128,128);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(3.6,3.6,1);halo.position.set(-.4,.55,.5);root.add(halo);
+// šrouby
+const screws=[];const sm=M(0x9fb3d1,.25,.95);
+for(let i=0;i<6;i++){const g=new THREE.Group();
+ const h=new THREE.Mesh(new THREE.CylinderGeometry(.09,.07,.05,6),sm);h.position.y=.2;
+ const b=new THREE.Mesh(new THREE.CylinderGeometry(.035,.02,.4,16),sm);g.add(h,b);
+ g.userData={a:i/6*Math.PI*2,r:2.6+Math.random()*.7,y:-1.8+Math.random()*3.5,s:.2+Math.random()*.3};g.scale.setScalar(1.3);g.castShadow=true;root.add(g);screws.push(g)}
+let on=true,glow=1,target=1;
+function setOn(v){on=v;target=v?1:0;btn.textContent=v?'Zhasnout světlo':'Rozsvítit světlo';btn.setAttribute('aria-pressed',v)}
+btn.addEventListener('click',()=>setOn(!on));
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
+renderer.domElement.addEventListener('click',e=>{const r=host.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam);
+ if(ray.intersectObjects([plate,rock,glass,sock],false).length)setOn(!on)});
+const mouse={x:0,y:0},cur={x:0,y:0};
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+let desk=true;
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;desk=w>900&&w/h>1.2;
+ cam.fov=desk?30:34;cam.position.z=desk?12:(w/h<1?15:12.5);root.position.x=desk?0:-.6;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+function frame(t){const s=reduce?0:t/1000;
+ cur.x+=(mouse.x-cur.x)*.05;cur.y+=(mouse.y-cur.y)*.05;
+ glow+=(target-glow)*.12;
+ coreMat.emissiveIntensity=.05+glow*3;halo.material.opacity=glow*.9;lamp.intensity=glow*22;
+ scene.environmentIntensity=.35+glow*.45;
+ rock.rotation.x=(on?-1:1)*.22;
+ screws.forEach(g=>{const a=g.userData.a+s*g.userData.s;g.position.set(.2+Math.cos(a)*g.userData.r*.9,g.userData.y+Math.sin(s*.6+g.userData.a)*.2,.8+Math.sin(a)*1.2);g.rotation.set(s*.6+g.userData.a,s*.4,a)});
+ fil.rotation.z=s*.5;
+ const lx=desk?-.9:0;cam.position.x=lx+cur.x*1.4;cam.position.y=-.4-cur.y*.8;cam.lookAt(lx,-.4,0);
+ renderer.render(scene,cam)}
+if(reduce)frame(0);else renderer.setAnimationLoop(t=>{if(vis)frame(t)})
+}
+</script>
+</body>
+</html>

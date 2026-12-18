@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michal Švéda – vodoinstalatér, topenář a plynař, Plumlov</title>
+<meta name="description" content="Vodoinstalatérské, topenářské a plynařské práce. Plumlov.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f7eddb;--sand:#ecd9b8;--terra:#c2603a;--terra-d:#9a4626;--olive:#69703d;--sea:#2d6073;--ink:#33271c;--mut:#715f4b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;font-size:1.05rem;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:6px}
+.strip{background:var(--olive);color:#f3efd9;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+.tiles{height:26px;background:var(--terra);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='26'><g fill='none' stroke='%23f7eddb' stroke-width='2'><path d='M0 13 Q13 0 26 13 T52 13'/></g><circle cx='26' cy='13' r='2.5' fill='%23f7eddb'/></svg>")}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1.2rem,5vw,4rem)}
+.brand{font-family:'Gloock',serif;font-size:1.5rem;text-decoration:none;color:var(--terra-d)}
+.hdtel{font-weight:600;text-decoration:none;background:var(--terra);color:#fff;padding:.6rem 1.2rem;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hdtel:hover{background:var(--terra-d)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;max-width:1300px;margin:auto;padding:1rem clamp(1.2rem,5vw,4rem) 4rem}
+#scene{position:relative;aspect-ratio:3/4;width:100%;max-height:82vh;border-radius:999px 999px 1.2rem 1.2rem;overflow:hidden;background:linear-gradient(#f9d9a8,#f2bb8b 55%,#e6a478);border:8px solid #fff7e8;box-shadow:0 0 0 3px var(--terra),0 30px 60px -30px rgba(120,60,20,.6);margin:auto}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{display:none;position:absolute;inset:0;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+.kick{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);font-weight:600}
+h1{font-family:'Gloock',serif;font-weight:400;font-size:clamp(2.7rem,5.4vw,4.8rem);line-height:1.04;color:var(--terra-d);margin:.8rem 0 1.2rem}
+.lead{font-size:1.2rem;color:var(--mut);max-width:30rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.7rem;border-radius:99px;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--terra-d)}
+.btn.o{background:transparent;color:var(--sea);box-shadow:inset 0 0 0 2px var(--sea)}
+.btn.o:hover{background:var(--sea);color:#fff}
+section{max-width:1300px;margin:auto;padding:4rem clamp(1.2rem,5vw,4rem)}
+h2{font-family:'Gloock',serif;font-weight:400;font-size:clamp(2rem,3.6vw,3rem);color:var(--terra-d);line-height:1.1;margin:.5rem 0 2.2rem}
+.arcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.arcs article{background:var(--sand);border-radius:999px 999px 1.2rem 1.2rem;padding:4rem 1.8rem 2.2rem;text-align:center;position:relative}
+.arcs article:nth-child(2){background:#e3c9a0;transform:translateY(1.2rem)}
+.arcs svg{position:absolute;top:1.3rem;left:50%;transform:translateX(-50%);width:44px;height:44px}
+.arcs h3{font-family:'Gloock',serif;font-weight:400;font-size:1.5rem;color:var(--terra-d);margin-bottom:.4rem;margin-top:1rem}
+.arcs p{color:var(--mut)}
+.arcs{padding-bottom:1.5rem}
+#kontakt{background:var(--terra-d);color:#fbeedb;max-width:none;padding:0}
+.kin{max-width:1300px;margin:auto;padding:4rem clamp(1.2rem,5vw,4rem);display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+#kontakt h2{color:#fff}
+.bigtel{display:block;font-family:'Gloock',serif;font-size:clamp(2rem,4.4vw,3.4rem);color:#fff;text-decoration:none;line-height:1.1;margin-bottom:1rem;white-space:nowrap}
+.bigtel:hover{color:var(--sand)}
+#kontakt p{margin:.3rem 0}
+#kontakt a.m{text-underline-offset:3px;overflow-wrap:anywhere}
+form{display:grid;gap:.8rem}
+label{font-size:.88rem;font-weight:600;display:grid;gap:.3rem}
+input,textarea{font:inherit;color:var(--ink);border:0;border-radius:14px;padding:.8rem 1rem;background:#fff8ea;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{background:var(--cream);color:var(--terra-d)}
+form .btn:hover{background:#fff}
+footer{background:var(--terra-d);text-align:center;color:#e8c9ad;font-size:.85rem;padding:0 1rem 6rem}
+.fab{display:none;position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;min-height:52px;padding:.9rem 1.5rem;border-radius:99px;box-shadow:0 10px 25px rgba(80,30,10,.4);align-items:center}
+@media(max-width:900px){.hero,.kin{grid-template-columns:minmax(0,1fr)}.arcs{grid-template-columns:minmax(0,1fr)}.arcs article:nth-child(2){transform:none}#scene{max-width:420px}.fab{display:inline-flex}}
+@media(max-width:420px){.brand{font-size:1.2rem}.hdtel{padding:.5rem .75rem;font-size:.9rem}.bigtel{font-size:1.75rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Michal Švéda – návrh k nezávaznému posouzení</div>
+<div class="tiles" aria-hidden="true"></div>
+<header><a class="brand" href="#">Michal Švéda</a><a class="hdtel" href="tel:+420602501244">602 501 244</a></header>
+<main>
+<div class="hero">
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: mosazný kulový kohout na měděném potrubí a kapky vody">
+    <svg class="fb" viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#f2bb8b"/><rect x="30" y="220" width="240" height="38" rx="19" fill="#b87333"/><rect x="115" y="190" width="70" height="98" rx="30" fill="#c9a23a"/><rect x="95" y="150" width="110" height="18" rx="9" fill="#c2603a"/></svg>
+  </div>
+  <div>
+    <p class="kick">Vodoinstalatér · topenář · plynař</p>
+    <h1>Když teče, hřeje a hoří, jak má.</h1>
+    <p class="lead">Provádím vodoinstalatérské, topenářské a plynařské práce. Působím v Plumlově a okolí.</p>
+    <div class="btns"><a class="btn" href="tel:+420602501244">Zavolat 602 501 244</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+</div>
+<section id="sluzby">
+  <p class="kick">Obory</p>
+  <h2>Tři řemesla pod jednou střechou.</h2>
+  <div class="arcs">
+    <article><svg viewBox="0 0 44 44" fill="none" stroke="#9a4626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5c7 9 11 14 11 20a11 11 0 0 1-22 0c0-6 4-11 11-20z"/></svg><h3>Vodoinstalace</h3><p>Vodoinstalatérské práce pro domácnosti.</p></article>
+    <article><svg viewBox="0 0 44 44" fill="none" stroke="#9a4626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="28" height="24" rx="3"/><path d="M15 10v24M22 10v24M29 10v24M12 38v-4M32 38v-4"/></svg><h3>Topení</h3><p>Topenářské práce od drobných oprav po montáž.</p></article>
+    <article><svg viewBox="0 0 44 44" fill="none" stroke="#9a4626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c2 7 9 10 9 18a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 2 5 4 5 0-6-1-9 1-15z"/></svg><h3>Plyn</h3><p>Plynařské práce provedené s péčí.</p></article>
+  </div>
+</section>
+<section id="kontakt">
+  <div class="kin">
+    <div>
+      <p class="kick" style="color:#f0cfa6">Kontakt</p>
+      <h2>Domluvme se.</h2>
+      <a class="bigtel" href="tel:+420602501244">+420 602 501 244</a>
+      <p><a href="mailto:norsveda@seznam.cz">norsveda@seznam.cz</a></p>
+      <p>Lesnická 464, 798 03 Plumlov</p>
+      <p><a class="m" href="https://mapy.cz/zakladni?q=Lesnick%C3%A1%20464%2C%20798%2003%20Plumlov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jm" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete vyřešit?<textarea name="zp" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Michal Švéda · Plumlov</footer>
+<a class="fab" href="tel:+420602501244" aria-label="Zavolat Michalu Švédovi">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:norsveda@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+host.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+const sun=new THREE.DirectionalLight(0xffe2b8,2.6);sun.position.set(-4,5,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=4;
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:20});scene.add(sun);
+const M=(c,r,m)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,clearcoat:.3});
+const copper=M(0xc4743a,.28,1),brass=M(0xd1a63e,.24,1),terra=M(0xc2603a,.5,0);
+const root=new THREE.Group();scene.add(root);
+const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;root.add(o);return o};
+// potrubí: vlevo rovné, vpravo koleno dolů
+const pipeL=add(new THREE.CylinderGeometry(.22,.22,2.2,40),copper,-1.9,0,0);pipeL.rotation.z=Math.PI/2;
+const path=new THREE.CurvePath();
+path.add(new THREE.LineCurve3(new THREE.Vector3(.9,0,0),new THREE.Vector3(1.5,0,0)));
+path.add(new THREE.QuadraticBezierCurve3(new THREE.Vector3(1.5,0,0),new THREE.Vector3(2.1,0,0),new THREE.Vector3(2.1,-.6,0)));
+path.add(new THREE.LineCurve3(new THREE.Vector3(2.1,-.6,0),new THREE.Vector3(2.1,-1.1,0)));
+add(new THREE.TubeGeometry(path,60,.22,32),copper,0,0,0);
+// těleso kohoutu
+const body=add(new THREE.LatheGeometry([[0,-.62],[.3,-.62],[.5,-.45],[.62,-.1],[.62,.1],[.5,.45],[.3,.62],[0,.62]].map(p=>new THREE.Vector2(p[0],p[1])),48),brass,0,0,0);body.rotation.z=Math.PI/2;body.scale.set(1,1,1);
+body.rotation.set(0,0,Math.PI/2);
+const bodyV=add(new THREE.SphereGeometry(.62,48,32),brass,0,0,0);bodyV.scale.set(1.05,1,1);body.visible=false;
+// šestihranné matice
+for(const x of [-.95,.95]){const n=add(new THREE.CylinderGeometry(.4,.4,.3,6),brass,x,0,0);n.rotation.z=Math.PI/2;n.rotation.x=.3}
+// dřík + páka
+const stem=add(new THREE.CylinderGeometry(.14,.18,.6,32),brass,0,.7,0);
+const lever=new THREE.Group();lever.position.set(0,1.12,0);root.add(lever);
+const hnd=new THREE.Mesh(new THREE.CapsuleGeometry(.1,2.0,12,24),terra);hnd.rotation.z=Math.PI/2;hnd.position.x=.8;hnd.castShadow=true;lever.add(hnd);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.18,32),brass);lever.add(hub);
+// miska + kapky
+const bowl=add(new THREE.LatheGeometry([[0,-.02],[.55,-.02],[.75,.15],[.85,.5],[.8,.52],[.7,.2],[.5,.06],[0,.05]].map(p=>new THREE.Vector2(p[0],p[1])),48),terra,2.1,-2.1,0);
+const dropG=new THREE.SphereGeometry(.07,16,12);dropG.scale(1,1.5,1);
+const dropM=new THREE.MeshPhysicalMaterial({color:0x7fc4dd,roughness:.05,transmission:0,transparent:true,opacity:.85,clearcoat:1});
+const N=10,drops=new THREE.InstancedMesh(dropG,dropM,N);root.add(drops);
+const dm=new THREE.Object3D();
+const mouse={x:0,y:0},cur={x:0,y:0};
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,.5,w/h<.8?16.5:15);cam.lookAt(.3,-.6,0);cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+function frame(t){const s=reduce?0:t/1000;
+ cur.x+=(mouse.x-cur.x)*.05;cur.y+=(mouse.y-cur.y)*.05;
+ lever.rotation.y=(reduce?.6:Math.sin(s*.8)*.9+.5)+cur.x*1.2;
+ root.rotation.y=-.35+cur.x*.35;root.rotation.x=cur.y*.1;
+ for(let i=0;i<N;i++){const k=((s*.9+i/N)%1);dm.position.set(2.1,-1.15-k*k*1.95,0);dm.scale.setScalar(k<.02?0.01:1);dm.updateMatrix();drops.setMatrixAt(i,dm.matrix)}
+ drops.instanceMatrix.needsUpdate=true;
+ renderer.render(scene,cam)}
+if(reduce)frame(0);else renderer.setAnimationLoop(t=>{if(vis)frame(t)})
+}
+</script>
+</body>
+</html>

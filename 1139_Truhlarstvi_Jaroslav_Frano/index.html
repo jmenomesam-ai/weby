@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truhlářství Jaroslav Fraňo – Mikulov</title>
+<meta name="description" content="Výroba všeho možného ze dřeva: od kuchyňského prkýnka přes nábytek po terasu nebo pergolu. Montáž nábytku, pokládka podlah, dekorativní předměty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#fbfaf6;--sage:#8fab94;--sage2:#5f7f66;--wood:#d9bf9b;--ink:#25302a;--mut:#667068;--line:#e4e1d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:18px;overflow-x:hidden}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage2);outline-offset:3px}
+.demo{background:var(--sage2);color:#fff;font-size:13px;text-align:center;padding:7px 12px;font-weight:500}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,4vw,60px)}
+.brand{font-family:'Young Serif';font-size:21px;text-decoration:none}
+.hp{background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border-radius:40px;padding:11px 22px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hp:hover{background:var(--sage2)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px);padding:0 clamp(18px,4vw,60px);max-width:1400px;margin:0 auto}
+.sticky{position:sticky;top:0;height:100vh;max-height:860px;align-self:start}
+.box3{position:relative;height:calc(100% - 20px);margin-top:10px;border-radius:32px;background:linear-gradient(160deg,#eef3ec,#e3ebe1);overflow:hidden}
+#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}.nogl .fb{display:flex}.fb svg{width:60%}
+.hint{position:absolute;left:20px;bottom:16px;font-size:13px;color:var(--sage2);z-index:2}
+.flow section{padding:clamp(40px,7vw,90px) 0;border-bottom:1px solid var(--line)}
+.flow section:last-child{border:0}
+.kick{font-weight:600;font-size:14px;color:var(--sage2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;display:block}
+h1{font-size:clamp(38px,4.6vw,68px)}
+h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:16px}
+.lead{margin:20px 0 28px;color:var(--mut);font-size:20px;max-width:28em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:40px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:#fff}.btn.p:hover{background:var(--sage2);border-color:var(--sage2)}
+.btn.s:hover{background:var(--line)}
+.rate{display:inline-flex;gap:8px;align-items:center;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:40px;padding:8px 18px;font-weight:600;font-size:15px}
+.rate i{width:10px;height:10px;border-radius:50%;background:var(--sage)}
+.list{display:grid;gap:18px;margin-top:20px}
+.li{display:grid;grid-template-columns:28px 1fr;gap:14px}
+.li b{width:28px;height:28px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;margin-top:4px}
+.li h3{font-size:22px;margin-bottom:2px;font-family:'Figtree';font-weight:700}
+.li p{color:var(--mut)}
+figure{margin:24px 0 0}
+figure img{width:100%;display:block;border-radius:26px;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.tel{display:block;font-family:'Young Serif';font-size:clamp(30px,3.8vw,48px);color:var(--sage2);text-decoration:none;margin:6px 0 14px;white-space:nowrap}
+.cl p{margin-bottom:6px}.cl a{font-weight:600}
+form{display:grid;gap:14px;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--sage2)}
+form button{font:inherit;font-weight:600;background:var(--sage2);color:#fff;border:0;border-radius:40px;min-height:52px;cursor:pointer;font-size:17px}
+form button:hover{background:var(--ink)}
+footer{padding:26px clamp(18px,4vw,60px) 96px;color:var(--mut);font-size:14px;text-align:center}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--sage2);color:#fff;font-weight:700;text-decoration:none;border-radius:40px;min-height:52px;padding:0 26px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:860px){
+.wrap{grid-template-columns:1fr}.sticky{position:relative;height:360px;max-height:none}
+.float{display:inline-flex}.hp{padding:10px 14px;font-size:15px}.brand{font-size:17px}
+.tel{font-size:clamp(26px,8.6vw,42px)}
+.flow section:first-child{padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Truhlářství Jaroslav Fraňo – návrh k nezávaznému posouzení</div>
+<header><a class="brand" href="#top">Truhlářství Jaroslav Fraňo</a><a class="hp" href="tel:+420777313882">777 313 882</a></header>
+<main class="wrap" id="top">
+<div class="sticky"><div class="box3"><div id="scene" aria-label="Trojrozměrná scéna: dřevěná šperkovnice s otevírajícím se víkem"></div>
+<div class="fb"><svg viewBox="0 0 200 140" role="img" aria-label="Dřevěná krabička"><rect x="30" y="60" width="140" height="60" rx="8" fill="#d9bf9b"/><rect x="30" y="40" width="140" height="26" rx="8" fill="#9a6b3f"/></svg></div>
+<div class="hint">Šperkovnice se otevírá sama. Myší ji můžete natočit.</div></div></div>
+<div class="flow">
+<section>
+<span class="kick">Mikulov · truhlářství</span>
+<h1>Výroba všeho možného ze dřeva.</h1>
+<p class="lead">Od kuchyňského prkýnka přes nábytek až po terasu nebo pergolu.</p>
+<div class="btns"><a class="btn p" href="tel:+420777313882">Zavolat 777 313 882</a><a class="btn s" href="#kontakt">Napsat</a></div>
+<div class="rate"><i></i>100 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+</section>
+<section>
+<h2>Co vyrobím a namontuji</h2>
+<div class="list">
+<div class="li"><b>1</b><div><h3>Nábytek</h3><p>Výroba nábytku a jeho montáž.</p></div></div>
+<div class="li"><b>2</b><div><h3>Terasy a pergoly</h3><p>Dřevěné terasy a pergoly na zahradu.</p></div></div>
+<div class="li"><b>3</b><div><h3>Podlahy</h3><p>Pokládka podlah.</p></div></div>
+<div class="li"><b>4</b><div><h3>Drobné dřevěné věci</h3><p>Od kuchyňského prkýnka po dekorativní předměty: krabičky, kazety, šperkovnice a další.</p></div></div>
+</div>
+</section>
+<section>
+<h2>Z dílny a ze zakázek</h2>
+<figure><img src="https://d48-a.sdn.cz/d_48/c_img_m3_A/kQOIvbF2D1aJ5NmsB4f4wk/b55c.jpeg?fl=res,1200,,3" alt="Dvě dřevěné krabičky ze dvou druhů dřeva" loading="lazy"><figcaption>Dřevěné krabičky</figcaption></figure>
+<figure><img src="https://d48-a.sdn.cz/d_48/c_img_oV_A/nO1SBfAluiD9J7zTACJzJWP/0efe.jpeg?fl=res,1200,,3" alt="Nová dřevěná terasa na dvorku" loading="lazy"><figcaption>Terasa z prken</figcaption></figure>
+<figure><img src="https://d48-a.sdn.cz/d_48/c_img_oV_A/kO5SPc8MrYCsV6xUMCJzMbr/2f02.jpeg?fl=res,1200,,3" alt="Kuchyňská linka na míru" loading="lazy" style="object-position:50% 40%"><figcaption>Kuchyňská linka</figcaption></figure>
+</section>
+<section id="kontakt" class="cl">
+<h2>Kontakt</h2>
+<a class="tel" href="tel:+420777313882">+420 777 313 882</a>
+<p>E-mail: <a href="mailto:korzar1@seznam.cz">korzar1@seznam.cz</a></p>
+<p>22. dubna 1073/3, 692 01 Mikulov</p>
+<p><a href="https://mapy.cz/zakladni?q=22.%20dubna%201073%2F3%2C%20692%2001%20Mikulov">Zobrazit na Mapy.cz</a></p>
+<form id="f">
+<label>Jméno<input name="n" autocomplete="name" required></label>
+<label>Telefon<input name="t" type="tel" autocomplete="tel" required></label>
+<label>Co byste chtěli vyrobit<textarea name="m" required></textarea></label>
+<button type="submit">Připravit e-mail</button>
+</form>
+</section>
+</div>
+</main>
+<footer>Truhlářství Jaroslav Fraňo · 22. dubna 1073/3, 692 01 Mikulov · Ukázkový návrh webu</footer>
+<a class="float" href="tel:+420777313882">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('m');
+location.href='mailto:korzar1@seznam.cz?subject='+encodeURIComponent('Poptávka truhlářských prací')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){document.body.classList.add('nogl');}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff3e0,2.1);sun.position.set(-5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-4,near:1,far:30});scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(20,64),new THREE.ShadowMaterial({opacity:.2}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+function woodTex(base,dark,seed){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);
+let s=seed;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+for(let i=0;i<90;i++){const y=rnd()*512,a=.05+rnd()*.18;g.strokeStyle=dark;g.globalAlpha=a;g.lineWidth=1+rnd()*3;g.beginPath();g.moveTo(0,y);
+for(let x=0;x<=512;x+=32)g.lineTo(x,y+Math.sin(x*.02+i)*6+(rnd()-.5)*4);g.stroke();}
+const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+const maple=new THREE.MeshPhysicalMaterial({map:woodTex('#e3c79d','#9a6b3a',11),roughness:.5,clearcoat:.35,clearcoatRoughness:.4});
+const walnut=new THREE.MeshPhysicalMaterial({map:woodTex('#6b4429','#2b180b',23),roughness:.45,clearcoat:.45,clearcoatRoughness:.35});
+const cherry=new THREE.MeshPhysicalMaterial({map:woodTex('#a45b36','#5a2a14',37),roughness:.45,clearcoat:.4});
+const velvet=new THREE.MeshStandardMaterial({color:0x5f7f66,roughness:1});
+const rb=(w,h,d,m,r=.04)=>{const x=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,5,r),m);x.castShadow=x.receiveShadow=true;return x;};
+const W=2.6,H=1.1,D=1.8,T=.12;
+const box=new THREE.Group();scene.add(box);
+const bottom=rb(W,T,D,walnut,.03);bottom.position.y=T/2;box.add(bottom);
+const sides=[[0,H/2,D/2-T/2,W,H,T],[0,H/2,-D/2+T/2,W,H,T],[W/2-T/2,H/2,0,T,H,D-2*T],[-W/2+T/2,H/2,0,T,H,D-2*T]];
+sides.forEach(([x,y,z,w,h,d])=>{const m=rb(w,h,d,maple,.035);m.position.set(x,y,z);box.add(m);});
+// finger-joint splines
+[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{for(let k=0;k<3;k++){const s=rb(.05,.12,.3,walnut,.01);s.position.set(sx*(W/2-.02),.25+k*.3,sz*(D/2-.12));box.add(s);const s2=rb(.3,.12,.05,walnut,.01);s2.position.set(sx*(W/2-.12),.25+k*.3,sz*(D/2-.02));box.add(s2);}});
+const inner=rb(W-2*T-.02,.08,D-2*T-.02,velvet,.02);inner.position.y=T+.05;box.add(inner);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.18,.04,16,40),new THREE.MeshPhysicalMaterial({color:0xf0e1b0,metalness:1,roughness:.2}));ring.position.set(0,T+.2,0);ring.rotation.x=Math.PI/2.6;ring.castShadow=true;box.add(ring);
+const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshPhysicalMaterial({color:0x8be0d0,roughness:.05,metalness:.1,transmission:.4,thickness:.3,clearcoat:1}));gem.position.set(.6,T+.22,.2);gem.castShadow=true;box.add(gem);
+// lid on hinge
+const hinge=new THREE.Group();hinge.position.set(0,H,-D/2);box.add(hinge);
+const lid=new THREE.Group();lid.position.set(0,0,D/2);hinge.add(lid);
+const lidTop=rb(W,.16,D,cherry,.05);lidTop.position.y=.08;lid.add(lidTop);
+const frame=rb(W+.1,.1,D+.1,maple,.04);frame.position.y=-.02;lid.add(frame);
+const grip=rb(.7,.08,.12,walnut,.03);grip.position.set(0,.1,D/2+.02);lid.add(grip);
+// shavings
+const shav=[];for(let i=0;i<16;i++){const g=new THREE.Mesh(new THREE.TorusGeometry(.14+Math.random()*.1,.012,6,24,Math.PI*(1.2+Math.random()*.8)),new THREE.MeshStandardMaterial({color:0xefd7ab,roughness:.8}));g.userData={x:(Math.random()-.5)*5,z:(Math.random()-.5)*3,sp:.2+Math.random()*.3,ph:Math.random()*10};g.castShadow=true;scene.add(g);shav.push(g);}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.9?42:30;cam.updateProjectionMatrix();}
+addEventListener('resize',size);size();
+let mx=0,my=0,tx=0,ty=0;
+host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
+const ease=x=>x*x*(3-2*x);
+function pose(t){
+const cy=t%10;const o=cy<2?ease(cy/2):cy<6?1:cy<8?1-ease((cy-6)/2):0;
+hinge.rotation.x=-o*1.75;
+ring.rotation.z=t*.5;gem.rotation.y=t*.8;gem.position.y=.36+Math.sin(t*2)*.03;
+shav.forEach(s=>{const u=s.userData;const y=((4.5-(t*u.sp+u.ph)%4.5));s.position.set(u.x,y,u.z);s.rotation.set(t*.5+u.ph,t*.3,u.ph);});
+mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+box.rotation.y=-.6+mx*1.4+Math.sin(t*.3)*.15;
+cam.position.set(0,4.4-my*1.5,cam.aspect<.9?12:10);cam.lookAt(0,.9,0);
+}
+const clock=new THREE.Clock();
+function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+if(reduce){pose(3.2);renderer.render(scene,cam);addEventListener('resize',()=>renderer.render(scene,cam));}else tick();
+}
+</script>
+</body>
+</html>

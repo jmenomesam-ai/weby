@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pekařství U Polášků – Jevišovice</title>
+<meta name="description" content="Pekařství U Polášků v Jevišovicích – výroba a prodej pečiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,500;0,700;1,500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f3e8d3;--paper2:#ead9bb;--ink:#3b2616;--rust:#a8481f;--crust:#c98a45;--olive:#6b6a3a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Vollkorn',Georgia,serif;font-size:19px;line-height:1.6;color:var(--ink);background:var(--paper);
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:4px}
+.bar{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:7px 12px;font-family:'Kalam',cursive;letter-spacing:.2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,48px)}
+.brand{font-weight:700;font-size:clamp(18px,3.4vw,24px);text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none}
+.tel-s{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:30px;background:var(--rust);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(8px,3vw,40px);align-items:center;padding:clamp(8px,3vw,40px) clamp(16px,4vw,48px) 40px;min-height:min(78vh,720px)}
+.copy .hand{font-family:'Kalam',cursive;color:var(--rust);font-size:clamp(20px,2.4vw,26px);transform:rotate(-2deg);display:inline-block;margin:0 0 4px}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.02;margin:0 0 18px;font-weight:700;letter-spacing:-.5px}
+h1 em{font-style:italic;color:var(--rust);font-weight:500}
+.lead{max-width:34em;font-size:clamp(18px,2vw,21px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:40px;font-weight:700;text-decoration:none;font-size:19px;border:2px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-.5deg)}
+.btn.p{background:var(--rust);border-color:var(--rust);color:#fff}
+.stage{position:relative;aspect-ratio:1/1;max-height:640px;width:100%;border-radius:46% 46% 18px 18px/38% 38% 18px 18px;background:radial-gradient(circle at 50% 40%,#f9efdb,#e4cfa5);box-shadow:inset 0 0 0 6px rgba(59,38,22,.08),0 24px 50px -24px rgba(59,38,22,.5);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.stage.ready .fb{display:none}
+.sign{position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(-1.5deg);background:#9a6a3c;color:#f8e8c8;font-family:'Kalam',cursive;font-size:clamp(15px,2vw,20px);padding:4px 18px;border-radius:6px;box-shadow:0 4px 0 #6d4724;z-index:2;white-space:nowrap}
+.wave{display:block;width:100%;height:28px;color:var(--ink);opacity:.5}
+section{padding:clamp(40px,7vw,84px) clamp(16px,4vw,48px)}
+h2{font-size:clamp(30px,4.4vw,50px);margin:0 0 26px;line-height:1.1}
+h2 small{display:block;font-family:'Kalam',cursive;font-weight:400;font-size:.5em;color:var(--rust);transform:rotate(-1.5deg);margin-bottom:6px}
+.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:1100px;margin:auto}
+.tag{background:var(--paper2);padding:28px 24px 26px;border-radius:6px;position:relative;box-shadow:0 10px 0 -4px rgba(59,38,22,.12),0 18px 28px -16px rgba(59,38,22,.5)}
+.tag:nth-child(1){transform:rotate(-1.2deg)}.tag:nth-child(2){transform:rotate(.8deg)}.tag:nth-child(3){transform:rotate(-.6deg)}
+.tag::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--rust);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);transform:translateX(-50%)}
+.tag h3{margin:6px 0 8px;font-size:26px}
+.tag p{margin:0}
+.tag .ic{width:54px;height:54px;color:var(--rust)}
+.rating{background:var(--ink);color:var(--paper);text-align:center}
+.rating p{font-size:clamp(24px,4vw,42px);margin:0;font-style:italic}
+.rating span{font-family:'Kalam',cursive;color:#e8b87a;font-size:20px;display:block;margin-top:6px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);max-width:1150px;margin:auto}
+.bigtel{display:block;font-size:clamp(30px,6vw,56px);font-weight:700;text-decoration:none;color:var(--rust);line-height:1.1;margin:6px 0 20px;word-break:keep-all}
+.contact dl{margin:0 0 20px}.contact dt{font-family:'Kalam',cursive;color:var(--rust);margin-top:12px}.contact dd{margin:0;overflow-wrap:anywhere}
+form{background:var(--paper2);padding:26px;border-radius:8px;box-shadow:0 18px 34px -20px rgba(59,38,22,.6);transform:rotate(.5deg)}
+label{display:block;font-family:'Kalam',cursive;margin-bottom:4px;font-size:18px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid rgba(59,38,22,.35);border-radius:6px;background:#fbf4e4;color:var(--ink);margin-bottom:14px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+footer{padding:26px 16px 90px;text-align:center;font-size:15px;opacity:.75}
+.call{display:none}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:0}
+.stage{order:-1;max-height:420px;aspect-ratio:4/3.4;border-radius:40% 40% 18px 18px/30% 30% 18px 18px}
+.tags{grid-template-columns:1fr}.contact{grid-template-columns:1fr}
+.call{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 24px;border-radius:40px;background:var(--rust);color:#fff;font-weight:700;text-decoration:none;align-items:center;gap:8px;box-shadow:0 8px 22px rgba(0,0,0,.35);font-size:18px}
+}
+@media(max-width:430px){.tel-s span{display:none}.tel-s{padding:0 16px}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Pekařství U Polášků – návrh k nezávaznému posouzení</div>
+<header class="top">
+<a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c0 0-6 6-6 12s3 7 6 7 6-1 6-7-6-12-6-12z" fill="#c98a45"/><path d="M20 22v14M14 28c3 0 5-2 6-5M26 28c-3 0-5-2-6-5" stroke="#3b2616" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Pekařství U Polášků</a>
+<a class="tel-s" href="tel:+420724775302" aria-label="Zavolat 724 775 302"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.56 3.5a1 1 0 0 1-.25 1z"/></svg><span>724 775 302</span></a>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:0;padding-bottom:40px">
+<div class="copy">
+<p class="hand">pečivo z Jevišovic</p>
+<h1>Čerstvé pečivo <em>z vlastní pekárny</em></h1>
+<p class="lead">Pekařství U Polášků se věnuje výrobě a prodeji pečiva. Najdete nás v Jevišovicích a stačí zavolat nebo napsat.</p>
+<div class="cta"><a class="btn p" href="tel:+420724775302">Zavolat 724 775 302</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+</div>
+<div class="stage" id="scene"><div class="sign">Pekařství U Polášků</div>
+<svg class="fb" viewBox="0 0 300 260" width="80%" aria-hidden="true"><ellipse cx="150" cy="190" rx="120" ry="16" fill="#3b2616" opacity=".15"/><path d="M40 170c-8-60 30-96 110-96s118 36 110 96c-6 22-40 26-110 26S46 192 40 170z" fill="#c98a45"/><path d="M90 110l26 34M140 100l26 36M190 108l24 32" stroke="#ecc98f" stroke-width="9" stroke-linecap="round"/></svg>
+</div>
+</section>
+<svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14c40-14 80 14 120 0s80-14 120 0 80 14 120 0 80-14 120 0 80 14 120 0 80-14 120 0 80 14 120 0 80-14 120 0 80 14 120 0" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+
+<section>
+<h2 style="text-align:center"><small>co děláme</small>Řemeslo, které se pozná na stole</h2>
+<div class="tags">
+<div class="tag"><svg class="ic" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 34c-2-12 6-20 17-20s19 8 17 20c-1 5-8 6-17 6s-16-1-17-6z"/><path d="M19 24l5 7M28 22l4 8M36 25l3 6"/></svg><h3>Výroba pečiva</h3><p>Pečivo vyrábíme sami, přímo v Jevišovicích.</p></div>
+<div class="tag"><svg class="ic" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h38l-3 24H11z"/><path d="M17 20c0-8 4-12 10-12s10 4 10 12"/></svg><h3>Prodej pečiva</h3><p>Hotové pečivo si můžete u nás koupit.</p></div>
+<div class="tag"><svg class="ic" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 48s-14-14-14-25a14 14 0 0 1 28 0c0 11-14 25-14 25z"/><circle cx="27" cy="23" r="5"/></svg><h3>Jevišovice 46</h3><p>Provozovna je na adrese Jevišovice 46, 671 53.</p></div>
+</div>
+</section>
+
+<section class="rating"><p>97 % spokojenosti · 5 hodnocení na Firmy.cz</p><span>zákazníci si pekařství pochvalují</span></section>
+
+<section id="kontakt">
+<div class="contact">
+<div>
+<h2><small>ozvěte se</small>Zavolejte nebo napište</h2>
+<a class="bigtel" href="tel:+420724775302">+420 724 775 302</a>
+<dl><dt>E-mail</dt><dd><a href="mailto:ladunap@seznam.cz">ladunap@seznam.cz</a></dd>
+<dt>Adresa</dt><dd>Jevišovice 46, 671 53</dd></dl>
+<a class="btn" href="https://mapy.cz/zakladni?q=Jevi%C5%A1ovice%2046%2C%20671%2053" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+</div>
+<form id="f" novalidate>
+<label for="n">Vaše jméno</label><input id="n" name="n" autocomplete="name">
+<label for="t">Telefon nebo e-mail</label><input id="t" name="t" autocomplete="tel">
+<label for="m">Co potřebujete?</label><textarea id="m" name="m"></textarea>
+<button class="btn p" type="submit" style="width:100%">Připravit e-mail</button>
+</form>
+</div>
+</section>
+</main>
+<footer>Pekařství U Polášků · Jevišovice 46, 671 53</footer>
+<a class="call" href="tel:+420724775302" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value.trim()};
+var body='Dobrý den,\n\n'+v('m')+'\n\nJméno: '+v('n')+'\nKontakt: '+v('t');
+location.href='mailto:ladunap@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(err){renderer=null}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,0.1,60);cam.position.set(0,4.4,12);cam.lookAt(0,0.4,0);
+const sun=new THREE.DirectionalLight(0xfff0d8,2.4);sun.position.set(-4,7,5);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.camera.left=-5;sun.shadow.camera.right=5;sun.shadow.camera.top=5;sun.shadow.camera.bottom=-5;sun.shadow.bias=-0.0004;
+scene.add(sun);scene.add(new THREE.HemisphereLight(0xffeccc,0x8a5a30,0.5));
+const world=new THREE.Group();scene.add(world);
+
+/* dřevěné prkno */
+const woodTex=(()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#a87444';g.fillRect(0,0,512,256);
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<70;i++){g.strokeStyle='rgba(70,40,15,'+(0.08+rnd()*0.18)+')';g.lineWidth=1+rnd()*2.5;g.beginPath();const y=rnd()*256;g.moveTo(0,y);g.bezierCurveTo(150,y+rnd()*14-7,330,y+rnd()*14-7,512,y+rnd()*10-5);g.stroke()}
+const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const bs=new THREE.Shape();const bw=3.6,bd=2.3,br=0.35;
+bs.moveTo(-bw+br,-bd);bs.lineTo(bw-br,-bd);bs.absarc(bw-br,-bd+br,br,-Math.PI/2,0);bs.lineTo(bw,bd-br);bs.absarc(bw-br,bd-br,br,0,Math.PI/2);bs.lineTo(-bw+br,bd);bs.absarc(-bw+br,bd-br,br,Math.PI/2,Math.PI);bs.lineTo(-bw,-bd+br);bs.absarc(-bw+br,-bd+br,br,Math.PI,Math.PI*1.5);
+const bg=new THREE.ExtrudeGeometry(bs,{depth:0.22,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.06,bevelSegments:4,curveSegments:16});
+bg.rotateX(-Math.PI/2);bg.computeBoundingBox();
+{const p=bg.attributes.position,uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){uv[i*2]=(p.getX(i)+bw)/(2*bw);uv[i*2+1]=(p.getZ(i)+bd)/(2*bd)}bg.setAttribute('uv',new THREE.BufferAttribute(uv,2))}
+const board=new THREE.Mesh(bg,new THREE.MeshStandardMaterial({map:woodTex,roughness:0.55}));board.position.y=-0.3;board.castShadow=true;board.receiveShadow=true;world.add(board);
+const top=0.0;
+
+/* chleba */
+const lg=new THREE.SphereGeometry(1,72,48);
+{const p=lg.attributes.position;const col=new Float32Array(p.count*3);const c1=new THREE.Color(0x8f4f1d),c2=new THREE.Color(0xd79a52),c=new THREE.Color();
+for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+const n=Math.sin(x*5.1+z*3.3)*0.025+Math.sin(x*11+z*7)*0.012;
+x*=1.75;let yy=y<0?y*0.35:y*0.88;z*=1.02;yy+=n*(y>0?1:0.2);
+p.setXYZ(i,x,yy,z);
+const k=Math.max(0,Math.min(1,(y+0.1)/0.9));c.copy(c2).lerp(c1,Math.pow(k,1.2));col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+lg.setAttribute('color',new THREE.BufferAttribute(col,3));lg.computeVertexNormals()}
+const loaf=new THREE.Mesh(lg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.62,metalness:0}));
+loaf.position.set(0.15,0.15,-0.1);loaf.castShadow=true;loaf.receiveShadow=true;world.add(loaf);
+const slashMat=new THREE.MeshStandardMaterial({color:0xf0cf93,roughness:0.8});
+for(let i=0;i<4;i++){const x=-0.85+i*0.58;const h=0.88*Math.sqrt(Math.max(0,1-(x/1.75)**2))*0.97;
+const m=new THREE.Mesh(new THREE.CapsuleGeometry(0.075,0.62,6,14),slashMat);
+m.scale.set(1,1,0.8);m.position.set(0.15+x,0.15+h+0.01,-0.1);m.rotation.set(Math.PI/2,0,0);m.rotateOnWorldAxis(new THREE.Vector3(0,1,0),0.9);
+m.rotateOnWorldAxis(new THREE.Vector3(0,0,1),-x/1.75*0.5);m.castShadow=true;world.add(m)}
+
+/* housky */
+for(let i=0;i<3;i++){const g=new THREE.SphereGeometry(0.42,40,28);const p=g.attributes.position;const col=new Float32Array(p.count*3);const c1=new THREE.Color(0xb8661f),c2=new THREE.Color(0xe3a95e),c=new THREE.Color();
+for(let j=0;j<p.count;j++){const y=p.getY(j);p.setY(j,y<0?y*0.3:y*0.8);c.copy(c2).lerp(c1,Math.max(0,Math.min(1,(y+0.05)/0.45)));col[j*3]=c.r;col[j*3+1]=c.g;col[j*3+2]=c.b}
+g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
+const r=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.6}));r.position.set(1.7+i*0.1-0.35*i,0.07,1.25-i*0.55);r.rotation.y=i*1.4;r.castShadow=true;world.add(r);
+const k=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.025,8,24,Math.PI),slashMat);k.position.copy(r.position).add(new THREE.Vector3(0,0.27,0));k.rotation.set(Math.PI/2,0,0);world.add(k)}
+
+/* džbán s klasy */
+const jp=[[0.001,0],[0.34,0],[0.44,0.15],[0.5,0.55],[0.44,0.95],[0.32,1.15],[0.38,1.22],[0.001,1.22]].map(a=>new THREE.Vector2(a[0],a[1]));
+const jug=new THREE.Mesh(new THREE.LatheGeometry(jp,48),new THREE.MeshPhysicalMaterial({color:0xefe2c8,roughness:0.35,clearcoat:0.6}));jug.position.set(-2.4,-0.07,0.6);jug.castShadow=true;world.add(jug);
+const earMat=new THREE.MeshStandardMaterial({color:0xd9b25a,roughness:0.55});const stemMat=new THREE.MeshStandardMaterial({color:0xb99a4a,roughness:0.7});
+for(let e=0;e<5;e++){const grp=new THREE.Group();const len=1.9+e*0.1;
+const st=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.02,len,8),stemMat);st.position.y=len/2;grp.add(st);
+for(let k=0;k<11;k++){for(const sd of[-1,1]){const gr=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),earMat);gr.scale.set(0.8,1.9,0.8);gr.position.set(sd*0.05,len+k*0.1-0.1,0.02*sd);gr.rotation.z=-sd*0.4;grp.add(gr)}}
+grp.position.set(-2.4,1.1,0.6);grp.rotation.z=(e-2)*0.17;grp.rotation.x=(e%2?0.09:-0.07);grp.traverse(o=>{if(o.isMesh)o.castShadow=true});world.add(grp)}
+
+/* moučný prach */
+const N=90,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*8;pp[i*3+1]=Math.random()*3.5;pp[i*3+2]=(Math.random()-.5)*4}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xfff6e0,size:0.04,transparent:true,opacity:0.75,depthWrite:false}));world.add(dust);
+
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<0.95?14:12;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+let mx=0,my=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+function draw(t){world.rotation.y=-0.5+Math.sin(t*0.0003)*0.25+mx*0.5;world.rotation.x=my*0.12;
+const a=dg.attributes.position;for(let i=0;i<N;i++){let y=a.getY(i)-0.0025;if(y<0)y=3.5;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(t*0.001+i)*0.0015)}a.needsUpdate=true;
+renderer.render(scene,cam)}
+function tick(t){draw(t);requestAnimationFrame(tick)}
+draw(0);host.classList.add('ready');
+if(!reduce)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

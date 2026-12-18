@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlastimil Novotný – uzenářství, Kunštát</title>
+<meta name="description" content="Uzenářství v Kunštátu: výroba a prodej masa, uzenin a masných výrobků. Náměstí Krále Jiřího 109.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#131211;--bg2:#1c1a18;--brass:#c9a55c;--brass2:#e4c785;--cream:#f0e8d8;--mut:#a79f90}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Mulish',system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.strip{background:var(--brass);color:#1a1510;text-align:center;font-size:.8rem;font-weight:600;padding:.4rem 1rem;line-height:1.3}
+.hero{position:relative;min-height:min(880px,calc(100vh + 60px));display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(80% 70% at 50% 70%,#3a2314 0%,#1a1311 55%,#0e0d0c 100%)}
+#stage{position:absolute;inset:0 0 47% 0}
+#stage canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:flex-end;justify-content:center;padding-bottom:20%}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem clamp(1rem,5vw,4rem)}
+.logo{font-family:'Bodoni Moda',serif;font-size:1.3rem;letter-spacing:.04em;text-decoration:none}
+.logo b{color:var(--brass);font-weight:400;font-style:italic}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.8rem;border:1px solid var(--brass);color:var(--brass2);text-decoration:none;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;white-space:nowrap;background:transparent}
+.btn:hover{background:var(--brass);color:#1a1510}
+.btn.solid{background:var(--brass);color:#1a1510}
+.btn.solid:hover{background:var(--brass2)}
+.hcopy{position:relative;z-index:2;text-align:center;margin:auto auto 0;padding:1rem 1rem 3rem;max-width:760px}
+.hcopy .eyebrow{color:var(--brass);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;font-weight:600}
+.hcopy h1{font-size:clamp(2.4rem,6.2vw,5rem);margin:1.2rem 0;text-shadow:0 4px 30px #000}
+.hcopy h1 em{color:var(--brass2)}
+.hcopy p{color:#d6cdbb;margin:0 auto 2rem;max-width:44ch;text-shadow:0 2px 14px #000}
+.acts{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+.orn{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--brass);margin:0 auto;padding:2.5rem 1rem 0}
+.orn::before,.orn::after{content:"";height:1px;width:min(120px,22vw);background:var(--brass)}
+.orn i{width:8px;height:8px;background:var(--brass);transform:rotate(45deg)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem);max-width:1100px;margin:0 auto;padding:clamp(2.5rem,6vw,5rem) clamp(1rem,5vw,2rem)}
+.three div{text-align:center}
+.three span{font-family:'Bodoni Moda',serif;font-style:italic;color:var(--brass);font-size:1.5rem}
+.three h3{font-size:1.7rem;margin:.4rem 0 .6rem}
+.three p{margin:0;color:var(--mut)}
+.rating{text-align:center;color:var(--brass2);letter-spacing:.06em;font-size:.95rem;padding:0 1rem 1rem}
+.contact{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);padding:clamp(3rem,7vw,6rem) clamp(1rem,5vw,4rem);border-top:1px solid #ffffff14}
+.contact h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:1.2rem}
+.tel{display:block;font-family:'Bodoni Moda',serif;font-size:clamp(1.9rem,6vw,3.6rem);text-decoration:none;color:var(--brass2);line-height:1.1;margin-bottom:1.3rem}
+address{font-style:normal;margin-bottom:.8rem}
+.contact a.map{color:var(--brass);}
+.callbox{display:flex;flex-direction:column;gap:1.2rem;justify-content:center;padding:clamp(1.5rem,3vw,2.5rem);border:1px solid #c9a55c55}
+.callbox .btn{min-height:64px;font-size:1rem}
+footer{padding:1.5rem 1rem 5.5rem;text-align:center;font-size:.82rem;color:var(--mut)}
+.float{position:fixed;right:1rem;bottom:1rem;z-index:20;display:none;min-height:52px;padding:0 1.6rem;box-shadow:0 8px 24px #000a}
+@media(max-width:820px){
+ .three,.contact{grid-template-columns:1fr}
+ .hero{min-height:880px}#stage{inset:0 0 56% 0}
+ .float{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Vlastimil Novotný – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="stage" aria-label="Trojrozměrná scéna: uzenářství s řetězy klobás nad žhavým uhlím a stoupajícím kouřem">
+  <canvas id="c"></canvas>
+  <div class="fb"><svg viewBox="0 0 300 160" width="70%" role="img" aria-label="Klobásy"><path d="M30 30Q150 120 270 30" fill="none" stroke="#c9a55c" stroke-width="3"/><g fill="#7a2f22"><rect x="70" y="60" width="22" height="46" rx="11"/><rect x="130" y="84" width="22" height="46" rx="11"/><rect x="200" y="60" width="22" height="46" rx="11"/></g></svg></div>
+ </div>
+ <nav><a class="logo" href="#">Vlastimil <b>Novotný</b></a><a class="btn" href="tel:+420734659888">Zavolat</a></nav>
+ <div class="hcopy">
+  <div class="eyebrow">Uzenářství · Kunštát</div>
+  <h1>Uzeniny, které mají <em>charakter</em></h1>
+  <p>Provozuji uzenářství. Zabývám se výrobou a prodejem masa, uzenin a masných výrobků.</p>
+  <div class="acts"><a class="btn solid" href="tel:+420734659888">Zavolat 734 659 888</a><a class="btn" href="#kontakt">Kde nás najdete</a></div>
+ </div>
+</div>
+
+<main>
+<div class="orn"><i></i></div>
+<div class="three">
+ <div><span>I.</span><h3>Maso</h3><p>Maso k prodeji z vlastního uzenářství.</p></div>
+ <div><span>II.</span><h3>Uzeniny</h3><p>Uzeniny, které vyrábím a prodávám.</p></div>
+ <div><span>III.</span><h3>Masné výrobky</h3><p>Výroba i prodej masných výrobků.</p></div>
+</div>
+<div class="rating">100 % spokojenosti · 3 hodnocení na Firmy.cz</div>
+
+<section id="kontakt" class="contact">
+ <div>
+  <h2>Navštivte nás</h2>
+  <a class="tel" href="tel:+420734659888">+420 734 659 888</a>
+  <address>nám. Krále Jiřího 109<br>679 72 Kunštát</address>
+  <a class="map" href="https://mapy.cz/zakladni?q=n%C3%A1m.%20Kr%C3%A1le%20Ji%C5%99%C3%ADho%20109%2C%20679%2072%20Kun%C5%A1t%C3%A1t" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+ </div>
+ <div class="callbox">
+  <h3 style="font-size:1.6rem">Objednávky a dotazy</h3>
+  <p style="margin:0;color:var(--mut)">Nejrychleji nás zastihnete telefonem.</p>
+  <a class="btn solid" href="tel:+420734659888">Zavolat</a>
+ </div>
+</section>
+</main>
+<footer>Vlastimil Novotný · nám. Krále Jiřího 109, 679 72 Kunštát</footer>
+<a class="btn solid float" href="tel:+420734659888" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+const holder=document.getElementById('stage');
+try{
+  const THREE=await import('three');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
+  build(THREE,RoomEnvironment,RoundedBoxGeometry);
+}catch(err){holder.classList.add('nogl');}
+
+function build(THREE,RoomEnvironment,RBG){
+  const cv=document.getElementById('c');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.25;
+  const cam=new THREE.PerspectiveCamera(34,1,.1,60);
+  const key=new THREE.SpotLight(0xffe2b8,260,24,.6,.7,1.6);key.position.set(-3,8,7);key.target.position.set(0,.5,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+  scene.add(key,key.target);
+  const ember=new THREE.PointLight(0xff7a2a,30,9,1.7);ember.position.set(0,-2.2,1);scene.add(ember);
+
+  const mBrass=new THREE.MeshStandardMaterial({color:0xc9a55c,metalness:1,roughness:.25});
+  const mSaus=new THREE.MeshPhysicalMaterial({color:0x7a2f22,roughness:.42,clearcoat:.7,clearcoatRoughness:.3});
+  const mSaus2=new THREE.MeshPhysicalMaterial({color:0x5b2218,roughness:.45,clearcoat:.6});
+  const mStr=new THREE.MeshStandardMaterial({color:0xd9c9a0,roughness:.9});
+  const world=new THREE.Group();scene.add(world);
+  const add=(geo,mat,x,y,z,p=world)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;};
+  // mosazné tyče a sloupky
+  [-4.2,4.2].forEach(px=>{add(new THREE.CylinderGeometry(.07,.09,6,20),mBrass,px,0,0);add(new THREE.SphereGeometry(.16,20,14),mBrass,px,3.05,0);});
+  add(new THREE.CylinderGeometry(.06,.06,8.6,20),mBrass,0,2.8,0).rotation.z=Math.PI/2;
+  // řetězy klobás - girlandy mezi háky
+  function swag(x0,x1,sag,links,mat,zoff){
+    const grp=new THREE.Group();world.add(grp);
+    for(let i=0;i<links;i++){
+      const t0=i/links,t1=(i+1)/links,tm=(t0+t1)/2;
+      const P=t=>new THREE.Vector3(x0+(x1-x0)*t,2.75-4*sag*t*(1-t),zoff);
+      const a=P(t0+.01),b=P(t1-.01),c=P(tm);
+      const d=b.clone().sub(a),len=d.length();
+      const s=add(new THREE.CapsuleGeometry(.2,len*.75,8,16),mat,c.x,c.y-.22,c.z,grp);
+      s.rotation.z=Math.atan2(d.y,d.x)-Math.PI/2;
+      add(new THREE.TorusGeometry(.2,.018,6,16),mStr,b.x,b.y-.2,b.z,grp).rotation.y=Math.PI/2;
+    }
+    return grp;
+  }
+  const sw=[swag(-3.9,-.2,.9,6,mSaus,0),swag(.2,3.9,1.2,7,mSaus2,.15)];
+  // visící páry uprostřed
+  const pend=[];
+  for(let i=0;i<3;i++){const pv=new THREE.Group();pv.position.set(-.9+i*.9,2.75,.7);world.add(pv);
+    add(new THREE.TorusGeometry(.1,.015,8,20,Math.PI*1.4),mBrass,0,-.05,0,pv);
+    [-.13,.13].forEach((dx,k)=>{const L=.9+(i%2)*.4+k*.15;add(new THREE.CapsuleGeometry(.14,L,8,16),k?mSaus2:mSaus,dx,-.35-L/2,0,pv);});
+    pend.push(pv);}
+  // žhavé uhlí
+  const coalM=new THREE.MeshStandardMaterial({color:0x1a1210,roughness:.9,emissive:0xff4a10,emissiveIntensity:.4});
+  const bed=add(new RBG(7.6,.5,2.4,3,.2),new THREE.MeshStandardMaterial({color:0x2a2018,roughness:.9}),0,-2.85,.3);
+  const coals=[];
+  for(let i=0;i<46;i++){const m=new THREE.MeshStandardMaterial({color:0x1a1210,roughness:.9,emissive:0xff5a14,emissiveIntensity:.3+Math.random()*.9});
+    const c=new THREE.Mesh(new THREE.IcosahedronGeometry(.16+Math.random()*.12,1),m);c.position.set((Math.random()-.5)*7,-2.55+Math.random()*.12,(Math.random()-.5)*1.8+.3);c.rotation.set(Math.random()*3,Math.random()*3,0);world.add(c);coals.push(m);}
+  // kouř
+  const sc=document.createElement('canvas');sc.width=sc.height=128;const sx=sc.getContext('2d');
+  const gr=sx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+  const st=new THREE.CanvasTexture(sc);
+  const smoke=[];
+  for(let i=0;i<34;i++){const sm=new THREE.SpriteMaterial({map:st,color:0xcfc4b4,transparent:true,opacity:0,depthWrite:false});const s=new THREE.Sprite(sm);s.userData={o:Math.random(),x:(Math.random()-.5)*6,z:Math.random()*1.2-.2,sp:.05+Math.random()*.05};world.add(s);smoke.push(s);}
+  world.position.y=-.2;
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){
+    const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;
+    cam.position.set(0,1.0,a<1?24:15.5);cam.lookAt(0,.2,0);cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(holder);size();
+  function pose(t){
+    pend.forEach((p,i)=>{p.rotation.z=Math.sin(t*.8+i)*.05;});
+    sw.forEach((s,i)=>{s.rotation.z=Math.sin(t*.5+i*2)*.006;});
+    coals.forEach((m,i)=>{m.emissiveIntensity=.55+.5*Math.sin(t*2+i*1.7)*Math.sin(t*1.3+i);});
+    ember.intensity=26+6*Math.sin(t*3.1)+3*Math.sin(t*7.3);
+    smoke.forEach(s=>{const u=(s.userData.o+t*s.userData.sp)%1;s.position.set(s.userData.x*(.6+u*.6)+Math.sin(u*6+s.userData.o*9)*.4,-2.2+u*7,s.userData.z);
+      const k=Math.sin(u*Math.PI);s.material.opacity=k*.22;s.scale.setScalar(1.2+u*3);});
+    world.rotation.y=Math.sin(t*.2)*.06+mx*.12;world.rotation.x=my*.03;
+  }
+  const clock=new THREE.Clock();
+  function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){pose(2);renderer.render(scene,cam);}else tick();
+}
+</script>
+</body>
+</html>

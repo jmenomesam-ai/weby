@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Řeznictví, uzenářství Jiří Paděra – Boskovice</title>
+<meta name="description" content="Prodej uzenin a vepřového, hovězího i drůbežího masa. Boskovice, Kpt. Jaroše 50/8.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f8f0df;--terra:#c25a34;--terra2:#9e4222;--olive:#69783a;--olive2:#dfe3c3;--ink:#40261a;--mut:#7a5d4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Karla',system-ui,sans-serif;font-size:1.08rem;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.strip{background:var(--olive);color:#fff;text-align:center;font-size:.82rem;padding:.45rem 1rem;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.6rem;border-radius:999px;background:var(--cream);color:var(--terra2);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#fff}
+.btn.dark{background:var(--terra);color:#fff}.btn.dark:hover{background:var(--terra2)}
+.btn.line{background:transparent;color:#fff;border:2px solid #ffffffaa}.btn.line:hover{background:#ffffff22}
+.hero{display:grid;grid-template-columns:5fr 6fr;min-height:min(720px,calc(100vh - 28px))}
+.left{background:var(--terra);color:#fff;padding:clamp(1.2rem,3vw,2rem) clamp(1.2rem,4vw,3.5rem) clamp(2rem,5vw,3.5rem);display:flex;flex-direction:column;gap:1.5rem;position:relative}
+.left::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:40px;background:radial-gradient(circle at 100% 50%,transparent 0 19px,var(--terra) 20px) 0 0/40px 80px;opacity:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{font-family:'DM Serif Display',serif;font-size:1.3rem;text-decoration:none;line-height:1.1}
+.copy{margin:auto 0}
+.copy small{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font-weight:700;color:#ffd9b9}
+.copy h1{font-size:clamp(2.4rem,5vw,4.3rem);margin:.7rem 0 1rem}
+.copy h1 em{color:#ffe0a8}
+.copy p{margin:0 0 1.8rem;max-width:38ch;color:#ffe7da}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.right{position:relative;background:radial-gradient(circle at 70% 35%,#ffe6b8 0%,#f8d39b 22%,var(--cream) 62%);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.tiles{height:34px;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Crect width='34' height='34' fill='%23f8f0df'/%3E%3Cpath d='M17 3l14 14-14 14L3 17z' fill='none' stroke='%2369783a' stroke-width='2'/%3E%3Ccircle cx='17' cy='17' r='4' fill='%23c25a34'/%3E%3C/svg%3E") repeat-x;border-top:3px solid var(--olive)}
+section{padding:clamp(2.5rem,6vw,5rem) clamp(1rem,5vw,4rem);max-width:1150px;margin:0 auto}
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.arch{overflow:hidden;border-radius:999px 999px 18px 18px;aspect-ratio:4/5;position:relative;background:#e9dcc2;box-shadow:0 24px 50px #40261a2e;border:8px solid #fff}
+.arch img{position:absolute;width:190%;max-width:none;left:-57%;top:0;height:auto;display:block}
+.about h2{font-size:clamp(2rem,3.8vw,3.1rem);color:var(--terra2);margin-bottom:1rem}
+.about p{margin:0 0 1rem;color:var(--mut);max-width:48ch}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.pills span{padding:.5rem 1.1rem;border-radius:999px;background:var(--olive2);color:#454f22;font-weight:700}
+.pills span:nth-child(2n){background:#f4cfb9;color:var(--terra2)}
+.rate{display:inline-flex;gap:.7rem;align-items:center;padding:.6rem 1.2rem;background:#fff;border-radius:999px;box-shadow:0 8px 20px #40261a1a;font-weight:700}
+.rate i{width:12px;height:12px;border-radius:50%;background:var(--olive);display:inline-block}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem)}
+.contact h2{font-size:clamp(2rem,3.8vw,3rem);color:var(--terra2);margin-bottom:1rem}
+.tel{display:block;font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,6vw,3.5rem);text-decoration:none;color:var(--terra);line-height:1.1;margin-bottom:1.1rem}
+address{font-style:normal;margin-bottom:.8rem}
+.contact p{margin:.3rem 0}
+form{display:grid;gap:1rem;padding:clamp(1.3rem,3vw,2rem);background:#fff;border-radius:28px;box-shadow:0 20px 50px #40261a1a;border-top:6px solid var(--olive)}
+label{display:grid;gap:.3rem;font-weight:700;font-size:.92rem;color:var(--mut)}
+input,textarea{font:inherit;padding:.8rem 1rem;border:1.5px solid #e4d5ba;border-radius:14px;background:var(--cream);min-height:46px;width:100%;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--terra);outline:none}
+form .btn{background:var(--terra);color:#fff}
+form .btn:hover{background:var(--terra2)}
+footer{padding:1.5rem 1rem 5.5rem;text-align:center;font-size:.88rem;color:var(--mut)}
+.float{position:fixed;right:1rem;bottom:1rem;z-index:20;display:none;min-height:54px;padding:0 1.6rem;background:var(--terra);color:#fff;box-shadow:0 8px 24px #0004}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .right{height:380px;order:-1}
+ .left{order:0}
+ .about,.contact{grid-template-columns:1fr}
+ .arch{max-width:380px;margin:0 auto}
+ .float{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Řeznictví, uzenářství Jiří Paděra – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero">
+ <div class="left">
+  <div class="top"><a class="logo" href="#">Řeznictví, uzenářství<br>Jiří Paděra</a><a class="btn" href="tel:+420603585627">Zavolat</a></div>
+  <div class="copy">
+   <small>Boskovice</small>
+   <h1>Šunky, uzeniny a maso <em>jako od babičky</em></h1>
+   <p>Zabývám se prodejem uzenin a vepřového, hovězího i drůbežího masa.</p>
+   <div class="acts"><a class="btn" href="tel:+420603585627">Zavolat 603 585 627</a><a class="btn line" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+ </div>
+ <div class="right">
+  <div id="stage" aria-label="Trojrozměrná scéna: šunka na stojanu, řeznický špalek se sekáčkem a mísa s olivami">
+   <canvas id="c"></canvas>
+   <div class="fb"><svg viewBox="0 0 240 200" width="60%" role="img" aria-label="Šunka na stojanu"><ellipse cx="120" cy="100" rx="70" ry="42" fill="#8b3e2b" transform="rotate(-20 120 100)"/><rect x="60" y="150" width="120" height="14" rx="6" fill="#6b4426"/></svg></div>
+  </div>
+ </div>
+</div>
+<div class="tiles" aria-hidden="true"></div>
+
+<section class="about">
+ <div class="arch"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/zmfYgF.jpeg?fl=res,1200,,3" alt="Prodejna řeznictví a uzenářství v Boskovicích" width="1200" height="800" loading="lazy"></div>
+ <div>
+  <h2>Maso a uzeniny z Boskovic</h2>
+  <p>V řeznictví a uzenářství Jiřího Paděry v Boskovicích koupíte uzeniny a vepřové, hovězí i drůbeží maso.</p>
+  <div class="pills"><span>Uzeniny</span><span>Vepřové maso</span><span>Hovězí maso</span><span>Drůbeží maso</span></div>
+  <div class="rate"><i></i>99 % spokojenosti · 13 hodnocení na Firmy.cz</div>
+ </div>
+</section>
+
+<section id="kontakt" class="contact">
+ <div>
+  <h2>Zastavte se u nás</h2>
+  <a class="tel" href="tel:+420603585627">+420 603 585 627</a>
+  <address>Kpt. Jaroše 50/8<br>680 01 Boskovice</address>
+  <p><a href="mailto:jiripadera@email.cz">jiripadera@email.cz</a></p>
+  <p><a href="https://mapy.cz/zakladni?q=Kpt.%20Jaro%C5%A1e%2050%2F8%2C%20680%2001%20Boskovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <form id="f" data-mail="jiripadera@email.cz" data-sub="Dotaz z webu">
+  <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Vaše zpráva<textarea name="zprava" required></textarea></label>
+  <button class="btn" type="submit">Odeslat zprávu</button>
+ </form>
+</section>
+</main>
+<footer>Řeznictví, uzenářství Jiří Paděra · Kpt. Jaroše 50/8, 680 01 Boskovice</footer>
+<a class="btn float" href="tel:+420603585627" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,d=f.elements;
+var b='Jméno: '+d.jmeno.value+'\nTelefon: '+d.tel.value+'\n\n'+d.zprava.value;
+location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.sub)+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+const holder=document.getElementById('stage');
+try{
+  const THREE=await import('three');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
+  build(THREE,RoomEnvironment,RoundedBoxGeometry);
+}catch(err){holder.classList.add('nogl');}
+
+function build(THREE,RoomEnvironment,RBG){
+  const cv=document.getElementById('c');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xffe6c4,2.4);sun.position.set(4,7,5);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:22});
+  scene.add(sun,new THREE.HemisphereLight(0xfff0d8,0xc25a34,.4));
+
+  const mWood=new THREE.MeshStandardMaterial({color:0xa8733f,roughness:.7});
+  const mWood2=new THREE.MeshStandardMaterial({color:0x7c4f28,roughness:.75});
+  const mHam=new THREE.MeshPhysicalMaterial({color:0x8e3f2c,roughness:.5,clearcoat:.45,clearcoatRoughness:.35});
+  const mFat=new THREE.MeshStandardMaterial({color:0xf3e2c6,roughness:.6});
+  const mHoof=new THREE.MeshStandardMaterial({color:0x2b2018,roughness:.6});
+  const mSteel=new THREE.MeshStandardMaterial({color:0xcfd3d8,metalness:1,roughness:.18});
+  const mTerra=new THREE.MeshStandardMaterial({color:0xc25a34,roughness:.8});
+  const mOlive=new THREE.MeshPhysicalMaterial({color:0x5b6a2c,roughness:.35,clearcoat:.6});
+  const mOlive2=new THREE.MeshPhysicalMaterial({color:0x2d2a1c,roughness:.35,clearcoat:.6});
+  const mLeaf=new THREE.MeshStandardMaterial({color:0x7d8d46,roughness:.55,side:THREE.DoubleSide});
+  const world=new THREE.Group();scene.add(world);
+  const add=(geo,mat,x,y,z,p=world)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;};
+  // podstavec – otočný talíř
+  const table=add(new THREE.CylinderGeometry(4.2,4.4,.3,64),new THREE.MeshStandardMaterial({color:0xf3e3c4,roughness:.5}),0,-.15,0);
+  // šunka na stojanu
+  const ham=new THREE.Group();ham.position.set(0,.75,-.2);world.add(ham);
+  add(new RBG(1.9,.14,1.1,3,.06),mWood2,0,-.7,0,ham);
+  add(new RBG(.16,.9,.16,3,.06),mWood2,-.7,-.3,0,ham);add(new RBG(.16,.9,.16,3,.06),mWood2,.7,-.3,0,ham);
+  const prof=[[0,0],[.35,.03],[.75,.3],[.95,.8],[.88,1.4],[.62,1.95],[.34,2.4],[.2,2.75],[.26,2.9],[.18,3.05],[0,3.1]].map(p=>new THREE.Vector2(Math.max(.001,p[0]),p[1]-1.55));
+  const leg=add(new THREE.LatheGeometry(prof,48),mHam,0,.1,0,ham);leg.rotation.z=-Math.PI/2+.0;leg.scale.set(1,1,.82);
+  leg.rotation.set(0,0,-1.1);leg.position.set(-.3,.05,0);
+  const cap=add(new THREE.SphereGeometry(.97,32,16,0,Math.PI*2,0,.6),mFat,-.3,.05,0,ham);cap.rotation.set(0,0,-1.1+Math.PI/2*0);cap.scale.set(1,1,.82);cap.visible=false;
+  const hoof=add(new THREE.CapsuleGeometry(.1,.2,6,12),mHoof,.95,.95,0,ham);hoof.rotation.z=-1.1;
+  // špalek + sekáček
+  const blk=add(new THREE.CylinderGeometry(1.0,1.1,1.1,40),mWood,-2.35,.55,1.3);
+  const grain=add(new THREE.TorusGeometry(.7,.015,6,40),mWood2,-2.35,1.11,1.3);grain.rotation.x=Math.PI/2;
+  const grain2=add(new THREE.TorusGeometry(.4,.015,6,40),mWood2,-2.35,1.115,1.3);grain2.rotation.x=Math.PI/2;
+  const cl=new THREE.Group();cl.position.set(-2.35,1.1,1.3);cl.rotation.set(0,.4,.35);world.add(cl);
+  add(new RBG(1.25,.8,.06,3,.025),mSteel,.1,.5,0,cl);
+  add(new RBG(.12,.12,.12,2,.04),mWood2,-.75,.85,0,cl).visible=false;
+  add(new RBG(.16,.1,.9,3,.04),mWood2,-.45,.85,0,cl);
+  // mísa s olivami
+  const bowlProf=[[0,0],[.8,.0],[1.0,.1],[1.25,.55],[1.2,.6],[.95,.2],[0,.12]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const bowl=add(new THREE.LatheGeometry(bowlProf,40),mTerra,2.4,0,1.2);bowl.material.side=THREE.DoubleSide;
+  for(let i=0;i<14;i++){const a=i*2.4,r=Math.sqrt(i/14)*.8;const o=add(new THREE.SphereGeometry(.17,18,12),i%3?mOlive:mOlive2,2.4+Math.cos(a)*r,.33+((i*7)%3)*.06,1.2+Math.sin(a)*r);o.scale.set(1,1.25,1);o.rotation.set(Math.random(),0,Math.random());}
+  // snítka
+  for(let i=0;i<6;i++){const l=add(new THREE.SphereGeometry(.2,14,8),mLeaf,1.0+i*.17,.2,2.5-i*.05);l.scale.set(1.7,.12,.6);l.rotation.y=-.5+i*.35;}
+  world.position.y=-.4;world.rotation.x=.0;
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){
+    const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;
+    cam.position.set(0,5.2,a<1?18:12.5);cam.lookAt(0,.4,0);cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(holder);size();
+  function pose(t){
+    world.rotation.y=-.25+t*.12*0+Math.sin(t*.28)*.4+mx*.4;
+    world.rotation.x=my*.06;
+  }
+  const clock=new THREE.Clock();
+  function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){pose(.5);renderer.render(scene,cam);}else tick();
+}
+</script>
+</body>
+</html>

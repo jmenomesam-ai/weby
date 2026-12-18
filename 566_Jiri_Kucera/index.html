@@ -166,7 +166,7 @@ const stage=document.getElementById('stage');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  stage.prepend(renderer.domElement);
@@ -186,16 +186,18 @@ try{
  // výhled
  const cv=document.createElement('canvas');cv.width=8;cv.height=256;const cx=cv.getContext('2d');
  const g=cx.createLinearGradient(0,0,0,256);g.addColorStop(0,'#cfe5f2');g.addColorStop(.55,'#fbfdff');g.addColorStop(1,'#fff6df');cx.fillStyle=g;cx.fillRect(0,0,8,256);
- const sky=new THREE.Mesh(new THREE.PlaneGeometry(W+.3,H+.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),toneMapped:false}));sky.position.z=-.32;scene.add(sky);
+ const skyTex=new THREE.CanvasTexture(cv);skyTex.repeat.set(1,1/H);skyTex.offset.set(0,.5);
+ const ss=new THREE.Shape();const e=.02;ss.moveTo(-W/2-e,-H/2-e);ss.lineTo(W/2+e,-H/2-e);ss.lineTo(W/2+e,H/2-W/2);ss.absarc(0,H/2-W/2,W/2+e,0,Math.PI,false);ss.lineTo(-W/2-e,-H/2-e);
+ const sky=new THREE.Mesh(new THREE.ShapeGeometry(ss,40),new THREE.MeshBasicMaterial({map:skyTex,toneMapped:false}));sky.position.z=-.32;scene.add(sky);
  // kolejnice
  const rail=new THREE.Mesh(new RoundedBoxGeometry(W+.1,.12,.26,3,.05),new THREE.MeshPhysicalMaterial({color:0xf0ede6,emissive:0x8a857a,roughness:.5,metalness:0}));
- const railY=H/2-W/2+W/2-.18;rail.position.set(0,H/2-.02,.15);rail.castShadow=true;scene.add(rail);
+ const railY=H/2-W/2+W/2-.18;rail.position.set(0,H/2-W/2+.04,.15);rail.castShadow=true;scene.add(rail);
  // lamely
- const N=15,lw=W/N*1.12,lh=H-.3;
+ const N=15,lw=W/N*1.12,lh=H-W/2-.25;
  const geo=new RoundedBoxGeometry(lw,lh,.014,2,.006);
  const mat=new THREE.MeshPhysicalMaterial({color:0xf3ecdc,emissive:0x6b6455,emissiveIntensity:.35,roughness:.85,sheen:1,sheenColor:new THREE.Color(0xffffff),sheenRoughness:.5,side:THREE.DoubleSide});
  const lam=[];
- for(let i=0;i<N;i++){const p=new THREE.Group();const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;m.position.y=-lh/2;p.add(m);p.position.set(-W/2+(i+.5)*W/N,H/2-.1,.15);scene.add(p);lam.push(p)}
+ for(let i=0;i<N;i++){const p=new THREE.Group();const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;m.position.y=-lh/2;p.add(m);p.position.set(-W/2+(i+.5)*W/N,H/2-W/2-.04,.15);scene.add(p);lam.push(p)}
  // závažíčka
  // podlaha
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,12),new THREE.MeshStandardMaterial({color:0xcfa97a,roughness:.6}));

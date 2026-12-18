@@ -149,8 +149,8 @@ function boot(host,o,build){
     const base=new THREE.Vector3(...(o.cam||[8,5,10]));
     let mx=0,my=0,sx=0,sy=0;
     addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
-    function size(){const w=host.clientWidth||300,h=host.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;const pt=w/h<1.4&&o.plook;look.set(...(pt?o.plook:(o.look||[0,0,0])));base.set(...(pt&&o.pcam?o.pcam:(o.cam||[8,5,10])));
-      if(api.fit) api.fit(cam,w,h); else if(o.portraitK&&w/h<1.4){cam.fov=(o.fov||35)*o.portraitK}else cam.fov=o.fov||35;
+    function size(){const w=host.clientWidth||300,h=host.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;const pt=w/h<1.8&&o.plook;look.set(...(pt?o.plook:(o.look||[0,0,0])));base.set(...(pt&&o.pcam?o.pcam:(o.cam||[8,5,10])));
+      if(api.fit) api.fit(cam,w,h); else if(o.portraitK&&w/h<1.8){cam.fov=(o.fov||35)*o.portraitK}else cam.fov=o.fov||35;
       cam.updateProjectionMatrix();}
     size();new ResizeObserver(size).observe(host);
     let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
@@ -242,7 +242,7 @@ function carBody(o){
 function spinWheels(g,d){for(const w of g.userData.wheels||[]) w.userData.spin.rotation.y-=d;}
 
 
-boot(document.getElementById('sc'),{fov:28,cam:[8,5.5,26],look:[-1,2.3,0],alpha:true,key:0xffffff,keyI:2.5,keyPos:[8,16,10],shadow:16,mouseK:.7,hemi:[0xffffff,0xb7cdf0],hemiI:.9,exposure:1,portraitK:1.4,plook:[-1,2.5,0],pcam:[10,6,36],still:1.2},({THREE,scene,M,G,RB,CY,LA,at,sh})=>{
+boot(document.getElementById('sc'),{fov:28,cam:[8,5.5,26],look:[-1,2.3,0],alpha:true,key:0xffffff,keyI:2.5,keyPos:[8,16,10],shadow:16,mouseK:.7,hemi:[0xffffff,0xb7cdf0],hemiI:.9,exposure:1,portraitK:1.25,plook:[-1,2.4,0],pcam:[8,5.5,26],still:1.2},({THREE,scene,M,G,RB,CY,LA,at,sh})=>{
  const floor=sh(new THREE.Mesh(new THREE.PlaneGeometry(200,60),M(0xcfe0fa,{r:.8})));floor.rotation.x=-Math.PI/2;floor.castShadow=false;scene.add(floor);
  const road=new THREE.Mesh(new THREE.PlaneGeometry(200,8),new THREE.MeshStandardMaterial({color:0x2d3f66,roughness:.9}));road.rotation.x=-Math.PI/2;road.position.y=.01;road.receiveShadow=true;scene.add(road);
  const dashes=G();scene.add(dashes);for(let i=0;i<40;i++){const dsh=new THREE.Mesh(new THREE.PlaneGeometry(2,.14),new THREE.MeshBasicMaterial({color:0xdce8ff}));dsh.rotation.x=-Math.PI/2;dsh.position.set(-60+i*5,.02,0);dashes.add(dsh);}
@@ -251,9 +251,9 @@ boot(document.getElementById('sc'),{fov:28,cam:[8,5.5,26],look:[-1,2.3,0],alpha:
  const bx=new THREE.BoxGeometry(15.4,3.2,2.46);
  const vol=new THREE.Mesh(bx,new THREE.MeshBasicMaterial({color:0x1f6feb,transparent:true,opacity:.1,depthWrite:false}));vol.position.set(.7-7.8+.1,3.2,0);tr.add(vol);
  const ed=new THREE.LineSegments(new THREE.EdgesGeometry(bx),new THREE.LineBasicMaterial({color:0x1f6feb}));ed.position.copy(vol.position);ed.scale.setScalar(1.01);tr.add(ed);
- const cv=document.createElement('canvas');cv.width=512;cv.height=200;const c=cv.getContext('2d');c.fillStyle='#1f6feb';c.beginPath();c.roundRect(10,10,492,180,40);c.fill();c.fillStyle='#fff';c.font='700 110px Rubik,Arial,sans-serif';c.textAlign='center';c.fillText('120 m³',256,138);
- const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
- const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));lab.scale.set(5.2,2,1);lab.position.set(-6.5,7.2,0);lab.renderOrder=5;tr.add(lab);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=200;const c=cv.getContext('2d');c.fillStyle='#1f6feb';c.beginPath();c.roundRect(10,10,492,180,40);c.fill();const paint=()=>{c.clearRect(0,0,512,200);c.fillStyle='#1f6feb';c.beginPath();c.roundRect(10,10,492,180,40);c.fill();c.fillStyle='#fff';c.font='700 110px Rubik,Arial,sans-serif';c.textAlign='center';c.fillText('120 m³',256,138);};paint();
+ const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;if(document.fonts&&document.fonts.load)document.fonts.load('700 110px Rubik').then(()=>{paint();tx.needsUpdate=true}).catch(()=>{});
+ const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,toneMapped:false}));lab.scale.set(5.2,2,1);lab.position.set(-6.5,7.2,0);lab.renderOrder=5;tr.add(lab);
  return{update(t,sx){dashes.position.x=-((t*10)%5);for(const w of tr.userData.wheels)w.userData.spin.rotation.y-=.4;
   tr.position.y=Math.sin(t*3)*.012;const p=.55+.45*Math.sin(t*1.6);vol.material.opacity=.06+.1*p;}};
 });

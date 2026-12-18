@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pecha stav – chodníky, parkoviště, příjezdové cesty, Přerov</title>
+<meta name="description" content="Pecha stav, Přerov: zakázky ve stavebnictví, chodníky, parkoviště, příjezdové cesty, zemní a bourací práce, příprava pro rekonstrukci RD.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f4f3ef;--ink:#16181b;--red:#e2412a;--mut:#62666c;--rule:#16181b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--red);color:#fff;text-align:center;font-size:.82rem;padding:.45rem 1rem;font-weight:500}
+.wrap{max-width:1360px;margin:auto;padding:0 clamp(1.2rem,4vw,3rem)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1.5px solid var(--rule)}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.brand i{width:14px;height:14px;background:var(--red);display:inline-block}
+.nav{display:flex;align-items:center;gap:1.6rem;font-weight:500}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--red)}
+.nav .t{background:var(--ink);color:#fff;padding:.6rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.nav .t:hover{background:var(--red);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);padding-top:clamp(2rem,5vw,4.5rem);padding-bottom:4rem;align-items:end}
+.lab{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(2.7rem,6.2vw,5.6rem);line-height:1;letter-spacing:-.035em;margin:1rem 0 1.6rem}
+.lead{font-size:1.2rem;color:var(--mut);max-width:36rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.8rem 1.8rem;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:1.05rem}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.sc{position:relative}
+.sc:before{content:"";position:absolute;inset:auto -14px -14px auto;width:70%;height:70%;background:var(--red);z-index:0}
+#scene{position:relative;z-index:1;aspect-ratio:4/5;background:#e7e6e0;overflow:hidden}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{display:none;position:absolute;inset:0;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:2rem;padding:3.5rem 0;border-top:1.5px solid var(--rule)}
+.sec h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:-.02em;line-height:1.1}
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:1rem;padding:1.2rem 0;border-bottom:1px solid #c9c7bf;align-items:baseline}
+.list li:first-child{padding-top:0}
+.list b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;color:var(--red)}
+.list span{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(1.3rem,2.4vw,1.9rem);letter-spacing:-.02em}
+.list small{display:block;font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:1rem;color:var(--mut);letter-spacing:0;margin-top:.2rem}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+.crop{aspect-ratio:1/1;overflow:hidden;background:#ccc}
+.crop img{width:100%;height:100%;object-fit:cover;transform:scale(1.8);transform-origin:92% 62%;display:block}
+.ph p{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.15;letter-spacing:-.02em;font-weight:600}
+.rate{display:inline-block;margin-top:1.4rem;padding:.5rem 1rem;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+.rate b{color:var(--red)}
+#kontakt{background:var(--ink);color:#fff}
+.kg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:2rem;padding:3.5rem 0 4rem}
+.kg h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;color:var(--red)}
+.bigcall{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(2.2rem,6.2vw,5.2rem);letter-spacing:-.03em;line-height:1;text-decoration:none;white-space:nowrap}
+.bigcall:hover{color:var(--red)}
+#kontakt p{margin:.4rem 0;color:#c7c9cc}
+#kontakt a.m{color:#fff;text-underline-offset:3px}
+.addr{margin-top:2rem}
+footer{background:var(--ink);color:#9a9ea4;font-size:.82rem;text-align:center;padding:0 1rem 6rem}
+.fab{display:none;position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--red);color:#fff;text-decoration:none;font-weight:700;min-height:52px;padding:.9rem 1.5rem;box-shadow:0 10px 25px rgba(0,0,0,.35);align-items:center}
+@media(max-width:900px){.hero,.sec,.kg,.ph{grid-template-columns:minmax(0,1fr)}.nav a:not(.t){display:none}.fab{display:inline-flex}.sc{max-width:480px}.sec,.kg{gap:1rem}}
+@media(max-width:420px){.brand{font-size:1.05rem}.nav .t{padding:.5rem .75rem;font-size:.9rem}.bigcall{font-size:1.85rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Pecha stav – návrh k nezávaznému posouzení</div>
+<header><div class="wrap"><a class="brand" href="#"><i></i>Pecha stav</a><nav class="nav" aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a><a class="t" href="tel:+420774091034">774 091 034</a></nav></div></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="lab">Stavebnictví · Přerov</p>
+    <h1>Cesty, parkoviště a základ pod nový dům.</h1>
+    <p class="lead">Provádíme zakázky ve stavebnictví, zhotovení chodníků, parkovišť, příjezdových cest a zemní i bourací práce. Zajišťuji také přípravu pro rekonstrukci rodinného domu.</p>
+    <div class="btns"><a class="btn" href="tel:+420774091034">Zavolat 774 091 034</a><a class="btn o" href="#sluzby">Služby</a></div>
+  </div>
+  <div class="sc"><div id="scene" role="img" aria-label="Trojrozměrný model parcely s příjezdovou cestou, parkovacím stáním a základovou deskou">
+    <svg class="fb" viewBox="0 0 400 500" aria-hidden="true"><rect width="400" height="500" fill="#e7e6e0"/><path d="M60 380 Q200 300 340 360 L340 400 Q200 340 60 420Z" fill="#2b2e33"/><rect x="80" y="130" width="130" height="90" fill="#bdbbb3"/><rect x="250" y="200" width="90" height="60" fill="#2b2e33"/></svg>
+  </div></div>
+</div>
+
+<div class="wrap">
+<section class="sec" id="sluzby">
+  <h2>Co zajišťujeme</h2>
+  <ol class="list">
+    <li><b>01</b><span>Chodníky<small>Zhotovení chodníků.</small></span></li>
+    <li><b>02</b><span>Parkoviště<small>Zhotovení parkovišť.</small></span></li>
+    <li><b>03</b><span>Příjezdové cesty<small>Zhotovení příjezdových cest.</small></span></li>
+    <li><b>04</b><span>Zemní a bourací práce<small>Zakázky ve stavebnictví včetně zemních a bouracích prací.</small></span></li>
+    <li><b>05</b><span>Příprava pro rekonstrukci RD<small>Zajišťuji přípravu pro rekonstrukci rodinného domu.</small></span></li>
+  </ol>
+</section>
+<section class="sec">
+  <h2>Z práce</h2>
+  <div class="ph">
+    <div class="crop"><img src="https://d48-a.sdn.cz/d_48/c_img_oX_A/nPw2pRkMOeBQpVfZSCnYKns/315b.jpeg?fl=res,1200,,3" alt="Zámková dlažba a obrubníky na staveništi" width="1200" height="900" loading="lazy"></div>
+    <div><p>Dlažba, obrubníky, hotový povrch.</p><span class="rate"><b>100 %</b> spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+  </div>
+</section>
+</div>
+
+<div id="kontakt"><div class="wrap kg">
+  <h2>Kontakt</h2>
+  <div>
+    <a class="bigcall" href="tel:+420774091034">+420 774 091 034</a>
+    <div class="addr"><p>Kramářova 1240/29, 750 02 Přerov I-Město</p>
+    <p><a class="m" href="https://mapy.cz/zakladni?q=Kram%C3%A1%C5%99ova%201240%2F29%2C%20750%2002%20P%C5%99erov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+    <div class="btns"><a class="btn" href="tel:+420774091034">Zavolat</a></div>
+  </div>
+</div></div>
+</main>
+<footer>© Pecha stav · Přerov</footer>
+<a class="fab" href="tel:+420774091034" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+host.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.OrthographicCamera(-4,4,5,-5,.1,60);
+const sun=new THREE.DirectionalLight(0xfff4e2,2.6);sun.position.set(-5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=4;sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});scene.add(sun);
+const M=(c,r=.8,m=0)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m});
+const root=new THREE.Group();scene.add(root);
+const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;root.add(o);return o};
+add(new RoundedBoxGeometry(6,.3,5.4,4,.08),M(0xdddbd2,.95),0,-.15,0);
+// trávník
+add(new RoundedBoxGeometry(5.7,.06,5.1,3,.03),M(0xbfc9a8,1),0,.02,0);
+// základová deska domu + zdi
+add(new RoundedBoxGeometry(2.4,.16,1.8,3,.04),M(0xc9c8c2,.9),-1.55,.1,-1.45);
+for(const [x,z,w,d] of [[-1.55,-2.2,2.3,.12],[-1.55,-.7,2.3,.12],[-2.7,-1.45,.12,1.5],[-.4,-1.45,.12,1.5]])add(new RoundedBoxGeometry(w,.34,d,2,.03),M(0xe9e8e3,.9),x,.35,z);
+// příjezdová cesta
+const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.3,0,-.5),new THREE.Vector3(.4,0,.5),new THREE.Vector3(.2,0,1.6),new THREE.Vector3(1.2,0,2.5)]);
+const pts=curve.getPoints(40),L=[],R=[],w=.5;
+pts.forEach((p,i)=>{const t=curve.getTangent(i/40);const nx=-t.z,nz=t.x;L.push([p.x+nx*w,p.z+nz*w]);R.push([p.x-nx*w,p.z-nz*w])});
+const sh=new THREE.Shape();sh.moveTo(L[0][0],-L[0][1]);L.forEach(q=>sh.lineTo(q[0],-q[1]));R.reverse().forEach(q=>sh.lineTo(q[0],-q[1]));sh.closePath();
+const drv=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2,curveSegments:8}),M(0x9d9b95,.9));
+drv.rotation.x=-Math.PI/2;drv.position.y=.06;drv.castShadow=drv.receiveShadow=true;root.add(drv);
+// obrubníky podél cesty
+const kerb=(arr)=>{const c=new THREE.CatmullRomCurve3(arr.map(q=>new THREE.Vector3(q[0],.2,q[1])));const m=new THREE.Mesh(new THREE.TubeGeometry(c,60,.05,8),M(0xf0efea,.7));m.castShadow=true;root.add(m)};
+kerb(L);kerb(R);
+// parkoviště
+add(new RoundedBoxGeometry(2.6,.1,1.9,3,.03),M(0x2e3136,.9),1.3,.1,-.2);
+for(let i=0;i<4;i++)add(new THREE.BoxGeometry(.06,.012,1.3),M(0xffffff,.6),.3+i*.67,.17,-.2);
+// červené kužele
+const coneG=new THREE.LatheGeometry([[0,0],[.14,0],[.14,.03],[.06,.34],[.0,.36]].map(p=>new THREE.Vector2(p[0],p[1])),24);
+for(const [x,z] of [[2.3,.9],[.5,.95],[-.3,2.5]])add(coneG,M(0xe2412a,.5),x,.07,z);
+// paletka dlažby
+for(let k=0;k<3;k++)add(new RoundedBoxGeometry(.8,.16,.55,2,.02),M(0xb9564a,.8),-1.8+0,.14+k*.16,1.4).rotation.y=k*.06;
+const mouse={x:0};
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);const a=w/h,s=Math.max(3.7,4.1/a);cam.left=-s*a;cam.right=s*a;cam.top=s;cam.bottom=-s;cam.position.set(7,7.4,8);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+function frame(t){const s=reduce?0:t/1000;root.rotation.y=reduce?.2:Math.sin(s*.25)*.45+.15+mouse.x*.4;renderer.render(scene,cam)}
+if(reduce)frame(0);else renderer.setAnimationLoop(t=>{if(vis)frame(t)})
+}
+</script>
+</body>
+</html>

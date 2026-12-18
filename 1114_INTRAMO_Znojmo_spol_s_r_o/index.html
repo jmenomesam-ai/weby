@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INTRAMO Znojmo, spol. s r.o. – uzeniny a čerstvé maso, Hrabětice</title>
+<meta name="description" content="Prodej uzenin, masných výrobků a čerstvého vepřového i hovězího masa. Trávní dvůr, Hrabětice u Znojma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--forest:#1f4a34;--leaf:#5f9a5b;--cream:#f4f2e4;--clay:#e6d9b8;--warm:#d9825b;--ink:#23332a;--mut:#58675c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.strip{background:var(--forest);color:#e1efe3;text-align:center;font-size:.82rem;padding:.45rem 1rem;line-height:1.3}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,4vw,3rem)}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.5rem;color:var(--forest)}
+.logo i{width:24px;height:24px;background:var(--leaf);border-radius:0 80% 0 80%;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.6rem;border-radius:999px 999px 999px 8px;background:var(--forest);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#143324}
+.btn.warm{background:var(--warm)}.btn.warm:hover{background:#c0683f}
+.btn.out{background:transparent;color:var(--forest);border:2px solid var(--forest)}
+.btn.out:hover{background:var(--forest);color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:center;padding:1rem clamp(1rem,4vw,3rem) clamp(2.5rem,6vw,5rem)}
+#stage{position:relative;aspect-ratio:1/.92;width:100%;border-radius:58% 42% 52% 48%/52% 56% 44% 48%;background:radial-gradient(circle at 35% 30%,#8cc08a,#4f8a50 60%,#2f6a42);overflow:hidden;box-shadow:0 30px 60px #1f4a3433}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl .fb{display:flex}.nogl canvas{display:none}
+.hero small{color:var(--leaf);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+.hero h1{font-size:clamp(2.3rem,4.8vw,4rem);color:var(--forest);margin:.6rem 0 1rem}
+.hero p{color:var(--mut);max-width:42ch;margin:0 0 1.7rem;font-size:1.08rem}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.leafbg{position:absolute;right:-60px;top:20px;width:260px;height:260px;background:#cfe3c3;border-radius:0 90% 0 90%;opacity:.6;z-index:-1}
+section{padding:clamp(2.5rem,6vw,5rem) clamp(1rem,4vw,3rem);max-width:1150px;margin:0 auto}
+.menu{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1rem,3vw,2.5rem)}
+.panel{padding:clamp(1.5rem,3vw,2.4rem);border-radius:36px 8px 36px 8px;background:#fff;box-shadow:0 14px 40px #1f4a3414}
+.panel.dark{background:var(--forest);color:#e8f2ea;border-radius:8px 36px 8px 36px;align-self:start;margin-top:2.5rem}
+.panel h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.55rem}
+.tags span{padding:.45rem 1rem;border-radius:999px;background:var(--clay);font-weight:600;font-size:.98rem}
+.panel.dark .tags span{background:#ffffff1c;color:#fff}
+.panel p{margin:1rem 0 0;color:var(--mut)}
+.panel.dark p{color:#cfe2d3}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem)}
+.contact h2{font-size:clamp(1.9rem,3.6vw,2.8rem);color:var(--forest);margin-bottom:1rem}
+.tel{display:block;font-family:'Fraunces',serif;font-weight:700;font-size:clamp(1.8rem,5.4vw,3.2rem);text-decoration:none;color:var(--warm);line-height:1.1;margin-bottom:1rem}
+address{font-style:normal;margin-bottom:.8rem}
+.contact p{margin:.3rem 0}
+form{display:grid;gap:1rem;padding:clamp(1.3rem,3vw,2rem);background:#fff;border-radius:36px 8px 36px 8px;box-shadow:0 14px 40px #1f4a3414}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.92rem;color:var(--mut)}
+input,textarea{font:inherit;padding:.8rem 1rem;border:1.5px solid #d6dccd;border-radius:16px;background:var(--cream);min-height:46px;width:100%;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--leaf);outline:none}
+footer{padding:1.6rem 1rem 5.5rem;text-align:center;font-size:.9rem;color:var(--mut)}
+.float{position:fixed;right:1rem;bottom:1rem;z-index:20;display:none;min-height:52px;padding:0 1.5rem;box-shadow:0 8px 24px #0003}
+@media(max-width:860px){
+ .hero,.menu,.contact{grid-template-columns:1fr}
+ #stage{order:-1}
+ .panel.dark{margin-top:0}
+ .float{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: INTRAMO Znojmo, spol. s r.o. – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#"><i></i>INTRAMO Znojmo</a><a class="btn" href="tel:+420515229950">Zavolat</a></header>
+
+<main>
+<div class="hero">
+ <div class="leafbg"></div>
+ <div>
+  <small>Hrabětice u Znojma</small>
+  <h1>Poctivé uzeniny a čerstvé maso</h1>
+  <p>Zabýváme se prodejem uzenin a masných výrobků. Dále prodáváme čerstvé výsekové vepřové i hovězí maso a droby.</p>
+  <div class="acts"><a class="btn warm" href="tel:+420515229950">Zavolat 515 229 950</a><a class="btn out" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div id="stage" aria-label="Trojrozměrná scéna: dřevěné prkno s uzeninami, slaninou, šunkou a bylinkami">
+  <canvas id="c"></canvas>
+  <div class="fb"><svg viewBox="0 0 300 200" width="70%" role="img" aria-label="Prkno s uzeninami"><rect x="40" y="60" width="220" height="110" rx="22" fill="#b68a58"/><circle cx="110" cy="110" r="34" fill="none" stroke="#8e3b2c" stroke-width="16"/><rect x="170" y="90" width="70" height="50" rx="12" fill="#e9a8a0"/></svg></div>
+ </div>
+</div>
+
+<section>
+ <div class="menu">
+  <div class="panel">
+   <h2>Uzeniny a masné výrobky</h2>
+   <div class="tags"><span>tlačenka</span><span>sádlo</span><span>škvarky</span><span>sekaná</span><span>párky</span><span>klobásy</span><span>šunky</span><span>salámy</span><span>anglická slanina</span><span>uzené maso</span></div>
+  </div>
+  <div class="panel dark">
+   <h2>Čerstvé maso</h2>
+   <div class="tags"><span>výsekové vepřové</span><span>výsekové hovězí</span><span>droby</span></div>
+   <p>Všechno z pultu, vždy čerstvé.</p>
+  </div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="contact">
+  <div>
+   <h2>Kde nás najdete</h2>
+   <a class="tel" href="tel:+420515229950">+420 515 229 950</a>
+   <address>Trávní dvůr 356<br>671 68 Hrabětice</address>
+   <p><a href="mailto:hkubis@seznam.cz">hkubis@seznam.cz</a></p>
+   <p><a href="https://mapy.cz/zakladni?q=Tr%C3%A1vn%C3%AD%20dv%C5%AFr%20356%2C%20671%2068%20Hrab%C4%9Btice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+  </div>
+  <form id="f" data-mail="hkubis@seznam.cz" data-sub="Dotaz z webu">
+   <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Vaše zpráva<textarea name="zprava" required></textarea></label>
+   <button class="btn" type="submit">Odeslat zprávu</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>INTRAMO Znojmo, spol. s r.o. · Trávní dvůr 356, 671 68 Hrabětice</footer>
+<a class="btn float warm" href="tel:+420515229950" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,d=f.elements;
+var b='Jméno: '+d.jmeno.value+'\nTelefon: '+d.tel.value+'\n\n'+d.zprava.value;
+location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.sub)+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+const holder=document.getElementById('stage');
+try{
+  const THREE=await import('three');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js');
+  build(THREE,RoomEnvironment,RoundedBoxGeometry);
+}catch(err){holder.classList.add('nogl');}
+
+function build(THREE,RoomEnvironment,RBG){
+  const cv=document.getElementById('c');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(34,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xfff2dc,2.1);sun.position.set(-3,8,4);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:20});
+  scene.add(sun);
+
+  // textura salámu
+  const c2=document.createElement('canvas');c2.width=c2.height=128;const x=c2.getContext('2d');
+  x.fillStyle='#8c3030';x.fillRect(0,0,128,128);
+  for(let i=0;i<90;i++){x.fillStyle=i%3?'#f1d9d0':'#b24a4a';x.beginPath();x.arc(Math.random()*128,Math.random()*128,2+Math.random()*4,0,7);x.fill();}
+  const tex=new THREE.CanvasTexture(c2);tex.colorSpace=THREE.SRGBColorSpace;
+  const mSalami=new THREE.MeshStandardMaterial({map:tex,roughness:.55});
+  const mWood=new THREE.MeshStandardMaterial({color:0xb98b58,roughness:.7});
+  const mSaus=new THREE.MeshPhysicalMaterial({color:0x8b3a2b,roughness:.45,clearcoat:.5});
+  const mSaus2=new THREE.MeshPhysicalMaterial({color:0xc2704f,roughness:.5,clearcoat:.4});
+  const mHam=new THREE.MeshPhysicalMaterial({color:0xe9a39b,roughness:.5,clearcoat:.3});
+  const mFat=new THREE.MeshStandardMaterial({color:0xf8ebdc,roughness:.6});
+  const mLeaf=new THREE.MeshStandardMaterial({color:0x4f8a50,roughness:.6});
+  const g=new THREE.Group();scene.add(g);
+  const add=(geo,mat,x_,y,z,p=g)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x_,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;};
+  add(new RBG(5.6,.3,3.8,4,.14),mWood,0,-.15,0);
+  add(new RBG(1.1,.14,.3,3,.06),mWood,2.5,-.2,2.15).rotation.y=.2;
+  // klobása
+  const ring=add(new THREE.TorusGeometry(.8,.2,20,64),mSaus,-1.4,.2,-.7);ring.rotation.x=Math.PI/2;ring.scale.set(1,1,1);
+  add(new THREE.SphereGeometry(.22,16,12),mFat,-1.4,.28,.1);
+  // salám + plátky
+  const sal=add(new THREE.CapsuleGeometry(.34,1.5,10,24),mSalami,.7,.35,-1.1);sal.rotation.z=Math.PI/2;sal.rotation.y=.25;
+  for(let i=0;i<6;i++){const s=add(new THREE.CylinderGeometry(.34,.34,.05,32),mSalami,1.7-i*.12+(i%2)*.05,.05+i*.035,-.15+i*.07);s.rotation.y=i*.4;}
+  // šunka
+  const ham=add(new THREE.SphereGeometry(.75,32,20),mHam,-.2,.45,1.05);ham.scale.set(1.35,.8,.95);ham.rotation.y=.4;
+  add(new THREE.TorusGeometry(.6,.03,8,28),mFat,-.2,.8,1.05).rotation.x=Math.PI/2;
+  // slanina
+  for(let i=0;i<7;i++){add(new RBG(1.1,.07,.95,2,.02),i%2?mFat:mHam,2.0,.05+i*.075,1.1).rotation.y=-.12;}
+  // párky
+  for(let i=0;i<3;i++){const p=add(new THREE.CapsuleGeometry(.12,.8,8,16),mSaus2,-2.0+i*.28,.14,1.25);p.rotation.z=Math.PI/2;p.rotation.y=.15;}
+  // sádlo
+  const jar=add(new THREE.CylinderGeometry(.42,.42,.62,36),new THREE.MeshPhysicalMaterial({color:0xf8f2e6,roughness:.4,transmission:.25,thickness:.3}),-2.3,.3,-1.2);
+  add(new THREE.CylinderGeometry(.44,.44,.1,36),mWood,-2.3,.66,-1.2);
+  // bylinky
+  for(let k=0;k<2;k++)for(let i=0;i<5;i++){const l=add(new THREE.SphereGeometry(.14,12,8),mLeaf,.1+k*1.3+i*.03,.07,1.8+i*.14);l.scale.set(1.8,.25,.8);l.rotation.y=-.8+i*.4+k;}
+  g.position.y=-.3;g.rotation.set(.0,-.35,0);
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){
+    const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);cam.aspect=w/h;
+    cam.position.set(0,6.8,8.5);cam.lookAt(0,0,0);cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(holder);size();
+  function pose(t){
+    g.rotation.y=-.35+Math.sin(t*.3)*.25+mx*.35;g.rotation.x=my*.08;g.position.y=-.3+Math.sin(t*.8)*.05;
+  }
+  const clock=new THREE.Clock();
+  function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){pose(1);renderer.render(scene,cam);}else tick();
+}
+</script>
+</body>
+</html>

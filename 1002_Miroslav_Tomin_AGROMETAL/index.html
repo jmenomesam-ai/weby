@@ -221,15 +221,15 @@ try{
 
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  if(w/h<.9){cam.fov=40;root.position.set(0,-.4,0);root.scale.setScalar(1.05);}else{cam.fov=32;root.position.set(4.4,-.9,0);root.scale.setScalar(.9);}
-  cam.position.set(0,w/h<.9?5:6.2,w/h<.9?11:14);cam.updateProjectionMatrix();}
+  if(w<700){cam.fov=40;root.position.set(0,-.4,0);root.scale.setScalar(1.05);}else{cam.fov=32;root.position.set(4.4,-.9,0);root.scale.setScalar(.9);}
+  cam.position.set(0,w<700?5:6.2,w<700?11:14);cam.updateProjectionMatrix();}
  new ResizeObserver(size).observe(host);size();
  const clock=new THREE.Clock();
  function frame(){const t=clock.getElapsedTime();
   root.rotation.y=still?-.35:-.35+Math.sin(t*.25)*.25+mx*.4;
   lance.position.y=2.2+(still?0:Math.sin(t*1.2)*.05);
   splash.scale.setScalar(still?1:1+((t*.9)%1)*1.4);splash.material.opacity=still?.5:.6*(1-((t*.9)%1));
-  upd(t);cam.position.y=(host.clientWidth/host.clientHeight<.9?5:6.2)+(still?0:my*.8);cam.lookAt(host.clientWidth/host.clientHeight<.9?0:1.2,.8,0);
+  upd(t);cam.position.y=(host.clientWidth<700?5:6.2)+(still?0:my*.8);cam.lookAt(host.clientWidth<700?0:1.2,.8,0);
   renderer.render(scene,cam);if(!still)requestAnimationFrame(frame);}
  frame();
 }catch(e){host.classList.add('nogl');}

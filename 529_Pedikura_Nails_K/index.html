@@ -131,7 +131,7 @@ const put=(g,m,x=0,y=0,z=0)=>{m.position.set(x,y,z);g.add(m);return m;};
 function boot(host,build,o={}){
  try{
   const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  R.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
   R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=o.expo||1;R.outputColorSpace=THREE.SRGBColorSpace;
   host.appendChild(R.domElement);
@@ -183,7 +183,7 @@ boot(document.getElementById('stage'),(S,T)=>{
  S.add(new T.PointLight(0xffd89a,14,16).translateX(-3).translateY(3).translateZ(4));
  g.scale.setScalar(.95);
  return (t,mo,C)=>{
-  g.position.x=C.aspect>1.2?2.6:0;
+  g.position.x=(innerWidth>900&&C.aspect>1.2)?2.6:0;
   g.rotation.y=Math.sin(t*.3)*.35+mo.cx*.3;
   const open=.55+.5*(.5+.5*Math.sin(t*.6));
   nails.forEach((n,i)=>{const k=i/(nails.length-1)-.5;n.rotation.z=-k*2.35*open;});

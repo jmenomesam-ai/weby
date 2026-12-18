@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odtahová služba Tomáš Hanák – Blansko, Klepačov</title>
+<meta name="description" content="Odtahová služba s nonstop provozem po celé EU. Zajistíme uskladnění, případně opravu vašeho vozidla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0d0c22;--bg2:#171538;--vio:#7d6bff;--amb:#ffb547;--tx:#ebe9ff;--mut:#a6a3cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden;font-size:17px}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.demo{background:#2a2766;color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.sky{position:relative;background:radial-gradient(ellipse at 75% 20%,#2c2870 0,#0d0c22 60%)}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px clamp(18px,4vw,60px)}
+.brand{font-family:'Fraunces';font-size:20px;text-decoration:none}
+.hp{background:var(--amb);color:#201400;font-weight:800;text-decoration:none;padding:11px 20px;border-radius:40px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(10px,3vw,40px) clamp(18px,4vw,60px) clamp(40px,6vw,80px)}
+.moon{display:inline-flex;align-items:center;gap:10px;color:var(--amb);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.moon i{width:10px;height:10px;border-radius:50%;background:var(--amb);box-shadow:0 0 14px var(--amb);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+h1{font-size:clamp(40px,5.6vw,80px);margin:18px 0 22px}
+h1 em{color:var(--amb)}
+.lead{color:var(--mut);font-size:19px;max-width:28em}
+.bigcall{display:inline-flex;flex-direction:column;margin-top:30px;background:linear-gradient(135deg,#ffcf7a,var(--amb));color:#201400;text-decoration:none;border-radius:22px;padding:16px 30px;box-shadow:0 10px 40px rgba(255,181,71,.25)}
+.bigcall small{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.bigcall b{font-family:'Fraunces';font-size:clamp(30px,4.2vw,48px);font-weight:600;white-space:nowrap}
+.arch{position:relative;aspect-ratio:4/5;max-height:78vh;width:100%;border-radius:999px 999px 28px 28px;overflow:hidden;border:1px solid rgba(125,107,255,.5);box-shadow:0 0 80px rgba(125,107,255,.3);background:#0a0920;margin-left:auto}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}.nogl .fb{display:flex}.fb svg{width:90%}
+section{padding:clamp(56px,9vw,120px) clamp(18px,4vw,60px)}
+.in{max-width:1000px;margin:0 auto}
+.tl{position:relative;margin-top:50px;padding-left:44px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--vio),var(--amb))}
+.st{position:relative;margin-bottom:48px}
+.st::before{content:"";position:absolute;left:-41px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--amb);box-shadow:0 0 16px var(--amb)}
+.st h3{font-size:clamp(26px,3.2vw,38px);margin-bottom:8px}
+.st p{color:var(--mut);max-width:34em}
+h2{font-size:clamp(32px,4.4vw,56px)}
+.sub{color:var(--mut);margin-top:12px;max-width:34em}
+.end{background:linear-gradient(180deg,var(--bg),#1b1850);text-align:center}
+.end h2{margin-bottom:18px}
+.end .bigcall{margin:20px 0 28px}
+.end p{color:var(--mut);margin-bottom:8px}
+.end a.l{color:var(--amb);font-weight:700}
+footer{padding:26px clamp(18px,4vw,60px) 96px;color:var(--mut);font-size:14px;text-align:center}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--amb);color:#201400;font-weight:800;text-decoration:none;border-radius:40px;min-height:52px;padding:0 24px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}.arch{max-width:420px;margin:0 auto;max-height:none}
+.float{display:inline-flex}.hp{padding:10px 14px;font-size:15px}.brand{font-size:17px}
+.bigcall b{font-size:clamp(26px,8.4vw,40px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.moon i{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Odtahová služba Tomáš Hanák – návrh k nezávaznému posouzení</div>
+<div class="sky" id="top">
+<header><a class="brand" href="#top">Odtahová služba Tomáš Hanák</a><a class="hp" href="tel:+420604361256">604 361 256</a></header>
+<div class="hero">
+<div>
+<div class="moon"><i></i>Nonstop · Blansko</div>
+<h1>Když auto stojí v noci, <em>my jedeme.</em></h1>
+<p class="lead">Odtahová služba s nonstop provozem po celé EU. Zajistíme také uskladnění, případně opravu vašeho vozidla.</p>
+<a class="bigcall" href="tel:+420604361256"><small>Zavolat kdykoli</small><b>+420 604 361 256</b></a>
+</div>
+<div class="arch">
+<div id="scene" aria-label="Trojrozměrná scéna: odtahový vůz jede v noci"></div>
+<div class="fb"><svg viewBox="0 0 300 200" role="img" aria-label="Odtahový vůz v noci"><circle cx="230" cy="40" r="20" fill="#ffe7a8"/><rect x="30" y="130" width="140" height="10" rx="4" fill="#7d6bff"/><path d="M170 140v-40h40l24 22v18z" fill="#ebe9ff"/><circle cx="80" cy="150" r="14" fill="#111"/><circle cx="200" cy="150" r="14" fill="#111"/><rect x="0" y="160" width="300" height="6" fill="#2a2766"/></svg></div>
+</div>
+</div>
+</div>
+<main>
+<section>
+<div class="in">
+<h2>Jak to funguje</h2>
+<p class="sub">Čtyři věci, které firma uvádí, jednoduše za sebou.</p>
+<div class="tl">
+<div class="st"><h3>Zavoláte</h3><p>Odtahová služba má nonstop provoz – v noci, o víkendu i ve svátek.</p></div>
+<div class="st"><h3>Přijedeme</h3><p>Vůz odtáhneme tam, kam potřebujete, a to po celé EU.</p></div>
+<div class="st"><h3>Uskladníme</h3><p>Když auto nemá kam jít, zajistíme jeho uskladnění.</p></div>
+<div class="st"><h3>Opravíme</h3><p>Případně zajistíme i opravu vašeho vozidla.</p></div>
+</div>
+</div>
+</section>
+<section class="end" id="kontakt">
+<div class="in">
+<h2>Zavolejte, ať je vůz co nejdřív v bezpečí.</h2>
+<a class="bigcall" href="tel:+420604361256"><small>Zavolat nonstop</small><b>+420 604 361 256</b></a>
+<p>Dlouhá 67, 678 01 Blansko, Klepačov</p>
+<p><a class="l" href="https://mapy.cz/zakladni?q=Dlouh%C3%A1%2067%2C%20678%2001%20Blansko%2C%20Klepa%C4%8Dov">Zobrazit na Mapy.cz</a></p>
+</div>
+</section>
+</main>
+<footer>Odtahová služba Tomáš Hanák · Dlouhá 67, 678 01 Blansko, Klepačov · Ukázkový návrh webu</footer>
+<a class="float" href="tel:+420604361256">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(err){document.body.classList.add('nogl');}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0a0920);scene.fog=new THREE.Fog(0x0a0920,14,40);
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.25;
+const cam=new THREE.PerspectiveCamera(36,1,.1,120);
+const moonL=new THREE.DirectionalLight(0x9fb2ff,1.6);moonL.position.set(-6,10,6);moonL.castShadow=true;moonL.shadow.mapSize.set(1024,1024);moonL.shadow.radius=6;
+Object.assign(moonL.shadow.camera,{left:-8,right:8,top:6,bottom:-6,near:1,far:30});scene.add(moonL);
+// moon + stars
+const moon=new THREE.Mesh(new THREE.SphereGeometry(1.4,48,48),new THREE.MeshStandardMaterial({color:0xfff1c9,emissive:0xffe9b0,emissiveIntensity:1.1,roughness:.9}));moon.position.set(-5,9,-22);scene.add(moon);
+const sp=[];for(let i=0;i<420;i++){const a=Math.random()*Math.PI*2,r=30+Math.random()*10;sp.push(Math.cos(a)*r*1.1,Math.random()*22+3,-18-Math.random()*20);}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.12,sizeAttenuation:true})));
+// road
+const road=new THREE.Mesh(new THREE.PlaneGeometry(80,5),new THREE.MeshStandardMaterial({color:0x1b1a3a,roughness:.55,metalness:.2}));
+road.rotation.x=-Math.PI/2;road.receiveShadow=true;scene.add(road);
+const verge=new THREE.Mesh(new THREE.PlaneGeometry(80,40),new THREE.MeshStandardMaterial({color:0x10102a,roughness:1}));verge.rotation.x=-Math.PI/2;verge.position.set(0,-.02,-22);scene.add(verge);
+const dashes=new THREE.InstancedMesh(new RoundedBoxGeometry(1.4,.03,.12,2,.01),new THREE.MeshStandardMaterial({color:0xf1ecff,emissive:0xaaa0ff,emissiveIntensity:.35}),30);
+dashes.position.y=.02;scene.add(dashes);
+const poles=[];for(let i=0;i<8;i++){const g=new THREE.Group();const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,4,12),new THREE.MeshStandardMaterial({color:0x35335e,metalness:.6,roughness:.4}));p.position.y=2;g.add(p);const l=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),new THREE.MeshStandardMaterial({color:0xffe3a0,emissive:0xffcb66,emissiveIntensity:1.6}));l.position.set(0,4.05,.3);g.add(l);g.position.z=-3.2;scene.add(g);poles.push(g);}
+const mat=(c,r=.35,m=.2)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,clearcoat:.6,clearcoatRoughness:.25});
+const rb=(w,h,d,m,rad=.08)=>{const x=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,5,rad),m);x.castShadow=x.receiveShadow=true;return x;};
+const glass=new THREE.MeshPhysicalMaterial({color:0x0a0d16,roughness:.05,metalness:.3,clearcoat:1});
+const dark=mat(0x1d1d24,.6,.4);
+function wheel(r,w){const g=new THREE.Group();
+const t=new THREE.Mesh(new THREE.TorusGeometry(r*.78,r*.24,20,40),mat(0x0f0f12,.9,0));t.scale.set(1,1,w/(r*.48));
+const rim=new THREE.Mesh(new THREE.CylinderGeometry(r*.58,r*.58,w*.7,32),mat(0xb9bcc8,.25,.9));rim.rotation.x=Math.PI/2;
+[t,rim].forEach(m=>{m.castShadow=true;g.add(m)});return g;}
+const truck=new THREE.Group();scene.add(truck);
+const ch=rb(6.4,.3,1.9,dark,.1);ch.position.y=.78;truck.add(ch);
+const cab=new THREE.Group();cab.position.x=2.4;truck.add(cab);
+const cb=rb(1.7,1.55,1.9,mat(0x2b4ee0,.3,.3),.28);cb.position.y=1.78;cab.add(cb);
+const nose=rb(.6,.95,1.85,mat(0x2b4ee0,.3,.3),.2);nose.position.set(.95,1.45,0);cab.add(nose);
+const ws=rb(.08,.72,1.5,glass,.04);ws.position.set(.84,2.1,0);ws.rotation.z=-.22;cab.add(ws);
+[-1,1].forEach(s=>{const w=rb(1,.62,.05,glass,.02);w.position.set(-.05,2.12,s*.96);cab.add(w);});
+const stripe=rb(.31,.2,2,mat(0xffd23f,.5,.1),.06);stripe.position.set(1.25,1.0,0);cab.add(stripe);
+const beMat=new THREE.MeshStandardMaterial({color:0xffa31a,emissive:0xff8a00,emissiveIntensity:1,roughness:.3});
+[-.4,.4].forEach(z=>{const b=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.3,8,16),beMat);b.rotation.x=Math.PI/2;b.position.set(0,2.72,z);cab.add(b);});
+const beL=new THREE.PointLight(0xffa31a,0,6);beL.position.set(0,3.2,0);cab.add(beL);
+const hls=new THREE.SpotLight(0xfff0cc,60,18,.5,.7,1.4);hls.position.set(1.3,1.4,0);hls.target.position.set(8,0,0);cab.add(hls);cab.add(hls.target);
+const pivot=new THREE.Group();pivot.position.set(-2.8,1.0,0);truck.add(pivot);
+const bed=new THREE.Group();bed.position.set(2.9,.04,0);pivot.add(bed);
+bed.add(rb(5.4,.14,1.95,mat(0x8f95a3,.4,.7),.05));
+[-1,1].forEach(s=>{const r=rb(5.4,.18,.1,mat(0xffd23f,.5,.1),.04);r.position.set(0,.14,s*.98);bed.add(r);});
+[2.6,-1.2,-2.2].forEach(x=>[-1,1].forEach(s=>{const w=wheel(.62,.4);w.position.set(x,.62,s*.98);truck.add(w);}));
+const prof=new THREE.Shape();
+prof.moveTo(-2,.15);prof.lineTo(-2,.72);prof.quadraticCurveTo(-1.98,.86,-1.7,.9);prof.lineTo(-.95,.95);
+prof.bezierCurveTo(-.75,1.4,-.35,1.55,.2,1.55);prof.bezierCurveTo(.75,1.55,1.05,1.3,1.35,.95);
+prof.lineTo(1.85,.86);prof.quadraticCurveTo(2.02,.8,2.02,.6);prof.lineTo(2.02,.15);prof.lineTo(-2,.15);
+const cg=new THREE.ExtrudeGeometry(prof,{depth:1.4,bevelEnabled:true,bevelSize:.07,bevelThickness:.09,bevelSegments:6,curveSegments:32});cg.translate(0,0,-.7);
+const car=new THREE.Group();car.add(Object.assign(new THREE.Mesh(cg,mat(0xc9ccd6,.25,.6)),{castShadow:true}));
+const gp=new THREE.Shape();gp.moveTo(-.8,.98);gp.bezierCurveTo(-.62,1.38,-.3,1.48,.2,1.48);gp.bezierCurveTo(.65,1.48,.92,1.28,1.2,.98);gp.lineTo(-.8,.98);
+const gg=new THREE.ExtrudeGeometry(gp,{depth:1.76,bevelEnabled:false});gg.translate(0,0,-.88);car.add(new THREE.Mesh(gg,glass));
+[-1,1].forEach(s=>[-1.28,1.3].forEach(x=>{const w=wheel(.42,.26);w.position.set(x,.38,s*.7);car.add(w);}));
+car.scale.set(.8,.8,.8);car.position.set(-.1,.6,0);bed.add(car);
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?58:40;cam.updateProjectionMatrix();}
+addEventListener('resize',size);size();
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+const dm=new THREE.Object3D();
+function pose(t){
+for(let i=0;i<30;i++){const x=((i*2.8-t*5)%84+84)%84-42;dm.position.set(x,0,0);dm.updateMatrix();dashes.setMatrixAt(i,dm.matrix);}
+dashes.instanceMatrix.needsUpdate=true;
+poles.forEach((p,i)=>{p.position.x=((i*10-t*5)%80+80)%80-40;});
+const f=Math.sin(t*6)>0;beMat.emissiveIntensity=f?1.6:.15;beL.intensity=f?30:0;
+truck.position.y=Math.sin(t*3)*.015;pivot.rotation.z=-.07;
+mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+cam.position.set(-1.2+mx*2.5,3.4-my*1.2,9.4);cam.lookAt(.2,2.3,0);
+}
+const clock=new THREE.Clock();
+function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+if(reduce){pose(.7);renderer.render(scene,cam);addEventListener('resize',()=>renderer.render(scene,cam));}else tick();
+}
+</script>
+</body>
+</html>

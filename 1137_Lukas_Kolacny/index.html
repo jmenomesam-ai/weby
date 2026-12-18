@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lukáš Koláčný – půjčovna lešení, Sivice</title>
+<meta name="description" content="Půjčovna lešení, pojízdných věží a kompletní lešenářský servis za rozumné ceny. Rámové lešení Mj uni 70, Haki a trubkové lešení.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#26324a;--mut:#667089;--pink:#ffd9e6;--peach:#ffe5cf;--sky:#d4e8ff;--mint:#d3f3e6;--lav:#e4dcff;--acc:#6a5cff;--acc2:#4f43e0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:18px;overflow-x:hidden;background:linear-gradient(180deg,#f6f3ff,#fff 40%,#f4fbff)}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.demo{background:var(--acc);color:#fff;font-size:13px;text-align:center;padding:7px 12px;font-weight:600}
+.top{position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,var(--pink),transparent 45%),radial-gradient(circle at 85% 15%,var(--sky),transparent 45%),radial-gradient(circle at 60% 90%,var(--mint),transparent 50%),#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,4vw,56px);position:relative;z-index:5}
+.brand{font-family:'DM Serif Display';font-size:24px;text-decoration:none}
+.hp{background:#fff;color:var(--acc2);font-weight:800;text-decoration:none;border-radius:40px;padding:11px 22px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 6px 20px rgba(106,92,255,.2)}
+.stage{position:relative;height:min(62vh,560px);min-height:360px}
+#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}.nogl .fb{display:flex}.fb svg{height:85%}
+.card{position:relative;z-index:4;max-width:880px;margin:-70px auto 0;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-radius:36px;padding:clamp(26px,4vw,48px);text-align:center;box-shadow:0 30px 80px rgba(90,80,200,.18);width:calc(100% - 36px)}
+.chip{display:inline-block;background:var(--lav);color:var(--acc2);font-weight:800;font-size:14px;padding:5px 16px;border-radius:30px;margin-bottom:16px}
+h1{font-size:clamp(36px,5vw,66px)}
+h1 i{color:var(--acc)}
+.card p{max-width:34em;margin:16px auto 26px;color:var(--mut)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:40px;font-weight:800;text-decoration:none;font-size:18px}
+.btn.p{background:linear-gradient(135deg,var(--acc),#8d7dff);color:#fff;box-shadow:0 10px 26px rgba(106,92,255,.35)}
+.btn.s{background:#fff;color:var(--acc2);border:2px solid var(--lav)}
+.pad{height:60px}
+section{padding:clamp(54px,8vw,100px) clamp(18px,4vw,56px)}
+.in{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(32px,4.2vw,52px);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--mut);max-width:34em;margin:0 auto 44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.c{border-radius:30px;padding:30px 26px;min-height:210px}
+.c h3{font-size:27px;margin-bottom:8px}
+.c p{color:#4a5570;font-size:17px}
+.c:nth-child(1){background:var(--pink)}.c:nth-child(2){background:var(--sky)}.c:nth-child(3){background:var(--mint)}.c:nth-child(4){background:var(--peach)}.c:nth-child(5){background:var(--lav)}
+.band{background:linear-gradient(135deg,#6a5cff,#a58cff);color:#fff;border-radius:44px;padding:clamp(34px,6vw,70px);text-align:center;max-width:1100px;margin:0 auto}
+.band h2{color:#fff}.band p{max-width:30em;margin:0 auto;opacity:.92;font-size:20px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:start}
+.cbox{background:linear-gradient(160deg,var(--sky),var(--lav));border-radius:34px;padding:clamp(26px,4vw,44px)}
+.tel{display:block;font-family:'DM Serif Display';font-size:clamp(32px,5vw,54px);text-decoration:none;color:var(--acc2);margin:8px 0 14px;white-space:nowrap}
+.cbox p{margin-bottom:6px}.cbox a{font-weight:800}
+form{display:grid;gap:14px;background:#fff;padding:28px;border-radius:30px;box-shadow:0 18px 50px rgba(90,80,200,.12)}
+label{font-size:15px;font-weight:800;display:grid;gap:6px}
+input,textarea{font:inherit;padding:13px 16px;border:2px solid var(--lav);border-radius:18px;background:#faf8ff;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+form button{font:inherit;font-weight:800;background:linear-gradient(135deg,var(--acc),#8d7dff);color:#fff;border:0;border-radius:40px;min-height:54px;cursor:pointer;font-size:18px}
+footer{padding:26px clamp(18px,4vw,56px) 96px;color:var(--mut);font-size:15px;text-align:center}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:linear-gradient(135deg,var(--acc),#8d7dff);color:#fff;font-weight:800;text-decoration:none;border-radius:40px;min-height:52px;padding:0 26px;align-items:center;box-shadow:0 10px 28px rgba(79,67,224,.45)}
+@media(max-width:820px){.cg{grid-template-columns:1fr}.float{display:inline-flex}.hp{padding:10px 14px;font-size:15px}.brand{font-size:19px}.tel{font-size:clamp(28px,9vw,44px)}.stage{height:46vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Lukáš Koláčný – návrh k nezávaznému posouzení</div>
+<div class="top" id="top">
+<header><a class="brand" href="#top">Lukáš Koláčný</a><a class="hp" href="tel:+420774883604">774 883 604</a></header>
+<div class="stage"><div id="scene" aria-label="Trojrozměrná scéna: pojízdná lešenářská věž"></div>
+<div class="fb"><svg viewBox="0 0 120 220" role="img" aria-label="Pojízdná věž"><g stroke="#6a5cff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M30 200V30M90 200V30M30 60h60M30 110h60M30 160h60M30 60l60 50M30 110l60 50"/></g><circle cx="30" cy="208" r="8" fill="#26324a"/><circle cx="90" cy="208" r="8" fill="#26324a"/></svg></div></div>
+<div class="card">
+<span class="chip">Sivice · půjčovna lešení</span>
+<h1>Lešení a věže k půjčení – <i>za rozumné ceny.</i></h1>
+<p>Půjčovna lešení, pojízdných věží a kompletní lešenářský servis. Rozšiřujeme nabídku o rámové lešení Mj uni 70, Haki a trubkové lešení.</p>
+<div class="btns"><a class="btn p" href="tel:+420774883604">Zavolat 774 883 604</a><a class="btn s" href="#kontakt">Napsat</a></div>
+</div>
+<div class="pad"></div>
+</div>
+<main>
+<section>
+<div class="in"><h2>Co si u mě půjčíte</h2><p class="sub">Vše, co firma uvádí ve své nabídce.</p>
+<div class="cards">
+<div class="c"><h3>Lešení</h3><p>Půjčovna lešení pro práce na fasádách i na výšku.</p></div>
+<div class="c"><h3>Pojízdné věže</h3><p>Pojízdné věže pro rychlou práci na více místech.</p></div>
+<div class="c"><h3>Rámové lešení Mj uni 70</h3><p>Nově rozšířená nabídka rámového lešení.</p></div>
+<div class="c"><h3>Haki lešení</h3><p>Další typ lešení, který nabídku rozšiřuje.</p></div>
+<div class="c"><h3>Trubkové lešení</h3><p>Trubkové lešení pro náročnější tvary a stavby.</p></div>
+</div></div>
+</section>
+<section><div class="band"><h2>Kompletní lešenářský servis</h2><p>Nejen půjčit, ale postarat se o celé lešení. A to za rozumné ceny.</p></div></section>
+<section id="kontakt">
+<div class="in cg">
+<div class="cbox"><h2 style="text-align:left;font-size:clamp(28px,3.4vw,40px)">Ozvěte se</h2>
+<a class="tel" href="tel:+420774883604">+420 774 883 604</a>
+<p>E-mail: <a href="mailto:clickmail9@gmail.com">clickmail9@gmail.com</a></p>
+<p>Sivice 233, 664 07</p>
+<p><a href="https://mapy.cz/zakladni?q=Sivice%20233%2C%20664%2007">Zobrazit na Mapy.cz</a></p></div>
+<form id="f">
+<label>Jméno<input name="n" autocomplete="name" required></label>
+<label>Telefon<input name="t" type="tel" autocomplete="tel" required></label>
+<label>Co potřebujete půjčit<textarea name="m" required></textarea></label>
+<button type="submit">Připravit e-mail</button>
+</form>
+</div>
+</section>
+</main>
+<footer>Lukáš Koláčný · Sivice 233, 664 07 · Ukázkový návrh webu</footer>
+<a class="float" href="tel:+420774883604">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('m');
+location.href='mailto:clickmail9@gmail.com?subject='+encodeURIComponent('Půjčení lešení')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){document.body.classList.add('nogl');}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(-5,10,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=8;
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-4,near:1,far:30});scene.add(sun);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const alu=new THREE.MeshPhysicalMaterial({color:0xe3e6f0,metalness:.9,roughness:.25,clearcoat:.5});
+const violet=new THREE.MeshPhysicalMaterial({color:0x6a5cff,roughness:.3,clearcoat:1,clearcoatRoughness:.15});
+const pink=new THREE.MeshPhysicalMaterial({color:0xff9ec4,roughness:.35,clearcoat:.8});
+const mint=new THREE.MeshPhysicalMaterial({color:0x8fe0bf,roughness:.35,clearcoat:.8});
+const black=new THREE.MeshStandardMaterial({color:0x22232b,roughness:.7});
+const rb=(w,h,d,m,r=.05)=>{const x=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r),m);x.castShadow=x.receiveShadow=true;return x;};
+const Y=new THREE.Vector3(0,1,0);
+function tube(a,b,r,m=alu){const d=b.clone().sub(a);const g=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),16),m);g.position.copy(a).addScaledVector(d,.5);g.quaternion.setFromUnitVectors(Y,d.clone().normalize());g.castShadow=true;return g;}
+const tower=new THREE.Group();scene.add(tower);
+const W=1.5,D=1.0,H=1.35,N=3,Y0=.6;
+const pts=[[-W/2,-D/2],[W/2,-D/2],[W/2,D/2],[-W/2,D/2]];
+const wheels=[];
+pts.forEach(([x,z])=>{tower.add(tube(new THREE.Vector3(x,Y0,z),new THREE.Vector3(x,Y0+H*N+1,z),.045));
+const fork=rb(.12,.3,.12,black,.03);fork.position.set(x,Y0-.1,z);tower.add(fork);
+const wh=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.16,32),new THREE.MeshStandardMaterial({color:0x22232b,roughness:.8}));wh.rotation.x=Math.PI/2;wh.position.set(x,.26,z);wh.castShadow=true;tower.add(wh);wheels.push(wh);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.18,16),pink);hub.rotation.x=Math.PI/2;hub.position.copy(wh.position);tower.add(hub);wheels.push(hub);});
+for(let i=0;i<=N;i++){const y=Y0+i*H;
+[[0,1],[1,2],[2,3],[3,0]].forEach(([a,b])=>tower.add(tube(new THREE.Vector3(pts[a][0],y,pts[a][1]),new THREE.Vector3(pts[b][0],y,pts[b][1]),.03)));
+if(i<N){const [p,q]=i%2?[[0,0],[1,1]]:[[0,1],[1,0]];
+tower.add(tube(new THREE.Vector3(pts[1][0],y,pts[1][1]),new THREE.Vector3(pts[2][0],y+H,pts[2][1]),.025,i%2?violet:alu));
+tower.add(tube(new THREE.Vector3(pts[3][0],y,pts[3][1]),new THREE.Vector3(pts[0][0],y+H,pts[0][1]),.025,i%2?alu:violet));
+tower.add(tube(new THREE.Vector3(pts[0][0],y,pts[0][1]),new THREE.Vector3(pts[1][0],y+H,pts[1][1]),.025,mint));
+}}
+// platform + rails
+const topY=Y0+H*N;
+const plat=rb(W+.2,.07,D+.2,violet,.03);plat.position.y=topY+.03;tower.add(plat);
+const hatch=rb(.5,.02,.4,pink,.01);hatch.position.set(.3,topY+.08,.1);tower.add(hatch);
+const railY=topY+1;
+pts.forEach(([x,z])=>{});
+[[0,1],[1,2],[2,3],[3,0]].forEach(([a,b])=>{tower.add(tube(new THREE.Vector3(pts[a][0],railY,pts[a][1]),new THREE.Vector3(pts[b][0],railY,pts[b][1]),.035,pink));tower.add(tube(new THREE.Vector3(pts[a][0],topY+.5,pts[a][1]),new THREE.Vector3(pts[b][0],topY+.5,pts[b][1]),.025,pink));});
+// ladder
+for(let i=0;i<N*4+3;i++){const y=Y0+.2+i*.33;if(y>topY)break;tower.add(tube(new THREE.Vector3(-W/2+.12,y,D/2+.0),new THREE.Vector3(W/2-.12,y,D/2),.02));}
+// blobs
+const blobs=[];[[0xffd9e6,-4.6,3,-2,.7],[0xd4e8ff,5,2.4,-2,.9],[0xd3f3e6,-5.2,.9,1,.5],[0xe4dcff,5.4,5,0,.5]].forEach(([c,x,y,z,r])=>{const b=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),new THREE.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:1,transmission:.0}));b.position.set(x,y,z);b.castShadow=true;scene.add(b);blobs.push(b);});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?46:30;cam.updateProjectionMatrix();}
+addEventListener('resize',size);size();
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+function pose(t){
+const x=Math.sin(t*.5)*1.4;tower.position.x=x;tower.rotation.y=Math.sin(t*.25)*.15;
+wheels.forEach(w=>w.rotation.z=0);
+blobs.forEach((b,i)=>{b.position.y+=Math.sin(t*1.2+i)*.003;});
+mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+cam.position.set(4.2+mx*3,3.8-my*1.5,cam.aspect<1?15:11.5);cam.lookAt(0,2.7,0);
+}
+const clock=new THREE.Clock();
+function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+if(reduce){pose(1.2);renderer.render(scene,cam);addEventListener('resize',()=>renderer.render(scene,cam));}else tick();
+}
+</script>
+</body>
+</html>

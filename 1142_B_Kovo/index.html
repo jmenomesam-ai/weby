@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B-Kovo – kovovýroba, Starovice</title>
+<meta name="description" content="Zakázková a sériová výroba ocelových výrobků: zábradlí, brány a branky, komponenty pro motocykly. Svařování MIG/MAG, TIG, elektrodou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#eceae6;--ink:#141414;--red:#d3281a;--red2:#a91d12;--mut:#5d5b57;--line:#c9c6bf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:18px;overflow-x:hidden}
+h1,h2,h3{font-family:'Rubik',sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.demo{background:var(--ink);color:#eceae6;font-size:13px;text-align:center;padding:7px 12px}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;padding:0 clamp(18px,4vw,56px);max-width:1440px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,4vw,56px);max-width:1440px;margin:0 auto}
+.brand{font-family:'Rubik';font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.03em}
+.brand i{color:var(--red);font-style:normal}
+.hp{background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hp:hover{background:var(--red2)}
+.hero{position:relative;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:linear-gradient(180deg,#f3f1ed,#dedbd5)}
+.hero .g{position:relative;min-height:min(78vh,680px);align-items:start}
+#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}.nogl .fb{display:flex}.fb svg{width:min(60%,520px)}
+.ht{grid-column:1/7;position:relative;z-index:3;padding:clamp(24px,4vw,56px) 0;pointer-events:none}
+.ht>*{pointer-events:auto}
+.ix{font-family:'Rubik';font-weight:700;font-size:14px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(40px,5.6vw,84px);font-weight:800}
+.ht p{max-width:26em;margin:18px 0 24px;color:#35332f}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:#fff}.btn.p:hover{background:var(--red);border-color:var(--red)}
+.btn.s:hover{background:rgba(0,0,0,.07)}
+section{padding:clamp(48px,8vw,100px) 0}
+.sh{grid-column:1/5}.sb{grid-column:5/13}
+h2{font-size:clamp(30px,3.8vw,52px);font-weight:800}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--ink)}
+.cl{padding:24px 24px 30px 0}
+.cl+.cl{padding-left:24px;border-left:1px solid var(--line)}
+.cl b{font-family:'Rubik';font-weight:800;font-size:56px;color:var(--red);line-height:1;display:block;margin-bottom:12px}
+.cl h3{font-size:24px;margin-bottom:8px}
+.cl p{color:var(--mut)}
+.cl ul{list-style:none;color:#35332f}.cl li{padding:6px 0;border-bottom:1px solid var(--line)}
+.ph{grid-column:1/7}.pt{grid-column:8/13;align-self:center}
+.ph img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.ph figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.pt h2{margin-bottom:14px}
+.pt p{color:#35332f}
+.red{background:var(--red);color:#fff}
+.red .g{align-items:center}.red h2{grid-column:1/8;color:#fff}.red p{grid-column:8/13;font-size:20px}
+.cc{grid-column:1/13;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.bigcall{display:flex;flex-direction:column;background:var(--ink);color:#fff;text-decoration:none;padding:clamp(24px,4vw,48px)}
+.bigcall small{font-family:'Rubik';font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff9a8f}
+.bigcall b{font-family:'Rubik';font-weight:800;font-size:clamp(34px,5vw,68px);white-space:nowrap;letter-spacing:-.03em}
+.bigcall:hover{background:var(--red)}.bigcall:hover small{color:#fff}
+.info p{margin-bottom:8px}.info a{font-weight:700}
+footer{padding:24px clamp(18px,4vw,56px) 96px;color:var(--mut);font-size:14px;max-width:1440px;margin:0 auto;border-top:1px solid var(--line)}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--red);color:#fff;font-weight:700;text-decoration:none;min-height:52px;padding:0 26px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media(max-width:900px){
+.hero .g{min-height:0;display:block}
+#scene{position:relative;height:340px;display:block}
+.ht{padding:22px 0 30px}
+.sh,.sb,.ph,.pt,.red h2,.red p{grid-column:1/-1}.sb{margin-top:22px}.pt{margin-top:22px}.red p{margin-top:12px}
+.cols{grid-template-columns:1fr}.cl+.cl{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+.cc{grid-template-columns:1fr}
+.float{display:inline-flex}.hp{padding:10px 14px;font-size:15px}.brand{font-size:20px}
+.bigcall b{font-size:clamp(28px,9vw,46px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: B-Kovo – návrh k nezávaznému posouzení</div>
+<header><a class="brand" href="#top">B-<i>Kovo</i></a><a class="hp" href="tel:+420778206767">+420 778 206 767</a></header>
+<main id="top">
+<div class="hero">
+<div id="scene" aria-label="Trojrozměrná scéna: ocelová brána s plotem, při svařování odlétají jiskry"></div>
+<div class="fb"><svg viewBox="0 0 260 160" role="img" aria-label="Ocelová brána"><g stroke="#141414" stroke-width="6" fill="none"><path d="M30 150V30M230 150V30M30 40h200M30 130h200"/><path d="M60 40v90M90 40v90M120 40v90M150 40v90M180 40v90M210 40v90" stroke-width="4"/></g></svg></div>
+<div class="g"><div class="ht">
+<div class="ix">Starovice · ocelové výrobky</div>
+<h1>Ocel podle vašeho výkresu nebo nápadu.</h1>
+<p>Zakázková a sériová výroba ocelových výrobků: zábradlí, brány a branky, komponenty pro motocykly a další.</p>
+<div class="btns"><a class="btn p" href="tel:+420778206767">Zavolat 778 206 767</a><a class="btn s" href="#kontakt">Kontakt</a></div>
+</div></div>
+</div>
+<section>
+<div class="g"><div class="sh"><h2>Co a jak vyrábíme</h2></div>
+<div class="sb"><div class="cols">
+<div class="cl"><b>01</b><h3>Výrobky</h3><ul><li>Zábradlí</li><li>Brány a branky</li><li>Komponenty pro motocykly</li><li>Další podle výkresů nebo vlastního návrhu</li></ul></div>
+<div class="cl"><b>02</b><h3>Svařování</h3><ul><li>MIG/MAG</li><li>TIG</li><li>Elektrodou</li></ul></div>
+<div class="cl"><b>03</b><h3>Zpracování</h3><ul><li>Ruční pálení plasmovým obloukem</li><li>Vrtání</li><li>Řezání pasovou pilou</li><li>A další</li></ul></div>
+</div></div></div>
+</section>
+<section style="padding-top:0">
+<div class="g"><figure class="ph"><img src="https://d48-a.sdn.cz/d_48/c_img_gS_h/DFsC1.jpeg?fl=res,1200,,3" alt="Ohýbaný a přivařený ocelový díl na dílenském stole" loading="lazy"><figcaption>Ukázka ocelového dílu z dílny</figcaption></figure>
+<div class="pt"><h2>Zakázka i série</h2><p>Vyrábíme podle výkresů nebo podle vašeho návrhu a přání. Jednotlivý kus i opakovaná série.</p></div></div>
+</section>
+<section class="red"><div class="g"><h2>Pošlete výkres, nebo jen nápad.</h2><p>Zavolejte a popište, co potřebujete vyrobit.</p></div></section>
+<section id="kontakt">
+<div class="g"><div class="cc">
+<a class="bigcall" href="tel:+420778206767"><small>Zavolat</small><b>+420 778 206 767</b></a>
+<div class="info"><p>Starovice 220, 693 01</p><p><a href="https://mapy.cz/zakladni?q=Starovice%20220%2C%20693%2001">Zobrazit na Mapy.cz</a></p></div>
+</div></div>
+</section>
+</main>
+<footer>B-Kovo · Starovice 220, 693 01 · Ukázkový návrh webu</footer>
+<a class="float" href="tel:+420778206767">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){document.body.classList.add('nogl');}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffffff,1.8);sun.position.set(-5,9,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:7,bottom:-4,near:1,far:35});scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.ShadowMaterial({opacity:.25}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const steel=new THREE.MeshPhysicalMaterial({color:0x2a2c30,metalness:.85,roughness:.38,clearcoat:.3});
+const redM=new THREE.MeshPhysicalMaterial({color:0xd3281a,metalness:.4,roughness:.3,clearcoat:.8});
+const bright=new THREE.MeshPhysicalMaterial({color:0xb9bec6,metalness:1,roughness:.25});
+const rb=(w,h,d,m,r=.03)=>{const x=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r),m);x.castShadow=x.receiveShadow=true;return x;};
+const cyl=(r,h,m,s=16)=>{const x=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,s),m);x.castShadow=true;return x;};
+const world=new THREE.Group();scene.add(world);
+const GH=2.4,LW=1.9;
+// posts
+[-LW-.15,LW+.15].forEach(x=>{const p=rb(.3,GH+.5,.3,steel,.05);p.position.set(x,(GH+.5)/2,0);world.add(p);const cap=new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),redM);cap.position.set(x,GH+.62,0);cap.castShadow=true;world.add(cap);});
+function leaf(dir){const g=new THREE.Group();const piv=new THREE.Group();piv.position.set(dir*(LW+0),0,0);g.add(piv);
+const L=new THREE.Group();L.position.set(-dir*LW/2,0,0);piv.add(L);
+const top=rb(LW,.1,.1,steel,.03);top.position.y=GH-.1;L.add(top);const bot=rb(LW,.1,.1,steel,.03);bot.position.y=.45;L.add(bot);const mid=rb(LW,.07,.07,steel,.03);mid.position.y=GH*.55;L.add(mid);
+[-1,1].forEach(s=>{const f=rb(.09,GH-.35,.09,steel,.03);f.position.set(s*(LW/2-.045),(GH+.1)/2,0);L.add(f);});
+const n=9;for(let i=0;i<n;i++){const x=-LW/2+.25+i*(LW-.5)/(n-1);const pk=cyl(.028,GH-.5,steel,12);pk.position.set(x,(GH+.35)/2,0);L.add(pk);
+const sp=new THREE.Mesh(new THREE.ConeGeometry(.045,.16,12),bright);sp.position.set(x,GH-.12+.02,0);sp.castShadow=true;L.add(sp);}
+for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.2,.022,10,32),redM);r.position.set(-LW/2+.55+i*.4,GH*.55+.0,.0);r.scale.set(1,1,1);r.castShadow=true;L.add(r);}
+return {g,piv};}
+const left=leaf(-1),right=leaf(1);
+// left leaf hinged at x=-LW (pivot), spans to x=0; right at +LW
+left.piv.position.set(-LW,0,0);left.piv.children[0].position.set(LW/2,0,0);
+right.piv.position.set(LW,0,0);right.piv.children[0].position.set(-LW/2,0,0);
+world.add(left.g,right.g);
+// fence / railing section
+const fence=new THREE.Group();fence.position.set(-LW-.3-3.2,0,0);world.add(fence);fence.visible=false;
+const hr=rb(5.2,.1,.1,steel,.03);hr.position.set(0,1.1,0);fence.add(hr);const lr=rb(5.2,.07,.07,steel,.03);lr.position.set(0,.3,0);fence.add(lr);
+for(let i=0;i<=8;i++){const x=-2.55+i*.64;const p=cyl(.04,1.15,steel,12);p.position.set(x,.58,0);fence.add(p);if(i%2===0){const b=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),redM);b.position.set(x,1.2,0);b.castShadow=true;fence.add(b);}}
+const fence2=fence.clone();fence2.visible=true;fence2.position.set(LW+.3+3.2,0,0);world.add(fence2);
+// welding sparks
+const weld=new THREE.PointLight(0x9ad7ff,0,4);weld.position.set(0,.5,.3);scene.add(weld);
+const core=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),new THREE.MeshBasicMaterial({color:0xdff4ff}));scene.add(core);
+const NS=70;const sg=new THREE.BufferGeometry();const sp=new Float32Array(NS*3);sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const sv=[];for(let i=0;i<NS;i++)sv.push({vx:(Math.random()-.5)*2,vy:Math.random()*2.5,vz:Math.random()*1.2,t:Math.random()*1.2});
+const sparks=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffc062,size:.06,transparent:true,opacity:.95}));scene.add(sparks);
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?40:30;cam.updateProjectionMatrix();}
+addEventListener('resize',size);size();
+let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+const ease=x=>x*x*(3-2*x);
+function pose(t,dt){
+const T=t%12;const o=T<3?ease(T/3):T<8?1:T<11?1-ease((T-8)/3):0;
+left.piv.rotation.y=o*1.35;right.piv.rotation.y=-o*1.35;
+const wp=new THREE.Vector3(-LW*0.95,.5,0.05);weld.position.copy(wp).add(new THREE.Vector3(0,.1,.4));core.position.copy(wp);
+const on=Math.sin(t*9)>-.3;weld.intensity=on?18+Math.random()*10:2;core.visible=on;
+for(let i=0;i<NS;i++){const s=sv[i];s.t+=dt;if(s.t>1.2){s.t=0;s.vx=(Math.random()-.5)*2.4;s.vy=Math.random()*2.8+.4;s.vz=Math.random()*1.4;}
+sp[i*3]=wp.x+s.vx*s.t;sp[i*3+1]=Math.max(.02,wp.y+s.vy*s.t-2.6*s.t*s.t);sp[i*3+2]=wp.z+s.vz*s.t;}
+sg.attributes.position.needsUpdate=true;
+mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+const wide=cam.aspect>1.2;
+world.rotation.y=-.3+Math.sin(t*.25)*.12+mx*.4;
+cam.position.set(wide?-3.6:0,3.2-my*1.2,wide?15:19);cam.lookAt(wide?-3.6:0,1.3,0);
+}
+const clock=new THREE.Clock();let last=0;
+function tick(){const t=clock.getElapsedTime();pose(t,Math.min(.05,t-last));last=t;renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+if(reduce){pose(.3,.03);renderer.render(scene,cam);addEventListener('resize',()=>renderer.render(scene,cam));}else tick();
+}
+</script>
+</body>
+</html>
