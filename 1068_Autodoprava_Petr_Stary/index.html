@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autodoprava Petr Starý – doprava s hydraulickou rukou, Drnovice</title>
+<meta name="description" content="Provoz autodopravy a doprava s hydraulickou rukou. Drnovice 33.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1030;--bg2:#171449;--amber:#ffb454;--lilac:#a396ff;--txt:#e9e8ff;--mute:#aaa8d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.demo{background:#000;color:#cfcdf5;text-align:center;font-size:.82rem;padding:.5rem 1rem}
+.hero{position:relative;min-height:max(660px,calc(100vh - 34px));background:radial-gradient(ellipse at 70% 30%,#2b2a7a 0,#171449 40%,#0b0c26 100%);overflow:hidden;display:flex;align-items:flex-end}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;right:5%;bottom:10%;width:62%}
+#scene.nogl canvas{display:none}#scene.nogl .fb{display:block}
+nav{position:absolute;z-index:6;top:18px;left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 2rem));display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .6rem .55rem 1.3rem;background:rgba(30,28,90,.6);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:999px}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav .links{display:flex;gap:1.4rem;font-size:.95rem;color:var(--mute)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:.7rem 1.7rem;border-radius:999px;background:var(--amber);color:#2a1800;font:800 1rem 'Plus Jakarta Sans',sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 0 0 rgba(255,180,84,.5),0 14px 30px -12px rgba(255,180,84,.8);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.btn svg{width:18px;height:18px}
+nav .btn{min-height:44px;padding:.35rem 1.2rem}
+.txt{position:relative;z-index:3;padding:0 clamp(1.2rem,6vw,6rem) clamp(2.5rem,8vh,5rem);max-width:700px}
+.kick{color:var(--amber);font-weight:700;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.04;letter-spacing:-.025em;margin:.6rem 0 1rem}
+h1 em{font-style:normal;color:var(--lilac)}
+.lead{color:var(--mute);font-size:1.15rem;max-width:30rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.panel{position:absolute;z-index:4;right:clamp(1rem,4vw,4rem);top:140px;width:250px;padding:1.4rem 1.5rem;background:rgba(30,28,90,.55);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);border-radius:26px;box-shadow:0 30px 60px -30px #000}
+.panel b{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.4rem;color:var(--amber);line-height:1}
+.panel p{margin:.3rem 0 0;color:var(--mute);font-size:.95rem}
+.panel hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:1rem 0}
+.wrap{max-width:1120px;margin:0 auto;padding:5rem clamp(1.2rem,5vw,3rem)}
+h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;margin:0 0 .8rem;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+.box{padding:2rem;border-radius:28px;background:linear-gradient(160deg,rgba(163,150,255,.16),rgba(163,150,255,.04));border:1px solid rgba(163,150,255,.2)}
+.box h3{font-family:'Plus Jakarta Sans',sans-serif;margin:.8rem 0 .3rem;font-size:1.35rem}
+.box p{margin:0;color:var(--mute)}
+.box svg{width:44px;height:44px;color:var(--amber)}
+.gal{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1rem;margin-top:2rem}
+.gal figure{margin:0;border-radius:26px;overflow:hidden;background:#1d1a5a;aspect-ratio:3/4}
+.gal figure:first-child{aspect-ratio:auto;grid-row:span 1}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.kon{background:linear-gradient(180deg,var(--bg),#07081d)}
+.kon .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.tel{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2rem,7.6vw,3.8rem);text-decoration:none;color:var(--amber);white-space:nowrap;line-height:1.1;margin:.4rem 0 1.2rem}
+dl{display:grid;gap:.9rem;margin:1.6rem 0 0}
+dt{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lilac);font-weight:700}
+dd{margin:0;overflow-wrap:anywhere}
+dd a{color:#d7d3ff}
+form{display:grid;gap:.9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:1.6rem;border-radius:26px}
+label{display:grid;gap:.3rem;font-size:.85rem;font-weight:700}
+input,textarea{font:inherit;color:#fff;padding:.8rem .9rem;border:1.5px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.07);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{text-align:center;color:#7b79b5;font-size:.88rem;padding:0 1rem 6.5rem;background:#07081d}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{display:block;min-height:0}
+ #scene{position:relative;height:min(100vw,430px);margin-top:70px}
+ .txt{padding-top:.5rem}
+ .panel{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:0 1.2rem 2.5rem}
+ .two,.kon .wrap{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:span 2;aspect-ratio:16/10}
+ nav .links{display:none}
+}
+@media(max-width:560px){
+ nav .btn span{display:none}
+ .fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:40;min-height:52px}
+ .cta .btn{flex:1 1 100%;white-space:nowrap;padding-left:.8rem;padding-right:.8rem;font-size:.96rem}
+ .gal{grid-template-columns:1fr}.gal figure:first-child{grid-column:auto}.gal figure{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Autodoprava Petr Starý – návrh k nezávaznému posouzení</div>
+<div class="hero" id="top">
+ <nav aria-label="Hlavní navigace">
+  <a class="logo" href="#top">Autodoprava Petr Starý</a>
+  <div class="links"><a href="#sluzby">Služby</a><a href="#foto">Fotografie</a><a href="#kontakt">Kontakt</a></div>
+  <a class="btn" href="tel:+420777814271" aria-label="Zavolat +420 777 814 271"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>777 814 271</span></a>
+ </nav>
+ <div id="scene" role="img" aria-label="Trojrozměrná scéna: nákladní auto s hydraulickou rukou zvedá náklad v noci">
+  <svg class="fb" viewBox="0 0 400 220" aria-hidden="true"><rect x="40" y="110" width="230" height="40" rx="6" fill="#7d83a8"/><path d="M270 150v-60h50l30 30v30z" fill="#1e3a8a"/><path d="M110 110l60-70 50 20" stroke="#ffb454" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="90" cy="165" r="22" fill="#111"/><circle cx="300" cy="165" r="22" fill="#111"/></svg>
+ </div>
+ <div class="txt">
+  <span class="kick">Drnovice · hydraulická ruka</span>
+  <h1>Náklad na místě <em>a bez starostí</em></h1>
+  <p class="lead">Provoz autodopravy a doprava s hydraulickou rukou.</p>
+  <div class="cta">
+   <a class="btn" href="tel:+420777814271"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat +420 777 814 271</a>
+   <a class="btn ghost" href="#foto">Fotografie z práce</a>
+  </div>
+ </div>
+ <aside class="panel"><b>100 %</b><p>spokojenosti · 6 hodnocení na Firmy.cz</p><hr><p>Drnovice 33, 679 76</p></aside>
+</div>
+
+<main>
+<section class="wrap" id="sluzby">
+ <h2>Co zajišťuji</h2>
+ <div class="two">
+  <div class="box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 32V14h24v18M28 22h9l7 8v2H28"/><circle cx="14" cy="34" r="4"/><circle cx="36" cy="34" r="4"/></svg><h3>Provoz autodopravy</h3><p>Autodoprava podle domluvy.</p></div>
+  <div class="box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h14M13 42V30l16-20 10 4"/><path d="M39 14v14"/><rect x="33" y="28" width="12" height="8" rx="2"/></svg><h3>Doprava s hydraulickou rukou</h3><p>Naložení i složení nákladu přímo na místě.</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="foto" style="padding-top:1rem">
+ <h2>Z naší práce</h2>
+ <div class="gal">
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gU_1/SOWw6.jpeg?fl=res,1200,,3" alt="Nákladní auto s hydraulickou rukou převáží buňku" loading="lazy" width="1200" height="900"></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gZ_2/U7YJyp.jpeg?fl=res,1200,,3" alt="Hydraulická ruka zvedá žebřík na stěně haly" loading="lazy" width="900" height="1200"></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_QP_BH/miuVMD.jpeg?fl=res,1200,,3" alt="Hydraulická ruka a naložené řezivo" loading="lazy" width="1200" height="900"></figure>
+ </div>
+</section>
+
+<section class="kon" id="kontakt">
+ <div class="wrap">
+  <div>
+   <h2>Domluvme přepravu</h2>
+   <a class="tel" href="tel:+420777814271">+420 777 814 271</a>
+   <a class="btn" href="tel:+420777814271" style="min-height:60px;font-size:1.15rem;min-width:min(100%,300px)">Zavolat</a>
+   <dl>
+    <div><dt>E-mail</dt><dd><a href="mailto:starypetr@centrum.cz">starypetr@centrum.cz</a></dd></div>
+    <div><dt>Adresa</dt><dd>Drnovice 33, 679 76 · <a href="https://mapy.cz/zakladni?q=Drnovice%2033%2C%20679%2076" target="_blank" rel="noopener">Mapy.cz</a></dd></div>
+    <div><dt>Hodnocení</dt><dd>100 % spokojenosti · 6 hodnocení na Firmy.cz</dd></div>
+   </dl>
+  </div>
+  <form id="f" aria-label="Poptávka">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete převézt<textarea name="zprava"></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Autodoprava Petr Starý · Drnovice</footer>
+<a class="btn fab" href="tel:+420777814271"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+location.href='mailto:starypetr@centrum.cz?subject='+encodeURIComponent('Poptávka dopravy')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=.35;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,120);
+ const moon=new THREE.DirectionalLight(0xaab4ff,1.6);moon.position.set(-5,9,6);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);moon.shadow.radius=6;
+ Object.assign(moon.shadow.camera,{left:-7,right:7,top:6,bottom:-6,near:1,far:30});scene.add(moon);
+ const work=new THREE.PointLight(0xffb454,40,12,2);work.position.set(-1.5,3.6,2.4);scene.add(work);
+ const beacon=new THREE.PointLight(0xff9a1f,0,6,2);scene.add(beacon);
+
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,30),new THREE.MeshStandardMaterial({color:0x1a1840,roughness:.55,metalness:.1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ // hvězdy
+ const sp=new Float32Array(300*3);for(let i=0;i<300;i++){sp[i*3]=(Math.random()-.5)*60;sp[i*3+1]=4+Math.random()*16;sp[i*3+2]=-14-Math.random()*8;}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+ scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfd0ff,size:.07,transparent:true,opacity:.8})));
+ const mo=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,24),new THREE.MeshBasicMaterial({color:0xf3f0ff}));mo.position.set(-10,11,-18);scene.add(mo);
+
+ const truck=new THREE.Group();scene.add(truck);
+ const navy=new THREE.MeshPhysicalMaterial({color:0x243e9a,roughness:.3,metalness:.4,clearcoat:1,clearcoatRoughness:.2});
+ const steel=new THREE.MeshStandardMaterial({color:0x9aa0b8,metalness:.8,roughness:.4});
+ const dark=new THREE.MeshStandardMaterial({color:0x1a1c2b,roughness:.6,metalness:.5});
+ // kabina
+ const cp=new THREE.Shape();cp.moveTo(1.4,1.0);cp.lineTo(1.4,3.2);cp.quadraticCurveTo(1.4,3.4,1.6,3.4);cp.lineTo(2.35,3.4);cp.quadraticCurveTo(2.5,3.4,2.55,3.25);cp.lineTo(2.8,2.2);cp.lineTo(3.0,1.7);cp.quadraticCurveTo(3.05,1.55,3.05,1.4);cp.lineTo(3.05,1.0);cp.closePath();
+ const cab=new THREE.Mesh(new THREE.ExtrudeGeometry(cp,{depth:1.8,bevelEnabled:true,bevelThickness:.1,bevelSize:.1,bevelSegments:5,curveSegments:14}),navy);cab.position.z=-.9;cab.castShadow=true;truck.add(cab);
+ const glass=new THREE.MeshPhysicalMaterial({color:0x0a1226,roughness:.05,metalness:.3,clearcoat:1,envMapIntensity:2});
+ for(const sd of [1,-1]){const w=new THREE.Shape();w.moveTo(1.75,2.2);w.lineTo(1.75,3.15);w.lineTo(2.35,3.15);w.lineTo(2.7,2.25);w.lineTo(2.7,2.2);w.closePath();const m=new THREE.Mesh(new THREE.ShapeGeometry(w),glass);m.position.z=sd*(.9+.112);if(sd<0)m.rotation.y=Math.PI;truck.add(m);}
+ const ws=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.95),glass);ws.position.set(2.88,2.75,0);ws.rotation.set(0,Math.PI/2,0);ws.rotateX(-.32);truck.add(ws);
+ const lh=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffe08a,emissiveIntensity:1.6});
+ for(const sd of [1,-1]){const l=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),lh);l.scale.set(.4,1,1.6);l.position.set(3.1,1.35,sd*.6);truck.add(l);}
+ const grille=new THREE.Mesh(new THREE.BoxGeometry(.06,.55,1.1),dark);grille.position.set(3.08,1.7,0);truck.add(grille);
+ const beaconMesh=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xff9a1f,emissive:0xff7a00,emissiveIntensity:1}));beaconMesh.position.set(2.0,3.5,0);truck.add(beaconMesh);
+ beacon.position.set(2.0,3.7,0);
+ // podvozek + valník
+ const chas=new THREE.Mesh(new THREE.BoxGeometry(6.3,.28,1.2),dark);chas.position.set(-.1,.85,0);chas.castShadow=true;truck.add(chas);
+ const floor=new THREE.Mesh(new THREE.BoxGeometry(4.3,.16,1.9),steel);floor.position.set(-1.1,1.08,0);floor.castShadow=floor.receiveShadow=true;truck.add(floor);
+ const wallM=new THREE.MeshStandardMaterial({color:0xb8bdd2,metalness:.7,roughness:.35});
+ for(const sd of [1,-1]){const w=new THREE.Mesh(new THREE.BoxGeometry(4.3,.45,.06),wallM);w.position.set(-1.1,1.4,sd*.95);w.castShadow=true;truck.add(w);}
+ const back=new THREE.Mesh(new THREE.BoxGeometry(.06,.45,1.9),wallM);back.position.set(-3.25,1.4,0);truck.add(back);
+ // kola
+ const tyre=new THREE.MeshStandardMaterial({color:0x101218,roughness:.9});const rimM=new THREE.MeshStandardMaterial({color:0xcfd3e6,metalness:1,roughness:.3});
+ for(const x of [2.2,-1.5,-2.7])for(const z of [.92,-.92]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.36,36),tyre);t.rotation.x=Math.PI/2;t.position.set(x,.52,z);t.castShadow=true;truck.add(t);const r=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.4,24),rimM);r.rotation.x=Math.PI/2;r.position.set(x,.52,z+Math.sign(z)*.01);truck.add(r);}
+ // opěrné nohy
+ for(const sd of [1,-1]){const o=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.9,12),steel);o.position.set(.4,.55,sd*1.18);truck.add(o);const f=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.05,16),dark);f.position.set(.4,.12,sd*1.18);truck.add(f);}
+ // jeřáb
+ const crane=new THREE.Group();crane.position.set(.9,1.16,0);crane.rotation.y=Math.PI;truck.add(crane);
+ const col=new THREE.Mesh(new THREE.CylinderGeometry(.2,.26,.6,24),dark);col.position.y=.3;col.castShadow=true;crane.add(col);
+ const amber=new THREE.MeshPhysicalMaterial({color:0x2a2c3d,roughness:.35,metalness:.7,clearcoat:.6});
+ const rb=(w,h,d)=>{const s=new THREE.Shape(),r=.05;s.moveTo(-r,-h/2);s.lineTo(w,-h/2);s.lineTo(w,h/2);s.lineTo(-r,h/2);s.lineTo(-r,-h/2);return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:2});};
+ const c1=new THREE.Group();c1.position.set(0,.62,0);crane.add(c1);
+ const b1=new THREE.Mesh(rb(2.5,.3,.26),amber);b1.position.z=-.13;b1.castShadow=true;c1.add(b1);
+ const c2=new THREE.Group();c2.position.set(2.5,0,0);c1.add(c2);
+ const b2=new THREE.Mesh(rb(2.1,.24,.2),amber);b2.position.z=-.1;b2.castShadow=true;c2.add(b2);
+ const stripe=new THREE.Mesh(new THREE.BoxGeometry(2.0,.04,.22),new THREE.MeshStandardMaterial({color:0xffb454,emissive:0xffb454,emissiveIntensity:.4}));stripe.position.set(1.05,.0,0);c2.add(stripe);
+ const c3=new THREE.Group();c3.position.set(2.1,0,0);c2.add(c3);
+ const b3=new THREE.Mesh(rb(1.5,.17,.14),steel);b3.position.z=-.07;c3.add(b3);
+ const tip=new THREE.Object3D();tip.position.set(1.5,0,0);c3.add(tip);
+ // píst
+ const piston=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1,10),steel);scene.add(piston);
+ // lano a náklad
+ const cable=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1,6),new THREE.MeshBasicMaterial({color:0xdde0ff}));scene.add(cable);
+ const load=new THREE.Group();scene.add(load);
+ const wm=new THREE.MeshStandardMaterial({color:0xd9b27c,roughness:.7});
+ for(let i=0;i<3;i++)for(let j=0;j<2;j++){const p=new THREE.Mesh(new THREE.BoxGeometry(1.5,.11,.2),wm);p.position.set(0,-.16+i*.12,(j-.5)*.24);p.castShadow=true;load.add(p);}
+ const hook=new THREE.Mesh(new THREE.TorusGeometry(.07,.02,8,16),steel);hook.position.y=.06;load.add(hook);
+
+ const A=new THREE.Vector3(),B=new THREE.Vector3(),P0=new THREE.Vector3();
+ function animate(t){
+  const s=Math.sin(t*.5);
+  c1.rotation.z=.95+.22*s;c2.rotation.z=-.62+.3*Math.sin(t*.5+1.2);c3.scale.x=.9+.2*Math.sin(t*.5+.4);
+  truck.updateMatrixWorld(true);
+  tip.getWorldPosition(A);
+  const L=1.3+1.0*(.5+.5*Math.sin(t*.5+2.2));
+  B.set(A.x,A.y-L,A.z);
+  cable.position.set(A.x,A.y-L/2,A.z);cable.scale.set(1,L,1);
+  load.position.set(B.x,B.y,B.z);load.rotation.y=Math.sin(t*.7)*.25;load.rotation.z=Math.sin(t*.9)*.04;
+  c1.getWorldPosition(P0);
+  piston.position.set((P0.x+.0),(P0.y-.25),P0.z);piston.visible=false;
+ }
+
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?50:30;cam.updateProjectionMatrix();truck.position.x=w/h>1.4?4.4:-.2;}
+ new ResizeObserver(size).observe(host);size();
+ const clock=new THREE.Clock();
+ function frame(){
+  const t=still?2.3:clock.getElapsedTime();
+  animate(t);
+  beacon.intensity=(Math.sin(t*6)>0.2?1:0)*14;beaconMesh.material.emissiveIntensity=Math.sin(t*6)>.2?2:.3;
+  const ang=.25+mx*.5+Math.sin(t*.2)*.1;const RR=host.clientWidth/host.clientHeight<1?20:17;cam.position.set(Math.sin(ang)*RR+truck.position.x*.4,4.2-my*.8,Math.cos(ang)*RR);cam.lookAt(truck.position.x*.5,2.3,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(frame);
+ }
+ frame();
+}catch(err){host.classList.add('nogl');}
+</script>
+</body>
+</html>

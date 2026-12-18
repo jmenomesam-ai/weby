@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondřej Mráček – malíř pokojů, Kojetín</title>
+<meta name="description" content="Ondřej Mráček, Kojetín: malování bytů a kanceláří. Telefon 608 982 623.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paint:#ffd1dc;--ink:#2f2a45;--mute:#6a6585;--bg:#fffaf4;--pink:#ff9ec4;--lilac:#b79bff;--peach:#ffc9a3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:12px}
+.strip{background:var(--ink);color:#ece9fb;text-align:center;font-size:14px;padding:7px 14px;line-height:1.4}
+.hero{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:center;gap:0 clamp(16px,4vw,56px);min-height:min(92vh,860px);padding:0 clamp(16px,4vw,56px) 50px;background:radial-gradient(60% 50% at 80% 20%,#ffe9f1 0,transparent 70%),radial-gradient(50% 50% at 10% 90%,#e4f0ff 0,transparent 70%),var(--bg);position:relative;overflow:hidden}
+nav{grid-column:1/-1}
+.orb{position:relative;width:min(100%,600px);aspect-ratio:1/1.02;justify-self:center}
+#stage{position:absolute;inset:0;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;overflow:hidden;background:#efe3d8;box-shadow:0 40px 80px rgba(120,80,170,.28),inset 0 0 0 8px #ffffffaa}
+#stage canvas{display:block;width:100%;height:100%}
+#stage svg{display:none;position:absolute;inset:0;margin:auto;width:60%}
+#stage.nogl svg{display:block}
+nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.logo{font-family:Lexend,sans-serif;font-weight:500;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px;background:#ffffffd9;backdrop-filter:blur(8px);padding:8px 18px 8px 10px;border-radius:40px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--paint);transition:background .8s;box-shadow:inset 0 -4px 6px #0000001a}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:40px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.card{position:relative;z-index:2;margin:0;width:100%;max-width:540px;justify-self:end;padding:38px 38px 34px;border-radius:36px;background:#ffffffe6;backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(70,50,120,.22),inset 0 0 0 1.5px #fff}
+.dots{display:flex;gap:8px;margin-bottom:18px}
+.dots span{width:16px;height:16px;border-radius:50%}
+.dots span:nth-child(1){background:#ffd1dc}.dots span:nth-child(2){background:#cfe8ff}.dots span:nth-child(3){background:#fff0b3}.dots span:nth-child(4){background:#d9f2d2}.dots span:nth-child(5){background:#e6d9ff}
+h1{font-family:Lexend,sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,58px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(100deg,#ff7fb1,#9a7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:40px;background:linear-gradient(135deg,#ff8fbd,#a98bff);color:#fff;font-weight:700;text-decoration:none;font-size:18px;box-shadow:0 12px 26px rgba(160,100,230,.35)}
+.btn.soft{background:#fff;color:var(--ink);box-shadow:0 8px 20px rgba(80,60,140,.15)}
+section{padding:clamp(56px,8vw,100px) clamp(16px,4vw,48px)}
+.in{max-width:1080px;margin:auto}
+h2{font-family:Lexend,sans-serif;font-weight:500;font-size:clamp(28px,3.8vw,46px);line-height:1.12;margin:0 0 10px;letter-spacing:-.015em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.big{border-radius:44px;padding:42px 36px 38px;position:relative;overflow:hidden;min-height:300px}
+.big:nth-child(1){background:linear-gradient(150deg,#ffe3ec,#ffd9c4)}
+.big:nth-child(2){background:linear-gradient(150deg,#dcecff,#e8defc)}
+.big svg{width:86px;height:86px;margin-bottom:16px}
+.big h3{font-family:Lexend,sans-serif;font-weight:500;font-size:28px;margin:0 0 8px;line-height:1.15}
+.big p{margin:0;color:#524c70;max-width:20em}
+.big::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff66}
+.swatch{display:flex;gap:0;margin:40px auto 0;max-width:640px;border-radius:30px;overflow:hidden;height:64px;box-shadow:0 14px 30px rgba(80,60,140,.15)}
+.swatch span{flex:1}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;background:#fff;border-radius:52px;padding:clamp(26px,5vw,64px);box-shadow:0 30px 70px rgba(80,60,140,.14);max-width:1080px;margin:auto}
+.phone{display:block;font-family:Lexend,sans-serif;font-weight:500;font-size:clamp(30px,5vw,54px);line-height:1.1;text-decoration:none;color:#7b5cf0;margin:8px 0 20px;white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rows li{display:flex;gap:12px}
+.rows b{min-width:72px;color:var(--mute)}
+.rows a{overflow-wrap:anywhere}
+form{background:var(--bg);border-radius:34px;padding:28px}
+form h3{font-family:Lexend,sans-serif;font-weight:500;margin:0 0 4px;font-size:23px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border:2px solid #ebe5f7;border-radius:18px;background:#fff;color:var(--ink)}
+textarea{min-height:104px;resize:vertical;border-radius:22px}
+form button{margin-top:16px;width:100%;border:0;cursor:pointer;font-family:inherit}
+footer{padding:26px 20px 100px;text-align:center;color:var(--mute);font-size:15px}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:26px}
+ .card{max-width:none;justify-self:stretch;padding:30px 24px}
+ .orb{width:min(100%,440px)}
+ .two{grid-template-columns:1fr}
+ .contact{grid-template-columns:1fr;border-radius:36px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:40px;background:linear-gradient(135deg,#ff8fbd,#a98bff);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(80,40,160,.45)}
+}
+@media(max-width:480px){.logo{font-size:18px;padding:6px 14px 6px 8px}.pill{padding:0 18px}form{padding:20px 16px}.big{padding:32px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Ondřej Mráček – malíř pokojů – návrh k nezávaznému posouzení</div>
+<header class="hero">
+ <nav>
+  <a class="logo" href="#top" aria-label="Ondřej Mráček – úvod"><i></i>Ondřej Mráček</a>
+  <a class="pill" href="tel:+420608982623" aria-label="Zavolat Ondřeji Mráčkovi">Zavolat</a>
+ </nav>
+ <div class="card" id="top">
+  <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <h1>Malíř pokojů pro <em>byty a&nbsp;kanceláře</em></h1>
+  <p class="lead">Provádím malování bytů a kanceláří.</p>
+  <div class="btns"><a class="btn" href="tel:+420608982623">Zavolat 608 982 623</a><a class="btn soft" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="orb"><div id="stage" role="img" aria-label="3D scéna: váleček maluje zeď pastelovou barvou">
+  <svg viewBox="0 0 200 160" aria-hidden="true"><rect x="20" y="20" width="160" height="120" rx="12" fill="#f4eee6"/><rect x="20" y="20" width="90" height="120" rx="12" fill="#ffd1dc"/><rect x="100" y="55" width="70" height="26" rx="12" fill="#a98bff"/></svg>
+ </div></div>
+</header>
+
+<main>
+<section>
+ <div class="in">
+  <h2>Co maluji</h2>
+  <p style="margin:0;color:var(--mute)">Dva druhy prostor, o které se starám.</p>
+  <div class="two">
+   <article class="big"><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="14" y="10" width="40" height="66" rx="10" fill="#fff"/><circle cx="44" cy="44" r="4" fill="#ff8fbd"/><rect x="48" y="30" width="26" height="46" rx="8" fill="#ffffffaa"/></svg><h3>Malování bytů</h3><p>Provádím malování bytů.</p></article>
+   <article class="big"><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="8" y="30" width="70" height="12" rx="6" fill="#fff"/><rect x="14" y="42" width="8" height="30" rx="4" fill="#fff"/><rect x="64" y="42" width="8" height="30" rx="4" fill="#fff"/><rect x="28" y="12" width="30" height="18" rx="6" fill="#ffffffaa"/></svg><h3>Malování kanceláří</h3><p>Provádím malování kanceláří.</p></article>
+  </div>
+  <div class="swatch" aria-hidden="true"><span style="background:#ffd1dc"></span><span style="background:#ffd9c4"></span><span style="background:#fff0b3"></span><span style="background:#d9f2d2"></span><span style="background:#cfe8ff"></span><span style="background:#e6d9ff"></span></div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="contact">
+  <div>
+   <h2>Zavolejte nebo napište</h2>
+   <a class="phone" href="tel:+420608982623">+420 608 982 623</a>
+   <ul class="rows">
+    <li><b>E-mail</b><a href="mailto:o.b.1@seznam.cz">o.b.1@seznam.cz</a></li>
+    <li><b>Adresa</b><span>Dudíkova 1010<br>752 01 Kojetín I-Město</span></li>
+    <li><b>Mapa</b><a href="https://mapy.cz/zakladni?q=Dud%C3%ADkova%201010%2C%20752%2001%20Kojet%C3%ADn" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></li>
+   </ul>
+  </div>
+  <form id="f">
+   <h3>Napište mi</h3>
+   <label for="jm">Jméno</label><input id="jm" autocomplete="name" required>
+   <label for="kt">Telefon nebo e-mail</label><input id="kt" autocomplete="tel" required>
+   <label for="zp">Co potřebujete vymalovat?</label><textarea id="zp" required></textarea>
+   <button class="btn" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Ondřej Mráček · Dudíkova 1010, 752 01 Kojetín</footer>
+<a class="fab" href="tel:+420608982623">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value};
+ location.href='mailto:o.b.1@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+v('jm')+'\nKontakt: '+v('kt')+'\n\n'+v('zp'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,.1,80);
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m;};
+function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(rep)t.repeat.set(rep[0],rep[1]);return t;}
+const plasterT=tex(512,512,(x,w,h)=>{x.fillStyle='#f4eee6';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){x.fillStyle='rgba('+(150+Math.random()*60|0)+',130,110,'+Math.random()*.06+')';x.fillRect(Math.random()*w,Math.random()*h,2,2);}},[4,2.5]);
+const napT=tex(128,128,(x,w,h)=>{x.fillStyle='#bbb';x.fillRect(0,0,w,h);for(let i=0;i<3500;i++){x.fillStyle='rgba('+(Math.random()*255|0)+','+(Math.random()*255|0)+','+(Math.random()*255|0)+',.55)';x.fillRect(Math.random()*w,Math.random()*h,3,3);}},[4,2]);napT.colorSpace=THREE.NoColorSpace;
+const palette=['#ff9fbf','#8fc8ff','#ffe070','#9fe0a0','#c0a8ff'];
+const M={
+ wall:new THREE.MeshStandardMaterial({map:plasterT,roughness:.95}),
+ steel:new THREE.MeshStandardMaterial({color:'#dfe3ea',metalness:1,roughness:.22}),
+ handle:new THREE.MeshPhysicalMaterial({color:'#ff8a5c',roughness:.4,clearcoat:.5}),
+ bucket:new THREE.MeshPhysicalMaterial({color:'#e9edf5',metalness:.85,roughness:.3}),
+ cloth:new THREE.MeshStandardMaterial({color:'#f0e7d8',roughness:1})
+};
+const root=new THREE.Group();scene.add(root);
+// wall and floor
+const WW=9.2,WH=5.6;
+const wall=sh(new THREE.Mesh(new THREE.BoxGeometry(WW,WH,.3),M.wall));wall.position.set(0,WH/2-.4,-.15);root.add(wall);
+const crown=sh(new THREE.Mesh(new RoundedBoxGeometry(WW,.3,.2,2,.04),new THREE.MeshStandardMaterial({color:'#fbf8f2',roughness:.6})));crown.position.set(0,WH-.55,.05);root.add(crown);
+const floor=sh(new THREE.Mesh(new THREE.BoxGeometry(WW+6,.3,6),M.cloth));floor.position.set(0,-.55,2.7);root.add(floor);
+const base=sh(new THREE.Mesh(new RoundedBoxGeometry(WW,.35,.12,2,.03),new THREE.MeshStandardMaterial({color:'#fbf8f2',roughness:.6})));base.position.set(0,-.1,.04);root.add(base);
+// paint layers: lanes
+const NL=10,LW=WW/NL,Y0=-.28,Y1=WH-.95;
+function layerSet(z){const g=new THREE.Group();const lanes=[];for(let k=0;k<NL;k++){const geo=new THREE.BoxGeometry(LW+.002,1,.012);geo.translate(0,.5,0);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.5,metalness:0}));m.position.set(-WW/2+LW*(k+.5),Y0,z);m.receiveShadow=true;g.add(m);lanes.push(m);}root.add(g);return {g,lanes};}
+const layers=[layerSet(.02),layerSet(.035)];
+let cur=0,colorIdx=0;
+layers.forEach((L,i)=>L.lanes.forEach(m=>{m.material.color.set(palette[i]);m.scale.y=i===0?(Y1-Y0):.0001;m.visible=i===0;}));
+// roller
+const roller=new THREE.Group();root.add(roller);roller.scale.setScalar(1);
+const nap=sh(new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,LW+.5,40),new THREE.MeshStandardMaterial({color:'#ffc2d4',roughness:.95,bumpMap:napT,bumpScale:1.2})));nap.rotation.z=Math.PI/2;roller.add(nap);
+const core=sh(new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,LW+.9,20),M.steel));core.rotation.z=Math.PI/2;roller.add(core);
+const wire=sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-(LW+.9)/2,0,0),new THREE.Vector3(-(LW+.9)/2-.1,0,.25),new THREE.Vector3(-(LW+.9)/2-.35,0,.8),new THREE.Vector3(-1.4,-.2,1.6),new THREE.Vector3(-1.8,-.6,2.2)]),30,.035,10),M.steel));roller.add(wire);
+const grip=sh(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.1,0],[.13,.15],[.12,1.1],[.14,1.2],[.1,1.3],[0,1.3]].map(p=>new THREE.Vector2(p[0],p[1])),24),M.handle));grip.position.set(-1.8,-.6,2.2);grip.rotation.set(Math.PI/2+.6,0,-.2);roller.add(grip);
+roller.position.set(-WW/2+LW/2,1,.55);
+// bucket
+const bk=new THREE.Group();const bp=[[0,0],[.8,0],[.95,.1],[1.1,1.3],[1.16,1.34],[1.1,1.36],[0,1.36]].map(p=>new THREE.Vector2(p[0],p[1]));
+const bucket=sh(new THREE.Mesh(new THREE.LatheGeometry(bp,48),M.bucket));bk.add(bucket);
+const paintTop=new THREE.Mesh(new THREE.CircleGeometry(1.02,40),new THREE.MeshPhysicalMaterial({color:'#ffc2d4',roughness:.15,clearcoat:1}));paintTop.rotation.x=-Math.PI/2;paintTop.position.y=1.2;bk.add(paintTop);
+const drip=sh(new THREE.Mesh(new THREE.CapsuleGeometry(.1,.5,6,12),paintTop.material));drip.position.set(.85,.95,.62);bk.add(drip);
+const bh=sh(new THREE.Mesh(new THREE.TorusGeometry(1.05,.03,8,40,Math.PI),M.steel));bh.position.y=1.36;bh.rotation.z=0;bk.add(bh);
+bk.position.set(-3.3,-.4,2.3);bk.scale.setScalar(.75);root.add(bk);
+// puddle on cloth
+const pud=new THREE.Mesh(new THREE.CircleGeometry(.6,32),paintTop.material);pud.rotation.x=-Math.PI/2;pud.position.set(-1.9,-.39,3.0);pud.scale.set(1.4,1,.8);root.add(pud);
+scene.add(new THREE.HemisphereLight('#ffffff','#e8dbff',.7));
+const key=new THREE.DirectionalLight('#fff4e6',2.4);key.position.set(-4,8,10);key.castShadow=true;key.shadow.mapSize.set(1536,1536);key.shadow.radius=6;key.shadow.bias=-.0004;
+Object.assign(key.shadow.camera,{left:-12,right:12,top:8,bottom:-4,near:1,far:35});scene.add(key);
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const a=w/h;const d=Math.max(13,8.6/(2*Math.tan(THREE.MathUtils.degToRad(15))*Math.min(a,1.4)));camera.position.set(1.4,3.3,d);camera.lookAt(0,2.35,0);camera.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+const LT=1.0,CY=NL*LT+2.4;let lastCycle=-999;
+function setPaint(c){document.documentElement.style.setProperty('--paint',c);}
+function frame(t){t*=.001;const tt=reduce?NL*LT*.62:t+CY-3.1;const cyc=Math.floor(tt/CY),c=tt-cyc*CY;
+ if(cyc!==lastCycle){lastCycle=cyc;const old=layers[cur],nu=layers[1-cur];// nu will paint over
+  colorIdx=(cyc+1)%palette.length;const base=palette[(cyc)%palette.length];old.lanes.forEach(m=>{m.material.color.set(base);m.scale.y=Y1-Y0;m.visible=true;m.position.z=.02;});
+  nu.lanes.forEach(m=>{m.material.color.set(palette[colorIdx]);m.scale.y=.0001;m.visible=false;m.position.z=.035;});cur=1-cur;
+  // cur layer is the one painting now: ensure it's above
+  layers[cur].lanes.forEach(m=>m.position.z=.035);layers[1-cur].lanes.forEach(m=>m.position.z=.02);
+  nap.material.color.set(palette[colorIdx]);paintTop.material.color.set(palette[colorIdx]);setPaint(palette[colorIdx]);}
+ const L=layers[cur];
+ const lane=Math.min(NL-1,Math.floor(c/LT));const f=c<NL*LT?(c-lane*LT)/LT:1;const done=c>=NL*LT;
+ for(let k=0;k<NL;k++){const m=L.lanes[k];if(k<lane||done){m.visible=true;m.scale.y=Y1-Y0;}else if(k===lane&&!done){const up=lane%2===0;const e=ease(Math.min(1,f*1.05));m.visible=true;m.scale.y=Math.max(.0001,(Y1-Y0)*(up?e:1));
+   // moving down lanes: scale from top: emulate by position shift
+   if(!up){m.scale.y=(Y1-Y0)*e;m.position.y=Y1-(Y1-Y0)*e;}else{m.position.y=Y0;}}else{m.visible=false;}
+  if(k<lane||done)m.position.y=Y0;}
+ if(!done){const up=lane%2===0;const e=ease(Math.min(1,f*1.05));roller.position.x=-WW/2+LW*(lane+.5);roller.position.y=up?Y0+(Y1-Y0)*e:Y1-(Y1-Y0)*e;nap.rotation.x=roller.position.y*2.4;}
+ else{const g=ease((c-NL*LT)/2.4);roller.position.x=WW/2-LW*.5-(WW-LW)*g;roller.position.y=Y1*.5+Math.sin(g*3.1)*.8;}
+ root.rotation.y=(reduce?0:Math.sin(t*.3)*.04)+mx*.06;
+ renderer.render(scene,camera);}
+frame(reduce?0:1);
+if(!reduce){let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+ renderer.setAnimationLoop(t=>{if(vis)frame(t);});}
+}catch(e){host.classList.add('nogl');}
+</script>
+</body>
+</html>

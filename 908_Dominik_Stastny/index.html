@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dominik Šťastný – malování, nátěry a lakování, Zábřeh</title>
+<meta name="description" content="Malování bytů, domů a kanceláří, nátěry dveří, oken a zárubní, ošetření plotů a pergol, lakování radiátorů. Dominik Šťastný, Zábřeh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--g1:#26412c;--g2:#4f7a4a;--g3:#a9c68f;--cream:#f4f1e6;--leaf:#e3ecd3;--ink:#1f2b21;--mut:#58665a;--clay:#c28a58}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Literata',serif;font-weight:600;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:8px}
+.strip{background:var(--g1);color:#dfead2;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.hero{position:relative;min-height:min(92vh,820px);background:linear-gradient(180deg,#e7efd8,#cfe0b7);overflow:hidden}
+.hero:before{content:"";position:absolute;width:60vw;height:60vw;max-width:760px;max-height:760px;right:-12vw;top:-18vw;background:var(--g3);opacity:.55;border-radius:58% 42% 60% 40%/46% 56% 44% 54%}
+.hero:after{content:"";position:absolute;width:40vw;height:40vw;max-width:520px;max-height:520px;left:-10vw;bottom:-14vw;background:#bcd5a2;opacity:.7;border-radius:42% 58% 40% 60%/54% 40% 60% 46%}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.fb{position:absolute;inset:0;display:none;place-items:center;z-index:1}.nogl #scene{display:none}.nogl .fb{display:grid}
+nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3.5rem)}
+.logo{font-family:'Literata';font-weight:600;font-size:1.2rem;text-decoration:none;display:flex;gap:.6rem;align-items:center}
+.logo i{width:28px;height:28px;background:var(--g2);border-radius:60% 40% 60% 40%}
+.nt{display:inline-flex;align-items:center;min-height:44px;padding:0 1.2rem;border-radius:99px;background:var(--g1);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.panel{position:absolute;z-index:3;left:clamp(1rem,4vw,3.5rem);bottom:clamp(1.2rem,5vw,3.5rem);width:min(540px,calc(100% - 2rem));background:rgba(244,241,230,.93);backdrop-filter:blur(8px);border-radius:36px 36px 36px 8px;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:0 24px 60px rgba(38,65,44,.25)}
+.panel .k{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g2);font-weight:700;margin-bottom:.8rem}
+.panel h1{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-bottom:.9rem}
+.panel h1 i{color:var(--g2)}
+.panel p{color:var(--mut);margin-bottom:1.3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 1.6rem;border-radius:99px;background:var(--g2);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.o{background:transparent;color:var(--g1);border:2px solid var(--g1);margin-left:.5rem}
+section{padding:clamp(3rem,7vw,6rem) clamp(1rem,4vw,3.5rem)}
+.wrap{max-width:1160px;margin:0 auto}
+h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:.8rem}
+.lead{color:var(--mut);max-width:38em;font-size:1.1rem;margin-bottom:2.2rem}
+.leaves{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.leaves div{background:var(--leaf);padding:1.6rem 1.5rem 1.8rem;border-radius:48px 12px 48px 12px}
+.leaves div:nth-child(even){border-radius:12px 48px 12px 48px;background:#d8e6c3}
+.leaves h3{font-size:1.25rem;margin-bottom:.4rem}.leaves p{color:var(--mut);font-size:.96rem}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.gal figure{overflow:hidden;position:relative;background:#cfe0b7}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .a{grid-column:1/6;aspect-ratio:4/5;border-radius:50% 50% 24px 24px/36% 36% 24px 24px}
+.gal .b{grid-column:6/9;aspect-ratio:3/4;border-radius:24px;margin-top:3rem}
+.gal .c{grid-column:9/13;aspect-ratio:4/5;border-radius:24px 24px 50% 50%/24px 24px 36% 36%}
+.gal .d{grid-column:6/13;aspect-ratio:16/7;border-radius:24px 80px 24px 80px;display:none}
+.rate{display:inline-flex;gap:.7rem;align-items:center;margin-top:1.6rem;padding:.8rem 1.4rem;background:var(--g1);color:#eaf3dc;border-radius:99px;font-weight:500}
+.contact{background:var(--g1);color:#eef4e3;border-radius:60px 60px 0 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem)}
+.bigtel{display:block;font-family:'Literata';font-weight:600;font-size:clamp(2.2rem,6.4vw,3.8rem);text-decoration:none;color:var(--g3);white-space:nowrap;margin:.4rem 0 1rem}
+.line{margin:.2rem 0}.line a{display:inline-flex;align-items:center;min-height:44px}
+form{display:grid;gap:.9rem;background:rgba(255,255,255,.07);padding:1.6rem;border-radius:32px}
+label{font-size:.85rem;font-weight:700}
+input,textarea{width:100%;min-height:48px;margin-top:.3rem;padding:.7rem 1rem;border:1px solid rgba(255,255,255,.25);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{background:var(--g3);color:var(--g1)}
+footer{background:#182a1c;color:#98aa94;font-size:.85rem;text-align:center;padding:1.4rem 1rem 5.5rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;align-items:center;min-height:52px;padding:0 1.5rem;border-radius:99px;background:var(--g2);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+@media(max-width:860px){.leaves{grid-template-columns:1fr}.gal .a{grid-column:1/13}.gal .b,.gal .c{grid-column:span 6;margin:0}.contact .wrap{grid-template-columns:1fr}.fab{display:inline-flex}.nt{display:none}.hero{min-height:780px}.panel{border-radius:28px}.btn.o{margin:.6rem 0 0}}
+@media(max-width:400px){.bigtel{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Dominik Šťastný – návrh k nezávaznému posouzení</div>
+<header class="hero">
+ <canvas id="scene" aria-hidden="true"></canvas>
+ <div class="fb" aria-hidden="true"><svg width="300" viewBox="0 0 300 200" fill="none"><path d="M40 160V60l110-40 110 40v100z" fill="#a9c68f"/><rect x="40" y="130" width="220" height="30" fill="#c28a58"/><rect x="190" y="70" width="50" height="46" rx="6" fill="#fff"/></svg></div>
+ <nav><a class="logo" href="#"><i></i>Dominik Šťastný</a><a class="nt" href="tel:+420704733522">704 733 522</a></nav>
+ <div class="panel">
+  <div class="k">Malování a nátěry · Zábřeh</div>
+  <h1>Vaše stěny dostanou <i>nový dech</i></h1>
+  <p>Malujeme byty, rodinné domy i kanceláře, natíráme dveře, okna a zárubně, lakujeme radiátory a ošetřujeme zahradní dřevo.</p>
+  <a class="btn" href="tel:+420704733522">Zavolat 704 733 522</a><a class="btn o" href="#kontakt">Napsat e-mail</a>
+ </div>
+</header>
+
+<section><div class="wrap">
+ <h2>Co všechno děláme</h2>
+ <p class="lead">Od přípravy podkladu po poslední tah štětcem. Do domu, do bytu i na zahradu.</p>
+ <div class="leaves">
+  <div><h3>Malování interiérů</h3><p>Bytové, rodinné i kancelářské prostory.</p></div>
+  <div><h3>Dveře, okna, zárubně</h3><p>Nátěry dřevěných a dalších prvků.</p></div>
+  <div><h3>Plot, pergola, nábytek</h3><p>Ošetření plotů, pergol a zahradního nábytku.</p></div>
+  <div><h3>Radiátory a konstrukce</h3><p>Lakování radiátorů a kovových konstrukcí.</p></div>
+  <div><h3>Příprava podkladu</h3><p>Škrábání starých barev, příprava podkladu a opravy omítek.</p></div>
+  <div><h3>Drobné zednické práce</h3><p>Menší úpravy, které k malování patří.</p></div>
+ </div>
+ <div class="rate">★ 100 % spokojenosti · 3 hodnocení na Firmy.cz</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Z naší práce</h2>
+ <div class="gal">
+  <figure class="a"><img src="https://d48-a.sdn.cz/d_48/c_img_od_A/nPSV1TXV2nBusAfCrtEc34aW/f038.jpeg?fl=res,1200,,3" alt="Podkrovní pokoj s modrou stěnou" loading="lazy"></figure>
+  <figure class="b"><img src="https://d48-a.sdn.cz/d_48/c_img_oe_A/nPSV1TXV2nCruJ2DchEeZ8kO/6204.jpeg?fl=res,1200,,3" alt="Kuchyně se zeleně vymalovanou stěnou" loading="lazy"></figure>
+  <figure class="c"><img src="https://d48-a.sdn.cz/d_48/c_img_og_A/kOzkBkwYBTqAqfEpJFKTRYk/aaf9.jpeg?fl=res,1200,,3" alt="Zelený obklad z palubek a stěrka v šedém odstínu" loading="lazy"></figure>
+ </div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap">
+ <div>
+  <h2>Ozvěte se nám</h2>
+  <a class="bigtel" href="tel:+420704733522">+420 704 733 522</a>
+  <p class="line"><a href="mailto:stastnydominik97@gmail.com">stastnydominik97@gmail.com</a></p>
+  <p class="line">Svobodov 380/1, 789 01 Zábřeh</p>
+  <p class="line"><a href="https://mapy.cz/zakladni?q=Svobodov%20380%2F1%2C%20789%2001%20Z%C3%A1b%C5%99eh" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="jm" required autocomplete="name"></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Co potřebujete?<textarea name="msg" required></textarea></label>
+  <button class="btn" type="submit">Odeslat e-mailem</button>
+ </form>
+</div></section>
+<footer>© Dominik Šťastný · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420704733522">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ const b='Jméno: '+f.jm.value+'\nTelefon: '+f.tel.value+'\n\n'+f.msg.value;
+ location.href='mailto:stastnydominik97@gmail.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const cv=document.getElementById('scene');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.body.classList.add('nogl')}
+if(renderer){
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.8;
+const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+const dl=new THREE.DirectionalLight(0xfff4de,2.6);dl.position.set(5,8,7);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);dl.shadow.radius=6;
+Object.assign(dl.shadow.camera,{left:-7,right:7,top:7,bottom:-5,far:30});scene.add(dl);
+const R=new THREE.Group();scene.add(R);
+function tex(draw,w,h,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);return t}
+const wood=tex((x,w,h)=>{for(let i=0;i<6;i++){x.fillStyle=['#c99a62','#bd8d56','#d3a56c'][i%3];x.fillRect(0,i*h/6,w,h/6);x.fillStyle='rgba(70,40,10,.35)';x.fillRect(0,i*h/6,w,2)}for(let k=0;k<200;k++){x.strokeStyle='rgba(90,55,20,.12)';x.beginPath();const y=Math.random()*h;x.moveTo(0,y);x.lineTo(w,y+Math.random()*4-2);x.stroke()}},512,512,1.6);
+const floor=new THREE.Mesh(new RoundedBoxGeometry(6,.25,6,4,.05),new THREE.MeshStandardMaterial({map:wood,roughness:.5}));floor.position.y=-.125;floor.receiveShadow=true;R.add(floor);
+const pal=[0x3fa9e6,0x9bbd3c,0x7da36b,0xe6c8a6,0x4d5a66,0xd9808a].map(c=>new THREE.Color(c));
+const wallM=new THREE.MeshStandardMaterial({color:pal[0],roughness:.85});
+const sideM=new THREE.MeshStandardMaterial({color:0xf3f0e8,roughness:.9});
+const back=new THREE.Mesh(new RoundedBoxGeometry(6,3.6,.22,4,.04),wallM);back.position.set(0,1.8,-2.9);back.castShadow=back.receiveShadow=true;R.add(back);
+const left=new THREE.Mesh(new RoundedBoxGeometry(.22,3.6,6,4,.04),sideM);left.position.set(-2.9,1.8,0);left.castShadow=left.receiveShadow=true;R.add(left);
+const baseM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4});
+const bb=new THREE.Mesh(new RoundedBoxGeometry(5.7,.18,.06,3,.02),baseM);bb.position.set(.1,.1,-2.76);R.add(bb);
+const lb=new THREE.Mesh(new RoundedBoxGeometry(.06,.18,5.7,3,.02),baseM);lb.position.set(-2.76,.1,.1);R.add(lb);
+// zárubeň + dveře v levé stěně
+const fm=new THREE.MeshStandardMaterial({color:0xa8794a,roughness:.5});
+const dm=new THREE.MeshPhysicalMaterial({color:0xe9e4d6,roughness:.3,clearcoat:.5});
+[[.55,1.1,0],[ -.55,1.1,0]].forEach(([z,y])=>{const m=new THREE.Mesh(new RoundedBoxGeometry(.14,2.3,.12,2,.02),fm);m.position.set(-2.74,y,z-1.2);R.add(m)});
+const tp=new THREE.Mesh(new RoundedBoxGeometry(.14,.12,1.24,2,.02),fm);tp.position.set(-2.74,2.28,-1.2);R.add(tp);
+const door=new THREE.Mesh(new RoundedBoxGeometry(.07,2.15,1.0,3,.02),dm);door.position.set(-2.72,1.08,-1.2);door.castShadow=true;R.add(door);
+// radiátor na zadní stěně
+const rm=new THREE.MeshPhysicalMaterial({color:0xfafafa,roughness:.25,clearcoat:.8});
+const rad=new THREE.Group();
+for(let i=0;i<11;i++){const t=new THREE.Mesh(new THREE.CapsuleGeometry(.09,1.0,8,16),rm);t.position.set(i*.2-1,0,0);t.castShadow=true;rad.add(t)}
+[.55,-.55].forEach(y=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,2.4,16),rm);p.rotation.z=Math.PI/2;p.position.set(0,y,0);rad.add(p)});
+rad.position.set(.9,.95,-2.5);R.add(rad);
+// rostlina
+const pot=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.3,0],[.38,.5],[.34,.52],[0,.5]].map(p=>new THREE.Vector2(p[0],p[1])),32),new THREE.MeshStandardMaterial({color:0xc28a58,roughness:.6}));pot.position.set(-1.9,0,-2.0);pot.castShadow=true;R.add(pot);
+const leaves=new THREE.Group();leaves.position.set(-1.9,.55,-2.0);R.add(leaves);
+for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),new THREE.MeshStandardMaterial({color:i%2?0x4f7a4a:0x6f9a58,roughness:.7}));l.scale.set(.5,1.5,.2);const a=i/9*Math.PI*2;l.position.set(Math.cos(a)*.25,.55+(i%3)*.12,Math.sin(a)*.25);l.rotation.set(Math.sin(a)*.6,-a,Math.cos(a)*-.6);l.castShadow=true;leaves.add(l)}
+// svítidlo
+const lamp=new THREE.Mesh(new THREE.SphereGeometry(.4,32,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xfff7e3,roughness:.4,emissive:0xffe8b8,emissiveIntensity:.5}));lamp.rotation.x=Math.PI;lamp.position.set(.6,3.25,.2);R.add(lamp);
+const cord=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,.6,6),new THREE.MeshStandardMaterial({color:0x222}));cord.position.set(.6,3.7,.2);R.add(cord);
+R.position.set(0,-.7,0);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+ if(w<760){cam.position.set(7,7,18);cam.lookAt(0,-.2,0);cam.fov=40;R.position.set(0,0,0)}else{cam.position.set(9,7,15);cam.lookAt(-2.2,1.4,0);cam.fov=36;R.position.set(1.8,-.7,0)}
+ cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);size();
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+const clock=new THREE.Clock();const tmp=new THREE.Color();
+function frame(){const t=reduce?1:clock.getElapsedTime();
+ const k=t/4,i=Math.floor(k)%pal.length,f=k%1,e=f<.7?0:(f-.7)/.3;
+ wallM.color.copy(pal[i]).lerp(pal[(i+1)%pal.length],e*e*(3-2*e));
+ R.rotation.y=-.3+Math.sin(t*.3)*.25+mx*.3;leaves.rotation.y=Math.sin(t*.8)*.05;
+ renderer.render(scene,cam);}
+if(reduce){frame();addEventListener('resize',frame)}else renderer.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

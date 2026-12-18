@@ -329,7 +329,7 @@ try {
 } catch (err) { renderer = null; }
 if (renderer) {
   const mobile = matchMedia('(max-width: 640px)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -428,7 +428,7 @@ if (renderer) {
     return m;
   }
   const zFront = D / 2 + BT / 2 + 0.002;
-  board(-0.6, zFront);
+  // přední deska vlevo záměrně chybí, aby byly vidět profily
   board(-0.6, -zFront);
   const moving = board(0.6, zFront);
 
@@ -440,7 +440,7 @@ if (renderer) {
   let k = 0;
   const mtx = new THREE.Matrix4();
   [-1.17 + 0.03, -0.6, -0.025].forEach(x => ys.forEach(y => { mtx.makeTranslation(x, y, zFront + BT / 2 + 0.0012); fixed.setMatrixAt(k++, mtx); }));
-  wall.add(fixed);
+  // šrouby na přední pevné desce nejsou
   const loose = new THREE.InstancedMesh(screwGeo, screwMat, ys.length * 3);
   k = 0;
   [-0.575, 0, 0.57].forEach(x => ys.forEach(y => { mtx.makeTranslation(x, y - H / 2, BT / 2 + 0.0012); loose.setMatrixAt(k++, mtx); }));
@@ -465,7 +465,7 @@ if (renderer) {
   level.position.set(0.25, 0.016, 0.75);
   scene.add(level);
 
-  wall.rotation.y = -0.38;
+  wall.rotation.y = -0.5;
   level.rotation.z += 0;
 
   function resize() {
@@ -473,7 +473,7 @@ if (renderer) {
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / Math.max(r.height, 1);
     const narrow = camera.aspect < 1.05;
-    camera.position.set(narrow ? 4.4 : 3.5, narrow ? 2.4 : 2.05, narrow ? 6.6 : 5.4);
+    camera.position.set(narrow ? 3.6 : 2.7, narrow ? 2.1 : 1.7, narrow ? 5.2 : 4.2);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
   }
@@ -492,9 +492,9 @@ if (renderer) {
     // cyklus 9 s: deska přijede, chvíli drží, odjede
     const c = (t % 9) / 9;
     let p;
-    if (c < 0.35) p = ease(c / 0.35); else if (c < 0.7) p = 1; else p = 1 - ease((c - 0.7) / 0.3);
-    p = 0.15 + 0.85 * p;
-    moving.position.z = zFront + (1 - p) * 0.55;
+    if (c < 0.35) p = ease(c / 0.35); else if (c < 0.55) p = 1; else p = 1 - ease((c - 0.55) / 0.45);
+    p = 0.05 + 0.95 * p;
+    moving.position.z = zFront + (1 - p) * 0.9;
     moving.position.x = 0.6 + (1 - p) * 0.08;
     moving.rotation.y = (1 - p) * -0.12;
   }
@@ -504,7 +504,7 @@ if (renderer) {
   function frame() {
     const t = clock.getElapsedTime();
     pose(t + 3.2);
-    wall.rotation.y += ((-0.38 + mx * 0.35 + Math.sin(t * 0.25) * 0.05) - wall.rotation.y) * 0.04;
+    wall.rotation.y += ((-0.5 + mx * 0.35 + Math.sin(t * 0.25) * 0.05) - wall.rotation.y) * 0.04;
     wall.rotation.x += ((my * 0.06) - wall.rotation.x) * 0.04;
     renderer.render(scene, camera);
     if (first) { stage.classList.add('stage-ready'); first = false; }

@@ -57,7 +57,7 @@ h2{font-size:clamp(32px,3.8vw,48px)}
 .place{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center}
 .photo{border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(58,52,80,.18);aspect-ratio:3/2;background:var(--lav)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.place figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+.addr{display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:30px;background:linear-gradient(150deg,#fde9e4,#ece8fb 60%,#cdeadf)}.addr b{font-family:'Fredoka',sans-serif;font-weight:500;font-size:clamp(28px,3.6vw,44px);line-height:1.1}.addr span{color:var(--muted)}
 .contact{background:linear-gradient(180deg,var(--cream),#f3eefc)}
 .cgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
 .bigtel{display:block;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,54px);text-decoration:none;white-space:nowrap;line-height:1.15}
@@ -138,10 +138,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 16px 100
 
 <section>
  <div class="inner place">
-  <figure>
-   <div class="photo"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/xboFro.jpeg?fl=res,1200,,3" alt="Dům s provozovnou čalounictví v Táborského ulici v Bystřici pod Hostýnem" width="1200" height="800" loading="lazy"></div>
-   <figcaption>Provozovna v Táborského ulici – cedule „Čalounictví a opravy, šití na míru“ u vchodu.</figcaption>
-  </figure>
+  <div class="photo addr"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#3a3450" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><b>Táborského 393</b><span>768 61 Bystřice pod Hostýnem</span></div>
   <div>
    <h2>Najdete mě v Táborského ulici</h2>
    <p class="sub">Táborského 393, Bystřice pod Hostýnem. Před návštěvou se prosím ozvěte telefonem.</p>
@@ -195,7 +192,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
 catch (e) { box.classList.add('no3d'); canvas.style.display = 'none'; throw e; }
 const mobile = innerWidth < 900;
-renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -216,29 +213,24 @@ function weave(c1, c2) {
 const root = new THREE.Group(); scene.add(root);
 
 // polštář: zaoblený kvádr nafouknutý do měkkého tvaru
-const cg = new RoundedBoxGeometry(2.8, 0.9, 2.0, 10, 0.42);
+const cg = new THREE.SphereGeometry(1, 128, 96);
 const p = cg.attributes.position, v = new THREE.Vector3();
+const sp_ = (n, k) => Math.sign(n) * Math.pow(Math.abs(n), k);
 for (let i = 0; i < p.count; i++) {
   v.fromBufferAttribute(p, i);
-  const nx = v.x / 1.4, nz = v.z / 1.0;
-  const puff = Math.max(0, 1 - nx * nx) * Math.max(0, 1 - nz * nz);
-  v.y *= 1 + puff * 0.55;
-  const tuft = Math.exp(-(v.x * v.x + v.z * v.z) * 6) * 0.28;
-  if (v.y > 0) v.y -= tuft;
-  p.setXYZ(i, v.x, v.y, v.z);
+  const x = 1.5 * sp_(v.x, 0.72), z = 1.05 * sp_(v.z, 0.72);
+  let y = 0.85 * v.y * (1 - 0.18 * (Math.abs(v.x) + Math.abs(v.z)));
+  if (y > 0) y -= 0.3 * Math.exp(-(x * x + z * z) * 5);
+  p.setXYZ(i, x, y, z);
 }
 cg.computeVertexNormals();
 const fabric = new THREE.MeshPhysicalMaterial({ map: weave('#f1b9ae', '#c9847a'), roughness: 0.85, sheen: 1, sheenColor: new THREE.Color('#ffe3dc'), sheenRoughness: 0.5 });
 const cushion = new THREE.Mesh(cg, fabric); cushion.castShadow = cushion.receiveShadow = true;
-cushion.position.y = 0.62; root.add(cushion);
+cushion.position.y = 0.85; root.add(cushion);
 // knoflík
 const btnGeo = new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.16, 0), new THREE.Vector2(0.19, 0.04), new THREE.Vector2(0.17, 0.08), new THREE.Vector2(0, 0.09)], 48);
 const button = new THREE.Mesh(btnGeo, new THREE.MeshPhysicalMaterial({ color: 0x8a76d6, roughness: 0.3, clearcoat: 1 }));
-button.position.set(0, 0.62 + 0.45 * 1.55 - 0.28 - 0.04, 0); button.castShadow = true; root.add(button);
-// lem (paspule)
-const piping = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 16, 160), new THREE.MeshPhysicalMaterial({ color: 0xfdf2ee, roughness: 0.6, sheen: 1 }));
-piping.scale.set(1.36, 0.96, 1); piping.rotation.x = Math.PI / 2; piping.position.y = 0.62; root.add(piping);
-
+button.position.set(0, 0.85 + 0.55 - 0.03, 0); button.castShadow = true; root.add(button);
 // cívka nití
 const spool = new THREE.Group(); spool.position.set(1.9, 0, -0.6); root.add(spool);
 const wood = new THREE.MeshPhysicalMaterial({ color: 0xe8cfae, roughness: 0.45, clearcoat: 0.6 });
@@ -251,7 +243,7 @@ thread.position.y = 0.6; thread.castShadow = true; spool.add(thread);
 
 // jehla a nit
 const needleGeo = new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.025, 0.12), new THREE.Vector2(0.03, 0.3), new THREE.Vector2(0.03, 1.55), new THREE.Vector2(0.036, 1.6), new THREE.Vector2(0.03, 1.72), new THREE.Vector2(0, 1.74)], 24);
-const needle = new THREE.Mesh(needleGeo, new THREE.MeshPhysicalMaterial({ color: 0xe6e8ee, metalness: 1, roughness: 0.15 }));
+const needle = new THREE.Mesh(needleGeo, new THREE.MeshPhysicalMaterial({ color: 0xf2f3f7, metalness: 0.7, roughness: 0.3 }));
 needle.position.set(-1.15, 1.45, 0.9); needle.rotation.set(0.2, 0, -0.95); needle.castShadow = true; root.add(needle);
 const eye = new THREE.Vector3(0, 1.65, 0); needle.updateMatrixWorld(); const eyeW = eye.clone().applyMatrix4(needle.matrixWorld);
 const curve = new THREE.CatmullRomCurve3([

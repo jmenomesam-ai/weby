@@ -35,7 +35,7 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0}
 .col{padding:0 clamp(22px,5vw,76px)}
 .stick{position:sticky;top:0;height:100vh;background:var(--red);overflow:hidden}
 .stick .gl3d{position:absolute;inset:0}
-.stick .tag{position:absolute;left:24px;bottom:22px;z-index:3;color:#fff;font:600 14px 'Schibsted Grotesk',sans-serif;letter-spacing:.04em}
+.stick .tag{position:absolute;left:24px;bottom:84px;z-index:3;color:#fff;font:600 14px 'Schibsted Grotesk',sans-serif;letter-spacing:.04em}
 .fb svg *{fill:#fff}
 .head{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:2px solid var(--ink);gap:12px}
 .head b{font:800 18px Archivo,sans-serif;max-width:65%}
@@ -161,7 +161,7 @@ function build({THREE,RoundedBoxGeometry,scene,cam,r}){
   const handle=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.1,0],[.13,.9],[.09,2.2],[.06,2.5],[0,2.5]].map(p=>new THREE.Vector2(p[0],p[1])),32),hm);handle.position.y=.9;brush.add(handle);
   const fer=new THREE.Mesh(new THREE.CylinderGeometry(.19,.14,.6,32),tinM);fer.position.y=.65;brush.add(fer);
   const bristle=new THREE.Mesh(new RoundedBoxGeometry(.42,.6,.14,4,.05),new THREE.MeshStandardMaterial({color:0xe23a1d,roughness:.8}));bristle.position.y=.1;brush.add(bristle);
-  brush.traverse(o=>{if(o.isMesh)o.castShadow=true;});scene.add(brush);
+  brush.traverse(o=>{if(o.isMesh)o.castShadow=true;});brush.scale.setScalar(.68);scene.add(brush);
   const curve=new THREE.CatmullRomCurve3(Array.from({length:40},(_,i)=>{const a=i/39*Math.PI*3.2;return new THREE.Vector3(Math.cos(a)*(1.9+i*.012),.5+i*.095,Math.sin(a)*(1.9+i*.012));}));
   const rib=new THREE.Mesh(new THREE.TubeGeometry(curve,200,.07,12,false),new THREE.MeshPhysicalMaterial({color:0xe23a1d,roughness:.1,clearcoat:1}));rib.castShadow=true;scene.add(rib);
   const total=rib.geometry.index.count;

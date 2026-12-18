@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zdeněk Beneš – pekárna | Olomouc, Svatý Kopeček</title>
+<meta name="description" content="Pekárenské a cukrářské výrobky. Zdeněk Beneš, Holubova 159/4, Olomouc – Svatý Kopeček.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--krem:#f7eddb;--teraka:#c35a35;--teraka-t:#9d4325;--oliva:#5f6d2e;--oliva-t:#454f20;--hlina:#3a2a1f;--pisek:#ecd9b8;--h:"Fraunces",Georgia,serif;--b:"Nunito Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--krem);color:var(--hlina);font-family:var(--b);font-size:19px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+.pruh{background:var(--oliva-t);color:#e9e5c4;font-size:13px;text-align:center;padding:8px 14px}
+.uvod{position:relative;min-height:max(720px,calc(100vh - 34px));overflow:hidden;background:linear-gradient(180deg,#f9efdc,#f1dfbd)}
+.oblouk{position:absolute;right:6%;bottom:0;width:min(56vw,760px);height:92%;background:linear-gradient(180deg,var(--teraka),#d57a4f);border-radius:999px 999px 0 0}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage .nogl{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#stage.bez .nogl{display:flex}
+.nogl svg{width:min(420px,60%)}
+header{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px)}
+.znak{font-family:var(--h);font-weight:600;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.znak svg{width:30px;height:30px}
+.htel{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:30px;background:var(--hlina);color:var(--krem);text-decoration:none;font-weight:700;white-space:nowrap}
+.htel:hover{background:var(--teraka)}
+.karta{position:absolute;z-index:3;left:clamp(18px,5vw,90px);top:50%;transform:translateY(-46%);width:min(520px,calc(100% - 36px));background:var(--krem);border-radius:200px 200px 24px 24px;padding:clamp(60px,8vw,96px) clamp(28px,4vw,56px) clamp(32px,4vw,48px);box-shadow:0 40px 80px -30px rgba(58,42,31,.5),inset 0 0 0 2px #e4cfa8}
+.karta .zn{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--oliva);font-weight:700;white-space:nowrap}
+h1{font-family:var(--h);font-weight:800;font-size:clamp(38px,4.6vw,66px);line-height:1;letter-spacing:-.025em;text-align:center}
+h1 em{color:var(--teraka);font-weight:400}
+.lead{margin:18px auto 26px;text-align:center;max-width:380px}
+.tl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:40px;background:var(--teraka);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border:0;transition:.2s}
+.btn:hover{background:var(--teraka-t)}
+.btn.o{background:transparent;color:var(--hlina);box-shadow:inset 0 0 0 2px var(--hlina)}.btn.o:hover{background:var(--hlina);color:var(--krem)}
+section{padding:clamp(60px,9vw,120px) clamp(18px,4vw,56px)}
+.ob{max-width:1100px;margin:0 auto}
+h2{font-family:var(--h);font-weight:800;font-size:clamp(32px,4vw,54px);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+.oli{background:var(--oliva);color:#f2efd5}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.sty{display:grid;gap:18px}
+.sty div{display:flex;gap:18px;align-items:center;padding:22px 26px;border-radius:999px 999px 999px 999px;background:rgba(255,255,255,.1);font-family:var(--h);font-size:26px;line-height:1.15}
+.sty svg{width:44px;height:44px;flex:none}
+.hod{text-align:center}
+.hod b{display:block;font-family:var(--h);font-weight:800;font-size:clamp(80px,12vw,170px);line-height:.95;color:var(--teraka);letter-spacing:-.04em}
+.hod span{font-size:19px;color:#6a5646}
+.kon{background:var(--pisek)}
+.kk{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,80px);align-items:end}
+.velky{display:block;font-family:var(--h);font-weight:800;font-size:clamp(38px,7vw,100px);line-height:1;letter-spacing:-.04em;color:var(--teraka);text-decoration:none;white-space:nowrap}
+.velky:hover{color:var(--hlina)}
+.dd{display:grid;gap:16px}
+.dd small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7b6652;font-weight:700}
+.dd a{text-decoration-color:var(--teraka);text-underline-offset:4px}
+.dd .btn{width:100%}
+footer{background:var(--hlina);color:#c9b99f;text-align:center;font-size:14px;padding:24px 18px 96px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--teraka);color:#fff;border-radius:40px;align-items:center;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rev.v{opacity:1;transform:none}
+@media(max-width:900px){
+ .uvod{min-height:0;display:flex;flex-direction:column;padding-top:76px}
+ .oblouk{right:50%;transform:translateX(50%);width:min(88vw,420px);height:420px}
+ #stage{position:relative;inset:auto;height:clamp(280px,42svh,380px);flex:none;order:1}
+ .oblouk{height:clamp(300px,46svh,400px);top:76px;bottom:auto}
+ .karta{position:relative;order:2;transform:none;left:auto;top:auto;margin:-10px auto 32px;width:calc(100% - 32px);border-radius:120px 120px 24px 24px;padding:70px 22px 30px}
+ .dva,.kk{grid-template-columns:1fr}
+ .fab{display:inline-flex}
+ .velky{white-space:normal;font-size:clamp(38px,12vw,64px)}
+ .znak{font-size:19px}.htel{padding:0 16px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Zdeněk Beneš – návrh k nezávaznému posouzení</div>
+<main>
+<div class="uvod">
+ <div class="oblouk"></div>
+ <div id="stage" aria-label="Trojrozměrný bochník chleba, rohlíky a croissant na dřevěném prkénku"><div class="nogl"><svg viewBox="0 0 300 160" fill="none" stroke="#3a2a1f" stroke-width="4" stroke-linecap="round" aria-hidden="true"><ellipse cx="150" cy="95" rx="110" ry="48" fill="#d9964f"/><path d="M95 62l20 40M135 54l20 50M175 54l20 50" stroke="#f7eddb"/></svg></div></div>
+ <header>
+  <a class="znak" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="#c35a35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-8 6-12 12-12s12 4 12 12v4H4zM11 12l3 8M17 10l3 10"/></svg>Zdeněk Beneš</a>
+  <a class="htel" href="tel:+420585385108">585 385 108</a>
+ </header>
+ <div class="karta">
+  <div class="zn">Pekárna · Svatý Kopeček</div>
+  <h1>Pečivo a dobroty <em>z pekárny.</em></h1>
+  <p class="lead">Nabízíme pekárenské a cukrářské výrobky. Zastavte se nebo zavolejte.</p>
+  <div class="tl"><a class="btn" href="tel:+420585385108">Zavolat 585 385 108</a><a class="btn o" href="#kontakt">Kde nás najdete</a></div>
+ </div>
+</div>
+
+<section class="oli">
+ <div class="ob dva">
+  <div class="rev"><h2>Dvě dobré věci pod jednou střechou.</h2><p>Pekárenské i cukrářské výrobky. Aktuální nabídku nejsnáz zjistíte telefonicky, nebo přímo na Svatém Kopečku v Olomouci.</p></div>
+  <div class="sty rev">
+   <div><svg viewBox="0 0 44 44" fill="none" stroke="#f2efd5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 28c0-10 7-16 17-16s17 6 17 16v4H5zM14 18l4 10M22 16l4 12M30 18l3 8"/></svg>Pekárenské výrobky</div>
+   <div><svg viewBox="0 0 44 44" fill="none" stroke="#f2efd5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36h28l-3-12H11zM11 24c0-8 5-14 11-14s11 6 11 14M22 10V6"/><circle cx="22" cy="5" r="2"/></svg>Cukrářské výrobky</div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="ob hod rev"><b>100 %</b><span>spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+</section>
+
+<section class="kon" id="kontakt">
+ <div class="ob kk">
+  <div class="rev"><h2>Zavolejte nebo se zastavte</h2><a class="velky" href="tel:+420585385108">585 385 108</a></div>
+  <div class="dd rev">
+   <div><small>Adresa</small><a href="https://mapy.cz/zakladni?q=Holubova%20159%2F4%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Holubova 159/4, 779 00 Olomouc<br>Svatý Kopeček · Mapy.cz</a></div>
+   <a class="btn" href="tel:+420585385108">Zavolat teď</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Zdeněk Beneš · Holubova 159/4, 779 00 Olomouc, Svatý Kopeček</footer>
+<a class="fab" href="tel:+420585385108">Zavolat</a>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const crust=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:0,envMapIntensity:.6});
+ // ellipsoid s nářezy
+ function loaf(sx,sy,sz,slits,base,hi){
+  const g=new THREE.SphereGeometry(1,96,64);const p=g.attributes.position;const col=new Float32Array(p.count*3);
+  const b=new THREE.Color(base),h=new THREE.Color(hi),c=new THREE.Color();
+  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);let k=0;
+   if(y>.15){const u=(x*1.0+z*.0)*slits+ z*.35*slits;const f=Math.abs(((u%1)+1)%1-.5);const slit=Math.max(0,1-f/.07);const mask=Math.min(1,(y-.15)*4);k=slit*mask;
+    const r=1-k*.07;x*=r;y*=r;z*=r}
+   p.setXYZ(i,x*sx,y*sy,z*sz);
+   const n=(Math.sin(x*3.1+z*2.3)*Math.cos(y*2.7+x*1.3))*.5+.5;
+   c.copy(b).lerp(h,Math.min(1,k*1.2+n*.18+(1-Math.abs(y))*.0+Math.max(0,y)*.18));
+   col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
+  const m=new THREE.Mesh(g,crust);m.castShadow=m.receiveShadow=true;return m}
+ const G=new THREE.Group();scene.add(G);
+ // prkénko
+ const board=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,.18,72),new THREE.MeshStandardMaterial({color:0xcaa16d,roughness:.7}));board.position.y=-.09;board.castShadow=board.receiveShadow=true;G.add(board);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(2.4,.09,12,72),new THREE.MeshStandardMaterial({color:0xb98d58,roughness:.7}));rim.rotation.x=Math.PI/2;G.add(rim);
+ // bochník
+ const L=loaf(1.5,.78,.95,1.6,0x8a4b1d,0xe9c98f);L.position.set(-.4,.7,-.2);L.rotation.y=-.35;G.add(L);
+ // housky
+ [[1.4,.65,.85,.3],[1.0,.5,1.5,.1],[1.65,.42,.3,.5]].forEach(([x,r,z,ry],i)=>{const m=loaf(.6*(1+i*.0),.42,.6,1.2,0x9a5522,0xf0d79d);m.position.set(x,.38,z);m.rotation.y=ry;G.add(m)});
+ // croissant
+ const cr=new THREE.Group();
+ const gold=new THREE.MeshStandardMaterial({color:0xdc9a3f,roughness:.5,envMapIntensity:.7});const gold2=new THREE.MeshStandardMaterial({color:0xc8782c,roughness:.55});
+ const N=9;
+ for(let i=0;i<N;i++){const t=(i+.5)/N,a=(t-.5)*Math.PI*1.25;const r=.5*Math.sin(Math.PI*(.12+.76*t))+.08;
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),i%2?gold:gold2);m.scale.set(.2,r*.95,r*.95);
+  m.position.set(Math.sin(a)*1.0,r*.4,Math.cos(a)*1.0-.6);m.rotation.y=a;m.castShadow=true;cr.add(m)}
+ cr.position.set(.1,.0,1.5);cr.rotation.y=Math.PI*.55;cr.scale.setScalar(.95);G.add(cr);
+ // klasy
+ const stalk=(x,z,ry)=>{const g=new THREE.Group();const pts=[];for(let k=0;k<=12;k++){const t=k/12;pts.push(new THREE.Vector3(Math.sin(t*1.2)*.35,t*2.4,0))}
+  const tu=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,.018,6),new THREE.MeshStandardMaterial({color:0xcfae55,roughness:.6}));tu.castShadow=true;g.add(tu);
+  for(let k=0;k<9;k++){const t=.62+k*.04;const side=k%2?1:-1;const e=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),new THREE.MeshStandardMaterial({color:0xd9b95c,roughness:.5}));e.scale.set(.6,1.6,.6);
+   e.position.set(Math.sin(t*1.2)*.35+side*.04,t*2.4,side*.03);e.rotation.z=side*.5;g.add(e)}
+  g.position.set(x,0,z);g.rotation.y=ry;return g};
+ const sw=new THREE.Group();[[2.0,-1.4,.5],[2.35,-1.0,1.2],[1.65,-1.7,-.4]].forEach(a=>sw.add(stalk(...a)));sw.position.y=.0;G.add(sw);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.ShadowMaterial({opacity:.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;floor.receiveShadow=true;scene.add(floor);
+ const sun=new THREE.DirectionalLight(0xfff0d0,2.8);sun.position.set(-5,8,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=7;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
+ scene.add(new THREE.HemisphereLight(0xfff4e0,0xc9764a,.8));
+ let mx=0,tx=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5});
+ let wide=true;
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;wide=innerWidth>900;cam.updateProjectionMatrix()}
+ addEventListener('resize',size);size();
+ const clock=new THREE.Clock();
+ function frame(){
+  const t=still?1.3:clock.getElapsedTime();mx+=(tx-mx)*.05;
+  G.rotation.y=t*.18+mx*.6;
+  const d=wide?10.5:Math.max(10,8.6/cam.aspect);
+  G.position.x=wide?2.6:0;
+  cam.position.set(0,d*.5,d);cam.lookAt(wide?1.3:0,.5,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(frame);
+ }
+ frame();
+}
+</script>
+</body>
+</html>

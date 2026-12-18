@@ -67,7 +67,7 @@ section{padding:90px 28px}
 .place{background:var(--forest);color:#eef3e8}
 .place .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
 .photo{border-radius:36px 36px 36px 120px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.addrcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;border-radius:36px 36px 36px 120px;background:#2f4d38;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);font-size:20px}.addrcard b{font-family:inherit;font-size:34px;color:#fff;margin-top:10px}.addrcard span{color:#cfdcc6}.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .place h2{font-size:clamp(30px,3.6vw,44px);margin:12px 0 16px}
 .place .kicker{color:var(--leaf)}
 .place p{color:#cfdcc6;font-size:18px}
@@ -185,13 +185,11 @@ footer{background:#1a2c20;color:#b8c8b0;padding:36px 28px 100px;font-size:14.5px
 
 <section class="place" id="kde">
   <div class="wrap">
-    <figure class="photo">
-      <img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/nOyK4m0UavC51jzY3xikE/0c21.jpeg?fl=res,1200,,3" alt="Budova Zahradnictví Mirvald v Bezměrově s parkovištěm před vchodem" loading="lazy" width="1200" height="800">
-    </figure>
+    <div class="addrcard" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#a8c58f"/><path d="M21 33c0-8 0-12 6-17-1 8-3 12-6 17zM21 33c0-6-1-9-6-12 0 6 2 9 6 12z" fill="#243d2c"/><circle cx="21" cy="14" r="3.6" fill="#e58bb0"/></svg><b>Bezměrov 12</b><span>767 01 Bezměrov</span></div>
     <div>
       <span class="kicker">Kde nás najdete</span>
       <h2>Bezměrov 12</h2>
-      <p>Žlutou budovu s nápisem Zahradnictví poznáte hned. Před vchodem je místo k parkování, takže si sazenice snadno odvezete autem.</p>
+      <p>Zahradnictví Mirvald najdete přímo v Bezměrově. Zavolejte před cestou a domluvíme se, co si můžete vybrat.</p>
       <a class="maplink" href="https://mapy.cz/zakladni?q=Bezm%C4%9Brov%2012%2C%20767%2001" target="_blank" rel="noopener">Otevřít v Mapy.cz →</a>
     </div>
   </div>
@@ -242,7 +240,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; }
 if (renderer) {
   const mobile = innerWidth < 760;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -251,7 +249,7 @@ if (renderer) {
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(renderer), 0.04).texture;
   const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  cam.position.set(0, 3.4, 9.6); cam.lookAt(0, 1.0, 0);
+  cam.position.set(0, 3.4, 11.4); cam.lookAt(0, 1.0, 0);
 
   const sun = new THREE.DirectionalLight(0xfff3e0, 2.0);
   sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
@@ -336,7 +334,7 @@ if (renderer) {
   pot(-2.2, 1.85, 0.9); pot(2.35, 1.6, 1.05);
   root.rotation.y = -0.18; root.position.y = -0.1;
 
-  function size() { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < 420 ? 11.6 : 9.6; cam.updateProjectionMatrix(); }
+  function size() { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < 420 ? 13.6 : 11.4; cam.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
   let mx = 0, my = 0, tx = 0, ty = 0;
   addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - 0.5); ty = (e.clientY / innerHeight - 0.5); });

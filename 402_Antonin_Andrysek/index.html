@@ -290,7 +290,7 @@ let renderer = null;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; }
 if (renderer) {
   const mobile = matchMedia('(max-width: 640px)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -390,8 +390,8 @@ if (renderer) {
   roofR.position.set(0.05, RIDGE + 0.26, 0);
   // střešní okno
   const win = new THREE.Group();
-  const frame = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.12, 0.78, 3, 0.03), M({ color: 0x5b4a3a, roughness: 0.5 }));
-  frame.castShadow = true; win.add(frame);
+  const winFrame = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.12, 0.78, 3, 0.03), M({ color: 0x5b4a3a, roughness: 0.5 }));
+  winFrame.castShadow = true; win.add(winFrame);
   const glass = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.02, 0.64, 2, 0.008), new THREE.MeshPhysicalMaterial({ color: 0xa9cbd6, roughness: 0.05, metalness: 0.1, transmission: 0.5, thickness: 0.02 }));
   glass.position.y = 0.06; win.add(glass);
   win.rotation.z = -slope;
@@ -433,7 +433,7 @@ if (renderer) {
     const r = stage.getBoundingClientRect();
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / Math.max(r.height, 1);
-    R = camera.aspect < 0.9 ? 8.6 : 7.6;
+    R = camera.aspect < 0.9 ? 10.2 : 9.2;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);

@@ -229,22 +229,22 @@ const flower = new THREE.Group(); scene.add(flower);
 
 // Okvětní lístky – zakřivené kusy koule do spirály
 const bloom = new THREE.Group(); bloom.position.y = 1.55; flower.add(bloom);
-const layers = [ { n: 3, r: 0.22, s: 0.42, tilt: 0.15 }, { n: 5, r: 0.38, s: 0.62, tilt: 0.45 }, { n: 6, r: 0.55, s: 0.8, tilt: 0.75 }, { n: 7, r: 0.72, s: 0.95, tilt: 1.05 } ];
+const layers = [ { n: 7, r: 0.78, a: 0.5, t0: 0.55, t1: 1.75, tilt: 0.55 }, { n: 6, r: 0.62, a: 0.62, t0: 0.4, t1: 1.6, tilt: 0.3 }, { n: 5, r: 0.46, a: 0.8, t0: 0.3, t1: 1.45, tilt: 0.12 }, { n: 3, r: 0.3, a: 1.1, t0: 0.2, t1: 1.3, tilt: 0.0 } ];
 layers.forEach((L, li) => {
+  const w = (Math.PI * 2 / L.n) * 0.95;
   for (let i = 0; i < L.n; i++) {
-    const g = new THREE.SphereGeometry(1, 40, 24, -0.75, 1.5, 0.25, 1.25);
-    g.scale(L.s * 0.8, L.s * 0.9, L.s * 0.55);
-    const p = new THREE.Mesh(g, li % 2 ? iron : ironEdge);
-    const holder = new THREE.Group();
-    const a = (i / L.n) * Math.PI * 2 + li * 0.6;
-    holder.rotation.y = a;
-    p.position.set(0, 0, -L.r * 0.35); p.rotation.x = -L.tilt + 0.5;
-    holder.add(p); bloom.add(holder);
+    const g = new THREE.SphereGeometry(L.r, 36, 20, Math.PI - w / 2, w, L.t0, L.t1 - L.t0);
+    const mat = (li % 2 ? iron : ironEdge).clone(); mat.side = THREE.DoubleSide;
+    const p = new THREE.Mesh(g, mat);
     p.castShadow = true;
+    const pivot = new THREE.Group(); pivot.position.set(L.r * 0.55, 0, 0); pivot.rotation.z = -L.tilt;
+    p.position.set(-L.r * 0.55, 0, 0); pivot.add(p);
+    const holder = new THREE.Group(); holder.rotation.y = (i / L.n) * Math.PI * 2 + li * 0.5;
+    holder.position.y = li * 0.12; holder.add(pivot); bloom.add(holder);
   }
 });
 const core = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 24), ironEdge); core.scale.set(1, 1.4, 1); core.position.y = 0.15; bloom.add(core);
-bloom.rotation.x = 0.55;
+bloom.rotation.x = 0.3;
 
 // Stonek
 const stemCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0.25, -3.2, 0), new THREE.Vector3(-0.15, -1.8, 0.1), new THREE.Vector3(0.15, -0.3, 0), new THREE.Vector3(0, 1.15, 0)]);

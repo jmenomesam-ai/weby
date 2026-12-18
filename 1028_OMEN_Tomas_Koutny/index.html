@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMEN – Tomáš Koutný – tetování a airbrush, Olomouc</title>
+<meta name="description" content="OMEN – Tomáš Koutný, Olomouc: tetování barevné i černobílé, předělávky a opravy starých tetování, airbrush, bodypainting, poradenství a návrhy motivů.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#121214;--bg2:#1a1a1d;--brass:#c9a35e;--brass2:#ecd199;--ink:#ece8df;--mute:#a09b8f;--line:#c9a35e44}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Jost,system-ui,sans-serif;font-weight:300;font-size:19px;line-height:1.65;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:4px}
+.strip{background:#000;color:var(--brass2);text-align:center;font-size:14px;padding:7px 14px;line-height:1.4;border-bottom:1px solid #2b2519;letter-spacing:.03em}
+.hero{position:relative;height:calc(100svh - 34px);min-height:640px;max-height:980px;overflow:hidden;background:radial-gradient(ellipse at 62% 40%,#2c2518 0,#16161a 55%,#0b0b0d 100%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage svg{display:none;position:absolute;inset:0;margin:auto;width:50%;height:auto}
+#stage.nogl svg{display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0dee 0,#0b0b0d88 28%,transparent 55%),linear-gradient(90deg,#0b0b0dcc,transparent 55%);pointer-events:none}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px clamp(16px,4vw,56px)}
+.logo{font-family:"Bodoni Moda",serif;font-size:30px;letter-spacing:.36em;text-decoration:none;color:var(--brass2);padding-left:.36em}
+.links{display:flex;align-items:center;gap:30px}
+.links a{text-decoration:none;font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.links a:hover{color:var(--brass2)}
+.callnav{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:1px solid var(--brass);color:var(--brass2)!important;letter-spacing:.1em}
+.seal{position:absolute;z-index:2;right:clamp(16px,4vw,56px);bottom:clamp(24px,6vh,64px);width:132px;height:132px;border-radius:50%;border:1px solid var(--brass);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--brass2);background:#0b0b0d99}
+.seal b{font-family:"Bodoni Moda",serif;font-size:30px;font-weight:400;letter-spacing:0;line-height:1.1;display:block}
+.copy{position:absolute;z-index:2;left:clamp(16px,4vw,56px);bottom:clamp(24px,6vh,64px);max-width:min(640px,calc(100% - 32px))}
+.kick{font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
+h1{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(36px,5.4vw,78px);line-height:1.04;margin:0 0 18px}
+h1 em{color:var(--brass2)}
+.copy p.lead{margin:0 0 26px;color:#cfc9bb;max-width:32em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;background:linear-gradient(135deg,#ecd199,#b98f45);color:#17130a;font-weight:500;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;font-size:14px;border:0}
+.btn.ghost{background:transparent;color:var(--brass2);border:1px solid var(--brass);margin-left:10px}
+.band{display:grid;grid-template-columns:minmax(260px,.42fr) 1fr;align-items:center;padding:clamp(56px,8vw,110px) 0 clamp(56px,8vw,110px) clamp(16px,5vw,72px);gap:30px;background:var(--bg2);border-top:1px solid var(--line)}
+.band h2{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(30px,3.8vw,52px);line-height:1.1;margin:0 0 14px}
+.band h2 em{color:var(--brass2)}
+.band .intro p{color:var(--mute);margin:0 0 22px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border:1px solid var(--brass);background:transparent;color:var(--brass2);font-size:22px;cursor:pointer}
+.arrows button:hover{background:var(--brass);color:#16120a}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(16px,5vw,72px) 26px 6px;scrollbar-width:thin;scrollbar-color:var(--brass) transparent}
+.panel{flex:0 0 min(310px,78vw);scroll-snap-align:start;min-height:410px;padding:28px 26px;border:1px solid var(--line);background:linear-gradient(170deg,#202023,#151517);display:flex;flex-direction:column}
+.panel .n{font-family:"Bodoni Moda",serif;font-style:italic;font-size:44px;color:var(--brass);line-height:1}
+.panel svg{width:76px;height:76px;margin:20px 0 auto;stroke:var(--brass2);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.panel h3{font-family:"Bodoni Moda",serif;font-weight:400;font-size:25px;line-height:1.15;margin:20px 0 8px}
+.panel p{margin:0;color:var(--mute);font-size:16px;line-height:1.55}
+.contact{padding:clamp(56px,8vw,110px) clamp(16px,5vw,72px);background:radial-gradient(ellipse at 15% 20%,#2a2319,transparent 60%),var(--bg);border-top:1px solid var(--line)}
+.cin{max-width:1140px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,80px)}
+.contact h2{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(30px,3.8vw,50px);line-height:1.1;margin:0 0 12px}
+.phone{display:block;font-family:"Bodoni Moda",serif;font-size:clamp(28px,5vw,60px);line-height:1.1;color:var(--brass2);text-decoration:none;margin:10px 0 24px;white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rows li{display:grid;grid-template-columns:88px 1fr;border-top:1px solid var(--line);padding-top:12px;gap:8px}
+.rows b{font-weight:400;color:var(--brass);letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding-top:4px}
+.rows a{overflow-wrap:anywhere}
+form{border:1px solid var(--brass);padding:30px;background:#18181b}
+form h3{font-family:"Bodoni Moda",serif;font-weight:400;font-size:26px;margin:0 0 4px}
+label{display:block;font-size:14px;letter-spacing:.06em;margin:14px 0 5px;color:var(--mute)}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;background:#0d0d0f;border:1px solid #4a4435;color:var(--ink);border-radius:0}
+textarea{min-height:104px;resize:vertical}
+form button{margin-top:18px;width:100%;cursor:pointer;font-family:inherit}
+footer{padding:26px 20px 100px;text-align:center;color:var(--mute);font-size:15px;background:#0b0b0d}
+.fab{display:none}
+@media(max-width:900px){
+ .links a:not(.callnav){display:none}
+ .hero{min-height:600px}
+ .seal{display:none}
+ .band{grid-template-columns:1fr;padding-right:0}.band .intro{padding-right:clamp(16px,5vw,72px)}.arrows{display:none}
+ .cin{grid-template-columns:1fr}
+ .btn.ghost{margin:10px 0 0}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:linear-gradient(135deg,#ecd199,#b98f45);color:#17130a;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:14px;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+}
+@media(max-width:480px){.logo{font-size:24px;letter-spacing:.28em}.callnav{padding:0 16px}.rows li{grid-template-columns:1fr;gap:0}form{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: OMEN – Tomáš Koutný – návrh k nezávaznému posouzení</div>
+<header class="hero">
+ <div id="stage" role="img" aria-label="3D model airbrush pistole, která stříká barevnou mlhu">
+  <svg viewBox="0 0 240 120" aria-hidden="true"><rect x="110" y="40" width="110" height="30" rx="14" fill="#2b2b2f" stroke="#c9a35e" stroke-width="2"/><path d="M110 55L40 40M110 55l-70 15M110 55l-70 -2" stroke="#ecd199" stroke-width="3" opacity=".6"/></svg>
+ </div>
+ <div class="shade"></div>
+ <nav>
+  <a class="logo" href="#top" aria-label="OMEN – úvod">OMEN</a>
+  <div class="links"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a><a class="callnav" href="tel:+420737172556" aria-label="Zavolat do studia OMEN">Zavolat</a></div>
+ </nav>
+ <div class="copy" id="top">
+  <p class="kick">Tomáš Koutný · Olomouc</p>
+  <h1>Tetování a <em>airbrush</em> na kůži i&nbsp;na&nbsp;zdi</h1>
+  <p class="lead">Barevné i černobílé tetování, předělávky a opravy starých tetování, airbrush a bodypainting.</p>
+  <a class="btn" href="tel:+420737172556">Zavolat 737 172 556</a><a class="btn ghost" href="#sluzby">Služby</a>
+ </div>
+ <div class="seal"><span><b>98,9 %</b>spokojenosti<br>8 hodnocení<br>na Firmy.cz</span></div>
+</header>
+
+<main>
+<section class="band" id="sluzby">
+ <div class="intro">
+  <h2>Co <em>nabízíme</em></h2>
+  <p>Od návrhu motivu po hotové dílo. Posunutím zobrazíte všechny služby.</p>
+  <div class="arrows"><button type="button" id="prev" aria-label="Předchozí služby">←</button><button type="button" id="next" aria-label="Další služby">→</button></div>
+ </div>
+ <div class="track" id="track" tabindex="0" aria-label="Seznam služeb">
+  <article class="panel"><span class="n">I</span><svg viewBox="0 0 76 76"><path d="M38 8c10 14 16 22 16 32a16 16 0 01-32 0c0-10 6-18 16-32z"/><path d="M30 44a8 8 0 008 8"/></svg><h3>Tetování barevné i černobílé</h3><p>Tetování v barvě i v černobílém provedení.</p></article>
+  <article class="panel"><span class="n">II</span><svg viewBox="0 0 76 76"><path d="M14 38a24 24 0 0140-17M62 38a24 24 0 01-40 17"/><path d="M50 12l6 10-11 3M26 64l-6-10 11-3"/></svg><h3>Předělávky, opravy a úpravy</h3><p>Předělávky, opravy a úpravy starých tetování.</p></article>
+  <article class="panel"><span class="n">III</span><svg viewBox="0 0 76 76"><path d="M10 44h30l8-6h12v10H48l-8-4H10z"/><circle cx="58" cy="22" r="2"/><circle cx="64" cy="30" r="2"/><circle cx="52" cy="28" r="1.6"/><path d="M26 44v10"/></svg><h3>Airbrush</h3><p>Práce s airbrush technikou.</p></article>
+  <article class="panel"><span class="n">IV</span><svg viewBox="0 0 76 76"><circle cx="38" cy="30" r="16"/><path d="M26 28c6 4 18 4 24 0M30 38c4 3 12 3 16 0"/><path d="M20 66c2-12 10-16 18-16s16 4 18 16"/></svg><h3>Bodypainting</h3><p>Bodypainting, malování na tělo.</p></article>
+  <article class="panel"><span class="n">V</span><svg viewBox="0 0 76 76"><rect x="10" y="14" width="56" height="44" rx="2"/><path d="M10 50l16-14 12 10 10-8 18 14"/><circle cx="52" cy="26" r="4"/></svg><h3>Airbrush v interiéru</h3><p>Malování interiérů airbrush technikou.</p></article>
+  <article class="panel"><span class="n">VI</span><svg viewBox="0 0 76 76"><path d="M14 58l8-2L58 20a6 6 0 00-8-8L14 48z"/><path d="M46 16l10 10"/></svg><h3>Motivy a poradenství</h3><p>Navrhujeme motivy a poradíme v oblasti tetování.</p></article>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="cin">
+  <div>
+   <p class="kick">Kontakt</p>
+   <h2>Domluvte si schůzku</h2>
+   <a class="phone" href="tel:+420737172556">+420 737 172 556</a>
+   <ul class="rows">
+    <li><b>E-mail</b><a href="mailto:smithomen@seznam.cz">smithomen@seznam.cz</a></li>
+    <li><b>Adresa</b><span>Ztracená 334/17<br>779 00 Olomouc</span></li>
+    <li><b>Mapa</b><a href="https://mapy.cz/zakladni?q=Ztracen%C3%A1%20334%2F17%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></li>
+    <li><b>Hodnocení</b><span>98,9 % spokojenosti · 8 hodnocení na Firmy.cz</span></li>
+   </ul>
+  </div>
+  <form id="f">
+   <h3>Napište nám</h3>
+   <label for="jm">Jméno</label><input id="jm" autocomplete="name" required>
+   <label for="kt">Telefon nebo e-mail</label><input id="kt" autocomplete="tel" required>
+   <label for="zp">Co byste chtěli?</label><textarea id="zp" required></textarea>
+   <button class="btn" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>OMEN – Tomáš Koutný · Ztracená 334/17, 779 00 Olomouc</footer>
+<a class="fab" href="tel:+420737172556">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value};
+ location.href='mailto:smithomen@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+v('jm')+'\nKontakt: '+v('kt')+'\n\n'+v('zp'));});
+var tr=document.getElementById('track');
+document.getElementById('next').onclick=function(){tr.scrollBy({left:340,behavior:'smooth'})};
+document.getElementById('prev').onclick=function(){tr.scrollBy({left:-340,behavior:'smooth'})};
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,80);
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m;};
+const M={
+ body:new THREE.MeshPhysicalMaterial({color:'#222226',metalness:.9,roughness:.28,clearcoat:.8,clearcoatRoughness:.15,envMapIntensity:.9}),
+ brass:new THREE.MeshStandardMaterial({color:'#d8b068',metalness:1,roughness:.22,envMapIntensity:1.1}),
+ chrome:new THREE.MeshStandardMaterial({color:'#f2f2f4',metalness:1,roughness:.1,envMapIntensity:1.2}),
+ glass:new THREE.MeshPhysicalMaterial({color:'#ffffff',roughness:.04,transparent:true,opacity:.28,clearcoat:1,side:THREE.DoubleSide}),
+ paint:new THREE.MeshStandardMaterial({color:'#ff2d9a',emissive:'#ff2d9a',emissiveIntensity:.5,roughness:.3}),
+ hose:new THREE.MeshStandardMaterial({color:'#111113',roughness:.5})
+};
+const gun=new THREE.Group();
+const L=3.6;
+const prof=[[0,0],[.2,0],[.24,.08],[.24,.5],[.2,.58],[.26,.7],[.3,1.0],[.3,1.9],[.27,2.3],[.2,2.75],[.13,3.05],[.075,3.3],[.04,3.48],[.022,3.6],[0,3.6]].map(p=>new THREE.Vector2(p[0],p[1]));
+gun.add(sh(new THREE.Mesh(new THREE.LatheGeometry(prof,72),M.body)));
+const nose=sh(new THREE.Mesh(new THREE.LatheGeometry([[0,3.0],[.14,3.0],[.12,3.2],[.07,3.42],[.035,3.56],[.02,3.7],[0,3.7]].map(p=>new THREE.Vector2(p[0],p[1])),48),M.chrome));gun.add(nose);
+[[.52,.26],[.62,.26],[1.02,.31],[1.9,.31],[2.72,.21]].forEach(a=>{const t=sh(new THREE.Mesh(new THREE.TorusGeometry(a[1],.028,14,64),M.brass));t.rotation.x=Math.PI/2;t.position.y=a[0];gun.add(t);});
+// knurl back cap
+for(let i=0;i<28;i++){const a=i/28*Math.PI*2;const k=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.36,6),M.chrome);k.position.set(Math.cos(a)*.245,.28,Math.sin(a)*.245);gun.add(k);}
+// cup
+const cupP=[[.0,0],[.2,0],[.3,.1],[.36,.55],[.34,.6],[.3,.55],[.24,.1],[0,.04]].map(p=>new THREE.Vector2(p[0],p[1]));
+const cup=new THREE.Group();cup.add(sh(new THREE.Mesh(new THREE.LatheGeometry(cupP,40),M.glass)));
+const fill=new THREE.Mesh(new THREE.CylinderGeometry(.25,.2,.36,32),M.paint);fill.position.y=.26;cup.add(fill);
+const lid=sh(new THREE.Mesh(new THREE.CylinderGeometry(.33,.36,.07,32),M.brass));lid.position.y=.62;cup.add(lid);
+cup.position.set(.36,1.75,0);cup.rotation.z=0;gun.add(cup);
+const neck=sh(new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.28,24),M.chrome));neck.position.set(.31,1.65,0);gun.add(neck);
+// trigger
+const trg=sh(new THREE.Mesh(new RoundedBoxGeometry(.14,.7,.26,3,.05),M.chrome));trg.position.set(.38,.95,0);trg.rotation.z=-.12;gun.add(trg);
+const btn=sh(new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.12,24),M.brass));btn.position.set(.36,1.3,0);gun.add(btn);
+// hose
+const hose=sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,.1,0),new THREE.Vector3(0,-.4,0),new THREE.Vector3(-.4,-1.2,.3),new THREE.Vector3(-1.3,-2.2,.6),new THREE.Vector3(-2.4,-3,.2)]),50,.07,12),M.hose));gun.add(hose);
+gun.rotation.z=Math.PI/2+.1;gun.position.set(2.4,.9,0);
+const holder=new THREE.Group();holder.add(gun);scene.add(holder);
+// brass ring
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3.5,.02,10,180),M.brass);ring.position.set(1.2,.2,-1.5);scene.add(ring);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(3.15,.012,10,180),M.brass);ring2.position.copy(ring.position);ring2.rotation.x=.5;scene.add(ring2);
+// spray particles
+const sprite=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+const NP=1700;const pos=new Float32Array(NP*3),col=new Float32Array(NP*3);const par=[];
+for(let i=0;i<NP;i++)par.push({age:Math.random(),sp:.7+Math.random()*.6,ox:Math.random()*2-1,oy:Math.random()*2-1,oz:Math.random()*2-1,c:i%3});
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.27,map:sprite,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));pts.frustumCulled=false;scene.add(pts);
+const pal=[new THREE.Color('#13c8ff'),new THREE.Color('#ff2d9a'),new THREE.Color('#ffd23a')];
+const tip=new THREE.Vector3(),dir=new THREE.Vector3(),u=new THREE.Vector3(),v=new THREE.Vector3(),tmp=new THREE.Vector3();
+function spray(t,dt){gun.updateMatrixWorld(true);tip.set(0,3.72,0).applyMatrix4(gun.matrixWorld);
+ dir.set(0,1,0).transformDirection(gun.matrixWorld);dir.y-=.22;dir.normalize();
+ u.set(0,0,1).cross(dir).normalize();v.copy(dir).cross(u).normalize();
+ const shift=(Math.sin(t*.5)*.5+.5);
+ for(let i=0;i<NP;i++){const q=par[i];q.age+=dt*.28*q.sp;if(q.age>1)q.age-=1;const a=q.age;
+  const spread=Math.pow(a,1.0)*2.5;const d=a*5.6;
+  tmp.copy(tip).addScaledVector(dir,d).addScaledVector(u,q.ox*spread*.6).addScaledVector(v,q.oy*spread*.6);tmp.z+=q.oz*spread*.3;
+  pos[i*3]=tmp.x;pos[i*3+1]=tmp.y-a*a*.5;pos[i*3+2]=tmp.z;
+  const c=pal[(q.c+Math.floor(t*.35))%3];const f=Math.pow(1-a,1.4)*(a<.04?a/.04:1)*.9;
+  col[i*3]=c.r*f;col[i*3+1]=c.g*f;col[i*3+2]=c.b*f;}
+ pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;}
+// lights
+scene.add(new THREE.HemisphereLight('#fff2dc','#201c14',.35));
+const key=new THREE.SpotLight('#fff0d8',300,22,.5,.7,1.6);key.position.set(3,6,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0004;key.shadow.radius=5;scene.add(key);
+const l1=new THREE.PointLight('#16c8ff',30,12);l1.position.set(-1,-1,3);scene.add(l1);
+const l2=new THREE.PointLight('#ff2d9a',30,12);l2.position.set(0,3,2);scene.add(l2);
+
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const a=w/h;if(a>1.3){camera.position.set(0,.2,10);holder.position.set(-.3,.5,0);holder.scale.setScalar(1.2);}
+ else{camera.position.set(0,.4,13);holder.position.set(-.4,1.2,0);holder.scale.setScalar(.9);}
+ camera.lookAt(0,0,0);camera.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+let last=0;
+function frame(t){t*=.001;const dt=Math.min(.05,t-last);last=t;
+ holder.rotation.y=(reduce?-.12:Math.sin(t*.4)*.1-.12)+mx*.18;holder.rotation.x=my*.08;
+ gun.position.y=.9+(reduce?0:Math.sin(t*.8)*.06);
+ ring.rotation.z=t*.05;ring2.rotation.z=-t*.04;
+ spray(t,reduce?0:dt);renderer.render(scene,camera);}
+if(reduce){spray(0,0);for(let k=0;k<60;k++)spray(k*.05,.05);renderer.render(scene,camera);}
+else{frame(1.5);let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+ renderer.setAnimationLoop(t=>{if(vis)frame(t);});}
+}catch(e){host.classList.add('nogl');}
+</script>
+</body>
+</html>

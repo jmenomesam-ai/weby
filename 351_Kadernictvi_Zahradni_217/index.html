@@ -25,7 +25,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:22p
 .hero{text-align:center;padding:10px clamp(18px,4vw,56px) clamp(60px,8vw,110px);position:relative}
 .hero:before{content:"";position:absolute;left:50%;top:40px;width:min(900px,120vw);height:min(900px,120vw);transform:translateX(-50%);background:radial-gradient(circle,rgba(200,164,103,.12),transparent 60%);pointer-events:none}
 .over{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);margin-bottom:26px}
-.mirror{position:relative;width:min(520px,82vw);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#34343a,#141416 70%);box-shadow:0 0 0 1px var(--line),0 40px 80px -30px #000}
+.mirror{position:relative;width:min(430px,78vw);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#34343a,#141416 70%);box-shadow:0 0 0 1px var(--line),0 40px 80px -30px #000}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
 .fallback svg{width:70%}
@@ -58,7 +58,7 @@ section{padding:clamp(70px,10vw,140px) clamp(18px,5vw,64px)}
 .place h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:18px}
 .place p{color:var(--mute)}
 .frame{border-radius:240px 240px 0 0;overflow:hidden;border:1px solid var(--line);padding:10px;background:var(--bg2)}
-.frame img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:230px 230px 0 0;filter:saturate(.85) contrast(1.03)}
+.addrcard{aspect-ratio:4/4.2;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#2b2a2f,var(--bg2))}.addrcard span{display:block;letter-spacing:.3em;text-transform:uppercase;font-size:13px;color:var(--brass,#c8a467)}.addrcard b{display:block;font-family:"Bodoni Moda","Playfair Display",serif;font-weight:400;font-size:clamp(34px,4.4vw,56px);margin:14px 0;color:#f1e7d6;line-height:1.1}.addrcard small{color:var(--mute);font-size:15px}.frame img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:230px 230px 0 0;filter:saturate(.85) contrast(1.03)}
 .contact{background:var(--bg3);text-align:center}
 .contact h2{font-size:clamp(30px,4vw,54px)}
 .bigtel{display:inline-block;font-family:'Bodoni Moda';font-size:clamp(30px,5vw,64px);color:var(--brass-l);text-decoration:none;white-space:nowrap;margin:22px 0 10px}
@@ -113,7 +113,7 @@ footer{text-align:center;padding:26px 18px 100px;font-size:14px;color:var(--mute
    <p>Kadeřnictví najdete v Zahradní ulici číslo 217 na Velehradě. Před návštěvou si prosím zavolejte o termín.</p>
    <div class="btns" style="justify-content:flex-start;margin-top:28px"><a class="btn g" href="https://mapy.cz/zakladni?q=Zahradn%C3%AD%20217%2C%20687%2006%20Velehrad" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
   </div>
-  <div class="frame"><img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54C4syrUJxnji/a0d6.jpeg?fl=res,1200,,3" alt="Dům v Zahradní ulici na Velehradě, kde sídlí kadeřnictví" loading="lazy" width="1200" height="800"></div>
+  <div class="frame addrcard" role="img" aria-label="Adresa: Zahradní 217, Velehrad"><div><span>Velehrad</span><b>Zahradní 217</b><small>pánské i dámské kadeřnictví</small></div></div>
  </div>
 </section>
 
@@ -141,7 +141,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.45;
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
-const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,2.6,8.6);cam.lookAt(0,-.35,0);
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,2.6,9.0);cam.lookAt(0,-.25,0);
 const spot=new THREE.SpotLight(0xffe3b0,40,20,.5,.6);spot.position.set(2,5,4);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.radius=6;scene.add(spot);
 const rim=new THREE.PointLight(0xc8a467,8,10);rim.position.set(-3,1,-2);scene.add(rim);const fill=new THREE.DirectionalLight(0xfff1dc,1.2);fill.position.set(-2,3,6);scene.add(fill);
 const root=new THREE.Group();scene.add(root);
@@ -151,7 +151,7 @@ const dark=new THREE.MeshPhysicalMaterial({color:0x1d1d21,roughness:.35,clearcoa
 const marbleTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#2a2a2e';g.fillRect(0,0,512,512);for(let i=0;i<40;i++){g.strokeStyle=`rgba(230,215,190,${.04+Math.random()*.1})`;g.lineWidth=.5+Math.random()*1.5;g.beginPath();let x=Math.random()*512,y=0;g.moveTo(x,y);while(y<512){x+=(Math.random()-.5)*40;y+=20;g.lineTo(x,y);}g.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
 const sh=new THREE.Shape();sh.moveTo(-2.4,-.5);sh.lineTo(2.4,-.5);sh.lineTo(2.4,.5);sh.lineTo(-2.4,.5);sh.lineTo(-2.4,-.5);
 const shelf=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.14,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:6}),new THREE.MeshPhysicalMaterial({map:marbleTex,roughness:.18,clearcoat:1}));
-shelf.rotation.x=-Math.PI/2;shelf.position.y=-1.3;shelf.receiveShadow=true;root.add(shelf);
+
 // nůžky z mosazi
 function blade(dir){const g=new THREE.Group();const s=new THREE.Shape();s.moveTo(0,-.05);s.quadraticCurveTo(1.1,-.08,2.1,0);s.quadraticCurveTo(1.1,.11,0,.09);s.lineTo(0,-.05);
  const b=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.03,bevelEnabled:true,bevelSize:.018,bevelThickness:.012,bevelSegments:4,curveSegments:24}),brass);b.castShadow=true;g.add(b);
@@ -160,7 +160,7 @@ function blade(dir){const g=new THREE.Group();const s=new THREE.Shape();s.moveTo
  g.position.z=dir*.035;return g;}
 const sc=new THREE.Group();const A=blade(1),B=blade(1);B.scale.y=-1;B.position.z=-.035;sc.add(A,B);
 const pin=new THREE.Mesh(new THREE.SphereGeometry(.07,24,16),dark);sc.add(pin);
-sc.position.set(-.4,.5,.3);sc.rotation.set(.35,-.2,.5);root.add(sc);
+sc.position.set(-.5,.55,.3);sc.rotation.set(.2,-.15,.55);sc.scale.setScalar(.95);root.add(sc);
 // břitva
 const razor=new THREE.Group();
 const hs=new THREE.Shape();hs.moveTo(0,0);hs.quadraticCurveTo(.9,.12,1.8,.02);hs.quadraticCurveTo(1.9,-.1,1.8,-.16);hs.quadraticCurveTo(.9,-.12,0,-.14);hs.quadraticCurveTo(-.06,-.07,0,0);
@@ -168,13 +168,14 @@ const handle=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.1,bevelEnabled:
 const bs=new THREE.Shape();bs.moveTo(0,0);bs.lineTo(1.15,.02);bs.quadraticCurveTo(1.3,-.1,1.2,-.26);bs.lineTo(.1,-.2);bs.quadraticCurveTo(-.04,-.12,0,0);
 const rb=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.02,bevelEnabled:true,bevelSize:.01,bevelThickness:.01,bevelSegments:3}),new THREE.MeshPhysicalMaterial({color:0xe8e8ea,metalness:1,roughness:.12}));
 rb.position.set(-1.05,.0,.04);rb.rotation.z=-.15;rb.castShadow=true;razor.add(rb);
-razor.position.set(-.2,-1.02,.55);razor.rotation.set(-Math.PI/2,0,.12);root.add(razor);
+const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.85,.22,96),new THREE.MeshPhysicalMaterial({color:0x2c2a2e,roughness:.25,clearcoat:1}));plinth.position.y=-1.2;plinth.receiveShadow=true;root.add(plinth);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.7,.04,16,96),brass);ring2.rotation.x=Math.PI/2;ring2.position.y=-1.09;root.add(ring2);
 // hřeben – černý s mosazným lemem
 const cs=new THREE.Shape();const W=1.9,n=20;cs.moveTo(-W/2,.14);cs.lineTo(W/2,.14);cs.lineTo(W/2,0);
 for(let i=n;i>0;i--){const x1=-W/2+W*i/n,x0=-W/2+W*(i-1)/n;cs.lineTo(x1-.015,0);cs.lineTo(x1-.02,-.28);cs.lineTo(x0+.02,-.28);cs.lineTo(x0+.015,0);}
 cs.lineTo(-W/2,0);cs.lineTo(-W/2,.14);
-const comb=new THREE.Mesh(new THREE.ExtrudeGeometry(cs,{depth:.06,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3}),dark);comb.castShadow=true;
-comb.position.set(1.4,-.4,-.4);comb.rotation.set(0,-.5,-1.2);root.add(comb);
+const comb=new THREE.Mesh(new THREE.ExtrudeGeometry(cs,{depth:.06,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3}),new THREE.MeshPhysicalMaterial({color:0xf0e6d2,roughness:.3,clearcoat:.8}));comb.castShadow=true;
+comb.position.set(.3,-1.0,.7);comb.rotation.set(-Math.PI/2,0,.25);root.add(comb);
 // mosazný rám zrcadla v pozadí
 const frame=new THREE.Mesh(new THREE.TorusGeometry(2.55,.07,24,160),brass);frame.position.z=-1.6;scene.add(frame);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.08;floor.receiveShadow=true;root.add(floor);
@@ -183,7 +184,7 @@ size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();
 function frameF(){const t=clock.getElapsedTime();const o=.1+Math.sin(t*.8)*.09;A.rotation.z=o;B.rotation.z=-o;
- sc.position.y=.5+Math.sin(t*.6)*.08;comb.rotation.z=-1.2+Math.sin(t*.5)*.06;root.rotation.y=Math.sin(t*.22)*.2+mx*.35;root.rotation.x=my*.08;renderer.render(scene,cam);}
+ sc.position.y=.5+Math.sin(t*.6)*.08;root.rotation.y=Math.sin(t*.22)*.2+mx*.35;root.rotation.x=my*.08;renderer.render(scene,cam);}
 if(still)frameF();else renderer.setAnimationLoop(frameF);
 </script>
 </body>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petr Čech – výškové práce horolezeckou technikou, Hrabůvka</title>
+<meta name="description" content="Petr Čech z Hrabůvky: výškové práce za pomoci horolezecké techniky. Montážní, zámečnické a svářečské práce, opravy a rekonstrukce objektů na nepřístupných místech a odstraňování sněhu a ledu ze střech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Spectral:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0f0d2b;--bg2:#1a1650;--lilac:#b9a8ff;--ice:#8fe3ff;--lamp:#ffc477;--txt:#e9e6ff;--mute:#a8a3d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Lexend',system-ui,sans-serif;font-weight:300;background:var(--bg);color:var(--txt);line-height:1.7;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.strip{background:#07061a;color:#cbc6f2;font-size:13px;text-align:center;padding:7px 14px;line-height:1.35;font-weight:400}
+.sky{background:radial-gradient(70% 60% at 78% 30%,#2e2377 0%,transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg) 85%);position:relative;overflow:hidden}
+.sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent),radial-gradient(1px 1px at 70% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 40%,#fff,transparent),radial-gradient(1px 1px at 22% 85%,#fff,transparent),radial-gradient(1px 1px at 92% 12%,#fff,transparent),radial-gradient(1px 1px at 42% 35%,#fff,transparent);opacity:.7;pointer-events:none}
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:19px;text-decoration:none;min-width:0}
+.brand svg{width:26px;height:26px;flex:none}
+.tel-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--lamp);color:#2a1a00;font-weight:500;text-decoration:none;white-space:nowrap}
+.tel-btn:hover{background:#ffd9a2}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(8px,2vw,28px) clamp(16px,4vw,56px) clamp(40px,6vw,80px);max-width:1360px;margin:0 auto}
+.kicker{display:block;color:var(--ice);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+h1{font-weight:500;font-size:clamp(34px,4.6vw,64px);line-height:1.1;letter-spacing:-.02em}
+h1 i{font-family:'Spectral',serif;font-weight:400;color:var(--lilac)}
+.lead{margin:20px 0 28px;color:var(--mute);font-size:18px;max-width:28em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:500;font-family:inherit;font-size:16px;text-decoration:none;cursor:pointer;border:1.5px solid var(--lilac);background:transparent;color:var(--txt)}
+.btn.fill{background:var(--lamp);border-color:var(--lamp);color:#2a1a00}
+.btn.fill:hover{background:#ffd9a2;border-color:#ffd9a2}
+.btn:not(.fill):hover{background:rgba(185,168,255,.18)}
+.orb{position:relative;width:min(100%,600px);aspect-ratio:1;justify-self:center;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,#3a2f93,#1a1650 70%);box-shadow:0 0 0 1px rgba(185,168,255,.35),0 0 80px rgba(120,100,255,.35),inset 0 0 60px rgba(0,0,0,.4)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.fb svg{width:70%}
+/* vertikální příběh */
+.story{position:relative;max-width:1100px;margin:0 auto;padding:clamp(40px,6vw,90px) clamp(16px,4vw,56px) 20px 76px}
+.story::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:3px;background:repeating-linear-gradient(180deg,#d9d2ff 0 10px,#8f83d9 10px 16px);border-radius:2px;opacity:.85}
+.stop{position:relative;padding:0 0 clamp(48px,7vw,96px)}
+.stop::before{content:"";position:absolute;left:-46px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 6px rgba(255,196,119,.18),0 0 22px rgba(255,196,119,.6)}
+.stop .no{font-family:'Spectral',serif;font-style:italic;color:var(--lilac);font-size:22px}
+h2{font-weight:500;font-size:clamp(26px,3.4vw,44px);line-height:1.15;letter-spacing:-.015em;margin:4px 0 14px}
+.stop p{color:#cbc7ee;max-width:34em;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chips span{padding:8px 16px;border:1px solid rgba(185,168,255,.45);border-radius:999px;font-size:15px;background:rgba(185,168,255,.08)}
+.contact{background:linear-gradient(180deg,var(--bg),#07061a);padding:clamp(48px,7vw,100px) clamp(16px,4vw,56px) 40px}
+.c-wrap{max-width:1100px;margin:0 auto;padding-left:60px;position:relative}
+.c-wrap::before{content:"";position:absolute;left:24px;top:-60px;height:90px;width:3px;background:repeating-linear-gradient(180deg,#d9d2ff 0 10px,#8f83d9 10px 16px)}
+.c-wrap::after{content:"";position:absolute;left:11px;top:30px;width:28px;height:28px;border-radius:50%;border:3px solid var(--lamp);box-shadow:0 0 22px rgba(255,196,119,.5)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:26px}
+.big-tel{display:block;font-size:clamp(32px,5vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1.1;text-decoration:none;white-space:nowrap;color:var(--lamp);margin-bottom:20px}
+.c-list{list-style:none;display:grid;gap:14px;font-size:18px}
+.c-list small{display:block;color:var(--ice);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.c-list a{overflow-wrap:anywhere;text-underline-offset:4px}
+form{background:rgba(185,168,255,.08);border:1px solid rgba(185,168,255,.3);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:500;font-size:14px;display:grid;gap:6px;color:var(--lilac)}
+input,textarea{font:inherit;font-weight:300;padding:12px 14px;border:1.5px solid rgba(185,168,255,.4);border-radius:14px;background:#0b0922;min-height:48px;width:100%;color:var(--txt)}
+textarea{min-height:120px;resize:vertical}
+footer{padding:22px clamp(16px,4vw,56px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#07061a}
+.float-call{display:none;position:fixed;right:14px;bottom:14px;z-index:40;min-height:52px;padding:0 24px;align-items:center;background:var(--lamp);color:#2a1a00;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}
+.orb{width:min(100%,460px)}
+.c-grid{grid-template-columns:1fr}
+.float-call{display:inline-flex}
+body{font-size:16px}
+}
+@media(max-width:560px){
+.story{padding-left:52px}
+.story::before{left:20px}
+.stop::before{left:-40px}
+.c-wrap{padding-left:40px}
+.c-wrap::before{left:12px}
+.c-wrap::after{left:-1px}
+}
+@media(max-width:420px){.brand{font-size:16px}.tel-btn{padding:0 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Petr Čech – návrh k nezávaznému posouzení</div>
+<div class="sky">
+<header>
+  <a class="brand" href="#"><svg viewBox="0 0 26 26" fill="none" stroke="#ffc477" stroke-width="2.4" aria-hidden="true"><circle cx="13" cy="8" r="4.5"/><path d="M13 12.5V25"/></svg>Petr Čech</a>
+  <a class="tel-btn" href="tel:+420605932463" aria-label="Zavolat na 605 932 463">605 932 463</a>
+</header>
+<div class="hero">
+  <div>
+    <span class="kicker">Výškové práce horolezeckou technikou</span>
+    <h1>Tam, kam se <i>běžně</i> nedostanete.</h1>
+    <p class="lead">Montážní, zámečnické a svářečské práce, opravy a rekonstrukce na nepřístupných místech. V zimě odstraňujeme sníh a led ze střech.</p>
+    <div class="btns"><a class="btn fill" href="tel:+420605932463">Zavolat 605 932 463</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="orb">
+    <div class="fb" aria-hidden="true"><svg viewBox="0 0 240 200" fill="none"><path d="M30 110 L120 50 L210 110" stroke="#b9a8ff" stroke-width="6" stroke-linejoin="round"/><rect x="55" y="110" width="130" height="70" fill="#2a2470"/><path d="M60 62 V120" stroke="#ffc477" stroke-width="3" stroke-dasharray="5 4"/><circle cx="60" cy="130" r="9" fill="#ffc477"/></svg></div>
+    <div id="scene" role="img" aria-label="Trojrozměrná animace: horolezec visí na laně u střechy domu, z níž se v noci sesouvá sníh"></div>
+  </div>
+</div>
+</div>
+
+<main>
+<div class="story">
+  <section class="stop">
+    <span class="no">první</span>
+    <h2>Výškové práce na laně</h2>
+    <p>Pracujeme za pomoci horolezecké techniky. Provádíme montážní, zámečnické a svářečské práce tam, kde by to jinak nešlo.</p>
+    <div class="chips"><span>Montážní práce</span><span>Zámečnické práce</span><span>Svářečské práce</span></div>
+  </section>
+  <section class="stop">
+    <span class="no">druhé</span>
+    <h2>Opravy a rekonstrukce na nepřístupných místech</h2>
+    <p>Opravy a rekonstrukce objektů, ke kterým se běžně nedostanete. Stačí popsat, o jaké místo jde.</p>
+  </section>
+  <section class="stop">
+    <span class="no">třetí</span>
+    <h2>V zimě sníh a led ze střech</h2>
+    <p>V zimním období odstraňujeme sníh a led ze střech rodinných domů i průmyslových budov.</p>
+    <div class="chips"><span>Rodinné domy</span><span>Průmyslové budovy</span></div>
+  </section>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="c-wrap">
+    <span class="kicker">Kontakt</span>
+    <h2>Zavolejte, <i style="font-family:'Spectral',serif;color:var(--lilac)">domluvíme</i> se</h2>
+    <div class="c-grid">
+      <div>
+        <a class="big-tel" href="tel:+420605932463">605 932 463</a>
+        <ul class="c-list">
+          <li><small>E-mail</small><a href="mailto:petroldacech@seznam.cz">petroldacech@seznam.cz</a></li>
+          <li><small>Adresa</small>Hrabůvka 106, 753 01</li>
+          <li><a href="https://mapy.cz/zakladni?q=Hrab%C5%AFvka%20106%2C%20753%2001" target="_blank" rel="noopener">Otevřít v Mapy.cz</a></li>
+        </ul>
+      </div>
+      <form id="f" aria-label="Poptávkový formulář">
+        <label>Jméno<input name="jm" autocomplete="name" required></label>
+        <label>Telefon nebo e-mail<input name="kt" required></label>
+        <label>Co potřebujete<textarea name="zp" required></textarea></label>
+        <button class="btn fill" type="submit">Odeslat poptávku</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>© Petr Čech</span><span>Hrabůvka 106, 753 01</span></footer>
+<a class="float-call" href="tel:+420605932463">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('jm')+'\nKontakt: '+d.get('kt')+'\n\n'+d.get('zp');
+location.href='mailto:petroldacech@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b);});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){}
+  if(!ok)return;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  scene.environmentIntensity=.32;
+  const cam=new THREE.PerspectiveCamera(34,1,.1,100);
+  const moon=new THREE.DirectionalLight(0xb7c8ff,2.2);moon.position.set(-4,7,5);moon.castShadow=true;
+  moon.shadow.mapSize.set(2048,2048);moon.shadow.radius=5;moon.shadow.bias=-.0005;
+  Object.assign(moon.shadow.camera,{left:-6,right:6,top:6,bottom:-4,near:1,far:25});scene.add(moon);
+  const rim=new THREE.PointLight(0x8a6bff,30,14,1.6);rim.position.set(4,3,-3);scene.add(rim);
+
+  const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const mk=(g,m)=>{const x=new THREE.Mesh(g,m);x.castShadow=true;x.receiveShadow=true;return x;};
+  const ground=mk(new THREE.CylinderGeometry(5.2,5.2,.3,64),mat(0xdfe6ff,.95));ground.position.y=-.15;scene.add(ground);
+  // dům
+  const wallM=mat(0x4a4f86,.85);
+  const body=mk(new RoundedBoxGeometry(3.6,1.7,2.5,4,.05),wallM);body.position.y=.85;scene.add(body);
+  const winM=new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb050,emissiveIntensity:1.6,roughness:.4});
+  for(const x of[-1.1,1.1]){const w=mk(new RoundedBoxGeometry(.6,.75,.06,3,.02),winM);w.position.set(x,.95,1.26);scene.add(w);
+    const f=mk(new RoundedBoxGeometry(.72,.87,.04,3,.02),mat(0x20224a));f.position.set(x,.95,1.245);scene.add(f);}
+  const door=mk(new RoundedBoxGeometry(.5,1.0,.06,3,.02),mat(0x2a2150));door.position.set(0,.5,1.26);scene.add(door);
+  const winL=new THREE.PointLight(0xffb050,6,5,1.8);winL.position.set(0,1,2.3);scene.add(winL);
+  // komín
+  const chim=mk(new RoundedBoxGeometry(.38,.9,.38,3,.03),mat(0x3b3f70));chim.position.set(1.0,3.0,-.4);scene.add(chim);
+  const chimCap=mk(new RoundedBoxGeometry(.5,.1,.5,3,.03),mat(0xb9bde8));chimCap.position.set(1.0,3.5,-.4);scene.add(chimCap);
+  // střecha
+  const th=.62;const RY=2.55,RW=1.62;
+  const roofM=mat(0x7a5a9e,.65);const snowM=new THREE.MeshStandardMaterial({color:0xf4f7ff,roughness:.95});
+  const slopes=[];
+  for(const s of[1,-1]){
+    const g=new THREE.Group();g.position.set(0,RY+.4,0);g.rotation.x=s*th;
+    const slab=mk(new RoundedBoxGeometry(3.9,.12,RW,3,.03),roofM);slab.position.set(0,0,s*RW/2);
+    // pivot: sklon pro s=1 klesá k +z, pro s=-1 k -z
+    g.add(slab);scene.add(g);
+    g.position.y=RY;
+    slab.position.z=s*RW/2;
+    g.rotation.x=s*th;
+    const blocks=[];
+    for(let i=0;i<5;i++){
+      const b=mk(new RoundedBoxGeometry(.74,.16,1.5,4,.06),snowM);
+      b.userData={x:-1.56+i*.78,z0:s*.78,s,delay:3.2+i*1.7+(s>0?0:2.4),y:.12};
+      g.add(b);blocks.push(b);
+    }
+    slopes.push({g,blocks});
+  }
+  // hřeben
+  const ridge=mk(new THREE.CylinderGeometry(.07,.07,3.95,16),mat(0x181a3a));ridge.rotation.z=Math.PI/2;ridge.position.set(0,RY+.02,0);scene.add(ridge);
+  // kotvící oko na hřebeni
+  const anchor=mk(new THREE.TorusGeometry(.09,.025,10,24),mat(0xdfe3ff,.3,1));anchor.position.set(-1.0,RY+.1,.0);scene.add(anchor);
+
+  // horolezec
+  const cl=new THREE.Group();scene.add(cl);
+  const jacket=mat(0xff7a2e,.55),pants=mat(0x23264f,.7),helm=mat(0xf2f3ff,.35);
+  const torso=mk(new THREE.CapsuleGeometry(.16,.36,8,16),jacket);torso.position.y=.1;
+  const hip=mk(new THREE.CapsuleGeometry(.14,.1,8,14),pants);hip.position.y=-.2;
+  const legL=mk(new THREE.CapsuleGeometry(.065,.4,6,12),pants);legL.position.set(-.07,-.5,.03);
+  const legR=legL.clone();legR.position.x=.07;
+  const head=mk(new THREE.SphereGeometry(.12,20,16),mat(0xf0c8a8,.7));head.position.y=.49;
+  const hel=mk(new THREE.SphereGeometry(.15,24,16,0,Math.PI*2,0,Math.PI*.55),helm);hel.position.y=.51;
+  const lampG=new THREE.Mesh(new THREE.SphereGeometry(.035,12,10),new THREE.MeshBasicMaterial({color:0xffe6b0}));lampG.position.set(0,.55,.15);
+  const lamp=new THREE.SpotLight(0xffe0a8,16,6,.5,.5,1.4);lamp.position.set(0,.55,.15);const lt=new THREE.Object3D();lt.position.set(0,.2,2);cl.add(lt);lamp.target=lt;
+  const armL=mk(new THREE.CapsuleGeometry(.05,.34,6,12),jacket);armL.position.set(-.21,.28,.12);armL.rotation.set(-1.1,0,.35);
+  const armR=armL.clone();armR.position.x=.21;armR.rotation.z=-.35;
+  const belt=mk(new THREE.TorusGeometry(.17,.03,8,24),mat(0x22b0d8,.5));belt.rotation.x=Math.PI/2;belt.position.y=-.08;
+  const bin=mk(new THREE.TorusGeometry(.04,.012,8,16),mat(0xffd27a,.25,1));bin.position.set(0,-.02,.17);
+  // lopata
+  const shovel=new THREE.Group();
+  const shaft=mk(new THREE.CylinderGeometry(.018,.018,.8,8),mat(0x8b6b4a));shaft.rotation.x=Math.PI/2;shaft.position.z=.2;
+  const blade=mk(new RoundedBoxGeometry(.28,.03,.24,3,.01),mat(0xcfd6f0,.35,.9));blade.position.z=.62;
+  shovel.add(shaft,blade);shovel.position.set(0,.14,.15);shovel.rotation.x=.5;
+  cl.add(torso,hip,legL,legR,head,hel,lampG,lamp,armL,armR,belt,bin,shovel);
+  cl.scale.setScalar(1.35);
+  // lano
+  const ropeM=mat(0xff9a3a,.6);
+  const rope=new THREE.Mesh(new THREE.BufferGeometry(),ropeM);scene.add(rope);
+  const A=new THREE.Vector3(-1.0,RY+.1,0);
+  function ropeUpdate(e,h){
+    const pts=[A,new THREE.Vector3(-1.0,2.4,.7),new THREE.Vector3(-1.03,1.95,1.5),h.clone().add(new THREE.Vector3(0,.45,0))];
+    rope.geometry.dispose();rope.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.032,8);
+  }
+  // sníh padající
+  const NS=650;const sp=new Float32Array(NS*3),sph=new Float32Array(NS);
+  for(let i=0;i<NS;i++){sp[i*3]=(Math.random()-.5)*10;sp[i*3+1]=Math.random()*7;sp[i*3+2]=(Math.random()-.5)*8;sph[i]=Math.random()*6.28;}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  const snow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.055,transparent:true,opacity:.9,depthWrite:false}));snow.frustumCulled=false;scene.add(snow);
+
+  const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+  const CYC=17;let last=0;
+  function update(time){
+    const dt=Math.min(time-last,.05);last=time;
+    const t=still?2:time%CYC;
+    // sníh na střeše
+    for(const sl of slopes){for(const b of sl.blocks){
+      const u=b.userData;const a=t-u.delay;const sgn=u.s;
+      if(a<0){b.visible=true;b.position.set(u.x,u.y,u.z0);b.rotation.set(0,0,0);b.scale.setScalar(still?1:Math.max(ease(t/1.2),.001));}
+      else if(a<3.4){
+        const k=a/3.4;
+        b.visible=true;
+        b.position.set(u.x,u.y-(k>.35?Math.pow(k-.35,2)*7:0),u.z0+sgn*Math.pow(k,2.2)*5);
+        b.rotation.set(-sgn*k*.6,0,Math.sin(k*5+u.x)*.1*k);
+        b.scale.setScalar(Math.max(1-ease((k-.75)/.25),.001));
+      }else b.visible=false;
+    }}
+    // horolezec: kyvadlo
+    const sw=Math.sin(time*.9)*.09,sw2=Math.sin(time*.6+1)*.05;
+    const hang=new THREE.Vector3(-1.05+sw,RY-.38-Math.sin(th)*RW*.0+(-.15),RW*Math.cos(th)+.28+sw2);
+    hang.y=1.35;hang.z=1.75;
+    cl.position.copy(hang);cl.rotation.set(-.15+sw2,sw*1.4,sw*.6);
+    shovel.rotation.x=.5+Math.sin(time*2.2)*.35;
+    ropeUpdate(0,hang.clone());
+    // sněžení
+    for(let i=0;i<NS;i++){
+      sp[i*3+1]-=dt*(.5+((i%7)*.08));
+      sp[i*3]+=Math.sin(time*.6+sph[i])*dt*.25;
+      if(sp[i*3+1]<0){sp[i*3+1]=7;sp[i*3]=(Math.random()-.5)*10;}
+    }
+    sg.attributes.position.needsUpdate=true;
+  }
+  const pos={x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{pos.tx=e.clientX/innerWidth-.5;pos.ty=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  const clock=new THREE.Clock();
+  function frame(){
+    const time=clock.getElapsedTime();update(time);
+    pos.x+=(pos.tx-pos.x)*.04;pos.y+=(pos.ty-pos.y)*.04;
+    const a=.38+pos.x*.5+(still?0:Math.sin(time*.2)*.05);
+    cam.position.set(Math.sin(a)*10.6,3.4-pos.y*1.2,Math.cos(a)*10.6);
+    cam.lookAt(0,1.75,.3);
+    renderer.render(scene,cam);
+    if(!still)requestAnimationFrame(frame);
+  }
+  frame();
+  document.querySelector('.fb').style.display='none';
+})();
+</script>
+</body>
+</html>

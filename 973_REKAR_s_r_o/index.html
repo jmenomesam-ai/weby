@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REKAR, s.r.o. – autolakovna a karosárna, Grygov</title>
+<meta name="description" content="REKAR, s.r.o. Grygov: opravy vozidel po dopravních nehodách, karosářské a lakýrnické práce. Vyřídíme to s pojišťovnou a půjčíme vám náhradní vozidlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#111113;--bg2:#17171a;--line:#2c2a26;--brass:#c9a35b;--brass2:#e6cc92;--tx:#e9e5dc;--mu:#a29d92}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.65 'Hanken Grotesk',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:'Marcellus',Georgia,serif;font-weight:400;line-height:1.12}
+.strip{background:#000;color:var(--mu);font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px solid var(--line)}
+.strip b{color:var(--brass2);font-weight:500}
+header.nav{position:absolute;top:34px;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px);gap:12px}
+.logo{font-family:'Marcellus',serif;font-size:24px;letter-spacing:.14em;text-decoration:none;color:var(--brass2)}
+.nav a.tel{border:1px solid var(--brass);color:var(--brass2);text-decoration:none;padding:10px 20px;border-radius:40px;min-height:44px;display:inline-flex;align-items:center;font-weight:500;white-space:nowrap}
+.nav a.tel:hover{background:var(--brass);color:#111}
+.hero{position:relative;min-height:max(680px,100svh);display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 60% 45%,#2a2620 0%,#131315 62%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding-top:60px}
+.nogl .fallback{display:flex}
+.fallback svg{width:min(720px,86%);height:auto}
+.hero-copy{position:relative;z-index:3;padding:0 clamp(18px,4vw,56px) clamp(36px,7vh,80px);max-width:780px;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(0deg,#111113 8%,rgba(17,17,19,0) 100%);z-index:2;pointer-events:none}
+.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+h1{font-size:clamp(40px,6.4vw,84px);margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--brass2)}
+.lead{color:#cfc9bc;max-width:520px;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:50px;background:linear-gradient(180deg,var(--brass2),var(--brass));color:#15120b;font-weight:700;text-decoration:none;letter-spacing:.02em;box-shadow:0 10px 30px rgba(201,163,91,.25)}
+.btn.ghost{background:none;color:var(--tx);border:1px solid #55504a;box-shadow:none;font-weight:500}
+.paint{position:absolute;right:clamp(18px,4vw,56px);bottom:clamp(36px,7vh,80px);z-index:4;display:flex;gap:10px;align-items:center}
+.paint span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-right:6px}
+.paint button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;background:none;padding:5px;cursor:pointer}
+.paint button i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 -6px 10px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.35)}
+.paint button[aria-pressed=true]{border-color:var(--brass2)}
+section{padding:clamp(64px,10vw,130px) clamp(18px,4vw,56px)}
+.wrap{max-width:1160px;margin:0 auto}
+h2{font-size:clamp(32px,4.4vw,56px);margin-bottom:18px}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,100px);align-items:end;margin-bottom:56px}
+.sec-head p{color:var(--mu)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.svc article{background:var(--bg2);padding:38px 32px 42px;position:relative}
+.svc article::before{content:attr(data-n);font-family:'Marcellus',serif;font-size:56px;color:#2d2a24;position:absolute;right:26px;top:14px;line-height:1}
+.svc h3{font-size:25px;margin:42px 0 12px;color:var(--brass2)}
+.svc p{color:var(--mu)}
+.flow{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:linear-gradient(90deg,var(--brass),rgba(201,163,91,.1))}
+.steps li{list-style:none;position:relative;padding-top:60px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--brass);display:grid;place-items:center;font-family:'Marcellus',serif;color:var(--brass2);font-size:20px}
+.steps h3{font-size:21px;margin-bottom:8px}
+.steps p{color:var(--mu);font-size:15.5px}
+.loan{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,90px);align-items:center}
+.loan blockquote{font-family:'Marcellus',serif;font-size:clamp(28px,3.6vw,46px);line-height:1.2}
+.loan blockquote em{color:var(--brass2);font-style:normal}
+.badge{border:1px solid var(--line);border-radius:22px;padding:34px;background:linear-gradient(160deg,#1c1b1e,#131315)}
+.badge .big{font-family:'Marcellus',serif;font-size:72px;color:var(--brass2);line-height:1}
+.badge p{color:var(--mu);margin-top:8px}
+.contact{background:radial-gradient(ellipse at 20% 0%,#25211a,#111113 60%)}
+.contact .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,6vw,90px);align-items:start}
+.phone{display:block;font-family:'Marcellus',serif;font-size:clamp(34px,7vw,76px);color:var(--brass2);text-decoration:none;line-height:1.1;margin:10px 0 22px;white-space:nowrap}
+dl{display:grid;gap:18px}
+dt{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+dd{font-size:19px}
+dd a{text-decoration-color:var(--brass)}
+footer{padding:28px clamp(18px,4vw,56px);color:var(--mu);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.float{display:none}
+@media(max-width:900px){
+ .sec-head,.loan,.contact .grid{grid-template-columns:1fr}
+ .svc{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr;row-gap:36px}.steps::before{display:none}
+ .paint{position:relative;right:auto;bottom:auto;order:2}
+ .hero{flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:22px}
+ #stage{inset:70px 0 auto 0;height:48svh}
+ .hero-copy{margin-top:calc(48svh + 80px)}
+ .paint{padding:0 18px;flex-wrap:wrap}
+ .nav a.tel{display:none}
+ .float{display:flex;position:fixed;right:16px;bottom:16px;z-index:20;min-height:56px;padding:0 24px;border-radius:40px;background:linear-gradient(180deg,var(--brass2),var(--brass));color:#15120b;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.logo{font-size:20px}.phone{font-size:clamp(28px,9.2vw,44px)}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>REKAR, s.r.o.</b> – návrh k nezávaznému posouzení</div>
+<header class="nav"><a class="logo" href="#top">REKAR</a><a class="tel" href="tel:+420734639733">+420 734 639 733</a></header>
+
+<div class="hero" id="top">
+  <div id="stage" aria-hidden="true">
+    <div class="fallback"><svg viewBox="0 0 480 200" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b2433"/><stop offset="1" stop-color="#4a111b"/></linearGradient></defs><path d="M30 140c0-20 10-30 40-34l60-12c25-28 55-42 95-42h40c30 0 55 22 75 46 40 6 70 14 70 40v12H30z" fill="url(#g)"/><path d="M140 92c20-22 45-34 80-34h30l24 36z" fill="#16181c"/><circle cx="120" cy="150" r="26" fill="#0b0b0c" stroke="#c9a35b" stroke-width="3"/><circle cx="380" cy="150" r="26" fill="#0b0b0c" stroke="#c9a35b" stroke-width="3"/></svg></div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">Autolakovna a karosárna · Grygov</p>
+    <h1>Po nehodě <em>jako&nbsp;nové.</em></h1>
+    <p class="lead">Karosářské a lakýrnické práce po dopravních nehodách. Opravu vám zařídíme a všechno vyřídíme s pojišťovnou. Než bude auto hotové, jezdíte našim náhradním vozidlem.</p>
+    <div class="cta"><a class="btn" href="tel:+420734639733">Zavolat +420 734 639 733</a><a class="btn ghost" href="#sluzby">Co děláme</a></div>
+  </div>
+  <div class="paint" role="group" aria-label="Barva laku na ukázce"><span>Odstín</span>
+    <button type="button" aria-pressed="true" aria-label="Vínová" data-c="#7a1f2e"><i style="background:#7a1f2e"></i></button>
+    <button type="button" aria-pressed="false" aria-label="Půlnoční modrá" data-c="#1d3f66"><i style="background:#1d3f66"></i></button>
+    <button type="button" aria-pressed="false" aria-label="Stříbrná" data-c="#c5c9ce"><i style="background:#c5c9ce"></i></button>
+    <button type="button" aria-pressed="false" aria-label="Černá" data-c="#18181a"><i style="background:#18181a"></i></button>
+  </div>
+</div>
+
+<section id="sluzby"><div class="wrap">
+  <div class="sec-head"><h2>Specialisté na opravy po nehodách</h2><p>Zaměřujeme se na opravy vozidel po dopravních nehodách. Karosářská i lakýrnická práce zůstává pod jednou střechou.</p></div>
+  <div class="svc">
+    <article data-n="01"><h3>Karosářské práce</h3><p>Oprava karoserie vozidel poškozených při dopravní nehodě.</p></article>
+    <article data-n="02"><h3>Lakýrnické práce</h3><p>Lakování a dokončení opravených dílů, aby vozidlo vypadalo jako před nehodou.</p></article>
+    <article data-n="03"><h3>Vyřízení s pojišťovnou</h3><p>Vozidlo vám opravíme bezplatně a vše potřebné vyřídíme s pojišťovnou my.</p></article>
+  </div>
+</div></section>
+
+<section class="flow"><div class="wrap">
+  <div class="sec-head"><h2>Starost s nehodou nechte na nás</h2><p>Vy se věnujete běžnému životu, my autu.</p></div>
+  <ol class="steps">
+    <li><h3>Zavoláte nám</h3><p>Stačí telefonát na číslo +420&nbsp;734&nbsp;639&nbsp;733.</p></li>
+    <li><h3>Vyřídíme pojišťovnu</h3><p>Komunikaci s pojišťovnou přebíráme my.</p></li>
+    <li><h3>Opravíme vozidlo</h3><p>Karosářské a lakýrnické práce v naší dílně.</p></li>
+    <li><h3>Jezdíte u nás zdarma</h3><p>Po dobu opravy máte bezplatně náhradní vozidlo.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap loan">
+  <blockquote>Než bude vaše auto opraveno, <em>jezdíte bezplatně</em> naším náhradním vozidlem.</blockquote>
+  <div class="badge"><div class="big">100&nbsp;%</div><p>spokojenosti · 3 hodnocení na Firmy.cz</p></div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap grid">
+  <div>
+    <p class="eyebrow">Kontakt</p>
+    <h2>Zavolejte, ozveme se hned s&nbsp;řešením</h2>
+    <a class="phone" href="tel:+420734639733">+420 734 639 733</a>
+    <a class="btn" href="tel:+420734639733">Zavolat do autolakovny</a>
+  </div>
+  <dl>
+    <div><dt>Firma</dt><dd>REKAR, s.r.o.</dd></div>
+    <div><dt>Adresa</dt><dd>Blatecká 234<br>783 73 Grygov<br><a href="https://mapy.cz/zakladni?q=Blateck%C3%A1%20234%2C%20783%2073%20Grygov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+    <div><dt>Telefon</dt><dd><a href="tel:+420734639733">+420 734 639 733</a></dd></div>
+  </dl>
+</div></section>
+<footer><span>© REKAR, s.r.o.</span><span>Návrh webu k nezávaznému posouzení</span></footer>
+<a class="float" href="tel:+420734639733" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const cv=document.createElement('canvas');
+  if(!(cv.getContext('webgl2')||cv.getContext('webgl')))throw 0;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;
+  stage.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,50);
+  const key=new THREE.DirectionalLight(0xfff0d8,2.2);key.position.set(-3,5,4);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;
+  scene.add(key);
+  const rim=new THREE.DirectionalLight(0xc9a35b,1.6);rim.position.set(4,2,-4);scene.add(rim);
+
+  const car=new THREE.Group();scene.add(car);
+  const sh=new THREE.Shape();
+  sh.moveTo(-2.05,.35);sh.lineTo(-1.795,.35);
+  sh.absarc(-1.3,.42,.5,Math.PI+.14,-.14,true);
+  sh.lineTo(.8,.35);
+  sh.absarc(1.3,.42,.5,Math.PI+.14,-.14,true);
+  sh.lineTo(2.05,.35);
+  sh.bezierCurveTo(2.22,.4,2.24,.72,2.1,.8);
+  sh.lineTo(1.25,.86);
+  sh.bezierCurveTo(.95,1.3,.55,1.46,.1,1.46);
+  sh.lineTo(-.45,1.46);
+  sh.bezierCurveTo(-.95,1.42,-1.2,1.02,-1.6,.93);
+  sh.lineTo(-2.02,.84);
+  sh.bezierCurveTo(-2.2,.78,-2.2,.4,-2.05,.35);
+  const bodyGeo=new THREE.ExtrudeGeometry(sh,{depth:1.2,bevelEnabled:true,bevelThickness:.22,bevelSize:.2,bevelSegments:10,curveSegments:40});
+  bodyGeo.translate(0,0,-.6);
+  const paint=new THREE.MeshPhysicalMaterial({color:0x7a1f2e,metalness:.55,roughness:.28,clearcoat:1,clearcoatRoughness:.04});
+  const body=new THREE.Mesh(bodyGeo,paint);body.castShadow=true;car.add(body);
+  // okna
+  const gs=new THREE.Shape();
+  gs.moveTo(-1.42,.95);gs.bezierCurveTo(-1.15,1.1,-.9,1.3,-.5,1.34);gs.lineTo(.08,1.34);gs.bezierCurveTo(.5,1.34,.82,1.12,1.05,.95);gs.closePath();
+  const glass=new THREE.Mesh(new THREE.ExtrudeGeometry(gs,{depth:1.6,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3}),new THREE.MeshPhysicalMaterial({color:0x07090c,metalness:.2,roughness:.05,clearcoat:1}));
+  glass.position.z=-.8;car.add(glass);
+  // kola
+  const tireProf=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI;tireProf.push(new THREE.Vector2(.14+Math.sin(a)*.13,Math.cos(a)*.22))}
+  const tireGeo=new THREE.LatheGeometry([new THREE.Vector2(.3,-.2),new THREE.Vector2(.4,-.22),new THREE.Vector2(.43,-.15),new THREE.Vector2(.435,0),new THREE.Vector2(.43,.15),new THREE.Vector2(.4,.22),new THREE.Vector2(.3,.2)],40);
+  const tireMat=new THREE.MeshStandardMaterial({color:0x0c0c0d,roughness:.8});
+  const rimMat=new THREE.MeshStandardMaterial({color:0xcfc3a6,metalness:1,roughness:.18});
+  const spokeGeo=new THREE.CapsuleGeometry(.035,.26,6,12);
+  const wheels=[];
+  for(const x of[-1.3,1.3])for(const z of[-.72,.72]){
+    const w=new THREE.Group();
+    const t=new THREE.Mesh(tireGeo,tireMat);t.castShadow=true;w.add(t);
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.26,40),rimMat);w.add(disc);
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.3,24),new THREE.MeshStandardMaterial({color:0x222,metalness:1,roughness:.3}));w.add(hub);
+    for(let i=0;i<5;i++){const s=new THREE.Mesh(spokeGeo,new THREE.MeshStandardMaterial({color:0x1b1b1d,metalness:.9,roughness:.3}));const a=i/5*Math.PI*2;s.position.set(Math.cos(a)*.17,.14,Math.sin(a)*.17);s.rotation.set(Math.PI/2,0,0);s.rotation.z=0;s.lookAt(0,.14,0);s.rotateX(Math.PI/2);w.add(s)}
+    w.rotation.x=Math.PI/2;w.position.set(x,.42,z);car.add(w);wheels.push(w);
+  }
+  // podlaha
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(5.5,80),new THREE.MeshStandardMaterial({color:0x1a1a1c,metalness:.6,roughness:.35}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(3.1,3.14,120),new THREE.MeshBasicMaterial({color:0xc9a35b,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=.005;scene.add(ring);
+  car.position.y=0;
+
+  let target=new THREE.Color(0x7a1f2e);
+  const btns=[...document.querySelectorAll('.paint button')];
+  btns.forEach(b=>b.addEventListener('click',()=>{target=new THREE.Color(b.dataset.c);btns.forEach(x=>x.setAttribute('aria-pressed',x===b));auto=false;}));
+  let auto=true,ai=0;
+  setInterval(()=>{if(!auto||reduce)return;ai=(ai+1)%btns.length;target=new THREE.Color(btns[ai].dataset.c);btns.forEach((x,i)=>x.setAttribute('aria-pressed',i===ai))},5200);
+
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  const wide=()=>stage.clientWidth/stage.clientHeight>1.2;
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;if(wide()){cam.setViewOffset(w,h,-w*.14,h*.02,w,h)}else cam.clearViewOffset();cam.position.set(wide()?2.6:0,wide()?3:2.6,wide()?12.4:11.5);cam.lookAt(0,.8,0);cam.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(stage);size();
+  const clock=new THREE.Clock();let rot=-.55;
+  function frame(){
+    const dt=Math.min(clock.getDelta(),.05);
+    if(!reduce){rot+=dt*.22;car.rotation.y=rot+mx*.5;car.position.y=Math.sin(clock.elapsedTime*.9)*.015}
+    paint.color.lerp(target,.06);
+    renderer.render(scene,cam);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  car.rotation.y=-.55;frame();
+}catch(e){document.body.classList.add('nogl')}
+</script>
+</body>
+</html>

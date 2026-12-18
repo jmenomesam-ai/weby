@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix Cargo, s.r.o. – autodoprava a stěhování, Snovídky</title>
+<meta name="description" content="Autodoprava vnitrostátní i mezinárodní do 3,5 tun. Stěhovací služby včetně odvozu. Snovídky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e2547;--blue:#1b4fd8;--sky:#dbe9ff;--line:#a9c3f0;--mute:#4a6086}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f9ff;color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.demo{background:var(--ink);color:#dbe9ff;text-align:center;font-size:.82rem;padding:.5rem 1rem}
+.hero{position:relative;min-height:max(640px,calc(100vh - 34px));background:linear-gradient(180deg,#cfe2ff 0%,#eaf3ff 55%,#f5f9ff 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(27,79,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(27,79,216,.07) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;right:6%;bottom:8%;width:60%}
+#scene.nogl canvas{display:none}#scene.nogl .fb{display:block}
+header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3.5rem)}
+.logo{font-family:'Red Hat Display',sans-serif;font-weight:900;letter-spacing:.02em;text-decoration:none;font-size:1.15rem;display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.logo svg{width:20px;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:.7rem 1.6rem;background:var(--blue);color:#fff;font:700 1rem 'Red Hat Display',sans-serif;text-decoration:none;border:0;border-radius:12px;cursor:pointer;box-shadow:0 12px 24px -12px rgba(27,79,216,.9);transition:transform .2s,background .2s}
+.btn:hover{background:#133fb0;transform:translateY(-2px)}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 8px 20px -12px rgba(14,37,71,.6)}
+.btn svg{width:18px;height:18px}
+header .btn{min-height:44px;padding:.4rem 1.2rem}
+.card{position:absolute;z-index:3;left:clamp(1rem,5vw,5rem);top:50%;transform:translateY(-44%);max-width:520px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:24px;padding:clamp(1.5rem,3vw,2.5rem);box-shadow:0 40px 70px -36px rgba(14,37,71,.6);border:1px solid #fff}
+.kick{font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-family:'Red Hat Display'}
+h1{font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.04;margin:.5rem 0 .9rem;letter-spacing:-.02em}
+.card p{margin:0 0 1.4rem;color:var(--mute);font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.wrap{max-width:1100px;margin:0 auto;padding:4.5rem clamp(1.2rem,5vw,3rem)}
+h2{font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;letter-spacing:-.015em;margin:0 0 .6rem}
+.route{position:relative;margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.route::before{content:"";position:absolute;left:5%;right:5%;top:22px;border-top:3px dashed var(--line)}
+.stop{position:relative;padding-top:3.4rem}
+.stop::before{content:attr(data-n);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font:900 1.1rem 'Red Hat Display';display:grid;place-items:center;box-shadow:0 0 0 7px #f5f9ff}
+.stop h3{font-family:'Red Hat Display',sans-serif;font-size:1.25rem;margin:0 0 .3rem;line-height:1.2}
+.stop p{margin:0;color:var(--mute)}
+.kon{background:var(--ink);color:#e7f0ff;margin-top:1rem}
+.kon .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.tel{display:block;font-family:'Red Hat Display',sans-serif;font-weight:900;font-size:clamp(2rem,7.6vw,3.6rem);text-decoration:none;color:#fff;white-space:nowrap;line-height:1.1;margin:.4rem 0 1.2rem}
+dl{display:grid;gap:.9rem;margin:1.6rem 0 0}
+dt{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#8eb0f4;font-weight:600}
+dd{margin:0;overflow-wrap:anywhere}
+dd a{color:#cfe0ff}
+form{display:grid;gap:.9rem;background:#fff;color:var(--ink);padding:1.6rem;border-radius:20px}
+label{display:grid;gap:.3rem;font-size:.85rem;font-weight:600}
+input,textarea{font:inherit;padding:.8rem .9rem;border:1.5px solid #bcd0f2;border-radius:10px;background:#f5f9ff;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{background:var(--ink);color:#8eb0f4;text-align:center;font-size:.88rem;padding:0 1rem 6.5rem}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{display:flex;flex-direction:column;min-height:0}
+ #scene{position:relative;height:min(100vw,440px);margin-top:62px;order:1}
+ .card{position:relative;transform:none;left:auto;top:auto;order:2;margin:-30px 1rem 2rem;max-width:none}
+ .route{grid-template-columns:1fr 1fr;row-gap:2rem}.route::before{display:none}
+ .kon .wrap{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .logo span{display:none}
+ header .btn span{display:none}
+ .route{grid-template-columns:1fr}
+ .fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:40;min-height:52px;border-radius:999px}
+ .cta .btn{flex:1 1 100%;white-space:nowrap;padding-left:.8rem;padding-right:.8rem;font-size:.96rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Phoenix Cargo, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="hero" id="top">
+ <header>
+  <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="2" fill="#1b4fd8" stroke="#fff" stroke-width="1.5"/><circle cx="17" cy="17.5" r="2" fill="#1b4fd8" stroke="#fff" stroke-width="1.5"/></svg></i><span>PHOENIX CARGO</span></a>
+  <a class="btn" href="tel:+420601577545" aria-label="Zavolat +420 601 577 545"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>601 577 545</span></a>
+ </header>
+ <div id="scene" role="img" aria-label="Trojrozměrná scéna: dodávka jedoucí po silnici kolem pouličních lamp">
+  <svg class="fb" viewBox="0 0 400 200" aria-hidden="true"><rect x="40" y="50" width="220" height="100" rx="12" fill="#fff"/><path d="M260 80h60l30 30v40H260z" fill="#fff"/><rect x="40" y="110" width="220" height="14" fill="#1b4fd8"/><circle cx="110" cy="158" r="24" fill="#222"/><circle cx="300" cy="158" r="24" fill="#222"/></svg>
+ </div>
+ <div class="card">
+  <span class="kick">Snovídky · doprava a stěhování</span>
+  <h1>Převezeme, přestěhujeme, odvezeme</h1>
+  <p>Autodoprava vnitrostátní i mezinárodní do 3,5 tun. Stěhovací služby včetně odvozu.</p>
+  <div class="cta">
+   <a class="btn" href="tel:+420601577545"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat +420 601 577 545</a>
+   <a class="btn w" href="#sluzby">Služby</a>
+  </div>
+ </div>
+</div>
+
+<main>
+<section class="wrap" id="sluzby">
+ <h2>Z bodu A do bodu B</h2>
+ <p style="color:var(--mute);max-width:36rem;margin:0">Co dopravíme a jak. Konkrétní zakázku vždy domluvíme předem.</p>
+ <div class="route">
+  <div class="stop" data-n="1"><h3>Vnitrostátní doprava</h3><p>Vnitrostátní autodoprava.</p></div>
+  <div class="stop" data-n="2"><h3>Mezinárodní doprava</h3><p>Mezinárodní autodoprava.</p></div>
+  <div class="stop" data-n="3"><h3>Do 3,5 tun</h3><p>Autodoprava do 3,5 tun.</p></div>
+  <div class="stop" data-n="4"><h3>Stěhování a odvoz</h3><p>Stěhovací služby včetně odvozu.</p></div>
+ </div>
+</section>
+
+<section class="kon" id="kontakt">
+ <div class="wrap">
+  <div>
+   <h2>Napište nebo zavolejte</h2>
+   <a class="tel" href="tel:+420601577545">+420 601 577 545</a>
+   <a class="btn w" href="tel:+420601577545" style="min-height:60px;font-size:1.15rem;min-width:min(100%,300px)">Zavolat</a>
+   <dl>
+    <div><dt>E-mail</dt><dd><a href="mailto:posta.135@seznam.cz">posta.135@seznam.cz</a></dd></div>
+    <div><dt>Adresa</dt><dd>Snovídky 25, 683 33 · <a href="https://mapy.cz/zakladni?q=Snov%C3%ADdky%2025%2C%20683%2033" target="_blank" rel="noopener">Mapy.cz</a></dd></div>
+   </dl>
+  </div>
+  <form id="f" aria-label="Poptávka">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete přepravit nebo přestěhovat<textarea name="zprava"></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Phoenix Cargo, s.r.o. · Snovídky</footer>
+<a class="btn fab" href="tel:+420601577545"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+location.href='mailto:posta.135@seznam.cz?subject='+encodeURIComponent('Poptávka dopravy')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+ const sun=new THREE.DirectionalLight(0xfff3e0,2.6);sun.position.set(-5,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:5,bottom:-5,near:1,far:24});scene.add(sun);
+
+ // silnice s pohyblivými čarami
+ const rc=document.createElement('canvas');rc.width=512;rc.height=256;const r=rc.getContext('2d');
+ r.fillStyle='#3a4150';r.fillRect(0,0,512,256);
+ for(let i=0;i<4000;i++){r.fillStyle=`rgba(${100+Math.random()*60|0},${105+Math.random()*60|0},${120+Math.random()*60|0},.12)`;r.fillRect(Math.random()*512,Math.random()*256,2,2);}
+ r.fillStyle='#eef3ff';r.fillRect(40,124,200,8);r.fillRect(0,0,512,6);r.fillRect(0,250,512,6);
+ const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.set(5,1);rt.colorSpace=THREE.SRGBColorSpace;rt.anisotropy=4;
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(40,5),new THREE.MeshStandardMaterial({map:rt,roughness:.9}));road.rotation.x=-Math.PI/2;road.receiveShadow=true;scene.add(road);
+ const curb=new THREE.Mesh(new THREE.BoxGeometry(40,.12,1.6),new THREE.MeshStandardMaterial({color:0xcdd6e6,roughness:.8}));curb.position.set(0,.04,-3.3);curb.receiveShadow=true;scene.add(curb);
+ const grass=new THREE.Mesh(new THREE.PlaneGeometry(40,12),new THREE.MeshStandardMaterial({color:0x9fc98a,roughness:1}));grass.rotation.x=-Math.PI/2;grass.position.set(0,-.02,-10);grass.receiveShadow=true;scene.add(grass);
+
+ // dodávka
+ const van=new THREE.Group();scene.add(van);
+ const prof=new THREE.Shape();
+ prof.moveTo(-2.3,.45);prof.lineTo(-2.3,2.25);prof.quadraticCurveTo(-2.3,2.45,-2.1,2.45);prof.lineTo(1.7,2.45);prof.quadraticCurveTo(1.85,2.45,1.95,2.34);
+ prof.lineTo(2.55,1.55);prof.quadraticCurveTo(2.65,1.42,2.85,1.38);prof.quadraticCurveTo(2.98,1.34,2.98,1.2);prof.lineTo(2.98,.6);prof.quadraticCurveTo(2.98,.45,2.85,.45);prof.closePath();
+ const bodyG=new THREE.ExtrudeGeometry(prof,{depth:1.5,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:6,curveSegments:16});bodyG.translate(0,0,-.75);
+ const paint=new THREE.MeshPhysicalMaterial({color:0xf4f7fc,roughness:.3,clearcoat:1,clearcoatRoughness:.12});
+ const body=new THREE.Mesh(bodyG,paint);body.castShadow=body.receiveShadow=true;van.add(body);
+ // pruh a nápis
+ const sc=document.createElement('canvas');sc.width=1024;sc.height=256;const s=sc.getContext('2d');
+ s.fillStyle='rgba(0,0,0,0)';s.clearRect(0,0,1024,256);
+ s.fillStyle='#1b4fd8';s.fillRect(0,150,1024,34);
+ s.font='900 98px "Red Hat Display",Arial,sans-serif';s.fillStyle='#0e2547';s.textBaseline='alphabetic';s.fillText('PHOENIX CARGO',20,112);
+ const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;st.anisotropy=4;
+ for(const sd of [1,-1]){const dec=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.8),new THREE.MeshBasicMaterial({map:st,transparent:true}));dec.position.set(-.7,1.5,sd*(.75+.121));if(sd<0){dec.rotation.y=Math.PI;dec.position.x=-.7;}van.add(dec);}
+ // okna
+ const glassM=new THREE.MeshPhysicalMaterial({color:0x1a2a44,roughness:.05,metalness:.2,clearcoat:1,envMapIntensity:2});
+ for(const sd of [1,-1]){const w=new THREE.Shape();w.moveTo(1.05,1.75);w.lineTo(1.05,2.25);w.lineTo(1.85,2.25);w.lineTo(2.3,1.75);w.closePath();
+  const wm=new THREE.Mesh(new THREE.ShapeGeometry(w),glassM);wm.position.z=sd*(.75+.122);if(sd<0)wm.rotation.y=Math.PI;van.add(wm);}
+ const wsM=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.96),glassM);
+ wsM.rotation.set(0,Math.PI/2,0);wsM.rotateOnWorldAxis(new THREE.Vector3(0,0,1),.8);
+ wsM.position.set(2.2+.1,1.95+.09,0);van.add(wsM);
+ // světla
+ const hl=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffe08a,emissiveIntensity:1.2});
+ for(const sd of [1,-1]){const l=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),hl);l.scale.set(.5,1,1.3);l.position.set(3.0,.85,sd*.5);van.add(l);}
+ const bump=new THREE.Mesh(new THREE.BoxGeometry(.2,.16,1.55),new THREE.MeshStandardMaterial({color:0x2a3042,roughness:.5}));bump.position.set(2.95,.4,0);bump.castShadow=true;van.add(bump);
+ // kola
+ const wheels=[];
+ const tyre=new THREE.MeshStandardMaterial({color:0x14171d,roughness:.85});
+ const rim=new THREE.MeshStandardMaterial({color:0xcfd6e2,metalness:1,roughness:.25});
+ for(const [x,z] of [[1.9,.78],[1.9,-.78],[-1.35,.78],[-1.35,-.78]]){
+  const w=new THREE.Group();
+  const t=new THREE.Mesh(new THREE.TorusGeometry(.34,.17,20,40),tyre);t.scale.z=1.3;t.castShadow=true;w.add(t);
+  const d=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.2,32),rim);d.rotation.x=Math.PI/2;d.position.z=.05*Math.sign(z);w.add(d);
+  for(let k=0;k<5;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(.05,.5,.06),new THREE.MeshStandardMaterial({color:0x3a4150,metalness:.8,roughness:.4}));b.rotation.z=k*Math.PI*2/5;b.position.z=.11*Math.sign(z);w.add(b);}
+  w.position.set(x,.51,z);van.add(w);wheels.push(w);
+ }
+ van.position.y=.02;
+
+ // lampy
+ const lamps=[];
+ for(let i=0;i<7;i++){const g=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,3.6,12),new THREE.MeshStandardMaterial({color:0x6b7a95,metalness:.6,roughness:.4}));pole.position.y=1.8;pole.castShadow=true;g.add(pole);
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.9,8),pole.material);arm.rotation.z=Math.PI/2;arm.position.set(0,3.6,.4);arm.rotation.x=Math.PI/2;g.add(arm);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),new THREE.MeshStandardMaterial({color:0xfff6d8,emissive:0xffe9a8,emissiveIntensity:1}));bulb.position.set(0,3.6,.85);g.add(bulb);
+  g.position.set(-14+i*5.2,0,-3.3);scene.add(g);lamps.push(g);}
+
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?50:30;cam.updateProjectionMatrix();
+  van.position.x=w/h>1.3?3.6:0.4;}
+ new ResizeObserver(size).observe(host);size();
+ const clock=new THREE.Clock();let prev=0;
+ function frame(){
+  const t=still?1.5:clock.getElapsedTime();const dt=t-prev;prev=t;
+  rt.offset.x=(rt.offset.x+(still?0:dt*.35))%1;
+  wheels.forEach(w=>w.rotation.z-=still?0:dt*9);
+  if(!still)lamps.forEach(l=>{l.position.x-=dt*2.6;if(l.position.x<-15)l.position.x+=36.4;});
+  van.position.y=.02+(still?0:Math.sin(t*9)*.006);van.rotation.z=still?0:Math.sin(t*3.1)*.004;
+  cam.position.set(1+mx*2,4.2-my*.7,17);cam.lookAt(van.position.x*.4,1.1,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(frame);
+ }
+ frame();
+}catch(err){host.classList.add('nogl');}
+</script>
+</body>
+</html>

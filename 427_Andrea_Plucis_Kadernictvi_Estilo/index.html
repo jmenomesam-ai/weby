@@ -79,7 +79,7 @@ figure img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(
 figure.big{aspect-ratio:3/2}
 figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;font-size:14px;letter-spacing:.06em;background:linear-gradient(transparent,rgba(10,9,11,.85));color:#ddd3c4}
 .side{display:flex;flex-direction:column;gap:28px}
-.side figure{flex:1;min-height:240px}
+.side{justify-content:center}
 .quote{border:1px solid var(--line);padding:30px 30px 28px}
 .quote p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--brass2)}
 
@@ -187,7 +187,6 @@ footer{padding:34px clamp(18px,5vw,72px) 110px;border-top:1px solid var(--line);
     <div class="grid">
       <figure class="big"><img src="https://d48-a.sdn.cz/d_48/c_img_QK_8/DNXVHn.jpeg?fl=res,1200,,3" alt="Interiér kadeřnictví Estilo – křesla a mycí boxy" loading="lazy"><figcaption>Interiér salonu Estilo</figcaption></figure>
       <div class="side">
-        <figure><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/UGH8s8.jpeg?fl=res,1200,,3" alt="Vchod do kadeřnictví Estilo na ulici Hradební" loading="lazy"><figcaption>Vchod z ulice Hradební</figcaption></figure>
         <div class="quote"><p>„Vše s osobním přístupem.“</p></div>
       </div>
     </div>
@@ -276,17 +275,17 @@ if (hasGL()) {
 
   // kulaté zrcadlo s mosazným rámem
   const mirror = new THREE.Group();
-  const frame = new THREE.Mesh(new THREE.TorusGeometry(1.25,0.075,32,160), brass);
+  const mFrame = new THREE.Mesh(new THREE.TorusGeometry(1.25,0.075,32,160), brass);
   const glass = new THREE.Mesh(new THREE.CircleGeometry(1.2,96), mirrorMat);
   glass.position.z = -0.02;
   const back = new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.22,0.05,96), darkStone);
   back.rotation.x = Math.PI/2; back.position.z = -0.06;
-  frame.castShadow = true;
-  mirror.add(frame, glass, back);
+  mFrame.castShadow = true;
+  mirror.add(mFrame, glass, back);
   mirror.position.set(0.25,0.2,-1.1);
   root.add(mirror);
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.75,24), brass);
-  stem.position.set(0.25,-1.05,-1.1); root.add(stem);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.3,24), brass);
+  stem.position.set(0.25,-1.12,-1.1); root.add(stem);
 
   // nůžky – čepele z ExtrudeGeometry s bevelem, oka z toru
   function blade(){
@@ -360,9 +359,9 @@ if (hasGL()) {
     const w = hero.clientWidth, h = hero.clientHeight;
     renderer.setSize(w,h,false);
     camera.aspect = w/h; camera.updateProjectionMatrix();
-    if (w < 700){ root.position.set(0,1.05,0); root.scale.setScalar(0.62); camera.position.set(0,0.4,8.2); }
+    if (w < 700){ root.position.set(0,1.45,0); root.scale.setScalar(0.56); camera.position.set(0,0.4,8.2); }
     else if (w < 1000){ root.position.set(0.9,0.1,0); root.scale.setScalar(0.85); camera.position.set(0,0.3,7.6); }
-    else { root.position.set(1.55,0.05,0); root.scale.setScalar(1); camera.position.set(0,0.3,7.4); }
+    else { root.position.set(2.0,0.05,0); root.scale.setScalar(0.95); camera.position.set(0,0.3,7.4); }
     camera.lookAt(root.position.x*0.45, root.position.y*0.6, 0);
   }
   layout(); addEventListener('resize', layout);

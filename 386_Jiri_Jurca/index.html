@@ -159,7 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="intro">
       <div class="eyebrow">Co nabízím</div>
       <h2>Náklad, který potřebuje chlad, v dobrých rukou</h2>
-      <p>Nákladní silniční doprava se zaměřením na chladicí vozy. Domluva probíhá přímo, bez prostředníků.</p>
+      <p>Nákladní silniční doprava se zaměřením na chladicí vozy. Stačí zavolat a domluvit se.</p>
     </div>
     <div class="line">
       <div class="beat">
@@ -175,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="beat" style="padding-bottom:10px">
         <div class="node"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.6-7-11.5a7 7 0 0 1 14 0C19 14.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.3" fill="currentColor"/></svg></div>
         <div><h3>Z Vidče</h3><p>Sídlo je ve Vidči, číslo popisné 353. Ozvat se můžete telefonem i e-mailem.</p></div>
-        <div class="aside"><strong>Přímo s majitelem</strong><span>Zavoláte a mluvíte rovnou s Jiřím Jurčou.</span></div>
+        <div class="aside"><strong>Telefon a e-mail</strong><span>Ozvěte se Jiřímu Jurčovi, jak se vám to hodí.</span></div>
       </div>
     </div>
   </div>
@@ -245,13 +245,13 @@ function init() {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const cam = new THREE.PerspectiveCamera(32, W() / H(), 0.1, 200);
 
-  scene.add(new THREE.HemisphereLight(0x5c64b8, 0x0b0c22, 0.7));
-  const moon = new THREE.DirectionalLight(0xaab8ff, 1.1);
+  scene.add(new THREE.HemisphereLight(0x5c64b8, 0x0b0c22, 1.2));
+  const moon = new THREE.DirectionalLight(0xaab8ff, 1.9);
   moon.position.set(-6, 14, 10); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.radius = 8; moon.shadow.bias = -0.0005;
   Object.assign(moon.shadow.camera, { left: -16, right: 16, top: 12, bottom: -12, near: 1, far: 50 });
   scene.add(moon);
 
-  const env = 0.35;
+  const env = 0.55;
   const M = (o) => { const m = new THREE.MeshPhysicalMaterial(o); m.envMapIntensity = o.envMapIntensity ?? env; return m; };
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), M({ color: 0x15163a, roughness: 0.42, metalness: 0.25 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -366,10 +366,10 @@ function init() {
   let lastT = 0;
   function place(t) {
     const asp = W() / H(), narrow = asp < 1.1;
-    const r = narrow ? 27 : 21, a = -1.02 + Math.sin(t * 0.1) * 0.1 + mx * 0.22;
-    cam.position.set(Math.sin(a) * r, 5.2 - my * 1.4 + Math.sin(t * 0.17) * 0.15, Math.cos(a) * r);
+    const r = narrow ? 34 : 32, a = -1.02 + Math.sin(t * 0.1) * 0.1 + mx * 0.22;
+    cam.position.set(Math.sin(a) * r, 6.4 - my * 1.4 + Math.sin(t * 0.17) * 0.15, Math.cos(a) * r);
     // on wide screens shift look-at so the truck sits right of the floating panel
-    const off = narrow ? 0 : Math.min(5.5, (asp - 1) * 4);
+    const off = narrow ? 0 : Math.min(7.5, (asp - 1) * 14);
     cam.lookAt(-0.8 - off * Math.cos(a), 2.0, off * Math.sin(a));
   }
   addEventListener('resize', () => { renderer.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); place(lastT); renderer.render(scene, cam); });

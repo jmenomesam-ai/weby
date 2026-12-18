@@ -11,7 +11,7 @@
 <style>
 :root{--paper:#f7f5f0;--white:#fff;--wood:#d9bf9a;--wood2:#b89670;--sage:#8fa58b;--sage2:#5f7a5c;--ink:#2a2d29;--mute:#6c716a;--line:#e3ddd2}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--paper);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--sage2);outline-offset:3px;border-radius:6px}
@@ -50,7 +50,7 @@ h2{font-family:"Shippori Mincho",serif;font-weight:500;font-size:clamp(32px,3.8v
 .step h3{font-family:"Shippori Mincho",serif;font-weight:500;font-size:24px;line-height:1.3;padding-top:8px}
 .step p{color:var(--mute);padding-top:10px}
 .step.kimono{background:linear-gradient(90deg,rgba(143,165,139,.14),transparent 70%);border-radius:16px}
-.place{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.place{display:grid;grid-template-columns:1fr;max-width:720px;gap:clamp(30px,5vw,70px);align-items:center}
 .place figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px}
 .place figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .place p{color:var(--mute);margin:18px 0}
@@ -126,10 +126,6 @@ footer{padding:28px clamp(18px,5vw,70px);font-size:14px;color:var(--mute);displa
 
 <section id="kde">
   <div class="inner place">
-    <figure>
-      <img src="https://d48-a.sdn.cz/d_48/c_img_m1_A/kO1SI6eo54x9bEV5xlB5/bae9.jpeg?fl=res,1200,,3" alt="Dům Rymice 134" loading="lazy" width="1200" height="800">
-      <figcaption>Rymice 134</figcaption>
-    </figure>
     <div>
       <span class="tag">Kde mě najdete</span>
       <h2 style="margin-top:18px">Rymice 134</h2>
@@ -178,7 +174,7 @@ const canvas=document.getElementById('scene');const box=canvas.parentElement;
 let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){box.classList.add('nogl');}
 if(renderer){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene();
@@ -221,7 +217,7 @@ const sp=[[0,0],[.13,0],[.14,.02],[.1,.03],[.1,.2],[.14,.21],[.13,.23],[0,.23]].
 const spool=new THREE.Mesh(new THREE.LatheGeometry(sp,48),wood);spool.position.set(1.05,-1.83,.6);spool.castShadow=true;scene.add(spool);
 const th=new THREE.Mesh(new THREE.CylinderGeometry(.115,.115,.16,48),new THREE.MeshPhysicalMaterial({color:0x5f7a5c,roughness:.7,sheen:1}));th.position.set(1.05,-1.715,.6);scene.add(th);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.83;floor.receiveShadow=true;scene.add(floor);
-function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const asp=w/h;cam.position.z=Math.max(7.6,1.95/(Math.tan(15*Math.PI/180)*asp));cam.updateProjectionMatrix();}
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const asp=w/h;cam.position.z=Math.max(10.2,2.6/(Math.tan(15*Math.PI/180)*asp));cam.position.y=.15;cam.lookAt(0,.1,0);cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function frame(t){t*=.001;stand.rotation.y=-.32+Math.sin(t*.3)*.18+mx*.3;stand.rotation.x=my*.05;kimono.rotation.x=Math.sin(t*.9)*.015;renderer.render(scene,cam);}

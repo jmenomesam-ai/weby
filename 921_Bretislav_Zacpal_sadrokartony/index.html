@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Břetislav Zacpal – sádrokartony a minerální podhledy, Olomouc</title>
+<meta name="description" content="Břetislav Zacpal, Olomouc-Lazce: montáž sádrokartonů a minerálních podhledů. Ukázka nového webu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--wood:#e8dcc7;--wood2:#d5c4a4;--white:#fbfaf7;--sage:#98af9b;--sage2:#e3ebe2;--ink:#26302a;--mut:#6d766f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;font-weight:400;background:var(--white);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #5f7f66;outline-offset:3px}
+.bar{background:var(--sage2);color:#3f5645;font-size:13px;text-align:center;padding:8px 14px;line-height:1.35;border-bottom:1px solid #d0dccf}
+.split{display:grid;grid-template-columns:45% 1fr;min-height:min(820px,calc(100vh - 34px))}
+.left{position:relative;background:linear-gradient(170deg,var(--sage2),#cfdccf);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.nogl #fb{display:flex}
+.tag{position:absolute;left:24px;bottom:22px;font-family:'Crimson Pro',serif;font-style:italic;font-size:20px;color:#3f5645;z-index:2}
+.right{padding:clamp(20px,4vw,56px) clamp(20px,5vw,80px);display:flex;flex-direction:column}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font-weight:800;text-decoration:none;font-size:17px;letter-spacing:-.01em}
+.logo span{display:block;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.tel-top{text-decoration:none;font-weight:700;border-bottom:2px solid var(--sage);padding:10px 2px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.copy{margin:auto 0;padding:40px 0}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#5f7f66;font-weight:700}
+h1{font-weight:300;font-size:clamp(38px,5vw,72px);line-height:1.04;letter-spacing:-.04em;margin:16px 0 18px}
+h1 em{font-family:'Crimson Pro',serif;font-style:italic;font-weight:400;color:#5f7f66}
+.lead{font-size:19px;max-width:28em;color:#4a554d}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;font-weight:700;font-size:15px;text-decoration:none;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:4px;cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--ink)}
+.btn:hover{background:#5f7f66;border-color:#5f7f66;color:#fff}
+section{padding:clamp(56px,8vw,110px) clamp(18px,5vw,80px)}
+.w{max-width:1100px;margin:0 auto}
+h2{font-weight:300;font-size:clamp(30px,4vw,54px);letter-spacing:-.035em;line-height:1.08}
+h2 em{font-family:'Crimson Pro',serif;font-style:italic;color:#5f7f66}
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:44px}
+.lay div{background:var(--wood);padding:clamp(26px,3.6vw,48px);border-radius:4px;position:relative}
+.lay div:nth-child(2){background:var(--sage2)}
+.lay b{font-family:'Crimson Pro',serif;font-style:italic;font-weight:400;font-size:52px;color:#5f7f66;line-height:1}
+.lay h3{font-weight:700;font-size:22px;margin:12px 0 8px;letter-spacing:-.02em}
+.lay p{color:#4a554d;max-width:28em}
+.strip{display:flex;height:14px;margin-top:70px}
+.strip i{flex:1}
+.contact{background:var(--wood)}
+.cg{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px)}
+.phone{font-weight:300;font-size:clamp(34px,6vw,76px);letter-spacing:-.05em;text-decoration:none;display:block;margin:14px 0;line-height:1;white-space:nowrap}
+.phone:hover{color:#5f7f66}
+.info{display:grid;gap:6px;font-size:17px}
+.info a{text-underline-offset:4px;text-decoration-color:#5f7f66}
+form{display:grid;gap:12px}
+label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:13px 16px;background:var(--white);border:1px solid #cfc0a2;border-radius:4px;color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#5f7f66;box-shadow:0 0 0 3px rgba(95,127,102,.25)}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:26px 18px 100px;background:var(--wood)}
+.fab{display:none}
+@media (max-width:860px){
+ .split{grid-template-columns:1fr;min-height:0}
+ .left{height:340px;order:2}
+ .right{order:1;padding-bottom:10px}
+ .copy{padding:26px 0}
+ .lay,.cg{grid-template-columns:1fr}
+ .tel-top{display:none}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--ink);color:#fff;min-height:52px;padding:0 26px;border-radius:4px;align-items:center;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Břetislav Zacpal – sádrokartony – návrh k nezávaznému posouzení</div>
+<header class="split">
+  <div class="left">
+    <div id="scene" role="img" aria-label="Trojrozměrná scéna: ocelová konstrukce příčky, na kterou se postupně připevňují sádrokartonové desky">
+      <div id="fb"><svg viewBox="0 0 300 260" width="60%" aria-hidden="true"><g fill="#b8c2bd"><rect x="60" y="40" width="10" height="190"/><rect x="130" y="40" width="10" height="190"/><rect x="200" y="40" width="10" height="190"/></g><rect x="70" y="60" width="80" height="150" fill="#f4f1ea" stroke="#d6d0c2"/></svg></div>
+    </div>
+    <div class="tag">deska po desce</div>
+  </div>
+  <div class="right">
+    <nav><a class="logo" href="#">Břetislav Zacpal<span>sádrokartony</span></a><a class="tel-top" href="tel:+420777080202">+420 777 080 202</a></nav>
+    <div class="copy">
+      <div class="kicker">Olomouc · Lazce</div>
+      <h1>Rovné stěny. <em>Čisté stropy.</em></h1>
+      <p class="lead">Montuji sádrokartony a minerální podhledy.</p>
+      <div class="cta"><a class="btn" href="tel:+420777080202">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="w">
+    <h2>Dvě práce, <em>jedna čistá linie.</em></h2>
+    <div class="lay">
+      <div><b>01</b><h3>Sádrokartony</h3><p>Montáž sádrokartonových konstrukcí: lehká a rovná řešení pro příčky, stěny a obklady v interiéru.</p></div>
+      <div><b>02</b><h3>Minerální podhledy</h3><p>Montáž podhledů, které stropu dodají jednotný a upravený vzhled.</p></div>
+    </div>
+    <div class="strip" aria-hidden="true"><i style="background:#e8dcc7"></i><i style="background:#d5c4a4"></i><i style="background:#98af9b"></i><i style="background:#e3ebe2"></i><i style="background:#26302a"></i></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="w cg">
+    <div>
+      <div class="kicker">Kontakt</div>
+      <a class="phone" href="tel:+420777080202">+420 777 080 202</a>
+      <div class="info">
+        <a href="mailto:b.zacpal@seznam.cz">b.zacpal@seznam.cz</a>
+        <span>Synkova 514/13, 779 00 Olomouc, Lazce</span>
+        <a href="https://mapy.cz/zakladni?q=Synkova 514/13, 779 00 Olomouc, Lazce" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="jm">Jméno</label><input id="jm" autocomplete="name"></div>
+      <div><label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel"></div>
+      <div><label for="zp">Co chcete zhotovit?</label><textarea id="zp"></textarea></div>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Břetislav Zacpal – sádrokartony · Synkova 514/13, 779 00 Olomouc · Ukázkový návrh webu.</footer>
+<a class="fab" href="tel:+420777080202" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value.trim()};
+ var body='Jméno: '+v('jm')+'\nTelefon: '+v('tl')+'\n\n'+v('zp');
+ location.href='mailto:b.zacpal@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,80);cam.position.set(0,3.2,15);
+ const key=new THREE.DirectionalLight(0xfff4e2,2);key.position.set(5,9,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ key.shadow.camera.left=-7;key.shadow.camera.right=7;key.shadow.camera.top=7;key.shadow.camera.bottom=-7;key.shadow.radius=7;scene.add(key);
+ scene.add(new THREE.HemisphereLight(0xffffff,0xb8c9b8,.8));
+ const root=new THREE.Group();scene.add(root);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0xe3d5b8,roughness:.8}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;root.add(floor);
+ const zinc=new THREE.MeshPhysicalMaterial({color:0xdfe5e8,metalness:.75,roughness:.35});
+ // C profil
+ const c=new THREE.Shape();const a=.3,b=.15,t=.025,l=.07;
+ c.moveTo(-a/2,-b/2);c.lineTo(a/2,-b/2);c.lineTo(a/2,-b/2+l);c.lineTo(a/2-t,-b/2+l);c.lineTo(a/2-t,-b/2+t);c.lineTo(-a/2+t,-b/2+t);c.lineTo(-a/2+t,b/2-t);c.lineTo(a/2-t,b/2-t);c.lineTo(a/2-t,b/2-l);c.lineTo(a/2,b/2-l);c.lineTo(a/2,b/2);c.lineTo(-a/2,b/2);c.closePath();
+ const H=3.6;
+ const sg=new THREE.ExtrudeGeometry(c,{depth:H,bevelEnabled:false});sg.rotateX(-Math.PI/2);sg.rotateY(Math.PI/2);
+ const W=5.2;const n=5;
+ for(let i=0;i<n;i++){const s=new THREE.Mesh(sg,zinc);s.position.set(-W/2+i*W/(n-1),0,0);s.castShadow=true;root.add(s);}
+ const tg=new THREE.ExtrudeGeometry(c,{depth:W+.3,bevelEnabled:false});tg.rotateY(Math.PI/2);
+ const tb=new THREE.Mesh(tg,zinc);tb.position.set(-W/2-.15,0,0);tb.castShadow=true;root.add(tb);
+ const tt=tb.clone();tt.position.y=H;root.add(tt);
+ // desky
+ const boards=[];const bw=2.6,bh=H-.1;
+ const edge=new THREE.MeshStandardMaterial({color:0xd9cdb4,roughness:.9});
+ const face=new THREE.MeshPhysicalMaterial({color:0xf7f4ec,roughness:.85});
+ for(let i=0;i<2;i++){const g=new THREE.Group();
+  const m=new THREE.Mesh(new RoundedBoxGeometry(bw-.02,bh,.14,3,.02),[edge,edge,edge,edge,face,face]);
+  m.castShadow=true;m.receiveShadow=true;g.add(m);
+  for(let k=0;k<8;k++){const sc=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.02,10),new THREE.MeshStandardMaterial({color:0x777777,metalness:1,roughness:.4}));sc.rotation.x=Math.PI/2;sc.position.set(-(bw/2-.12)+(k%2)*(W/(n-1)*0+(bw-.24)),-bh/2+.3+Math.floor(k/2)*(bh-.6)/3,.08);g.add(sc);}
+  g.userData.x=-W/2+bw/2+i*bw+.0;g.position.set(g.userData.x+.15,bh/2+.05,3);root.add(g);boards.push(g);}
+ // minerální dlaždice na strop (kazeta)
+ const tiles=[];[[-.6,-.6],[.6,-.6],[-.6,.6],[.6,.6]].forEach(q=>{const tl=new THREE.Mesh(new RoundedBoxGeometry(1.1,.07,1.1,2,.02),new THREE.MeshStandardMaterial({color:0xf3f0e6,roughness:1}));tl.position.set(q[0]*1.0,4.6,q[1]);tl.castShadow=true;root.add(tl);tiles.push(tl);});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=15*Math.max(1,.95/cam.aspect*.95);cam.position.set(0,3.2,cam.position.z);cam.lookAt(0,2.2,0);cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const k=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ function frame(t){const s=t/1000;const u=(s%10)/10;
+  boards.forEach((g,i)=>{const a0=.1+i*.2,a1=a0+.25;let p=k((u-a0)/(a1-a0));if(u>.82)p=1-k((u-.82)/.15);g.position.z=3*(1-p)+.2*p;g.position.y=bh/2+.05+Math.sin(p*Math.PI)*.0;g.rotation.y=(1-p)*.15*(i?-1:1);});
+  tiles.forEach((tl,i)=>{tl.position.y=4.6+Math.sin(s*.9+i)*.06});
+  root.rotation.y=-.5+Math.sin(s*.3)*.1+mx*.4;
+  root.rotation.x=my*.06;
+  renderer.render(scene,cam);}
+ if(reduce){frame(4500);}else renderer.setAnimationLoop(frame);
+ document.getElementById('fb').remove();
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

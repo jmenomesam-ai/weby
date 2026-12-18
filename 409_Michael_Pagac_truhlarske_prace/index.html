@@ -96,7 +96,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .fab{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;background:var(--wood-d);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -8px rgba(60,30,10,.6)}
 
 @media (max-width:960px){
-  nav .links{display:none}
+  nav .links{display:none!important}
   .hero{grid-template-columns:1fr;gap:34px;padding-top:6px}
   .arch{max-width:460px;width:100%;margin:0 auto;aspect-ratio:1/1.05;order:-1}
   .svc{grid-template-columns:1fr}
@@ -250,7 +250,7 @@ try{
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -321,7 +321,7 @@ scene.add(sun);
 G.rotation.y=-.55;
 function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
   const far=w/h<.95?12.5:11;cam.position.set(0,4.4,far);cam.lookAt(0,1.1,0);cam.updateProjectionMatrix()}
-size();addEventListener('resize',size);
+size();addEventListener("resize",()=>{size();if(reduce)renderer.render(scene,cam)});
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const clock=new THREE.Clock();
 function frame(){

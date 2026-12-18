@@ -36,12 +36,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .badge{display:inline-block;background:rgba(255,255,255,.7);border-radius:999px;padding:7px 16px;font-weight:700;font-size:13.5px;color:var(--plum);letter-spacing:.02em}
 h1{font:800 clamp(40px,6vw,82px)/1 var(--head);letter-spacing:-.035em;margin:18px 0 16px;max-width:13em}
 h1 span{background:linear-gradient(90deg,#e58f6f,#9b7be0 55%,#5fb79a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 30px}
+.lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 26px}
+.cta{margin-bottom:18px;position:relative;z-index:2}
 .arch{position:relative;width:min(760px,100%);aspect-ratio:1/0.82;border-radius:380px 380px 0 0;overflow:hidden;background:linear-gradient(180deg,#e9e6fb 0%,#f8efe9 70%,#fdf6ef 100%);margin-top:10px}
 .arch canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .arch .fallback{position:absolute;inset:0;width:100%;height:100%;display:none}
 .arch.nogl .fallback{display:block}
-.float{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:calc(100% - 40px)}
+.float{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;text-decoration:none;font:700 16px var(--body);border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-a{background:var(--plum);color:#fff;box-shadow:0 14px 30px -12px rgba(91,79,179,.7)}
@@ -94,8 +95,7 @@ footer{background:var(--white);padding:24px 0 100px;font-size:14px;color:var(--m
   .lead{font-size:17px}
   .big{font-size:32px}
   form{padding:24px}
-  .float{bottom:14px}
-  .float .btn-b{display:none}
+  .btn{width:100%}
 }
 </style>
 <script type="importmap">
@@ -114,6 +114,7 @@ footer{background:var(--white);padding:24px 0 100px;font-size:14px;color:var(--m
       <span class="badge">Fasády · zateplení · panelové domy</span>
       <h1>Nový život pro <span>panelové domy</span></h1>
       <p class="lead">Lanex revital, s.r.o. nabízí stavební práce se specializací na revitalizaci panelových domů.</p>
+      <div class="cta"><div class="float"><a class="btn btn-a" href="tel:+420702432560">Zavolat +420 702 432 560</a><a class="btn btn-b" href="#kontakt">Poslat poptávku</a></div></div>
       <div class="arch" id="stage" role="img" aria-label="Trojrozměrný panelový dům, na kterém patro po patru přibývá nová zateplená fasáda v pastelových barvách">
         <svg class="fallback" viewBox="0 0 600 500" aria-hidden="true">
           <rect width="600" height="500" fill="#efeafb"/>
@@ -122,7 +123,7 @@ footer{background:var(--white);padding:24px 0 100px;font-size:14px;color:var(--m
           <rect x="180" y="250" width="240" height="210" rx="14" fill="#ffd9c7"/>
           <g fill="#3b3a52" opacity=".7"><rect x="205" y="115" width="40" height="34" rx="6"/><rect x="280" y="115" width="40" height="34" rx="6"/><rect x="355" y="115" width="40" height="34" rx="6"/><rect x="205" y="185" width="40" height="34" rx="6"/><rect x="280" y="185" width="40" height="34" rx="6"/><rect x="355" y="185" width="40" height="34" rx="6"/><rect x="205" y="275" width="40" height="34" rx="6"/><rect x="280" y="275" width="40" height="34" rx="6"/><rect x="355" y="275" width="40" height="34" rx="6"/><rect x="205" y="345" width="40" height="34" rx="6"/><rect x="280" y="345" width="40" height="34" rx="6"/><rect x="355" y="345" width="40" height="34" rx="6"/></g>
         </svg>
-        <div class="float"><a class="btn btn-a" href="tel:+420702432560">Zavolat +420 702 432 560</a><a class="btn btn-b" href="#kontakt">Poslat poptávku</a></div>
+        
       </div>
     </div>
   </div>
@@ -134,7 +135,7 @@ footer{background:var(--white);padding:24px 0 100px;font-size:14px;color:var(--m
       <div>
         <h2>Revitalizace panelových domů</h2>
         <p>Na tuto oblast stavebních prací se specializujeme. Pokud chystáte obnovu domu, zavolejte nebo napište a domluvíme se, jak dál.</p>
-        <p>Sídlo firmy je v&nbsp;Jablůnce u&nbsp;Vsetína.</p>
+        <p>Sídlo firmy je v&nbsp;Jablůnce.</p>
       </div>
       <div class="blob" aria-hidden="true">
         <svg viewBox="0 0 420 260">
@@ -198,7 +199,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); if (!renderer.getContext()) throw 0; }
 catch (e) { stage.classList.add('nogl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
 stage.prepend(renderer.domElement);

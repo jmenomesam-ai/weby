@@ -34,7 +34,7 @@ header nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px
 .fallback{display:flex;align-items:center;justify-content:flex-end;padding-right:8%}
 .fallback svg{width:42%;max-width:440px}
 .hero.webgl .fallback{display:none}
-.hero .card{position:absolute;left:max(28px,calc((100% - 1180px)/2 + 28px));bottom:70px;z-index:3;max-width:520px;background:rgba(245,242,233,.94);backdrop-filter:blur(8px);padding:42px 42px 38px;border-radius:120px 24px 24px 24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.hero .card{position:absolute;left:max(28px,calc((100% - 1180px)/2 + 28px));bottom:70px;z-index:3;max-width:520px;background:rgba(245,242,233,.94);backdrop-filter:blur(8px);padding:42px 42px 38px;border-radius:120px 24px 24px 24px;box-shadow:0 24px 40px -28px rgba(0,0,0,.45)}
 .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
 h1{font-size:clamp(40px,4.6vw,64px);line-height:1.04;margin:14px 0 18px;color:var(--deep)}
 h1 i{color:var(--leaf)}
@@ -212,7 +212,7 @@ if(r){
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
- const sun=new THREE.DirectionalLight(0xffeccc,2.6);sun.position.set(4,7,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});scene.add(sun);
+ const sun=new THREE.DirectionalLight(0xffeccc,2.6);sun.position.set(4,7,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});scene.add(sun);
  scene.add(new THREE.HemisphereLight(0xe8f2dc,0x1e3324,.5));
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.32}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);
  const world=new THREE.Group();scene.add(world);
@@ -232,11 +232,11 @@ if(r){
  const leafGeo=new THREE.ExtrudeGeometry(leafShape,{depth:.02,bevelEnabled:true,bevelThickness:.025,bevelSize:.03,bevelSegments:4,curveSegments:32});leafGeo.center();
  const leafMat=new THREE.MeshPhysicalMaterial({color:0x7da467,roughness:.45,sheen:.6,sheenColor:new THREE.Color(0xc9e0a8),side:THREE.DoubleSide});
  const rib=new THREE.Mesh(new THREE.CylinderGeometry(.012,.02,1.25,8),new THREE.MeshStandardMaterial({color:0xb8d39c,roughness:.6}));
- const leaves=[];[[-1.55,.06,.75,-1.45,.3,1.1],[-1.15,.06,1.25,-1.5,-.6,.85],[2.25,2.4,-.6,-.4,.5,.9],[-2.0,2.1,-.4,.3,-.4,.75]].forEach(([x,y,z,rx,rz,s],i)=>{const m=new THREE.Mesh(leafGeo,leafMat);m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.scale.setScalar(s);m.castShadow=true;const rb=rib.clone();rb.position.set(0,.03,.05);m.add(rb);m.userData={y,rz,i,air:y>1};world.add(m);leaves.push(m);});
+ const leaves=[];[[-1.55,.06,.75,-1.45,.3,1.1],[-1.15,.06,1.25,-1.5,-.6,.85],[1.7,2.5,-.6,-.4,.5,.8],[-2.0,2.1,-.4,.3,-.4,.75]].forEach(([x,y,z,rx,rz,s],i)=>{const m=new THREE.Mesh(leafGeo,leafMat);m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.scale.setScalar(s);m.castShadow=true;const rb=rib.clone();rb.position.set(0,.03,.05);m.add(rb);m.userData={y,rz,i,air:y>1};world.add(m);leaves.push(m);});
  // oil droplet
  const drop=new THREE.Mesh(new THREE.SphereGeometry(.09,32,24),new THREE.MeshPhysicalMaterial({color:0xf0c070,transmission:.7,roughness:.02,thickness:.2}));drop.scale.y=1.3;world.add(drop);
  function size(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
-  if(w/h>1.2){cam.position.set(-3.2,3,11.5);world.position.set(2.3,0,0);cam.lookAt(-.4,1.1,0);}else{cam.position.set(0,3.2,10.8);world.position.set(0,0,0);cam.lookAt(0,1.3,0);}
+  if(w/h>1.2){cam.position.set(-3.2,3,11.5);world.position.set(2.0,0,0);cam.lookAt(-.4,1.1,0);}else{cam.position.set(0,3.2,10.8);world.position.set(0,0,0);cam.lookAt(0,1.3,0);}
   cam.updateProjectionMatrix();}
  size();addEventListener('resize',size);
  let mx=0,my=0;hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;});

@@ -22,7 +22,8 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .strip{background:var(--ink);color:#f1f1ee;font-size:13.5px;text-align:center;padding:7px 16px;line-height:1.4}
-header .g{align-items:center;height:80px;border-bottom:2px solid var(--ink)}
+header{border-bottom:2px solid var(--ink)}
+header .g{align-items:center;height:80px}
 .brand{grid-column:1/7;display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
 .brand .sq{width:30px;height:30px;background:var(--red);border-radius:50%;flex:none}
 .brand b{font-family:var(--head);font-weight:700;font-size:18px;white-space:nowrap;letter-spacing:-.01em}
@@ -266,11 +267,11 @@ function init() {
   }
   // 24 t sign
   const sign = new THREE.Group();
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 16), new THREE.MeshStandardMaterial({ color: 0xbfc0c2, metalness: 1, roughness: 0.3 })); post.position.y = 1.2; post.castShadow = true;
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.9, 16), new THREE.MeshStandardMaterial({ color: 0xbfc0c2, metalness: 1, roughness: 0.3 })); post.position.y = 0.95; post.castShadow = true;
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 64), [new THREE.MeshStandardMaterial({ color: 0xd0d0d0, metalness: 0.8, roughness: 0.3 }), new THREE.MeshStandardMaterial({ map: signTexture(), roughness: 0.4 }), new THREE.MeshStandardMaterial({ color: 0xbbbbbb })]);
   disc.rotation.set(0, 0, 0); disc.position.y = 2.55; disc.castShadow = true;
   const discWrap = new THREE.Group(); discWrap.add(disc); disc.rotation.x = Math.PI / 2; disc.rotation.y = 0;
-  const holder = new THREE.Group(); holder.add(discWrap); discWrap.rotation.y = 0.5;
+  const holder = new THREE.Group(); holder.add(discWrap); discWrap.rotation.y = 0.62;
   sign.add(post, holder);
   sign.userData.a = Math.PI / 2 - 0.32;
   onSurface(sign, sign.userData.a, 2.2);
@@ -318,9 +319,9 @@ function init() {
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
   function place(t) {
     const asp = W() / H();
-    const r = asp < 1.05 ? 25 : 21, a = 0.62 + Math.sin(t * 0.1) * 0.07 + mx * 0.2;
+    const r = asp < 1.05 ? 22 : 18, a = 0.62 + Math.sin(t * 0.1) * 0.07 + mx * 0.2;
     cam.position.set(Math.sin(a) * r, R + 6.5 - my * 1.5, Math.cos(a) * r);
-    cam.lookAt(0, R + 0.6, 0);
+    cam.lookAt(0, R + 1.0, 0);
   }
   addEventListener('resize', () => { renderer.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); place(0); renderer.render(scene, cam); });
   arch.classList.add('gl');

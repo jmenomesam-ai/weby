@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kominictví Pavel Vrublovský – kominické práce, Olomouc</title>
+<meta name="description" content="Kominické práce v Olomouci. Kominictví Pavel Vrublovský, Tomkova 81/3, Olomouc-Hejčín.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&family=Public+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f2f3f5;--ink:#0d0f14;--blue:#2343ff;--mut:#5a5f6b;--ln:#cfd2d9}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Rethink Sans',sans-serif;line-height:1;letter-spacing:-.035em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.strip{background:var(--ink);color:#dfe2ea;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.2rem}
+.top{padding:1.1rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--ln);align-items:center}
+.top .n{grid-column:1/8;font-family:'Rethink Sans';font-weight:800;font-size:1.1rem}
+.top .n b{color:var(--blue)}
+.top a{grid-column:9/13;justify-self:end;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;white-space:nowrap}
+.hero{padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,3rem) 0;align-items:end;min-height:min(80vh,700px)}
+.hero .t{grid-column:1/7;grid-row:1;padding-bottom:clamp(1.5rem,4vw,3.5rem);align-self:center}
+.lab{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1.2rem}
+.hero h1{font-weight:800;font-size:clamp(3rem,7.4vw,6.6rem);margin-bottom:1.4rem}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:26em;margin-bottom:1.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.7rem;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;margin:.3rem .4rem .3rem 0}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.sc{grid-column:7/13;grid-row:1;position:relative;height:clamp(420px,62vh,640px);background:#e4e7ee;border-top:6px solid var(--blue)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:none;place-items:center}.nogl #scene{display:none}.nogl .fb{display:grid}
+.sc .tag{position:absolute;left:1rem;bottom:.8rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);z-index:2}
+section{padding:clamp(3rem,7vw,6rem) clamp(1rem,4vw,3rem)}
+.row{border-top:1px solid var(--ink);padding-top:1rem}
+.row .lab{grid-column:1/4}.row .c{grid-column:4/13}
+.big{font-family:'Rethink Sans';font-weight:700;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.03em}
+.big em{font-style:normal;color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.steps div{border-top:1px solid var(--ln);padding-top:.9rem}
+.steps b{font-family:'Rethink Sans';font-size:3rem;font-weight:800;color:var(--blue);line-height:1;display:block;margin-bottom:.4rem}
+.steps h3{font-size:1.25rem;margin-bottom:.3rem}.steps p{color:var(--mut);font-size:.96rem}
+.rate{display:inline-flex;gap:.7rem;margin-top:2rem;padding:.7rem 1.2rem;border:2px solid var(--ink);font-weight:600}
+.contact{background:var(--blue);color:#fff}
+.contact .lab{color:#b9c4ff}
+.bigtel{display:block;font-family:'Rethink Sans';font-weight:800;font-size:clamp(2.3rem,7vw,5.4rem);letter-spacing:-.045em;text-decoration:none;white-space:nowrap;margin:.2rem 0 1.4rem}
+.cc{grid-column:4/8}.ff{grid-column:8/13}
+.line{margin:.2rem 0;color:#e1e6ff}.line a{display:inline-flex;align-items:center;min-height:44px}
+form{display:grid;gap:.9rem}
+label{font-size:.78rem;font-weight:600;letter-spacing:.08em;color:#cfd7ff}
+input,textarea{width:100%;min-height:48px;margin-top:.3rem;padding:.7rem .9rem;border:2px solid #fff;background:transparent;color:#fff;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{background:#fff;color:var(--blue)}
+footer{background:var(--ink);color:#9a9fac;font-size:.85rem;text-align:center;padding:1.4rem 1rem 5.5rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;align-items:center;min-height:52px;padding:0 1.5rem;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:860px){.top .n{grid-column:1/13}.top a{display:none}.hero .t,.sc{grid-column:1/13}.hero{min-height:0}.row .lab,.row .c,.cc,.ff{grid-column:1/13}.steps{grid-template-columns:1fr}.fab{display:inline-flex}.hero{display:block;padding-bottom:1rem}.sc{height:420px;width:100%;margin-bottom:1.2rem}.hero .t{padding-bottom:1rem}}
+@media(max-width:400px){.bigtel{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Kominictví Pavel Vrublovský – návrh k nezávaznému posouzení</div>
+<div class="g top"><div class="n">Pavel Vrublovský <b>·</b> kominictví</div><a href="tel:+420732250944">732 250 944</a></div>
+<header class="g hero">
+ <div class="sc">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="fb" aria-hidden="true"><svg width="200" viewBox="0 0 200 200" fill="none" stroke="#2343ff" stroke-width="3"><circle cx="100" cy="110" r="46" fill="#cfd5f5"/><path d="M100 10v54M54 110h92M100 64v92M68 78l64 64M132 78l-64 64"/></svg></div>
+  <div class="tag">Kominická koule</div>
+ </div>
+ <div class="t">
+  <div class="lab">Olomouc · Hejčín</div>
+  <h1>Komín <span>v pořádku.</span></h1>
+  <p>Provádím kominické práce. Zavolejte a domluvíme termín.</p>
+  <a class="btn" href="tel:+420732250944">Zavolat 732 250 944</a><a class="btn o" href="#kontakt">Napsat e-mail</a>
+ </div>
+</header>
+
+<section><div class="g row">
+ <div class="lab">Služba</div>
+ <div class="c"><p class="big">Provádím <em>kominické práce</em> v Olomouci a okolí.</p>
+ <div class="steps">
+  <div><b>1</b><h3>Zavoláte</h3><p>Řeknete, co potřebujete s komínem řešit.</p></div>
+  <div><b>2</b><h3>Domluvíme termín</h3><p>Najdeme čas, který vám vyhovuje.</p></div>
+  <div><b>3</b><h3>Práce hotová</h3><p>Komín je prověřený a připravený na provoz.</p></div>
+ </div>
+ <div class="rate">★ 100 % spokojenosti · 1 hodnocení na Firmy.cz</div></div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="g">
+ <div class="lab" style="grid-column:1/4">Kontakt</div>
+ <div class="cc">
+  <a class="bigtel" href="tel:+420732250944">+420 732 250 944</a>
+  <p class="line"><a href="mailto:p.vrublovsky@seznam.cz">p.vrublovsky@seznam.cz</a></p>
+  <p class="line">Tomkova 81/3, 779 00 Olomouc, Hejčín</p>
+  <p class="line"><a href="https://mapy.cz/zakladni?q=Tomkova%2081%2F3%2C%20779%2000%20Olomouc%2C%20Hej%C4%8D%C3%ADn" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+ </div>
+ <form class="ff" id="f">
+  <label>JMÉNO<input name="jm" required autocomplete="name"></label>
+  <label>TELEFON<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>S ČÍM POTŘEBUJETE POMOCI?<textarea name="msg" required></textarea></label>
+  <button class="btn" type="submit">Odeslat e-mailem</button>
+ </form>
+</div></section>
+<footer>© Kominictví Pavel Vrublovský · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420732250944">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ const b='Jméno: '+f.jm.value+'\nTelefon: '+f.tel.value+'\n\n'+f.msg.value;
+ location.href='mailto:p.vrublovsky@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const cv=document.getElementById('scene');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){document.body.classList.add('nogl')}
+if(renderer){
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.setClearColor(0xe4e7ee);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xe4e7ee);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.8;
+const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+const dl=new THREE.DirectionalLight(0xffffff,2.6);dl.position.set(-4,8,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.radius=6;
+Object.assign(dl.shadow.camera,{left:-6,right:6,top:7,bottom:-5,far:30});scene.add(dl);
+const G=new THREE.Group();scene.add(G);
+// komín dole
+const bt=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#c9ccd6';x.fillRect(0,0,256,256);for(let r=0;r<8;r++)for(let k=0;k<4;k++){x.fillStyle='rgb('+(70+Math.random()*30|0)+','+(80+Math.random()*30|0)+','+(150+Math.random()*50|0)+')';x.fillRect(k*64+(r%2)*32+2,r*32+2,60,28)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1.2,1.3);return t})();
+const chim=new THREE.Mesh(new RoundedBoxGeometry(1.8,2.6,1.8,4,.06),new THREE.MeshStandardMaterial({map:bt,roughness:.85}));chim.position.set(0,-2.4,0);chim.castShadow=chim.receiveShadow=true;G.add(chim);
+const cap=new THREE.Mesh(new RoundedBoxGeometry(2.3,.3,2.3,4,.08),new THREE.MeshStandardMaterial({color:0xe8e8ec,roughness:.5}));cap.position.set(0,-.95,0);cap.castShadow=true;G.add(cap);
+const hole=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.02,32),new THREE.MeshBasicMaterial({color:0x08090c}));hole.position.set(0,-.79,0);G.add(hole);
+// koule
+const ball=new THREE.Group();G.add(ball);
+const core=new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshPhysicalMaterial({color:0x2343ff,metalness:.6,roughness:.25,clearcoat:1}));core.castShadow=true;ball.add(core);
+const N=1500,bg=new THREE.CylinderGeometry(.008,.008,1,5);bg.translate(0,.5,0);
+const bm=new THREE.MeshStandardMaterial({color:0x20232b,metalness:.7,roughness:.4});
+const bi=new THREE.InstancedMesh(bg,bm,N);const o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),v=new THREE.Vector3();
+for(let i=0;i<N;i++){v.set(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();const L=.6+Math.random()*.4;o.position.copy(v).multiplyScalar(.5);o.quaternion.setFromUnitVectors(up,v);o.scale.set(1,L,1);o.updateMatrix();bi.setMatrixAt(i,o.matrix)}
+bi.castShadow=true;ball.add(bi);
+const eye=new THREE.Mesh(new THREE.TorusGeometry(.14,.03,10,24),new THREE.MeshStandardMaterial({color:0xc8ccd6,metalness:1,roughness:.25}));eye.position.y=1.6;ball.add(eye);
+// lano
+const ropeM=new THREE.MeshStandardMaterial({color:0x14161b,roughness:.8});
+let rope=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1,8),ropeM);G.add(rope);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.7;floor.receiveShadow=true;scene.add(floor);
+G.position.y=.2;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+ cam.position.set(0,1.2,w/h<1?19:15.5);cam.lookAt(0,.2,0);cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);size();
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+const clock=new THREE.Clock();
+function frame(){const t=reduce?1.5:clock.getElapsedTime();
+ const ang=Math.sin(t*.9)*.35+mx*.3;const Lr=3.6;
+ const px=Math.sin(ang)*Lr,py=4.2-Math.cos(ang)*Lr+0;
+ ball.position.set(px,py-.2,0);ball.rotation.y=t*3;ball.rotation.z=t*.8;
+ const top=new THREE.Vector3(0,5.6,0),bot=new THREE.Vector3(px,py-.2+1.6,0);
+ const mid=top.clone().add(bot).multiplyScalar(.5);rope.position.copy(mid);rope.scale.set(1,top.distanceTo(bot),1);
+ rope.quaternion.setFromUnitVectors(up,bot.clone().sub(top).normalize());
+ renderer.render(scene,cam);}
+if(reduce){frame();addEventListener('resize',frame)}else renderer.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

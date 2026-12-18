@@ -162,7 +162,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><h2>Malování bez starostí navíc</h2><p class="sub">Domluvíme se po telefonu na tom, co potřebujete, a&nbsp;na termínu, který vám sedí.</p></div>
       <ul>
         <li><b>✓</b><span>Malířské, natěračské i lakýrnické práce od jednoho řemeslníka</span></li>
-        <li><b>✓</b><span>Dekorační práce pro byt i dům</span></li>
+        <li><b>✓</b><span>Dekorační práce a úpravy interiéru</span></li>
         <li><b>✓</b><span>Úklid po skončení práce</span></li>
       </ul>
     </div>
@@ -197,7 +197,7 @@ const host=document.getElementById('circle');
 try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0}catch(e){host.classList.add('nogl');throw e}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 host.prepend(R.domElement);
 const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
@@ -206,8 +206,8 @@ const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,.2,18);
 // wall with paint stroke texture (canvas painted progressively)
 const cv=document.createElement('canvas');cv.width=1024;cv.height=1024;const g=cv.getContext('2d');
 const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
-const cols=['#ffd2bf','#cdeee2','#dcd3ff','#cfe4ff'];
-function base(){g.fillStyle='#f6f1ec';g.fillRect(0,0,1024,1024);g.globalAlpha=.05;for(let i=0;i<2000;i++){g.fillStyle=Math.random()>.5?'#000':'#fff';g.fillRect(Math.random()*1024,Math.random()*1024,2,2)}g.globalAlpha=1}
+const cols=['#f6a283','#7fcfb4','#a99af2','#86b8f0'];
+function base(){g.fillStyle='#efe6dd';g.fillRect(0,0,1024,1024);g.globalAlpha=.05;for(let i=0;i<2000;i++){g.fillStyle=Math.random()>.5?'#000':'#fff';g.fillRect(Math.random()*1024,Math.random()*1024,2,2)}g.globalAlpha=1}
 base();
 const wall=new THREE.Mesh(new RoundedBoxGeometry(6.4,6.4,.3,4,.12),new THREE.MeshPhysicalMaterial({map:tex,roughness:.85}));
 wall.position.set(-.6,0,-.5);wall.receiveShadow=true;S.add(wall);
@@ -245,7 +245,7 @@ const L=new THREE.DirectionalLight('#fff6ee',2.2);L.position.set(3,5,8);L.castSh
 Object.assign(L.shadow.camera,{left:-6,right:6,top:6,bottom:-6});L.shadow.radius=8;L.shadow.bias=-.0005;S.add(L);
 
 function size(){const w=host.clientWidth;R.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix()}
-size();addEventListener('resize',size);
+size();addEventListener('resize',()=>{size();if(reduce)R.render(S,cam)});
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 
 // painting stripes: stripe k covers x range; roller moves up/down

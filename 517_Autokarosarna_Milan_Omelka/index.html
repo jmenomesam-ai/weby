@@ -187,7 +187,7 @@ try{
   ring.rotation.x=Math.PI/2;ring.position.y=0.002;root.add(ring);
 
   const car=new THREE.Group();root.add(car);
-  const paint=new THREE.MeshPhysicalMaterial({color:0x7a1f24,metalness:.55,roughness:.22,clearcoat:1,clearcoatRoughness:.05});
+  const paint=new THREE.MeshPhysicalMaterial({color:0x8e1d24,metalness:.55,roughness:.2,clearcoat:1,clearcoatRoughness:.05});
   // boční profil karoserie
   const s=new THREE.Shape();
   s.moveTo(-2.1,0.3);s.lineTo(2.05,0.3);
@@ -235,8 +235,8 @@ try{
     const w=host.clientWidth,h=host.clientHeight;
     renderer.setSize(w,h,false);camera.aspect=w/h;
     const wide=w/h>1.25;
-    camera.clearViewOffset();if(wide)camera.setViewOffset(w,h,-w*0.2,-h*0.02,w,h);
-    const d=wide?19:(w/h>0.85?19:21);
+    camera.clearViewOffset();if(wide)camera.setViewOffset(w,h,-w*0.16,h*0.04,w,h);
+    const d=wide?23:(w/h>0.85?23:29);
     camera.position.set(0,0,0);camera.userData.d=d;
     camera.updateProjectionMatrix();
   }
@@ -247,12 +247,12 @@ try{
   function frame(){
     const t=reduce?0:clock.getElapsedTime();
     mx+=(tx-mx)*.04;my+=(ty-my)*.04;
-    const a=.7+t*.22+mx*.6;
+    const a=.85+Math.sin(t*.3)*.85+mx*.35;
     const d=camera.userData.d,r=d;
-    camera.position.set(Math.cos(a)*r*.62,2.6+my*.5+Math.sin(t*.4)*.1,Math.sin(a)*r*.62);
+    camera.position.set(Math.cos(a)*r*.6,3.1+my*.5+Math.sin(t*.4)*.1,Math.sin(a)*r*.6);
     camera.lookAt(0,.7,0);
-    const k=(Math.sin(t*.25)+1)/2;
-    paint.color.setHSL(.99-k*.4,.6,.3);
+    const k=(Math.sin(t*.5-1.2)+1)/2;
+    paint.roughness=.62-k*.5;paint.clearcoat=k;paint.color.setHex(0x8e1d24);
     renderer.render(scene,camera);
     if(!reduce)requestAnimationFrame(frame);
   }

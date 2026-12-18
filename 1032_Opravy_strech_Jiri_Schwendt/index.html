@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opravy střech – Jiří Schwendt, Mladeč</title>
+<meta name="description" content="Opravy střech – Jiří Schwendt, Mladeč: opravy, rekonstrukce a stavby nových i starých střech, ploché a šikmé střechy, hydroizolace, zateplení, výpočty tepelných odporů.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0d2a5b;--blue:#2a5cb8;--sky:#dfeaf7;--paper:#f4f8fd;--line:#b9cbe6;--cy:#1fa6e0;--txt:#1b2a44;--mute:#566580}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:19px;line-height:1.6;color:var(--txt);background:var(--paper);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.strip{background:var(--ink);color:#dbe7fb;text-align:center;font-size:14px;padding:7px 14px;line-height:1.4}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,56px)}
+.logo{font-family:Sora,sans-serif;font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:12px;color:var(--ink);line-height:1.15}
+.logo svg{width:40px;height:40px;flex:none}
+.logo small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.links{display:flex;align-items:center;gap:26px;font-weight:600}
+.links a{text-decoration:none}
+.links a:hover{color:var(--blue)}
+.callnav{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:#fff!important;border-radius:8px}
+.head{text-align:center;padding:clamp(6px,1.5vw,18px) 16px 20px;max-width:900px;margin:auto}
+.eyebrow{display:inline-block;font-family:Sora,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;border:1px solid var(--line);border-radius:30px;padding:5px 16px;background:#fff;margin-bottom:12px}
+h1{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(30px,3.9vw,50px);line-height:1.1;margin:0 0 14px;color:var(--ink);letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0 auto 20px;max-width:36em;font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;font-size:18px;box-shadow:0 10px 24px rgba(42,92,184,.3)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.sheet{position:relative;margin:10px clamp(12px,3vw,40px) 0;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;background-color:#eef4fc;background-image:linear-gradient(#cddcf1 1px,transparent 1px),linear-gradient(90deg,#cddcf1 1px,transparent 1px),linear-gradient(#dfe9f6 1px,transparent 1px),linear-gradient(90deg,#dfe9f6 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;aspect-ratio:16/6.6;min-height:420px}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage svg.fb{display:none;position:absolute;inset:0;margin:auto;width:50%}
+#stage.nogl svg.fb{display:block}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:var(--ink);stroke-width:1.2}
+#lines circle{fill:var(--ink)}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;transform:translate(0,-50%);background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:4px 12px;font-family:Sora,sans-serif;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .4s}
+.lab i{font-style:normal;color:var(--cy);margin-right:8px;font-weight:700}
+.sheet .tb{position:absolute;left:14px;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:14px;color:var(--mute)}
+section{padding:clamp(56px,8vw,100px) clamp(16px,4vw,56px)}
+.in{max-width:1180px;margin:auto}
+h2{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.12;margin:0 0 12px;color:var(--ink);letter-spacing:-.015em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:26px 22px}
+.card svg{width:52px;height:52px;margin-bottom:12px;stroke:var(--blue);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-family:Sora,sans-serif;font-weight:600;font-size:19px;line-height:1.25;margin:0 0 6px;color:var(--ink)}
+.card p{margin:0;color:var(--mute);font-size:17px;line-height:1.5}
+.wide{margin-top:18px;background:var(--ink);color:#e5eeff;border-radius:16px;padding:26px 30px;display:flex;gap:20px;align-items:center}
+.wide svg{width:46px;height:46px;flex:none;stroke:#7cc4ff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wide p{margin:0;font-size:20px;line-height:1.45}
+.contact{background:var(--ink);color:#e5eeff;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:40px 40px}
+.cin{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,80px)}
+.contact h2{color:#fff}
+.phone{display:block;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(30px,4.6vw,56px);line-height:1.1;color:#fff;text-decoration:none;margin:8px 0 24px;white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rows li{display:grid;grid-template-columns:86px 1fr;gap:8px;border-top:1px solid #ffffff33;padding-top:10px}
+.rows b{color:#7cc4ff;font-weight:600}
+.rows a{overflow-wrap:anywhere}
+form{background:#fff;color:var(--txt);padding:28px;border-radius:16px}
+form h3{font-family:Sora,sans-serif;font-size:22px;margin:0 0 4px;color:var(--ink)}
+label{display:block;font-size:15px;font-weight:600;margin:14px 0 5px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--txt)}
+textarea{min-height:104px;resize:vertical}
+form button{margin-top:16px;width:100%;border:0;cursor:pointer;font-family:inherit}
+footer{padding:26px 20px 100px;text-align:center;color:var(--mute);font-size:15px}
+.fab{display:none}
+@media(max-width:900px){
+ .links a:not(.callnav){display:none}
+ .sheet{aspect-ratio:auto;height:60vh;min-height:430px}
+ .grid{grid-template-columns:1fr 1fr}
+ .cin{grid-template-columns:1fr}
+ .lab{font-size:12px;padding:3px 8px}.lab i{margin-right:4px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;font-size:18px;box-shadow:0 10px 26px rgba(10,30,80,.5)}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.logo small{display:none}.rows li{grid-template-columns:1fr;gap:0}form{padding:22px 16px}.wide{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lab{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Opravy střech – Jiří Schwendt – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="logo" href="#top" aria-label="Opravy střech – Jiří Schwendt – úvod"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#0d2a5b"/><path d="M7 24L20 12l13 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 28h18" stroke="#1fa6e0" stroke-width="2.6" stroke-linecap="round"/></svg><span>Opravy střech<small>Jiří Schwendt</small></span></a>
+ <nav class="links" aria-label="Hlavní nabídka"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a><a class="callnav" href="tel:+420723204076" aria-label="Zavolat Jiřímu Schwendtovi">Zavolat</a></nav>
+</header>
+<main id="top">
+<div class="head">
+ <span class="eyebrow">Mladeč</span>
+ <h1>Opravy, rekonstrukce a&nbsp;stavby střech</h1>
+ <p class="lead">Zabýváme se opravami, rekonstrukcemi a stavbami nových i starých střech včetně dodávek materiálu.</p>
+ <div class="btns"><a class="btn" href="tel:+420723204076">Zavolat 723 204 076</a><a class="btn line" href="#sluzby">Co nabízíme</a></div>
+</div>
+
+<div class="sheet">
+ <div id="stage" role="img" aria-label="Rozložený 3D model ploché střechy: nosná konstrukce, parozábrana, tepelná izolace, mechanické kotvení a hydroizolace">
+  <svg class="fb" viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke="#0d2a5b" stroke-width="2"><path d="M30 110l90-26 90 26-90 26z"/><path d="M30 90l90-26 90 26-90 26z" fill="#fff"/><path d="M30 70l90-26 90 26-90 26z" fill="#dfeaf7"/></g></svg>
+ </div>
+ <svg id="lines" aria-hidden="true"></svg>
+ <div class="labels" id="labels" aria-hidden="true">
+  <div class="lab"><i>1</i>Nosná konstrukce</div>
+  <div class="lab"><i>2</i>Parozábrana</div>
+  <div class="lab"><i>3</i>Tepelná izolace</div>
+  <div class="lab"><i>4</i>Mechanické kotvení</div>
+  <div class="lab"><i>5</i>Hydroizolace</div>
+ </div>
+ <div class="tb">Skladba ploché střechy</div>
+</div>
+
+<section id="sluzby">
+ <div class="in">
+  <h2>Co nabízíme</h2>
+  <p style="margin:0;color:var(--mute)">Ploché i šikmé střechy, hydroizolace, zateplení a výpočty.</p>
+  <div class="grid">
+   <article class="card"><svg viewBox="0 0 52 52"><path d="M4 22h44l-6 10H10z"/><path d="M8 38h36M12 44h28"/></svg><h3>Ploché střechy</h3><p>Mechanicky kotvené, jednoplášťové i dvouplášťové ploché střechy.</p></article>
+   <article class="card"><svg viewBox="0 0 52 52"><path d="M4 34L26 12l22 22"/><path d="M12 34v10h28V34"/></svg><h3>Šikmé střechy</h3><p>Opravy, rekonstrukce i stavby šikmých střech.</p></article>
+   <article class="card"><svg viewBox="0 0 52 52"><path d="M26 6c8 10 12 16 12 22a12 12 0 01-24 0c0-6 4-12 12-22z"/><path d="M18 30a8 8 0 008 8"/></svg><h3>Hydroizolační systémy</h3><p>Hydroizolační systémy pro nové i starší střechy.</p></article>
+   <article class="card"><svg viewBox="0 0 52 52"><rect x="8" y="10" width="36" height="32" rx="2"/><path d="M8 22h36M8 32h36M26 10v32"/></svg><h3>Zateplení a výpočty</h3><p>Zateplení střech a výpočty tepelných odporů.</p></article>
+  </div>
+  <div class="wide"><svg viewBox="0 0 46 46"><path d="M5 34V14l18-9 18 9v20"/><path d="M5 34h36M16 34V22h14v12"/></svg><p>Opravy, rekonstrukce a stavby nových i starých střech včetně dodávek materiálu.</p></div>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="cin">
+  <div>
+   <h2>Zavolejte nebo napište</h2>
+   <a class="phone" href="tel:+420723204076">+420 723 204 076</a>
+   <ul class="rows">
+    <li><b>E-mail</b><a href="mailto:opravastrech@cbox.cz">opravastrech@cbox.cz</a></li>
+    <li><b>Adresa</b><span>Mladeč 19<br>783 21 Mladeč</span></li>
+    <li><b>Mapa</b><a href="https://mapy.cz/zakladni?q=Mlade%C4%8D%2019%2C%20783%2021" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></li>
+   </ul>
+  </div>
+  <form id="f">
+   <h3>Napište nám</h3>
+   <label for="jm">Jméno</label><input id="jm" autocomplete="name" required>
+   <label for="kt">Telefon nebo e-mail</label><input id="kt" autocomplete="tel" required>
+   <label for="zp">O jakou střechu jde?</label><textarea id="zp" required></textarea>
+   <button class="btn" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Opravy střech – Jiří Schwendt · Mladeč 19, 783 21</footer>
+<a class="fab" href="tel:+420723204076">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value};
+ location.href='mailto:opravastrech@cbox.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+v('jm')+'\nKontakt: '+v('kt')+'\n\n'+v('zp'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const labs=[...document.querySelectorAll('.lab')];const lines=document.getElementById('lines');
+try{
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+host.insertBefore(renderer.domElement,host.firstChild);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,.1,80);
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m;};
+function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(rep)t.repeat.set(rep[0],rep[1]);return t;}
+const woolT=tex(256,256,(x,w,h)=>{x.fillStyle='#f4ecc9';x.fillRect(0,0,w,h);for(let i=0;i<1200;i++){x.strokeStyle='rgba('+(200+Math.random()*30|0)+','+(180+Math.random()*30|0)+',120,.28)';x.lineWidth=1;const px=Math.random()*w,py=Math.random()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.random()*14-7,py+Math.random()*14-7);x.stroke();}});
+const M={
+ steel:new THREE.MeshStandardMaterial({color:'#c4ccd8',metalness:.85,roughness:.38}),
+ vapor:new THREE.MeshStandardMaterial({color:'#2d3b57',roughness:.5}),
+ wool:new THREE.MeshStandardMaterial({map:woolT,roughness:1}),
+ memb:new THREE.MeshPhysicalMaterial({color:'#6f95c4',roughness:.4,clearcoat:.3}),
+ seam:new THREE.MeshStandardMaterial({color:'#a9c4e6',roughness:.4}),
+ rod:new THREE.MeshStandardMaterial({color:'#d9dde4',metalness:1,roughness:.25}),
+ plate:new THREE.MeshStandardMaterial({color:'#1fa6e0',roughness:.35,metalness:.2})
+};
+const root=new THREE.Group();scene.add(root);
+const SW=6,SD=3.6;
+const layers=[];// groups
+// 1 deck (trapezoid sheet)
+const top=[];const per=.5,nW=Math.round(SW/per);for(let i=0;i<nW;i++){const x0=-SW/2+i*per;top.push([x0,0],[x0+.06,.14],[x0+.2,.14],[x0+.26,0],[x0+.5,0]);}
+const ds=new THREE.Shape();top.forEach((p,i)=>i?ds.lineTo(p[0],p[1]):ds.moveTo(p[0],p[1]));for(let i=top.length-1;i>=0;i--)ds.lineTo(top[i][0],top[i][1]-.035);ds.closePath();
+const deckG=new THREE.Group();const deck=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(ds,{depth:SD,bevelEnabled:false}),M.steel));deck.position.z=-SD/2;deckG.add(deck);layers.push(deckG);
+// 2 vapor
+const vG=new THREE.Group();vG.add(sh(new THREE.Mesh(new RoundedBoxGeometry(SW+.04,.025,SD+.04,2,.01),M.vapor)));layers.push(vG);
+// 3 insulation 3x2
+const iG=new THREE.Group();for(let i=0;i<3;i++)for(let j=0;j<2;j++){const b=sh(new THREE.Mesh(new RoundedBoxGeometry(SW/3-.03,.3,SD/2-.03,4,.035),M.wool));b.position.set(-SW/3+i*SW/3,.15,-SD/4+j*SD/2);iG.add(b);}layers.push(iG);
+// 4 fasteners
+const fG=new THREE.Group();for(let i=0;i<7;i++)for(let j=0;j<5;j++){const x=-SW/2+.5+i*(SW-1)/6,z=-SD/2+.4+j*(SD-.8)/4;
+ const r=sh(new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.7,8),M.rod));r.position.set(x,0,z);fG.add(r);
+ const pl=sh(new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.016,20),M.plate));pl.position.set(x,.35,z);fG.add(pl);}layers.push(fG);
+// 5 membrane
+const mG=new THREE.Group();mG.add(sh(new THREE.Mesh(new RoundedBoxGeometry(SW+.08,.035,SD+.08,2,.012),M.memb)));
+for(let i=1;i<4;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(.07,.006,SD+.08),M.seam);s.position.set(-SW/2+i*SW/4,.02,0);mG.add(s);}layers.push(mG);
+layers.forEach(l=>root.add(l));
+const base=[.07,.2,.37,.45,.58];const spread=[0,.65,1.3,2.0,2.7];const lift=[0,0,0,0,0];
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.13}));ground.rotation.x=-Math.PI/2;ground.position.y=-.4;ground.receiveShadow=true;scene.add(ground);
+scene.add(new THREE.HemisphereLight('#ffffff','#bcd0ee',.6));
+const key=new THREE.DirectionalLight('#ffffff',2.6);key.position.set(-5,9,6);key.castShadow=true;key.shadow.mapSize.set(1536,1536);key.shadow.radius=5;key.shadow.bias=-.0003;
+Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});scene.add(key);
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+let ex=0;
+function setEx(k){ex=k;layers.forEach((l,i)=>{l.position.y=base[i]+spread[i]*k;});
+ }
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const a=w/h;const d=Math.max(14,15.5/Math.max(.55,Math.min(a,2.0))*.82);camera.position.set(d*.52,d*.34,d*.82);camera.lookAt(-.4,1.2,0);
+ camera.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+const v=new THREE.Vector3();
+function place(){const w=host.clientWidth,h=host.clientHeight;const small=w<700;
+ let out='';const lx=w-(small?8:18);
+ labs.forEach((el,i)=>{v.set(SW/2+.05,base[i]+spread[i]*ex+(i===3?.2:0),SD/2*.0).applyMatrix4(root.matrixWorld).project(camera);
+  const px=(v.x*.5+.5)*w,py=(-v.y*.5+.5)*h;const lw=el.offsetWidth||150;
+  const tx=Math.min(w-lw-8,Math.max(px+(small?10:30),w*(small?.58:.7)));
+  el.style.transform='translate('+tx+'px,'+py+'px) translate(0,-50%)';el.style.opacity=ex>.35?1:0;
+  out+='<line x1="'+px+'" y1="'+py+'" x2="'+tx+'" y2="'+py+'" opacity="'+(ex>.35?1:0)+'"/><circle cx="'+px+'" cy="'+py+'" r="3.5" opacity="'+(ex>.35?1:0)+'"/>';});
+ lines.innerHTML=out;}
+function frame(t){t*=.001;const c=(t+2)%13;let k=c<2?0:c<5?ease((c-2)/3):c<10?1:c<12.5?1-ease((c-10)/2.5):0;if(reduce)k=1;
+ setEx(k);root.rotation.y=(reduce?-.5:Math.sin(t*.3)*.18-.5)+mx*.2;root.rotation.x=my*.02;root.updateMatrixWorld(true);renderer.render(scene,camera);place();}
+frame(reduce?0:4000);
+if(!reduce){let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+ renderer.setAnimationLoop(t=>{if(vis)frame(t);});}
+addEventListener('resize',()=>{frame(performance.now()+0)});
+}catch(e){host.classList.add('nogl');}
+</script>
+</body>
+</html>

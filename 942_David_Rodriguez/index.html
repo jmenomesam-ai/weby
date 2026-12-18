@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Rodriguez – stavby, dlažby a práce ve výškách | Olomouc</title>
+<meta name="description" content="Stavby rodinných domů, sádrokartony, bytová jádra, obklady, rekonstrukce bytů a koupelen, štukové omítky, dlažby a zámkové dlažby, ploty a práce ve výškách. Olomouc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0d2b5e;--mid:#2457b3;--sky:#7fb2ff;--pale:#e8f0fc;--bila:#fff;--text:#1d2a44;--seda:#5b6985;--h:"Red Hat Display",system-ui,sans-serif;--b:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);font-size:18px;line-height:1.65;color:var(--text);background:var(--bila);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.pruh{background:var(--ink);color:#bcd1f4;font-size:13px;text-align:center;padding:8px 14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,56px);border-bottom:1px solid #d5e1f5;background:#fff;position:relative;z-index:6}
+.znak{display:flex;align-items:center;gap:12px;font-family:var(--h);font-weight:900;font-size:20px;text-decoration:none;color:var(--ink)}
+.znak svg{width:34px;height:34px}
+.htel{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:#fff;text-decoration:none;font-family:var(--h);font-weight:700;border-radius:8px;white-space:nowrap}
+.htel:hover{background:var(--mid)}
+.pribeh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lev{position:sticky;top:0;height:100vh;align-self:start;background:
+ linear-gradient(#e8f0fc,#f6f9ff);overflow:hidden;border-right:1px solid #d5e1f5}
+.lev::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(36,87,179,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(36,87,179,.09) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 55%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(circle at 50% 55%,#000 30%,transparent 80%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage .nogl{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#stage.bez .nogl{display:flex}
+.nogl svg{width:70%}
+.meri{position:absolute;left:28px;bottom:26px;right:28px;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);font-weight:600;z-index:2}
+.meri i{flex:1;height:1px;background:var(--mid);position:relative}
+.meri i::before,.meri i::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:var(--mid)}
+.meri i::before{left:0}.meri i::after{right:0}
+.prav{padding:0 clamp(20px,4vw,64px)}
+.kap{padding:clamp(56px,9vh,110px) 0;border-bottom:1px solid #d5e1f5}
+.kap:last-child{border:0}
+.cis{font-family:var(--h);font-weight:900;font-size:14px;letter-spacing:.18em;color:var(--mid);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.cis::after{content:"";width:60px;height:1px;background:var(--mid)}
+h1{font-family:var(--h);font-weight:900;font-size:clamp(38px,4.4vw,64px);line-height:1.04;letter-spacing:-.03em;color:var(--ink)}
+h1 span{color:var(--mid)}
+h2{font-family:var(--h);font-weight:900;font-size:clamp(30px,3.2vw,46px);line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-bottom:16px}
+.lead{margin:22px 0 28px;font-size:20px;max-width:520px}
+.tl{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--mid);color:#fff;font-family:var(--h);font-weight:700;font-size:18px;text-decoration:none;border-radius:8px;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.hod{display:inline-flex;align-items:baseline;gap:10px;margin-top:26px;padding:10px 16px;background:var(--pale);border-radius:8px;font-size:16px}
+.hod b{font-family:var(--h);font-size:28px;font-weight:900;color:var(--ink)}
+.sez{list-style:none;margin:20px 0 6px;display:grid;gap:0}
+.sez li{padding:12px 0 12px 30px;border-bottom:1px solid #dfe8f6;position:relative}
+.sez li::before{content:"";position:absolute;left:0;top:22px;width:16px;height:2px;background:var(--mid)}
+.fo{display:grid;gap:14px;margin-top:28px}
+.fo.d{grid-template-columns:1fr 1fr}
+.fo figure{position:relative;overflow:hidden;border-radius:6px;background:var(--pale)}
+.fo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.fo figure.sir img{aspect-ratio:16/10}
+.fo figcaption{position:absolute;left:0;bottom:0;background:rgba(13,43,94,.88);color:#fff;font-size:13px;padding:6px 12px;letter-spacing:.02em}
+.vyska{background:var(--ink);color:#e6eefc;margin:0 calc(-1*clamp(20px,4vw,64px));padding:clamp(40px,6vh,70px) clamp(20px,4vw,64px)}
+.vyska h2{color:#fff}.vyska .cis{color:var(--sky)}.vyska .cis::after{background:var(--sky)}
+.vyska .fo figure{border-radius:6px}
+.velky{display:block;font-family:var(--h);font-weight:900;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.03em;color:var(--mid);text-decoration:none;margin:10px 0 22px;white-space:nowrap}
+.velky:hover{color:var(--ink)}
+.dl{display:grid;gap:12px;margin-bottom:28px}
+.dl small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--seda)}
+.dl a{overflow-wrap:anywhere}
+form{background:var(--pale);padding:clamp(20px,2.6vw,32px);border-radius:10px}
+form h3{font-family:var(--h);font-weight:900;font-size:24px;color:var(--ink);margin-bottom:4px}
+label{display:block;font-size:13px;font-weight:600;color:var(--seda);margin:14px 0 5px}
+input,textarea{width:100%;font:inherit;background:#fff;border:1px solid #bfd0ee;border-radius:6px;padding:12px 14px;min-height:48px;color:var(--text)}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;margin-top:18px}
+footer{background:var(--ink);color:#9fb8e4;text-align:center;font-size:14px;padding:26px 20px 90px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--mid);color:#fff;border-radius:10px;align-items:center;font-family:var(--h);font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rev.v{opacity:1;transform:none}
+@media(max-width:900px){
+ .pribeh{grid-template-columns:1fr}
+ .lev{height:clamp(260px,40svh,360px);z-index:4;border-right:0;border-bottom:1px solid #d5e1f5}
+ .meri{display:none}
+ .kap{padding:44px 0}
+ .fab{display:inline-flex}
+ .velky{white-space:normal;font-size:clamp(34px,10vw,54px)}
+ header{padding:12px 16px}.znak{font-size:17px}.htel{padding:0 14px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: David Rodriguez – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="znak" href="#"><svg viewBox="0 0 40 40" fill="none" stroke="#2457b3" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 34V16l15-10 15 10v18zM5 34h30M14 34V22h12v12M5 20h30"/></svg>David Rodriguez</a>
+ <a class="htel" href="tel:+420774951601">774 951 601</a>
+</header>
+<main class="pribeh">
+ <div class="lev">
+  <div id="stage" aria-label="Trojrozměrný dům s lešením a zámkovou dlažbou"><div class="nogl"><svg viewBox="0 0 300 220" fill="none" stroke="#2457b3" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M60 180V90l90-60 90 60v90zM40 180h220M70 180V60M130 180V60M190 180V60M250 180V60M70 90h180M70 130h180"/></svg></div></div>
+  <div class="meri"><span>Stavby</span><i></i><span>Dlažby</span><i></i><span>Výšky</span></div>
+ </div>
+ <div class="prav">
+  <section class="kap" id="uvod">
+   <div class="cis">01 · OLOMOUC</div>
+   <h1>Stavíme, dláždíme a <span>pracujeme ve výškách.</span></h1>
+   <p class="lead">Realizujeme stavby rodinných domů, rekonstrukce bytů a koupelen, obklady i dlažby. Kam se nedostane lešení či jiná technika, tam se dostaneme my.</p>
+   <div class="tl"><a class="btn" href="tel:+420774951601">Zavolat 774 951 601</a><a class="btn o" href="#kontakt">Napsat poptávku</a></div>
+   <div class="hod"><b>100 %</b> spokojenosti · 18 hodnocení na Firmy.cz</div>
+  </section>
+
+  <section class="kap" id="stavby">
+   <div class="cis rev">02 · STAVBY A REKONSTRUKCE</div>
+   <h2 class="rev">Od domu po koupelnu</h2>
+   <ul class="sez rev">
+    <li>stavby rodinných domů</li><li>sádrokartony</li><li>bytová jádra</li><li>rekonstrukce bytů a koupelen</li><li>vnitřní štukové omítky</li>
+   </ul>
+   <div class="fo rev"><figure class="sir"><img src="https://d48-a.sdn.cz/d_48/c_img_gY_o/bDRw.jpeg?fl=res,1200,,3" alt="Fasáda domu obestavěná lešením" loading="lazy"><figcaption>Fasáda na lešení</figcaption></figure></div>
+  </section>
+
+  <section class="kap" id="dlazby">
+   <div class="cis rev">03 · DLAŽBY A OBKLADY</div>
+   <h2 class="rev">Zámková dlažba, obklady a ploty</h2>
+   <ul class="sez rev"><li>obklady</li><li>dlažby</li><li>zámkové dlažby</li><li>ploty</li></ul>
+   <div class="fo d rev">
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gZ_p/vXCBD.jpeg?fl=res,1200,,3" alt="Dlážděný chodník v zahradě" loading="lazy"><figcaption>Chodník v zahradě</figcaption></figure>
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gW_m/q6XJE.jpeg?fl=res,1200,,3" alt="Zámková dlažba před garáží" loading="lazy"><figcaption>Dlažba před garáží</figcaption></figure>
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gV_o/V9zJY.jpeg?fl=res,1200,,3" alt="Kamenný obklad zdi a dlažba kolem domu" loading="lazy"><figcaption>Obklad a dlažba</figcaption></figure>
+    <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gT_o/C89Dx.jpeg?fl=res,1200,,3" alt="Pískovcová zeď a zámková dlažba" loading="lazy"><figcaption>Zeď a dlažba</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="kap vyska" id="vysky">
+   <div class="cis rev">04 · PRÁCE VE VÝŠKÁCH</div>
+   <h2 class="rev">Kam se nedostane lešení, tam se dostaneme my.</h2>
+   <p class="rev">Pokud hledáte odborníky na práce ve výškách, jsme tu pro vás.</p>
+   <div class="fo rev"><figure class="sir"><img src="https://d48-a.sdn.cz/d_48/c_img_gU_m/GvoDa.jpeg?fl=res,1200,,3" alt="Dům s lešením po fasádních pracích" loading="lazy"><figcaption>Lešení kolem domu</figcaption></figure></div>
+  </section>
+
+  <section class="kap" id="kontakt">
+   <div class="cis rev">05 · KONTAKT</div>
+   <h2 class="rev">Zavolejte nebo napište</h2>
+   <a class="velky rev" href="tel:+420774951601">+420 774 951 601</a>
+   <div class="dl rev">
+    <div><small>E-mail</small><a href="mailto:stavby-vysky@seznam.cz">stavby-vysky@seznam.cz</a></div>
+    <div><small>Adresa</small><a href="https://mapy.cz/zakladni?q=Ro%C5%BE%C5%88avsk%C3%A1%20671%2F14%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Rožňavská 671/14, 779 00 Olomouc, Nové Sady<br>Otevřít na Mapy.cz</a></div>
+    <div><small>Hodnocení</small>100 % spokojenosti · 18 hodnocení na Firmy.cz</div>
+   </div>
+   <form id="f" class="rev">
+    <h3>Poptávka</h3>
+    <label for="j">Jméno</label><input id="j" required autocomplete="name">
+    <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+    <label for="z">Co potřebujete</label><textarea id="z" required></textarea>
+    <button class="btn" type="submit">Otevřít e-mail</button>
+   </form>
+  </section>
+ </div>
+</main>
+<footer>David Rodriguez · Rožňavská 671/14, 779 00 Olomouc</footer>
+<a class="fab" href="tel:+420774951601">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=n=>document.getElementById(n).value.trim();
+ location.href='mailto:stavby-vysky@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+v('j')+'\nTelefon: '+v('t')+'\n\n'+v('z'));});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('bez');}
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,80);
+ const M=(c,m,r,e=1)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,envMapIntensity:e});
+ const wall=M(0xf2ede2,0,.9,.6),roofM=M(0x2a3f66,.1,.6),glass=M(0x2457b3,.6,.15,1.4),frameM=M(0xffffff,0,.5),zinc=M(0x9aa6b8,.9,.35,1.3),wood=M(0xc19a66,0,.7),door=M(0x0d2b5e,.2,.5);
+ function rbox(w,h,d,r,b,mat){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);
+  const g=new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
+ const G=new THREE.Group();scene.add(G);
+ const house=rbox(3.2,1.7,2.2,.06,.04,wall);house.position.y=.85;G.add(house);
+ const rs=new THREE.Shape();rs.moveTo(-1.28,0);rs.lineTo(1.28,0);rs.lineTo(0,.95);rs.closePath();
+ const rg=new THREE.ExtrudeGeometry(rs,{depth:3.5,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3});rg.translate(0,0,-1.75);rg.rotateY(Math.PI/2);
+ const roof=new THREE.Mesh(rg,roofM);roof.position.y=1.72;roof.castShadow=true;G.add(roof);
+ const ch=rbox(.28,.7,.28,.03,.02,wall);ch.position.set(.9,2.3,-.3);G.add(ch);
+ [-1,1].forEach(sx=>{const w=rbox(.62,.7,.06,.02,.01,frameM);w.position.set(sx*.95,1.0,1.11);G.add(w);const gl=new THREE.Mesh(new THREE.BoxGeometry(.5,.58,.03),glass);gl.position.set(sx*.95,1.0,1.15);G.add(gl);
+  const w2=rbox(.62,.7,.06,.02,.01,frameM);w2.position.set(sx*.95,1.0,-1.11);G.add(w2)});
+ const dr=rbox(.55,1.05,.08,.03,.015,door);dr.position.set(0,.55,1.11);G.add(dr);
+ // lešení
+ const pole=(x,y,z,h)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,h,10),zinc);m.position.set(x,y,z);m.castShadow=true;G.add(m);return m};
+ const bar=(x1,y1,z1,x2,y2,z2,r=.022)=>{const a=new THREE.Vector3(x1,y1,z1),b=new THREE.Vector3(x2,y2,z2),d=b.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),zinc);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;G.add(m)};
+ const zf=1.75,zi=1.38,H=2.5,lv=[.0,.8,1.6,2.4];
+ const xs=[-2,-1,0,1,2];
+ xs.forEach(x=>{pole(x,H/2,zf,H);pole(x,H/2,zi,H);bar(x,.85,zi,x,.85,zf);});
+ lv.slice(1).forEach(y=>{bar(-2,y,zf,2,y,zf);bar(-2,y,zi,2,y,zi);
+  const pl=new THREE.Mesh(new THREE.BoxGeometry(4,.04,.4),wood);pl.position.set(0,y+.02,(zf+zi)/2);pl.castShadow=pl.receiveShadow=true;G.add(pl);
+  bar(-2,y+.5,zf,2,y+.5,zf,.016);});
+ for(let i=0;i<4;i++){if(i%2==0)bar(xs[i],.05,zf,xs[i+1],1.6,zf,.015);else bar(xs[i+1],.05,zf,xs[i],1.6,zf,.015)}
+ // žebřík
+ [-.14,.14].forEach(d=>bar(1.5+d,.0,zf+.12,1.5+d,1.6,zf+.12,.02));
+ for(let y=.15;y<1.6;y+=.28)bar(1.36,y,zf+.12,1.64,y,zf+.12,.014);
+ // dlažba
+ const cols=[0xb98965,0xa9714e,0x8d8c92,0xc3b7a4,0x76726f];
+ const n=14*7;const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(.34,.07,.17),M(0xffffff,0,.85,.5),n);inst.castShadow=false;inst.receiveShadow=true;
+ const d=new THREE.Object3D();let k=0;
+ for(let r=0;r<14;r++)for(let c=0;c<7;c++){const off=(r%2)*.17;d.position.set(-1.1+c*.36+off,.035,2.3+r*.19);d.rotation.y=0;d.updateMatrix();inst.setMatrixAt(k,d.matrix);inst.setColorAt(k,new THREE.Color(cols[(Math.random()*cols.length)|0]).offsetHSL(0,0,(Math.random()-.5)*.06));k++}
+ G.add(inst);
+ const curb=rbox(2.9,.1,.1,.02,.01,M(0xdad8d2,0,.8));curb.position.set(.1,.05,2.2);G.add(curb);
+ const gnd=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.ShadowMaterial({opacity:.22}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;scene.add(gnd);
+ const lawn=new THREE.Mesh(new THREE.CircleGeometry(4.4,64),M(0xd9e7cf,0,1,.3));lawn.rotation.x=-Math.PI/2;lawn.position.y=-.005;lawn.receiveShadow=true;G.add(lawn);
+ const sun=new THREE.DirectionalLight(0xffffff,2.6);sun.position.set(-5,8,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});scene.add(sun);
+ scene.add(new THREE.HemisphereLight(0xdbe8ff,0xbfc8d8,.9));
+ G.position.set(0,-.7,-.6);
+ let tx=0,mx=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ addEventListener('resize',size);size();
+ const clock=new THREE.Clock();let sp=0;
+ function frame(){
+  const t=still?0:clock.getElapsedTime();mx+=(tx-mx)*.05;
+  const dh=Math.max(1,document.documentElement.scrollHeight-innerHeight);const target=Math.min(1,scrollY/dh);sp+=(target-sp)*.08;
+  const a=.55+sp*2.4+Math.sin(t*.3)*.08+mx*.3;const d=Math.max(11,11.8/Math.min(cam.aspect,1.3));
+  cam.position.set(Math.sin(a)*d,3.6+sp*1.2,Math.cos(a)*d);cam.lookAt(0,.9,0);
+  renderer.render(scene,cam);
+  requestAnimationFrame(frame);
+ }
+ if(still){const dd=Math.max(11,11.8/Math.min(cam.aspect,1.3));cam.position.set(Math.sin(.55)*dd,3.6,Math.cos(.55)*dd);cam.lookAt(0,.9,0);renderer.render(scene,cam);addEventListener('resize',()=>renderer.render(scene,cam))}else frame();
+}
+</script>
+</body>
+</html>

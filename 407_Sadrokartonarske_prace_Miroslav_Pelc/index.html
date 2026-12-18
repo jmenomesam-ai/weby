@@ -47,7 +47,7 @@ h1{font:800 clamp(38px,4.6vw,64px)/1.0 var(--head);letter-spacing:-.03em;margin:
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.red:hover{background:var(--red-d);border-color:var(--red-d)}
 .btn:hover{background:var(--ink);color:#fff}
-.legend{position:absolute;right:var(--gut);top:28px;list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:8px;max-width:270px}
+.legend{position:absolute;left:var(--gut);top:28px;list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:8px;max-width:270px}
 .legend li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.82);padding:7px 12px}
 .legend span{width:12px;height:12px;flex:none}
 
@@ -233,7 +233,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); if (!renderer.getContext()) throw 0; }
 catch (e) { stage.classList.add('nogl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 stage.prepend(renderer.domElement);
@@ -279,7 +279,7 @@ const assembly = new THREE.Group(); scene.add(assembly);
 layers.forEach(l => assembly.add(l));
 assembly.position.y = H / 2 + .02;
 const spread = .62;
-function place(k) { layers.forEach((l, i) => { const o = i - 2; l.position.set(o * spread * k * .9, 0, o * spread * k * 1.05 + (i === 0 ? 0 : 0)); }); }
+function place(k) { layers.forEach((l, i) => { const o = i - 2; l.position.set(0, 0, o * spread * k * 1.5); }); }
 
 let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 let wide = true;
@@ -293,9 +293,9 @@ function draw(t) {
   const k = reduce ? 1 : .78 + .22 * (0.5 + 0.5 * Math.sin(t * .5));
   place(k);
   assembly.rotation.y = -.75 + (reduce ? 0 : Math.sin(t * .18) * .08) + mx * .25;
-  const dist = wide ? 9.2 : 11;
-  cam.position.set(wide ? 1.4 : .6, 2.4 - my * .6, dist);
-  look.set(wide ? -1.5 : 0, H / 2 + .1, 0); cam.lookAt(look);
+  const dist = wide ? 10.5 : 10.2;
+  cam.position.set(wide ? 1.4 : .6, 2.9 - my * .6, dist);
+  look.set(wide ? -1.2 : 0, H / 2 - .1, 0); cam.lookAt(look);
   if (wide) { assembly.position.x = 1.0; } else { assembly.position.x = 0; }
   renderer.render(scene, cam);
 }

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAULLA – pekárna v Lipníku nad Bečvou</title>
+<meta name="description" content="PAULLA, s.r.o. – výroba a prodej pekařských výrobků, cukrárenská výroba a studená kuchyně. Náměstí T. G. Masaryka, Lipník nad Bečvou.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f5e9d3;--paper2:#ecdbbb;--ink:#3b2412;--crust:#b8661f;--brick:#9b3d22;--wheat:#d9a441;--soft:#6b4a30}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.65;color:var(--ink);background:var(--paper);overflow-x:hidden;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.strip{background:var(--ink);color:#f5e3bd;text-align:center;font-size:14px;padding:7px 14px;line-height:1.4}
+.hero{position:relative;min-height:min(94vh,860px);overflow:hidden;background:radial-gradient(ellipse 70% 80% at 68% 55%,#fbe9c3 0,#f0d6a3 45%,#e2bd80 100%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage svg{position:absolute;inset:0;margin:auto;width:min(80%,640px);height:auto;display:none}
+#stage.nogl svg{display:block}
+nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px clamp(16px,4vw,56px)}
+.logo{font-weight:800;font-size:26px;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+.logo span{display:block;font-family:Caveat,cursive;font-weight:700;font-size:19px;letter-spacing:0;color:var(--brick);margin-top:-6px}
+.callnav{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:30px;background:var(--ink);color:#fbe9c3;text-decoration:none;font-weight:600;white-space:nowrap}
+.label{position:relative;z-index:2;margin:clamp(10px,4vh,50px) 0 60px clamp(16px,6vw,96px);width:min(540px,calc(100% - 32px));background:#fbf3e2;padding:38px 38px 34px;border-radius:6px;transform:rotate(-1.4deg);box-shadow:0 2px 0 #fff inset,0 18px 40px rgba(80,45,10,.25),0 2px 4px rgba(80,45,10,.2)}
+.label::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:28px;margin-left:-60px;background:rgba(217,164,65,.55);transform:rotate(2deg);border-radius:2px}
+.label .hand{font-size:28px;color:var(--brick);display:block;line-height:1.1;margin-bottom:6px}
+h1{font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1.06;margin:0 0 16px;letter-spacing:-.01em}
+.label p{margin:0 0 24px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:30px;background:var(--brick);color:#fff;font-weight:600;text-decoration:none;font-size:17px;box-shadow:0 5px 0 #6d2814;transition:transform .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #6d2814}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--ink)}
+section{padding:clamp(56px,9vw,110px) clamp(18px,5vw,64px)}
+.in{max-width:1080px;margin:auto}
+h2{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:0 0 10px}
+.kick{font-size:28px;color:var(--brick);display:block;margin-bottom:2px}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px}
+.tag{position:relative;background:#fbf3e2;padding:34px 26px 28px;border-radius:4px 4px 4px 28px;box-shadow:0 10px 24px rgba(80,45,10,.15);border-top:6px solid var(--wheat)}
+.tag:nth-child(1){transform:rotate(-1.6deg)}.tag:nth-child(2){transform:rotate(1.1deg) translateY(14px);border-top-color:var(--crust)}.tag:nth-child(3){transform:rotate(-.7deg);border-top-color:var(--brick)}
+.tag::after{content:"";position:absolute;top:12px;right:14px;width:14px;height:14px;border-radius:50%;background:var(--paper2);box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
+.tag svg{width:64px;height:64px;margin-bottom:10px}
+.tag h3{margin:0 0 6px;font-size:23px;line-height:1.2}
+.tag p{margin:0;color:var(--soft);font-size:17px}
+.band{background:var(--ink);color:#f5e3bd;text-align:center;padding:60px 20px;position:relative}
+.band p{max-width:780px;margin:0 auto;font-size:clamp(24px,3.4vw,36px);line-height:1.3;font-weight:400;font-style:italic}
+.band .hand{font-size:30px;color:var(--wheat);display:block;margin-top:14px;font-style:normal}
+.contact{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+.phone{display:block;font-weight:800;font-size:clamp(30px,5.2vw,52px);line-height:1.1;text-decoration:none;color:var(--brick);margin:12px 0 18px;white-space:nowrap}
+.rows{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.rows li{display:flex;gap:14px;align-items:flex-start}
+.rows b{font-family:Caveat,cursive;font-size:24px;color:var(--brick);min-width:64px;line-height:1.3}
+.rows a{text-underline-offset:3px;overflow-wrap:anywhere}
+form{background:#fbf3e2;padding:30px;border-radius:6px;box-shadow:0 12px 30px rgba(80,45,10,.18);transform:rotate(.6deg)}
+form h3{margin:0 0 14px;font-size:24px}
+label{display:block;font-size:15px;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:11px 13px;border:2px solid #d9c49b;border-radius:8px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+form button{margin-top:18px;border:0;cursor:pointer;font:inherit;width:100%}
+footer{padding:28px 20px 90px;text-align:center;color:var(--soft);font-size:15px}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #stage{position:relative;height:42vh;min-height:290px;order:2;margin-top:-20px}
+ nav{order:0}.label{order:1;margin:8px auto 0;transform:none;padding:30px 24px 26px;width:calc(100% - 32px)}
+ .tags{grid-template-columns:1fr;gap:26px}.tag:nth-child(2){transform:rotate(1deg)}
+ .contact{grid-template-columns:1fr;gap:36px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:30px;background:var(--brick);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 8px 22px rgba(60,20,5,.45)}
+}
+@media(max-width:420px){.callnav{padding:0 14px}.logo{font-size:22px}.label{padding:28px 20px 24px}form{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: PAULLA – návrh k nezávaznému posouzení</div>
+<header class="hero">
+ <div id="stage" aria-hidden="true">
+  <svg viewBox="0 0 400 260"><ellipse cx="200" cy="215" rx="170" ry="22" fill="#00000022"/><rect x="40" y="170" width="320" height="38" rx="14" fill="#b9824a"/><path d="M70 170C70 90 130 60 200 60s130 30 130 110z" fill="#d49a47"/><path d="M120 120l30-24M170 108l30-26M220 108l30-26M270 120l30-24" stroke="#f3dcab" stroke-width="12" stroke-linecap="round"/></svg>
+ </div>
+ <nav>
+  <a class="logo" href="#top">PAULLA<span>pekárna</span></a>
+  <a class="callnav" href="tel:+420581773832" aria-label="Zavolat do pekárny PAULLA">Zavolat</a>
+ </nav>
+ <div class="label" id="top">
+  <span class="hand">Čerstvě z pece</span>
+  <h1>Pekárna PAULLA v&nbsp;Lipníku nad Bečvou</h1>
+  <p>Výroba a prodej pekařských výrobků. K tomu cukrárenská výroba a studená kuchyně.</p>
+  <div class="btns"><a class="btn" href="tel:+420581773832">Zavolat 581 773 832</a><a class="btn ghost" href="#kontakt">Kde nás najdete</a></div>
+ </div>
+</header>
+
+<section>
+ <div class="in">
+  <span class="kick hand">Co u nás najdete</span>
+  <h2>Pečeme, zdobíme, připravujeme</h2>
+  <div class="tags">
+   <article class="tag">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="26" ry="16" fill="#d49a47"/><path d="M18 34l8-7M29 32l8-7M40 34l8-7" stroke="#f3dcab" stroke-width="4" stroke-linecap="round"/></svg>
+    <h3>Pekařské výrobky</h3><p>Výroba a prodej pekařských výrobků přímo v pekárně na náměstí.</p>
+   </article>
+   <article class="tag">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="30" width="40" height="22" rx="6" fill="#f4c7c0"/><rect x="12" y="24" width="40" height="12" rx="6" fill="#b8661f"/><circle cx="32" cy="18" r="6" fill="#9b3d22"/></svg>
+    <h3>Cukrárenská výroba</h3><p>Nabídka cukrárenské výroby pro sladké chvíle všedního i svátečního dne.</p>
+   </article>
+   <article class="tag">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="26" ry="9" fill="#e9dcc0" stroke="#3b2412" stroke-width="2"/><rect x="14" y="26" width="36" height="14" rx="5" fill="#9b3d22"/><rect x="14" y="22" width="36" height="6" rx="3" fill="#d9a441"/></svg>
+    <h3>Studená kuchyně</h3><p>Studená kuchyně. S dotazem se na nás můžete obrátit po telefonu.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<div class="band">
+ <p>Pekařské výrobky a sladké pokušení na jednom místě.</p>
+ <span class="hand">Přijďte se podívat</span>
+</div>
+
+<section id="kontakt">
+ <div class="in contact">
+  <div>
+   <span class="kick hand">Kontakt</span>
+   <h2>Zavolejte nebo napište</h2>
+   <a class="phone" href="tel:+420581773832">+420 581 773 832</a>
+   <ul class="rows">
+    <li><b>E-mail</b><a href="mailto:paulla11@centrum.cz">paulla11@centrum.cz</a></li>
+    <li><b>Adresa</b><span>náměstí T. G. Masaryka 94/1<br>751 31 Lipník nad Bečvou I-Město</span></li>
+    <li><b>Mapa</b><a href="https://mapy.cz/zakladni?q=n%C3%A1m%C4%9Bst%C3%AD%20T.%20G.%20Masaryka%2094%2F1%2C%20751%2031%20Lipn%C3%ADk%20nad%20Be%C4%8Dvou" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></li>
+   </ul>
+  </div>
+  <form id="f">
+   <h3>Napište nám</h3>
+   <label for="jm">Vaše jméno</label><input id="jm" autocomplete="name" required>
+   <label for="kt">Telefon nebo e-mail</label><input id="kt" autocomplete="tel" required>
+   <label for="zp">Zpráva</label><textarea id="zp" required></textarea>
+   <button class="btn" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+<footer>PAULLA, s.r.o. · náměstí T. G. Masaryka 94/1, Lipník nad Bečvou</footer>
+<a class="fab" href="tel:+420581773832">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var v=function(i){return document.getElementById(i).value};
+ var body='Jméno: '+v('jm')+'\nKontakt: '+v('kt')+'\n\n'+v('zp');
+ location.href='mailto:paulla11@centrum.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,0.1,60);
+
+// textures
+function noiseTex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const woodTex=noiseTex(512,256,(x,w,h)=>{x.fillStyle='#b98550';x.fillRect(0,0,w,h);for(let i=0;i<110;i++){x.strokeStyle='rgba('+(90+Math.random()*40|0)+',55,20,'+(.06+Math.random()*.14)+')';x.lineWidth=1+Math.random()*2.5;x.beginPath();const y=Math.random()*h;x.moveTo(0,y);x.bezierCurveTo(w*.3,y+Math.random()*10-5,w*.7,y+Math.random()*10-5,w,y+Math.random()*6-3);x.stroke();}});
+const bumpTex=noiseTex(256,256,(x,w,h)=>{const d=x.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=120+Math.random()*100;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);},[3,3]);
+bumpTex.colorSpace=THREE.NoColorSpace;
+
+const root=new THREE.Group();scene.add(root);
+// board
+const board=new THREE.Mesh(new RoundedBoxGeometry(6.4,.28,3.9,6,.1),new THREE.MeshStandardMaterial({map:woodTex,roughness:.72}));
+board.position.y=-.14;board.receiveShadow=true;board.castShadow=true;root.add(board);
+
+// loaf
+function makeLoaf(sx,sy,sz,detail){
+ const g=new THREE.SphereGeometry(1,detail,Math.round(detail*.6));
+ const p=g.attributes.position;const cols=[];
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  const n=Math.sin(x*5.1)*Math.cos(z*4.3)*.02+Math.sin(x*11+z*7)*.01;
+  if(y<0){y*=.22;} 
+  p.setXYZ(i,(x+n)*sx,(y+n)*sy,(z+n)*sz);
+  const c=new THREE.Color();const top=Math.max(0,y);c.setHSL(.06+.012*top,.85,.07+.1*(1-top)+Math.random()*.02);cols.push(c.r,c.g,c.b);}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.58,bumpMap:bumpTex,bumpScale:.6,clearcoat:.2,clearcoatRoughness:.5,envMapIntensity:.55}));
+ m.castShadow=m.receiveShadow=true;return m;}
+const loaf=makeLoaf(1.7,.95,.95,72);const loafPivot=new THREE.Group();loafPivot.position.set(-.5,.02,-.25);loafPivot.rotation.y=-.18;loafPivot.add(loaf);root.add(loafPivot);
+const cutMat=new THREE.MeshStandardMaterial({color:'#f2d9a2',roughness:.8});
+for(let i=0;i<4;i++){const lx=-1.0+i*.68;
+ const ly=.95*Math.sqrt(Math.max(0,1-Math.pow(lx/1.7,2)));
+ const cut=new THREE.Mesh(new THREE.SphereGeometry(1,24,12),cutMat);cut.scale.set(.4,.05,.1);
+ cut.position.set(lx,ly-.035,0);cut.rotation.set(0,.9,-Math.atan2(lx*.95/1.7,1)*.45);loafPivot.add(cut);}
+// rolls
+const rolls=[];
+[[1.55,.3,.55,.38,.4],[2.15,.28,-.25,.34,-.2],[1.35,.27,-.55,.32,.9]].forEach(a=>{const r=makeLoaf(a[3]*1.2,a[3]*.9,a[3],40);r.position.set(a[0],0,a[2]);r.rotation.y=a[4];root.add(r);
+ const s=new THREE.Mesh(new THREE.SphereGeometry(1,16,8),cutMat);s.scale.set(a[3]*.8,.025,.04);s.position.set(a[0],a[3]*.9-.01,a[2]);s.rotation.y=a[4]+.0;root.add(s);});
+// croissant
+function croissant(){const g=new THREE.Group();const mat=new THREE.MeshPhysicalMaterial({color:'#c98a35',roughness:.5,bumpMap:bumpTex,bumpScale:.8,clearcoat:.25});
+ const N=13;for(let i=0;i<N;i++){const t=i/(N-1);const a=(t-.5)*2.4;const r=.4*Math.pow(Math.sin(Math.PI*(.08+t*.84)),.8)+.05;
+  const s=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),mat);s.scale.set(r*.62,r*.95,r*1.05);
+  s.position.set(Math.sin(a)*.85,r*.85,-Math.cos(a)*.85+.85);s.rotation.y=-a;s.rotation.z=(i%2?.1:-.08);s.castShadow=s.receiveShadow=true;g.add(s);}
+ return g;}
+const cr=croissant();cr.position.set(-2.3,0,.35);cr.rotation.y=.6;root.add(cr);
+// flour
+const fn=140,fp=new Float32Array(fn*3),fs=[];
+for(let i=0;i<fn;i++){fp[i*3]=(Math.random()-.5)*8;fp[i*3+1]=Math.random()*3.4;fp[i*3+2]=(Math.random()-.5)*4;fs.push(.2+Math.random()*.4);}
+const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
+const dust=new THREE.Points(fg,new THREE.PointsMaterial({color:'#fff6e0',size:.05,transparent:true,opacity:.7,depthWrite:false}));scene.add(dust);
+// lights
+scene.add(new THREE.HemisphereLight('#fff1d8','#c58a4a',.5));
+const key=new THREE.DirectionalLight('#ffe0b0',2.6);key.position.set(4,7,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=7;key.shadow.bias=-.0004;
+Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:20});scene.add(key);
+const shadowCatch=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.18}));shadowCatch.rotation.x=-Math.PI/2;shadowCatch.position.y=-.29;shadowCatch.receiveShadow=true;scene.add(shadowCatch);
+
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const wide=w/h;camera.position.set(0,wide>1.2?5.2:6,wide>1.2?14:16);camera.lookAt(0,.2,0);
+ root.position.x=wide>1.2?2.9:0;root.scale.setScalar(wide>1.2?.78:1.2);camera.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+function frame(t){t*=.001;
+ root.rotation.y=(reduce?-.35:Math.sin(t*.28)*.3-.35)+mx*.35;root.rotation.x=my*.06;
+ loafPivot.position.y=.02+(reduce?0:Math.sin(t*.9)*.012);
+ const a=dust.geometry.attributes.position;for(let i=0;i<fn;i++){let y=a.getY(i)-fs[i]*.003;if(y<0)y=3.4;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(t+i)*.0015);}a.needsUpdate=true;
+ renderer.render(scene,camera);}
+renderer.render(scene,camera);
+if(!reduce){let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+ renderer.setAnimationLoop(t=>{if(vis)frame(t);});}else frame(0);
+}catch(e){host.classList.add('nogl');}
+</script>
+</body>
+</html>
