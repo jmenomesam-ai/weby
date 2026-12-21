@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jakub Tobiáš – Instalatérské práce | Chromeč</title>
+<meta name="description" content="Instalatérské, topenářské a plynárenské práce. Výměna kotlů a bojlerů, opravy rozvodů vody a plynu, montáže WC, umyvadel a baterií, rekonstrukce koupelen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f1e6d0;--paper2:#e8d8b9;--brown:#3a2a1c;--rust:#a9482a;--moss:#5d6b44;--mute:#6f5b46;--line:#cdb893}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya',Georgia,serif;font-size:1.2rem;line-height:1.55;color:var(--brown);overflow-x:hidden;-webkit-text-size-adjust:100%;
+ background-color:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3{font-weight:800;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:3px}
+.hand{font-family:'Caveat',cursive;font-weight:700}
+.strip{background:var(--brown);color:#f1e6d0;text-align:center;font-size:.9rem;padding:.45rem 1rem;line-height:1.3}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1rem,4vw,3rem)}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none;min-width:0}
+.logo small{display:block;font:500 1.25rem/1 'Caveat',cursive;color:var(--rust)}
+.tel{font-weight:800;text-decoration:none;min-height:46px;display:inline-flex;align-items:center;padding:0 1.2rem;border:2px solid var(--brown);border-radius:6px 14px 6px 14px;white-space:nowrap;background:#f7edd9}
+.hero{position:relative;height:min(80vh,740px);min-height:520px;overflow:hidden;border-top:3px solid var(--brown);border-bottom:3px solid var(--brown);background:#e9ddc4}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;inset:0;place-items:center;background:linear-gradient(#efe3c8,#d9c7a2)}
+#scene.nogl .fb{display:grid}
+.fb svg{width:min(70%,520px)}
+.note{position:absolute;left:clamp(1rem,5vw,4.5rem);top:50%;transform:translateY(-50%) rotate(-2deg);width:min(480px,86vw);background:#fbf4e2;padding:2rem 2rem 1.8rem;border:2px solid var(--brown);box-shadow:8px 10px 0 rgba(58,42,28,.18);border-radius:3px}
+.note:before{content:"";position:absolute;top:-16px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(3deg);background:rgba(169,72,42,.35)}
+.note .hand{font-size:1.7rem;color:var(--rust);display:block;margin-bottom:.3rem}
+.note h1{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:.8rem}
+.note p{color:var(--mute);margin-bottom:1.2rem;font-size:1.12rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 1.5rem;font:800 1.1rem 'Alegreya',serif;text-decoration:none;border:2px solid var(--brown);background:var(--rust);color:#fff6e6;border-radius:6px 14px 6px 14px;cursor:pointer;box-shadow:4px 4px 0 var(--brown)}
+.btn.alt{background:transparent;color:var(--brown);box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.story{max-width:1100px;margin:0 auto;padding:4.5rem clamp(1rem,4vw,3rem) 3rem}
+.story h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.5rem;text-align:center}
+.story .sub{text-align:center;font-family:'Caveat',cursive;font-size:1.7rem;color:var(--rust);margin-bottom:2.4rem}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 4rem}
+.menu h3{font-size:1.5rem;color:var(--moss);border-bottom:2px solid var(--brown);padding-bottom:.3rem;margin-bottom:.8rem}
+.menu ul{list-style:none}
+.menu li{display:flex;align-items:baseline;gap:.6rem;padding:.25rem 0}
+.menu li:before{content:"✦";color:var(--rust);font-size:.8rem;flex:none}
+.sign{margin:2.5rem auto 0;max-width:700px;text-align:center;font-size:1.3rem;font-style:italic;color:var(--mute)}
+.contact{background:var(--brown);color:#f4e9d2;margin-top:3rem;position:relative}
+.contact:before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:radial-gradient(circle at 10px 14px,var(--brown) 10px,transparent 11px) 0 0/20px 14px repeat-x}
+.contact .in{max-width:1100px;margin:0 auto;padding:4rem clamp(1rem,4vw,3rem);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:.4rem}
+.contact .hand{font-size:1.8rem;color:#f0a47d}
+.bigtel{display:block;font-weight:800;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;text-decoration:none;color:#fff;margin:.6rem 0 1.2rem;white-space:nowrap}
+dl{display:grid;grid-template-columns:5.2rem 1fr;gap:.4rem 1rem}
+dt{font-family:'Caveat',cursive;font-size:1.5rem;color:#f0a47d;line-height:1.3}
+dd{word-break:break-word}
+dd a{text-underline-offset:3px}
+form{background:#f7edd9;color:var(--brown);padding:1.6rem;border:2px solid #f4e9d2;border-radius:4px;display:grid;gap:.8rem;transform:rotate(.6deg)}
+label{display:grid;gap:.2rem;font-weight:700;font-size:1.05rem}
+input,textarea{font:inherit;padding:.7rem .9rem;background:#fffaf0;border:2px solid var(--brown);border-radius:4px;min-height:46px;width:100%;color:var(--brown)}
+textarea{min-height:100px;resize:vertical}
+footer{background:#2b1e13;color:#bda98c;text-align:center;padding:1.4rem 1rem 6rem;font-size:.95rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;min-height:54px;padding:0 1.4rem;background:var(--rust);color:#fff6e6;font:800 1.15rem 'Alegreya',serif;text-decoration:none;border:2px solid var(--brown);border-radius:6px 16px 6px 16px;box-shadow:4px 4px 0 var(--brown)}
+@media (max-width:860px){
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:330px}
+ .note{position:relative;left:auto;top:auto;transform:rotate(-1deg);margin:-30px auto 2.2rem;width:calc(100% - 2rem)}
+ .menu{grid-template-columns:1fr}.contact .in{grid-template-columns:1fr}.fab{display:inline-flex}
+}
+@media (max-width:480px){.logo{font-size:1.1rem}.tel{padding:0 .8rem;font-size:1rem}.bigtel{font-size:clamp(1.6rem,8.4vw,2.2rem)}.note{padding:1.6rem 1.2rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jakub Tobiáš – Instalatérské práce – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#"><small>instalatér · topenář · plynař</small>Jakub Tobiáš</a>
+  <a class="tel" href="tel:+420778528799">778 528 799</a>
+</header>
+
+<main>
+<div class="hero">
+  <div id="scene" aria-label="Trojrozměrná scéna: umyvadlo s baterií a plynový kotel na obložené stěně">
+    <div class="fb"><svg viewBox="0 0 320 220" role="img" aria-label="Umyvadlo s baterií a plynový kotel"><ellipse cx="110" cy="170" rx="80" ry="28" fill="#fff" stroke="#3a2a1c" stroke-width="4"/><rect x="95" y="90" width="30" height="20" fill="#bbb" stroke="#3a2a1c" stroke-width="3"/><path d="M110 90V60q0-14 20-14" fill="none" stroke="#3a2a1c" stroke-width="8" stroke-linecap="round"/><rect x="200" y="30" width="90" height="120" rx="14" fill="#fff" stroke="#3a2a1c" stroke-width="4"/><circle cx="245" cy="70" r="14" fill="#a9482a"/></svg></div>
+  </div>
+  <div class="note">
+    <span class="hand">Chromeč</span>
+    <h1>Vodu, topení i plyn spravím a vyměním</h1>
+    <p>Instalatérské, topenářské a plynárenské práce. Od výměny kotlů a bojlerů po rekonstrukci koupelen.</p>
+    <div class="btns"><a class="btn" href="tel:+420778528799">Zavolat 778 528 799</a><a class="btn alt" href="#kontakt">Napsat</a></div>
+  </div>
+</div>
+
+<section class="story" id="prace">
+  <h2>Co všechno dělám</h2>
+  <div class="sub">výčet práce podle nabídky</div>
+  <div class="menu">
+    <div><h3>Kotle a ohřev</h3><ul>
+      <li>výměna plynových kotlů</li><li>výměna kotlů na tuhá paliva</li><li>výměna bojlerů</li><li>výměna a opravy otopných systémů</li></ul></div>
+    <div><h3>Rozvody</h3><ul>
+      <li>opravy a výměna rozvodů vody</li><li>opravy a výměna rozvodů plynu</li><li>instalatérské práce</li><li>topenářské práce</li><li>plynárenské práce</li></ul></div>
+    <div><h3>Montáže v domácnosti</h3><ul>
+      <li>WC a umyvadla</li><li>baterie</li><li>myčky a pračky</li><li>plynové sporáky</li></ul></div>
+    <div><h3>Koupelny</h3><ul>
+      <li>rekonstrukce koupelen</li></ul></div>
+  </div>
+  <p class="sign">Zavolejte, popište, co doma nefunguje, a domluvíme se.</p>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="in">
+    <div>
+      <span class="hand">ozvěte se</span>
+      <h2>Zavolejte nebo napište</h2>
+      <a class="bigtel" href="tel:+420778528799">+420 778 528 799</a>
+      <dl>
+        <dt>e-mail</dt><dd><a href="mailto:vtp.tobias@seznam.cz">vtp.tobias@seznam.cz</a></dd>
+        <dt>adresa</dt><dd>Chromeč 132, 789 01</dd>
+        <dt>mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Chrome%C4%8D%20132%2C%20789%2001" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete<textarea name="zprava" placeholder="Např. výměna bojleru, kapající baterie…"></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Jakub Tobiáš – Instalatérské práce · Chromeč 132, 789 01</footer>
+<a class="fab" href="tel:+420778528799" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+location.href='mailto:vtp.tobias@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+function rrect(w,h,r){const s=new THREE.Shape();const x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function plankTex(){
+  const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
+  const cols=['#b98d5a','#a97d4a','#c19662','#b08454','#bd9160'];
+  for(let i=0;i<8;i++){x.fillStyle=cols[i%5];x.fillRect(0,i*64,1024,64);
+    for(let k=0;k<26;k++){x.strokeStyle='rgba(70,40,15,'+(.05+Math.random()*.08)+')';x.beginPath();const y=i*64+Math.random()*64;x.moveTo(0,y);x.bezierCurveTo(300,y+3,700,y-3,1024,y+1);x.stroke()}
+    x.fillStyle='rgba(50,28,10,.55)';x.fillRect(0,i*64,1024,3);x.fillRect((i*211)%1024,i*64,3,64)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
+}
+function build(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  renderer.setClearColor(0xe9ddc4,1);
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(34,1,.1,60);
+  const key=new THREE.DirectionalLight(0xfff0d6,2.4);key.position.set(-3,7,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0003;
+  Object.assign(key.shadow.camera,{left:-7,right:7,top:6,bottom:-4,near:1,far:25});scene.add(key);
+
+  const ceramic=new THREE.MeshPhysicalMaterial({color:0xfbfaf6,roughness:.18,clearcoat:1,clearcoatRoughness:.08,side:THREE.DoubleSide});
+  const chrome=new THREE.MeshStandardMaterial({color:0xe8edf0,metalness:1,roughness:.1});
+  const brass=new THREE.MeshStandardMaterial({color:0xcfa04a,metalness:1,roughness:.3});
+  const mark=(m,c=true,r=true)=>{m.castShadow=c;m.receiveShadow=r;return m};
+
+  // podlaha
+  const ft=plankTex();ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(2,1);
+  const floor=mark(new THREE.Mesh(new THREE.PlaneGeometry(26,7),new THREE.MeshStandardMaterial({map:ft,roughness:.6})),false,true);
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,0,1.5);scene.add(floor);
+  // obklad (instancované kachle)
+  const tg=new THREE.ExtrudeGeometry(rrect(.62,.31,.035),{depth:.05,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:3});
+  const cols=36,rows=17;
+  const tiles=new THREE.InstancedMesh(tg,new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,clearcoat:.7}),cols*rows);
+  const dm=new THREE.Object3D(),cc=new THREE.Color();let n=0;
+  const palette=['#f2efe6','#ebe7da','#f6f3ea','#e6e9de','#eeeadf'];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){dm.position.set(-11.4+c*.64+(r%2?.32:0),.2+r*.33,-1.3);dm.updateMatrix();tiles.setMatrixAt(n,dm.matrix);cc.set(palette[(r*7+c*3)%5]);tiles.setColorAt(n,cc);n++}
+  tiles.receiveShadow=true;tiles.castShadow=false;scene.add(tiles);
+  // dřevěná lišta nad obkladem
+  const rail=mark(new THREE.Mesh(new THREE.BoxGeometry(26,.16,.14),new THREE.MeshStandardMaterial({color:0x7b5230,roughness:.6})));rail.position.set(0,3.35,-1.22);scene.add(rail);
+
+  const g=new THREE.Group();scene.add(g);
+  // sloupek umyvadla
+  const ped=mark(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.55,0],[.58,.04],[.5,.1],[.3,.35],[.24,.9],[.3,1.0],[0,1.02]].map(p=>new THREE.Vector2(p[0],p[1])),48),ceramic));ped.position.set(-.8,0,-.2);g.add(ped);
+  // mísa umyvadla
+  const bp=[[0,.0],[.3,.02],[.62,.14],[.9,.42],[1.08,.78],[1.12,.9],[1.06,.94],[1.0,.9],[.92,.84],[.8,.66],[.55,.36],[.3,.22],[0,.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const bowl=mark(new THREE.Mesh(new THREE.LatheGeometry(bp,64),ceramic));bowl.position.set(-.8,1.0,-.2);bowl.scale.set(1.05,1,.85);g.add(bowl);
+  // baterie
+  const bx=-.8,bz=-.78,by=1.88;
+  const base=mark(new THREE.Mesh(new THREE.CylinderGeometry(.15,.18,.16,32),chrome));base.position.set(bx,by,bz);g.add(base);
+  const post=mark(new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.38,32),chrome));post.position.set(bx,by+.26,bz);g.add(post);
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(bx,by+.4,bz),new THREE.Vector3(bx,by+.62,bz+.04),new THREE.Vector3(bx,by+.62,bz+.38),new THREE.Vector3(bx,by+.5,bz+.62),new THREE.Vector3(bx,by+.36,bz+.66)]);
+  const spout=mark(new THREE.Mesh(new THREE.TubeGeometry(curve,40,.075,20),chrome));g.add(spout);
+  const lever=mark(new THREE.Mesh(new THREE.CapsuleGeometry(.05,.5,6,16),chrome));lever.position.set(bx+.28,by+.5,bz);lever.rotation.z=-1.2;g.add(lever);
+  // proud vody
+  const waterMat=new THREE.MeshPhysicalMaterial({color:0x9fd6f0,transparent:true,opacity:.7,roughness:.05,clearcoat:1});
+  const stream=new THREE.Mesh(new THREE.CylinderGeometry(.035,.028,1,16),waterMat);g.add(stream);
+  const yTop=by+.34,yBot=1.25;stream.scale.y=yTop-yBot;stream.position.set(bx,(yTop+yBot)/2,bz+.66);
+  const drops=[];for(let i=0;i<5;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),waterMat);d.userData.ph=i/5;g.add(d);drops.push(d)}
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(.5,32),waterMat);pool.rotation.x=-Math.PI/2;pool.position.set(bx,1.215,bz+.66);pool.scale.set(1,1,.8);g.add(pool);
+
+  // plynový kotel na stěně
+  const boiler=new THREE.Group();boiler.position.set(2.45,2.35,-1.2);g.add(boiler);
+  const bb=mark(new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(1.35,1.9,.16),{depth:.55,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:6,curveSegments:24}),new THREE.MeshPhysicalMaterial({color:0xf5f5f2,roughness:.3,clearcoat:.8})));boiler.add(bb);
+  const win=new THREE.Mesh(new THREE.PlaneGeometry(.62,.24),new THREE.MeshStandardMaterial({color:0x14301f,emissive:0x2bbf6a,emissiveIntensity:.9,roughness:.3}));win.position.set(-.2,.55,.67);boiler.add(win);
+  const knob=mark(new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.1,40),chrome));knob.rotation.x=Math.PI/2;knob.position.set(.35,-.15,.7);boiler.add(knob);
+  const bar=mark(new THREE.Mesh(new THREE.BoxGeometry(.04,.2,.03),new THREE.MeshStandardMaterial({color:0xa9482a})));bar.position.set(.35,-.08,.77);boiler.add(bar);
+  const plate=new THREE.Mesh(new THREE.PlaneGeometry(.9,.3),new THREE.MeshStandardMaterial({color:0xdfe3e1,roughness:.5}));plate.position.set(-.2,-.2,.67);boiler.add(plate);
+  [-.45,-.15,.15,.45].forEach((x,i)=>{const p=mark(new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.0,20),i===2?new THREE.MeshStandardMaterial({color:0xe3b21c,metalness:.6,roughness:.35}):brass));p.position.set(x,-1.45,.2);boiler.add(p);
+    const nut=mark(new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.1,6),brass));nut.position.set(x,-.97,.2);boiler.add(nut)});
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
+  function size(){const w=host.clientWidth||600,h=host.clientHeight||400;renderer.setSize(w,h,false);cam.aspect=w/h;
+    const a=w/h;cam.userData.d=a<1?15:a<1.5?12:9.6;cam.updateProjectionMatrix()}
+  size();new ResizeObserver(size).observe(host);
+  let vis=true;new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tick)}).observe(host);
+  function draw(t){
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    const a=host.clientWidth/host.clientHeight,d=cam.userData.d;
+    const shift=innerWidth>860?1.7:0; // místo pro kartu vlevo
+    cam.position.set(.4+mx*1.2+Math.sin(t*.0002)*.35,2.6+my*.5,d);
+    cam.lookAt(.5-shift*.0,2.0,0);
+    cam.setViewOffset(host.clientWidth,host.clientHeight,-shift*host.clientWidth*.12,0,host.clientWidth,host.clientHeight);
+    drops.forEach(dr=>{const p=((t*.0011)+dr.userData.ph)%1;dr.position.set(bx+(Math.sin(p*20+dr.userData.ph*9)*.012),yBot+(1-p)*(yTop-yBot),bz+.66);dr.visible=p>.05});
+    pool.scale.set(1+Math.sin(t*.004)*.03,1,.8);
+    knob.rotation.y=Math.sin(t*.0005)*.5;
+    renderer.render(scene,cam);
+  }
+  function tick(t){if(!vis)return;draw(t);requestAnimationFrame(tick)}
+  draw(800);
+  if(!reduce)requestAnimationFrame(tick);
+}
+if(!glOK())host.classList.add('nogl');else{try{build()}catch(e){console.error(e);host.classList.add('nogl')}}
+</script>
+</body>
+</html>

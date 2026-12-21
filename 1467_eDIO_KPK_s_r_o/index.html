@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eDIO KPK s.r.o. – počítačový servis, Olomouc</title>
+<meta name="description" content="eDIO KPK s.r.o., Olomouc: opravy a servis výpočetní techniky pro firmy i soukromé osoby, prodej počítačů, monitorů, tiskáren a kopírek, instalace optických sítí, převod VHS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#070d1f;--bg2:#0d1630;--cy:#35e0d0;--li:#9d8cff;--tx:#dde7ff;--mu:#93a2c9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:300 17px/1.7 'Sora',system-ui,sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden}
+h1,h2,h3,.cp{font-family:'Crimson Pro',Georgia,serif;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
+.strip{background:#101a3d;color:#b8c6ee;font:400 13px/1.3 'Sora',sans-serif;text-align:center;padding:7px 12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stick{position:sticky;top:0;height:100vh;background:radial-gradient(90% 70% at 50% 45%,#16275a 0%,#0a1230 60%,#070d1f 100%)}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{display:none;position:absolute;inset:18%}
+#scene.nogl .fb{display:block}
+.col{padding:0 clamp(18px,4vw,64px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+.logo{font:600 20px 'Sora',sans-serif;text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--cy);font-weight:600}
+.tbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(53,224,208,.6);color:var(--cy);text-decoration:none;font-weight:600;white-space:nowrap}
+.tbtn:hover{background:var(--cy);color:#04211f}
+.first{min-height:calc(100vh - 130px);display:flex;flex-direction:column;justify-content:center;padding:30px 0}
+.eb{font:400 12px 'Sora',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--cy)}
+h1{font-size:clamp(42px,5.2vw,78px);line-height:1;margin:14px 0 16px}
+h1 i{color:var(--li)}
+.first p{color:#bdc9ec;max-width:38ch;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid rgba(190,200,255,.5)}
+.btn.f{background:linear-gradient(135deg,var(--cy),#6fa8ff);color:#04162a;border-color:transparent}
+.btn.f:hover{filter:brightness(1.1)}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+section{padding:clamp(50px,7vw,90px) 0}
+h2{font-size:clamp(34px,4vw,56px);line-height:1.05;margin:10px 0 12px}
+.lead{color:var(--mu)}
+.svc{margin-top:28px;display:grid;gap:12px}
+.svc div{padding:20px 22px;border-radius:20px;background:linear-gradient(110deg,rgba(157,140,255,.16),rgba(53,224,208,.05));border:1px solid rgba(157,140,255,.22)}
+.svc h3{font-size:26px;line-height:1.15;margin-bottom:2px}
+.svc p{color:var(--mu);font-size:15.5px}
+.contact .box{padding:28px;border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(157,140,255,.3)}
+.tel{display:block;font:400 clamp(34px,4.4vw,62px)/1.05 'Crimson Pro',serif;color:#fff;text-decoration:none;margin:12px 0 14px;white-space:nowrap;text-shadow:0 0 28px rgba(53,224,208,.5)}
+.call{display:flex;align-items:center;justify-content:center;min-height:68px;border-radius:999px;background:linear-gradient(135deg,var(--cy),#6fa8ff);color:#04162a;font:600 20px 'Sora',sans-serif;text-decoration:none;margin:10px 0 20px;text-align:center;padding:0 20px}
+.rows small{display:block;font:400 12px 'Sora',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cy)}
+.rows a{text-underline-offset:4px}
+footer{color:#6b7aa6;font-size:14px;padding:24px 0 110px}
+.float{display:none}
+@media(max-width:900px){
+ .layout{display:block}
+ .stick{position:relative;height:46svh;min-height:300px}
+ .first{min-height:0;padding:30px 0 10px}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;align-items:center;border-radius:999px;background:linear-gradient(135deg,var(--cy),#6fa8ff);color:#04162a;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+}
+@media(max-width:420px){.tbtn{padding:0 14px;font-size:15px}.logo{font-size:17px}.tel{font-size:clamp(27px,8.8vw,38px)}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: eDIO KPK s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="layout">
+ <div class="stick"><div id="scene" role="img" aria-label="Trojrozměrná ukázka otevřeného počítače se svítícími ventilátory, z něhož vedou optická vlákna, a vedle točícího se disku">
+  <svg class="fb" viewBox="0 0 220 260" fill="none" stroke="#35e0d0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="40" y="20" width="140" height="220" rx="12"/><circle cx="110" cy="80" r="30"/><circle cx="110" cy="170" r="30" stroke="#9d8cff"/></svg>
+ </div></div>
+ <div class="col">
+  <header>
+   <a class="logo" href="#">eDIO <b>KPK</b> s.r.o.</a>
+   <a class="tbtn" href="tel:+420724829645">724 829 645</a>
+  </header>
+  <main>
+  <div class="first">
+   <div class="eb">Olomouc · počítačový servis</div>
+   <h1>Počítač zase <i>běží jako nový</i></h1>
+   <p>Provádíme opravy a servis výpočetní techniky firmám i soukromým osobám.</p>
+   <div class="acts"><a class="btn f" href="tel:+420724829645">Zavolat 724 829 645</a><a class="btn o" href="#kontakt">Kde nás najdete</a></div>
+  </div>
+  <section>
+   <div class="eb">Co děláme</div>
+   <h2>Od servisu po optickou síť</h2>
+   <p class="lead">Nabízíme odborné poradenství a širokou škálu služeb kolem výpočetní techniky.</p>
+   <div class="svc">
+    <div><h3>Opravy a servis</h3><p>Výpočetní technika pro firmy i soukromé osoby.</p></div>
+    <div><h3>Celkové prohlídky PC</h3><p>Čištění konektorů, kabelů a skříní od prachu.</p></div>
+    <div><h3>Prodej techniky</h3><p>Počítače, monitory, tiskárny a kopírky.</p></div>
+    <div><h3>Optické sítě</h3><p>Instalace optických sítí.</p></div>
+    <div><h3>CD, DVD a VHS</h3><p>Duplikace CD a DVD, převod VHS.</p></div>
+   </div>
+  </section>
+  <section class="contact" id="kontakt">
+   <div class="eb">Kontakt</div>
+   <h2>Zavolejte, poradíme</h2>
+   <div class="box">
+    <a class="tel" href="tel:+420724829645">+420 724 829 645</a>
+    <a class="call" href="tel:+420724829645">Zavolat do servisu</a>
+    <div class="rows"><small>Adresa</small>Střední Novosadská 9/16, 779 00 Olomouc, Nové Sady<br><a href="https://mapy.cz/zakladni?q=St%C5%99edn%C3%AD%20Novosadsk%C3%A1%209%2F16%2C%20779%2000%20Olomouc%2C%20Nov%C3%A9%20Sady" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>
+   </div>
+  </section>
+  </main>
+  <footer>eDIO KPK s.r.o. · Střední Novosadská 9/16, 779 00 Olomouc · ukázkový návrh webu</footer>
+ </div>
+</div>
+<a class="float" href="tel:+420724829645">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ start(); }catch(err){ console.warn(err); host.classList.add('nogl'); }
+function start(){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ if(!renderer.getContext()) throw new Error('no gl');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+ host.insertBefore(renderer.domElement,host.firstChild);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.7;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,80);
+ const key=new THREE.DirectionalLight(0xa9b8ff,1.8); key.position.set(4,7,6); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.radius=5; key.shadow.bias=-0.0004;
+ Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-5,near:1,far:30}); scene.add(key);
+ const glowL=new THREE.PointLight(0x35e0d0,14,9,1.6); glowL.position.set(0,0.4,1.6); scene.add(glowL);
+
+ const shell=new THREE.MeshPhysicalMaterial({color:0x12182e,metalness:0.7,roughness:0.35,clearcoat:0.8});
+ const board=new THREE.MeshStandardMaterial({color:0x0e3a4a,roughness:0.5,metalness:0.4});
+ const alu=new THREE.MeshPhysicalMaterial({color:0x9aa6c8,metalness:1,roughness:0.3});
+ const blk=new THREE.MeshStandardMaterial({color:0x080a14,roughness:0.5});
+ const P=new THREE.Group(); scene.add(P);
+ const CW=3.0,CH=3.5,CD=1.7;
+ const add=(g,m,x,y,z,parent=P)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;parent.add(o);return o;};
+ add(new RoundedBoxGeometry(CW,CH,0.1,3,0.03),board,0,0,-CD/2);
+ add(new RoundedBoxGeometry(CW,0.1,CD,3,0.03),shell,0,CH/2,0);
+ add(new RoundedBoxGeometry(CW,0.1,CD,3,0.03),shell,0,-CH/2,0);
+ add(new RoundedBoxGeometry(0.1,CH,CD,3,0.03),shell,-CW/2,0,0);
+ add(new RoundedBoxGeometry(0.1,CH,CD,3,0.03),shell,CW/2,0,0);
+ add(new RoundedBoxGeometry(2.4,2.6,0.05,3,0.04),new THREE.MeshStandardMaterial({color:0x123b2f,roughness:0.5,metalness:0.3}),0.1,0.1,-CD/2+0.08);
+ add(new RoundedBoxGeometry(0.6,0.7,0.5,3,0.04),alu,0.55,0.75,-CD/2+0.36);
+ for(let i=0;i<4;i++) add(new RoundedBoxGeometry(0.07,0.8,0.22,2,0.01),new THREE.MeshStandardMaterial({color:0x222a4a,emissive:0x6a5cff,emissiveIntensity:0.9}),1.05+i*0.12,0.8,-CD/2+0.26);
+ add(new RoundedBoxGeometry(2.3,0.45,0.9,4,0.06),new THREE.MeshPhysicalMaterial({color:0x1b2140,metalness:0.8,roughness:0.3}),0.1,-0.55,-0.1);
+ add(new RoundedBoxGeometry(2.1,0.04,0.04,2,0.01),new THREE.MeshBasicMaterial({color:0x35e0d0}),0.1,-0.55,0.37);
+ add(new RoundedBoxGeometry(0.9,0.25,0.8,3,0.04),blk,0.1,-1.3,-0.2);
+
+ const fans=[]; const ringMats=[];
+ function fan(r,x,y,z){
+  const g=new THREE.Group(); g.position.set(x,y,z); P.add(g);
+  const frame=new THREE.Mesh(new THREE.TorusGeometry(r,0.04,12,48),blk); g.add(frame);
+  const m=new THREE.MeshBasicMaterial({color:0x35e0d0}); ringMats.push(m);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(r*0.92,0.018,8,48),m); ring.position.z=0.03; g.add(ring);
+  const rot=new THREE.Group(); g.add(rot);
+  for(let i=0;i<7;i++){const b=new THREE.Mesh(new RoundedBoxGeometry(r*0.5,r*0.22,0.02,2,0.01),new THREE.MeshStandardMaterial({color:0x1a1f3c,roughness:0.4,metalness:0.5}));const a=i*Math.PI*2/7;b.position.set(Math.cos(a)*r*0.5,Math.sin(a)*r*0.5,0);b.rotation.z=a;b.rotation.x=0.5;rot.add(b);}
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(r*0.2,r*0.2,0.06,20),blk); hub.rotation.x=Math.PI/2; rot.add(hub);
+  fans.push(rot); return g;
+ }
+ fan(0.5,-1.05,1.0,0.0); fan(0.5,-1.05,0.0,0.0); fan(0.5,-1.05,-1.0,0.0); fan(0.55,0.55,0.75,-CD/2+0.65);
+
+ // vlákna
+ const fibers=[]; const pulses=[];
+ for(let i=0;i<6;i++){
+  const s=(i-2.5);
+  const pts=[new THREE.Vector3(0.3+s*0.08,-1.3,-0.3),new THREE.Vector3(0.7+s*0.12,-1.85,0.3),new THREE.Vector3(2.0+s*0.2,-1.8,0.8+s*0.2),new THREE.Vector3(3.5+s*0.3,-1.78,0.2+s*0.4),new THREE.Vector3(5.2+s*0.4,-1.78,-1.4+s*0.5)];
+  pts.forEach(q=>{if(q.x>1)q.x=1+(q.x-1)*0.55;});const c=new THREE.CatmullRomCurve3(pts);
+  const mat=new THREE.MeshStandardMaterial({color:i%2?0x9d8cff:0x35e0d0,emissive:i%2?0x9d8cff:0x35e0d0,emissiveIntensity:0.8,roughness:0.3,transparent:true,opacity:0.9});
+  const t=new THREE.Mesh(new THREE.TubeGeometry(c,80,0.03,8,false),mat); P.add(t);
+  const p=new THREE.Mesh(new THREE.SphereGeometry(0.05,12,10),new THREE.MeshBasicMaterial({color:0xffffff})); p.userData={c,o:i*0.19}; P.add(p); pulses.push(p);
+ }
+ // disk
+ const disk=new THREE.Group(); disk.position.set(2.5,1.5,1.2); P.add(disk);
+ const dg=new THREE.Mesh(new THREE.RingGeometry(0.22,1.0,64),new THREE.MeshPhysicalMaterial({color:0xe4ebff,metalness:0.6,roughness:0.15,emissive:0x2a3a8a,emissiveIntensity:0.6,iridescence:1,iridescenceIOR:1.8,side:THREE.DoubleSide,clearcoat:1})); disk.add(dg);
+ const dc=new THREE.Mesh(new THREE.RingGeometry(0.1,0.22,32),new THREE.MeshBasicMaterial({color:0x0a1230,side:THREE.DoubleSide})); disk.add(dc);
+ disk.rotation.x=-0.5; disk.rotation.y=-0.5;
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(12,48),new THREE.ShadowMaterial({opacity:0.35})); floor.rotation.x=-Math.PI/2; floor.position.y=-CH/2-0.06; floor.receiveShadow=true; scene.add(floor);
+ const NS=200,sp=new Float32Array(NS*3); for(let i=0;i<NS;i++){sp[i*3]=(Math.random()-.5)*26;sp[i*3+1]=(Math.random()-.5)*14;sp[i*3+2]=-6-Math.random()*8;}
+ const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+ scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xaabbff,size:0.06,transparent:true,opacity:0.7})));
+
+ let mx=0,my=0,tx=0,ty=0;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+ let dist=14;
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;dist=w/h>1?14.5:(w/h>0.8?17.5:(w/h>0.6?19:23));cam.updateProjectionMatrix();}
+ const col=new THREE.Color();
+ function update(t){
+  const s=reduce?1.5:t*0.001;
+  fans.forEach((f,i)=>{f.rotation.z=-s*(3+i*0.3);});
+  ringMats.forEach((m,i)=>{m.color.setHSL((s*0.08+i*0.12)%1,0.9,0.6);});
+  glowL.color.setHSL((s*0.08)%1,0.9,0.6);
+  pulses.forEach(p=>{const u=(s*0.25+p.userData.o)%1;p.position.copy(p.userData.c.getPoint(u));});
+  disk.rotation.z=s*0.8; disk.position.y=1.5+Math.sin(s*0.8)*0.12;
+  P.rotation.y=reduce?-0.35:-0.35+Math.sin(s*0.3)*0.25;
+ }
+ function place(){const a=tx*0.4;cam.position.set(Math.sin(a)*dist*0.2+0.9,0.6-ty*1.4,dist);cam.lookAt(0.7,-0.25,0);}
+ size(); addEventListener('resize',()=>{size();place();renderer.render(scene,cam);});
+ let vis=true; new IntersectionObserver(en=>{vis=en[0].isIntersecting;}).observe(host);
+ function frame(t){if(vis){tx+=(mx-tx)*0.04;ty+=(my-ty)*0.04;update(t);place();renderer.render(scene,cam);}requestAnimationFrame(frame);}
+ update(0); place(); renderer.render(scene,cam);
+ if(!reduce) requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

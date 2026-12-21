@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedikúra Eva – Jeseník</title>
+<meta name="description" content="Mokrá i přístrojová pedikúra, lakování nehtů, gel lak, nehtová rovnátka a dárkové poukazy. Masarykovo nám. 152/18, Jeseník.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#3a2b4a;--pink:#ff9ec4;--lilac:#b9a3ff;--peach:#ffd3b0;--mint:#a9ecd6;--bg:#fff7fb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #7a4dff;outline-offset:3px;border-radius:10px}
+.demo{background:var(--ink);color:#f6e9ff;font-size:13px;text-align:center;padding:7px 14px}
+.stage{position:relative;min-height:min(820px,100vh);background:linear-gradient(135deg,#ffe3f0 0%,#e6dcff 50%,#d5f6ea 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,56px)}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:23px;text-decoration:none;white-space:nowrap}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#fff;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(122,77,255,.18)}
+.card{position:relative;z-index:4;margin:clamp(10px,4vw,56px) clamp(18px,5vw,80px) 60px;max-width:560px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.9);border-radius:44px;padding:clamp(26px,4vw,48px);box-shadow:0 30px 80px rgba(122,77,255,.18)}
+.pill{display:inline-block;background:linear-gradient(90deg,var(--pink),var(--lilac));color:#fff;padding:5px 16px;border-radius:99px;font-weight:800;font-size:13px;margin-bottom:16px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(38px,5vw,66px);line-height:1.02;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,#ff6fa8,#8d6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:18px 0 26px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;background:linear-gradient(90deg,#ff7fb2,#9a78ff);color:#fff;font-weight:800;text-decoration:none;font-size:17px;box-shadow:0 14px 30px rgba(154,120,255,.4)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:none;margin-left:8px}
+section{padding:clamp(50px,7vw,100px) clamp(18px,5vw,80px)}
+.in{max-width:1100px;margin:0 auto}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
+.svc{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:30px}
+.s{padding:26px;border-radius:30px;font-weight:700;font-size:19px;line-height:1.3;grid-column:span 2;min-height:120px;display:flex;align-items:flex-end}
+.s:nth-child(1){background:#ffe0ee;grid-column:span 3;border-radius:44px 20px 44px 20px}
+.s:nth-child(2){background:#e6defd;grid-column:span 3;border-radius:20px 44px 20px 44px}
+.s:nth-child(3){background:#d9f6ec}
+.s:nth-child(4){background:#ffe9d6}
+.s:nth-child(5){background:#e1ecff;grid-column:span 2}
+.s:nth-child(6){background:linear-gradient(135deg,#ff9ec4,#b9a3ff);color:#fff;grid-column:span 6;min-height:90px;align-items:center;justify-content:center;text-align:center}
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-top:32px;align-items:center}
+.gal img{width:100%;display:block;object-fit:cover;box-shadow:0 20px 50px rgba(122,77,255,.15)}
+.gal img:nth-child(1){aspect-ratio:3/4;border-radius:120px 120px 30px 30px}
+.gal img:nth-child(2){aspect-ratio:1;border-radius:50%}
+.gal img:nth-child(3){aspect-ratio:3/4;border-radius:30px 30px 120px 120px}
+.gal img:nth-child(4){display:none}
+.kontakt{background:linear-gradient(135deg,#ffe3f0,#e6dcff);border-radius:60px 60px 0 0;text-align:center}
+.phone{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(34px,7vw,84px);text-decoration:none;line-height:1.1;margin:14px 0 22px;white-space:nowrap;letter-spacing:-.02em}
+.kontakt p{margin-bottom:6px}
+.kontakt a.l{font-weight:800;color:#6a42e0}
+.big{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 48px;border-radius:99px;background:linear-gradient(90deg,#ff7fb2,#9a78ff);color:#fff;font-size:22px;font-weight:800;text-decoration:none;margin:18px 0 22px;box-shadow:0 18px 40px rgba(154,120,255,.4)}
+footer{background:#e6dcff;text-align:center;padding:20px 18px 100px;font-size:14px}
+.fab{display:none}
+@media(max-width:860px){
+ .stage{min-height:0;padding-bottom:20px}
+ #scene{position:relative;height:380px;order:2}
+ .stage{display:flex;flex-direction:column}
+ header{order:0}.card{order:1;margin:6px 14px 0}
+ .svc{grid-template-columns:1fr 1fr}.s,.s:nth-child(1),.s:nth-child(2),.s:nth-child(5){grid-column:span 2}.s:nth-child(3),.s:nth-child(4){grid-column:span 1}.s{font-size:17px;padding:20px}
+ .gal{grid-template-columns:1fr 1fr}.gal img:nth-child(1){grid-column:span 2;aspect-ratio:4/3;border-radius:60px 60px 24px 24px}
+ .gal img:nth-child(3){border-radius:24px 24px 60px 60px}
+ .btn.o{margin-left:0;margin-top:10px}
+ .tel{padding:0 14px;font-size:15px}
+ .kontakt{border-radius:36px 36px 0 0}
+ .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:20;min-height:54px;padding:0 26px;border-radius:99px;background:linear-gradient(90deg,#ff7fb2,#9a78ff);color:#fff;font-weight:800;text-decoration:none;align-items:center;box-shadow:0 10px 28px rgba(80,40,160,.4)}
+}
+@media(max-width:400px){.logo{font-size:19px}.tel{font-size:14px;padding:0 12px}.phone{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Pedikúra Eva – návrh k nezávaznému posouzení</div>
+<div class="stage">
+ <div id="scene" aria-label="Trojrozměrná lahvička laku na nehty s vznášejícími se kapkami">
+  <div class="fb"><svg viewBox="0 0 200 260" width="40%" role="img" aria-label="Lak na nehty"><rect x="50" y="110" width="100" height="120" rx="30" fill="#ff7fb2"/><rect x="82" y="30" width="36" height="86" rx="10" fill="#3a2b4a"/></svg></div>
+ </div>
+ <header>
+  <a class="logo" href="#top">Pedikúra Eva</a>
+  <a class="tel" href="tel:+420721602878">721 602 878</a>
+ </header>
+ <div class="card" id="top">
+  <span class="pill">Jeseník · Masarykovo nám.</span>
+  <h1>Nohy jako <span>z pohádky</span></h1>
+  <p class="lead">Mokrá i přístrojová pedikúra, lakování nehtů, gel lak a nehtová rovnátka. Přijďte si odpočinout do světlého studia.</p>
+  <a class="btn" href="tel:+420721602878">Zavolat</a><a class="btn o" href="#kontakt">Kontakt</a>
+ </div>
+</div>
+
+<main>
+<section>
+ <div class="in">
+  <h2>Co nabízím</h2>
+  <p>Péče o nohy i nehty na jednom místě.</p>
+  <div class="svc">
+   <div class="s">Mokrá pedikúra</div>
+   <div class="s">Přístrojová pedikúra</div>
+   <div class="s">Lakování nehtů</div>
+   <div class="s">Gel lak na nehtech nohou</div>
+   <div class="s">Nehtová rovnátka na zarůstající nehty</div>
+   <div class="s">Dárkové poukazy</div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="in">
+  <h2>Studio</h2>
+  <p>Světlý prostor s pohodlným křeslem a bílým nábytkem.</p>
+  <div class="gal">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_QK_3/AKQgBS.jpeg?fl=res,1200,,3" alt="Pedikúrní křeslo v bílém studiu" loading="lazy" width="900" height="1200">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_QL_0/Li0Vi4.jpeg?fl=res,1200,,3" alt="Čekací koutek se dvěma křesly a stolkem" loading="lazy" width="900" height="900">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_QK_3/bgbgBT.jpeg?fl=res,1200,,3" alt="Pracovní kout studia u okna" loading="lazy" width="900" height="1200">
+  </div>
+ </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+ <div class="in">
+  <h2>Objednejte se</h2>
+  <a class="phone" href="tel:+420721602878">+420 721 602 878</a>
+  <p>Masarykovo nám. 152/18, 790 01 Jeseník</p>
+  <p><a class="l" href="https://mapy.cz/zakladni?q=Masarykovo%20n%C3%A1m.%20152%2F18%2C%20790%2001%20Jesen%C3%ADk" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+  <a class="big" href="tel:+420721602878">Zavolat</a>
+ </div>
+</section>
+</main>
+<footer>Pedikúra Eva · Masarykovo nám. 152/18, Jeseník</footer>
+<a class="fab" href="tel:+420721602878">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{start();}catch(err){host.classList.add('nogl');}
+function start(){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(-3,6,6);scene.add(key);
+ scene.add(new THREE.HemisphereLight(0xffffff,0xd9c7ff,.8));
+ const bottle=new THREE.Group();
+ const GLASS=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,transmission:.6,thickness:.9,ior:1.45,transparent:true,opacity:.55,clearcoat:1,envMapIntensity:1.6});
+ const LIQ=new THREE.MeshPhysicalMaterial({color:0xff5f9e,roughness:.12,clearcoat:1,clearcoatRoughness:.05,metalness:.05});
+ // tělo lahvičky: zaoblený hranol přes ExtrudeGeometry s bevelem
+ function rr(w,h,r){const s=new THREE.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return s;}
+ const bo={depth:1.2,bevelEnabled:true,bevelThickness:.2,bevelSize:.2,bevelSegments:10,curveSegments:32};
+ const shell=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(1.9,2.1,.5),bo),GLASS);shell.position.set(0,1.05,-.6);bottle.add(shell);
+ const inner=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(1.6,1.6,.42),{...bo,depth:.92,bevelThickness:.15,bevelSize:.15}),LIQ);inner.position.set(0,.85,-.46);bottle.add(inner);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.42,.5,.4,48),GLASS);neck.position.y=2.5;bottle.add(neck);
+ // víčko – soustruh s profilem
+ const prof=[[0,0],[.5,0],[.56,.06],[.56,1.55],[.5,1.7],[.36,1.75],[0,1.75]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const cap=new THREE.Mesh(new THREE.LatheGeometry(prof,64),new THREE.MeshPhysicalMaterial({color:0x2b1d3d,roughness:.25,metalness:.2,clearcoat:1}));cap.position.y=2.65;bottle.add(cap);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.53,.04,16,64),new THREE.MeshStandardMaterial({color:0xf3d9b0,metalness:1,roughness:.2}));ring.rotation.x=Math.PI/2;ring.position.y=2.68;bottle.add(ring);
+ bottle.position.set(0,-1.6,0);bottle.rotation.z=-.08;
+ const holder=new THREE.Group();holder.add(bottle);scene.add(holder);
+ // kapky
+ const cols=[0xff7fb2,0xb9a3ff,0xffc9a1,0x8fe3c8,0xff9ec4];
+ const drops=[];
+ for(let i=0;i<16;i++){
+  const r=.14+Math.random()*.28;
+  const d=new THREE.Mesh(new THREE.SphereGeometry(r,40,28),new THREE.MeshPhysicalMaterial({color:cols[i%5],roughness:.08,clearcoat:1,clearcoatRoughness:.03,transmission:.15,envMapIntensity:1.8}));
+  const a=Math.random()*6.28,rad=2.6+Math.random()*2.4;
+  d.userData={a,rad,y:-1.5+Math.random()*4.4,sp:.1+Math.random()*.2,ph:Math.random()*6};
+  scene.add(d);drops.push(d);}
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+ let wide=true;
+ function size(){const w=host.clientWidth||1200,h=host.clientHeight||800;renderer.setSize(w,h,false);cam.aspect=w/h;wide=w/h>1.1;cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ const clock=new THREE.Clock();
+ function draw(){
+  const t=reduce?1.2:clock.getElapsedTime();
+  holder.rotation.y=t*.35+mx*.6;holder.position.y=Math.sin(t*.9)*.12;
+  holder.position.x=wide?3.4:0;
+  drops.forEach(d=>{const u=d.userData;const a=u.a+t*u.sp;d.position.set((wide?3.4:0)+Math.cos(a)*u.rad*.8,u.y+Math.sin(t*.8+u.ph)*.3,Math.sin(a)*u.rad*.6);});
+  cam.position.set(mx*1.5,1.2-my,wide?13:15);cam.lookAt(wide?2:0,.2,0);
+  renderer.render(scene,cam);
+  if(!reduce)requestAnimationFrame(draw);}
+ draw();
+}
+</script>
+</body>
+</html>

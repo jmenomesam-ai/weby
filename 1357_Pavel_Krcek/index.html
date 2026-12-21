@@ -64,7 +64,7 @@ label{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:.88
 input,textarea{font:inherit;padding:.8rem 1.1rem;border-radius:18px;border:2px solid #d3e3b8;background:#fbfdf5;color:var(--ink);width:100%;min-height:48px}
 textarea{min-height:110px;resize:vertical}
 footer{padding:24px 16px 96px;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;color:var(--mut)}
-.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 26px;border-radius:99px;background:var(--deep);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 12px 30px rgba(31,77,54,.5)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 26px;border-radius:99px;background:var(--lime);color:var(--deep);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-decoration:none;align-items:center;box-shadow:0 12px 30px rgba(31,77,54,.5)}
 @media(max-width:860px){
  nav a:not(.tel){display:none}
  .hero,.pairs,.cg{grid-template-columns:1fr}
@@ -167,18 +167,18 @@ function start(){
  const frame=new THREE.Mesh(new THREE.TubeGeometry(frameC,30,.035,8,false),new THREE.MeshStandardMaterial({color:0xc9ced3,metalness:1,roughness:.3})); frame.castShadow=true; roller.add(frame);
  const grip=new THREE.Mesh(new THREE.CapsuleGeometry(.1,1.2,8,20),new THREE.MeshPhysicalMaterial({color:0x1f4d36,roughness:.35,clearcoat:.7})); grip.position.set(RL/2+.4,-1.25,2.1); grip.rotation.x=-.9; grip.castShadow=true; roller.add(grip);
  // kbelík
- const bucket=new THREE.Mesh(new THREE.CylinderGeometry(.75,.62,1.1,40,1,true),new THREE.MeshStandardMaterial({color:0xcfd5d8,metalness:.8,roughness:.35,side:THREE.DoubleSide})); bucket.position.set(-3.2,-1.4,.9); bucket.castShadow=true; rig.add(bucket);
- const bot=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.05,40),bucket.material); bot.position.set(-3.2,-1.95,.9); rig.add(bot);
- const paint=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.03,40),new THREE.MeshPhysicalMaterial({color:0x6fae63,roughness:.15,clearcoat:1})); paint.position.set(-3.2,-.95,.9); rig.add(paint);
+ const bucket=new THREE.Mesh(new THREE.CylinderGeometry(.75,.62,1.1,40,1,true),new THREE.MeshStandardMaterial({color:0xcfd5d8,metalness:.8,roughness:.35,side:THREE.DoubleSide})); bucket.position.set(-3.0,-1.4,.9); bucket.castShadow=true; rig.add(bucket);
+ const bot=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.05,40),bucket.material); bot.position.set(-3.0,-1.95,.9); rig.add(bot);
+ const paint=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.03,40),new THREE.MeshPhysicalMaterial({color:0x6fae63,roughness:.15,clearcoat:1})); paint.position.set(-3.0,-.95,.9); rig.add(paint);
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,6),new THREE.ShadowMaterial({opacity:.22})); floor.rotation.x=-Math.PI/2; floor.position.y=-2.0; floor.receiveShadow=true; scene.add(floor);
  const key=new THREE.DirectionalLight(0xfff4e0,2.4); key.position.set(-4,6,7); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.radius=6; Object.assign(key.shadow.camera,{left:-7,right:7,top:6,bottom:-4}); scene.add(key);
  let mx=0,my=0,tx=0,ty=0;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
- function size(){const w=host.clientWidth,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,.3,13.8);camera.lookAt(-.4,-.1,0);camera.updateProjectionMatrix();}
+ function size(){const w=host.clientWidth,h=host.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,.4,16.2);camera.lookAt(-.3,-.2,0);camera.updateProjectionMatrix();}
  new ResizeObserver(size).observe(host); size();
  // malování: 3 sloupce, každý odspodu nahoru a zpět; obraz se vykresluje deterministicky podle času
  const passes=3, passT=2.8, total=passes*passT, hold=2.4, period=total+hold+1.2;
- const wy=v=>(.5-v)*WALLH;
+ const wy=v=>(.5-v)*WALLH; const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
  function fillCol(q,y0,y1){const wpx=RL/WALLW*CW; const x0=((-WALLW/2+RL/2+q*RL)/WALLW+.5)*CW-wpx/2; g.fillStyle=cols[q]; const t0=(.5-Math.max(y0,y1)/WALLH)*CH, t1=(.5-Math.min(y0,y1)/WALLH)*CH; g.fillRect(x0,t0,wpx,t1-t0);}
  function draw(t){
   mx+=(tx-mx)*.05; my+=(ty-my)*.05;
@@ -194,9 +194,14 @@ function start(){
    fillCol(p,yb,u<.5?ry:yt);
   }else{
    for(let q=0;q<passes;q++)fillCol(q,yb,yt);
-   rx=WALLW/2-RL/2; ry=-1.9; roller.visible=T<total+hold;
+   rx=WALLW/2-RL/2; ry=-1.9;
   }
-  roller.position.set(rx,ry,.33);
+  // váleček se vrací k plechovce a po novém kole z ní zase vyjíždí
+  const rest=new THREE.Vector3(-2.9,.05,.9), lerp=Math.min(1,Math.max(0,(T-total)/.9));
+  let pz=.33;
+  if(T>=total){const k=ease(lerp); rx+= (rest.x-rx)*k; ry+=(rest.y-ry)*k; pz+=(rest.z-pz)*k;}
+  else if(T<.9){const k=ease(1-T/.9); rx+= (rest.x-rx)*k; ry+=(rest.y-ry)*k; pz+=(rest.z-pz)*k;}
+  roller.position.set(rx,ry,pz);
   fur.rotation.y=-ry*3.2;
   tex.needsUpdate=true;
   rig.rotation.y=Math.sin(t*.3)*.12+mx*.3; rig.rotation.x=my*.08;

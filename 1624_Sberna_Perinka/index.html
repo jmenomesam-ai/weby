@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sběrna Peřinka – prádlo, peří a péřové peřiny v Jeseníku</title>
+<meta name="description" content="Praní prádla, čištění a opravy oděvů, čištění peří a šití péřových dek a polštářů. Sběrna Peřinka, nám. Svobody 1348/5a, Jeseník.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f7f4ee;--wood:#d8bd96;--wood2:#b8956a;--sage:#8ea88c;--sage-d:#4f6b50;--sage-l:#e3ebdf;--ink:#2a302b;--mute:#667064}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:hidden;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
+.demo{background:var(--ink);color:#e9efe6;font-size:13px;text-align:center;padding:7px 14px;letter-spacing:.02em}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(18px,4vw,56px);position:relative;z-index:5}
+.logo{font-family:'Fraunces',serif;font-size:24px;font-weight:600;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--sage-d)}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--sage-d);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:min(760px,calc(100vh - 110px));align-items:stretch}
+.hero-txt{padding:clamp(24px,5vw,72px) clamp(18px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--sage-d);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(40px,5.2vw,76px);line-height:1.04;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--sage-d)}
+.lead{margin:22px 0 30px;max-width:30em;color:var(--mute);font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--sage-d);background:var(--sage-d);color:#fff;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--sage-d)}
+.rate{margin-top:26px;font-size:14px;color:var(--mute)}
+.rate b{color:var(--sage-d)}
+#scene{position:relative;background:linear-gradient(160deg,#e8efe4,#cfdcca);border-radius:48px 0 0 48px;overflow:hidden;min-height:480px}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+section{padding:clamp(56px,8vw,110px) clamp(18px,5vw,72px)}
+.wrap{max-width:1120px;margin:0 auto}
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(30px,3.8vw,52px);line-height:1.1;letter-spacing:-.01em;margin-bottom:18px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
+.about p{color:var(--mute);margin-bottom:14px}
+.big{font-family:'Fraunces',serif;font-size:clamp(24px,2.6vw,34px);line-height:1.3;color:var(--ink)}
+.band{background:var(--sage-l);border-radius:48px;margin:0 clamp(10px,2vw,28px)}
+.svc{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,5vw,72px);margin-top:34px}
+.svc li{display:flex;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(79,107,80,.28);font-size:19px}
+.svc li i{font-family:'Fraunces',serif;font-style:normal;color:var(--sage-d);font-size:15px;min-width:28px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px)}
+.phone{display:block;font-family:'Fraunces',serif;font-size:clamp(34px,5vw,58px);text-decoration:none;color:var(--sage-d);line-height:1.1;margin:10px 0 18px;white-space:nowrap}
+.cinfo p{margin-bottom:8px;overflow-wrap:anywhere}
+.cinfo a.l{color:var(--sage-d);font-weight:700}
+form{display:grid;gap:14px;background:#fff;padding:clamp(20px,3vw,34px);border-radius:28px;box-shadow:0 18px 50px rgba(60,80,60,.1)}
+label{font-size:14px;font-weight:700;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border:1.5px solid #cdd6ca;border-radius:12px;background:#fbfcfa;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{padding:30px clamp(18px,5vw,72px) 100px;color:var(--mute);font-size:14px;text-align:center}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}
+ #scene{border-radius:36px 36px 0 0;min-height:400px;order:2}
+ .about,.contact{grid-template-columns:1fr}
+ .svc{grid-template-columns:1fr}
+ .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:20;min-height:54px;padding:0 24px;border-radius:99px;background:var(--sage-d);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+ .tel{padding:0 14px;font-size:15px}
+}
+@media(max-width:400px){.logo{font-size:20px}.tel{font-size:14px;padding:0 12px}.phone{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Sběrna Peřinka – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="logo" href="#top">Sběrna <span>Peřinka</span></a>
+ <a class="tel" href="tel:+420724240942">724 240 942</a>
+</header>
+<main id="top">
+<div class="hero">
+ <div class="hero-txt">
+  <div class="eyebrow">Jeseník · prádlo, peří, peřiny</div>
+  <h1>Měkké spaní začíná <em>čistým peřím</em></h1>
+  <p class="lead">Praní prádla, čištění a opravy oděvů, čištění peří a šití péřových dek a polštářů. Vše na jednom místě v centru Jeseníku.</p>
+  <div class="cta"><a class="btn" href="tel:+420724240942">Zavolat</a><a class="btn ghost" href="#kontakt">Napsat zprávu</a></div>
+  <p class="rate"><b>100 % spokojenosti</b> · 1 hodnocení na Firmy.cz</p>
+ </div>
+ <div id="scene" aria-label="Trojrozměrný polštář s vznášejícím se peřím">
+  <div class="fb"><svg viewBox="0 0 400 300" width="80%" role="img" aria-label="Polštář"><ellipse cx="200" cy="250" rx="150" ry="18" fill="#a9bca5" opacity=".5"/><rect x="60" y="90" width="280" height="140" rx="60" fill="#fff"/><path d="M80 120q120 30 240 0" stroke="#d7e1d3" stroke-width="3" fill="none"/></svg></div>
+ </div>
+</div>
+
+<section>
+ <div class="wrap about">
+  <div>
+   <div class="eyebrow">Co děláme</div>
+   <h2>Od praní po šití peřin</h2>
+  </div>
+  <div>
+   <p class="big">Sběrna Peřinka pečuje o prádlo, oděvy i peří. Šije péřové deky a polštáře a prodává peřiny, přikrývky a ložní prádlo pro děti i dospělé.</p>
+   <p>Drobné opravy batohů a výměnu zipů zvládneme také. Stačí přijít na nám. Svobody nebo zavolat.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="eyebrow">Služby</div>
+  <h2>Všechno, co vaše textilie potřebují</h2>
+  <ul class="svc">
+   <li><i>01</i>Praní prádla</li>
+   <li><i>02</i>Čištění a opravy oděvů</li>
+   <li><i>03</i>Čištění peří</li>
+   <li><i>04</i>Šití péřových dek a polštářů</li>
+   <li><i>05</i>Drobné opravy batohů, výměna zipů</li>
+   <li><i>06</i>Prodej peřin, přikrývek a ložního prádla</li>
+  </ul>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wrap contact">
+  <div class="cinfo">
+   <div class="eyebrow">Kontakt</div>
+   <h2>Přijďte, nebo zavolejte</h2>
+   <a class="phone" href="tel:+420724240942">+420 724 240 942</a>
+   <p><a class="l" href="mailto:nada.kubinova@seznam.cz">nada.kubinova@seznam.cz</a></p>
+   <p>nám. Svobody 1348/5a, 790 01 Jeseník</p>
+   <p><a class="l" href="https://mapy.cz/zakladni?q=n%C3%A1m.%20Svobody%201348%2F5a%2C%20790%2001%20Jesen%C3%ADk" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon nebo e-mail<input name="kontakt" required></label>
+   <label>Zpráva<textarea name="zprava" required></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Sběrna Peřinka · nám. Svobody 1348/5a, Jeseník</footer>
+<a class="fab" href="tel:+420724240942">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nKontakt: '+d.get('kontakt')+'\n\n'+d.get('zprava');
+location.href='mailto:nada.kubinova@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{start();}catch(err){host.classList.add('nogl');}
+function start(){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xfff3e0,2.2);sun.position.set(-4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=9;sun.shadow.camera.left=-6;sun.shadow.camera.right=6;sun.shadow.camera.top=6;sun.shadow.camera.bottom=-6;scene.add(sun);scene.add(new THREE.HemisphereLight(0xffffff,0xd8bd96,1.5));
+ // podlaha ze světlého dřeva (pruhy z canvasu)
+ const cv=document.createElement('canvas');cv.width=512;cv.height=512;const cx=cv.getContext('2d');
+ for(let i=0;i<8;i++){cx.fillStyle=['#dcc3a0','#d3b78f','#e0c8a6','#d8bd96'][i%4];cx.fillRect(0,i*64,512,64);cx.fillStyle='rgba(120,85,45,.12)';for(let k=0;k<26;k++)cx.fillRect(Math.random()*512,i*64+Math.random()*62,40+Math.random()*120,1);cx.fillStyle='rgba(90,60,30,.25)';cx.fillRect(0,i*64,512,2);}
+ const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,2);tex.colorSpace=THREE.SRGBColorSpace;
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({map:tex,roughness:.7}));floor.rotation.x=-Math.PI/2;floor.position.y=-.55;floor.receiveShadow=true;scene.add(floor);
+ // polštář: superelipsoid z koule
+ function pillow(w,d,h,col){
+  const g=new THREE.SphereGeometry(1,96,64);const p=g.attributes.position;const n=2.4;
+  for(let i=0;i<p.count;i++){
+   let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+   const f=v=>Math.sign(v)*Math.pow(Math.abs(v),2/n);
+   x=f(x);y=f(y);z=f(z);
+   const edge=Math.max(Math.abs(x),Math.abs(z));
+   const puff=1-.62*Math.pow(edge,3);
+   let yy=y*h*puff;
+   const corner=Math.abs(x)*Math.abs(z);
+   yy+=Math.sign(y)*Math.sin(x*3.1)*Math.sin(z*3.1)*.012;
+   p.setXYZ(i,x*w,yy,z*d);
+   if(corner>.7){p.setY(i,p.getY(i)*(1-.25*(corner-.7)));}
+  }
+  g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:col,roughness:.9,sheen:.6,sheenRoughness:.6,envMapIntensity:1.6,sheenColor:new THREE.Color(0xffffff)}));
+  m.castShadow=m.receiveShadow=true;return m;}
+ const root=new THREE.Group();scene.add(root);
+ const p1=pillow(1.75,1.2,.5,0xffffff);p1.position.set(0,0,0);p1.rotation.y=.2;root.add(p1);
+ const p2=pillow(1.55,1.1,.46,0xdbe7d6);p2.position.set(.25,.82,-.1);p2.rotation.set(.04,-.35,.05);root.add(p2);
+ // pírko
+ const sh=new THREE.Shape();sh.moveTo(0,0);sh.bezierCurveTo(.2,.35,.26,.9,0,1.5);sh.bezierCurveTo(-.26,.9,-.2,.35,0,0);
+ const fg=new THREE.ShapeGeometry(sh,16);
+ const fm=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.55,roughness:.9,side:THREE.DoubleSide});
+ const qm=new THREE.MeshStandardMaterial({color:0xe9e2d2,roughness:.6});
+ const feathers=[];
+ for(let i=0;i<34;i++){
+  const g=new THREE.Group();const f=new THREE.Mesh(fg,fm);const q=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,1.55,6),qm);q.position.y=.75;g.add(f,q);
+  const s=.28+Math.random()*.22;g.scale.setScalar(s);
+  g.userData={x:(Math.random()-.5)*5.4,y:Math.random()*5.2-.4,z:(Math.random()-.5)*3.6,sp:.12+Math.random()*.16,ph:Math.random()*6.28,rs:.4+Math.random()*.8};
+  g.traverse(o=>{if(o.isMesh)o.castShadow=false;});
+  scene.add(g);feathers.push(g);}
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+ let narrow=false;
+ function size(){const w=host.clientWidth||800,h=host.clientHeight||700;renderer.setSize(w,h,false);cam.aspect=w/h;narrow=w/h<.9;cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ const clock=new THREE.Clock();
+ function draw(){
+  const t=reduce?2:clock.getElapsedTime();
+  root.rotation.y=Math.sin(t*.3)*.25+mx*.4;root.position.y=Math.sin(t*.8)*.06;
+  p2.position.y=.82+Math.sin(t*.8+1)*.04;
+  feathers.forEach(g=>{const u=g.userData;const yy=((u.y-t*u.sp)%5.6+5.6)%5.6-.5;
+   g.position.set(u.x+Math.sin(t*.6+u.ph)*.5,yy,u.z);g.rotation.set(Math.sin(t*u.rs+u.ph)*1.1,t*u.rs*.5+u.ph,Math.cos(t*u.rs+u.ph)*.9);});
+  const dist=narrow?11.5:9;cam.position.set(Math.sin(mx*.9)*2.2,2.6-my*.8+(narrow?.6:0),dist);cam.lookAt(0,narrow?1.1:.9,0);
+  renderer.render(scene,cam);
+  if(!reduce)requestAnimationFrame(draw);}
+ draw();
+}
+</script>
+</body>
+</html>

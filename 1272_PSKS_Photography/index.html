@@ -22,7 +22,7 @@ header{text-align:center;padding:26px 18px 6px;position:relative}
 nav{display:flex;gap:6px;justify-content:center;margin-top:12px}
 nav a{text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:0 18px;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{color:var(--sage2)}
-.stage{position:relative;height:min(66vh,620px);min-height:460px;margin:10px clamp(0px,3vw,48px) 0;background:linear-gradient(180deg,#f2efe6 0%,#e2e9dc 100%);border-radius:0 0 50% 50%/0 0 90px 90px;overflow:hidden}
+.stage{position:relative;height:min(56vh,540px);min-height:440px;margin:10px clamp(0px,3vw,48px) 0;background:linear-gradient(180deg,#f2efe6 0%,#e2e9dc 100%);border-radius:0 0 50% 50%/0 0 90px 90px;overflow:hidden}
 #scene{position:absolute;inset:0}
 #scene canvas{width:100%!important;height:100%!important;display:block}
 .fb{display:none;position:absolute;inset:0;place-items:center}.nogl .fb{display:grid}.nogl canvas{display:none}
@@ -52,7 +52,7 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mut);font-size:13px
 @media(max-width:800px){
  .three{grid-template-columns:1fr;gap:26px}.card{margin-top:-70px;padding:32px 20px}.fab{display:inline-flex}
  nav a{padding:0 10px;font-size:12px}.logo{font-size:21px}.stage{min-height:420px;height:56vh;border-radius:0 0 50% 50%/0 0 40px 40px}
- .btn.o{margin:10px 0 0}.big{font-size:clamp(28px,9vw,46px)}
+ .card .btn{display:flex;width:100%}.btn.o{margin:10px 0 0}.big{font-size:clamp(28px,9vw,46px)}
 }
 </style>
 </head>
@@ -98,7 +98,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{start();}catch(e){host.classList.add('nogl');}
 function start(){
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
  host.appendChild(renderer.domElement);
@@ -113,7 +113,7 @@ function start(){
  const blades=[];const NB=8;
  for(let i=0;i<NB;i++){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(3.2,-.2);s.quadraticCurveTo(3.5,1.6,1.2,2.9);s.lineTo(.4,1.1);s.lineTo(0,0);
   const b=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:3}),new THREE.MeshStandardMaterial({color:i%2?0xb7c8b1:0x9bb09a,roughness:.55,metalness:.05,side:THREE.DoubleSide}));
-  const piv=new THREE.Group();piv.rotation.z=i/NB*Math.PI*2;piv.position.z=i*.012;b.position.set(0,0,0);piv.add(b);iris.add(piv);blades.push(b);}
+  const piv=new THREE.Group();piv.rotation.z=i/NB*Math.PI*2;piv.position.z=i*.1;b.position.set(0,0,0);piv.add(b);iris.add(piv);blades.push(b);}
  // podstavec ze světlého dřeva
  const pl=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[1.7,0],[1.78,.08],[1.78,.7],[1.7,.78],[0,.78]].map(p=>new THREE.Vector2(...p)),96),new THREE.MeshPhysicalMaterial({color:0xdcc9a6,roughness:.55,clearcoat:.2}));pl.castShadow=true;pl.receiveShadow=true;root.add(pl);
  // prsteny

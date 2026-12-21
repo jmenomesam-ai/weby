@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pneuservis Polášek Jindřichov</title>
+<meta name="description" content="Autoservis a pneuservis v Jindřichově. Pneuservis Polášek.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f7eddb;--sand:#ecd9b8;--terra:#c2693f;--terra2:#a4512c;--olive:#6b7a3a;--olive2:#4f5c28;--brown:#3b2a20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:'Mulish',system-ui,sans-serif;font-size:18px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-radius:6px}
+.bar{background:var(--olive2);color:#f1ead0;text-align:center;font-size:14px;padding:7px 12px;line-height:1.3}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,64px)}
+.logo{font-family:'Marcellus',serif;font-size:24px;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--terra)}
+.tel-top{background:var(--terra);color:#fff;text-decoration:none;font-weight:800;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;border-radius:999px}
+.tel-top:hover{background:var(--terra2)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:center;padding:10px clamp(18px,5vw,64px) 70px;max-width:1300px;margin:0 auto}
+.eyebrow{font-weight:800;color:var(--olive);font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px}
+h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(40px,5.4vw,78px);line-height:1.05;margin:0 0 18px}
+h1 em{color:var(--terra);font-style:normal}
+.lead{font-size:21px;max-width:500px;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;font-weight:800;font-size:19px;text-decoration:none;background:var(--terra);color:#fff;border:2px solid var(--terra);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--terra2);border-color:var(--terra2)}
+.btn.o{background:transparent;color:var(--brown);border-color:var(--brown)}
+.btn.o:hover{background:var(--brown);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.arch{position:relative;width:min(100%,470px);aspect-ratio:.82;margin:0 auto;border-radius:999px 999px 28px 28px;overflow:hidden;background:linear-gradient(180deg,#f2c9a2 0%,#e7a46e 60%,#d98a56 100%);box-shadow:0 0 0 10px var(--cream),0 0 0 12px var(--terra),0 40px 70px -40px rgba(58,36,20,.7)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.nogl::after{content:"";position:absolute;left:18%;right:18%;top:32%;bottom:18%;border-radius:50%;border:34px solid #4a3a30;background:#cfd2d6}
+.band{background:var(--olive);color:#f6f0da;padding:70px clamp(18px,5vw,64px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,3.8vw,48px);line-height:1.1;margin:0 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.pane{background:var(--cream);color:var(--brown);border-radius:200px 200px 26px 26px;padding:60px 34px 36px;text-align:center}
+.pane svg{width:54px;height:54px;margin-bottom:10px}
+.pane h3{font-family:'Marcellus',serif;font-weight:400;font-size:30px;margin:0 0 8px}
+.pane p{margin:0}
+section.photo{padding:80px clamp(18px,5vw,64px)}
+.pgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,70px);align-items:center;max-width:1100px;margin:0 auto}
+.pgrid img{width:100%;aspect-ratio:.9;object-fit:cover;object-position:50% 100%;border-radius:999px 999px 24px 24px;display:block;box-shadow:0 0 0 8px var(--cream),0 0 0 10px var(--olive),0 30px 50px -30px rgba(58,36,20,.6)}
+.rate{display:inline-block;background:var(--sand);border-radius:999px;padding:8px 20px;font-weight:800;margin-top:10px}
+.contact{background:var(--terra);color:#fff7ea;padding:74px clamp(18px,5vw,64px)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:54px;max-width:1100px;margin:0 auto}
+.bigtel{display:block;font-family:'Marcellus',serif;font-size:clamp(34px,5vw,62px);line-height:1.1;text-decoration:none;margin:8px 0 20px;white-space:nowrap}
+dl{margin:0}dt{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;margin-top:16px;color:#ffd9bd}dd{margin:0;font-size:20px}
+dd a{text-decoration:underline}
+form{background:var(--cream);color:var(--brown);border-radius:30px;padding:26px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--sand);border-radius:16px;min-height:48px;background:#fffaf0;color:var(--brown)}
+textarea{min-height:100px;resize:vertical}
+form .btn{background:var(--olive);border-color:var(--olive)}form .btn:hover{background:var(--olive2)}
+footer{background:var(--brown);color:#d9c8a8;text-align:center;padding:24px 18px 96px;font-size:15px}
+.fab{display:none}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding-bottom:50px}
+.arch{order:-1;width:min(86vw,420px)}
+.two,.pgrid,.cgrid{grid-template-columns:1fr}.cgrid{gap:34px}
+.pane{border-radius:120px 120px 24px 24px}
+.tel-top{display:none}
+section.photo,.band,.contact{padding-top:54px;padding-bottom:54px}
+.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--terra);color:#fff;text-decoration:none;font-weight:800;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+}
+@media(max-width:420px){.bigtel{font-size:32px}.logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Pneuservis Polášek Jindřichov – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Pneuservis <span>Polášek</span></a><a class="tel-top" href="tel:+420608373510">608 373 510</a></header>
+<div class="hero">
+<div>
+<p class="eyebrow">Jindřichov</p>
+<h1>Kola, která drží <em>pevně na místě.</em></h1>
+<p class="lead">Provoz autoservisu a pneuservisu. Zavolejte a domluvíme se.</p>
+<div class="row"><a class="btn" href="tel:+420608373510">Zavolat 608 373 510</a><a class="btn o" href="#sluzby">Co děláme</a></div>
+</div>
+<div class="arch"><div id="stage" aria-label="3D kolo, na kterém se dotahují matice do kříže"></div></div>
+</div>
+
+<section class="band" id="sluzby"><div class="wrap">
+<h2>Autoservis a pneuservis</h2><p style="max-width:540px;margin:0">Dvě služby pod jednou střechou.</p>
+<div class="two">
+<div class="pane"><svg viewBox="0 0 54 54" fill="none" stroke="#c2693f" stroke-width="3" stroke-linecap="round"><path d="M9 38l14-14m6-8a9 9 0 0112 13l9 9-6 6-9-9a9 9 0 01-6-19z"/></svg><h3>Autoservis</h3><p>Provoz autoservisu.</p></div>
+<div class="pane"><svg viewBox="0 0 54 54" fill="none" stroke="#6b7a3a" stroke-width="3"><circle cx="27" cy="27" r="20"/><circle cx="27" cy="27" r="7"/><path d="M27 7v13M27 34v13M7 27h13M34 27h13"/></svg><h3>Pneuservis</h3><p>Provoz pneuservisu.</p></div>
+</div></div></section>
+
+<section class="photo"><div class="pgrid">
+<img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_QP_BH/QbRke.jpeg?fl=res,1200,,3" alt="Dílna pneuservisu s montážním strojem a regálem s kotouči">
+<div><h2>Dílna v Jindřichově</h2><p>Vybavená dílna pro práci s koly a pneumatikami.</p><span class="rate">100 % spokojenosti · 5 hodnocení na Firmy.cz</span></div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="cgrid">
+<div><h2>Kontakt</h2><a class="bigtel" href="tel:+420608373510">+420 608 373 510</a>
+<dl><dt>E-mail</dt><dd><a href="mailto:polasekjirik@email.cz">polasekjirik@email.cz</a></dd>
+<dt>Adresa</dt><dd>Jindřichov 92, 788 23<br><a href="https://mapy.cz/zakladni?q=Jind%C5%99ichov%2092%2C%20788%2023" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></dl></div>
+<form id="f"><label>Jméno<input name="jmeno" required autocomplete="name"></label>
+<label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+<label>Zpráva<textarea name="zprava" required></textarea></label>
+<button class="btn" type="submit">Připravit e-mail</button></form>
+</div></section>
+<footer>Pneuservis Polášek Jindřichov · Jindřichov 92, 788 23</footer>
+<a class="fab" href="tel:+420608373510">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:polasekjirik@email.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boot(){
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,13.5);
+const sun=new THREE.DirectionalLight(0xfff0dc,2.2);sun.position.set(-4,5,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff,0xd98a56,.8));
+const root=new THREE.Group();scene.add(root);
+const wheel=new THREE.Group();root.add(wheel);
+const rubber=new THREE.MeshStandardMaterial({color:0x1b1613,roughness:.85});
+const tire=new THREE.Mesh(new THREE.TorusGeometry(1.72,.5,40,128),rubber);tire.scale.z=.7;tire.position.z=-.3;tire.castShadow=true;wheel.add(tire);
+const alloy=new THREE.MeshPhysicalMaterial({color:0xe9ebee,metalness:.55,roughness:.3,clearcoat:.5});
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,.24,72),alloy);disc.rotation.x=Math.PI/2;disc.position.z=-.2;disc.castShadow=true;wheel.add(disc);
+const lip=new THREE.Mesh(new THREE.TorusGeometry(1.4,.07,16,96),alloy);lip.position.z=-.08;wheel.add(lip);
+const dark=new THREE.MeshStandardMaterial({color:0x4a4a4e,roughness:.5,metalness:.6});
+for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.15;const sh=new THREE.Shape();sh.moveTo(-.07,.55);sh.lineTo(-.1,1.28);sh.lineTo(.1,1.28);sh.lineTo(.07,.55);sh.closePath();const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.04,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0xb8bcc4,roughness:.5,metalness:.6}));m.rotation.z=a;m.position.z=-.07;wheel.add(m);}
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.62,.7,.3,48),alloy);hub.rotation.x=Math.PI/2;hub.position.z=-.02;hub.castShadow=true;wheel.add(hub);
+const capm=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.12,32),dark);capm.rotation.x=Math.PI/2;capm.position.z=.12;wheel.add(capm);
+// matice
+const hex=new THREE.Shape();for(let k=0;k<6;k++){const a=k/6*Math.PI*2;const x=Math.cos(a)*.14,y=Math.sin(a)*.14;k?hex.lineTo(x,y):hex.moveTo(x,y);}hex.closePath();
+const hole=new THREE.Path();hole.absarc(0,0,.05,0,Math.PI*2,true);hex.holes.push(hole);
+const hg=new THREE.ExtrudeGeometry(hex,{depth:.16,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:3});
+const nuts=[];const NM=[];
+for(let i=0;i<5;i++){const a=Math.PI/2+i/5*Math.PI*2;const m=new THREE.MeshStandardMaterial({color:0xb9bec6,metalness:.9,roughness:.25,emissive:0xc2693f,emissiveIntensity:0});NM.push(m);
+const n=new THREE.Mesh(hg,m);n.position.set(Math.cos(a)*.42,Math.sin(a)*.42,.04);n.castShadow=true;n.rotation.z=a*2;wheel.add(n);nuts.push(n);}
+// klíč
+const wr=new THREE.Group();const sock=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.34,6),new THREE.MeshStandardMaterial({color:0x222426,metalness:.9,roughness:.3}));sock.rotation.x=Math.PI/2;wr.add(sock);
+const handle=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,2.3,16),new THREE.MeshStandardMaterial({color:0xc2693f,roughness:.4,metalness:.3}));handle.rotation.z=Math.PI/2;handle.position.set(1.2,0,0);wr.add(handle);
+const grip=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.9,16),new THREE.MeshStandardMaterial({color:0x2b2118,roughness:.7}));grip.rotation.z=Math.PI/2;grip.position.set(2.1,0,0);wr.add(grip);
+wr.position.z=.3;root.add(wr);
+const ORDER=[0,2,4,1,3];const PER=1.5;
+let cur=new THREE.Vector3(0,0,.3);
+const sh2=new THREE.Mesh(new THREE.CircleGeometry(3.6,48),new THREE.ShadowMaterial({opacity:.0}));root.add(sh2);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(12,13.5*(.82/Math.min(.82,w/h))*.92);cam.lookAt(0,-.2,0);cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function render(t){
+const T=t/PER;const idx=Math.floor(T)%5;const ph=T%1;
+const tgtNut=ORDER[idx];const done=Math.floor(T)%5;
+for(let i=0;i<5;i++){const pos=ORDER.indexOf(i);let e;if(pos<idx)e=1;else if(pos===idx)e=ph>.55?1:0;else e=0;
+NM[i].emissiveIntensity+=(e*.9-NM[i].emissiveIntensity)*.1;}
+const n=nuts[tgtNut];const wp=new THREE.Vector3(n.position.x,n.position.y,.3);
+const mv=THREE.MathUtils.smoothstep(ph,0,.28);
+const prev=nuts[ORDER[(idx+4)%5]];const from=new THREE.Vector3(prev.position.x,prev.position.y,.3);
+cur.lerpVectors(from,wp,mv);wr.position.copy(cur);
+const ang=Math.atan2(n.position.y,n.position.x);
+wr.rotation.z=ang+(ph>.28&&ph<.7?Math.sin((ph-.28)/.42*Math.PI)*.5:0);
+wheel.rotation.z=0;
+root.rotation.y=mx*.35+Math.sin(t*.3)*.08;root.rotation.x=my*.15;
+renderer.render(scene,cam);}
+if(reduce){render(2.2);}else{renderer.setAnimationLoop(()=>render(clock.getElapsedTime()));}
+}
+boot();
+</script>
+</body>
+</html>

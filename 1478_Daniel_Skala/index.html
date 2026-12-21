@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Skala – kovářství, historická zbroj a kované předměty, Podolí</title>
+<meta name="description" content="Výroba historické zbroje a předmětů, drobné kované výrobky. Podolí 59.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--coal:#121213;--coal2:#1c1c1e;--brass:#c9a455;--brass-l:#e8cd8a;--ash:#d6d1c6;--ember:#e8702a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Crimson Pro',Georgia,serif;font-size:1.18rem;line-height:1.65;background:var(--coal);color:var(--ash);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass-l);outline-offset:3px;border-radius:3px}
+.strip{background:#000;color:var(--brass-l);font-size:13px;text-align:center;padding:7px 12px;font-family:'Crimson Pro';letter-spacing:.04em}
+.hero{position:relative;min-height:min(100vh,820px);background:radial-gradient(60% 70% at 70% 55%,#3a2616 0,#1b1411 45%,var(--coal) 100%);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.nogl{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M50 130C50 60 80 30 100 30s50 30 50 100z' fill='%23868a92'/%3E%3Cpath d='M92 70h16v70H92z' fill='%23a8aab0'/%3E%3Cpath d='M50 124h100' stroke='%23c9a455' stroke-width='8'/%3E%3C/svg%3E") 72% center/38% no-repeat}
+header{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,64px)}
+.logo{font-family:Cinzel,serif;font-weight:700;letter-spacing:.2em;font-size:1rem;text-decoration:none;color:var(--brass-l);text-transform:uppercase}
+.tc{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--brass);color:var(--brass-l);text-decoration:none;font-family:Cinzel;letter-spacing:.08em;font-size:.95rem}
+.tc:hover{background:var(--brass);color:#1a1208}
+.hcopy{position:absolute;z-index:2;left:clamp(18px,6vw,96px);top:50%;transform:translateY(-46%);max-width:min(560px,calc(100% - 36px))}
+.hcopy small{font-family:Cinzel;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-size:.78rem}
+.hcopy h1{font-family:Cinzel,serif;font-weight:600;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.08;color:#f3eadb;margin:14px 0 18px;letter-spacing:.02em}
+.hcopy h1 span{color:var(--brass-l)}
+.hcopy p{font-size:1.22rem;max-width:28em;color:#cfc8ba}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;background:var(--brass);color:#1a1208;font:700 .98rem Cinzel;letter-spacing:.08em;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--brass-l)}
+.btn.o{background:transparent;color:var(--brass-l);box-shadow:inset 0 0 0 1px var(--brass)}
+.btn.o:hover{background:rgba(201,164,85,.15)}
+section{padding:clamp(56px,8vw,120px) clamp(18px,5vw,72px)}
+.wrap{max-width:1100px;margin:0 auto}
+.eyebrow{font-family:Cinzel;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-size:.78rem}
+h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.15;color:#f3eadb;margin:10px 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,56px);margin-top:36px}
+.pane{border:1px solid rgba(201,164,85,.4);padding:clamp(24px,4vw,48px);position:relative;background:linear-gradient(160deg,rgba(201,164,85,.08),transparent 60%)}
+.pane::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,164,85,.18);pointer-events:none}
+.pane i{font-family:Cinzel;font-style:normal;font-size:3rem;color:var(--brass);opacity:.5;line-height:1}
+.pane h3{font-family:Cinzel;font-weight:600;font-size:1.5rem;color:#f3eadb;margin:8px 0}
+.show{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.frame{padding:12px;border:1px solid var(--brass);box-shadow:0 0 0 6px var(--coal),0 0 0 7px rgba(201,164,85,.35),0 40px 80px -30px #000}
+.frame img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.9) contrast(1.03)}
+.cap{font-style:italic;color:#a59c8a;margin-top:12px;text-align:center;font-size:1rem}
+.contact{background:linear-gradient(180deg,var(--coal),#1a1410)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);margin-top:30px}
+.tel{display:block;font-family:Cinzel;font-weight:600;font-size:clamp(1.7rem,4.4vw,3.2rem);letter-spacing:.04em;text-decoration:none;color:var(--brass-l);white-space:nowrap;line-height:1.2}
+.mail{display:block;margin:10px 0;font-size:1.2rem;overflow-wrap:anywhere;color:var(--ash)}
+.map{color:var(--brass-l)}
+form{display:grid;gap:14px;border:1px solid rgba(201,164,85,.4);padding:clamp(20px,3vw,32px)}
+label{font-family:Cinzel;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+input,textarea{width:100%;font:inherit;min-height:46px;padding:10px 12px;background:#0c0c0d;color:var(--ash);border:1px solid #4a4132;border-radius:0}
+footer{text-align:center;font-size:.9rem;color:#7d7566;padding:24px 18px 100px;border-top:1px solid #2a2418}
+.float{display:none}
+@media(max-width:860px){
+ .hero{min-height:0;display:flex;flex-direction:column}#stage{position:relative;height:380px;flex:none;order:0}
+ header{position:relative;padding:16px 18px;order:-1;background:#0c0a09}.tc{display:none}
+ .hcopy{position:relative;left:auto;top:auto;transform:none;padding:6px 18px 40px;max-width:none}
+ .two,.show,.cg{grid-template-columns:1fr}
+ .tel{font-size:clamp(1.4rem,7.2vw,2.4rem)}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 24px;background:var(--brass);color:#1a1208;align-items:center;gap:8px;font:700 1rem Cinzel;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Daniel Skala – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <header><a class="logo" href="#top">Daniel Skala</a><a class="tc" href="tel:+420603548918">☎ +420 603 548 918</a></header>
+ <div id="stage" role="img" aria-label="Trojrozměrná kovová přilba s mosazným lemem na stojanu, vedle kovářské kladivo a létající jiskry"></div>
+ <div class="hcopy" id="top">
+  <small>Kovářství · Podolí</small>
+  <h1>Kovaná <span>zbroj</span> a historické předměty</h1>
+  <p>Zabývám se výrobou historické zbroje a předmětů. Vyrábím také drobné kované výrobky.</p>
+  <div class="row"><a class="btn" href="tel:+420603548918">☎ Zavolat</a><a class="btn o" href="#kontakt">Napsat</a></div>
+ </div>
+</div>
+
+<main>
+<section>
+ <div class="wrap">
+  <div class="eyebrow">Co vyrábím</div>
+  <h2>Řemeslo ve dvou podobách</h2>
+  <div class="two">
+   <div class="pane"><i>I</i><h3>Historická zbroj a předměty</h3><p>Výroba historické zbroje a předmětů. Konkrétní zadání, materiál a termín se nejlépe domluví osobně nebo po telefonu.</p></div>
+   <div class="pane"><i>II</i><h3>Drobné kované výrobky</h3><p>Drobné kované výrobky. Zavolejte a zeptejte se, co je právě možné.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap show">
+  <div>
+   <div class="eyebrow">Ukázka práce</div>
+   <h2>Přilby s mosazným kováním</h2>
+   <p>Dvě kovové přilby s mosaznými panty a nýty – jedna z ukázek zbroje, kterou vyrábím.</p>
+  </div>
+  <figure><div class="frame"><img src="https://d48-a.sdn.cz/d_48/c_img_QI_u/1YkoXi.jpeg?fl=res,1200,,3" alt="Dvě kované kovové přilby s mosaznými panty a nýty" width="1200" height="797" loading="lazy"></div><figcaption class="cap">Kované přilby s mosazným kováním</figcaption></figure>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div class="eyebrow">Kontakt</div>
+  <h2>Domluvme si zakázku</h2>
+  <div class="cg">
+   <div>
+    <a class="tel" href="tel:+420603548918">+420 603 548 918</a>
+    <a class="mail" href="mailto:skala.dan@seznam.cz">skala.dan@seznam.cz</a>
+    <p style="margin-top:16px">Daniel Skala<br>Podolí 59<br>751 16</p>
+    <p style="margin-top:14px"><a class="map" href="https://mapy.cz/zakladni?q=Podol%C3%AD%2059%2C%20751%2016" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+   </div>
+   <form id="f" novalidate>
+    <div><label for="n">Jméno</label><input id="n" name="n" autocomplete="name"></div>
+    <div><label for="k">Telefon nebo e-mail</label><input id="k" name="k"></div>
+    <div><label for="z">Co byste chtěli vyrobit</label><textarea id="z" name="z" rows="4"></textarea></div>
+    <button class="btn" type="submit">Odeslat e-mailem</button>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Ukázka nového webu – návrh k nezávaznému posouzení.</footer>
+<a class="float" href="tel:+420603548918">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  const body = 'Jméno: ' + f.n.value + '\nKontakt: ' + f.k.value + '\n\n' + f.z.value;
+  location.href = 'mailto:skala.dan@seznam.cz?subject=' + encodeURIComponent('Poptávka – dotaz z webu') + '&body=' + encodeURIComponent(body);
+});
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rnd(seed){ let s = seed; return () => (s = (s*16807)%2147483647)/2147483647; }
+try {
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = .75;
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 60);
+  const key = new THREE.SpotLight(0xffe0b0, 260, 30, .6, .6, 1.4); key.position.set(-4,9,7); key.castShadow = true; key.shadow.mapSize.set(1024,1024); key.target.position.set(0,1.5,0); scene.add(key, key.target);
+  const rim = new THREE.PointLight(0xff7a2a, 40, 12); rim.position.set(4,1.5,-2); scene.add(rim);
+  const R = rnd(77);
+  const rig = new THREE.Group(); scene.add(rig);
+
+  const steel = new THREE.MeshPhysicalMaterial({ color:0xa9adb4, metalness:1, roughness:.28, clearcoat:.3, clearcoatRoughness:.4 });
+  const dark = new THREE.MeshStandardMaterial({ color:0x2a2c30, metalness:.8, roughness:.5, side:THREE.BackSide });
+  const brass = new THREE.MeshStandardMaterial({ color:0xc9a455, metalness:1, roughness:.25 });
+
+  // přilba: ogiválná kupole
+  const prof = []; for(let i=0;i<=40;i++){ const t = i/40; prof.push(new THREE.Vector2(Math.max(.001, 1.05*Math.pow(1-Math.pow(t,2.1),.62)), 1.75*t)); }
+  const helm = new THREE.Group();
+  const dome = new THREE.Mesh(new THREE.LatheGeometry(prof,72), steel); dome.castShadow = true; helm.add(dome);
+  const inner = new THREE.Mesh(new THREE.LatheGeometry(prof.map(v=>new THREE.Vector2(v.x*.97,v.y*.99)),48), dark); helm.add(inner);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1.05,.07,14,90), brass); band.rotation.x = Math.PI/2; band.position.y = .06; band.castShadow = true; helm.add(band);
+  const band2 = new THREE.Mesh(new THREE.TorusGeometry(.98,.04,10,90), brass); band2.rotation.x = Math.PI/2; band2.position.y = .26; helm.add(band2);
+  for(let i=0;i<18;i++){ const a = i/18*Math.PI*2; const r = new THREE.Mesh(new THREE.SphereGeometry(.055,14,10), brass); r.position.set(Math.cos(a)*1.08,.06,Math.sin(a)*1.08); r.scale.z = .8; helm.add(r); }
+  // nosník
+  const ns = new THREE.Shape(); ns.moveTo(-.11,.1); ns.lineTo(.11,.1); ns.lineTo(.08,-.85); ns.quadraticCurveTo(0,-.95,-.08,-.85); ns.closePath();
+  const nasal = new THREE.Mesh(new THREE.ExtrudeGeometry(ns,{depth:.04,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,bevelSegments:4}), steel); nasal.position.set(0,.02,1.06); nasal.castShadow = true; helm.add(nasal);
+  const nrib = new THREE.Mesh(new THREE.CapsuleGeometry(.035,.5,6,12), brass); nrib.position.set(0,-.35,1.15); helm.add(nrib);
+  // hřeben na kupoli
+  const ridge = new THREE.Mesh(new THREE.TorusGeometry(.9,.03,10,60,Math.PI*.9), brass); ridge.position.set(0,.1,0); ridge.rotation.set(0,Math.PI/2,Math.PI*.05); ridge.scale.set(1,1.8,1); helm.add(ridge);
+  helm.position.y = 2.1; helm.rotation.x = -.04; rig.add(helm);
+
+  // stojan
+  const wood = new THREE.MeshStandardMaterial({ color:0x3b2616, roughness:.7 });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,2.2,24), wood); pole.position.y = 1.0; pole.castShadow = true; rig.add(pole);
+  const bs = new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.4,.2,48), brass); bs.position.y = -.1; bs.castShadow = bs.receiveShadow = true; rig.add(bs);
+  const anvilTop = new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.2,.1,48), new THREE.MeshStandardMaterial({color:0x2c2c30,metalness:.9,roughness:.4})); anvilTop.position.y = .0; rig.add(anvilTop);
+
+  // kladivo
+  const ham = new THREE.Group();
+  const hh = new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,2.4,16), wood); hh.rotation.z = Math.PI/2; ham.add(hh);
+  const hd = new THREE.Mesh(new RoundedBoxGeometry(.5,.55,.7,4,.08), new THREE.MeshStandardMaterial({color:0x4a4d55,metalness:1,roughness:.35})); hd.position.x = -1.05; hd.castShadow = true; ham.add(hd);
+  ham.position.set(2.3,.2,1.4); ham.rotation.y = -.5; ham.castShadow = true; rig.add(ham);
+
+  // jiskry
+  const N = 60; const sp = new Float32Array(N*3); const spd = [];
+  for(let i=0;i<N;i++){ spd.push({ x:(R()-.5)*3, z:(R()-.5)*3, s:.15+R()*.35, ph:R() }); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp,3));
+  const sparks = new THREE.Points(sg, new THREE.PointsMaterial({ color:0xff9a3a, size:.09, transparent:true, opacity:.95, depthWrite:false, blending:THREE.AdditiveBlending })); scene.add(sparks);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30,30), new THREE.MeshStandardMaterial({color:0x151313,roughness:.9})); floor.rotation.x = -Math.PI/2; floor.position.y = -.21; floor.receiveShadow = true; scene.add(floor);
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove', e=>{ const r = host.getBoundingClientRect(); mx = (e.clientX-r.left)/r.width-.5; my = (e.clientY-r.top)/r.height-.5; });
+  function resize(){
+    const w = host.clientWidth, h = host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect = w/h;
+    const a = w/h; camera.position.set(0,2.8,a<1.1?13.5:11.5);
+    camera.setViewOffset(w,h, a>1.4 ? -w*.2 : 0, 0, w,h); camera.updateProjectionMatrix(); draw(1);
+  }
+  function draw(t){
+    tx += (mx-tx)*.05; ty += (my-ty)*.05;
+    rig.rotation.y = reduce ? -.5 : -.5 + Math.sin(t*.3)*.5 + tx*.7;
+    const pa = sg.attributes.position;
+    for(let i=0;i<N;i++){ const d = spd[i]; const k = reduce ? d.ph : (t*d.s + d.ph)%1; pa.setXYZ(i, d.x*(1+k*.6)+Math.sin(t+i)*.1*(reduce?0:1), .2+k*5, d.z*(1+k*.6)); }
+    pa.needsUpdate = true;
+    rim.intensity = reduce ? 40 : 38 + Math.sin(t*7)*4 + Math.sin(t*3.1)*3;
+    camera.position.y = 2.8 - ty*.8; camera.lookAt(0,1.6,0); renderer.render(scene,camera);
+  }
+  const clock = new THREE.Clock();
+  function loop(){ draw(clock.getElapsedTime()); if(!reduce) requestAnimationFrame(loop); }
+  new ResizeObserver(resize).observe(host); resize(); loop();
+} catch(err){ host.classList.add('nogl'); }
+</script>
+</body>
+</html>

@@ -56,7 +56,7 @@ textarea{min-height:100px;resize:vertical}
 button{font:inherit;font-weight:600;min-height:50px;border:0;border-radius:999px;background:linear-gradient(135deg,#8b79ff,#5a45f0);color:#fff;cursor:pointer}
 footer{text-align:center;color:var(--mut);font-size:.82rem;padding:2.4rem 1rem 6rem}
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:52px;padding:0 1.5rem;align-items:center;background:linear-gradient(135deg,#8b79ff,#5a45f0);color:#fff;font-weight:600;border-radius:999px;text-decoration:none;box-shadow:0 14px 26px -10px #5a45f0}
-@media(max-width:860px){.three,.kon{grid-template-columns:minmax(0,1fr)}.three article:nth-child(2){transform:none}.stage{aspect-ratio:4/3;border-radius:34px}.card{margin-top:-60px;border-radius:30px}.fab{display:inline-flex}.sec{padding-top:3.5rem}}
+@media(max-width:860px){.three,.kon{grid-template-columns:minmax(0,1fr)}.three article:nth-child(2){transform:none}.stage{aspect-ratio:auto;height:min(330px,86vw);min-height:0;border-radius:34px}.card{margin-top:-60px;border-radius:30px}.fab{display:inline-flex}.sec{padding-top:3.5rem}}
 @media(max-width:420px){.logo small{display:none}.tel{padding:.6rem .95rem;font-size:.9rem}.nav{padding-left:1rem}}
 </style>
 </head>
@@ -122,7 +122,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
   location.href='mailto:agataporizkova@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
 try{
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   const scene=new THREE.Scene();
@@ -154,7 +154,7 @@ try{
   const sb=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.28,0],[.3,.05],[.3,.8],[.2,.95],[.1,1.0],[0,1.0]].map(p=>new THREE.Vector2(...p)),48),pastel(0xb9a8ff));sb.castShadow=true;sp.add(sb);
   const nz=new THREE.Mesh(new RoundedBoxGeometry(.34,.14,.16,3,.05),pastel(0xffffff));nz.position.set(.06,1.1,0);sp.add(nz);
   // bubliny
-  const bubM=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0,metalness:0,transmission:1,thickness:.08,ior:1.15,iridescence:1,iridescenceIOR:1.4,transparent:true,envMapIntensity:1.6});
+  const bubM=new THREE.MeshPhysicalMaterial({color:0xe6f4ff,roughness:0,metalness:0,opacity:.16,clearcoat:1,specularIntensity:1,depthWrite:false,iridescence:1,iridescenceIOR:1.4,transparent:true,envMapIntensity:1.6});
   const bubs=[];
   for(let i=0;i<16;i++){const r=.14+((i*7)%10)/40;const b=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),bubM);b.userData={x:-3+((i*53)%60)/10,ph:i*.7,sp:.2+((i*3)%5)/20,y0:.8+((i*11)%10)/6};g.add(b);bubs.push(b);}
   // jiskry
@@ -163,7 +163,7 @@ try{
 
   g.position.y=-.35;
   let mx=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;});
-  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(0,2.2,w/h<1.5?12.5:8.2);}
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(0,2.2,w/h<1.5?9.6:8.2);}
   addEventListener('resize',size);size();
   const t0=performance.now();
   function tick(now){

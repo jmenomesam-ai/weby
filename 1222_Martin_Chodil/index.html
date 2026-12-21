@@ -165,7 +165,7 @@ const bounce=t=>{ t=Math.max(0,Math.min(1,t)); const c=1.70158+1; return 1+c*Mat
 
 function boot(){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
   host.appendChild(renderer.domElement);
@@ -214,7 +214,7 @@ function boot(){
   g.position.y=-0.9;
   const mouse={x:0,y:0},cur={x:0,y:0};
   addEventListener('pointermove',e=>{ mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5; },{passive:true});
-  function size(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w/h<0.9?44:(w/h<1.2?36:30); camera.updateProjectionMatrix(); }
+  function size(){ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w/h<0.9?44:(w/h<1.2?38:34); camera.updateProjectionMatrix(); }
   new ResizeObserver(size).observe(host); size();
   let visible=true; new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(host);
   const clock=new THREE.Clock();
@@ -225,7 +225,7 @@ function boot(){
     ball.position.y=0.2+(reduce?0:Math.abs(Math.sin(t*1.8))*0.25);
     g.rotation.y=reduce?-0.35:Math.sin(t*0.25)*0.45-0.2;
     cur.x+=(mouse.x-cur.x)*0.04; cur.y+=(mouse.y-cur.y)*0.04;
-    camera.position.set(cur.x*1.6,3.2-cur.y*1.0,8.8); camera.lookAt(0,0.7,0);
+    camera.position.set(cur.x*1.6,3.2-cur.y*1.0,8.8); camera.lookAt(0,0.1,0);
     renderer.render(scene,camera);
   }
   if(reduce){ render(); addEventListener('resize',render); }

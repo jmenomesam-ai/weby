@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broušení Vašina – broušení a výbrusy jednoválcových motorů | Dřevohostice</title>
+<meta name="description" content="Broušení a výbrusy jednoválcových motorů. Broušení Vašina, Dřevohostice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--kraft:#d9bf94;--paper:#f6ecd6;--paper2:#efe1c1;--oil:#2b2a26;--rust:#b04a25;--teal:#2f6a63;--mute:#6c5d47;--line:#bfa577}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Merriweather',Georgia,serif;font-size:1.02rem;line-height:1.75;color:var(--oil);overflow-x:hidden;-webkit-text-size-adjust:100%;
+ background-color:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3{font-weight:900;line-height:1.15}
+.hand{font-family:'Patrick Hand',cursive;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:3px}
+.strip{background:var(--oil);color:#f0e4c9;text-align:center;font:.8rem/1.35 'Patrick Hand',sans-serif;letter-spacing:.04em;padding:.5rem 1rem;font-size:.95rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3rem)}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none;min-width:0}
+.logo .st{flex:none;width:52px;height:52px;border-radius:50%;border:2px dashed var(--rust);display:grid;place-items:center;font:400 1.5rem 'Patrick Hand',cursive;color:var(--rust);transform:rotate(-8deg)}
+.logo b{font-size:1.15rem;font-weight:900;white-space:nowrap}
+.logo small{display:block;font:400 1.05rem 'Patrick Hand',cursive;color:var(--mute);line-height:1}
+.navtel{flex:none;font:700 .95rem 'Merriweather',serif;text-decoration:none;min-height:46px;display:inline-flex;align-items:center;padding:0 1.2rem;border:2px solid var(--oil);background:var(--paper2);box-shadow:3px 3px 0 var(--oil);white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;max-width:1280px;margin:0 auto;padding:1rem clamp(1rem,4vw,3rem) 4rem}
+.pin{position:relative;background:#fbf4e1;padding:14px;border:2px solid var(--oil);box-shadow:8px 10px 0 rgba(43,42,38,.2);transform:rotate(-1.2deg)}
+.pin:before{content:"";position:absolute;top:-16px;left:50%;width:100px;height:28px;transform:translateX(-50%) rotate(2deg);background:rgba(176,74,37,.35);z-index:2}
+.frame3d{position:relative;aspect-ratio:1/1.02;background:radial-gradient(80% 70% at 50% 35%,#f8f1df,#e6d3ac);overflow:hidden;border:1px solid var(--line)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;inset:0;place-items:center}
+#scene.nogl .fb{display:grid}
+.fb svg{width:60%}
+.cap{font:400 1.2rem 'Patrick Hand',cursive;color:var(--mute);text-align:center;padding-top:.5rem}
+.kick{font:400 1.5rem 'Patrick Hand',cursive;color:var(--rust);margin-bottom:.3rem}
+.hero h1{font-size:clamp(2rem,3.8vw,3.1rem);margin-bottom:1.1rem;letter-spacing:-.01em}
+.lead{color:var(--mute);margin-bottom:1.6rem;max-width:32rem}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.5rem;font:700 1rem 'Merriweather',serif;text-decoration:none;cursor:pointer;border:2px solid var(--oil);background:var(--paper2);color:var(--oil);box-shadow:4px 4px 0 var(--oil)}
+.btn.fill{background:var(--rust);color:#fff6e6}
+.wrap{max-width:1180px;margin:0 auto;padding:3.5rem clamp(1rem,4vw,3rem)}
+.wrap h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:.4rem}
+.wrap>.hand{font-size:1.5rem;color:var(--rust);display:block;margin-bottom:1.8rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.note{background:#fbf4e1;border:2px solid var(--oil);padding:1.8rem 1.6rem;box-shadow:5px 6px 0 rgba(43,42,38,.18);position:relative}
+.note:nth-child(1){transform:rotate(-1deg)}.note:nth-child(2){transform:rotate(.8deg)}.note:nth-child(3){transform:rotate(-.6deg)}
+.note .n{position:absolute;top:-14px;left:1rem;background:var(--teal);color:#fff;font:400 1.3rem 'Patrick Hand',cursive;padding:0 .8rem;border:2px solid var(--oil)}
+.note h3{font-size:1.25rem;margin:.4rem 0 .4rem}
+.note p{color:var(--mute);font-size:.98rem}
+.shop{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center}
+.polaroid{background:#fff;padding:12px 12px 14px;border:1px solid var(--line);box-shadow:6px 8px 0 rgba(43,42,38,.18);transform:rotate(1.6deg)}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.polaroid figcaption{font:400 1.25rem 'Patrick Hand',cursive;color:var(--mute);text-align:center;padding-top:.5rem}
+.shop h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.8rem}
+.shop p{color:var(--mute)}
+.contact{background:var(--oil);color:#f3e7cc;margin-top:2rem}
+.contact .in{max-width:1180px;margin:0 auto;padding:3.5rem clamp(1rem,4vw,3rem);display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:start}
+.contact h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:.3rem}
+.contact .hand{font-size:1.6rem;color:#f0a27d}
+.bigtel{display:block;font:900 clamp(1.4rem,3.4vw,2.6rem)/1.1 'Merriweather',serif;color:#fff;text-decoration:none;margin:.6rem 0 1.3rem;white-space:nowrap}
+dl{display:grid;grid-template-columns:4.8rem 1fr;gap:.4rem 1rem}
+dt{font:400 1.35rem 'Patrick Hand',cursive;color:#f0a27d;line-height:1.4}
+dd{word-break:break-word}
+dd a{text-underline-offset:3px}
+form{background:var(--paper);color:var(--oil);padding:1.6rem;border:2px solid #f3e7cc;display:grid;gap:.85rem;transform:rotate(.6deg)}
+label{display:grid;gap:.2rem;font:400 1.2rem 'Patrick Hand',cursive}
+input,textarea{font:inherit;font-size:1rem;padding:.7rem .9rem;border:2px solid var(--oil);border-radius:0;background:#fffaf0;min-height:46px;width:100%;color:var(--oil)}
+textarea{min-height:100px;resize:vertical}
+footer{background:#1d1c19;color:#b8a98a;text-align:center;font-size:.88rem;padding:1.3rem 1rem 6rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;min-height:54px;padding:0 1.4rem;background:var(--rust);color:#fff6e6;font:700 1.05rem 'Merriweather',serif;text-decoration:none;border:2px solid var(--oil);box-shadow:4px 4px 0 var(--oil)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.pin{order:-1;margin-top:14px}.cards{grid-template-columns:1fr}.shop{grid-template-columns:1fr}.contact .in{grid-template-columns:1fr}.fab{display:inline-flex}.note:nth-child(n){transform:none}}
+@media (max-width:480px){.logo b{font-size:1rem}.logo .st{width:44px;height:44px;font-size:1.2rem}.navtel{padding:0 .9rem;font-size:.88rem}.bigtel{font-size:clamp(1.15rem,6.2vw,1.8rem)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Broušení Vašina – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#"><span class="st" aria-hidden="true">V</span><span><b>Broušení Vašina</b><small>Dřevohostice</small></span></a>
+  <a class="navtel" href="tel:+420731236568">731 236 568</a>
+</header>
+<main>
+<section class="hero">
+  <div class="pin">
+    <div class="frame3d">
+      <div id="scene" aria-label="Trojrozměrná scéna: řez válcem jednoválcového motoru s pohybujícím se pístem a klikovým hřídelem">
+        <div class="fb"><svg viewBox="0 0 200 260" role="img" aria-label="Válec motoru"><rect x="60" y="30" width="80" height="140" rx="10" fill="#c3c9d0" stroke="#2b2a26" stroke-width="3"/><rect x="70" y="80" width="60" height="40" fill="#8f979f"/><circle cx="100" cy="205" r="32" fill="#cdd3da" stroke="#2b2a26" stroke-width="3"/></svg></div>
+      </div>
+    </div>
+    <div class="cap">řez válcem jednoválcového motoru</div>
+  </div>
+  <div>
+    <div class="kick">Dřevohostice</div>
+    <h1>Broušení a výbrusy jednoválcových motorů</h1>
+    <p class="lead">Nabízíme broušení a výbrusy jednoválcových motorů. Zavolejte a domluvíme, co je potřeba.</p>
+    <div class="btns"><a class="btn fill" href="tel:+420731236568">Zavolat 731 236 568</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+</section>
+
+<section class="wrap" id="prace">
+  <h2>Čím se zabýváme</h2><span class="hand">jedna věc, ale pořádně</span>
+  <div class="cards">
+    <article class="note"><span class="n">1</span><h3>Broušení</h3><p>Broušení dílů jednoválcových motorů.</p></article>
+    <article class="note"><span class="n">2</span><h3>Výbrusy</h3><p>Výbrusy válců jednoválcových motorů.</p></article>
+    <article class="note"><span class="n">3</span><h3>Jednoválcové motory</h3><p>Specializace na jednoválcové motory.</p></article>
+  </div>
+</section>
+
+<section class="wrap shop" id="dilna">
+  <figure class="polaroid"><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_gW_p/mPEvj.jpeg?fl=res,1200,,3" alt="Broušení dílu upnutého ve stroji"><figcaption>obrábění v dílně</figcaption></figure>
+  <div>
+    <h2>Z dílny</h2>
+    <p>Broušení a výbrusy dělají své. Ať už jde o váš motor nebo jeho část, zavolejte a řekněte, o jaký díl se jedná.</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="in">
+    <div>
+      <span class="hand">ozvěte se</span>
+      <h2>Kontakt</h2>
+      <a class="bigtel" href="tel:+420731236568">+420 731 236 568</a>
+      <dl>
+        <dt>e-mail</dt><dd><a href="mailto:vasina.brouseni@seznam.cz">vasina.brouseni@seznam.cz</a></dd>
+        <dt>adresa</dt><dd>Novosady 188, 751 14 Dřevohostice</dd>
+        <dt>mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Novosady%20188%2C%20751%2014%20D%C5%99evohostice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="zprava" placeholder="Jaký motor nebo díl potřebujete obrobit?"></textarea></label>
+      <button class="btn fill" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Broušení Vašina · Novosady 188, 751 14 Dřevohostice</footer>
+<a class="fab" href="tel:+420731236568" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+location.href='mailto:vasina.brouseni@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+function hatchTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#aeb5bd';x.fillRect(0,0,256,256);
+  x.strokeStyle='rgba(60,66,74,.55)';x.lineWidth=1.2;for(let i=-256;i<512;i+=7){x.beginPath();x.moveTo(i,0);x.lineTo(i+256,256);x.stroke();x.beginPath();x.moveTo(i,256);x.lineTo(i+256,0);x.stroke()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,3);t.anisotropy=8;return t}
+function build(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  scene.environmentIntensity=1.6;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const key=new THREE.DirectionalLight(0xfff0d6,2.4);key.position.set(-4,8,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;
+  Object.assign(key.shadow.camera,{left:-5,right:5,top:6,bottom:-3,near:1,far:25});scene.add(key);
+  const alu=new THREE.MeshStandardMaterial({color:0xd9dee3,metalness:.85,roughness:.42,side:THREE.DoubleSide});
+  const liner=new THREE.MeshStandardMaterial({map:hatchTex(),metalness:.9,roughness:.38,side:THREE.DoubleSide});
+  const steel=new THREE.MeshStandardMaterial({color:0xe2e6ea,metalness:1,roughness:.2});
+  const dark=new THREE.MeshStandardMaterial({color:0x2a2c30,metalness:.6,roughness:.45});
+  const brass=new THREE.MeshStandardMaterial({color:0xc9a15a,metalness:1,roughness:.3});
+  const mark=(m,c=true,r=true)=>{m.castShadow=c;m.receiveShadow=r;return m};
+
+  // dílenský stůl
+  const bc=document.createElement('canvas');bc.width=1024;bc.height=256;const bx=bc.getContext('2d');for(let i=0;i<6;i++){bx.fillStyle=['#a9784a','#9c6d42','#b38452'][i%3];bx.fillRect(0,i*43,1024,43);bx.fillStyle='rgba(50,28,10,.5)';bx.fillRect(0,i*43,1024,3);for(let k=0;k<20;k++){bx.strokeStyle='rgba(60,35,12,.14)';bx.beginPath();const y=i*43+Math.random()*43;bx.moveTo(0,y);bx.bezierCurveTo(300,y+2,700,y-2,1024,y);bx.stroke()}}
+  const bt=new THREE.CanvasTexture(bc);bt.colorSpace=THREE.SRGBColorSpace;bt.anisotropy=8;
+  const bench=mark(new THREE.Mesh(new THREE.CylinderGeometry(2.9,2.95,.3,80),new THREE.MeshStandardMaterial({map:bt,roughness:.7})),false,true);bench.position.y=-.15;scene.add(bench);
+
+  const eng=new THREE.Group();scene.add(eng);
+  // klikové ústrojí
+  const crankY=.9;
+  const case_=mark(new THREE.Mesh(new THREE.LatheGeometry([[0,-.15],[1.0,-.15],[1.5,.3],[1.55,.9],[1.3,1.5],[.9,1.9],[0,2.0]].map(p=>new THREE.Vector2(p[0],p[1])),64),alu));case_.position.y=.2;case_.scale.set(1,.8,1);eng.add(case_);
+  // válec: ožebrování (výřez)
+  const prof=[new THREE.Vector2(.76,0)];let y=0;
+  for(let i=0;i<14;i++){prof.push(new THREE.Vector2(1.18,y),new THREE.Vector2(1.18,y+.07),new THREE.Vector2(.92,y+.07),new THREE.Vector2(.92,y+.17));y+=.17}
+  prof.push(new THREE.Vector2(1.18,y),new THREE.Vector2(1.18,y+.1),new THREE.Vector2(.76,y+.1));
+  const finH=y+.1;
+  const barrel=new THREE.Group();barrel.position.y=1.85;eng.add(barrel);
+  const fins=mark(new THREE.Mesh(new THREE.LatheGeometry(prof,72,Math.PI*.35,Math.PI*1.45),alu));barrel.add(fins);
+  const bore=mark(new THREE.Mesh(new THREE.LatheGeometry([[.7,0],[.7,finH]].map(p=>new THREE.Vector2(p[0],p[1])),72,Math.PI*.35,Math.PI*1.45),liner),false,true);barrel.add(bore);
+  const head=mark(new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.2,.3,72),alu));head.position.y=finH+.2;barrel.add(head);
+  const plug=mark(new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.5,24),new THREE.MeshStandardMaterial({color:0xf4f4f0,roughness:.3})));plug.position.y=finH+.5;barrel.add(plug);
+  const plugTop=mark(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.2,16),brass));plugTop.position.y=finH+.8;barrel.add(plugTop);
+
+  // píst
+  const piston=new THREE.Group();eng.add(piston);
+  const pBody=mark(new THREE.Mesh(new THREE.CylinderGeometry(.66,.66,.72,56),steel));piston.add(pBody);
+  for(let i=0;i<3;i++){const r=mark(new THREE.Mesh(new THREE.TorusGeometry(.67,.03,10,56),dark));r.rotation.x=Math.PI/2;r.position.y=.22-i*.09;piston.add(r)}
+  const pin=mark(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.2,16),brass));pin.rotation.z=Math.PI/2;pin.position.y=-.1;piston.add(pin);
+  // ojnice + klika
+  const rod=mark(new THREE.Mesh(new THREE.BoxGeometry(.2,1,.14),steel));scene.add(rod);rod.parent.remove(rod);eng.add(rod);
+  const crank=new THREE.Group();crank.position.y=crankY;eng.add(crank);
+  const cd=mark(new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.16,48),steel));cd.rotation.x=Math.PI/2;crank.add(cd);
+  const cw=mark(new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.16,32,1,false,0,Math.PI),dark));cw.rotation.x=Math.PI/2;cw.position.z=0;cw.position.y=-.35;crank.add(cw);
+  const cpin=mark(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.3,16),brass));cpin.rotation.x=Math.PI/2;cpin.position.set(.38,0,0);crank.add(cpin);
+  const shaft=mark(new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.6,20),steel));shaft.rotation.x=Math.PI/2;shaft.position.y=crankY;eng.add(shaft);
+  const fly=mark(new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.1,40),dark));fly.rotation.x=Math.PI/2;fly.position.set(0,crankY,-1.4);eng.add(fly);
+
+  eng.position.set(0,0,0);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.ShadowMaterial({opacity:.3}));sh.rotation.x=-Math.PI/2;sh.receiveShadow=true;scene.add(sh);
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
+  function size(){const w=host.clientWidth||500,h=host.clientHeight||500;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();new ResizeObserver(size).observe(host);
+  let vis=true;new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tick)}).observe(host);
+  const cr=.38,L=1.55;
+  function draw(t){
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    cam.position.set(mx*2.5,4.6+my,11.8);cam.lookAt(0,2.2,0);
+    eng.rotation.y=-.9+Math.sin(t*.00025)*.7;
+    const th=t*.004;crank.rotation.z=-th;
+    const px=cr*Math.cos(th),py=cr*Math.sin(th);
+    // poloha čepu kliky (x osa v rovině klik): použijeme y nahoru
+    const pinX=Math.cos(th+Math.PI/2)*cr*0+0,pinY=crankY+Math.sin(th)*cr;
+    const pxx=Math.cos(th)*cr;
+    const pistonY=crankY+Math.sin(th)*cr+Math.sqrt(L*L-pxx*pxx)-.1;
+    piston.position.set(0,pistonY+.0,0);
+    // čep kliky ve světě
+    const cx=pxx,cy=crankY+Math.sin(th)*cr;
+    const dx=0-cx,dy=(pistonY-.1)-cy;const len=Math.hypot(dx,dy);
+    rod.scale.set(1,len,1);rod.position.set(cx+dx/2,cy+dy/2,0);rod.rotation.z=Math.atan2(dy,dx)-Math.PI/2;
+    crank.rotation.z=th;cpin.position.set(cr,0,0);
+    renderer.render(scene,cam);
+  }
+  function tick(t){if(!vis)return;draw(t);requestAnimationFrame(tick)}
+  draw(1500);
+  if(!reduce)requestAnimationFrame(tick);
+}
+if(!glOK())host.classList.add('nogl');else{try{build()}catch(e){console.error(e);host.classList.add('nogl')}}
+</script>
+</body>
+</html>

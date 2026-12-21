@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 20px 90px
  <div>
   <span class="eyebrow">Motošín · Hranice</span>
   <h1>Střih, barva, <em>a vlasy</em> v pořádku.</h1>
-  <p class="lead">Provoz dámského, pánského a dětského kadeřnictví. Nabídka střihů, barvení, melírování, prodlužování i zhušťování vlasů keratinovou metodou.</p>
+  <p class="lead">Dámské, pánské i dětské kadeřnictví v Motošíně. Střihy, barvení, melírování, prodlužování i zhušťování vlasů keratinovou metodou.</p>
   <div class="cta">
    <a class="btn fill" href="tel:+420739671991">Zavolat +420 739 671 991</a>
    <a class="btn ghost" href="#kontakt">Jak nás najdete</a>
@@ -133,7 +133,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 20px 90px
  <div class="lens" id="lens">
   <div class="disc"><div class="fallback"><svg viewBox="0 0 200 240" width="62%" aria-hidden="true"><g fill="none" stroke="#7a4a1f" stroke-width="3" stroke-linecap="round"><path d="M100 10c-30 40 30 70 0 110s30 60-6 110"/><path d="M92 10c-30 40 30 70 0 110s30 60-6 110" stroke="#b46b2c"/><path d="M108 10c-30 40 30 70 0 110s30 60-6 110" stroke="#d99452"/></g></svg></div></div>
   <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="195" fill="none" stroke="#0a2859" stroke-width="1"/><g id="ticks" stroke="#0a2859" stroke-width="1"></g></svg>
-  <span class="tag a">Vlas 1 : 1</span><span class="tag b">Keratinová metoda</span>
+  <span class="tag a">Střih · barva</span><span class="tag b">Keratinová metoda</span>
  </div>
 </div>
 
@@ -234,36 +234,33 @@ try{
  scene.add(new THREE.HemisphereLight(0xcfe3fb,0x5f7fb0,.6));
 
  const rnd=(()=>{let s=17;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
- const geos=[];const N=150,SEG=70;
- const palette=[[0.2,0.08,0.03],[0.33,0.14,0.05],[0.46,0.21,0.08],[0.6,0.31,0.11],[0.27,0.11,0.04]];
+ const geos=[];const N=110,SEG=80;
+ const palette=[[0.30,0.12,0.04],[0.42,0.19,0.07],[0.55,0.27,0.10],[0.66,0.36,0.14],[0.36,0.15,0.05]];
  for(let i=0;i<N;i++){
-  const ang=rnd()*Math.PI*2,ri=0.15+rnd()*0.85,ph=rnd()*.5,tw=1.6+rnd()*1.2;
+  const u=i/(N-1),zr=rnd()-.5,ph=(rnd()-.5)*.35,wob=rnd()*6.28;
   const pts=[];
   for(let k=0;k<=SEG;k++){
-   const s=k/SEG,y=1.9-s*3.9;
-   const cx=0.5*Math.sin(s*5.4+ph*.4)*Math.pow(s,.55)+0.05*Math.sin(s*20+i);
-   const cz=0.28*Math.cos(s*6.2)*Math.pow(s,.55);
-   const th=ang+s*tw,r=(0.07+0.7*Math.pow(s,.9))*ri;
-   pts.push(new THREE.Vector3(cx+r*Math.cos(th),y,cz+r*Math.sin(th)));
+   const q=k/SEG,y=1.9-q*3.9;
+   const wave=0.42*Math.sin(q*6.0+ph)*Math.pow(q,.7);
+   const spread=(0.06+0.62*Math.pow(q,.85));
+   const x=wave+(u-.5)*2*spread+0.03*Math.sin(q*14+wob)*q;
+   const z=0.22*Math.cos(q*5.2+ph)*Math.pow(q,.7)+zr*0.34*Math.pow(q,.8)*(1-Math.abs(u-.5))+0.02*Math.sin(q*11+wob);
+   pts.push(new THREE.Vector3(x,y,z));
   }
-  const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),SEG,0.014+rnd()*.006,5,false);
+  const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),SEG,0.034+rnd()*.012,6,false);
   const c=palette[Math.floor(rnd()*palette.length)];const n=g.attributes.position.count,col=new Float32Array(n*3);
   const pos=g.attributes.position;
-  for(let v=0;v<n;v++){const t=(1.9-pos.getY(v))/3.9;const m=0.85+0.45*t;col[v*3]=Math.min(1,c[0]*m);col[v*3+1]=Math.min(1,c[1]*m);col[v*3+2]=Math.min(1,c[2]*m)}
+  for(let v=0;v<n;v++){const t=(1.9-pos.getY(v))/3.9;const m=0.8+0.5*t;col[v*3]=Math.min(1,c[0]*m);col[v*3+1]=Math.min(1,c[1]*m);col[v*3+2]=Math.min(1,c[2]*m)}
   g.setAttribute('color',new THREE.BufferAttribute(col,3));geos.push(g);
  }
  const hairGeo=mergeGeometries(geos);geos.forEach(g=>g.dispose());
- const hair=new THREE.Mesh(hairGeo,new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.32,metalness:0,clearcoat:.8,clearcoatRoughness:.18,sheen:.6,sheenColor:new THREE.Color(0xe39a58),sheenRoughness:.4}));
+ const hair=new THREE.Mesh(hairGeo,new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.22,metalness:0,clearcoat:1,clearcoatRoughness:.12,sheen:.8,sheenColor:new THREE.Color(0xe39a58),sheenRoughness:.4}));
  hair.castShadow=true;
  const grp=new THREE.Group();grp.add(hair);
 
  const bandMat=new THREE.MeshPhysicalMaterial({color:0x2a6be0,roughness:.25,clearcoat:1,metalness:.1});
- const band=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.05,24,72),bandMat);
- band.position.y=1.55;band.rotation.x=Math.PI/2;band.castShadow=true;grp.add(band);
- const beadMat=new THREE.MeshPhysicalMaterial({color:0xf3ead8,roughness:.4,clearcoat:.5});
- for(let i=0;i<9;i++){const b=new THREE.Mesh(new THREE.CapsuleGeometry(0.03,0.11,8,16),beadMat);
-  const a=i/9*Math.PI*2,s=.32,y=1.9-s*3.9,r=(0.07+0.5*Math.pow(s,.8))*(.35+.5*((i*7)%9)/9);
-  b.position.set(0.5*Math.sin(s*5.4)*Math.pow(s,.55)+r*Math.cos(a+s*2),y,0.28*Math.cos(s*6.2)*Math.pow(s,.55)+r*Math.sin(a+s*2));b.rotation.z=0.15;grp.add(b)}
+ const band=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.045,24,72),bandMat);
+ band.position.y=1.62;band.rotation.x=Math.PI/2;band.castShadow=true;grp.add(band);
  grp.position.y=0.15;const root=new THREE.Group();root.add(grp);root.position.x=-0.22;scene.add(root);
  const floor=new THREE.Mesh(new THREE.CircleGeometry(3.2,64),new THREE.ShadowMaterial({opacity:.18}));
  floor.rotation.x=-Math.PI/2;floor.position.y=-2.1;floor.receiveShadow=true;scene.add(floor);

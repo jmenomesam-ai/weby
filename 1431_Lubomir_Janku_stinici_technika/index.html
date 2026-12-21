@@ -26,7 +26,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:1.1
 .top h1{font-size:clamp(2.8rem,7vw,6.4rem)}
 .top h1 em{font-style:normal;color:var(--blue)}
 .top p{font-family:'Crimson Pro',Georgia,serif;font-size:1.35rem;color:#333;max-width:26rem}
-.stagebox{margin:0 clamp(1rem,4vw,3.5rem);position:relative;height:min(64vh,560px);min-height:400px;background:#dfe3ea;overflow:hidden}
+.stagebox{margin:0 clamp(1rem,4vw,3.5rem);position:relative;height:min(64vh,560px);min-height:400px;background:#1f2f66;overflow:hidden}
 #scene{position:absolute;inset:0}
 #scene canvas{width:100%;height:100%;display:block}
 #scene .fb{display:none;width:100%;height:100%}
@@ -134,14 +134,14 @@ function start(){
   // zeď s otvorem (Shape s dírou)
   const wall=new THREE.Shape();wall.moveTo(-8,-5);wall.lineTo(8,-5);wall.lineTo(8,6);wall.lineTo(-8,6);wall.lineTo(-8,-5);
   const hole=new THREE.Path();hole.moveTo(-W/2,-H/2);hole.lineTo(W/2,-H/2);hole.lineTo(W/2,H/2);hole.lineTo(-W/2,H/2);hole.lineTo(-W/2,-H/2);wall.holes.push(hole);
-  const wallM=new THREE.Mesh(new THREE.ExtrudeGeometry(wall,{depth:0.5,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0xece9e2,roughness:0.95}));wallM.position.z=-0.5;wallM.castShadow=wallM.receiveShadow=true;root.add(wallM);
+  const wallM=new THREE.Mesh(new THREE.ExtrudeGeometry(wall,{depth:0.5,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0x1f2f66,roughness:0.9}));wallM.position.z=-0.5;wallM.castShadow=wallM.receiveShadow=true;root.add(wallM);
   // rám okna
   const frameM=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.35,clearcoat:0.4});
   const fr=(w,h,x,y)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,0.5,4,0.04),frameM);m.position.set(x,y,-0.25);m.castShadow=true;root.add(m);};
   fr(W+0.3,0.18,0,H/2+0.05);fr(W+0.3,0.18,0,-H/2-0.05);fr(0.18,H+0.3,-W/2-0.05,0);fr(0.18,H+0.3,W/2+0.05,0);fr(0.1,H,0,0);
   const sill=new THREE.Mesh(new RoundedBoxGeometry(W+0.8,0.14,0.8,4,0.04),frameM);sill.position.set(0,-H/2-0.2,0.1);sill.castShadow=sill.receiveShadow=true;root.add(sill);
   // obloha za oknem
-  const sky=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshBasicMaterial({color:0xcfe0ff}));sky.position.z=-4;root.add(sky);
+  const sky=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshBasicMaterial({color:0xffe2b0}));sky.position.z=-4;root.add(sky);
   // žaluzie: lamely jako zaoblené trubky (Lathe by byla zbytečná) + rail
   const slatM=new THREE.MeshPhysicalMaterial({color:0xf7f7f5,roughness:0.3,metalness:0.4,clearcoat:0.5});
   const accent=new THREE.MeshPhysicalMaterial({color:0x1346e0,roughness:0.3,metalness:0.4,clearcoat:0.6});
@@ -152,7 +152,7 @@ function start(){
   [-0.9,0.9].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,H-0.4,8),new THREE.MeshStandardMaterial({color:0xcccccc}));c.position.set(x,-0.1,0.32);root.add(c);});
   const wand=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,2.2,16),accent);wand.position.set(W/2-0.2,H/2-1.3,0.62);root.add(wand);
   // podlaha: stín lamel
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.MeshStandardMaterial({color:0xd8d2c4,roughness:0.8}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-H/2-0.3,3);floor.receiveShadow=true;root.add(floor);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.MeshStandardMaterial({color:0x3a3f52,roughness:0.7}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-H/2-0.3,3);floor.receiveShadow=true;root.add(floor);
   function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,0.9/camera.aspect);camera.position.set(0,0.4,13.5*f);camera.lookAt(0,-0.4,0);root.position.x=camera.aspect>1.2?-2.2:0;}
   new ResizeObserver(size).observe(host);size();
   let mx=0,my=0,sx=0,sy=0;

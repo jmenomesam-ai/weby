@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karel Mako – zednické, demoliční a výkopové práce, Paseka</title>
+<meta name="description" content="Demoliční, zednické a výkopové práce v Olomouckém kraji do 100 km od obce Paseka. Včetně dodání kontejneru a zpracování odpadu. Strojem i ručně.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0e0f11;--bg2:#17181c;--brass:#c9a24b;--brass2:#e5c677;--txt:#ece6d8;--mut:#a8a396;--line:rgba(201,162,75,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;font-size:17px;font-weight:300;overflow-x:hidden}
+h1,h2,h3,.gl2{font-family:'Gloock',Georgia,serif;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px;border-radius:3px}
+.demo{background:var(--brass);color:#1a1405;font-size:13px;text-align:center;padding:6px 12px;line-height:1.35;font-weight:500}
+header{position:absolute;top:30px;left:0;right:0;z-index:10}
+.hw{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Gloock';font-size:21px;min-width:0}
+.brand i{flex:none;width:36px;height:36px;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;color:var(--brass)}
+.hphone{flex:none;white-space:nowrap;text-decoration:none;font-weight:500;border:1.5px solid var(--brass);color:var(--brass2);padding:0 20px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;background:rgba(14,15,17,.5);backdrop-filter:blur(6px)}
+.hphone:hover{background:var(--brass);color:#1a1405}
+.hero{position:relative;height:min(860px,100vh);min-height:640px;background:radial-gradient(ellipse at 60% 40%,#2a2b31 0%,#131417 55%,#0b0b0d 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .fb{position:absolute;inset:0;display:grid;place-items:center}
+.gl #scene .fb{display:none}
+.panel{position:absolute;left:max(24px,calc((100vw - 1280px)/2 + 24px));bottom:56px;max-width:520px;background:rgba(18,19,22,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:34px 34px 36px;z-index:3}
+.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);font-weight:500}
+h1{font-size:clamp(34px,4.2vw,56px);line-height:1.06;margin:12px 0 14px}
+h1 em{font-style:normal;color:var(--brass2)}
+.panel p{color:var(--mut);font-size:17.5px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;font-weight:500;font-size:17px;text-decoration:none;border:1.5px solid var(--brass);color:var(--brass2);background:transparent;cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--brass);color:#1a1405}
+.btn.fill:hover{background:var(--brass2)}
+.btn:not(.fill):hover{background:rgba(201,162,75,.15)}
+.wrap{max-width:1280px;margin:0 auto;padding:96px 24px}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.08;margin-bottom:14px}
+.sub{color:var(--mut);max-width:38em;margin-bottom:44px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.three article{padding:32px 30px 36px 0;border-right:1px solid var(--line);position:relative}
+.three article+article{padding-left:30px}
+.three article:last-child{border-right:0}
+.three b{font-family:'Gloock';color:var(--brass);font-size:15px;letter-spacing:.14em;display:block;margin-bottom:34px}
+.three h3{font-size:34px;margin-bottom:10px}
+.three p{color:var(--mut)}
+.mach{display:grid;grid-template-columns:1fr 1fr;gap:0;background:linear-gradient(120deg,#1b1c20,#121316);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.mach>div{padding:48px 44px}
+.mach>div+div{border-left:1px solid var(--line);background:rgba(201,162,75,.06)}
+.mach h3{font-size:clamp(28px,3.2vw,42px);margin-bottom:12px}
+.mach p{color:var(--mut)}
+.vals{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.vals span{border:1px solid var(--line);border-radius:99px;padding:6px 18px;color:var(--brass2);font-size:15.5px}
+.area{margin-top:22px;font-size:15.5px;color:var(--mut)}
+.contact{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:38px}
+.bigphone{display:block;font-family:'Gloock';font-size:clamp(30px,4.8vw,56px);color:var(--brass2);text-decoration:none;white-space:nowrap;line-height:1.1;margin:10px 0 20px}
+.bigphone:hover{color:#fff}
+dl{display:grid;gap:14px}
+dt{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+dd{font-size:18.5px}
+dd a{color:var(--brass2)}
+form{display:grid;gap:12px}
+label{font-size:14.5px;color:var(--mut);display:grid;gap:5px}
+input,textarea{font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#0e0f11;color:var(--txt);min-height:46px}
+textarea{min-height:110px;resize:vertical}
+footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mut);padding:26px 20px 96px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--brass);color:#1a1405;border-radius:99px;font-weight:600;text-decoration:none;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+@media(max-width:900px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}header{position:relative;top:0;background:#0e0f11}#scene{position:relative;height:370px;order:1}.panel{position:relative;left:auto;bottom:auto;max-width:none;margin:-40px 16px 0;order:2}.three,.mach,.contact{grid-template-columns:1fr}.three article,.three article+article{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}.mach>div+div{border-left:0;border-top:1px solid var(--line)}.fab{display:inline-flex}}
+@media(max-width:560px){body{font-size:16px}.brand span{font-size:18px}.hw{padding:10px 14px}.hphone{padding:0 14px}.panel{padding:26px 20px;margin:-30px 12px 0}.wrap{padding:60px 16px}.mach>div{padding:30px 22px}.card{padding:28px 20px}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Karel Mako – zednické, demoliční a výkopové práce – návrh k nezávaznému posouzení</div>
+<header><div class="hw">
+ <a class="brand" href="#top" aria-label="Karel Mako, úvod"><i aria-hidden="true">KM</i><span>Karel Mako</span></a>
+ <a class="hphone" href="tel:+420737012139">737 012 139</a>
+</div></header>
+<main id="top">
+<div class="hero">
+ <div id="scene" role="img" aria-label="Trojrozměrné bagr, který nabírá sutě a nakládá je do kontejneru">
+  <div class="fb"><svg viewBox="0 0 300 180" width="60%" aria-hidden="true"><rect x="40" y="110" width="150" height="26" rx="13" fill="#2a2c30"/><rect x="70" y="70" width="80" height="44" rx="8" fill="#c9a24b"/><path d="M140 80 L230 40 L250 70 L160 100Z" fill="#c9a24b"/></svg></div>
+ </div>
+ <div class="panel">
+  <span class="eyebrow">Zednické · demoliční · výkopové práce</span>
+  <h1>Zbouráme, vykopeme, <em>postavíme.</em></h1>
+  <p>Strojem i ručně, včetně kontejneru a zpracování odpadu. Rychlé jednání, férová cena.</p>
+  <div class="cta"><a class="btn fill" href="tel:+420737012139">Zavolat 737 012 139</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+
+<div class="wrap" id="prace">
+ <h2>Tři druhy práce</h2>
+ <p class="sub">Nabízím demoliční, zednické a výkopové práce v Olomouckém kraji do 100 km od obce Paseka.</p>
+ <div class="three">
+  <article><b>I</b><h3>Demolice</h3><p>Bourání provádím strojem i ručně, podle toho, co daná práce vyžaduje.</p></article>
+  <article><b>II</b><h3>Zednické práce</h3><p>Poctivá zednická práce s rychlým jednáním a férovou cenou.</p></article>
+  <article><b>III</b><h3>Výkopové práce</h3><p>Výkopy provádím strojem i ručně, dle zadání a terénu.</p></article>
+ </div>
+</div>
+
+<div class="wrap" style="padding-top:0">
+ <div class="mach">
+  <div><span class="eyebrow">Celá realizace</span><h3 style="margin-top:12px">Včetně kontejneru a odpadu</h3><p>Provádím kompletní realizaci včetně dodání kontejneru a zpracování odpadu dle stanovených norem. Nemusíte nic dalšího shánět.</p></div>
+  <div><span class="eyebrow">Na čem záleží</span><div class="vals"><span>Rychlé jednání</span><span>Férová cena</span><span>Poctivá práce</span><span>Profesionalita</span></div><p class="area">Olomoucký kraj, do 100 km od obce Paseka.</p></div>
+ </div>
+</div>
+
+<div class="wrap" id="kontakt" style="padding-top:0">
+ <h2>Ozvěte se</h2>
+ <p class="sub">Popište práci a domluvíme se na dalším postupu.</p>
+ <div class="contact">
+  <div class="card">
+   <span class="eyebrow">Telefon</span>
+   <a class="bigphone" href="tel:+420737012139">+420 737 012 139</a>
+   <dl>
+    <div><dt>E-mail</dt><dd><a href="mailto:karel.mako@seznam.cz">karel.mako@seznam.cz</a></dd></div>
+    <div><dt>Adresa</dt><dd>Paseka 29, 783 97<br><a href="https://mapy.cz/zakladni?q=Paseka%2029%2C%20783%2097" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+   </dl>
+  </div>
+  <div class="card">
+   <form id="f" aria-label="Poptávka">
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co potřebujete<textarea name="zprava" required></textarea></label>
+    <button class="btn fill" type="submit">Odeslat e-mailem</button>
+   </form>
+  </div>
+ </div>
+</div>
+</main>
+<footer>Karel Mako – zednické, demoliční a výkopové práce · Paseka 29</footer>
+<a class="fab" href="tel:+420737012139">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:karel.mako@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function start(){
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){return;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,80);
+ const sun=new THREE.DirectionalLight(0xfff1d6,2.2);sun.position.set(-4,8,5);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});sun.shadow.bias=-.0005;sun.shadow.radius=4;
+ scene.add(sun);
+ const rimL=new THREE.DirectionalLight(0xffe2a8,1.6);rimL.position.set(5,4,-5);scene.add(rimL);const fillL=new THREE.DirectionalLight(0xbcd0ff,.9);fillL.position.set(6,3,6);scene.add(fillL);
+ const root=new THREE.Group();scene.add(root);
+ const brass=new THREE.MeshPhysicalMaterial({color:0xe2bb5c,metalness:.85,roughness:.38,clearcoat:.4});
+ const steel=new THREE.MeshPhysicalMaterial({color:0x555966,metalness:.55,roughness:.45});
+ const dark=new THREE.MeshStandardMaterial({color:0x2a2b30,roughness:.7,metalness:.3});
+ const chrome=new THREE.MeshStandardMaterial({color:0xd9dadf,metalness:1,roughness:.18});
+ // podstavec
+ const plat=new THREE.Mesh(new THREE.LatheGeometry([[0,-.2],[4.3,-.2],[4.42,-.1],[4.42,0],[4.3,.0],[0,.0]].map(p=>new THREE.Vector2(p[0],p[1])),72),new THREE.MeshPhysicalMaterial({color:0x202125,metalness:.5,roughness:.35,clearcoat:.6}));
+ plat.receiveShadow=true;root.add(plat);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(4.36,.035,10,96),brass);rim.rotation.x=Math.PI/2;rim.position.y=-.02;root.add(rim);
+ const ex=new THREE.Group();root.add(ex);ex.position.set(-.9,0,.2);
+ const cast=m=>{m.castShadow=m.receiveShadow=true;return m;};
+ // pásy
+ [-.62,.62].forEach(z=>{
+  const tr=cast(new THREE.Mesh(new RoundedBoxGeometry(2.3,.5,.46,4,.22),dark));tr.position.set(0,.25,z);ex.add(tr);
+  [-.85,.85].forEach(x=>{const w=cast(new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.5,20),steel));w.rotation.x=Math.PI/2;w.position.set(x,.25,z);ex.add(w);});
+ });
+ const under=cast(new THREE.Mesh(new RoundedBoxGeometry(1.7,.2,1.3,3,.05),steel));under.position.set(0,.5,0);ex.add(under);
+ // horní část otáčivá
+ const up=new THREE.Group();up.position.set(0,.6,0);ex.add(up);
+ const base=cast(new THREE.Mesh(new RoundedBoxGeometry(2,.5,1.5,4,.14),steel));base.position.set(-.1,.25,0);up.add(base);
+ const cw=cast(new THREE.Mesh(new RoundedBoxGeometry(.75,.62,1.5,4,.2),brass));cw.position.set(-1.05,.32,0);up.add(cw);
+ const cab=cast(new THREE.Mesh(new RoundedBoxGeometry(.95,.9,.95,4,.16),steel));cab.position.set(-.2,.9,-.2);up.add(cab);
+ const gl=new THREE.Mesh(new RoundedBoxGeometry(.5,.62,.8,3,.1),new THREE.MeshPhysicalMaterial({color:0x8fb4c8,roughness:.05,metalness:.2,transparent:true,opacity:.6,clearcoat:1}));gl.position.set(.12,.92,-.2);up.add(gl);
+ const roof=cast(new THREE.Mesh(new RoundedBoxGeometry(1.05,.07,1.05,3,.03),brass));roof.position.set(-.2,1.38,-.2);up.add(roof);
+ // výložník
+ const boom=new THREE.Group();boom.position.set(.55,.3,.2);up.add(boom);
+ const sB=new THREE.Shape();[[0,-.16],[0,.18],[.9,.5],[1.8,.16],[1.8,-.12],[.9,.2],[.15,-.2]].forEach((p,i)=>i?sB.lineTo(p[0],p[1]):sB.moveTo(p[0],p[1]));
+ const boomM=cast(new THREE.Mesh(new THREE.ExtrudeGeometry(sB,{depth:.18,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:3}),brass));boomM.position.z=-.09;boom.add(boomM);
+ const stick=new THREE.Group();stick.position.set(1.8,0,0);boom.add(stick);
+ const sS=new THREE.Shape();[[-.16,-.14],[-.16,.14],[1.25,.08],[1.25,-.08]].forEach((p,i)=>i?sS.lineTo(p[0],p[1]):sS.moveTo(p[0],p[1]));
+ const stickM=cast(new THREE.Mesh(new THREE.ExtrudeGeometry(sS,{depth:.14,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:3}),steel));stickM.position.z=-.07;stick.add(stickM);
+ const bucket=new THREE.Group();bucket.position.set(1.25,0,0);stick.add(bucket);
+ const sK=new THREE.Shape();[[-.08,.16],[.28,.2],[.46,-.08],[.34,-.3],[0,-.34],[-.14,-.1]].forEach((p,i)=>i?sK.lineTo(p[0],p[1]):sK.moveTo(p[0],p[1]));
+ const bkM=cast(new THREE.Mesh(new THREE.ExtrudeGeometry(sK,{depth:.5,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:3}),steel));bkM.position.z=-.25;bucket.add(bkM);
+ // pístnice
+ const cylG=new THREE.CylinderGeometry(.04,.04,1,10);
+ const struts=[0,1,2].map(i=>{const m=new THREE.Mesh(cylG,chrome);m.castShadow=true;root.add(m);return m;});
+ const va=new THREE.Vector3(),vb=new THREE.Vector3(),up3=new THREE.Vector3(0,1,0);
+ function strut(m,oa,pa,ob,pb){oa.localToWorld(va.copy(pa));ob.localToWorld(vb.copy(pb));root.worldToLocal(va);root.worldToLocal(vb);
+  m.position.copy(va).add(vb).multiplyScalar(.5);const d=vb.clone().sub(va);m.scale.set(1,d.length(),1);m.quaternion.setFromUnitVectors(up3,d.normalize());}
+ // kontejner
+ const cs=new THREE.Shape();cs.moveTo(-1.2,0);cs.lineTo(1.2,0);cs.lineTo(1.35,1);cs.lineTo(-1.35,1);cs.closePath();
+ const cnt=new THREE.Group();
+ const cbody=cast(new THREE.Mesh(new THREE.ExtrudeGeometry(cs,{depth:2.4,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:2}),new THREE.MeshPhysicalMaterial({color:0x7d6228,metalness:.6,roughness:.45})));
+ cbody.position.z=-1.2;cnt.add(cbody);
+ const fill=cast(new THREE.Mesh(new RoundedBoxGeometry(2.2,.12,2.2,2,.05),new THREE.MeshStandardMaterial({color:0x4a4033,roughness:1})));fill.position.set(0,.9,0);cnt.add(fill);
+ cnt.rotation.y=Math.PI/2;cnt.position.set(-.9,0,-3);root.add(cnt);
+ // suť
+ const pile=new THREE.Group();pile.position.set(2.2,0,.2);root.add(pile);
+ for(let i=0;i<26;i++){const g=new THREE.DodecahedronGeometry(.12+Math.random()*.16,0);const m=cast(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.07+Math.random()*.03,.15+Math.random()*.2,.28+Math.random()*.18),roughness:.95,flatShading:true})));
+  const a=Math.random()*6.28,r=Math.random()*.65;m.position.set(Math.cos(a)*r,.1+(.65-r)*.45+Math.random()*.08,Math.sin(a)*r);m.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);pile.add(m);}
+ root.position.set(0,0,0);
+ let mx=0,my=0,tmx=0,tmy=0;
+ addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;},{passive:true});
+ let wide=true;
+ function fit(){
+  const w=host.clientWidth,hh=host.clientHeight;renderer.setSize(w,hh,false);cam.aspect=w/hh;wide=w/hh>1.3;
+  const need=wide?11.6:10.6,d=Math.max(12,(need/2)/(Math.tan(cam.fov*Math.PI/360)*cam.aspect));cam.userData.d=d;
+  cam.updateProjectionMatrix();
+ }
+ new ResizeObserver(fit).observe(host);fit();
+ // klíčové snímky: čas, x, y (cíl od čepu), natočení, zakřivení lžíce
+ const K=[[0,2.2,-.8,0,-.2],[2.2,2,-.85,0,.1],[3.4,1.8,-.3,0,1],[4.4,1.9,.55,.3,1],[6,1.9,.5,Math.PI/2+.05,1],[7.3,1.9,.45,Math.PI/2+.05,-.5],[8.6,2.1,0,.3,0],[10,2.2,-.8,0,-.2]];
+ const sm=p=>p*p*(3-2*p);
+ function key(t){
+  let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;
+  const a=K[i],b=K[i+1],p=sm(Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]))));
+  return a.map((v,j)=>j?v+(b[j]-v)*p:t);
+ }
+ const L1=1.8,L2=1.25;
+ function pose(t){
+  const k=key(t%10);
+  let x=k[1],y=k[2];const d=Math.min(L1+L2-.02,Math.hypot(x,y));const ang=Math.atan2(y,x);x=Math.cos(ang)*d;y=Math.sin(ang)*d;
+  const c=Math.max(-1,Math.min(1,(d*d-L1*L1-L2*L2)/(2*L1*L2)));const th2=-Math.acos(c);
+  const th1=ang-Math.atan2(L2*Math.sin(th2),L1+L2*Math.cos(th2));
+  boom.rotation.z=th1;stick.rotation.z=th2;bucket.rotation.z=-th1-th2-.9+k[4]*1.25;
+  up.rotation.y=k[3];
+  root.updateMatrixWorld(true);
+  strut(struts[0],up,new THREE.Vector3(.2,.55,.2),boom,new THREE.Vector3(.8,.1,0));
+  strut(struts[1],boom,new THREE.Vector3(1.1,.4,0),stick,new THREE.Vector3(.25,.02,0));
+  strut(struts[2],stick,new THREE.Vector3(.8,.12,0),bucket,new THREE.Vector3(.1,.1,0));
+ }
+ function render(t){
+  mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+  root.rotation.y=-.5+Math.sin(t*.12)*.1+mx*.2;
+  cam.position.set(0,4.1-my*.4,cam.userData.d);cam.lookAt(wide?-2.3:0,.9,0);
+  renderer.render(scene,cam);
+ }
+ if(reduce){pose(3.8);render(0);}
+ else renderer.setAnimationLoop(ms=>{const t=ms/1000;pose(t);render(t);});
+ document.documentElement.classList.add('gl');
+}
+start();
+</script>
+</body>
+</html>

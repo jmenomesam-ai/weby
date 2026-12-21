@@ -33,9 +33,9 @@ h1 span{color:var(--terra)}
 .band .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .band h2{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(1.8rem,3.8vw,2.8rem);line-height:1.1;margin:0 0 1rem}
 .band p{margin:.5rem 0}
-.photo{margin:0;background:#fffaf0;padding:.6rem .6rem 1rem;border-radius:6px;transform:rotate(-2deg);box-shadow:0 20px 40px rgba(0,0,0,.35);color:var(--deep)}
-.photo img{display:block;width:100%;height:auto;border-radius:3px}
-.photo figcaption{text-align:center;font-size:.9rem;padding-top:.5rem}
+.addrcard{background:#fffaf0;color:var(--deep);border-radius:6px;padding:1.8rem;transform:rotate(-1.5deg);box-shadow:0 20px 40px rgba(0,0,0,.35);display:grid;gap:.8rem;justify-items:start}
+.addrcard b{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.addrcard .a{font-family:'Young Serif',serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:1100px;margin:0 auto;padding:3.5rem clamp(1rem,4vw,3rem)}
 .tile{background:var(--sand);border-radius:24px;padding:1.6rem}
 .tile:nth-child(2){background:#f0c9a8}
@@ -46,7 +46,7 @@ h1 span{color:var(--terra)}
 .addr{margin:1rem 0 1.4rem}
 footer{text-align:center;font-size:.85rem;padding:1.5rem 1rem 6rem;opacity:.7}
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--terra);color:#fff;font-weight:700;text-decoration:none;padding:.9rem 1.3rem;min-height:52px;border-radius:99px;align-items:center;box-shadow:0 8px 22px rgba(80,30,10,.4)}
-@media(max-width:860px){.hero,.band .in{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.fab{display:inline-flex}.tel{display:none}.scene{border-radius:120px 24px 24px 24px}.photo{max-width:440px;margin:0 auto}}
+@media(max-width:860px){.hero,.band .in{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.fab{display:inline-flex}.tel{display:none}.scene{border-radius:120px 24px 24px 24px}.addrcard{max-width:440px}}
 </style>
 </head>
 <body>
@@ -58,18 +58,18 @@ footer{text-align:center;font-size:.85rem;padding:1.5rem 1rem 6rem;opacity:.7}
  <div>
   <div class="kick">Krejčovství · Ivaň</div>
   <h1>Zakázkové šití <span>oděvů</span></h1>
-  <p class="lead">Nabídka zakázkového šití oděvů. Ozvěte se a domluvíme se na tom, co byste chtěli ušít.</p>
+  <p class="lead">Ozvěte se a domluvíme se na tom, co byste chtěli ušít.</p>
   <p><a class="btn main" href="tel:+420582384273">Zavolat 582 384 273</a></p>
  </div>
 </div>
 <div class="band"><div class="in">
  <div><h2>Šití v Ivani</h2><p>Krejčovství Evy Změlíkové najdete v obci Ivaň, číslo 196.</p><p>Nejjednodušší je zavolat.</p></div>
- <figure class="photo"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/HbL9Pb.jpeg?fl=res,1200,,3" width="1200" height="800" loading="lazy" alt="Dům s upravenou zahrádkou v Ivani"><figcaption>Ivaň 196</figcaption></figure>
+ <div class="addrcard"><b>Kde nás najdete</b><span class="a">Ivaň 196<br>798 23</span><a class="btn" href="https://mapy.cz/zakladni?q=Iva%C5%88%20196%2C%20798%2023" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
 </div></div>
 <div class="tiles">
  <div class="tile"><h3>Zakázkové šití</h3><p>Oděvy šité na zakázku.</p></div>
- <div class="tile"><h3>Jedna obec, jedno číslo</h3><p>Kdo hledá krejčovství v Ivani, najde ho tady.</p></div>
- <div class="tile"><h3>Stačí zavolat</h3><p>Popište, co potřebujete, a domluvíte se.</p></div>
+ <div class="tile"><h3>Ivaň</h3><p>Ivaň 196, 798 23.</p></div>
+ <div class="tile"><h3>Domluva</h3><p>Popište po telefonu, co potřebujete.</p></div>
 </div>
 <section class="contact" id="kontakt">
  <h2>Zavolejte nám</h2>
@@ -135,7 +135,7 @@ function start() {
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 1.5, 10), new THREE.MeshStandardMaterial({ color: 0xdadfe6, metalness: 1, roughness: 0.15 })); shaft.position.y = 0.75; shaft.castShadow = true; needle.add(shaft);
   const eye = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.008, 8, 16), shaft.material); eye.position.y = 1.4; needle.add(eye);
   const tip = new THREE.Vector3(), start0 = new THREE.Vector3(1.5, 1.8, -0.9);
-  const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]);
+  const TP = 24, lineGeo = new THREE.BufferGeometry().setFromPoints(Array.from({ length: TP }, () => new THREE.Vector3()));
   const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xc0623a })); line.frustumCulled = false; world.add(line);
 
   const mouse = { x: 0, y: 0 };
@@ -151,9 +151,9 @@ function start() {
     needle.position.set(x, 0.1 + (1 - down) * 0.8, 0.9);
     needle.rotation.z = -0.15;
     const p = line.geometry.attributes.position;
-    p.setXYZ(0, needle.position.x - 0.2, needle.position.y + 1.4, 0.9);
-    p.setXYZ(1, -1.0, 2.6, -0.2);
-    p.setXYZ(2, -2.2, 1.0, -0.9);
+    const a0 = new THREE.Vector3(needle.position.x - 0.01, needle.position.y + 1.4, 0.9), a2 = new THREE.Vector3(-2.2, 1.2, -0.9);
+    const a1 = a0.clone().lerp(a2, 0.5); a1.y += 0.9 - Math.min(0.5, (a0.y - 1.4) * 0.3);
+    for (let k = 0; k < TP; k++) { const u = k / (TP - 1), v = 1 - u; p.setXYZ(k, v * v * a0.x + 2 * u * v * a1.x + u * u * a2.x, v * v * a0.y + 2 * u * v * a1.y + u * u * a2.y, v * v * a0.z + 2 * u * v * a1.z + u * u * a2.z); }
     p.needsUpdate = true;
     world.rotation.y = -0.25 + mouse.x * 0.5 + Math.sin(t * 0.3) * 0.12;
     renderer.render(scene, camera);

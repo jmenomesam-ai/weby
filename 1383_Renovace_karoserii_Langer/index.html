@@ -107,7 +107,7 @@ const host=document.getElementById('scene');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function build(){
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  host.appendChild(renderer.domElement);
@@ -136,16 +136,16 @@ function build(){
  const fender=new THREE.Mesh(new THREE.LatheGeometry(prof,64,Math.PI*.38,Math.PI*1.24),paint);
  fender.rotation.x=Math.PI/2;fender.position.y=WY;fender.castShadow=true;car.add(fender);
  // karoserie za kolem
- const body=new THREE.Mesh(new RoundedBoxGeometry(4.2,1.5,.16,4,.07),paint);body.position.set(.3,WY+.55,-.66);body.castShadow=true;car.add(body);
+ const body=new THREE.Mesh(new RoundedBoxGeometry(4.2,1.5,.3,8,.14),paint);body.position.set(.3,WY+.55,-.66);body.castShadow=true;car.add(body);
  const strip=new THREE.Mesh(new RoundedBoxGeometry(4.2,.05,.06,2,.02),chrome);strip.position.set(.3,WY+.2,-.56);car.add(strip);
  const board=new THREE.Mesh(new RoundedBoxGeometry(2.6,.07,.55,3,.03),new THREE.MeshStandardMaterial({color:0x1d1b1a,roughness:.7}));board.position.set(.1,.5,-.35);board.castShadow=true;car.add(board);
  // světlomet
- const lamp=new THREE.Group();lamp.position.set(1.55,WY+1.2,.1);car.add(lamp);
+ const lamp=new THREE.Group();lamp.position.set(.95,WY+1.5,.1);car.add(lamp);
  const bp=[[0,-.02],[.22,0],[.3,.1],[.32,.25],[.3,.36],[.34,.4],[.36,.44]].map(p=>new THREE.Vector2(p[0],p[1]));
  const bucket=new THREE.Mesh(new THREE.LatheGeometry(bp,48),chrome);bucket.rotation.z=-Math.PI/2;bucket.castShadow=true;lamp.add(bucket);
  const lens=new THREE.Mesh(new THREE.SphereGeometry(.345,40,20,0,Math.PI*2,0,Math.PI*.42),new THREE.MeshPhysicalMaterial({color:0xfff2cf,emissive:0xffd88a,emissiveIntensity:.6,roughness:.05,transparent:true,opacity:.8,clearcoat:1,envMap:mEnv,envMapIntensity:1.5}));lens.rotation.z=-Math.PI/2;lens.position.x=.07;lamp.add(lens);
  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),new THREE.MeshBasicMaterial({color:0xfff3c4}));bulb.position.x=.22;lamp.add(bulb);
- const stalk=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.82,16),chrome);stalk.position.set(-.05,-.5,0);lamp.add(stalk);
+ const stalk=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,.75,16),chrome);stalk.position.set(-.05,-.42,0);lamp.add(stalk);
  const ls=new THREE.PointLight(0xffd9a0,6,0,2);ls.position.set(.6,0,0);lamp.add(ls);
  // točna
  const tt=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.4,.14,64),new THREE.MeshStandardMaterial({color:0x3a2517,roughness:.6}));tt.position.y=-.07;tt.receiveShadow=true;car.add(tt);

@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 18px 100px}
  <div class="card">
   <div class="eyebrow">Těšetice · podlahář</div>
   <h1>Podlaha, po které <i>se dobře chodí.</i></h1>
-  <p>Nabídka pokládání plovoucích podlah a linoleí. Provádění oprav parket.</p>
+  <p>Pokládám plovoucí podlahy a linolea a provádím opravy parket.</p>
   <a class="tel" href="tel:+420775072605" aria-label="Zavolat +420 775 072 605">☎ +420 775 072 605</a>
  </div>
 </div>
@@ -103,7 +103,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 18px 100px}
   <button type="submit">Připravit e-mail</button>
  </form>
 </section>
-<footer>Ukázkový návrh webu pro Podlahářství – Miloslav Řezáč, Těšetice.</footer>
+<footer>Ukázkový návrh webu: Podlahářství – Miloslav Řezáč, Těšetice.</footer>
 <a class="fab" href="tel:+420775072605">☎ Zavolat</a>
 
 <script>
@@ -121,7 +121,7 @@ const host=document.getElementById('scene');
 try{ start(); }catch(err){ host.classList.add('fallback'); }
 function start(){
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.5));
  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(renderer.domElement);
@@ -131,7 +131,7 @@ function start(){
  const sun=new THREE.DirectionalLight(0xfff0d8,2.8); sun.position.set(-4,7,3); sun.castShadow=true;
  sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=5; sun.shadow.bias=-.0003;
  Object.assign(sun.shadow.camera,{left:-8,right:8,top:7,bottom:-7,near:1,far:30}); scene.add(sun);
- const G=new THREE.Group(); scene.add(G);
+ const G=new THREE.Group(); G.scale.setScalar(.7); scene.add(G);
  // podklad
  const sub=new THREE.Mesh(new RoundedBoxGeometry(12.4,.18,5.6,3,.04),new THREE.MeshStandardMaterial({color:0xb9b2a6,roughness:1}));
  sub.position.set(1,-.1,0); sub.receiveShadow=true; G.add(sub);
@@ -170,8 +170,9 @@ function start(){
   }
   planks.instanceMatrix.needsUpdate=true;
   roll.rotation.x=-t*.0006*.0;
-  const asp=host.clientWidth/host.clientHeight;
-  cam.position.set(mouse.x*3+(asp<1?2.6:-1.0),(asp<1?10:9.5)-mouse.y*2,asp<1?15:15.5); cam.lookAt(asp<1?2.6:-1.0,0,.2);
+  const asp=host.clientWidth/host.clientHeight, wide=host.clientWidth>860;
+  const lx=wide?-3.2:.7;
+  cam.position.set(mouse.x*2+lx,(asp<1?10:9.5)-mouse.y*2,asp<1?17:(wide?16.5:16.5)); cam.lookAt(lx,0,.2);
   G.rotation.y=Math.sin(t*.0002)*.08;
   renderer.render(scene,cam);
  }

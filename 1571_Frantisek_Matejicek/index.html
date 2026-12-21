@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>František Matějíček – hromosvody · Bludov</title>
+<meta name="description" content="František Matějíček, Bludov: montáže, opravy a revize hromosvodů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0d0d10;--panel:#16161b;--brass:#c49d55;--brass2:#ecd29a;--txt:#d8d3c6;--dim:#948f83}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Jost',system-ui,sans-serif;font-weight:300;font-size:1.08rem;color:var(--txt);background:var(--bg);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Marcellus',serif;font-weight:400;margin:0;line-height:1.08;color:#f3ecda}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:4px}
+.strip{background:#1d1a12;color:var(--brass2);font-size:.78rem;letter-spacing:.06em;text-align:center;padding:.5rem 1rem}
+header{position:absolute;left:0;right:0;top:34px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem clamp(1rem,5vw,4.5rem)}
+header b{font-family:'Marcellus',serif;font-weight:400;letter-spacing:.22em;text-transform:uppercase;font-size:.9rem;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.8rem;border:1px solid var(--brass);color:var(--brass2);text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;font-weight:500;background:transparent;cursor:pointer;white-space:nowrap;transition:.25s}
+.btn:hover{background:var(--brass);color:#16120a}
+.btn.s{background:linear-gradient(135deg,#d7b26a,#a98040);color:#1a1409;border-color:transparent}
+.btn.s:hover{filter:brightness(1.15)}
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#232738,#0d0d10 70%)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene.nogl::after{content:"";position:absolute;right:15%;bottom:12%;width:260px;height:260px;background:linear-gradient(#c49d55,#c49d55) 50% 0/4px 60% no-repeat,linear-gradient(#2a2a32,#2a2a32) 50% 100%/100% 45% no-repeat}
+.flash{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#c8d4ff,#6f86d8 60%);opacity:var(--f,0);mix-blend-mode:screen;pointer-events:none}
+.hero .t{position:relative;z-index:3;padding:clamp(1.5rem,5vw,4.5rem);padding-bottom:clamp(2.5rem,7vw,5.5rem);max-width:720px}
+.tiny{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--brass);display:block;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(3rem,8vw,6.6rem);letter-spacing:.01em;background:linear-gradient(180deg,#fff3d6,#c49d55 85%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1.3rem}
+.hero p{max-width:38ch;margin:0 0 2rem;font-size:1.2rem}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+section{padding:clamp(3rem,8vw,6.5rem) clamp(1rem,5vw,4.5rem)}
+.wrap{max-width:1100px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.head h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.head p{max-width:40ch;margin:0;color:var(--dim)}
+.rows{border-top:1px solid rgba(196,157,85,.4)}
+.rows div{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem;align-items:baseline;padding:1.8rem 0;border-bottom:1px solid rgba(196,157,85,.4)}
+.rows i{font-style:normal;font-family:'Marcellus',serif;font-size:2.2rem;color:var(--brass)}
+.rows h3{font-size:clamp(1.6rem,3vw,2.3rem)}
+.rows p{margin:0;color:var(--dim)}
+.parts{background:var(--panel)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,3rem)}
+.three div{border-left:1px solid rgba(196,157,85,.4);padding:0 0 0 1.4rem}
+.three h3{font-size:1.5rem;color:var(--brass2);margin-bottom:.5rem}
+.three p{margin:0;color:var(--dim);font-size:1rem}
+.contact .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);border:1px solid rgba(196,157,85,.5);padding:clamp(1.5rem,5vw,4rem);position:relative}
+.contact .box::before{content:"";position:absolute;inset:8px;border:1px solid rgba(196,157,85,.2);pointer-events:none}
+.contact h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:1rem}
+.bigtel{display:block;font-family:'Marcellus',serif;font-size:clamp(1.55rem,6.8vw,3.2rem);color:var(--brass2);text-decoration:none;white-space:nowrap;margin:.3rem 0 1rem}
+.bigtel:hover{color:#fff}
+.contact p{margin:.25rem 0;overflow-wrap:anywhere}
+.contact p a{color:var(--brass2);border-bottom:1px solid var(--brass);text-decoration:none}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+input,textarea{font:inherit;letter-spacing:0;text-transform:none;color:var(--txt);border:0;border-bottom:1px solid var(--brass);background:transparent;padding:.7rem 0;min-height:46px;width:100%;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:#fff}
+textarea{min-height:100px;resize:vertical}
+footer{text-align:center;color:var(--dim);font-size:.8rem;letter-spacing:.1em;padding:1.5rem 1rem 5rem;border-top:1px solid rgba(196,157,85,.2)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 1.5rem;align-items:center;background:linear-gradient(135deg,#d7b26a,#a98040);color:#1a1409;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;text-decoration:none;box-shadow:0 12px 26px -8px rgba(0,0,0,.8)}
+@media(max-width:860px){
+ .rows div{grid-template-columns:50px minmax(0,1fr);gap:.5rem 1rem}
+ .rows p{grid-column:2}
+ .three{grid-template-columns:minmax(0,1fr)}
+ .contact .box{grid-template-columns:minmax(0,1fr)}
+ .fab{display:inline-flex}
+ .hero{align-items:flex-end;min-height:760px}
+ .hero .t{width:100%;background:linear-gradient(0deg,rgba(13,13,16,.95) 55%,transparent)}
+ header b{font-size:.75rem;letter-spacing:.14em}
+}
+@media(max-width:420px){header .btn{padding:.6rem 1rem}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: František Matějíček – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <header>
+  <b>František Matějíček</b>
+  <a class="btn" href="tel:+420604142904">604 142 904</a>
+ </header>
+ <div id="scene" aria-hidden="true"></div>
+ <div class="flash" id="flash" aria-hidden="true"></div>
+ <div class="t">
+  <span class="tiny">Hromosvody · Bludov</span>
+  <h1>Bouře nemá šanci</h1>
+  <p>František Matějíček nabízí montáže, opravy a revize hromosvodů.</p>
+  <div class="row"><a class="btn s" href="tel:+420604142904">Zavolat 604 142 904</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+
+<main>
+<section>
+ <div class="wrap">
+  <div class="head"><h2>Tři práce kolem hromosvodu</h2><p>Od nové instalace po pravidelnou kontrolu stávající.</p></div>
+  <div class="rows">
+   <div><i>I</i><h3>Montáže</h3><p>Instalace nového hromosvodu na dům nebo jinou stavbu.</p></div>
+   <div><i>II</i><h3>Opravy</h3><p>Oprava poškozeného nebo opotřebovaného hromosvodu.</p></div>
+   <div><i>III</i><h3>Revize</h3><p>Kontrola, zda hromosvod splňuje svůj účel.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="parts">
+ <div class="wrap">
+  <div class="head"><h2>Cesta blesku</h2><p>Každý hromosvod má tři základní části.</p></div>
+  <div class="three">
+   <div><h3>Jímač</h3><p>Zachytí úder blesku, obvykle nahoře na střeše.</p></div>
+   <div><h3>Svod</h3><p>Vede proud z jímače po budově dolů.</p></div>
+   <div><h3>Uzemnění</h3><p>Odvede proud bezpečně do země.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div class="box">
+   <div>
+    <h2>Kontakt</h2>
+    <a class="bigtel" href="tel:+420604142904">+420 604 142 904</a>
+    <p><a href="mailto:f.matejicek-hromosvody@seznam.cz">f.matejicek-hromosvody@seznam.cz</a></p>
+    <p>Palackého 467, 789 61 Bludov</p>
+    <p><a href="https://mapy.cz/zakladni?q=Palack%C3%A9ho%20467%2C%20789%2061%20Bludov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+   </div>
+   <form id="f">
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+    <label>Zpráva<textarea name="zprava" required></textarea></label>
+    <button class="btn s" type="submit">Odeslat e-mailem</button>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>František Matějíček · Palackého 467, 789 61 Bludov</footer>
+<a class="fab" href="tel:+420604142904" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = e.target;
+  const body = 'Dobrý den,\n\n' + f.zprava.value + '\n\nJméno: ' + f.jmeno.value + '\nTelefon: ' + f.tel.value;
+  location.href = 'mailto:f.matejicek-hromosvody@seznam.cz?subject=' + encodeURIComponent('Poptávka z webu') + '&body=' + encodeURIComponent(body);
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function roundPath(pts, r){
+  const path = new THREE.CurvePath();
+  let prev = pts[0].clone();
+  for(let i = 1; i < pts.length - 1; i++){
+    const a = pts[i-1], b = pts[i], c = pts[i+1];
+    const d1 = b.clone().sub(a), d2 = c.clone().sub(b);
+    const r1 = Math.min(r, d1.length()/2), r2 = Math.min(r, d2.length()/2);
+    const p1 = b.clone().sub(d1.normalize().multiplyScalar(r1));
+    const p2 = b.clone().add(d2.normalize().multiplyScalar(r2));
+    path.add(new THREE.LineCurve3(prev, p1));
+    path.add(new THREE.QuadraticBezierCurve3(p1, b.clone(), p2));
+    prev = p2;
+  }
+  path.add(new THREE.LineCurve3(prev, pts[pts.length-1].clone()));
+  return path;
+}
+function cloudTex(){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(70,78,110,0.7)'); g.addColorStop(1, 'rgba(40,44,70,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+function boot(){
+  const host = document.getElementById('scene'), flashEl = document.getElementById('flash');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
+  catch(err){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.28;
+  const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
+  cam.position.set(0, 1.5, 15);
+
+  const moon = new THREE.DirectionalLight(0x8fa4e8, 1.6);
+  moon.position.set(-4, 7, 6); moon.castShadow = true;
+  moon.shadow.mapSize.set(1024, 1024); moon.shadow.radius = 5;
+  Object.assign(moon.shadow.camera, { left:-6, right:6, top:6, bottom:-6, near:1, far:25 });
+  scene.add(moon);
+  const flashLight = new THREE.PointLight(0xaec2ff, 0, 30, 1.2); flashLight.position.set(0, 4, 3); scene.add(flashLight);
+
+  const rig = new THREE.Group(); scene.add(rig);
+  const brass = new THREE.MeshPhysicalMaterial({ color:0xc49d55, metalness:1, roughness:0.25, clearcoat:0.3 });
+
+  // podstavec
+  const pts = [[0.001,-2.3],[3.1,-2.3],[3.3,-2.25],[3.4,-2.1],[3.4,-1.8],[0.001,-1.8]].map(p => new THREE.Vector2(p[0], p[1]));
+  const base = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), new THREE.MeshPhysicalMaterial({ color:0x18181e, roughness:0.35, clearcoat:0.7, side:THREE.DoubleSide }));
+  base.receiveShadow = true; rig.add(base);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.035, 12, 120), brass); rim.rotation.x = Math.PI/2; rim.position.y = -1.97; rig.add(rim);
+
+  // dům
+  const wallM = new THREE.MeshPhysicalMaterial({ color:0xbdb5a3, roughness:0.8 });
+  const walls = new THREE.Mesh(new RoundedBoxGeometry(3.0, 1.8, 2.2, 4, 0.05), wallM);
+  walls.position.y = -0.9; walls.castShadow = true; walls.receiveShadow = true; rig.add(walls);
+  const tri = new THREE.Shape(); tri.moveTo(-1.8, 0); tri.lineTo(1.8, 0); tri.lineTo(0, 1.35); tri.closePath();
+  const roofG = new THREE.ExtrudeGeometry(tri, { depth:2.6, bevelEnabled:true, bevelSize:0.06, bevelThickness:0.06, bevelSegments:3 });
+  roofG.translate(0, 0, -1.3);
+  const roof = new THREE.Mesh(roofG, new THREE.MeshPhysicalMaterial({ color:0x3a2a27, roughness:0.6 }));
+  roof.castShadow = true; rig.add(roof);
+  const chim = new THREE.Mesh(new RoundedBoxGeometry(0.35, 0.9, 0.35, 3, 0.03), new THREE.MeshPhysicalMaterial({ color:0x6b5a50, roughness:0.8 }));
+  chim.position.set(-0.9, 0.9, -0.3); chim.castShadow = true; rig.add(chim);
+  // okna a dveře
+  const warm = new THREE.MeshBasicMaterial({ color:0xffc873 });
+  [[-0.85, -0.75],[0.85, -0.75]].forEach(function(p){
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.6), warm); w.position.set(p[0], p[1], 1.11); rig.add(w);
+    const fr = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.68, 0.04, 2, 0.01), brass); fr.position.set(p[0], p[1], 1.095); rig.add(fr);
+  });
+  const door = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.95, 0.06, 2, 0.02), new THREE.MeshPhysicalMaterial({ color:0x5a3a28, roughness:0.5 }));
+  door.position.set(0, -1.32, 1.1); rig.add(door);
+  const win = new THREE.PointLight(0xffb560, 6, 8, 1.8); win.position.set(0, -0.9, 2.2); rig.add(win);
+
+  // hromosvod
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.045, 1.5, 20), brass);
+  rod.position.set(0, 2.05, 1.1); rod.castShadow = true; rig.add(rod);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), brass); ball.position.set(0, 2.8, 1.1); rig.add(ball);
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.1, 24), brass); foot.position.set(0, 1.42, 1.1); rig.add(foot);
+  const P = (x, y, z) => new THREE.Vector3(x, y, z);
+  const cond = roundPath([P(0,1.38,1.1), P(1.86,0.08,1.1), P(1.62,-0.02,1.1), P(1.62,-1.95,1.1), P(1.62,-2.2,1.1)], 0.12);
+  const condM = new THREE.Mesh(new THREE.TubeGeometry(cond, 80, 0.022, 10, false), brass); condM.castShadow = true; rig.add(condM);
+  [0.25, 0.5, 0.78].forEach(function(u){
+    const p = cond.getPointAt(u), tg = cond.getTangentAt(u);
+    const c = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 8, 16), brass); c.position.copy(p); c.lookAt(p.clone().add(tg)); rig.add(c);
+  });
+  const jb = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.2, 0.08, 2, 0.015), brass); jb.position.set(1.65, -1.5, 1.14); rig.add(jb);
+  const earth = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 12), brass); earth.position.set(1.62, -2.0, 1.1); rig.add(earth);
+
+  // mraky
+  const ct = cloudTex(), clouds = [];
+  for(let i = 0; i < 14; i++){
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:ct, transparent:true, depthWrite:false, opacity:0.9 }));
+    const sc = 4 + Math.random() * 4; s.scale.set(sc, sc * 0.6, 1);
+    s.position.set((Math.random() - 0.5) * 16, 5.4 + Math.random() * 2, -3 - Math.random() * 3);
+    rig.add(s); clouds.push({ s:s, sp:0.05 + Math.random() * 0.08 });
+  }
+
+  // blesk
+  const boltMat = new THREE.MeshBasicMaterial({ color:0xeef3ff });
+  let bolt = null;
+  function makeBolt(){
+    if(bolt){ rig.remove(bolt); bolt.children.forEach(function(c){ c.geometry.dispose(); }); }
+    bolt = new THREE.Group();
+    function branch(a, b, rad, n){
+      const pts2 = [a.clone()];
+      for(let i = 1; i < n; i++){
+        const u = i / n, p = a.clone().lerp(b, u);
+        p.x += (Math.random() - 0.5) * 0.7 * (1 - u * 0.5); p.z += (Math.random() - 0.5) * 0.3;
+        pts2.push(p);
+      }
+      pts2.push(b.clone());
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts2, false, 'catmullrom', 0.1), n * 6, rad, 6, false), boltMat);
+      bolt.add(m);
+    }
+    const top = P(-0.7 + Math.random() * 1.4, 6.2, 1.1), end = P(0, 2.84, 1.1);
+    branch(top, end, 0.04, 14);
+    branch(P(0.2, 4.6, 1.1), P(1.6 + Math.random(), 3.0, 0.4), 0.02, 6);
+    branch(P(-0.1, 5.2, 1.1), P(-1.8 - Math.random(), 3.6, 0.2), 0.018, 6);
+    rig.add(bolt);
+  }
+  makeBolt();
+
+  function size(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w/h; cam.updateProjectionMatrix();
+    const wide = w/h > 1.2;
+    rig.position.set(wide ? 3.3 : 0, wide ? -0.1 : 2.5, 0);
+    rig.scale.setScalar(wide ? 0.92 : 0.78);
+    cam.position.z = 15;
+    renderer.render(scene, cam);
+  }
+  new ResizeObserver(size).observe(host);
+  size();
+
+  let mx = 0, tx = 0, visible = true, next = 1.2, age = -1;
+  addEventListener('pointermove', function(e){ tx = e.clientX/innerWidth - 0.5; });
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(host);
+  const clock = new THREE.Clock();
+  function setFlash(v){ flashEl.style.setProperty('--f', (v * 0.3).toFixed(3)); flashLight.intensity = v * 260; moon.intensity = 1.5 + v * 1.5; }
+  function tick(){
+    if(!visible) return;
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    mx += (tx - mx) * 0.05;
+    rig.rotation.y = mx * 0.7 + Math.sin(t * 0.25) * 0.25;
+    clouds.forEach(function(c){ c.s.position.x += c.sp * dt; if(c.s.position.x > 9) c.s.position.x = -9; });
+    win.intensity = 6 + Math.sin(t * 3) * 0.4;
+    if(age < 0 && t > next){ age = 0; makeBolt(); }
+    if(age >= 0){
+      age += dt;
+      const on = age < 0.09 || (age > 0.16 && age < 0.3);
+      bolt.visible = on;
+      setFlash(on ? 1 : Math.max(0, 0.3 - age * 0.6));
+      if(age > 0.9){ age = -1; next = t + 3.5 + Math.random() * 3; setFlash(0); bolt.visible = false; }
+    } else { bolt.visible = false; }
+    renderer.render(scene, cam);
+  }
+  if(reduce){ setFlash(0.25); renderer.render(scene, cam); }
+  else { bolt.visible = false; renderer.setAnimationLoop(tick); }
+}
+boot();
+</script>
+</body>
+</html>

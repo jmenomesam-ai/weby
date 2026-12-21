@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalatérství Nádvorník – instalatér, topenář, kotle a solární kolektory | Prostějov</title>
+<meta name="description" content="Instalatérské a topenářské práce, montáže kotlů i solárních kolektorů v Prostějově. Tel. +420 774 448 339.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--white:#fbfbf8;--sage:#b9c9b2;--sage2:#e5ede1;--wood:#dcc3a0;--ink:#202824;--mute:#667068;--sun:#f0a63a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:'Albert Sans',system-ui,sans-serif;font-size:1.06rem;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
+em,.serif{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid #4f7a55;outline-offset:3px;border-radius:6px}
+.strip{background:var(--ink);color:#e8efe6;text-align:center;font-size:.78rem;padding:.55rem 1rem;position:relative;z-index:30}
+.story{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.pin{position:sticky;top:0;height:calc(100svh);align-self:start;background:linear-gradient(180deg,#e9f1f6 0%,#f6f8f4 60%,#ece7dc 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{display:none;position:absolute;inset:25% 12%;width:76%;height:50%}
+#scene.nogl .fallback{display:block}
+.pinlabel{position:absolute;left:1.4rem;bottom:1.2rem;font-size:.8rem;color:var(--mute);z-index:2}
+.top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem}
+.brand{font-weight:700;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.brand i{display:block;width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(240,166,58,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.5rem;border-radius:999px;background:var(--ink);color:#fff;font:600 1rem 'Albert Sans',sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#35453c}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:var(--sage2)}
+.col,.pin{min-width:0}
+.col{padding:0 clamp(1.4rem,5vw,5rem)}
+.sec{min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding:5rem 0}
+.sec:first-child{padding-top:6rem}
+.num{font:400 1rem 'Lora',serif;font-style:italic;color:#6b8f70}
+h1{font-size:clamp(2.4rem,4.6vw,4.2rem)}
+h1 em{color:#4f7a55}
+h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+.lead{font-size:1.2rem;max-width:28rem;margin:0;color:#3d4a42}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem}
+.badge{display:inline-flex;align-items:center;gap:.7rem;background:var(--sage2);border-radius:999px;padding:.55rem 1.1rem;font-size:.9rem;font-weight:600;width:max-content;max-width:100%}
+.badge b{font:500 1.4rem 'Lora',serif;color:#4f7a55}
+.line{width:48px;height:2px;background:var(--sun)}
+.sec p{margin:0;max-width:28rem}
+.contact{background:var(--sage2);margin:0 calc(-1 * clamp(1.4rem,5vw,5rem));padding:4rem clamp(1.4rem,5vw,5rem)}
+.tel{display:block;font-weight:600;font-size:clamp(1.9rem,4.4vw,3.1rem);letter-spacing:-.03em;line-height:1.1;text-decoration:none;white-space:nowrap}
+.tel:hover{color:#4f7a55}
+address{font-style:normal}
+a.l{color:#3d6a45;font-weight:600;word-break:break-word}
+form{background:#fff;border-radius:26px;padding:1.5rem;display:grid;gap:.8rem;margin-top:1.4rem;max-width:30rem}
+label{font-weight:600;font-size:.85rem;color:var(--mute)}
+input,textarea{display:block;width:100%;margin-top:.3rem;padding:.8rem 1rem;min-height:48px;border:1.5px solid #d6ddd3;border-radius:14px;background:#fbfcf9;font:inherit;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-self:start}
+footer{padding:1.5rem 0 6rem;color:var(--mute);font-size:.88rem}
+.fab{display:none}
+@media(max-width:900px){
+ .story{grid-template-columns:minmax(0,1fr)}
+ .pin{position:relative;height:58svh;min-height:360px}
+ .sec{min-height:0;padding:3rem 0}
+ .sec:first-child{padding-top:2.2rem}
+ .top{padding:.8rem 1rem}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:40;min-height:56px;padding:0 1.5rem;border-radius:999px;background:#4f7a55;color:#fff;font:700 1rem 'Albert Sans',sans-serif;text-decoration:none;align-items:center;box-shadow:0 14px 28px -8px rgba(20,40,25,.55)}
+}
+@media(max-width:420px){.tel{font-size:clamp(1.5rem,8.6vw,2rem)}.brand span{font-size:.88rem}.top .btn{padding:.5rem 1.1rem}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Instalatérství Nádvorník – návrh k nezávaznému posouzení</div>
+<div class="story">
+ <div class="pin">
+  <div class="top"><a class="brand" href="#"><i></i><span>Instalatérství Nádvorník</span></a><a class="btn" href="tel:+420774448339">Zavolat</a></div>
+  <div id="scene" role="img" aria-label="Trojrozměrný model solárního kolektoru na střeše, zásobníku vody a závěsného kotle, spojených měděným potrubím, se sluncem putujícím po obloze">
+   <svg class="fallback" viewBox="0 0 300 150" fill="none" stroke="#4f7a55" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><rect x="150" y="20" width="120" height="70" rx="6" transform="rotate(-12 210 55)"/><rect x="30" y="50" width="50" height="90" rx="22"/><path d="M80 100h70"/><circle cx="40" cy="22" r="12" stroke="#f0a63a"/></svg>
+  </div>
+  <span class="pinlabel">Model: solární kolektor, zásobník a kotel</span>
+ </div>
+ <div class="col">
+  <section class="sec">
+   <span class="num">Prostějov</span>
+   <h1>Teplo a voda v domě <em>v pořádku</em></h1>
+   <p class="lead">Instalatérské a topenářské práce, montáže kotlů i solárních kolektorů v Prostějově.</p>
+   <span class="badge"><b>100 %</b> spokojenosti · 2 hodnocení na Firmy.cz</span>
+   <div class="cta"><a class="btn" href="tel:+420774448339">Zavolat +420 774 448 339</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </section>
+  <section class="sec">
+   <span class="num">01</span><div class="line"></div>
+   <h2>Instalatérské práce</h2>
+   <p>Instalatérské práce všeho druhu. Co potřebujete vyřešit, popište nám telefonem nebo e-mailem.</p>
+  </section>
+  <section class="sec">
+   <span class="num">02</span><div class="line"></div>
+   <h2>Topenářské práce a kotle</h2>
+   <p>Topenářské práce a montáže kotlů.</p>
+  </section>
+  <section class="sec">
+   <span class="num">03</span><div class="line"></div>
+   <h2>Solární kolektory</h2>
+   <p>Montáže solárních kolektorů – slunce na střeše pomáhá ohřívat vodu v domě.</p>
+  </section>
+  <section class="sec" id="kontakt" style="min-height:0">
+   <div class="contact">
+    <span class="num">04</span>
+    <h2 style="margin:.4rem 0 1rem">Kontakt</h2>
+    <a class="tel" href="tel:+420774448339">+420 774 448 339</a>
+    <address style="margin-top:1rem">
+     <a class="l" href="mailto:alesnadvornik@seznam.cz">alesnadvornik@seznam.cz</a><br>
+     Březinova 3695/14, 796 01 Prostějov<br>
+     <a class="l" href="https://mapy.cz/zakladni?q=B%C5%99ezinova%203695%2F14%2C%20796%2001%20Prost%C4%9Bjov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+    </address>
+    <form id="f">
+     <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+     <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+     <label>Zpráva<textarea name="zprava" required></textarea></label>
+     <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+   </div>
+  </section>
+  <footer>Instalatérství Nádvorník · Březinova 3695/14, 796 01 Prostějov</footer>
+ </div>
+</div>
+<a class="fab" href="tel:+420774448339" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:alesnadvornik@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ start(); }catch(err){ host.classList.add('nogl'); }
+function start(){
+ const test=document.createElement('canvas');
+ if(!(test.getContext('webgl2')||test.getContext('webgl'))) throw new Error('no webgl');
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=.9;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const sunL=new THREE.DirectionalLight(0xfff0d0,2.6); sunL.castShadow=true; sunL.shadow.mapSize.set(2048,2048); sunL.shadow.radius=6; sunL.shadow.bias=-.0003;
+ Object.assign(sunL.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30}); scene.add(sunL);
+ const root=new THREE.Group(); scene.add(root);
+ function sh(m){m.castShadow=m.receiveShadow=true;return m}
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const plinth=sh(new THREE.Mesh(new THREE.CylinderGeometry(4.0,4.1,.14,72),new THREE.MeshStandardMaterial({color:0xe1cca9,roughness:.8}))); plinth.position.y=-.07; root.add(plinth);
+ const white=new THREE.MeshPhysicalMaterial({color:0xf6f6f2,roughness:.35,clearcoat:.5});
+ const wood=new THREE.MeshStandardMaterial({color:0xd7bb93,roughness:.65});
+ const cu=new THREE.MeshPhysicalMaterial({color:0xcf8040,metalness:1,roughness:.26});
+ // zásobník (Lathe)
+ const tank=sh(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.5,0],[.58,.06],[.6,.14],[.6,1.5],[.58,1.58],[.5,1.66],[0,1.7]].map(p=>new THREE.Vector2(p[0],p[1])),56),white)); tank.position.set(-2.6,0,.5); root.add(tank);
+ const band=sh(new THREE.Mesh(new THREE.CylinderGeometry(.605,.605,.18,56),new THREE.MeshStandardMaterial({color:0x6b9a73,roughness:.5}))); band.position.set(-2.6,1.0,.5); root.add(band);
+ const dial=sh(new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.04,28),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3}))); dial.rotation.x=Math.PI/2; dial.position.set(-2.6,1.3,1.1); root.add(dial);
+ const needle=new THREE.Mesh(new THREE.BoxGeometry(.015,.1,.01),new THREE.MeshBasicMaterial({color:0xd43b2a})); needle.position.set(-2.6,1.3,1.13); root.add(needle);
+ // stěna a závěsný kotel
+ const wall=sh(new THREE.Mesh(new RoundedBoxGeometry(2.0,2.4,.14,3,.03),new THREE.MeshStandardMaterial({color:0xefece4,roughness:.9}))); wall.position.set(-.7,1.2,-1.5); root.add(wall);
+ const boiler=sh(new THREE.Mesh(new RoundedBoxGeometry(.95,1.2,.45,5,.1),white)); boiler.position.set(-.7,1.45,-1.28); root.add(boiler);
+ const screen=new THREE.Mesh(new RoundedBoxGeometry(.4,.16,.02,2,.01),new THREE.MeshStandardMaterial({color:0x0e2a1c,emissive:0x40ff8a,emissiveIntensity:1.4})); screen.position.set(-.85,1.8,-1.04); root.add(screen);
+ const knob=sh(new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.06,32),new THREE.MeshPhysicalMaterial({color:0xcdd2d0,metalness:1,roughness:.25}))); knob.rotation.x=Math.PI/2; knob.position.set(-.4,1.55,-1.03); root.add(knob);
+ [-.3,-.1,.1].forEach((dx,i)=>{const p=sh(new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.7,16),cu)); p.position.set(-.7+dx,.75-.35+.35,-1.28+(i-1)*.05); p.position.y=.62; root.add(p);});
+ // střecha a solární kolektor
+ const tilt=.85;
+ const roof=new THREE.Group(); roof.position.set(2.5,0,.4); root.add(roof);
+ [-1.1,1.1].forEach(x=>{
+  const back=sh(new THREE.Mesh(new RoundedBoxGeometry(.12,1.8,.12,2,.03),wood)); back.position.set(x,.9,-.62); roof.add(back);
+  const front=sh(new THREE.Mesh(new RoundedBoxGeometry(.12,.4,.12,2,.03),wood)); front.position.set(x,.2,.62); roof.add(front);
+ });
+ const beam=sh(new THREE.Mesh(new RoundedBoxGeometry(2.5,.1,.1,2,.03),wood)); beam.position.set(0,.3,.62); roof.add(beam);
+ const beam2=sh(new THREE.Mesh(new RoundedBoxGeometry(2.5,.1,.1,2,.03),wood)); beam2.position.set(0,1.5,-.62); roof.add(beam2);
+ const cv=document.createElement('canvas'); cv.width=cv.height=256; const g=cv.getContext('2d');
+ g.fillStyle='#10294a'; g.fillRect(0,0,256,256); g.strokeStyle='rgba(180,210,255,.35)'; g.lineWidth=2;
+ for(let i=0;i<=8;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,256);g.stroke();g.beginPath();g.moveTo(0,i*32);g.lineTo(256,i*32);g.stroke();}
+ const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace;
+ const col=new THREE.Group(); col.rotation.x=tilt; col.position.y=1.12; roof.add(col);
+ const glass=sh(new THREE.Mesh(new RoundedBoxGeometry(2.8,.08,1.9,3,.02),new THREE.MeshPhysicalMaterial({map:tex,metalness:.4,roughness:.12,clearcoat:1}))); col.add(glass);
+ const alu=new THREE.MeshPhysicalMaterial({color:0xd3d8dc,metalness:1,roughness:.3});
+ [[0,.95,2.9,.1],[0,-.95,2.9,.1]].forEach(([x,z,w])=>{const f=sh(new THREE.Mesh(new RoundedBoxGeometry(w+.06,.13,.1,2,.02),alu)); f.position.set(x,.02,z); col.add(f);});
+ [-1.4,1.4].forEach(x=>{const f=sh(new THREE.Mesh(new RoundedBoxGeometry(.1,.13,1.9,2,.02),alu)); f.position.set(x,.02,0); col.add(f);});
+ // potrubí kolektor → zásobník
+ const path=new THREE.CatmullRomCurve3([V(1.9,.45,1.05),V(.8,.5,1.7),V(-1.0,.45,1.8),V(-2.3,.9,1.3),V(-2.2,1.55,1.0)]);
+ const pipe=sh(new THREE.Mesh(new THREE.TubeGeometry(path,60,.055,14,false),cu)); root.add(pipe);
+ const beads=[...Array(9)].map(()=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.07,14,10),new THREE.MeshBasicMaterial({color:0xffb347})); root.add(b); return b;});
+ // slunce
+ const sunM=new THREE.Mesh(new THREE.SphereGeometry(.38,32,20),new THREE.MeshBasicMaterial({color:0xffc552})); root.add(sunM);
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(.62,32,20),new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.3})); sunM.add(halo);
+ root.position.y=-.4;
+ let tx=0,ty=0,mx=0,my=0,prog=0,progS=0;
+ addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;});
+ function readProg(){const max=document.documentElement.scrollHeight-innerHeight; prog=max>0?Math.min(1,Math.max(0,scrollY/max)):0;}
+ addEventListener('scroll',readProg,{passive:true}); readProg();
+ function layout(){const w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; const k=w/h<.9?2.4:(w/h<1.2?1.55:1.2); cam.userData.k=k; cam.updateProjectionMatrix();}
+ addEventListener('resize',layout); layout();
+ const clock=new THREE.Clock();
+ function pose(t,p){
+  const a=Math.PI*(.12+.76*p+.0*t); // oblouk slunce
+  sunM.position.set(Math.cos(a)*-5.2+0.4,Math.sin(a)*5.2+.4,-1.4);
+  sunL.position.copy(sunM.position).multiplyScalar(1.6); sunL.position.z+=4;
+  sunL.intensity=1.2+Math.sin(a)*2.2;
+  beads.forEach((b,i)=>{const u=((t*.12+i/beads.length)%1); b.position.copy(path.getPoint(u)); const s=.6+Math.sin(u*Math.PI)*.6; b.scale.setScalar(s);});
+  needle.rotation.z=-.6+Math.sin(a)*1.2;
+  root.rotation.y=-.45+p*1.0+mx*.2;
+  const k=cam.userData.k||1; cam.position.set(0,3.4*k-my*.5,9.6*k); cam.lookAt(0,.5,0);
+ }
+ function draw(){const t=clock.getElapsedTime(); progS+=(prog-progS)*.06; mx+=(tx-mx)*.04; my+=(ty-my)*.04; pose(t,progS); renderer.render(scene,cam);}
+ if(reduce){ pose(.5,.3); renderer.render(scene,cam); }
+ else{ renderer.setAnimationLoop(draw); }
+}
+</script>
+</body>
+</html>

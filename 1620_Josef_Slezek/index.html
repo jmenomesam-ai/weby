@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Josef Sležek – úklidové práce, Dolní Újezd</title>
+<meta name="description" content="Josef Sležek: úklidové práce, úklid domácností i kanceláří. Dolní Újezd, Skoky.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--terra:#c4623a;--deep:#8e3a1f;--olive:#6b7a3a;--olive2:#4d5a27;--cream:#faf2e1;--sand:#efdfc0;--ink:#3a2619}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:#4a382b;font:400 18px/1.7 Karla,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0;color:var(--ink);line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive2);outline-offset:3px;border-radius:6px}
+.notice{background:var(--olive2);color:#f1ecd2;text-align:center;font-size:13px;padding:7px 12px}
+.hero{position:relative;min-height:min(86vh,760px);background:#c4623a;color:var(--cream);overflow:hidden;display:flex;flex-direction:column}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fb{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#c9673f,#a94c28)}.ok .fb{display:none}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(80,28,10,.62) 0,rgba(80,28,10,.35) 45%,transparent 75%);pointer-events:none;z-index:2}
+nav{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,72px)}
+.logo{font:700 22px Lora;text-decoration:none;color:var(--cream)}
+.nt{font:700 16px Karla;text-decoration:none;color:var(--cream);border:2px solid var(--cream);padding:0 20px;min-height:46px;display:inline-flex;align-items:center;border-radius:99px;white-space:nowrap}
+.copy{position:relative;z-index:4;margin:auto 0;padding:10px clamp(18px,5vw,72px) 70px;max-width:700px}
+.k{font:700 13px Karla;letter-spacing:.2em;text-transform:uppercase;color:#ffd9a6}
+h1{font-size:clamp(42px,6.2vw,88px);font-weight:700;color:var(--cream);margin:14px 0 18px;letter-spacing:-.015em}
+h1 i{color:#ffd9a6;font-weight:500}
+.lede{font-size:clamp(18px,1.5vw,21px);max-width:27em;color:#fbe9d2}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;font:700 17px Karla;text-decoration:none;background:var(--cream);color:var(--deep);border:2px solid var(--cream);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.o{background:transparent;color:var(--cream)}
+.tiles{height:26px;background:repeating-linear-gradient(90deg,var(--olive) 0 52px,var(--sand) 52px 104px,var(--terra) 104px 156px,var(--sand) 156px 208px);}
+section{max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,100px) clamp(18px,5vw,60px) 0}
+h2{font-size:clamp(32px,4vw,54px);font-weight:700;margin-bottom:12px}
+.sub{color:#6c5645;max-width:34em;margin:0 0 34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{background:#fff8ea;border:2px solid var(--sand);border-radius:200px 200px 22px 22px;padding:clamp(70px,9vw,110px) clamp(22px,3vw,40px) 34px;text-align:center;position:relative}
+.card i{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font:700 24px Lora;font-style:normal}
+.card h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:8px}
+.card p{margin:0 auto;max-width:20em}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
+.bigtel{display:block;font:700 clamp(32px,4.6vw,62px) Lora;color:var(--deep);text-decoration:none;white-space:nowrap;margin:6px 0 14px}
+.contact p{margin:5px 0}.contact a.m{font-weight:700;color:var(--olive2)}
+form{background:#fff8ea;border:2px solid var(--terra);border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;gap:14px}
+label{display:grid;gap:6px;font:700 14px Karla;color:var(--deep);letter-spacing:.05em;text-transform:uppercase}
+input,textarea{font:400 18px Karla;padding:13px 15px;border:2px solid var(--sand);border-radius:14px;background:#fff;min-height:48px;width:100%;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid var(--olive);border-color:var(--olive)}
+textarea{min-height:110px;resize:vertical}
+form .btn{background:var(--deep);color:#fff;border-color:var(--deep)}
+footer{text-align:center;padding:70px 20px 100px;font-size:14px;color:#8a7260}
+.float{display:none}
+@media(max-width:860px){
+ .two,.contact{grid-template-columns:1fr}
+ .hero{min-height:720px}
+ .shade{background:linear-gradient(180deg,rgba(80,28,10,.1) 0,rgba(80,28,10,.15) 35%,rgba(80,28,10,.78) 75%)}
+ .copy{margin:auto 0 0;padding-bottom:44px}
+ .nt{display:none}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;min-height:56px;padding:0 26px;border-radius:99px;background:var(--deep);color:#fff;font:700 18px Karla;text-decoration:none;align-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.6)}
+}
+@media(max-width:420px){.bigtel{font-size:8.2vw}.btn{width:100%}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="notice">Ukázka nového webu: Josef Sležek – návrh k nezávaznému posouzení</div>
+<header class="hero">
+ <div id="scene"><div class="fb"><svg viewBox="0 0 200 260" width="200" fill="none" stroke="#faf2e1" stroke-width="5"><path d="M50 240V90a50 50 0 0 1 100 0v150z" fill="#efdfc0"/><path d="M100 40v200M50 150h100"/></svg></div></div>
+ <div class="shade"></div>
+ <nav><a class="logo" href="#">Josef Sležek</a><a class="nt" href="tel:+420737000148">+420 737 000 148</a></nav>
+ <div class="copy">
+  <div class="k">Úklidové práce · Dolní Újezd</div>
+  <h1>Domov i kancelář <i>jako ze škatulky.</i></h1>
+  <p class="lede">Nabízím úklidové práce. Zaměřuji se na úklid domácností i kanceláří.</p>
+  <div class="row"><a class="btn" href="tel:+420737000148">Zavolat 737 000 148</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</header>
+<div class="tiles"></div>
+<main>
+<section id="sluzby">
+ <h2>Co uklízím</h2>
+ <p class="sub">Úklid, který si objednáte jedním telefonátem.</p>
+ <div class="two">
+  <article class="card"><i>1</i><h3>Domácnosti</h3><p>Úklid domácností, abyste se vraceli do čistého.</p></article>
+  <article class="card"><i>2</i><h3>Kanceláře</h3><p>Úklid pracovních prostor, aby se v nich dobře pracovalo.</p></article>
+ </div>
+</section>
+<section class="contact" id="kontakt">
+ <div>
+  <h2>Ozvěte se</h2>
+  <a class="bigtel" href="tel:+420737000148">+420 737 000 148</a>
+  <p>E-mail: <a class="m" href="mailto:cbs.jas@seznam.cz">cbs.jas@seznam.cz</a></p>
+  <p>Dolní Újezd, Skoky 133, 751 25</p>
+  <p><a class="m" href="https://mapy.cz/zakladni?q=Doln%C3%AD%20%C3%9Aj%C4%9Bzd%2C%20Skoky%20133%2C%20751%2025" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Co potřebujete uklidit?<textarea name="zprava" required></textarea></label>
+  <button class="btn" type="submit">Odeslat e-mailem</button>
+ </form>
+</section>
+</main>
+<footer>Josef Sležek · Dolní Újezd, Skoky 133 · Ukázka návrhu webu</footer>
+<a class="float" href="tel:+420737000148">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+const b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+location.href='mailto:cbs.jas@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function start(){
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false})}catch(e){return}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ renderer.setClearColor(0xc4623a,1);
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const sun=new THREE.DirectionalLight(0xfff0d0,2.2);sun.position.set(-4,5,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;
+ Object.assign(sun.shadow.camera,{left:-8,right:8,top:6,bottom:-6,far:40});sun.shadow.bias=-.0003;scene.add(sun);
+ const rig=new THREE.Group();scene.add(rig);
+ const M=(c,r=.7,m=0)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m});
+
+ // zeď s obloukovým oknem
+ const wallS=new THREE.Shape();wallS.moveTo(-30,-12);wallS.lineTo(30,-12);wallS.lineTo(30,14);wallS.lineTo(-30,14);wallS.closePath();
+ const hole=new THREE.Path();hole.moveTo(-1.1,-1.4);hole.lineTo(1.1,-1.4);hole.lineTo(1.1,1.5);hole.absarc(0,1.5,1.1,0,Math.PI,false);hole.lineTo(-1.1,-1.4);
+ wallS.holes.push(hole);
+ const wall=new THREE.Mesh(new THREE.ExtrudeGeometry(wallS,{depth:.5,bevelEnabled:false,curveSegments:32}),M(0xc9673f,.95));wall.position.z=-.5;wall.castShadow=true;wall.receiveShadow=true;rig.add(wall);
+ // rám okna
+ const fo=new THREE.Shape();fo.moveTo(-1.28,-1.5);fo.lineTo(1.28,-1.5);fo.lineTo(1.28,1.5);fo.absarc(0,1.5,1.28,0,Math.PI,false);fo.lineTo(-1.28,-1.5);
+ const fh=new THREE.Path();fh.moveTo(-1.1,-1.4);fh.lineTo(1.1,-1.4);fh.lineTo(1.1,1.5);fh.absarc(0,1.5,1.1,0,Math.PI,false);fh.lineTo(-1.1,-1.4);fo.holes.push(fh);
+ const frame=new THREE.Mesh(new THREE.ExtrudeGeometry(fo,{depth:.2,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:32}),M(0xf4ead2,.6));frame.position.z=-.1;frame.castShadow=true;rig.add(frame);
+ // interiér
+ const room=new THREE.Mesh(new THREE.PlaneGeometry(6,8),new THREE.MeshStandardMaterial({color:0xf6e7c8,emissive:0xf2d9a0,emissiveIntensity:.35,roughness:1}));room.position.set(0,.8,-1.6);rig.add(room);
+ // příčka a sklo
+ const mull=new THREE.Mesh(new RoundedBoxGeometry(.06,3.9,.08,2,.02),M(0xf4ead2,.6));mull.position.set(0,.55,0);rig.add(mull);
+ const tr=new THREE.Mesh(new RoundedBoxGeometry(2.3,.06,.08,2,.02),M(0xf4ead2,.6));tr.position.set(0,.2,0);rig.add(tr);
+ const gs=new THREE.Shape();gs.moveTo(-1.1,-1.4);gs.lineTo(1.1,-1.4);gs.lineTo(1.1,1.5);gs.absarc(0,1.5,1.1,0,Math.PI,false);gs.lineTo(-1.1,-1.4);
+ const glass=new THREE.Mesh(new THREE.ShapeGeometry(gs,32),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.16,roughness:0,clearcoat:1}));glass.position.set(0,0,.04);rig.add(glass);
+ // parapet
+ const sill=new THREE.Mesh(new RoundedBoxGeometry(3.0,.18,.75,4,.05),M(0xf4ead2,.7));sill.position.set(0,-1.52,.25);sill.castShadow=true;sill.receiveShadow=true;rig.add(sill);
+ // okenice
+ const olive=M(0x6b7a3a,.6);
+ function shutter(side){
+  const g=new THREE.Group();g.position.set(side*1.32,.0,.05);
+  const board=new THREE.Mesh(new RoundedBoxGeometry(1.2,3.9,.08,3,.03),olive);board.position.set(side*.6,.2,0);board.castShadow=true;g.add(board);
+  for(let i=0;i<9;i++){const s=new THREE.Mesh(new RoundedBoxGeometry(1.02,.1,.1,2,.03),M(0x59672d,.6));s.position.set(side*.6,-1.4+i*.34,.06);s.rotation.x=-.5;g.add(s)}
+  rig.add(g);return g;
+ }
+ const sl=shutter(-1),sr=shutter(1);
+ // květináč s olivovníkem
+ const pot=new THREE.Group();
+ const pp=[[0,0],[.22,0],[.3,.1],[.38,.5],[.42,.58],[.38,.6],[0,.55]].map(a=>new THREE.Vector2(a[0],a[1]));
+ const pm=new THREE.Mesh(new THREE.LatheGeometry(pp,36),M(0xb8532e,.85));pm.castShadow=true;pot.add(pm);
+ const soil=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.03,24),M(0x3b2a1e,1));soil.position.y=.55;pot.add(soil);
+ const leafMat=M(0x8a9a5b,.6);
+ const lg=new THREE.SphereGeometry(.08,10,8);
+ const plant=new THREE.Group();plant.position.y=.56;pot.add(plant);
+ for(let b=0;b<3;b++){const pts=[];for(let i=0;i<=6;i++)pts.push(new THREE.Vector3(Math.sin(b*2.1)*i*.06,i*.17,Math.cos(b*2.1)*i*.05));
+  const c=new THREE.CatmullRomCurve3(pts);plant.add(new THREE.Mesh(new THREE.TubeGeometry(c,16,.012,6),M(0x5a4a2f,.9)));
+  for(let i=1;i<=6;i++)for(const s of[-1,1]){const l=new THREE.Mesh(lg,leafMat);l.scale.set(2.4,.5,1);const p=c.getPoint(i/6);l.position.set(p.x+s*.08,p.y,p.z);l.rotation.z=s*.6;l.rotation.y=b;l.castShadow=true;plant.add(l)}}
+ pot.position.set(-.95,-1.43,.3);rig.add(pot);
+ // prachovka
+ const duster=new THREE.Group();
+ const hd=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.2,10),M(0xb78a4a,.5));hd.position.y=.6;duster.add(hd);
+ const fm=M(0xf4efe0,.95);
+ for(let i=0;i<46;i++){const a=i*2.4,r=Math.random();const f=new THREE.Mesh(new THREE.ConeGeometry(.035,.6+Math.random()*.2,6),i%5?fm:M(0xe9a98a,.95));f.position.set(Math.cos(a)*.08*r,1.35,Math.sin(a)*.08*r);f.rotation.set(Math.sin(a)*.7,0,Math.cos(a)*.7);f.rotation.x+=Math.PI;f.position.y=1.3+Math.cos(a*.5)*.03;f.rotation.set(Math.PI-Math.sin(a)*.5,0,Math.cos(a)*.5);duster.add(f)}
+ duster.position.set(.95,-1.43,.35);duster.rotation.z=-.18;rig.add(duster);
+ // jiskry
+ const st=new THREE.Shape();for(let i=0;i<8;i++){const r=i%2?.05:.28,a=i/8*Math.PI*2;if(i)st.lineTo(Math.cos(a)*r,Math.sin(a)*r);else st.moveTo(Math.cos(a)*r,Math.sin(a)*r)}st.closePath();
+ const sg=new THREE.ExtrudeGeometry(st,{depth:.02,bevelEnabled:false});
+ const sm=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff0b0,emissiveIntensity:1.5});
+ const sparks=[[.5,2.2],[-.45,1.1],[.55,.2]].map(([x,y],i)=>{const m=new THREE.Mesh(sg,sm);m.position.set(x,y,.1);m.userData.p=i*1.7;rig.add(m);return m});
+
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const wide=w/h>1.1;rig.position.set(wide?3.4:0,wide?-.6:2.4,0);const dist=wide?13:21;cam.position.set(0,wide?.4:.5,dist);cam.lookAt(0,wide?.4:.5,0);}
+ new ResizeObserver(size).observe(host);size();
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ const clock=new THREE.Clock();
+ function draw(){
+  const t=clock.getElapsedTime();
+  const open=reduce?1.35:1.35+Math.sin(t*.6)*.18;
+  sl.rotation.y=open*1;sr.rotation.y=-open*1;
+  if(!reduce){
+   rig.rotation.y=mx*.18+Math.sin(t*.25)*.05;rig.rotation.x=my*.04;
+   plant.rotation.z=Math.sin(t*.8)*.03;
+   sparks.forEach(s=>{const k=.5+.5*Math.sin(t*1.8+s.userData.p);s.scale.setScalar(.4+k*.8);s.rotation.z=t*.4});
+  }
+  renderer.render(scene,cam);
+  if(!reduce)requestAnimationFrame(draw);
+ }
+ host.classList.add('ok');draw();
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiří Hladký – elektrikář · Konice</title>
+<meta name="description" content="Jiří Hladký, elektrikář z Konic: montáže a dodávky elektroinstalačních a elektromontážních prací, silnoproudé a slaboproudé rozvody.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0c0a28;--bg2:#1a1450;--amber:#ffb347;--blue:#8fb0ff;--txt:#e4e1fb;--dim:#a8a4d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Spectral',Georgia,serif;font-size:1.15rem;color:var(--txt);background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,#241a62);background-attachment:fixed;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Lexend',sans-serif;font-weight:300;margin:0;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+#scene canvas{width:100%;height:100%;display:block}
+#scene.nogl::after{content:"";position:absolute;right:12%;top:25%;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffd89a,#ffb347 40%,transparent 70%)}
+.page{position:relative;z-index:1}
+.strip{background:rgba(255,179,71,.14);color:#ffdca0;font-family:'Lexend',sans-serif;font-size:.75rem;text-align:center;padding:.5rem 1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,5vw,4.5rem)}
+header b{font-family:'Lexend',sans-serif;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.6rem;border-radius:999px;background:var(--amber);color:#1c1233;font-family:'Lexend',sans-serif;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;white-space:nowrap;box-shadow:0 0 30px -4px rgba(255,179,71,.65)}
+.btn:hover{background:#ffd08a}
+.btn.g{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px rgba(228,225,251,.5)}
+.btn.g:hover{background:rgba(255,255,255,.1)}
+.hero{min-height:min(82vh,760px);display:flex;align-items:center;padding:2rem clamp(1rem,5vw,4.5rem)}
+.hero .t{max-width:600px}
+.over{font-family:'Lexend',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:1.4rem;display:block}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);margin-bottom:1.5rem}
+.hero h1 b{font-weight:600;color:var(--amber);text-shadow:0 0 40px rgba(255,179,71,.5)}
+.hero p{max-width:44ch;color:var(--dim);margin:0 0 2rem}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+.rail-h{padding:0 clamp(1rem,5vw,4.5rem);margin-top:3rem}
+.rail-h h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.6rem clamp(1rem,5vw,4.5rem) 2.5rem;scrollbar-width:thin;scrollbar-color:var(--amber) transparent}
+.rail article{flex:0 0 min(78vw,360px);scroll-snap-align:start;background:rgba(20,15,70,.62);backdrop-filter:blur(14px);border:1px solid rgba(143,176,255,.25);border-radius:26px;padding:2rem 1.7rem;min-height:250px;display:flex;flex-direction:column}
+.rail article i{font-style:normal;font-family:'Lexend',sans-serif;color:var(--amber);font-size:2.4rem;font-weight:300;margin-bottom:auto;text-shadow:0 0 24px rgba(255,179,71,.5)}
+.rail h3{font-size:1.4rem;font-weight:400;margin:1.4rem 0 .5rem}
+.rail p{margin:0;color:var(--dim);font-size:1rem}
+.hint{padding:0 clamp(1rem,5vw,4.5rem);font-family:'Lexend',sans-serif;font-size:.8rem;color:var(--dim)}
+.contact{padding:clamp(3rem,8vw,6rem) clamp(1rem,5vw,4.5rem)}
+.panel{max-width:1050px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);background:rgba(18,13,62,.72);backdrop-filter:blur(16px);border:1px solid rgba(143,176,255,.25);border-radius:34px;padding:clamp(1.4rem,4vw,3.2rem)}
+.panel h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:1rem}
+.bigtel{display:block;font-family:'Lexend',sans-serif;font-weight:300;font-size:clamp(1.6rem,7vw,3.1rem);color:var(--amber);text-decoration:none;white-space:nowrap;margin:.4rem 0 1rem;text-shadow:0 0 30px rgba(255,179,71,.4)}
+.panel p{margin:.25rem 0;overflow-wrap:anywhere}
+.panel p a{color:var(--blue)}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-family:'Lexend',sans-serif;font-size:.78rem;letter-spacing:.06em;color:var(--dim)}
+input,textarea{font:inherit;color:var(--txt);border:1.5px solid rgba(143,176,255,.35);border-radius:14px;padding:.8rem 1rem;min-height:46px;background:rgba(255,255,255,.06);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--amber)}
+textarea{min-height:100px;resize:vertical}
+footer{text-align:center;font-family:'Lexend',sans-serif;font-size:.78rem;color:var(--dim);padding:1.5rem 1rem 5rem}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 1.5rem;align-items:center;border-radius:999px;background:var(--amber);color:#1c1233;font-family:'Lexend',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 0 30px -2px rgba(255,179,71,.7)}
+@media(max-width:860px){
+ .panel{grid-template-columns:minmax(0,1fr)}
+ .fab{display:inline-flex}
+ .hero{min-height:0;padding-top:40vh;padding-bottom:2rem}
+ .hero p{color:#c9c6ee}
+}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<div class="page">
+<div class="strip">Ukázka nového webu: Jiří Hladký – návrh k nezávaznému posouzení</div>
+<header>
+ <b>Jiří Hladký</b>
+ <a class="btn" href="tel:+420721630897">721 630 897</a>
+</header>
+
+<main>
+<div class="hero">
+ <div class="t">
+  <span class="over">Elektrikář · Konice</span>
+  <h1>Proud tam, kde ho <b>potřebujete</b></h1>
+  <p>Jiří Hladký zajišťuje montáže a dodávky elektroinstalačních a elektromontážních prací, silnoproudé i slaboproudé rozvody.</p>
+  <div class="row"><a class="btn" href="tel:+420721630897">Zavolat 721 630 897</a><a class="btn g" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+
+<div class="rail-h"><h2>Co zajišťuje</h2></div>
+<div class="rail" tabindex="0" aria-label="Služby, posouvejte do strany">
+ <article><i>01</i><h3>Elektroinstalační práce</h3><p>Montáže a dodávky elektroinstalací.</p></article>
+ <article><i>02</i><h3>Elektromontážní práce</h3><p>Montáže elektrických zařízení.</p></article>
+ <article><i>03</i><h3>Silnoproudé rozvody</h3><p>Rozvody pro běžné napájení domu či provozu.</p></article>
+ <article><i>04</i><h3>Slaboproudé rozvody</h3><p>Vedení pro slaboproudé okruhy.</p></article>
+</div>
+<div class="hint">← posuňte do strany →</div>
+
+<section class="contact" id="kontakt">
+ <div class="panel">
+  <div>
+   <h2>Kontakt</h2>
+   <a class="bigtel" href="tel:+420721630897">+420 721 630 897</a>
+   <p><a href="mailto:hladkyelektro@seznam.cz">hladkyelektro@seznam.cz</a></p>
+   <p>Chmelnice 145, 798 52 Konice</p>
+   <p><a href="https://mapy.cz/zakladni?q=Chmelnice%20145%2C%20798%2052%20Konice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+   <label>Zpráva<textarea name="zprava" required></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Jiří Hladký · Chmelnice 145, 798 52 Konice</footer>
+</div>
+<a class="fab" href="tel:+420721630897" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = e.target;
+  const body = 'Dobrý den,\n\n' + f.zprava.value + '\n\nJméno: ' + f.jmeno.value + '\nTelefon: ' + f.tel.value;
+  location.href = 'mailto:hladkyelektro@seznam.cz?subject=' + encodeURIComponent('Poptávka z webu') + '&body=' + encodeURIComponent(body);
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+class Helix extends THREE.Curve {
+  constructor(r, y0, h, turns){ super(); this.r = r; this.y0 = y0; this.h = h; this.turns = turns; }
+  getPoint(t, target){
+    const a = t * this.turns * Math.PI * 2;
+    return (target || new THREE.Vector3()).set(t * this.h - this.h / 2, this.y0 + Math.cos(a) * this.r, Math.sin(a) * this.r);
+  }
+}
+function glowTex(c0, c1){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, c0); g.addColorStop(0.35, c1); g.addColorStop(1, 'rgba(255,160,60,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+function boot(){
+  const host = document.getElementById('scene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
+  catch(err){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.35;
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  cam.position.set(0, 0.2, 12);
+
+  const lamp = new THREE.PointLight(0xffa850, 30, 14, 1.4); lamp.position.set(0, 0.3, 0);
+  const rig = new THREE.Group(); scene.add(rig);
+  rig.add(lamp);
+
+  const glass = new THREE.MeshPhysicalMaterial({ color:0xffffff, transparent:true, opacity:0.1, emissive:0x7a4a18, emissiveIntensity:0.6, roughness:0.03, clearcoat:1, clearcoatRoughness:0.03, side:THREE.DoubleSide, depthWrite:false });
+  const prof = [];
+  prof.push(new THREE.Vector2(0.38, -1.25), new THREE.Vector2(0.42, -0.95));
+  const pts = [[0.55,-0.6],[0.85,-0.2],[1.05,0.35],[1.1,0.8],[1.02,1.25],[0.8,1.65],[0.45,1.9],[0.001,1.97]];
+  pts.forEach(function(p){ prof.push(new THREE.Vector2(p[0], p[1])); });
+  const smooth = new THREE.SplineCurve(prof).getPoints(90);
+  smooth[smooth.length - 1].x = 0.001;
+  const bulb = new THREE.Mesh(new THREE.LatheGeometry(smooth, 96), glass); bulb.renderOrder = 3; rig.add(bulb);
+
+  // objímka se závitem
+  const sp = [new THREE.Vector2(0.3, -2.6)];
+  for(let i = 0; i < 6; i++){ const y0 = -2.5 + i * 0.22; sp.push(new THREE.Vector2(0.52, y0), new THREE.Vector2(0.44, y0 + 0.11)); }
+  sp.push(new THREE.Vector2(0.52, -1.18), new THREE.Vector2(0.46, -1.1));
+  const base = new THREE.Mesh(new THREE.LatheGeometry(sp, 48), new THREE.MeshPhysicalMaterial({ color:0xd8c9a8, metalness:1, roughness:0.28, side:THREE.DoubleSide }));
+  rig.add(base);
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshPhysicalMaterial({ color:0x888888, metalness:1, roughness:0.3 })); tip.position.y = -2.62; tip.scale.y = 0.5; rig.add(tip);
+
+  // vlákno
+  const filMat = new THREE.MeshBasicMaterial({ color:0xffe9c4 });
+  const fil = new THREE.Mesh(new THREE.TubeGeometry(new Helix(0.07, 0.95, 0.6, 14), 200, 0.018, 8, false), filMat);
+  fil.rotation.z = 0; rig.add(fil);
+  const post1 = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.7, 8), new THREE.MeshStandardMaterial({ color:0xb0b0b0, metalness:1, roughness:0.3 })); post1.position.set(0.3, 0.1, 0); rig.add(post1);
+  const post2 = post1.clone(); post2.position.x = -0.3; rig.add(post2);
+
+  // záře
+  const core = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex('rgba(255,255,240,1)', 'rgba(255,210,140,0.7)'), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+  core.scale.set(2.6, 2.6, 1); core.position.set(0, 0.95, 0.2); rig.add(core);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex('rgba(255,240,210,1)', 'rgba(255,190,100,0.55)'), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+  halo.scale.set(7, 7, 1); halo.position.set(0, 0.95, 0.1); rig.add(halo);
+
+  // elektrické oblouky kolem baňky
+  const arcs = [];
+  for(let i = 0; i < 4; i++){
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(24 * 3), 3));
+    const l = new THREE.Line(geo, new THREE.LineBasicMaterial({ color:0x9fbcff, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending }));
+    rig.add(l); arcs.push({ l:l, a:Math.random() * 6.28, life:0 });
+  }
+  function reArc(o){
+    const a0 = o.a, a1 = a0 + 1.2 + Math.random() * 1.4, r = 1.5 + Math.random() * 0.4;
+    const ya = 0.3 + Math.random() * 1.2, yb = ya + (Math.random() - 0.5) * 1.0;
+    const pos = o.l.geometry.attributes.position;
+    for(let k = 0; k < 24; k++){
+      const u = k/23, a = a0 + (a1 - a0) * u, y = ya + (yb - ya) * u;
+      const j = (k === 0 || k === 23) ? 0 : (Math.random() - 0.5) * 0.28;
+      pos.setXYZ(k, Math.cos(a) * (r + j), y + j, Math.sin(a) * (r + j));
+    }
+    pos.needsUpdate = true;
+  }
+  arcs.forEach(reArc);
+
+  // kabel
+  const cp = new THREE.CatmullRomCurve3([new THREE.Vector3(0,-2.7,0), new THREE.Vector3(0,-3.4,0.2), new THREE.Vector3(0.9,-4.0,0.5), new THREE.Vector3(2.4,-4.2,0.2)]);
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(cp, 60, 0.07, 12, false), new THREE.MeshPhysicalMaterial({ color:0x15122b, roughness:0.45, clearcoat:0.5 }));
+  rig.add(cable);
+
+  let wide = true;
+  function size(){
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w/h; cam.updateProjectionMatrix();
+    wide = w/h > 1.1;
+    rig.position.set(wide ? Math.min(3.4, w/h * 1.7) : 0, wide ? 0.5 : 1.95, 0);
+    rig.scale.setScalar(wide ? 0.92 : 0.4);
+    cable.visible = wide;
+    renderer.render(scene, cam);
+  }
+  addEventListener('resize', size);
+  size();
+
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', function(e){ tx = e.clientX/innerWidth - 0.5; ty = e.clientY/innerHeight - 0.5; });
+  const clock = new THREE.Clock();
+  function tick(){
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    rig.rotation.y = mx * 0.8 + scrollY * 0.0015 + Math.sin(t * 0.3) * 0.1;
+    rig.rotation.x = my * 0.15;
+    const fl = 0.9 + Math.sin(t * 2.3) * 0.06 + Math.sin(t * 7.1) * 0.03;
+    lamp.intensity = 30 * fl; halo.material.opacity = 0.85 * fl;
+    arcs.forEach(function(o){
+      o.life -= dt;
+      if(o.life <= 0){ o.life = 0.08 + Math.random() * 0.3; o.a = Math.random() * 6.28; reArc(o); o.l.visible = Math.random() > 0.25; }
+      o.l.material.opacity = 0.5 + Math.random() * 0.5;
+    });
+    renderer.render(scene, cam);
+  }
+  if(reduce){ arcs.forEach(function(o){ o.l.visible = false; }); renderer.render(scene, cam); }
+  else { renderer.setAnimationLoop(tick); }
+}
+boot();
+</script>
+</body>
+</html>

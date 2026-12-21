@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavel Hlavinka – malíř a sádrokartony · Loučany</title>
+<meta name="description" content="Pavel Hlavinka, Loučany: malířské a natěračské práce, montáže sádrokartonů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--acc:#d4195f;--ink:#16161a;--grey:#efede8;--mid:#6c6a66}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Crimson Pro',Georgia,serif;font-size:1.2rem;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.sans{font-family:'Archivo',sans-serif}
+h1,h2,h3{margin:0;line-height:.98}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.strip{background:var(--ink);color:#eee;font-family:'Archivo',sans-serif;font-size:.78rem;text-align:center;padding:.45rem 1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3.5rem);border-bottom:1px solid var(--ink)}
+header b{font-family:'Archivo',sans-serif;font-weight:700;font-size:1.05rem;white-space:nowrap}
+header span{font-family:'Archivo',sans-serif;font-size:.8rem;color:var(--mid);letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.6rem;background:var(--acc);color:#fff;text-decoration:none;font-family:'Archivo',sans-serif;font-weight:700;border:0;cursor:pointer;font-size:1rem;white-space:nowrap;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(.8rem,2vw,2rem);padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,3.5rem) clamp(2rem,5vw,4rem)}
+.hero .tx{grid-column:1/8;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.meta{font-family:'Archivo',sans-serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;transition:color .4s}
+.hero h1{font-weight:800;font-stretch:90%;font-size:clamp(3rem,8vw,7.4rem);letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--acc);transition:color .4s}
+.hero p{max-width:34ch;margin:0 0 1.6rem;font-size:1.35rem}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+.sw{margin-top:1.8rem}
+.sw small{display:block;font-family:'Archivo',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:.5rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{width:46px;height:46px;border:0;padding:0;cursor:pointer;background:var(--c);position:relative}
+.chip[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border:2px solid var(--ink)}
+.hero .sc{grid-column:8/13;position:relative;aspect-ratio:4/5;background:var(--grey)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene.nogl::after{content:"";position:absolute;inset:18% 12%;background:linear-gradient(90deg,var(--acc) 50%,#e9e6e0 50%)}
+.list{border-top:1px solid var(--ink);margin:0 clamp(1rem,4vw,3.5rem)}
+.list a{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.1fr);gap:1.2rem;align-items:baseline;padding:1.6rem .8rem;border-bottom:1px solid var(--ink);text-decoration:none;transition:background .25s,color .25s}
+.list a:hover,.list a:focus-visible{background:var(--acc);color:#fff}
+.list i{font-style:normal;font-family:'Archivo',sans-serif;font-weight:700;font-size:.95rem}
+.list h2{font-weight:700;font-stretch:90%;font-size:clamp(1.8rem,4.2vw,3.6rem);letter-spacing:-.03em}
+.list p{margin:0}
+.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem clamp(.8rem,2vw,2rem);padding:clamp(3rem,7vw,6rem) clamp(1rem,4vw,3.5rem)}
+.contact .a{grid-column:1/8}
+.contact .b{grid-column:8/13}
+.contact h2{font-weight:800;font-stretch:90%;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.03em;margin-bottom:1.2rem}
+.bigtel{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:90%;letter-spacing:-.04em;font-size:clamp(1.8rem,8.4vw,5.6rem);text-decoration:none;white-space:nowrap;line-height:1;margin:.3rem 0 1.2rem;color:var(--acc);transition:color .4s}
+.bigtel:hover{color:var(--ink)}
+.contact p{margin:.2rem 0;overflow-wrap:anywhere}
+.contact p a{font-weight:600;border-bottom:2px solid var(--acc);text-decoration:none}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-family:'Archivo',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+input,textarea{font:inherit;text-transform:none;letter-spacing:0;font-weight:400;border:0;border-bottom:2px solid var(--ink);padding:.7rem 0;min-height:46px;background:transparent;width:100%;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--acc)}
+textarea{min-height:100px;resize:vertical}
+footer{border-top:1px solid var(--ink);padding:1.2rem clamp(1rem,4vw,3.5rem) 5rem;font-family:'Archivo',sans-serif;font-size:.8rem;color:var(--mid)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 1.5rem;align-items:center;background:var(--acc);color:#fff;font-family:'Archivo',sans-serif;font-weight:700;text-decoration:none;box-shadow:0 12px 24px -8px rgba(0,0,0,.5)}
+@media(max-width:860px){
+ .hero .tx,.hero .sc,.contact .a,.contact .b{grid-column:1/13}
+ .hero .sc{margin-top:2rem;aspect-ratio:1/1.05}
+ .list a{grid-template-columns:44px minmax(0,1fr);gap:.4rem .8rem}
+ .list p{grid-column:2}
+ .fab{display:inline-flex}
+ header span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Pavel Hlavinka – návrh k nezávaznému posouzení</div>
+<header>
+ <b>Pavel Hlavinka</b>
+ <span>MALÍŘ POKOJŮ · LOUČANY</span>
+ <a class="btn" href="tel:+420604436227">604 436 227</a>
+</header>
+
+<main>
+<div class="hero">
+ <div class="tx">
+  <div>
+   <span class="meta">Malířské a natěračské práce · Sádrokartony</span>
+   <h1>Stěna, která <em>potěší</em>.</h1>
+  </div>
+  <div>
+   <p>Pavel Hlavinka nabízí malířské a natěračské práce a provádí montáže sádrokartonů.</p>
+   <div class="row"><a class="btn" href="tel:+420604436227">Zavolat 604 436 227</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+   <div class="sw">
+    <small>Vyzkoušejte odstín</small>
+    <div class="chips" id="chips">
+     <button class="chip" style="--c:#d4195f" data-c="#d4195f" type="button" aria-label="Odstín purpurová" aria-pressed="true"></button>
+     <button class="chip" style="--c:#0f8b8d" data-c="#0f8b8d" type="button" aria-label="Odstín tyrkysová" aria-pressed="false"></button>
+     <button class="chip" style="--c:#d99a1f" data-c="#d99a1f" type="button" aria-label="Odstín okrová" aria-pressed="false"></button>
+     <button class="chip" style="--c:#2c3e8f" data-c="#2c3e8f" type="button" aria-label="Odstín modrá" aria-pressed="false"></button>
+     <button class="chip" style="--c:#7d9a6a" data-c="#7d9a6a" type="button" aria-label="Odstín šalvějová" aria-pressed="false"></button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="sc"><div id="scene" aria-hidden="true"></div></div>
+</div>
+
+<nav class="list" aria-label="Služby">
+ <a href="#kontakt"><i>01</i><h2>Malířské práce</h2><p>Vymalování místností a stěn.</p></a>
+ <a href="#kontakt"><i>02</i><h2>Natěračské práce</h2><p>Nátěry, které chrání a vypadají dobře.</p></a>
+ <a href="#kontakt"><i>03</i><h2>Montáže sádrokartonů</h2><p>Sádrokartonové konstrukce, po nichž pak následuje malování.</p></a>
+</nav>
+
+<section class="contact" id="kontakt">
+ <div class="a">
+  <h2>Kontakt</h2>
+  <a class="bigtel" href="tel:+420604436227">+420 604 436 227</a>
+  <p><a href="mailto:pavelhlavinka@seznam.cz">pavelhlavinka@seznam.cz</a></p>
+  <p>Loučany 691, 783 44</p>
+  <p><a href="https://mapy.cz/zakladni?q=Lou%C4%8Dany%20691%2C%20783%2044" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <form class="b" id="f">
+  <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+  <label>Zpráva<textarea name="zprava" required></textarea></label>
+  <button class="btn" type="submit">Odeslat e-mailem</button>
+ </form>
+</section>
+</main>
+<footer>Pavel Hlavinka · Loučany 691, 783 44</footer>
+<a class="fab" href="tel:+420604436227" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = e.target;
+  const body = 'Dobrý den,\n\n' + f.zprava.value + '\n\nJméno: ' + f.jmeno.value + '\nTelefon: ' + f.tel.value;
+  location.href = 'mailto:pavelhlavinka@seznam.cz?subject=' + encodeURIComponent('Poptávka z webu') + '&body=' + encodeURIComponent(body);
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paint = '#d4195f';
+const listeners = [];
+document.getElementById('chips').addEventListener('click', function(e){
+  const b = e.target.closest('.chip'); if(!b) return;
+  paint = b.dataset.c;
+  document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+  document.documentElement.style.setProperty('--acc', paint);
+  listeners.forEach(function(fn){ fn(); });
+});
+
+function fuzzTex(){
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const x = c.getContext('2d'); x.fillStyle = '#888'; x.fillRect(0, 0, 128, 128);
+  for(let i = 0; i < 1600; i++){ const v = 90 + Math.random() * 120; x.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; x.fillRect(Math.random() * 128, Math.random() * 128, 3, 3); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); return t;
+}
+
+function boot(){
+  const host = document.getElementById('scene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
+  catch(err){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  cam.position.set(0, 0, 14);
+
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(-4, 5, 8); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6;
+  Object.assign(key.shadow.camera, { left:-6, right:6, top:6, bottom:-6, near:1, far:30 });
+  scene.add(key);
+
+  const rig = new THREE.Group(); scene.add(rig);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(20, 16), new THREE.ShadowMaterial({ opacity:0.2 }));
+  back.position.z = -0.6; back.receiveShadow = true; rig.add(back);
+
+  // stěna s malovanou texturou
+  const W = 600, H = 500, WW = 5, HH = 4.2;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d');
+  function resetWall(){
+    cx.fillStyle = '#e8e4dc'; cx.fillRect(0, 0, W, H);
+    for(let i = 0; i < 900; i++){ cx.fillStyle = 'rgba(120,110,95,' + (Math.random() * 0.06) + ')'; cx.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+  }
+  resetWall();
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(WW, HH, 0.12), [
+    new THREE.MeshStandardMaterial({ color:0xdcd8cf }), new THREE.MeshStandardMaterial({ color:0xdcd8cf }),
+    new THREE.MeshStandardMaterial({ color:0xdcd8cf }), new THREE.MeshStandardMaterial({ color:0xdcd8cf }),
+    new THREE.MeshStandardMaterial({ map:tex, roughness:0.95 }), new THREE.MeshStandardMaterial({ color:0xdcd8cf })
+  ]);
+  wall.castShadow = true; wall.receiveShadow = true; rig.add(wall);
+  const baseboard = new THREE.Mesh(new THREE.BoxGeometry(WW, 0.22, 0.2), new THREE.MeshPhysicalMaterial({ color:0xfafafa, roughness:0.35, clearcoat:0.5 }));
+  baseboard.position.set(0, -HH/2 + 0.11, 0.1); baseboard.castShadow = true; rig.add(baseboard);
+
+  // váleček
+  const rollerG = new THREE.Group(); rig.add(rollerG);
+  const rmat = new THREE.MeshStandardMaterial({ color:0xd4195f, roughness:0.95, bumpMap:fuzzTex(), bumpScale:1.2 });
+  const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 1.55, 48), rmat);
+  roller.rotation.z = Math.PI/2; roller.castShadow = true; rollerG.add(roller);
+  const metal = new THREE.MeshPhysicalMaterial({ color:0xd8dce2, metalness:1, roughness:0.25 });
+  const P = (x, y, z) => new THREE.Vector3(x, y, z);
+  const frame = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([P(-0.8,0,0), P(-1.0,0,0), P(-1.08,0.25,0.12), P(-1.08,0.6,0.3)], false, 'catmullrom', 0.2), 40, 0.028, 10, false), metal);
+  frame.castShadow = true; rollerG.add(frame);
+  const hnd = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.1, 1.5, 24), new THREE.MeshPhysicalMaterial({ color:0xf08a1c, roughness:0.4, clearcoat:0.6 }));
+  hnd.position.set(-1.12, 1.3, 0.45); hnd.rotation.x = 0.35; hnd.rotation.z = 0.06; hnd.castShadow = true; rollerG.add(hnd);
+
+  // plechovka s barvou
+  const canG = new THREE.Group(); canG.position.set(1.9, -1.85, 1.2); rig.add(canG);
+  const can = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.7, 48, 1, true), new THREE.MeshPhysicalMaterial({ color:0xc9ced6, metalness:1, roughness:0.3, side:THREE.DoubleSide }));
+  can.castShadow = true; canG.add(can);
+  const bot = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), new THREE.MeshStandardMaterial({ color:0xaeb4bd, metalness:1, roughness:0.4 })); bot.rotation.x = -Math.PI/2; bot.position.y = -0.35; canG.add(bot);
+  const surf = new THREE.Mesh(new THREE.CircleGeometry(0.47, 40), new THREE.MeshPhysicalMaterial({ color:0xd4195f, roughness:0.15, clearcoat:1 })); surf.rotation.x = -Math.PI/2; surf.position.y = 0.2; canG.add(surf);
+  const rimC = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.025, 10, 48), metal); rimC.rotation.x = Math.PI/2; rimC.position.y = 0.35; canG.add(rimC);
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(0.505, 0.505, 0.3, 48, 1, true), new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.6 })); label.position.y = -0.05; canG.add(label);
+  const drip = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.2, 6, 10), new THREE.MeshPhysicalMaterial({ color:0xd4195f, roughness:0.15, clearcoat:1 })); drip.position.set(0.47, 0.18, 0.1); canG.add(drip);
+
+  function sync(){
+    rmat.color.set(paint); surf.material.color.set(paint); drip.material.color.set(paint);
+  }
+  listeners.push(sync);
+
+  // malování
+  const SX = [-1.6, 0, 1.6];
+  function wx(x){ return (x + WW/2) / WW * W; }
+  function wy(y){ return (1 - (y + HH/2) / HH) * H; }
+  const yBot = -HH/2 + 0.55, yTop = HH/2 - 0.45;
+  let stroke = 4, u = 0.1, py = null, pause = 0;
+  let wipe = false;
+  function preMade(){
+    resetWall(); cx.fillStyle = paint; cx.fillRect(0, 0, wx(0.8), H); tex.needsUpdate = true;
+  }
+  function paintStep(dt){
+    if(pause > 0){ pause -= dt; if(pause <= 0 && wipe){ resetWall(); tex.needsUpdate = true; wipe = false; } return; }
+    u += dt * 0.55;
+    const col = stroke >> 1, up = (stroke % 2) === 0;
+    const y = up ? yBot + (yTop - yBot) * Math.min(u, 1) : yTop + (yBot - yTop) * Math.min(u, 1);
+    const xc = SX[col];
+    rollerG.position.set(xc, y, 0.4);
+    if(py === null) py = y;
+    cx.fillStyle = paint;
+    const y0 = Math.min(py, y) - 0.26, y1 = Math.max(py, y) + 0.26;
+    cx.fillRect(wx(xc - 0.775), wy(y1), (1.55) / WW * W, (y1 - y0) / HH * H);
+    tex.needsUpdate = true;
+    py = y;
+    if(u >= 1){ u = 0; py = null; stroke++; if(stroke > 5){ stroke = 0; pause = 2.4; wipe = true; } }
+  }
+  function paintAll(){
+    cx.fillStyle = paint; cx.fillRect(0, 0, W, H); tex.needsUpdate = true;
+    rollerG.position.set(0.6, 0.4, 0.4);
+  }
+  listeners.push(function(){ if(reduce){ paintAll(); renderer.render(scene, cam); } else { stroke = 4; u = 0.1; py = null; pause = 0; wipe = false; preMade(); } });
+
+  function size(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w/h; cam.updateProjectionMatrix();
+    cam.position.z = 11.2 / Math.min(1, w/h * 1.05);
+    renderer.render(scene, cam);
+  }
+  new ResizeObserver(size).observe(host);
+  size();
+  sync();
+  if(!reduce) preMade();
+
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+  addEventListener('pointermove', function(e){ tx = e.clientX/innerWidth - 0.5; ty = e.clientY/innerHeight - 0.5; });
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(host);
+  const clock = new THREE.Clock();
+  function tick(){
+    if(!visible) return;
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    rig.rotation.y = mx * 0.5 + Math.sin(t * 0.3) * 0.06;
+    rig.rotation.x = my * 0.12;
+    paintStep(dt);
+    rollerG.rotation.z = Math.sin(t * 1.2) * 0.03;
+    renderer.render(scene, cam);
+  }
+  if(reduce){ paintAll(); renderer.render(scene, cam); }
+  else { renderer.setAnimationLoop(tick); }
+}
+boot();
+</script>
+</body>
+</html>

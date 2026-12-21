@@ -44,10 +44,9 @@ h2{font:400 clamp(30px,4vw,52px)/1.1 'Rozha One',serif;margin:0 0 .4em;color:var
 .card{background:var(--paper2);border:2px dashed var(--kraft);border-radius:18px;padding:22px 26px}
 .card h3{font:400 26px 'Rozha One',serif;margin:0 0 6px}
 .card p{margin:0;color:#43311f}
-.polaroid{background:#fffaf0;padding:14px 14px 18px;box-shadow:0 18px 30px -14px rgba(40,20,5,.5);transform:rotate(2deg);max-width:560px;justify-self:center;position:relative}
-.polaroid:before{content:"";position:absolute;width:120px;height:32px;background:rgba(199,159,104,.7);left:50%;top:-14px;transform:translateX(-50%) rotate(-3deg)}
-.polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.polaroid figcaption{font:700 26px Caveat,cursive;text-align:center;padding-top:10px;color:var(--ink)}
+.stamp{justify-self:center;width:min(340px,100%);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fbeedc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-4deg);box-shadow:inset 0 0 0 10px var(--red),inset 0 0 0 13px #fbeedc,0 24px 40px -18px rgba(60,10,20,.6);padding:1rem}
+.stamp span{font:400 clamp(52px,8vw,84px)/1 'Rozha One',serif;color:#fff}
+.stamp p{margin:.4rem 0 0;font:700 24px/1.2 Caveat,cursive}
 .contact{background:var(--red);color:#fbeedc;border-radius:34px;padding:clamp(24px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
 .contact h2{color:#fff}
 .tel{display:block;font:400 clamp(34px,5vw,60px)/1.1 'Rozha One',serif;color:#fff;text-decoration:none;word-break:keep-all;white-space:nowrap}
@@ -98,10 +97,7 @@ footer{text-align:center;padding:30px 16px 90px;color:var(--muted);font-size:15p
       <div class="card"><h3>Uzenářství</h3><p>Uzeniny z provozovny ve Velkém Týnci. Na co máte chuť, se rádi zeptejte telefonicky.</p></div>
     </div>
   </div>
-  <figure class="polaroid">
-    <img src="https://d48-a.sdn.cz/d_48/c_img_ob_A/nPTQKDwGerBTFDoBzVDwPdo3/b04b.jpeg?fl=res,1200,,3" alt="Prodejna Řeznictví Coufalovi ve Velkém Týnci" loading="lazy" width="1200" height="900">
-    <figcaption>Naše prodejna ve Velkém Týnci</figcaption>
-  </figure>
+  <div class="stamp"><span>98,9&nbsp;%</span><p>spokojenosti zákazníků<br>12 hodnocení na Firmy.cz</p></div>
 </section>
 
 <section id="kontakt">
@@ -198,7 +194,7 @@ function start(){
   // šunka na háku
   const ham=new THREE.Group(); ham.position.x=0;
   const hp=[]; const H=1.7;
-  for(let i=0;i<=40;i++){ const u=i/40; const rad=.66*(1-.74*u)*Math.sin(Math.min(1,(u+.06)/.24)*Math.PI/2)*Math.sqrt(1-Math.pow(u,10)); hp.push(new THREE.Vector2(Math.max(.02,rad), u*H)); }
+  for(let i=0;i<=48;i++){ const u=i/48; const t=Math.max(0,(u-.3)/.7); const taper=1-.8*(t*t*(3-2*t)); const rad=.66*Math.pow(Math.sin(Math.min(1,u/.24)*Math.PI/2),.55)*taper; hp.push(new THREE.Vector2(Math.max(.004,rad), u*H)); }
   const hamMesh=new THREE.Mesh(new THREE.LatheGeometry(hp,48),new THREE.MeshPhysicalMaterial({color:0xb4553d,roughness:.5,clearcoat:.2,clearcoatRoughness:.5,map:skinTex('#b4553d')}));
   hamMesh.scale.set(1,1,.85); hamMesh.position.y=2-.33-H; hamMesh.castShadow=true; ham.add(hamMesh);
   const bone=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,.35,16),new THREE.MeshStandardMaterial({color:0xeadcc0,roughness:.5})); bone.position.y=2-.28; ham.add(bone);

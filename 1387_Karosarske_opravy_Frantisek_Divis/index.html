@@ -113,7 +113,7 @@ const stage=document.getElementById('stage'),canvas=document.getElementById('c')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   const scene=new THREE.Scene();
@@ -122,9 +122,9 @@ try{
   const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(3,6,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
   Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:24});scene.add(sun);
 
-  const floor=new THREE.Mesh(new THREE.CircleGeometry(5.5,80),new THREE.MeshStandardMaterial({color:0xf6f4ee,roughness:.9}));
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(4.5,80),new THREE.MeshStandardMaterial({color:0xf6f4ee,roughness:.9}));
   floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(5.1,5.16,128),new THREE.MeshBasicMaterial({color:0xe0431f}));ring.rotation.x=-Math.PI/2;ring.position.y=.005;scene.add(ring);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(4.15,4.2,128),new THREE.MeshBasicMaterial({color:0xe0431f}));ring.rotation.x=-Math.PI/2;ring.position.y=.005;scene.add(ring);
 
   const red=new THREE.MeshPhysicalMaterial({color:0xe0431f,metalness:.35,roughness:.3,clearcoat:1,clearcoatRoughness:.08});
   const rubber=new THREE.MeshStandardMaterial({color:0x151517,roughness:.85});
@@ -164,8 +164,8 @@ try{
     const a=reduce?.35:Math.sin(t*.35)*.55+mx*.5;
     g.rotation.y=a*.7;g.position.y=1.0+(reduce?0:Math.sin(t*.9)*.06);
     w.rotation.z=reduce?0:-t*.6;
-    const d=narrow?15:11;
-    camera.position.set(Math.sin(a*.4)*d,narrow?6:5,Math.cos(a*.4)*d);camera.lookAt(narrow?.2:.4,.7,0);
+    const d=narrow?19:14.5;
+    camera.position.set(Math.sin(a*.4)*d,narrow?6:5,Math.cos(a*.4)*d);camera.lookAt(narrow?.3:.2,.5,0);
     renderer.render(scene,camera);
     if(!reduce)requestAnimationFrame(tick);
   }

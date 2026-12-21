@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadeřnictví Petra Březinová – Konice</title>
+<meta name="description" content="Dámské a pánské kadeřnictví v Konici na Masarykově náměstí. Zavolejte nebo napište a domluvte si termín.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,800;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f4ecdc;--ink:#1f1a17;--rule:#1f1a17;--red:#a8321f;--soft:#e8dcc4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;background-image:radial-gradient(rgba(120,90,40,.07) 1px,transparent 1px);background-size:5px 5px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:var(--paper);font-size:13px;text-align:center;padding:8px 14px}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.mast{border-bottom:4px double var(--rule);padding:18px 0 12px;text-align:center}
+.mast .meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}
+.mast .name{font-family:Fraunces,serif;font-weight:800;font-size:clamp(26px,5.4vw,66px);line-height:1;letter-spacing:-.01em}
+.mast .name i{font-weight:400}
+.menu{display:flex;justify-content:center;gap:6px 26px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.menu a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.menu a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:0;border-bottom:1px solid var(--rule)}
+.hero .txt{padding:46px 40px 46px 0;border-right:1px solid var(--rule)}
+.kicker{color:var(--red);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(44px,8vw,112px);line-height:.95;margin:14px 0 22px;letter-spacing:-.03em}
+h1 b{font-weight:800}
+h1 i{color:var(--red)}
+.lead{font-family:Fraunces,serif;font-size:clamp(20px,2.2vw,27px);line-height:1.4;max-width:24em;font-weight:300}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;letter-spacing:.04em;border:2px solid var(--ink);transition:.2s}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+.stage{position:relative;min-height:560px}
+#scene{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fffaf0 0%,#eadcc0 70%,#d9c7a2 100%)}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{position:absolute;inset:12%;width:76%;height:76%}
+#scene.gl .fb{display:none}
+.cap{position:absolute;left:12px;top:10px;font-family:Fraunces,serif;font-style:italic;font-size:14px;z-index:2}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:56px 0}
+.cols>div{padding:0 32px;border-right:1px solid var(--rule)}
+.cols>div:first-child{padding-left:0}.cols>div:last-child{border:0;padding-right:0}
+.cols h2{font-family:Fraunces,serif;font-size:26px;margin:0 0 10px;line-height:1.15}
+.cols p{margin:0 0 12px}
+.drop::first-letter{font-family:Fraunces,serif;font-weight:800;font-size:76px;float:left;line-height:.8;margin:8px 10px 0 0;color:var(--red)}
+.quote{border-top:4px double var(--rule);border-bottom:4px double var(--rule);padding:40px 0;text-align:center;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(28px,4.6vw,60px);line-height:1.15}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:64px 0 40px}
+.contact h2{font-family:Fraunces,serif;font-size:clamp(30px,4vw,52px);margin:0 0 18px;line-height:1.05;font-weight:800}
+.tel{display:block;font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,7vw,60px);text-decoration:none;line-height:1.1;margin:6px 0;white-space:nowrap}
+.tel:hover{color:var(--red)}
+.mail{font-size:19px;word-break:break-all}
+address{font-style:normal;margin:14px 0 16px;font-size:18px}
+form{border:1px solid var(--rule);padding:26px;background:rgba(255,255,255,.35)}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:12px;margin-bottom:14px;background:#fffaf0;border:1px solid var(--rule);border-radius:0;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+form button{cursor:pointer;font:inherit}
+footer{border-top:4px double var(--rule);padding:22px 0 100px;text-align:center;font-size:13px}
+.float{position:fixed;right:12px;bottom:12px;z-index:30;display:none;min-height:56px;padding:0 24px;background:var(--red);border-color:var(--red);font-size:17px}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}.hero .txt{border:0;padding:32px 0}.stage{min-height:420px;margin:0 -16px;border-top:1px solid var(--rule)}
+.cols{grid-template-columns:1fr;padding:34px 0}.cols>div{border:0;border-bottom:1px solid var(--rule);padding:0 0 22px;margin-bottom:22px}
+.contact{grid-template-columns:1fr;gap:30px}.float{display:inline-flex}.mast .meta span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Kadeřnictví Petra Březinová – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header class="mast">
+  <div class="meta"><span>Konice</span><span>Masarykovo nám. 64</span><span>Dámské · Pánské</span></div>
+  <div class="name">Kadeřnictví <i>Petra</i> Březinová</div>
+</header>
+<nav class="menu" aria-label="Hlavní nabídka"><a href="#o-nas">Kadeřnictví</a><a href="#kontakt">Kontakt</a><a href="#napsat">Napsat</a><a href="tel:+420606905288">Zavolat</a></nav>
+
+<main>
+<section class="hero">
+  <div class="txt">
+    <div class="kicker">Kadeřnictví v Konici</div>
+    <h1>Střih, který <b>sedí</b> a <i>vydrží</i>.</h1>
+    <p class="lead">Dámské a pánské kadeřnictví na Masarykově náměstí v Konici. Dobré vlasy začínají dobrým rozhovorem.</p>
+    <div class="btns"><a class="btn" href="tel:+420606905288">Zavolat +420 606 905 288</a><a class="btn o" href="#napsat">Napsat zprávu</a></div>
+  </div>
+  <div class="stage">
+    <div id="scene"><svg class="fb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="70" r="52" fill="none" stroke="#a8321f" stroke-width="10"/><circle cx="100" cy="70" r="42" fill="#fffaf0"/><rect x="92" y="122" width="16" height="70" rx="8" fill="#a8321f"/></svg></div>
+    <div class="cap">Obr. 1 – ruční zrcátko a hřeben</div>
+  </div>
+</section>
+
+<section class="cols" id="o-nas">
+  <div><h2>Dámské kadeřnictví</h2><p class="drop">Provozuji dámské a pánské kadeřnictví v Konici. Přijďte, ať už chcete změnu, nebo jen upravit to, co máte rádi.</p></div>
+  <div><h2>Pánské kadeřnictví</h2><p>Pánský střih patří k těm věcem, u kterých se vyplatí mít svého kadeřníka. Stačí zavolat a domluvit si čas.</p></div>
+  <div><h2>Kde nás najdete</h2><p>Masarykovo náměstí 64, 798 52 Konice. Najdete nás přímo na náměstí.</p><p><a href="https://mapy.cz/zakladni?q=Masarykovo%20n%C3%A1m.%2064%2C%20798%2052%20Konice" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p></div>
+</section>
+
+<div class="quote">„Dámské. Pánské. Na náměstí v Konici.“</div>
+
+<section class="contact" id="kontakt">
+  <div>
+    <h2>Objednejte se</h2>
+    <a class="tel" href="tel:+420606905288">+420 606 905 288</a>
+    <a class="mail" href="mailto:petulastudena@seznam.cz">petulastudena@seznam.cz</a>
+    <address>Masarykovo nám. 64<br>798 52 Konice</address>
+    <a class="btn o" href="https://mapy.cz/zakladni?q=Masarykovo%20n%C3%A1m.%2064%2C%20798%2052%20Konice" target="_blank" rel="noopener">Mapy.cz</a>
+  </div>
+  <form id="napsat" aria-label="Napsat kadeřnictví">
+    <label for="n">Jméno</label><input id="n" name="n" autocomplete="name" required>
+    <label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel">
+    <label for="m">Zpráva</label><textarea id="m" name="m" placeholder="Kdy by se vám hodilo přijít?"></textarea>
+    <button class="btn" type="submit">Připravit e-mail</button>
+  </form>
+</section>
+</main>
+<footer>Kadeřnictví Petra Březinová · Masarykovo nám. 64, 798 52 Konice</footer>
+</div>
+<a class="btn float" href="tel:+420606905288" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('napsat').addEventListener('submit',function(e){e.preventDefault();
+  var f=e.target,b='Jméno: '+f.n.value+'\nTelefon: '+f.t.value+'\n\n'+f.m.value;
+  location.href='mailto:petulastudena@seznam.cz?subject='+encodeURIComponent('Dotaz z webu – kadeřnictví')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,12);
+  const sun=new THREE.DirectionalLight(0xfff0d8,1.4);sun.position.set(3,5,7);sun.castShadow=true;sun.shadow.radius=8;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+  const brass=new THREE.MeshPhysicalMaterial({color:0xc79a4a,metalness:1,roughness:.28,clearcoat:.4});
+  const mirror=new THREE.Group();
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.35,.14,32,96),brass);ring.castShadow=true;mirror.add(ring);
+  const glass=new THREE.Mesh(new THREE.CircleGeometry(1.3,64),new THREE.MeshPhysicalMaterial({color:0xcfdbe6,metalness:.85,roughness:.04,emissive:0x8fa8bd,emissiveIntensity:.55,clearcoat:1}));glass.position.z=.02;mirror.add(glass);
+  const back=new THREE.Mesh(new THREE.CylinderGeometry(1.32,1.32,.08,64),brass);back.rotation.x=Math.PI/2;back.position.z=-.06;mirror.add(back);
+  const hp=[[0,0],[.1,0],[.16,.15],[.12,.55],[.17,1.3],[.2,2.0],[.14,2.45],[.17,2.6],[0,2.7]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const hd=new THREE.Mesh(new THREE.LatheGeometry(hp,48),new THREE.MeshPhysicalMaterial({color:0x6b2a1d,roughness:.25,clearcoat:1}));hd.position.y=-1.35-2.7+.05;hd.castShadow=true;mirror.add(hd);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,.5,24),brass);neck.position.y=-1.55;mirror.add(neck);
+  mirror.scale.setScalar(.82);mirror.position.set(.2,.75,0);mirror.rotation.z=.18;scene.add(mirror);
+  // hřeben
+  const comb=new THREE.Group(),tort=new THREE.MeshPhysicalMaterial({color:0x7a3a1b,roughness:.2,clearcoat:1,transmission:0});
+  comb.add(Object.assign(new THREE.Mesh(new RoundedBoxGeometry(2.3,.38,.12,5,.06),tort),{castShadow:true}));
+  for(let i=0;i<17;i++){const t=new THREE.Mesh(new RoundedBoxGeometry(.075,.85,.09,3,.035),tort);t.position.set(-1.08+i*.135,-.55,0);t.castShadow=true;comb.add(t);}
+  comb.scale.setScalar(.8);comb.position.set(-1.35,-2.3,.8);comb.rotation.set(.15,-.3,.5);scene.add(comb);
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.4?14:12;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  function tick(ts){const t=reduce?.8:ts/1000;
+    mirror.rotation.y=Math.sin(t*.6)*.5+mx*.6;mirror.rotation.x=my*.25+Math.sin(t*.4)*.06;mirror.position.y=.75+Math.sin(t*.9)*.08;
+    comb.rotation.y=-.3+Math.sin(t*.5+1)*.3+mx*.3;
+    renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  size();host.classList.add('gl');requestAnimationFrame(tick);
+}catch(err){console.warn('3D se nespustilo',err);}
+</script>
+</body>
+</html>

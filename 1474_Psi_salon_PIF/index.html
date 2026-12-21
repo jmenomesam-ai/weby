@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psí salón PIF – úprava psů a koček, Babice</title>
+<meta name="description" content="Kompletní úprava všech plemen pejsků, kočiček a jiných kožešinových zvířátek. Stříhání, trimování, koupání, masáž a poradenství. Babice 24.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--terra:#c4543a;--terra-d:#9c3c27;--olive:#6a7a38;--olive-d:#4b5a24;--cream:#f7ecd9;--sand:#ecd9b8;--ink:#3a2a20}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive-d);outline-offset:3px;border-radius:6px}
+.strip{background:var(--olive-d);color:#f1ecd4;font-size:13px;text-align:center;padding:7px 12px}
+.tiles{height:26px;background:repeating-linear-gradient(90deg,var(--terra) 0 26px,var(--cream) 26px 28px,#e7b66a 28px 54px,var(--cream) 54px 56px,var(--olive) 56px 82px,var(--cream) 82px 84px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,64px)}
+.logo{font-family:'Bree Serif',serif;font-size:1.6rem;text-decoration:none;color:var(--terra-d)}
+.logo small{display:block;font-family:'Source Sans 3';font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--olive-d)}
+.tcall{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr minmax(0,520px);gap:clamp(20px,5vw,70px);align-items:center;padding:10px clamp(18px,5vw,72px) 60px;max-width:1300px;margin:0 auto}
+.hero h1{font-family:'Bree Serif',serif;font-weight:400;font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.05;color:var(--terra-d);margin:12px 0 16px}
+.kick{display:inline-block;color:var(--olive-d);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;border-bottom:2px solid var(--olive)}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;background:var(--terra);color:#fff;font:700 1.02rem 'Source Sans 3';text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--terra-d)}
+.btn.o{background:transparent;color:var(--olive-d);box-shadow:inset 0 0 0 2px var(--olive)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:linear-gradient(#f9dca9,#f1b888 60%,#e08f63);box-shadow:0 30px 60px -30px rgba(120,50,20,.6),0 0 0 10px var(--cream),0 0 0 13px var(--terra)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.nogl{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M30 100h140c0 50-30 70-70 70s-70-20-70-70z' fill='%23c4543a'/%3E%3Cellipse cx='100' cy='100' rx='70' ry='14' fill='%23bfe3e0'/%3E%3Ccircle cx='80' cy='95' r='12' fill='%23f1d36a'/%3E%3Ccircle cx='120' cy='98' r='12' fill='%23f1d36a'/%3E%3C/svg%3E") center 60%/80% no-repeat}
+section{padding:clamp(48px,7vw,100px) clamp(18px,5vw,72px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-family:'Bree Serif',serif;font-weight:400;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;color:var(--terra-d)}
+.menu{background:var(--sand);position:relative}
+.menu .card{background:var(--cream);border:2px solid var(--terra);border-radius:30px;padding:clamp(24px,5vw,60px);position:relative;box-shadow:12px 12px 0 var(--olive)}
+.menu .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px clamp(24px,5vw,70px);margin-top:26px}
+.item{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.item span{font-weight:600}
+.item::after{content:"";flex:1;order:2;border-bottom:2px dotted #c9a97a;transform:translateY(-4px)}
+.item i{order:3;font-style:normal;color:var(--olive-d);font-size:1.1rem}
+.menu .note{margin-top:22px;font-style:italic;color:#7a5f48}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,50px);max-width:1100px;margin:0 auto;align-items:end}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;object-fit:cover}
+.p1 img{aspect-ratio:4/5;border-radius:999px 999px 20px 20px;object-position:72% 50%}
+.p2 img{aspect-ratio:1/1;border-radius:20px 20px 999px 999px}
+.photos figcaption{margin-top:10px;font-size:.92rem;color:#7a5f48;text-align:center}
+.rate{background:var(--olive-d);color:#f1ecd4;text-align:center;padding:clamp(34px,5vw,60px) 18px}
+.rate .n{font-family:'Bree Serif';font-size:clamp(3.6rem,10vw,6rem);line-height:1;color:#f7d88b}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);margin-top:26px}
+.tel{display:block;font-family:'Bree Serif';font-size:clamp(2.2rem,5.4vw,3.8rem);color:var(--terra);text-decoration:none;white-space:nowrap;line-height:1.1}
+.mail{display:block;margin:10px 0;font-weight:700;overflow-wrap:anywhere}
+form{background:#fff8ea;border:2px solid var(--terra);border-radius:26px;padding:24px;display:grid;gap:12px}
+label{font-size:.88rem;font-weight:700;color:var(--olive-d)}
+input,textarea{width:100%;font:inherit;min-height:46px;padding:10px 14px;border:1.5px solid #c9a97a;border-radius:12px;background:#fff;color:var(--ink)}
+footer{text-align:center;font-size:.85rem;color:#8a6f58;padding:24px 18px 100px}
+.float{display:none}
+@media(max-width:860px){
+ .hero,.menu .cols,.photos,.cg{grid-template-columns:1fr}
+ .hero{padding-top:0}.arch{max-width:440px;margin:0 auto;width:100%}.tcall{display:none}
+ .photos{gap:30px}.p1 img,.p2 img{max-width:420px;margin:0 auto}
+ .tel{font-size:clamp(1.8rem,8.8vw,2.8rem)}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 24px;background:var(--olive-d);color:#fff;border-radius:999px;align-items:center;gap:8px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Psí salón PIF – návrh k nezávaznému posouzení</div>
+<div class="tiles" aria-hidden="true"></div>
+<nav><a class="logo" href="#top">Psí salón PIF<small>Babice</small></a><a class="tcall" href="tel:+420777019260">☎ +420 777 019 260</a></nav>
+<main>
+<div class="hero" id="top">
+ <div>
+  <span class="kick">Úprava psů, koček a dalších zvířátek</span>
+  <h1>Kompletní úprava pro všechna plemena</h1>
+  <p style="max-width:30em">Poskytujeme kompletní úpravu všech plemen pejsků, kočiček a jiných kožešinových zvířátek. Stříháme, trimujeme, koupeme a fénujeme.</p>
+  <div class="btnrow"><a class="btn" href="tel:+420777019260">☎ Zavolat</a><a class="btn o" href="#nabidka">Nabídka služeb</a></div>
+ </div>
+ <div class="arch"><div id="stage" role="img" aria-label="Trojrozměrná terakotová mísa s vodou, plátky citronu, olivovou větvičkou a ručníkem"></div></div>
+</div>
+
+<section class="menu" id="nabidka"><div class="wrap"><div class="card">
+ <h2>Nabídka salónu</h2>
+ <div class="cols">
+  <div class="item"><span>Stříhání</span><i>✂</i></div>
+  <div class="item"><span>Trimování</span><i>✂</i></div>
+  <div class="item"><span>Rozčesávání</span><i>✂</i></div>
+  <div class="item"><span>Koupání a fénování</span><i>✂</i></div>
+  <div class="item"><span>Krácení drápků</span><i>✂</i></div>
+  <div class="item"><span>Depilace ušních chloupků</span><i>✂</i></div>
+  <div class="item"><span>Masáž pejska</span><i>✿</i></div>
+  <div class="item"><span>Aroma koupele</span><i>✿</i></div>
+  <div class="item"><span>SOS antiparazitní ošetření</span><i>✿</i></div>
+  <div class="item"><span>Poradenství</span><i>✿</i></div>
+ </div>
+ <p class="note">Ceny a termíny rádi sdělíme po telefonu nebo e-mailem.</p>
+</div></div></section>
+
+<section>
+ <div class="photos">
+  <figure class="p1"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/IbryXB.jpeg?fl=res,1200,,3" alt="Čekárna psího salónu s lavicemi, polštáři a malovanými psy na stěně" width="1200" height="797" loading="lazy"><figcaption>Čekárna salónu</figcaption></figure>
+  <figure class="p2"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/xJKyXC.jpeg?fl=res,1200,,3" alt="Kočka a pes u stolu v salónu" width="1200" height="797" loading="lazy"><figcaption>Pejsci i kočky jsou tu vítáni</figcaption></figure>
+ </div>
+</section>
+
+<div class="rate"><div class="n">100 %</div><p><strong>spokojenosti · 3 hodnocení na Firmy.cz</strong></p></div>
+
+<section id="kontakt"><div class="wrap">
+ <h2>Objednejte se</h2>
+ <div class="cg">
+  <div>
+   <a class="tel" href="tel:+420777019260">+420 777 019 260</a>
+   <a class="mail" href="mailto:jitulabezdekova@seznam.cz">jitulabezdekova@seznam.cz</a>
+   <p style="margin-top:14px">Psí salón PIF<br>Babice 24<br>785 01</p>
+   <p style="margin-top:12px"><a href="https://mapy.cz/zakladni?q=Babice%2024%2C%20785%2001" target="_blank" rel="noopener" style="font-weight:700;color:var(--olive-d)">Zobrazit na Mapy.cz →</a></p>
+  </div>
+  <form id="f" novalidate>
+   <div><label for="n">Jméno</label><input id="n" name="n" autocomplete="name"></div>
+   <div><label for="k">Telefon nebo e-mail</label><input id="k" name="k"></div>
+   <div><label for="z">Zpráva</label><textarea id="z" name="z" rows="4"></textarea></div>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</div></section>
+</main>
+<footer>Ukázka nového webu – návrh k nezávaznému posouzení.</footer>
+<a class="float" href="tel:+420777019260">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  const body = 'Jméno: ' + f.n.value + '\nKontakt: ' + f.k.value + '\n\n' + f.z.value;
+  location.href = 'mailto:jitulabezdekova@seznam.cz?subject=' + encodeURIComponent('Objednání – dotaz z webu') + '&body=' + encodeURIComponent(body);
+});
+const host = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rnd(seed){ let s = seed; return () => (s = (s*16807)%2147483647)/2147483647; }
+try {
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 60);
+  const sun = new THREE.DirectionalLight(0xffe2b8, 2.3); sun.position.set(-4,8,4); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius = 6;
+  Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-4}); scene.add(sun);
+  const R = rnd(5);
+  const rig = new THREE.Group(); scene.add(rig);
+
+  const terra = new THREE.MeshPhysicalMaterial({ color:0xc4543a, roughness:.7, clearcoat:.15 });
+  const terraIn = new THREE.MeshStandardMaterial({ color:0xa8452d, roughness:.8, side:THREE.DoubleSide });
+  const prof = [[0,0],[1.1,0],[1.5,.2],[2.0,.9],[2.1,1.1],[2.0,1.15],[1.9,1.1],[1.4,.4],[0,.35]].map(a=>new THREE.Vector2(a[0],a[1]));
+  const bowl = new THREE.Mesh(new THREE.LatheGeometry(prof,72), terra); bowl.castShadow = bowl.receiveShadow = true; rig.add(bowl);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(2.03,.04,10,90), new THREE.MeshStandardMaterial({color:0xf3e3c0,roughness:.5})); band.rotation.x = Math.PI/2; band.position.y = 1.12; rig.add(band);
+  const water = new THREE.Mesh(new THREE.CircleGeometry(1.86,64), new THREE.MeshPhysicalMaterial({ color:0xa9dbd6, roughness:.04, clearcoat:1, transparent:true, opacity:.9 })); water.rotation.x = -Math.PI/2; water.position.y = .95; rig.add(water);
+
+  // plátky citronu
+  const lemons = [];
+  const rindMat = new THREE.MeshPhysicalMaterial({ color:0xf2c929, roughness:.4, clearcoat:.5 });
+  const pulpMat = new THREE.MeshStandardMaterial({ color:0xfbe88a, roughness:.5 });
+  for(let i=0;i<4;i++){
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.06,40), rindMat));
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.065,40), pulpMat); g.add(p);
+    for(let s=0;s<8;s++){ const seg = new THREE.Mesh(new THREE.BoxGeometry(.015,.07,.34), rindMat); seg.rotation.y = s*Math.PI/8; g.add(seg); }
+    const a = i*1.6+.4, rr = .7+R()*.6; g.position.set(Math.cos(a)*rr, .98, Math.sin(a)*rr); g.rotation.z = (R()-.5)*.12; g.userData.ph = R()*6; g.traverse(c=>{ if(c.isMesh) c.castShadow = true; }); rig.add(g); lemons.push(g);
+  }
+  // okvětní lístky / bubliny
+  const bubMat = new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:0, transparent:true, opacity:.3, clearcoat:1, envMapIntensity:2 });
+  const bubs = Array.from({length:16},()=>{ const m = new THREE.Mesh(new THREE.SphereGeometry(.08+R()*.2,20,14), bubMat); rig.add(m); return { m, x:(R()-.5)*3, z:(R()-.5)*3, ph:R() }; });
+
+  // olivová větvička
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-2.6,.15,1.5),new THREE.Vector3(-1.6,.2,2.4),new THREE.Vector3(0,.2,2.8),new THREE.Vector3(1.6,.25,2.5),new THREE.Vector3(2.6,.2,1.7)]);
+  const twig = new THREE.Mesh(new THREE.TubeGeometry(curve,40,.035,8), new THREE.MeshStandardMaterial({color:0x6b5230,roughness:.8})); twig.castShadow = true; rig.add(twig);
+  const oliveMat = new THREE.MeshStandardMaterial({ color:0x7a8a45, roughness:.45 });
+  for(let i=0;i<20;i++){ const t = (i+.5)/20, p = curve.getPoint(t); const l = new THREE.Mesh(new THREE.SphereGeometry(.22,16,10), oliveMat); l.scale.set(1,.12,.32); const side = i%2?1:-1; l.position.set(p.x, p.y+.03, p.z+side*.2); l.rotation.set(0, side*.5+ (R()-.5)*.4, (R()-.5)*.3); l.castShadow = true; rig.add(l); }
+  for(const t of [.3,.6,.8]){ const p = curve.getPoint(t); const o = new THREE.Mesh(new THREE.SphereGeometry(.09,16,12), new THREE.MeshStandardMaterial({color:0x3f4a22,roughness:.4})); o.scale.y = 1.2; o.position.set(p.x,p.y+.1,p.z-.14); o.castShadow = true; rig.add(o); }
+  // ručník
+  const tc = document.createElement('canvas'); tc.width = 256; tc.height = 256; const g2 = tc.getContext('2d'); g2.fillStyle = '#f7ecd9'; g2.fillRect(0,0,256,256); g2.fillStyle = '#6a7a38'; g2.fillRect(0,40,256,22); g2.fillRect(0,196,256,22);
+  const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace;
+  const towelMat = new THREE.MeshStandardMaterial({ map:tt, roughness:.95 });
+  for(let i=0;i<3;i++){ const t = new THREE.Mesh(new RoundedBoxGeometry(1.7-i*.06,.17,1.1,4,.07), towelMat); t.position.set(-3.1+i*.02,.1+i*.17,-1.0); t.rotation.y = .3+i*.08; t.castShadow = t.receiveShadow = true; rig.add(t); }
+  // mýdlo a oblázky
+  const soap = new THREE.Mesh(new RoundedBoxGeometry(.9,.3,.55,5,.12), new THREE.MeshPhysicalMaterial({color:0xf8d3c0,roughness:.3,clearcoat:.6})); soap.position.set(3,.15,-1.2); soap.rotation.y = -.4; soap.castShadow = true; rig.add(soap);
+  for(let i=0;i<5;i++){ const s = new THREE.Mesh(new THREE.SphereGeometry(.2+R()*.18,20,14), new THREE.MeshStandardMaterial({color:[0xd9cdb5,0xbfb49a,0xe6dcc6][i%3],roughness:.8})); s.scale.y = .55; s.position.set(2.1+R()*1.6, .08, 1.5-R()*1.2); s.castShadow = true; rig.add(s); }
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(9,48), new THREE.MeshStandardMaterial({color:0xefc9a1,roughness:1})); floor.rotation.x = -Math.PI/2; floor.position.y = -.01; floor.receiveShadow = true; rig.add(floor);
+  scene.fog = new THREE.Fog(0xf1b888, 13, 22);
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove', e=>{ const r = host.getBoundingClientRect(); mx = (e.clientX-r.left)/r.width-.5; my = (e.clientY-r.top)/r.height-.5; });
+  function resize(){
+    const w = host.clientWidth, h = host.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect = w/h;
+    camera.position.set(0,6.3,10.8); camera.updateProjectionMatrix(); draw(1);
+  }
+  function draw(t){
+    tx += (mx-tx)*.05; ty += (my-ty)*.05;
+    rig.rotation.y = reduce ? -.3 : -.3 + Math.sin(t*.28)*.35 + tx*.6;
+    lemons.forEach(g => { g.position.y = .98 + (reduce?0:Math.sin(t*1.1+g.userData.ph)*.02); g.rotation.y = reduce?0:t*.1+g.userData.ph; });
+    bubs.forEach(b => { const kk = reduce ? b.ph : ((t*.08 + b.ph)%1); b.m.position.set(b.x+Math.sin(t+b.ph*8)*.1, 1.1 + kk*3.2, b.z); });
+    camera.position.y = 6.3 - ty*1.0; camera.lookAt(0,.7,0); renderer.render(scene,camera);
+  }
+  const clock = new THREE.Clock();
+  function loop(){ draw(clock.getElapsedTime()); if(!reduce) requestAnimationFrame(loop); }
+  new ResizeObserver(resize).observe(host); resize(); loop();
+} catch(err){ host.classList.add('nogl'); }
+</script>
+</body>
+</html>

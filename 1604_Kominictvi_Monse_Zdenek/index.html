@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kominictví Monse Zdeněk – Dubicko</title>
+<meta name="description" content="Roční kontroly a čištění komínů, mechanické odstraňování dehtu, vložkování a frézování. Dubicko. Platba kartou nebo QR kódem.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--wall:#f6f3ec;--wood:#e4cfae;--sage:#8a9a7b;--sage2:#dfe6d6;--ink:#2a2f26;--mut:#6b7062}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:6px}
+.bar{background:var(--ink);color:#e9eadf;text-align:center;font-size:14px;padding:7px 12px;line-height:1.3}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px clamp(18px,5vw,72px)}
+.logo{font-family:'Fraunces',serif;font-size:22px;text-decoration:none;font-weight:600}
+.logo span{color:var(--sage)}
+.tel-top{text-decoration:none;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center}
+.tel-top:hover{background:var(--ink);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:0 clamp(18px,5vw,72px);max-width:1500px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;align-self:start;order:2}
+#stage{position:absolute;top:2vh;bottom:6vh;left:0;right:0;border-radius:36px;background:linear-gradient(180deg,#efe9dc 0%,#efe9dc 62%,#e1c9a4 62%,#d9bd93 100%);overflow:hidden;box-shadow:0 40px 80px -50px rgba(60,50,30,.5)}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.nogl::after{content:"";position:absolute;left:38%;top:34%;width:24%;height:42%;background:#2a2c2a;border-radius:18px}
+.story{order:1;padding:6vh 0 8vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 0}
+.step.first{min-height:80vh}
+.tag{display:inline-block;background:var(--sage2);color:#4f5f42;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600;margin-bottom:18px;align-self:flex-start}
+h1,h2{font-family:'Fraunces',serif;font-weight:400;line-height:1.08;margin:0 0 18px;letter-spacing:-.015em}
+h1{font-size:clamp(40px,5.2vw,74px)}
+h1 em{color:var(--sage)}
+h2{font-size:clamp(30px,3.6vw,48px)}
+p{margin:0 0 16px;max-width:520px}
+.lead{font-size:21px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:19px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#445038}
+.btn.soft{background:var(--sage2);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+figure{margin:20px 0 0;max-width:520px}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px;display:block;background:var(--sage2)}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.rate{display:inline-block;margin-top:12px;font-weight:600;color:#4f5f42}
+.bigtel{font-family:'Fraunces',serif;font-size:clamp(34px,4.6vw,56px);text-decoration:none;display:block;margin:6px 0 18px;line-height:1.1;white-space:nowrap}
+dl{margin:0 0 20px}dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);font-weight:700;margin-top:14px}dd{margin:0;font-size:19px}
+form{max-width:520px;background:#fff;border-radius:24px;padding:26px;box-shadow:0 20px 40px -30px rgba(60,50,30,.5)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;padding:11px 14px;border:1.5px solid #d6d2c4;border-radius:14px;min-height:48px;background:var(--wall);color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+footer{padding:26px clamp(18px,5vw,72px) 96px;text-align:center;font-size:15px;color:var(--mut)}
+.fab{display:none}
+@media(max-width:900px){
+.layout{display:block}
+.side{position:relative;height:50vh;margin:0 0 6px}
+#stage{top:0;bottom:0}
+.step,.step.first{min-height:0;padding:36px 0}
+.tel-top{display:none}
+.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+}
+@media(max-width:420px){.bigtel{font-size:32px}.logo{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Kominictví Monse Zdeněk – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Kominictví <span>Monse</span></a><a class="tel-top" href="tel:+420737379964">737 379 964</a></header>
+<div class="layout">
+<div class="side"><div id="stage" aria-label="3D model krbových kamen s kouřovodem"></div></div>
+<main class="story">
+<div class="step first">
+<span class="tag">Dubicko · kominík</span>
+<h1>Teplo v domě začíná <em>čistým komínem.</em></h1>
+<p class="lead">Roční kontroly a čištění komínů. Pohlídám platnost kontroly a za rok vám zavolám.</p>
+<div class="row"><a class="btn" href="tel:+420737379964">Zavolat 737 379 964</a><a class="btn soft" href="#kontakt">Napsat</a></div>
+<span class="rate">99,8 % spokojenosti · 41 hodnocení na Firmy.cz</span>
+</div>
+<div class="step">
+<span class="tag">Každý rok</span>
+<h2>Roční kontrola a čištění</h2>
+<p>Hlídám pro vás, kdy kontrola končí. Za rok vám zavolám, že platnost končí, a zeptám se, zda mám opět přijet.</p>
+<figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_qH_A/kb4JgeTdkBQkMFK7OFIUsUXy/cb87.jpeg?fl=res,1200,,3" alt="Žebřík u komína na střeše s červenou krytinou"><figcaption>Komín na střeše</figcaption></figure>
+</div>
+<div class="step">
+<span class="tag">Když je potřeba víc</span>
+<h2>Dehet, vložkování, frézování</h2>
+<p>Mechanické odstraňování dehtu, vložkování a frézování komínů.</p>
+<figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_QO_o/K7GEyu.jpeg?fl=res,1200,,3" alt="Zděná hlava komína s nerezovou vložkou a krycí deskou"><figcaption>Hlava komína s nerezovou vložkou</figcaption></figure>
+</div>
+<div class="step">
+<span class="tag">Kamna a kouřovody</span>
+<h2>Čisté napojení kamen</h2>
+<p>Přijímám platební karty nebo QR kód, platba je tak jednoduchá.</p>
+<figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_QQ_6/VjqCty.jpeg?fl=res,1200,,3" alt="Krbová kamna s černým kouřovodem v obývacím pokoji"><figcaption>Kamna s kouřovodem</figcaption></figure>
+</div>
+<div class="step" id="kontakt">
+<span class="tag">Kontakt</span>
+<h2>Ozvěte se</h2>
+<a class="bigtel" href="tel:+420737379964">+420 737 379 964</a>
+<dl><dt>E-mail</dt><dd><a href="mailto:kominymonse@seznam.cz">kominymonse@seznam.cz</a></dd>
+<dt>Adresa</dt><dd>Zábřežská 291, 789 72 Dubicko · <a href="https://mapy.cz/zakladni?q=Z%C3%A1b%C5%99e%C5%BEsk%C3%A1%20291%2C%20789%2072%20Dubicko" target="_blank" rel="noopener">Mapy.cz</a></dd></dl>
+<form id="f"><label>Jméno<input name="jmeno" required autocomplete="name"></label>
+<label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+<label>Zpráva<textarea name="zprava" required></textarea></label>
+<button class="btn" type="submit">Připravit e-mail</button></form>
+</div>
+</main>
+</div>
+<footer>Kominictví Monse Zdeněk · Zábřežská 291, 789 72 Dubicko</footer>
+<a class="fab" href="tel:+420737379964">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:kominymonse@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boot(){
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff3df,1.8);sun.position.set(-5,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:8,bottom:-4,near:1,far:25});scene.add(sun);
+const root=new THREE.Group();scene.add(root);
+// podlaha s prkny
+const fc=document.createElement('canvas');fc.width=fc.height=512;const fg=fc.getContext('2d');
+for(let i=0;i<6;i++){fg.fillStyle='hsl(34,'+(42+Math.random()*8)+'%,'+(70+Math.random()*6)+'%)';fg.fillRect(0,i*86,512,84);fg.fillStyle='rgba(120,80,40,.25)';fg.fillRect(0,i*86+84,512,2);for(let k=0;k<26;k++){fg.fillStyle='rgba(150,100,50,.07)';fg.fillRect(Math.random()*512,i*86+Math.random()*80,60+Math.random()*120,1.5);}}
+const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(2,2);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),new THREE.MeshStandardMaterial({map:ft,roughness:.7}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;root.add(floor);
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.06,64),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.3,roughness:.05,clearcoat:1}));glass.position.y=.04;glass.receiveShadow=true;root.add(glass);
+const iron=new THREE.MeshPhysicalMaterial({color:0x1f2123,roughness:.45,metalness:.6,clearcoat:.3});
+const stove=new THREE.Group();root.add(stove);
+const feet=[[-.8,-.5],[.8,-.5],[-.8,.5],[.8,.5]];feet.forEach(p=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(.1,.08,.3,20),iron);f.position.set(p[0],.25,p[1]);f.castShadow=true;stove.add(f);});
+const body=new THREE.Mesh(new RoundedBoxGeometry(2.1,1.9,1.4,6,.09),iron);body.position.y=1.3;body.castShadow=true;stove.add(body);
+const top=new THREE.Mesh(new RoundedBoxGeometry(2.3,.12,1.55,4,.05),iron);top.position.y=2.3;top.castShadow=true;stove.add(top);
+// dvířka
+const frame=new THREE.Mesh(new RoundedBoxGeometry(1.3,1.0,.1,4,.04),new THREE.MeshPhysicalMaterial({color:0x111213,roughness:.4,metalness:.7}));frame.position.set(0,1.3,.7);stove.add(frame);
+const fire=new THREE.MeshBasicMaterial({color:0xff9a3c});
+const win=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.72),new THREE.MeshBasicMaterial({color:0x2a0f05}));win.position.set(0,1.3,.756);stove.add(win);
+const flames=[];for(let i=0;i<5;i++){const pts=[];for(let k=0;k<=12;k++){const y=k/12;pts.push(new THREE.Vector2(Math.sin(Math.PI*Math.pow(y,.7))*.13*(1-y*.4),y*.55));}
+const m=new THREE.Mesh(new THREE.LatheGeometry(pts,16),new THREE.MeshBasicMaterial({color:i%2?0xffc04a:0xff7a22,transparent:true,opacity:.92}));m.position.set(-.34+i*.17,1.02,.72);m.scale.set(1,1,.2);stove.add(m);flames.push(m);}
+const logm=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.8,12),new THREE.MeshStandardMaterial({color:0x3a2517,roughness:1}));logm.rotation.z=Math.PI/2;logm.position.set(0,.99,.71);stove.add(logm);
+const fl=new THREE.PointLight(0xff9040,5,7,2);fl.position.set(0,1.3,1.8);stove.add(fl);
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.72),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,opacity:.25,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.set(0,1.3,.76);stove.add(glow);
+const handle=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,12),new THREE.MeshStandardMaterial({color:0xbfae8a,metalness:1,roughness:.3}));handle.position.set(.72,1.3,.8);stove.add(handle);
+// kouřovod
+const pipeM=new THREE.MeshPhysicalMaterial({color:0x242628,roughness:.5,metalness:.5});
+const p1=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,1.2,40),pipeM);p1.position.set(0,3,-.15);p1.castShadow=true;stove.add(p1);
+const p2=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,9,40),pipeM);p2.position.set(0,8,-.15);p2.castShadow=true;stove.add(p2);
+[2.7,3.6,4.6,5.8,7,8.2].forEach(y=>{const c=new THREE.Mesh(new THREE.TorusGeometry(.245,.03,10,40),pipeM);c.rotation.x=Math.PI/2;c.position.set(0,y,-.15);stove.add(c);});
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const tall=h/w;cam.position.set(0,3.9,Math.max(17,13+tall*7));cam.lookAt(0,3.6,0);cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function render(t){
+flames.forEach((f,i)=>{const s=.8+.35*Math.sin(t*7+i*1.7)+.15*Math.sin(t*13+i*3);f.scale.y=s;f.scale.x=1+.15*Math.sin(t*9+i);});
+fl.intensity=4.5+Math.sin(t*11)*.8+Math.sin(t*17)*.5;glow.material.opacity=.22+Math.sin(t*10)*.06;
+root.rotation.y=-.5+mx*.5+Math.sin(t*.25)*.15;root.rotation.x=my*.05;
+renderer.render(scene,cam);}
+if(reduce){render(.7);}else{renderer.setAnimationLoop(()=>render(clock.getElapsedTime()));}
+}
+boot();
+</script>
+</body>
+</html>

@@ -54,7 +54,7 @@ footer{text-align:center;font-size:.85rem;padding:1.5rem 1rem 6rem;opacity:.65}
   <div>
    <div class="kick">Šternberk</div>
    <h1>Krejčovství, <em>jak má být.</em></h1>
-   <p class="lead">Provozujeme krejčovství ve Šternberku. Zavolejte a domluvíme se.</p>
+   <p class="lead">Krejčovství ve Šternberku. Zavolejte a domluvíme se.</p>
    <p><a class="btn main" href="tel:+420603833007">Zavolat 603 833 007</a></p>
    <div class="rate">90 % spokojenosti · 1 hodnocení na Firmy.cz</div>
   </div>
@@ -63,9 +63,9 @@ footer{text-align:center;font-size:.85rem;padding:1.5rem 1rem 6rem;opacity:.65}
  <div class="right" id="scene" aria-label="Trojrozměrný šicí stroj, jehla se pohybuje a ruční kolo se otáčí"><div class="fb" id="fb"><svg viewBox="0 0 200 150" width="55%" role="img" aria-label="Šicí stroj"><path d="M20 110V40h150v30h-30v40z" fill="#5d7355"/><rect x="10" y="110" width="170" height="14" rx="6" fill="#d9bf98"/></svg></div></div>
 </div>
 <div class="grid">
- <div><h3>Krejčovství</h3><p>Provozujeme krejčovství.</p></div>
  <div><h3>Šternberk</h3><p>U Horní brány 41/19, 785 01 Šternberk.</p></div>
- <div><h3>Bez složitostí</h3><p>Zavolejte a řekněte, co potřebujete.</p></div>
+ <div><h3>Domluva</h3><p>Zavolejte a řekněte, co potřebujete.</p></div>
+ <div><h3>Hodnocení</h3><p>90 % spokojenosti · 1 hodnocení na Firmy.cz.</p></div>
 </div>
 <section class="contact" id="kontakt">
  <div class="box">
@@ -94,21 +94,27 @@ function makeMachine() {
   const add = (geo, mat, x, y, z, parent = g) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
   add(new RoundedBoxGeometry(4.2, 0.16, 2.2, 4, 0.05), wood, 0, 0.0, 0.0);
   const s = new THREE.Shape();
-  s.moveTo(-1.5, 0); s.lineTo(1.5, 0); s.lineTo(1.5, 1.7); s.lineTo(-1.5, 1.7); s.lineTo(-1.5, 1.28); s.lineTo(0.85, 1.28); s.lineTo(0.85, 0.4); s.lineTo(-1.5, 0.4); s.closePath();
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.55, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, bevelSegments: 8, curveSegments: 16 });
-  geo.translate(0, 0, -0.275);
+  s.moveTo(-1.7, 0); s.lineTo(1.7, 0); s.lineTo(1.7, 1.55); s.quadraticCurveTo(1.7, 2.1, 1.15, 2.1); s.lineTo(-1.05, 2.1);
+  s.quadraticCurveTo(-1.7, 2.1, -1.7, 1.5); s.lineTo(-1.7, 1.2); s.lineTo(-1.1, 1.2); s.lineTo(-1.1, 1.5);
+  s.quadraticCurveTo(-1.1, 1.52, -1.0, 1.52); s.lineTo(0.9, 1.52); s.lineTo(0.9, 0.5); s.lineTo(-1.7, 0.5); s.closePath();
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.6, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.14, bevelSegments: 8, curveSegments: 24 });
+  geo.translate(0, 0, -0.3);
   add(geo, shell, 0, 0.1, 0);
-  const wheel = new THREE.Group(); wheel.position.set(1.78, 1.0, 0); g.add(wheel);
+  const wheel = new THREE.Group(); wheel.position.set(1.98, 1.35, 0); g.add(wheel);
   const rim = add(new THREE.TorusGeometry(0.4, 0.07, 16, 48), dark, 0, 0, 0, wheel); rim.rotation.y = Math.PI / 2;
   const hub = add(new THREE.CylinderGeometry(0.4, 0.4, 0.06, 48), steel, 0, 0, 0, wheel); hub.rotation.z = Math.PI / 2;
-  for (let i = 0; i < 5; i++) { const d = add(new THREE.SphereGeometry(0.04, 12, 8), dark, 0.05, Math.sin(i * 1.2566) * 0.26, Math.cos(i * 1.2566) * 0.26, wheel); }
-  const bar = add(new THREE.CylinderGeometry(0.045, 0.045, 0.9, 16), steel, -1.35, 0.85, 0.0);
-  const needle = add(new THREE.CylinderGeometry(0.012, 0.014, 0.4, 8), steel, -1.35, 0.4, 0.0);
-  const foot = add(new RoundedBoxGeometry(0.3, 0.06, 0.2, 3, 0.02), steel, -1.35, 0.46, 0.0);
-  const pin = add(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 10), steel, 0.2, 2.05, 0);
-  const spool = add(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 32), new THREE.MeshStandardMaterial({ color: 0xc0504d, roughness: 0.8 }), 0.2, 2.05, 0);
+  for (let i = 0; i < 5; i++) add(new THREE.SphereGeometry(0.04, 12, 8), dark, 0.05, Math.sin(i * 1.2566) * 0.26, Math.cos(i * 1.2566) * 0.26, wheel);
+  add(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 24), steel, 1.8, 1.35, 0).rotation.z = Math.PI / 2;
+  const bar = add(new THREE.CylinderGeometry(0.045, 0.045, 0.6, 16), steel, -1.4, 1.2, 0.0);
+  const needle = add(new THREE.CylinderGeometry(0.012, 0.014, 0.4, 8), steel, -1.4, 0.98, 0.0);
+  const foot = add(new RoundedBoxGeometry(0.3, 0.06, 0.2, 3, 0.02), steel, -1.4, 0.88, 0.0);
+  add(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 10), steel, 0.2, 2.45, 0);
+  const spool = add(new THREE.CylinderGeometry(0.2, 0.2, 0.4, 32), new THREE.MeshStandardMaterial({ color: 0xc0504d, roughness: 0.8 }), 0.2, 2.6, 0);
+  add(new THREE.CylinderGeometry(0.22, 0.22, 0.04, 32), steel, 0.2, 2.38, 0);
+  add(new THREE.CylinderGeometry(0.22, 0.22, 0.04, 32), steel, 0.2, 2.82, 0);
+  const thr = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.2, 2.82, 0.1), new THREE.Vector3(-0.3, 2.95, 0.15), new THREE.Vector3(-1.0, 2.6, 0.2), new THREE.Vector3(-1.4, 2.35, 0.18), new THREE.Vector3(-1.4, 1.4, 0.1), new THREE.Vector3(-1.4, 1.1, 0.0)]), 40, 0.008, 6), new THREE.MeshStandardMaterial({ color: 0xc0504d, roughness: 0.7 })); g.add(thr);
   const tex = new THREE.MeshPhysicalMaterial({ color: 0xf3ead5, roughness: 0.95 });
-  add(new RoundedBoxGeometry(1.3, 0.04, 1.0, 3, 0.015), tex, -1.0, 0.185, 0.45);
+  add(new RoundedBoxGeometry(1.3, 0.04, 1.0, 3, 0.015), tex, -1.0, 0.72, 0.12);
   return { g, wheel, bar, needle, foot };
 }
 
@@ -132,16 +138,16 @@ function start() {
   function resize() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const k = Math.max(1, 1.15 / Math.min(1.15, camera.aspect)); camera.position.set(2.0 * k, 3.7 * k, 7.4 * k);
+    const k = Math.max(1, 1.15 / Math.min(1.15, camera.aspect)); camera.position.set(2.2 * k, 3.4 * k, 8.6 * k);
   }
   new ResizeObserver(resize).observe(host); resize(); fb.hidden = true;
   const clock = new THREE.Clock();
   function draw(t) {
     const a = t * 8;
     m.wheel.rotation.x = a; const up = Math.sin(a) * 0.12;
-    m.bar.position.y = 0.85 + up; m.needle.position.y = 0.4 + up; m.foot.position.y = 0.46;
+    m.bar.position.y = 1.2 + up; m.needle.position.y = 0.98 + up;
     pivot.rotation.y = -0.4 + Math.sin(t * 0.3) * 0.35 + mouse.x * 0.6;
-    camera.lookAt(0, 0.9, 0);
+    camera.lookAt(0.1, 1.25, 0);
     renderer.render(scene, camera);
   }
   function tick() { draw(clock.getElapsedTime()); requestAnimationFrame(tick); }

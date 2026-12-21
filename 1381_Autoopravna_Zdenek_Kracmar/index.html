@@ -131,7 +131,7 @@ const host=document.getElementById('scene');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function build(){
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  host.appendChild(renderer.domElement);
@@ -159,9 +159,10 @@ function build(){
  const barrel=[[.6,-.17],[.62,-.1],[.6,0],[.52,.12],[.36,.15],[.2,.12],[.12,.14],[.12,.2],[0,.2]].map(p=>new THREE.Vector2(p[0],p[1]));
  const disc=new THREE.Mesh(new THREE.LatheGeometry(barrel,64),alloy);disc.rotation.x=Math.PI/2;disc.position.z=.0;disc.castShadow=true;wheel.add(disc);
  // paprsky
- const sp=new THREE.Shape();sp.moveTo(-.07,0);sp.lineTo(-.13,.5);sp.quadraticCurveTo(0,.58,.13,.5);sp.lineTo(.07,0);sp.closePath();
+ const sp=new THREE.Shape();sp.moveTo(-.07,0);sp.lineTo(-.12,.44);sp.quadraticCurveTo(0,.52,.12,.44);sp.lineTo(.07,0);sp.closePath();
  const spg=new THREE.ExtrudeGeometry(sp,{depth:.07,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:3});
- for(let i=0;i<5;i++){const m=new THREE.Mesh(spg,alloy);m.rotation.z=i/5*Math.PI*2;m.position.z=.13;m.castShadow=true;wheel.add(m);}
+ for(let i=0;i<5;i++){const m=new THREE.Mesh(spg,alloy);m.rotation.z=i/5*Math.PI*2;m.position.z=.12;m.castShadow=true;wheel.add(m);}
+ const lip=new THREE.Mesh(new THREE.TorusGeometry(.56,.04,16,96),alloy);lip.position.z=.1;lip.castShadow=true;wheel.add(lip);
  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.1,48),steel);hub.rotation.x=Math.PI/2;hub.position.z=.2;wheel.add(hub);
  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const nut=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.06,6),alloy);nut.rotation.x=Math.PI/2;nut.position.set(Math.cos(a)*.1,Math.sin(a)*.1,.26);wheel.add(nut);}
  // kotouč + třmen (za paprsky)
@@ -170,8 +171,8 @@ function build(){
  const cal=new THREE.Group();const cm=new THREE.MeshStandardMaterial({color:0xff7a1a,roughness:.35,metalness:.3});
  const cb=new THREE.Mesh(new RoundedBoxGeometry(.2,.3,.16,3,.04),cm);cb.position.set(.38,.0,.02);cal.add(cb);cal.castShadow=true;root.add(cal);
  // stojan / podlaha
- const ring=new THREE.Mesh(new THREE.RingGeometry(1.35,1.42,96),new THREE.MeshBasicMaterial({color:0x4d8ff7,transparent:true,opacity:.7}));ring.rotation.x=-Math.PI/2;ring.position.y=-1.18;root.add(ring);
- const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.19;floor.receiveShadow=true;root.add(floor);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(1.35,1.42,96),new THREE.MeshBasicMaterial({color:0x4d8ff7,transparent:true,opacity:.7}));ring.rotation.x=-Math.PI/2;ring.position.y=-1.02;root.add(ring);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.03;floor.receiveShadow=true;root.add(floor);
  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(3,6,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
  const rim=new THREE.DirectionalLight(0x6ea2f5,2);rim.position.set(-5,2,-3);scene.add(rim);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});

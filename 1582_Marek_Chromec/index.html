@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marek Chromec – natěrač, Prostějov</title>
+<meta name="description" content="Marek Chromec, Prostějov (Krasice): malířské a natěračské práce. Telefon +420 777 222 408.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f6efe1;--ink:#1d1a16;--mute:#5d564a;--red:#b2321f;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.62 Karla,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#f0e8d6;text-align:center;font-size:14px;padding:7px 14px;line-height:1.4}
+.page{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.mast a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.mast .tel{font-weight:700;color:var(--red)}
+.title{text-align:center;padding:clamp(14px,3vw,34px) 0 6px;border-bottom:4px double var(--rule)}
+.title h1{font:400 clamp(48px,11vw,168px)/.95 "DM Serif Display",serif;margin:0;letter-spacing:-.02em}
+.title p{margin:6px 0 12px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.cover{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
+.col h2{font:400 clamp(26px,3vw,40px)/1.1 "DM Serif Display",serif;margin:0 0 12px}
+.col p{margin:0 0 14px}
+.drop:first-letter{font:400 4.4em/.8 "DM Serif Display",serif;float:left;padding:6px 10px 0 0;color:var(--red)}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:6px;display:block}
+.stage{position:relative;min-height:520px;background:radial-gradient(70% 60% at 50% 40%,#fffaf0,#e9dcc0);border:1px solid var(--rule)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+.cap{position:absolute;left:12px;bottom:10px;z-index:2;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);background:#f6efe1cc;padding:2px 8px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--ink);color:#f6efe1;font:700 16px Karla,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;width:100%}
+.b:hover{background:var(--red)}
+.b.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);margin-top:10px}
+.b.o:hover{background:var(--ink);color:#f6efe1}
+.side dl{margin:0;border-top:1px solid var(--rule)}
+.side dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700;padding-top:12px}
+.side dd{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #1d1a1633}
+.side a{text-underline-offset:4px}
+.phone{display:block;font:400 clamp(30px,3.2vw,42px)/1.05 "DM Serif Display",serif;text-decoration:none;margin:4px 0 14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.f{padding:clamp(22px,4vw,48px) clamp(14px,2.4vw,30px);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.f:last-child{border-right:0}
+.f b{font:400 56px/1 "DM Serif Display",serif;color:var(--red);display:block;margin-bottom:8px}
+.f h3{font:400 28px/1.1 "DM Serif Display",serif;margin:0 0 8px}
+.f p{margin:0;color:var(--mute)}
+.quote{padding:clamp(34px,6vw,80px) 0;text-align:center;border-bottom:4px double var(--rule)}
+.quote q{font:italic 400 clamp(28px,4.4vw,60px)/1.12 "DM Serif Display",serif;display:block;max-width:20em;margin:0 auto;quotes:none}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);padding:clamp(28px,5vw,60px) 0}
+form{display:grid;gap:12px}
+label{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:grid;gap:5px}
+input,textarea{font:400 17px Karla,sans-serif;padding:12px;border:1px solid var(--ink);background:#fffaf0;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{border-top:1px solid var(--rule);padding:16px 0 96px;font-size:13px;color:var(--mute);letter-spacing:.06em}
+.call{display:none}
+@media(max-width:960px){
+ .cover{grid-template-columns:1fr}.stage{order:-1;min-height:440px}.features{grid-template-columns:1fr}.f{border-right:0}.form{grid-template-columns:1fr}
+ .call{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;align-items:center;background:var(--red);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;box-shadow:0 10px 24px #0005}
+}
+@media(max-width:480px){.mast span{display:none}.title h1{font-size:clamp(42px,15vw,64px)}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Marek Chromec – návrh k nezávaznému posouzení</div>
+<div class="page">
+ <div class="mast"><span>Prostějov · Krasice</span><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+420777222408">777 222 408</a></div>
+ <header class="title"><h1>Marek Chromec</h1><p>Malířské a natěračské práce</p></header>
+ <main>
+  <div class="cover">
+   <div class="col">
+    <span class="kicker">Nabídka</span>
+    <h2>Dobrý nátěr je vidět na první pohled</h2>
+    <p class="drop">Nabídka malířských a natěračských prací. Ať jde o stěny, nebo o nátěry, rád se podívám na to, co potřebujete, a domluvíme se po telefonu.</p>
+    <p>Napište nebo zavolejte. Ozvu se vám co nejdřív.</p>
+    <a class="b" href="tel:+420777222408">Zavolat 777 222 408</a>
+   </div>
+   <div class="stage">
+    <div id="scene" role="img" aria-label="Sklenice se štětci různých šířek s barvou na hrotech">
+     <div class="fb"><svg viewBox="0 0 200 240" width="50%" aria-hidden="true"><rect x="60" y="130" width="80" height="90" rx="14" fill="#f2f2ee" stroke="#1d1a16" stroke-width="4"/><g stroke="#1d1a16" stroke-width="4"><path d="M80 130L60 40"/><path d="M100 130V30"/><path d="M120 130l22-92"/></g></svg></div>
+    </div>
+    <span class="cap">Štětec na každou práci</span>
+   </div>
+   <aside class="col side">
+    <span class="kicker">Kontakt</span>
+    <a class="phone" href="tel:+420777222408">+420 777 222 408</a>
+    <dl>
+     <dt>E-mail</dt><dd><a href="mailto:marek.chromec@seznam.cz">marek.chromec@seznam.cz</a></dd>
+     <dt>Adresa</dt><dd>Plumlovská 365/151, 796 04 Prostějov, Krasice<br><a href="https://mapy.cz/zakladni?q=Plumlovsk%C3%A1%20365%2F151%2C%20796%2004%20Prost%C4%9Bjov%2C%20Krasice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd>
+    </dl>
+    <a class="b o" href="#kontakt">Napsat zprávu</a>
+   </aside>
+  </div>
+
+  <div class="features">
+   <div class="f"><b>I.</b><h3>Malířské práce</h3><p>Malování, které z místnosti udělá čistý a světlý prostor.</p></div>
+   <div class="f"><b>II.</b><h3>Natěračské práce</h3><p>Nátěry pečlivě, bez stop a s dobrým výsledkem.</p></div>
+   <div class="f"><b>III.</b><h3>Domluva bez zbytečností</h3><p>Zavoláte, řeknete, co potřebujete, a dohodneme další postup.</p></div>
+  </div>
+
+  <div class="quote"><q>Čistá práce, čistá barva, čistý výsledek.</q></div>
+
+  <div class="form" id="kontakt">
+   <div class="col"><span class="kicker">Poptávka</span><h2>Napište, co potřebujete natřít</h2><p>Zprávu odešlete e-mailem přímo na adresu pana Chromce.</p></div>
+   <form id="f">
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Zpráva<textarea name="zprava" required></textarea></label>
+    <button class="b" type="submit">Odeslat poptávku</button>
+   </form>
+  </div>
+ </main>
+ <footer>Marek Chromec · Plumlovská 365/151, 796 04 Prostějov · Návrh webu je nezávazná ukázka.</footer>
+</div>
+<a class="call" href="tel:+420777222408">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+location.href='mailto:marek.chromec@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}
+else{
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const rig=new THREE.Group();scene.add(rig);
+ // sklenice (keramika s pruhem)
+ const jp=[[0,0],[.62,0],[.66,.04],[.7,.2],[.72,1.0],[.74,1.08],[.7,1.12],[.64,1.06],[.62,1.0]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const jar=new THREE.Mesh(new THREE.LatheGeometry(jp,64),new THREE.MeshPhysicalMaterial({color:0xf3efe6,roughness:.18,clearcoat:1,side:THREE.DoubleSide}));jar.castShadow=jar.receiveShadow=true;rig.add(jar);
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(.725,.715,.2,64,1,true),new THREE.MeshStandardMaterial({color:0xb2321f,roughness:.5,side:THREE.DoubleSide}));band.position.y=.55;rig.add(band);
+ const inside=new THREE.Mesh(new THREE.CylinderGeometry(.63,.63,.01,48),new THREE.MeshStandardMaterial({color:0x3a2a1c}));inside.position.y=.85;rig.add(inside);
+ // štětce
+ const tips=[0xd8a23a,0xb2321f,0x23398a,0x7a9a6a,0xefe4cc,0x1d1a16];
+ const widths=[.1,.15,.2,.13,.18,.085];
+ const brushes=[];
+ const metal=new THREE.MeshStandardMaterial({color:0xd7dadd,metalness:1,roughness:.22});
+ tips.forEach((tc,i)=>{
+  const g=new THREE.Group();const w=widths[i];
+  const hp=[];for(let k=0;k<=18;k++){const t=k/18;hp.push(new THREE.Vector2(.028+.022*Math.sin(t*Math.PI*.8)+t*.008,t*1.5));}
+  const h=new THREE.Mesh(new THREE.LatheGeometry(hp,20),new THREE.MeshStandardMaterial({color:[0xc08a4d,0x8a4b2d,0xd9b27a,0x2c3b57,0xb5754a,0x3b3b3b][i],roughness:.4}));h.castShadow=true;g.add(h);
+  const fe=new THREE.Mesh(new THREE.CylinderGeometry(w*.55,w*.6,.32,24),metal);fe.scale.z=.45;fe.position.y=1.62;g.add(fe);
+  const bri=new THREE.Mesh(new THREE.CylinderGeometry(w*.62,w*.5,.32,24),new THREE.MeshStandardMaterial({color:0xe6d5b0,roughness:.9}));bri.scale.z=.32;bri.position.y=1.9;g.add(bri);
+  const tip=new THREE.Mesh(new THREE.CylinderGeometry(w*.5,w*.62,.14,24),new THREE.MeshStandardMaterial({color:tc,roughness:.55}));tip.scale.z=.32;tip.position.y=2.1;g.add(tip);
+  g.userData={a:(i/6)*Math.PI*2,ph:i};brushes.push(g);rig.add(g);
+  g.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+ });
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.25}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.101;floor.receiveShadow=true;scene.add(floor);
+ rig.position.y=-1.1;
+ const key=new THREE.DirectionalLight(0xfff0d8,2.4);key.position.set(-3,6,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+ Object.assign(key.shadow.camera,{left:-4,right:4,top:5,bottom:-3});scene.add(key);scene.add(new THREE.AmbientLight(0xffffff,.35));
+ function fit(){
+  const w=host.clientWidth||600,h=host.clientHeight||600;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const a=cam.aspect,k=Math.tan(cam.fov*Math.PI/360);
+  base=Math.max(2.15/k,(1.6)/(a*k));cam.updateProjectionMatrix();
+ }
+ let base=10;new ResizeObserver(fit).observe(host);fit();
+ let mx=0,my=0,cx=0,cy=0;
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+ const clock=new THREE.Clock();
+ function render(time){
+  const open=.5+.5*Math.sin(time*.6);
+  brushes.forEach(g=>{const u=g.userData;
+   const spread=.15+.3*open;
+   const ang=u.a+time*.18;
+   const tilt=spread+.05*Math.sin(time+u.ph);
+   g.position.set(Math.cos(ang)*.2,.8,Math.sin(ang)*.2);
+   g.rotation.set(Math.sin(ang)*tilt*-1.0,0,Math.cos(ang)*tilt*-1.0);
+  });
+  cx+=(mx-cx)*.05;cy+=(my-cy)*.05;
+  rig.rotation.y=time*.2+cx*.8;
+  cam.position.set(0,.8-cy*1.2,base);cam.lookAt(0,.6,0);
+  renderer.render(scene,cam);
+ }
+ function loop(){render(clock.getElapsedTime());requestAnimationFrame(loop);}
+ if(reduce){render(3);}else{requestAnimationFrame(loop);}
+}
+</script>
+</body>
+</html>

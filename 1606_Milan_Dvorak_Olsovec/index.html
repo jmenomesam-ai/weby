@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milan Dvořák – autoservis, pneuservis a odtah nonstop, Olšovec</title>
+<meta name="description" content="Opravy motorových vozidel, autoservis, pneuservis, geometrie a odtahová služba nonstop. Olšovec.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=Urbanist:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--n1:#080b24;--n2:#141a4a;--n3:#2b2f7a;--amber:#ffb43a;--amber2:#ffd27a;--ice:#dfe6ff;--mut:#9aa3d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--n1);color:var(--ice);font-family:'Urbanist',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.bar{background:var(--amber);color:#1c1405;text-align:center;font-size:14px;font-weight:600;padding:7px 12px;line-height:1.3}
+.hero{position:relative;min-height:calc(100vh - 32px);overflow:hidden;background:radial-gradient(ellipse at 80% 90%,#3a3aa0 0,#141a4a 40%,#080b24 75%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#cfd6ff,transparent),radial-gradient(1.4px 1.4px at 45% 15%,#fff,transparent),radial-gradient(1px 1px at 60% 35%,#cfd6ff,transparent),radial-gradient(1.2px 1.2px at 78% 12%,#fff,transparent),radial-gradient(1px 1px at 90% 48%,#cfd6ff,transparent),radial-gradient(1px 1px at 8% 80%,#fff,transparent),radial-gradient(1.3px 1.3px at 22% 35%,#fff,transparent),radial-gradient(1px 1px at 68% 70%,#cfd6ff,transparent);opacity:.8}
+.arc{position:absolute;right:calc(-1 * min(14vw,160px));bottom:calc(-1 * min(24vh,220px));width:min(84vw,130vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2e3490,#10143d 72%);box-shadow:0 0 0 2px rgba(255,180,58,.35),0 0 0 22px rgba(255,180,58,.06),0 0 120px 20px rgba(80,90,220,.35);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.nogl::after{content:"";position:absolute;left:25%;top:35%;width:50%;height:30%;background:#f0b832;border-radius:30px}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,64px)}
+.logo{font-family:'Newsreader',serif;font-size:24px;font-style:italic;text-decoration:none}
+.logo b{font-style:normal;font-family:'Urbanist';font-weight:800;color:var(--amber)}
+.hero-text{position:relative;z-index:3;padding:clamp(10px,5vh,60px) clamp(18px,5vw,64px) 40px;max-width:640px}
+.non{display:inline-flex;align-items:center;gap:10px;background:rgba(255,180,58,.12);border:1px solid rgba(255,180,58,.5);color:var(--amber2);border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.non i{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.huge{display:block;font-weight:800;font-size:clamp(40px,7.2vw,98px);line-height:1;letter-spacing:-.02em;text-decoration:none;color:#fff;margin:22px 0 10px;white-space:nowrap}
+.huge:hover{color:var(--amber)}
+h1{font-family:'Newsreader',serif;font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.15;margin:0 0 16px}
+h1 em{color:var(--amber2)}
+.lead{color:var(--mut);max-width:500px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;font-weight:800;font-size:19px;text-decoration:none;background:var(--amber);color:#1c1405;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--amber2)}
+.btn.o{background:transparent;color:var(--ice);border:1.5px solid rgba(223,230,255,.5)}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:84px 0}
+.pad{padding:0 clamp(18px,5vw,64px);max-width:1240px;margin:0 auto}
+h2{font-family:'Newsreader',serif;font-weight:400;font-size:clamp(30px,3.8vw,48px);line-height:1.12;margin:0 0 14px}
+.svc{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.svc div{background:linear-gradient(170deg,#1b2160,#10143d);border:1px solid #2c3280;border-radius:22px;padding:24px 20px;min-height:170px}
+.svc svg{width:36px;height:36px;margin-bottom:12px}
+.svc h3{margin:0;font-size:20px;line-height:1.2;font-weight:600}
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(18px,5vw,64px) 20px;scrollbar-color:var(--amber) transparent}
+.slider figure{flex:0 0 min(82vw,520px);margin:0;scroll-snap-align:start}
+.slider img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block;box-shadow:0 20px 50px -20px #000}
+figcaption{font-size:15px;color:var(--mut);margin-top:8px}
+.contact{background:linear-gradient(180deg,#0b0f33,#141a4a);border-top:1px solid #2c3280}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:54px}
+.bigtel{display:block;font-weight:800;font-size:clamp(34px,5vw,64px);line-height:1.1;text-decoration:none;color:var(--amber);margin:8px 0 20px;white-space:nowrap}
+dl{margin:0}dt{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-top:16px}dd{margin:0;font-size:20px}
+dd a{color:var(--amber2)}
+form{background:rgba(255,255,255,.05);border:1px solid #2c3280;border-radius:26px;padding:26px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid #3a42a0;border-radius:14px;min-height:48px;background:#0b0f33;color:#fff}
+textarea{min-height:100px;resize:vertical}
+footer{padding:26px clamp(18px,5vw,64px) 96px;color:var(--mut);text-align:center;font-size:15px;background:#0b0f33}
+.fab{display:none}
+@media(max-width:900px){
+.svc{grid-template-columns:1fr 1fr}.svc div:last-child{grid-column:1/3;min-height:0}
+.cgrid{grid-template-columns:1fr;gap:34px}
+.hero{min-height:0;display:flex;flex-direction:column}
+.arc{position:relative;order:3;right:auto;bottom:auto;width:130vw;margin:-6vw -15vw -34vw;aspect-ratio:1.15}
+.hero-text{padding-bottom:0}
+section{padding:56px 0}
+.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--amber);color:#1c1405;text-decoration:none;font-weight:800;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+}
+@media(max-width:420px){.huge{font-size:36px}.bigtel{font-size:32px}.logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.non i{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Milan Dvořák – návrh k nezávaznému posouzení</div>
+<div class="hero">
+<div class="stars" aria-hidden="true"></div>
+<header><a class="logo" href="#">Milan <b>Dvořák</b></a></header>
+<div class="hero-text">
+<span class="non"><i></i>Odtah nonstop</span>
+<a class="huge" href="tel:+420602963354">602 963 354</a>
+<h1>Opravy, pneu, geometrie. A když se něco stane, <em>přijedeme pro vás.</em></h1>
+<p class="lead">Autoservis, pneuservis, geometrie a odtahová služba nonstop v Olšovci.</p>
+<div class="row"><a class="btn" href="tel:+420602963354">Zavolat teď</a><a class="btn o" href="#sluzby">Služby</a></div>
+</div>
+<div class="arc"><div id="stage" aria-label="3D model odtahového vozu s jeřábem a majáky"></div></div>
+</div>
+
+<section id="sluzby"><div class="pad">
+<h2>Co děláme</h2>
+<div class="svc">
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#ffb43a" stroke-width="2.4" stroke-linecap="round"><path d="M6 24l9-9m3-5a6 6 0 108 8l8 8-4 4-8-8a6 6 0 01-4-12z"/></svg><h3>Opravy motorových vozidel</h3></div>
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#ffb43a" stroke-width="2.4"><rect x="4" y="16" width="28" height="9" rx="4"/><path d="M9 16l3-6h12l3 6"/><circle cx="11" cy="26" r="3" fill="#080b24"/><circle cx="25" cy="26" r="3" fill="#080b24"/></svg><h3>Autoservis</h3></div>
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#ffb43a" stroke-width="2.4"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="5"/><path d="M18 5v8M18 23v8M5 18h8M23 18h8"/></svg><h3>Pneuservis</h3></div>
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#ffb43a" stroke-width="2.4" stroke-linecap="round"><path d="M6 28L18 6l12 22M11 20h14"/></svg><h3>Geometrie</h3></div>
+<div><svg viewBox="0 0 36 36" fill="none" stroke="#ffb43a" stroke-width="2.4" stroke-linecap="round"><path d="M18 4v18M18 22a5 5 0 11-5 5M8 12h20"/></svg><h3>Odtahová služba nonstop</h3></div>
+</div>
+</div></section>
+
+<section style="padding-top:20px"><div class="pad"><h2>Z provozovny a ze silnice</h2></div>
+<div class="slider" tabindex="0" aria-label="Fotografie, posouvejte do strany">
+<figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_QI_y/2jHVhi.jpeg?fl=res,1200,,3" alt="Odtahový vůz Dvořák Service &amp; Recovery u silnice"><figcaption>Odtahový vůz</figcaption></figure>
+<figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_QO_7/yPjI7g.jpeg?fl=res,1200,,3" alt="Odtahový vůz s autobusem v závěsu"><figcaption>Odtah autobusu</figcaption></figure>
+<figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_H_D/3l8BT85.jpeg?fl=res,1200,,3" alt="Provozovna autoservisu s dvěma garážovými vraty"><figcaption>Provozovna</figcaption></figure>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="pad cgrid">
+<div><h2>Kontakt</h2><a class="bigtel" href="tel:+420602963354">+420 602 963 354</a>
+<dl><dt>E-mail</dt><dd><a href="mailto:dvorak.micar@seznam.cz">dvorak.micar@seznam.cz</a></dd>
+<dt>Adresa</dt><dd>Olšovec 34, 753 01<br><a href="https://mapy.cz/zakladni?q=Ol%C5%A1ovec%2034%2C%20753%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></dl></div>
+<form id="f"><label>Jméno<input name="jmeno" required autocomplete="name"></label>
+<label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+<label>Zpráva<textarea name="zprava" required></textarea></label>
+<button class="btn" type="submit">Připravit e-mail</button></form>
+</div></section>
+<footer>Milan Dvořák · Olšovec 34, 753 01</footer>
+<a class="fab" href="tel:+420602963354">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:dvorak.micar@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boot(){
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const moon=new THREE.DirectionalLight(0xa9b8ff,1.7);moon.position.set(-5,8,4);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);moon.shadow.radius=5;
+Object.assign(moon.shadow.camera,{left:-7,right:7,top:6,bottom:-4,near:1,far:25});scene.add(moon);
+const root=new THREE.Group();scene.add(root);
+const yellow=new THREE.MeshPhysicalMaterial({color:0xf0b41c,roughness:.3,clearcoat:.9,metalness:.1});
+const dark=new THREE.MeshStandardMaterial({color:0x1a1c26,roughness:.6,metalness:.4});
+const glass=new THREE.MeshPhysicalMaterial({color:0x0c1230,roughness:.05,metalness:.3,clearcoat:1});
+const steel=new THREE.MeshStandardMaterial({color:0xcdd3dd,metalness:1,roughness:.3});
+const truck=new THREE.Group();root.add(truck);
+const chassis=new THREE.Mesh(new RoundedBoxGeometry(6.4,.34,1.5,3,.08),dark);chassis.position.y=.62;chassis.castShadow=true;truck.add(chassis);
+const cab=new THREE.Mesh(new RoundedBoxGeometry(1.5,1.55,1.7,6,.2),yellow);cab.position.set(-2.4,1.62,0);cab.castShadow=true;truck.add(cab);
+const ws=new THREE.Mesh(new RoundedBoxGeometry(.1,.7,1.5,3,.04),glass);ws.position.set(-3.13,1.9,0);truck.add(ws);
+const sw=new THREE.Mesh(new RoundedBoxGeometry(.9,.6,.08,3,.03),glass);sw.position.set(-2.4,1.85,.86);truck.add(sw);const sw2=sw.clone();sw2.position.z=-.86;truck.add(sw2);
+const deck=new THREE.Mesh(new RoundedBoxGeometry(3.8,.9,1.7,5,.12),yellow);deck.position.set(.9,1.25,0);deck.castShadow=true;truck.add(deck);
+const grille=new THREE.Mesh(new RoundedBoxGeometry(.08,.6,1.2,3,.02),dark);grille.position.set(-3.16,1.2,0);truck.add(grille);
+// maják
+const beaconMat=new THREE.MeshStandardMaterial({color:0xffa81f,emissive:0xff8a00,emissiveIntensity:1.5,roughness:.3});
+const bars=[];for(const z of[-.45,.45]){const b=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.35,6,16),beaconMat.clone());b.rotation.x=Math.PI/2;b.position.set(-2.4,2.55,z);truck.add(b);bars.push(b);}
+const bl=new THREE.PointLight(0xffa020,6,9,2);bl.position.set(-2.4,2.8,0);truck.add(bl);
+// kola
+const tireM=new THREE.MeshStandardMaterial({color:0x111214,roughness:.85});
+const wheels=[];for(const x of[-2.5,-.6,.9,2.3]){for(const z of[-.84,.84]){const w=new THREE.Group();const t=new THREE.Mesh(new THREE.TorusGeometry(.42,.2,20,40),tireM);t.castShadow=true;const r=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.14,32),steel);r.rotation.x=Math.PI/2;
+w.add(t,r);for(let k=0;k<5;k++){const n=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),dark);const a=k/5*Math.PI*2;n.position.set(Math.cos(a)*.14,Math.sin(a)*.14,.08*Math.sign(z));w.add(n);}
+w.position.set(x,.62,z);truck.add(w);wheels.push(w);}}
+// jeřáb
+const boom=new THREE.Group();boom.position.set(2.3,2.1,0);truck.add(boom);
+const arm=new THREE.Mesh(new RoundedBoxGeometry(3.4,.3,.3,3,.06),steel);arm.position.set(1.5,0,0);arm.castShadow=true;boom.add(arm);
+const arm2=new THREE.Mesh(new RoundedBoxGeometry(.3,.3,2.2,3,.06),steel);arm2.visible=false;
+boom.rotation.z=.6;
+const base=new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,.5,32),dark);base.position.set(2.3,1.8,0);truck.add(base);
+const tip=new THREE.Mesh(new THREE.TorusGeometry(.12,.04,12,24),steel);tip.position.set(3.0,0,0);boom.add(tip);
+const hookG=new THREE.Group();scene.add(hookG);
+const hook=new THREE.Mesh(new THREE.TorusGeometry(.22,.06,16,40,Math.PI*1.5),steel);hook.rotation.z=Math.PI*.75;hook.position.y=-.35;hookG.add(hook);
+const eye=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.4,12),steel);eye.position.y=-.1;hookG.add(eye);
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1,8),dark);hookG.add(cable);
+truck.add(hookG);
+// silnice
+const road=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x14173a,roughness:.35,metalness:.4}));road.rotation.x=-Math.PI/2;road.receiveShadow=true;root.add(road);
+for(let i=-3;i<=3;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(.9,.12),new THREE.MeshBasicMaterial({color:0xdfe6ff,transparent:true,opacity:.45}));d.rotation.x=-Math.PI/2;d.position.set(i*1.6,.01,2.4);root.add(d);}
+const glow=document.createElement('canvas');glow.width=glow.height=128;const gg=glow.getContext('2d');const gr=gg.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,170,40,.9)');gr.addColorStop(1,'rgba(255,170,40,0)');gg.fillStyle=gr;gg.fillRect(0,0,128,128);
+const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(glow),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));spr.scale.set(2.4,2.4,1);spr.position.set(-2.4,2.6,0);truck.add(spr);
+truck.position.x=-.2;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,7.5,w>600?25:24);cam.lookAt(0,1.6,0);truck.position.x=innerWidth>860?-1.9:-.2;cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function render(t){
+const ph=Math.sin(t*5)>0;bars[0].material.emissiveIntensity=ph?2.4:.2;bars[1].material.emissiveIntensity=ph?.2:2.4;bl.intensity=ph?8:2;bl.position.z=ph?.5:-.5;spr.material.opacity=ph?1:.4;spr.position.z=ph?.45:-.45;
+wheels.forEach(w=>w.rotation.z=-t*.0);
+boom.rotation.z=.62+Math.sin(t*.5)*.05;
+const bx=2.3+Math.cos(boom.rotation.z)*3.0,by=2.1+Math.sin(boom.rotation.z)*3.0;
+const sw1=Math.sin(t*1.3)*.08,len=1.5+Math.sin(t*.5)*.25;
+hookG.position.set(bx,by,0);hookG.rotation.z=sw1;
+cable.scale.y=len;cable.position.y=-len/2+.05;hook.position.y=-len-.15;eye.position.y=-len+.05;
+truck.rotation.y=-.5+mx*.35+Math.sin(t*.2)*.1;truck.rotation.x=my*.03;
+renderer.render(scene,cam);}
+if(reduce){render(.9);}else{renderer.setAnimationLoop(()=>render(clock.getElapsedTime()));}
+}
+boot();
+</script>
+</body>
+</html>

@@ -78,8 +78,8 @@ footer{background:var(--g1);color:#9fba8c;text-align:center;font-size:14px;paddi
   <div class="tag">Co dělám</div>
   <h2>Barva na stěně, barva na dřevě.</h2>
   <div class="two">
-   <div class="blob"><h3>Malířské práce</h3><p>Čerstvé stěny a stropy v místnostech, kde se chcete cítit dobře.</p></div>
-   <div class="blob"><h3>Natěračské práce</h3><p>Nátěry, které prodlouží život dřevu i kovu. Podrobnosti rád probereme po telefonu.</p></div>
+   <div class="blob"><h3>Malířské práce</h3><p>Čerstvé stěny v místnostech, kde se chcete cítit dobře.</p></div>
+   <div class="blob"><h3>Natěračské práce</h3><p>Nátěry, které chrání i zdobí. Podrobnosti rád probereme po telefonu.</p></div>
   </div>
  </section>
  <section class="contact" id="kontakt"><div class="in">
@@ -102,7 +102,7 @@ const host=document.getElementById('scene');
 try{ start(); }catch(err){ host.classList.add('fallback'); }
 function start(){
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.5));
  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(renderer.domElement);
@@ -121,9 +121,9 @@ function start(){
  // stromy
  function tree(x,z,s){const t=mesh(new THREE.CylinderGeometry(.1*s,.16*s,1.2*s,12),M(0x6a4a2f,.9),x,.6*s-.15,z);
   [0,1,2].forEach(i=>{const c=mesh(new THREE.ConeGeometry((1-i*.22)*s,1.3*s,24),M(0x2f6b45,.85),x,(1.4+i*.75)*s-.15,z)})}
- tree(-6,-2.6,1.4); tree(-4.6,-3.2,1.0); tree(6.4,-2.4,1.3); tree(5.0,-2.3,.9);
+ tree(-6.4,-2.6,1.4); tree(-5.0,-3.2,1.0); tree(3.6,-3.0,1.15); tree(2.6,-3.4,.8); tree(-9.5,-3,1.2);
  function bush(x,z,s){const b=mesh(new THREE.SphereGeometry(.5*s,20,14),M(0x4f8c4a,.9),x,.1,z);b.scale.y=.75}
- bush(-3.8,.8,1.1);bush(4.2,1.0,1.3);bush(-2.9,1.3,.7);
+ bush(-3.8,.8,1.1);bush(3.4,1.0,1.3);bush(-2.9,1.3,.7);bush(2.4,1.6,.7);
  // plot
  const raw=0xd8b27a, paint=0x2f8a52, N=11;
  const planks=[];
@@ -143,9 +143,9 @@ function start(){
  const bri=new THREE.Mesh(new RoundedBoxGeometry(.3,.28,.07,3,.03),new THREE.MeshStandardMaterial({color:paint,roughness:.9})); bri.position.y=-.14; bri.castShadow=true; brush.add(bri);
  brush.rotation.set(-.35,0,.2); brush.scale.setScalar(1.35);
  // plechovka
- const can=mesh(new THREE.LatheGeometry([[0,0],[.42,0],[.45,.05],[.45,.62],[.42,.66],[.38,.62],[0,.58]].map(p=>new THREE.Vector2(p[0],p[1])),48),new THREE.MeshPhysicalMaterial({color:0xe9ecef,roughness:.3,metalness:.7,side:THREE.DoubleSide}),3.6,-.12,1.5);
- mesh(new THREE.CylinderGeometry(.4,.4,.02,40),new THREE.MeshPhysicalMaterial({color:paint,roughness:.2,clearcoat:1}),3.6,.52,1.5,false);
- mesh(new THREE.TorusGeometry(.43,.018,8,48,Math.PI),M(0xaaaaaa,.3,1),3.6,.66,1.5).rotation.y=0;
+ const can=mesh(new THREE.LatheGeometry([[0,0],[.42,0],[.45,.05],[.45,.62],[.42,.66],[.38,.62],[0,.58]].map(p=>new THREE.Vector2(p[0],p[1])),48),new THREE.MeshPhysicalMaterial({color:0xe9ecef,roughness:.3,metalness:.7,side:THREE.DoubleSide}),-2.0,-.12,2.2);
+ mesh(new THREE.CylinderGeometry(.4,.4,.02,40),new THREE.MeshPhysicalMaterial({color:paint,roughness:.2,clearcoat:1}),-2.0,.52,2.2,false);
+ mesh(new THREE.TorusGeometry(.43,.018,8,48,Math.PI),M(0xaaaaaa,.3,1),-2.0,.66,2.2).rotation.y=0;
  const tmp=new THREE.Color(raw), pc=new THREE.Color(paint);
  const mouse={x:0,y:0}; addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5},{passive:true});
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?48:32;cam.updateProjectionMatrix()}
@@ -167,7 +167,7 @@ function start(){
   brush.position.set(bx,1.0+wob+(cyc>.8?.6*Math.min((cyc-.8)*10,1):0),.4);
   const aspect=host.clientWidth/host.clientHeight;
   const mx=mouse.x*2.2;
-  cam.position.set(mx*.8+(aspect<1?.6:-2.3),2.6-mouse.y*.8,aspect<1?14.5:13.5); cam.lookAt(aspect<1?0:-2.3,.9,0);
+  cam.position.set(mx*.8+(aspect<1?.6:-3.2),2.6-mouse.y*.8,aspect<1?12.6:13.5); cam.lookAt(aspect<1?0:-3.2,.9,0);
   G.rotation.y=Math.sin(t*.0003)*.05;
   renderer.render(scene,cam);
  }

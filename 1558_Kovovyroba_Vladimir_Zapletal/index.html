@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kovovýroba Vladimír Zapletal – svařování, zábradlí, schodiště | Veselíčko</title>
+<meta name="description" content="Svářečské práce, kovovýroba, konstrukce, zábradlí a schodiště. Veselíčko 204. Zavolejte +420 773 031 987.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--terra:#c8643c;--terra2:#a94a28;--olive:#6f7a3c;--olive2:#4f5a29;--cream:#f7eddb;--sand:#ecd9b8;--ink:#2e2418}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:1.07rem;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive2);outline-offset:3px;border-radius:4px}
+.strip{background:var(--olive2);color:#f6efd9;text-align:center;font-size:.78rem;padding:.55rem 1rem}
+.hero{position:relative;min-height:calc(100svh - 34px);background:radial-gradient(circle at 74% 44%,#f3b983 0,#df8a5c 22%,#c8643c 55%,#a94a28 100%);overflow:hidden;display:flex;flex-direction:column}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--cream);clip-path:ellipse(60% 100% at 50% 100%);z-index:3}
+nav{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,4vw,3.5rem)}
+.brand{font:400 1.2rem 'Young Serif',serif;color:#fff4e0;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.5rem;border-radius:999px;background:var(--cream);color:var(--terra2);font:700 1rem 'Figtree',sans-serif;text-decoration:none;border:2px solid var(--cream);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:var(--olive2);color:#fff;border-color:var(--olive2)}
+.btn.g:hover{background:var(--olive)}
+.btn.o{background:transparent;color:#fff4e0;border-color:#fff4e0}
+.btn.o:hover{background:#fff4e0;color:var(--terra2)}
+#scene{position:absolute;inset:0;z-index:1}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{display:none;position:absolute;inset:12% 6% 12% 40%;width:54%;height:76%}
+#scene.nogl .fallback{display:block}
+.copy{position:relative;z-index:2;margin:auto 0 5.5rem clamp(1rem,5vw,4.5rem);max-width:520px;color:#fff6e6}
+.eyebrow{font:600 .85rem 'Figtree';letter-spacing:.2em;text-transform:uppercase;margin:0 0 1rem;color:#ffe3bd}
+.copy h1{font-size:clamp(2.2rem,5vw,4rem);margin:0 0 1.2rem;text-shadow:0 2px 24px rgba(90,30,10,.35)}
+.copy p.lead{font-size:1.15rem;margin:0 0 1.8rem;max-width:30rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:.8rem;color:var(--terra2)}
+.sub{max-width:36rem;margin:0 0 2.5rem}
+.arches{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.arch{aspect-ratio:3/4.3;border-radius:999px 999px 18px 18px;padding:2.6rem 1rem 1.2rem;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font:400 1.15rem/1.2 'Young Serif',serif;color:#fff;position:relative}
+.arch svg{position:absolute;top:18%;left:50%;width:46%;transform:translateX(-50%);opacity:.9}
+.arch:nth-child(1){background:var(--terra)}
+.arch:nth-child(2){background:var(--olive)}
+.arch:nth-child(3){background:#d9a55f;color:#3a2a12}
+.arch:nth-child(4){background:var(--terra2)}
+.arch:nth-child(5){background:var(--olive2)}
+.tiles{height:46px;background:repeating-linear-gradient(90deg,var(--terra) 0 46px,var(--cream) 46px 52px,var(--olive) 52px 98px,var(--cream) 98px 104px);opacity:.9}
+.contact{background:var(--sand)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.tel{display:block;font:400 clamp(1.9rem,4.8vw,3.2rem)/1.1 'Young Serif',serif;color:var(--terra2);text-decoration:none;margin:.4rem 0 1.2rem;white-space:nowrap}
+address{font-style:normal}
+a.l{font-weight:700;color:var(--olive2);word-break:break-word}
+form{background:var(--cream);border-radius:28px;padding:clamp(1.3rem,3vw,2rem);box-shadow:0 24px 50px -34px rgba(90,50,20,.6)}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.9rem}
+input,textarea{display:block;width:100%;margin-top:.3rem;padding:.8rem 1rem;min-height:48px;border:2px solid #dcc79f;border-radius:14px;background:#fffaf0;font:inherit;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;font-size:.88rem;color:#7b6a52;padding:2rem 1rem 6rem}
+.fab{display:none}
+@media(max-width:900px){
+ .arches{grid-template-columns:repeat(2,1fr)}
+ .arch:nth-child(5){grid-column:1/-1;aspect-ratio:auto;border-radius:999px 999px 18px 18px;padding-top:3.4rem;min-height:170px}
+ .cg{grid-template-columns:1fr}
+ .hero{min-height:0}
+ #scene{position:relative;height:56svh;min-height:340px}
+ .fallback{inset:6% 20%;width:60%;height:88%}
+ .copy{margin:-1rem 1rem 5.5rem;color:#fff6e6}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 1.5rem;border-radius:999px;background:var(--olive2);color:#fff;font:700 1rem 'Figtree',sans-serif;text-decoration:none;align-items:center;box-shadow:0 14px 28px -8px rgba(50,30,10,.6)}
+}
+@media(max-width:420px){.tel{font-size:clamp(1.5rem,8.6vw,2rem)}.brand{font-size:1rem}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Kovovýroba Vladimír Zapletal – návrh k nezávaznému posouzení</div>
+<header class="hero">
+ <nav>
+  <a class="brand" href="#">Kovovýroba Vladimír Zapletal</a>
+  <a class="btn" href="tel:+420773031987">Zavolat</a>
+ </nav>
+ <div id="scene" role="img" aria-label="Trojrozměrný model točitého ocelového schodiště se zábradlím">
+  <svg class="fallback" viewBox="0 0 200 300" fill="none" stroke="#fff4e0" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M100 20v260M60 250h80M65 215h70M60 180h80M65 145h70M60 110h80M65 75h70"/></svg>
+ </div>
+ <div class="copy">
+  <p class="eyebrow">Veselíčko · kovovýroba</p>
+  <h1>Svařování, zábradlí a schodiště z oceli</h1>
+  <p class="lead">Nabízím svářečské práce, kovovýrobu a konstrukce. Vyrobím zábradlí i schodiště.</p>
+  <div class="cta"><a class="btn" href="tel:+420773031987">Zavolat +420 773 031 987</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="wrap">
+  <h2>Co nabízím</h2>
+  <p class="sub">Pět oblastí, ve kterých pracuji s kovem. Rozsah vždy domluvíme podle vašeho zadání.</p>
+  <div class="arches">
+   <div class="arch"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10 50l20-20M30 30l8-8 8 8-8 8zM44 14l-4 4"/></svg>Svářečské práce</div>
+   <div class="arch"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="12" y="14" width="36" height="32" rx="4"/><path d="M12 30h36"/></svg>Kovovýroba</div>
+   <div class="arch"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 50V20l22-10 22 10v30M8 30h44"/></svg>Konstrukce</div>
+   <div class="arch"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 20h44M14 20v30M26 20v30M38 20v30M50 20v30M8 50h44"/></svg>Zábradlí</div>
+   <div class="arch"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 50h12V38h12V26h12V14h8"/></svg>Schodiště</div>
+  </div>
+ </div>
+</section>
+<div class="tiles" aria-hidden="true"></div>
+
+<section class="contact" id="kontakt">
+ <div class="wrap cg">
+  <div>
+   <h2>Kontakt</h2>
+   <p>Zavolejte nebo napište. Probereme, co potřebujete vyrobit.</p>
+   <a class="tel" href="tel:+420773031987">+420 773 031 987</a>
+   <address>
+    <a class="l" href="mailto:Vlada@zavotkov.cz">Vlada@zavotkov.cz</a><br>
+    Veselíčko 204, 751 25<br>
+    <a class="l" href="https://mapy.cz/zakladni?q=Vesel%C3%AD%C4%8Dko%20204%2C%20751%2025" target="_blank" rel="noopener">Ukázat na Mapy.cz</a>
+   </address>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete<textarea name="zprava" required></textarea></label>
+   <button class="btn g" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Kovovýroba Vladimír Zapletal · Veselíčko 204, 751 25</footer>
+<a class="fab" href="tel:+420773031987" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:Vlada@zavotkov.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ start(); }catch(err){ host.classList.add('nogl'); }
+function start(){
+ const test=document.createElement('canvas');
+ if(!(test.getContext('webgl2')||test.getContext('webgl'))) throw new Error('no webgl');
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=1.1;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const sun=new THREE.DirectionalLight(0xfff0d6,2.4); sun.position.set(5,10,6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; sun.shadow.bias=-.0004;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:7,bottom:-4,near:1,far:30}); scene.add(sun);
+ const root=new THREE.Group(); scene.add(root);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.25})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+ const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.9,2.0,.18,64),new THREE.MeshStandardMaterial({color:0xf0d9b6,roughness:.85})); plinth.position.y=-.09; plinth.receiveShadow=true; plinth.castShadow=true; scene.add(plinth);
+ function sh(m){m.castShadow=m.receiveShadow=true;return m}
+ const iron=new THREE.MeshPhysicalMaterial({color:0x34332f,metalness:.85,roughness:.4,clearcoat:.2});
+ const olive=new THREE.MeshPhysicalMaterial({color:0x6f7a3c,metalness:.4,roughness:.35,clearcoat:.5});
+ const steel=new THREE.MeshPhysicalMaterial({color:0xcfd3d6,metalness:1,roughness:.25});
+ const N=13,rise=.34,dA=.5,R1=1.45,R0=.2;
+ const P=(r,a,y)=>new THREE.Vector3(r*Math.cos(a),y,-r*Math.sin(a));
+ const col=sh(new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,N*rise+1.1,40),steel)); col.position.y=(N*rise+1.1)/2; root.add(col);
+ const cap=sh(new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),olive)); cap.position.y=N*rise+1.1; root.add(cap);
+ for(let i=0;i<N;i++){
+  const a=i*dA,y=i*rise+.1;
+  const s=new THREE.Shape(); s.absarc(0,0,R1,-.3,.3,false); s.absarc(0,0,R0,.3,-.3,true); s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:.07,bevelEnabled:true,bevelSize:.02,bevelThickness:.015,bevelSegments:2,curveSegments:16});
+  g.rotateX(-Math.PI/2); // y→-z, z→y
+  const m=sh(new THREE.Mesh(g,iron)); m.rotation.y=a; m.position.y=y; root.add(m);
+  // balustr
+  const bt=P(R1-.04,a,y+.07),bb=P(R1-.04,a,y+1.0);
+  const rod=sh(new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.93,10),steel)); rod.position.copy(bt.clone().add(bb).multiplyScalar(.5)); root.add(rod);
+ }
+ const pts=[]; for(let i=-1;i<=N*8;i++){const a=i/8*dA*1, yy=i/8*rise+.1+1.0; pts.push(P(R1-.04,i/8*dA,yy+.07));}
+ const rail=sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),N*24,.04,14,false),olive)); root.add(rail);
+ root.position.y=.05;
+ let tx=0,ty=0,mx=0,my=0;
+ addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;});
+ let off=0;
+ function layout(){const w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h;
+  const wide=w/h>1.1&&w>900; cam.position.set(0,wide?4.2:4,wide?15.5:17.5); cam.fov=wide?30:30; off=wide?-2.6:0; cam.updateProjectionMatrix();}
+ addEventListener('resize',layout); layout();
+ const clock=new THREE.Clock();
+ function place(t){ root.rotation.y=t*.28+mx*.4; scene.position.x=-off*0; root.position.x=0; cam.position.x=off; cam.lookAt(off,2.5-my*.4,0); }
+ function draw(){const t=clock.getElapsedTime(); mx+=(tx-mx)*.04; my+=(ty-my)*.04; place(t); renderer.render(scene,cam);}
+ if(reduce){ place(.8); renderer.render(scene,cam); }
+ else{ renderer.setAnimationLoop(draw); }
+}
+</script>
+</body>
+</html>

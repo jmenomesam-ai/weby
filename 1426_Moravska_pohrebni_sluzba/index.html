@@ -46,12 +46,11 @@ h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:300;margin-bottom:1.4rem;line-he
 .svc div:nth-child(even){padding-left:2rem;border-left:1px solid var(--rule)}
 .svc h3{font-size:1.4rem;margin-bottom:.3rem}
 .svc p{color:var(--mute);font-size:.98rem}
-.photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:1.2rem;margin-top:3rem}
-.photos figure:first-child{grid-row:span 2}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}
 .photos img{width:100%;height:100%;display:block;object-fit:cover}
 .photos figure{position:relative;overflow:hidden;background:#e8dfcc}
 .photos figcaption{font-size:.8rem;color:var(--mute);padding:.4rem 0}
-.p1 img{aspect-ratio:4/3}.p2 img,.p3 img{aspect-ratio:16/10}
+.p1 img,.p3 img{aspect-ratio:4/3}
 .rate{display:inline-block;margin-top:1.5rem;font-size:.9rem;border:1px solid var(--rule);padding:.4rem 1rem;color:var(--mute)}
 .contact{background:var(--deep);color:#efeadf;padding:4.5rem clamp(1rem,5vw,4rem) 6rem}
 .cin{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem}
@@ -66,7 +65,7 @@ textarea{min-height:110px;resize:vertical}
 .contact .btn{background:#d6b98a;color:#1f2a35;margin-top:0}
 footer{background:#222c36;color:#aeb4ba;font-size:.85rem;padding:1rem clamp(1rem,5vw,4rem) 5rem}
 .fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;min-height:54px;padding:0 1.4rem;align-items:center;background:var(--deep);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px #0006;border-radius:4px}
-@media(max-width:860px){.cover,.cin{grid-template-columns:1fr}.cols{column-count:1}.svc{grid-template-columns:1fr}.svc div:nth-child(even){padding-left:0;border-left:0}.photos{grid-template-columns:1fr}.photos figure:first-child{grid-row:auto}.cr{min-height:420px}.fab{display:inline-flex}}
+@media(max-width:860px){.cover,.cin{grid-template-columns:1fr}.cols{column-count:1}.svc{grid-template-columns:1fr}.svc div:nth-child(even){padding-left:0;border-left:0}.photos{grid-template-columns:1fr}.cr{min-height:420px}.fab{display:inline-flex}}
 @media(max-width:440px){.mast a.c{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -110,7 +109,6 @@ footer{background:#222c36;color:#aeb4ba;font-size:.85rem;padding:1rem clamp(1rem
 
   <div class="photos">
     <figure class="p1"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/z3BBkUF.jpeg?fl=res,1200,,3" alt="Budova Moravské pohřební služby a krematoria v Šumperku" loading="lazy"><figcaption>Provozovna v Šumperku, Nerudova 2630/12</figcaption></figure>
-    <figure class="p2"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/sHfBkUG.jpeg?fl=res,1200,,3" alt="Světlá budova krematoria na travnatém návrší" loading="lazy"><figcaption>Budova krematoria</figcaption></figure>
     <figure class="p3"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/4zDBkBS.jpeg?fl=res,1200,,3" alt="Kancelář pro sjednání pohřbu" loading="lazy"><figcaption>Kancelář pro sjednání pohřbu</figcaption></figure>
   </div>
   <span class="rate">83 % spokojenosti · 10 hodnocení na Firmy.cz</span>
@@ -187,11 +185,11 @@ function start(){
   const leafGeo=new THREE.ExtrudeGeometry(ls,{depth:0.01,bevelEnabled:true,bevelThickness:0.01,bevelSize:0.01,bevelSegments:2});
   const leafM=new THREE.MeshPhysicalMaterial({color:0x7f9a5a,roughness:0.4,clearcoat:0.3,side:THREE.DoubleSide});
   for(let i=0;i<8;i++){const t=0.25+i*0.1;const p=curve.getPoint(Math.min(0.98,t));const l=new THREE.Mesh(leafGeo,leafM);l.position.copy(p);l.rotation.set(0,i%2?0.5:-0.5,(i%2?1:-1)*1.0+0.6);dove.add(l);}
-  dove.position.set(-0.6,0,0);dove.scale.setScalar(0.92);
+  dove.position.set(-0.4,0,0);dove.scale.setScalar(0.74);
   // světelné částice
   const motes=[];const mm=new THREE.MeshBasicMaterial({color:0xfff2cf,transparent:true,opacity:0.7});
   for(let i=0;i<30;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.025+(i%4)*0.012,12,12),mm);scene.add(m);motes.push({m,x:-5+((i*37)%100)/10,y:-2.5+((i*53)%100)/20,s:0.1+(i%5)*0.04,p:i});}
-  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,1.0/camera.aspect);camera.position.set(0,3.2*f,15*f);camera.lookAt(0,0.5,0);}
+  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,1.05/camera.aspect);camera.position.set(0,3.0*f,16*f);camera.lookAt(0.2,0.6,0);}
   new ResizeObserver(size).observe(host);size();
   let mx=0,my=0,sx=0,sy=0;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;},{passive:true});

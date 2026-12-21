@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karla Kozáková – kadeřnictví, Litovel</title>
+<meta name="description" content="Dámské, pánské a dětské kadeřnictví a prodlužování vlasů. Staroměstské náměstí 65/13, Litovel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--coal:#17171a;--coal2:#202024;--brass:#c9a35a;--brass-l:#e8cd8e;--text:#e9e5db;--mute:#a19b8d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--coal);color:var(--text);line-height:1.7;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass-l);outline-offset:3px;border-radius:4px}
+.demo{background:var(--brass);color:#1a1405;font-size:13px;text-align:center;padding:7px 14px;font-weight:500}
+header{position:fixed;top:30px;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(18px,4vw,56px);background:linear-gradient(180deg,rgba(23,23,26,.92),rgba(23,23,26,0))}
+.logo{font-family:'Prata',serif;font-size:21px;letter-spacing:.04em;text-decoration:none;color:var(--brass-l);white-space:nowrap}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--brass);color:var(--brass-l);text-decoration:none;font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.tel:hover{background:var(--brass);color:#1a1405}
+.wrap{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.stick{position:sticky;top:0;height:100vh;order:2;background:radial-gradient(ellipse at 50% 40%,#3a3328 0%,#1c1b1b 60%,#121214 100%)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+.story{order:1;position:relative;z-index:2}
+.pane{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px clamp(18px,5vw,80px) 60px}
+.k{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.k::before{content:"";width:40px;height:1px;background:var(--brass)}
+h1,h2{font-family:'Prata',serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(42px,5.6vw,84px)}
+h1 em{font-style:normal;color:var(--brass-l)}
+h2{font-size:clamp(32px,4vw,56px);margin-bottom:22px}
+.pane p{color:var(--mute);max-width:30em;font-size:18px;margin-bottom:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:linear-gradient(135deg,#e8cd8e,#b98d41);color:#1a1405;font-weight:600;letter-spacing:.06em;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;border:1.5px solid var(--brass);color:var(--brass-l)}
+.list{list-style:none;margin-top:10px}
+.list li{font-family:'Prata',serif;font-size:clamp(22px,2.6vw,34px);padding:14px 0;border-bottom:1px solid #34322d;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.list li small{font-family:'Jost',sans-serif;font-size:13px;color:var(--brass);letter-spacing:.2em}
+.phone{display:block;font-family:'Prata',serif;font-size:clamp(32px,4.4vw,62px);color:var(--brass-l);text-decoration:none;line-height:1.1;white-space:nowrap;margin:10px 0 20px}
+.pane a.l{color:var(--brass-l);font-weight:500;overflow-wrap:anywhere}
+form{display:grid;gap:12px;margin-top:20px;max-width:30em}
+label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;background:var(--coal2);border:1px solid #4a4538;color:var(--text);min-height:48px;width:100%;letter-spacing:0;text-transform:none}
+textarea{min-height:100px;resize:vertical}
+footer{padding:22px 18px 100px;text-align:center;color:#7d786c;font-size:14px;border-top:1px solid #2d2c2a;position:relative;z-index:2;background:var(--coal)}
+.fab{display:none}
+@media(max-width:860px){
+ .wrap{grid-template-columns:1fr}
+ .stick{position:relative;height:56vh;min-height:360px;order:0}
+ .story{order:1}
+ header{position:relative;top:0;background:none}
+ .pane{min-height:0;padding:48px 20px}
+ .tel{padding:0 14px;font-size:15px}
+ .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:40;min-height:54px;padding:0 26px;background:linear-gradient(135deg,#e8cd8e,#b98d41);color:#1a1405;font-weight:600;text-decoration:none;align-items:center;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+}
+@media(max-width:400px){.logo{font-size:15px}.tel{font-size:14px;padding:0 10px}.phone{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Karla Kozáková – kadeřnictví – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="logo" href="#top">Karla Kozáková</a>
+ <a class="tel" href="tel:+420585343496">585 343 496</a>
+</header>
+<main class="wrap" id="top">
+ <div class="stick">
+  <div id="scene" aria-label="Trojrozměrné mosazné nůžky s vlnícími se prameny vlasů">
+   <div class="fb"><svg viewBox="0 0 200 300" width="40%" role="img" aria-label="Nůžky"><path d="M100 150 60 20M100 150 140 20" stroke="#c9a35a" stroke-width="8" fill="none"/><circle cx="70" cy="230" r="34" fill="none" stroke="#c9a35a" stroke-width="10"/><circle cx="130" cy="230" r="34" fill="none" stroke="#c9a35a" stroke-width="10"/></svg></div>
+  </div>
+ </div>
+ <div class="story">
+  <section class="pane">
+   <div class="k">Litovel · kadeřnictví</div>
+   <h1>Střih, který <em>sedí</em></h1>
+   <p>Dámské, pánské i dětské kadeřnictví na Staroměstském náměstí v Litovli.</p>
+   <div class="cta"><a class="btn" href="tel:+420585343496">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </section>
+  <section class="pane">
+   <div class="k">Nabídka</div>
+   <h2>Pro celou rodinu</h2>
+   <ul class="list">
+    <li>Dámské kadeřnictví <small>I</small></li>
+    <li>Pánské kadeřnictví <small>II</small></li>
+    <li>Dětské kadeřnictví <small>III</small></li>
+    <li>Prodlužování vlasů <small>IV</small></li>
+   </ul>
+  </section>
+  <section class="pane" id="kontakt">
+   <div class="k">Kontakt</div>
+   <h2>Objednejte se</h2>
+   <a class="phone" href="tel:+420585343496">+420 585 343 496</a>
+   <p><a class="l" href="mailto:karla.kozakova@seznam.cz">karla.kozakova@seznam.cz</a></p>
+   <p>Staroměstské náměstí 65/13, 784 01 Litovel</p>
+   <p><a class="l" href="https://mapy.cz/zakladni?q=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2065%2F13%2C%20784%2001%20Litovel" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+   <form id="f">
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+    <label>Zpráva<textarea name="zprava" required></textarea></label>
+    <button class="btn" type="submit">Odeslat e-mailem</button>
+   </form>
+  </section>
+ </div>
+</main>
+<footer>Karla Kozáková – kadeřnictví · Staroměstské náměstí 65/13, Litovel</footer>
+<a class="fab" href="tel:+420585343496">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+location.href='mailto:karla.kozakova@seznam.cz?subject='+encodeURIComponent('Objednání v kadeřnictví')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{start();}catch(err){host.classList.add('nogl');}
+function start(){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const spot=new THREE.SpotLight(0xffe6b8,420,40,.45,.6,1.5);spot.position.set(-5,8,8);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.radius=6;scene.add(spot);
+ const rim=new THREE.DirectionalLight(0xc9a35a,1.6);rim.position.set(6,2,-5);scene.add(rim);
+ const brass=new THREE.MeshPhysicalMaterial({color:0xc9a35a,metalness:1,roughness:.22,clearcoat:.4});
+ const steel=new THREE.MeshPhysicalMaterial({color:0xf2f2f4,metalness:1,roughness:.12,clearcoat:.3,envMapIntensity:2.4});
+ // nůžky
+ function half(){
+  const g=new THREE.Group();
+  const bs=new THREE.Shape();bs.moveTo(-.1,0);bs.lineTo(.12,.1);bs.bezierCurveTo(.13,1,.1,2,.05,3.3);bs.lineTo(.0,3.45);bs.bezierCurveTo(-.06,2.2,-.1,1,-.1,0);
+  const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.05,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:5}),steel);blade.castShadow=true;g.add(blade);
+  const sh=new THREE.Shape();sh.moveTo(-.1,0);sh.lineTo(.12,0);sh.lineTo(.08,-1.3);sh.lineTo(-.05,-1.3);
+  const shank=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.07,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:5}),brass);shank.castShadow=true;g.add(shank);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.52,.1,24,64),brass);ring.position.set(.02,-1.78,.035);ring.scale.set(1,1.2,1);ring.castShadow=true;g.add(ring);
+  return g;}
+ const A=half(),B=half();B.scale.x=-1;
+ const sc=new THREE.Group();A.position.z=.045;B.position.z=-.045;sc.add(A,B);
+ const screw=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.3,32),brass);screw.rotation.x=Math.PI/2;sc.add(screw);
+ sc.position.y=-.2;sc.rotation.z=.05;
+ const holder=new THREE.Group();holder.add(sc);scene.add(holder);
+ // prameny vlasů
+ const strands=new THREE.Group();holder.add(strands);
+ const hairCols=[0x3a2415,0x6b4423,0x8a5a2b,0xb88445,0x2a1a10,0xd2a566];
+ for(let i=0;i<22;i++){
+  const pts=[];const a0=Math.random()*6.28,r0=1.7+Math.random()*1.1,h0=-2+Math.random()*4.6,ph=Math.random()*6.28;
+  for(let k=0;k<=24;k++){const u=k/24;const a=a0+u*1.7;const r=r0+Math.sin(u*5+ph)*.25;pts.push(new THREE.Vector3(Math.cos(a)*r*1.35,h0+Math.sin(u*4+ph)*.5-u*.4,Math.sin(a)*r*.7));}
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.014+Math.random()*.012,5,false),new THREE.MeshPhysicalMaterial({color:hairCols[i%6],roughness:.35,metalness:.1,clearcoat:.8,clearcoatRoughness:.2}));
+  tube.castShadow=false;strands.add(tube);}
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+ function size(){const w=host.clientWidth||600,h=host.clientHeight||700;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ const clock=new THREE.Clock();
+ function draw(){
+  const t=reduce?1.0:clock.getElapsedTime();
+  const open=.14+Math.sin(t*1.5)*.11;
+  A.rotation.z=open;B.rotation.z=-open;
+  const sp=window.scrollY/Math.max(1,document.body.scrollHeight-innerHeight);
+  holder.rotation.y=Math.sin(t*.3)*.4+mx*.5+sp*3.2;holder.rotation.x=my*.2;
+  strands.rotation.y=t*.12;
+  holder.position.y=Math.sin(t*.8)*.08;
+  const narrow=host.clientWidth/host.clientHeight<.9;
+  cam.position.set(0,.3,narrow?17:15);cam.lookAt(0,.3,0);
+  renderer.render(scene,cam);
+  if(!reduce)requestAnimationFrame(draw);}
+ draw();
+}
+</script>
+</body>
+</html>

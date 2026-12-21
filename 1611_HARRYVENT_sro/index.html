@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARRYVENT, s.r.o. – autoservis a pneuservis, Rakůvka</title>
+<meta name="description" content="Kompletní servis automobilů všech značek, karosářské a mechanické práce, klimatizace, geometrie, přestavby na etanol E85, příprava na STK a měření emisí. Rakůvka.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--forest:#173d2b;--leaf:#3f9b5c;--mint:#e3f1e4;--cream:#fbf8ee;--sand:#eadfbd;--ink:#14261c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Lexend',system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.7;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:8px}
+.bar{background:var(--forest);color:#d9efd9;text-align:center;font-size:14px;padding:7px 12px;line-height:1.3;font-weight:400}
+.split{display:grid;grid-template-columns:.95fr 1.05fr;min-height:calc(100vh - 32px)}
+.left{position:relative;padding:18px;background:var(--cream)}
+.panel{position:sticky;top:18px;height:calc(100vh - 68px);min-height:520px;border-radius:44px 120px 44px 44px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f4fbef 0,#cfe8d0 55%,#9bcfa6 100%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.nogl::after{content:"";position:absolute;left:30%;right:30%;top:25%;bottom:22%;border-radius:50% 50% 40% 40%;background:rgba(63,155,92,.6)}
+.badge{position:absolute;left:24px;bottom:24px;background:rgba(251,248,238,.9);border-radius:999px;padding:8px 18px;font-weight:500;font-size:15px;color:var(--forest)}
+.right{padding:20px clamp(22px,5vw,80px) 60px;display:flex;flex-direction:column}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 0 0}
+.logo{font-family:'Domine',serif;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--leaf)}
+.pill{background:var(--forest);color:#fff;text-decoration:none;font-weight:500;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;border-radius:999px}
+.pill:hover{background:var(--leaf)}
+.intro{padding:clamp(40px,10vh,110px) 0 40px}
+.eyebrow{color:var(--leaf);font-weight:500;font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+h1{font-family:'Domine',serif;font-weight:500;font-size:clamp(36px,4.6vw,64px);line-height:1.1;margin:0 0 18px;color:var(--forest)}
+h1 em{color:var(--leaf);font-style:normal}
+.lead{font-size:20px;max-width:520px;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;font-weight:500;font-size:19px;text-decoration:none;background:var(--leaf);color:#fff;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--forest)}
+.btn.o{background:transparent;color:var(--forest);border:2px solid var(--forest)}
+.btn.o:hover{background:var(--forest);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+h2{font-family:'Domine',serif;font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.15;margin:50px 0 18px;color:var(--forest)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s{background:var(--mint);border-radius:26px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start;font-weight:400;line-height:1.4}
+.s:nth-child(3n+2){background:var(--sand)}
+.s svg{flex:0 0 30px;width:30px;height:30px;margin-top:2px}
+.s.wide{grid-column:1/3;background:var(--forest);color:#e6f6e6}
+.note{margin-top:18px;max-width:520px}
+.contact{margin-top:50px;background:var(--forest);color:#e6f6e6;border-radius:44px;padding:36px clamp(22px,3vw,44px)}
+.contact h2{color:#fff;margin:0 0 6px}
+.bigtel{display:block;font-family:'Domine',serif;font-weight:700;font-size:clamp(34px,4.2vw,56px);line-height:1.1;text-decoration:none;color:#b9ecb9;margin:10px 0 18px;white-space:nowrap}
+dl{margin:0 0 22px}dt{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8fc79b;margin-top:14px;font-weight:500}dd{margin:0;font-size:18px}
+dd a{color:#b9ecb9}
+form{background:var(--cream);color:var(--ink);border-radius:30px;padding:24px}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-weight:300;padding:12px 14px;border:1.5px solid #c9dec9;border-radius:16px;min-height:48px;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+footer{text-align:center;padding:24px 18px 100px;font-size:15px;color:#4d6a58;grid-column:1/3}
+.fab{display:none}
+@media(max-width:900px){
+.split{display:block;min-height:0}
+.left{padding:12px 12px 0}
+.panel{position:relative;top:0;height:54vh;min-height:360px;border-radius:30px 80px 30px 30px}
+.intro{padding:30px 0 20px}
+.grid{grid-template-columns:1fr}.s.wide{grid-column:auto}
+.pill{display:none}
+.contact{border-radius:30px}
+.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--leaf);color:#fff;text-decoration:none;font-weight:500;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+}
+@media(max-width:420px){.bigtel{font-size:31px}.logo{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: HARRYVENT, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="split">
+<div class="left"><div class="panel"><div id="stage" aria-label="3D baňka se zelenou kapalinou a bublinkami, symbol paliva E85"></div><span class="badge">Přestavby na etanol E85</span></div></div>
+<div class="right">
+<div class="nav"><a class="logo" href="#">HARRY<span>VENT</span></a><a class="pill" href="tel:+420606556629">606 556 629</a></div>
+<div class="intro">
+<p class="eyebrow">Rakůvka · autoservis a pneuservis</p>
+<h1>Kompletní servis aut <em>všech značek.</em></h1>
+<p class="lead">Karosářské a mechanické práce, klimatizace, geometrie, příprava na STK a přestavby na etanol E85.</p>
+<div class="row"><a class="btn" href="tel:+420606556629">Zavolat 606 556 629</a><a class="btn o" href="#sluzby">Služby</a></div>
+</div>
+
+<h2 id="sluzby">Co u nás zařídíte</h2>
+<div class="grid">
+<div class="s"><svg viewBox="0 0 30 30" fill="none" stroke="#3f9b5c" stroke-width="2.4" stroke-linecap="round"><path d="M5 22l8-8m3-5a5 5 0 017 7l5 5-3 3-5-5a5 5 0 01-4-10z"/></svg>Mechanické práce</div>
+<div class="s"><svg viewBox="0 0 30 30" fill="none" stroke="#3f9b5c" stroke-width="2.4"><path d="M4 20l3-8h16l3 8v4H4z"/><circle cx="9" cy="24" r="2" fill="#3f9b5c"/><circle cx="21" cy="24" r="2" fill="#3f9b5c"/></svg>Karosářské práce</div>
+<div class="s"><svg viewBox="0 0 30 30" fill="none" stroke="#3f9b5c" stroke-width="2.4" stroke-linecap="round"><path d="M15 3v24M6 8l18 14M24 8L6 22"/></svg>Plnění a oprava klimatizací</div>
+<div class="s"><svg viewBox="0 0 30 30" fill="none" stroke="#3f9b5c" stroke-width="2.4" stroke-linecap="round"><path d="M5 25L15 5l10 20M9 18h12"/></svg>Seřízení geometrie</div>
+<div class="s"><svg viewBox="0 0 30 30" fill="none" stroke="#3f9b5c" stroke-width="2.4" stroke-linecap="round"><path d="M15 3c5 6 8 10 8 15a8 8 0 01-16 0c0-5 3-9 8-15z"/></svg>Přestavby na etanol E85</div>
+<div class="s"><svg viewBox="0 0 30 30" fill="none" stroke="#3f9b5c" stroke-width="2.4" stroke-linecap="round"><path d="M6 15l6 6 12-13"/></svg>Příprava vozidel na STK a měření emisí</div>
+<div class="s wide"><svg viewBox="0 0 30 30" fill="none" stroke="#b9ecb9" stroke-width="2.4"><circle cx="15" cy="15" r="11"/><circle cx="15" cy="15" r="4"/></svg>Autoservis a pneuservis · Prodej autodoplňků</div>
+</div>
+<p class="note">Kompletní servis automobilů všech značek na jednom místě.</p>
+
+<div class="contact" id="kontakt">
+<h2>Kontakt</h2>
+<a class="bigtel" href="tel:+420606556629">+420 606 556 629</a>
+<dl><dt>E-mail</dt><dd><a href="mailto:harryvent@seznam.cz">harryvent@seznam.cz</a></dd>
+<dt>Adresa</dt><dd>Rakůvka 13, 798 57<br><a href="https://mapy.cz/zakladni?q=Rak%C5%AFvka%2013%2C%20798%2057" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></dl>
+<form id="f"><label>Jméno<input name="jmeno" required autocomplete="name"></label>
+<label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+<label>Zpráva<textarea name="zprava" required></textarea></label>
+<button class="btn" type="submit">Připravit e-mail</button></form>
+</div>
+</div>
+<footer>HARRYVENT, s.r.o. · Rakůvka 13, 798 57</footer>
+</div>
+<a class="fab" href="tel:+420606556629">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:harryvent@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boot(){
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffffff,1.8);sun.position.set(-3,6,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:5,bottom:-3,near:1,far:20});scene.add(sun);
+const root=new THREE.Group();scene.add(root);
+const fl=new THREE.Group();root.add(fl);
+const prof=[[0,0],[1.05,0],[1.3,.08],[1.42,.3],[1.3,.7],[.95,1.3],[.6,1.9],[.42,2.3],[.38,2.7],[.38,3.1],[.46,3.2],[.46,3.28]];
+const gp=prof.map(p=>new THREE.Vector2(p[0],p[1]));
+const glass=new THREE.Mesh(new THREE.LatheGeometry(gp,96),new THREE.MeshPhysicalMaterial({color:0xe9fff0,roughness:.03,metalness:0,transparent:true,opacity:.28,clearcoat:1,clearcoatRoughness:.02,side:THREE.DoubleSide,depthWrite:false}));
+glass.renderOrder=3;fl.add(glass);
+// kapalina
+const lp=[[0,.06],[.98,.06],[1.24,.12],[1.34,.3],[1.24,.66],[1.08,.95]].map(p=>new THREE.Vector2(p[0],p[1]));
+const liq=new THREE.Mesh(new THREE.LatheGeometry(lp,96),new THREE.MeshPhysicalMaterial({color:0x3fbf6c,roughness:.1,transparent:true,opacity:.88,clearcoat:1,emissive:0x0f5a2c,emissiveIntensity:.5}));fl.add(liq);
+const topG=new THREE.CircleGeometry(1.08,64);topG.rotateX(-Math.PI/2);const tp=topG.attributes.position;const base=[];for(let i=0;i<tp.count;i++)base.push([tp.getX(i),tp.getZ(i)]);
+const top=new THREE.Mesh(topG,new THREE.MeshPhysicalMaterial({color:0x7be39b,roughness:.05,transparent:true,opacity:.9,clearcoat:1}));top.position.y=.95;fl.add(top);
+// zátka
+const cork=new THREE.Mesh(new THREE.CylinderGeometry(.46,.36,.5,40),new THREE.MeshStandardMaterial({color:0xc79a5a,roughness:.9}));cork.position.y=3.5;cork.castShadow=true;fl.add(cork);
+// štítek
+const cv=document.createElement('canvas');cv.width=512;cv.height=320;const g=cv.getContext('2d');
+g.fillStyle='#fbf8ee';g.fillRect(0,0,512,320);g.fillStyle='#173d2b';g.font='700 150px Arial';g.textAlign='center';g.fillText('E85',256,170);
+g.fillStyle='#3f9b5c';g.fillRect(60,200,392,10);g.font='600 34px Arial';g.fillStyle='#173d2b';g.fillText('ETANOL',256,265);
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+const label=new THREE.Mesh(new THREE.CylinderGeometry(1.425,1.425,.8,48,1,true,-.75,1.5),new THREE.MeshStandardMaterial({map:tex,roughness:.7,side:THREE.DoubleSide}));
+label.scale.set(1,1,1);label.position.y=.45;label.rotation.y=Math.PI/2*0;fl.add(label);
+// bublinky
+const NB=26,bubs=[];const bm=new THREE.MeshPhysicalMaterial({color:0xeaffef,roughness:0,transparent:true,opacity:.7,clearcoat:1});
+for(let i=0;i<NB;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.03+Math.random()*.06,16,12),bm);m.userData={a:Math.random()*6.28,r:Math.random()*.8,t:Math.random(),s:.2+Math.random()*.3};fl.add(m);bubs.push(m);}
+// listy
+const leafShape=new THREE.Shape();leafShape.moveTo(0,0);leafShape.bezierCurveTo(.32,.18,.32,.6,0,.95);leafShape.bezierCurveTo(-.32,.6,-.32,.18,0,0);
+const lg=new THREE.ExtrudeGeometry(leafShape,{depth:.03,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2});
+const leaves=[];for(let i=0;i<7;i++){const m=new THREE.Mesh(lg,new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.33+Math.random()*.04,.55,.38+Math.random()*.15),roughness:.6}));m.userData={a:i/7*6.28,r:2.5+Math.random()*.5,y:.3+Math.random()*3,s:.25+Math.random()*.2};m.scale.setScalar(.8+Math.random()*.5);m.castShadow=true;root.add(m);leaves.push(m);}
+const floor=new THREE.Mesh(new THREE.CircleGeometry(3.4,48),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;root.add(floor);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const d=Math.max(13,12.5/Math.min(1,(w/h)*1.15));cam.position.set(0,3.2,d);cam.lookAt(0,1.7,0);cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function render(t){
+for(let i=0;i<base.length;i++){const x=base[i][0],z=base[i][1];tp.setY(i,Math.sin(x*3+t*2)*.03+Math.cos(z*3.4+t*1.6)*.03);}tp.needsUpdate=true;
+bubs.forEach(b=>{const u=b.userData;const q=(t*u.s+u.t)%1;const y=.1+q*.85;const rr=u.r*(1-q*.1)*Math.min(1,1.05-q*.1);b.position.set(Math.cos(u.a+t*.3)*rr*(1.1-q*.1),y,Math.sin(u.a+t*.3)*rr*.9);b.visible=true;});
+leaves.forEach(l=>{const u=l.userData;const a=u.a+t*u.s*.5;l.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.8+u.a)*.2,Math.sin(a)*u.r);l.rotation.set(t*.4+u.a,a,t*.3);});
+fl.position.y=Math.sin(t*.9)*.08;fl.rotation.y=-.35+Math.sin(t*.35)*.25+mx*.5;fl.rotation.z=Math.sin(t*.6)*.015;
+root.rotation.x=my*.04;
+renderer.render(scene,cam);}
+if(reduce){render(1.3);}else{renderer.setAnimationLoop(()=>render(clock.getElapsedTime()));}
+}
+boot();
+</script>
+</body>
+</html>

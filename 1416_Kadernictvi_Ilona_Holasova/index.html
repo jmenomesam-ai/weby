@@ -58,14 +58,14 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:12px 14px;font:in
 textarea{min-height:110px;resize:vertical}
 form .btn{width:100%}
 footer{background:var(--ink);color:#cdb996;text-align:center;font-size:15px;padding:22px 18px 96px}
-.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;align-items:center;border-radius:6px;background:var(--brick);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.float{display:none;transition:opacity .2s;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;align-items:center;border-radius:6px;background:var(--brick);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 @media(max-width:820px){
  .hero{height:62vh;min-height:380px}
  .card{margin:-70px auto 0;padding:26px 22px 28px}
  .story{grid-template-columns:1fr;gap:6px}
  .story .hand{font-size:34px}
  .contact .in{grid-template-columns:1fr}
- .float{display:inline-flex}
+ .float{display:inline-flex}.float.hid{opacity:0;pointer-events:none}
  section{padding-top:56px}
 }
 @media(max-width:420px){.top b{font-size:23px}.top a{padding:0 12px;font-size:16px}.btn{width:100%}.btn.s{margin:12px 0 0}.quote{padding:24px 20px}}
@@ -141,6 +141,8 @@ document.getElementById('f').addEventListener('submit',function(e){
  var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+d.get('zprava');
  location.href='mailto:ilona.holasova@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);
 });
+var fl=document.querySelector('.float'),cb=document.querySelector('.card .btn');
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){fl.classList.toggle('hid',en[0].isIntersecting)}).observe(cb)}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -192,8 +194,8 @@ if(!renderer){hero.classList.add('nogl')}else{
  function place(){
   const w=hero.clientWidth,h=hero.clientHeight;
   renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  cam.position.set(0,3.2,w/h>1.3?11.5:(w/h>.9?14:19));cam.lookAt(0,-.6,0);
-  world.position.x=w/h>1.3?2.2:0;
+  const a=w/h;cam.position.set(0,3.2,a>1.5?11.6:Math.max(11.6,4.0/(0.268*a)));cam.lookAt(0,-.9,0);
+  world.position.x=a>1.5?1.9:0;
  }
  place();addEventListener('resize',place);
  world.rotation.y=-.35;

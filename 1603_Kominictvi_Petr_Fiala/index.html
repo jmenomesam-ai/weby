@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kominictví Petr Fiala – Olomouc</title>
+<meta name="description" content="Klasické kominické služby v Olomouci: kontrola komínů, prohlídky průduchů inspekční kamerou a revize pro zjištění stavu a závad.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0e0e0f;--bg2:#171718;--brass:#c9a45c;--brass2:#e4c987;--cream:#efe6d4;--mut:#a9a193}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Jost',system-ui,sans-serif;font-weight:400;font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px;border-radius:4px}
+.bar{background:var(--brass);color:#1a1409;text-align:center;font-size:14px;font-weight:500;padding:7px 12px;line-height:1.3}
+.hero{position:relative;min-height:calc(100vh - 32px);overflow:hidden;display:flex;flex-direction:column}
+#stage{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 40%,#2a2318 0,#0e0e0f 70%)}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.nogl::after{content:"";position:absolute;left:55%;top:15%;width:90px;height:70%;border:2px solid var(--brass);border-radius:45px;opacity:.6}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,5vw,64px)}
+.logo{font-family:'Playfair Display',serif;font-size:22px;text-decoration:none;letter-spacing:.01em}
+.logo i{color:var(--brass)}
+.tel-top{text-decoration:none;border:1px solid var(--brass);color:var(--brass2);padding:0 22px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;font-weight:500}
+.tel-top:hover{background:var(--brass);color:#1a1409}
+.panel{position:relative;z-index:3;margin:auto clamp(18px,5vw,64px) clamp(28px,6vh,70px);max-width:560px;padding:34px 36px 32px;border-radius:22px;background:rgba(20,19,17,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(201,164,92,.35);box-shadow:0 30px 70px -30px #000}
+.hero .panel{margin-top:auto}
+.eyebrow{color:var(--brass);font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 12px}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(34px,4.4vw,58px);line-height:1.08;margin:0 0 14px}
+h1 i{color:var(--brass2)}
+.panel p.l{margin:0 0 24px;color:#d8cfbd}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;font-weight:600;font-size:19px;text-decoration:none;background:linear-gradient(180deg,var(--brass2),var(--brass));color:#1a1409;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.out{background:transparent;color:var(--brass2);border:1px solid var(--brass)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:90px 0}
+.pad{padding:0 clamp(18px,5vw,64px);max-width:1280px;margin:0 auto}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(30px,3.8vw,48px);line-height:1.12;margin:0 0 10px}
+.sub{color:var(--mut);max-width:560px;margin:0 0 34px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(18px,5vw,64px) 24px;scrollbar-color:var(--brass) transparent}
+.rail::after{content:"";flex:0 0 1px}
+.c{flex:0 0 min(78vw,340px);scroll-snap-align:start;background:linear-gradient(160deg,#1d1c1a,#131312);border:1px solid #2c2a25;border-radius:20px;padding:28px 26px;min-height:250px;position:relative}
+.c b{font-family:'Playfair Display',serif;font-size:46px;color:var(--brass);line-height:1;font-weight:500;display:block;margin-bottom:22px}
+.c h3{margin:0 0 6px;font-size:22px;font-weight:500;line-height:1.25}
+.c p{margin:0;color:var(--mut);font-size:16px}
+.hint{color:var(--mut);font-size:14px;margin:0 clamp(18px,5vw,64px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,3vw,36px);line-height:1.3;color:var(--brass2)}
+.rate{display:inline-flex;gap:10px;border:1px solid #3a352b;border-radius:999px;padding:8px 18px;color:var(--cream);margin-top:22px;font-weight:500}
+.rate i{color:var(--brass);font-style:normal}
+.contact{background:var(--bg2);border-top:1px solid #2a2824}
+.bigtel{display:block;font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,76px);line-height:1.05;color:var(--brass2);text-decoration:none;margin:14px 0 24px;white-space:nowrap}
+dl{margin:0 0 26px}dt{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-top:16px}dd{margin:0;font-size:20px}
+dd a{color:var(--brass2)}
+footer{padding:28px clamp(18px,5vw,64px) 96px;color:var(--mut);font-size:15px;text-align:center}
+.fab{display:none}
+@media(max-width:860px){
+.hero{min-height:0}
+#stage{position:relative;height:56vh;order:2}
+header{order:1}
+.panel{order:3;margin:-34px 16px 30px;padding:26px 22px}
+.two{grid-template-columns:1fr;gap:30px}
+section{padding:60px 0}
+.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:linear-gradient(180deg,var(--brass2),var(--brass));color:#1a1409;text-decoration:none;font-weight:600;min-height:56px;padding:0 26px;border-radius:999px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.6);font-size:19px}
+.tel-top{display:none}
+}
+@media(max-width:420px){.logo{font-size:19px}.bigtel{font-size:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Kominictví Petr Fiala – návrh k nezávaznému posouzení</div>
+<div class="hero">
+<div id="stage" aria-label="3D model: inspekční kamera prochází komínovým průduchem"></div>
+<header><a class="logo" href="#">Kominictví <i>Petr Fiala</i></a><a class="tel-top" href="tel:+420777667737">777 667 737</a></header>
+<div class="panel">
+<p class="eyebrow">Olomouc · Nová Ulice</p>
+<h1>Podíváme se do komína <i>kamerou.</i></h1>
+<p class="l">Klasické kominické služby a péče o správnou funkci komínů, kouřovodů a spotřebičů paliv.</p>
+<div class="row"><a class="btn" href="tel:+420777667737">Zavolat 777 667 737</a><a class="btn out" href="#sluzby">Služby</a></div>
+</div>
+</div>
+
+<section id="sluzby">
+<div class="pad"><h2>Co pro vás uděláme</h2><p class="sub">Posouzení a kontrola komínů pro každou situaci.</p></div>
+<div class="rail" tabindex="0" aria-label="Seznam služeb, posouvejte do strany">
+<div class="c"><b>I</b><h3>Posouzení komínu</h3><p>Pro připojení spotřebiče.</p></div>
+<div class="c"><b>II</b><h3>Kolaudace a zahájení provozu</h3><p>Kontrola komínu před uvedením do provozu.</p></div>
+<div class="c"><b>III</b><h3>Další provoz</h3><p>Kontrola komínu pro pokračování v provozu.</p></div>
+<div class="c"><b>IV</b><h3>Inspekční kamera</h3><p>Prohlídky průduchů kamerou.</p></div>
+<div class="c"><b>V</b><h3>Revize</h3><p>Zjištění stavu a závad.</p></div>
+</div>
+<p class="hint">Posuňte do strany →</p>
+</section>
+
+<section>
+<div class="pad two">
+<div class="quote">„Správná funkce komínů, kouřovodů a spotřebičů paliv.“</div>
+<div><h2>O firmě</h2><p>Provádíme klasické kominické služby spojené s péčí o správnou funkci komínů, kouřovodů a spotřebičů paliv.</p><div class="rate"><i>★</i> 100 % spokojenosti · 2 hodnocení na Firmy.cz</div></div>
+</div>
+</section>
+
+<section class="contact" id="kontakt">
+<div class="pad two">
+<div><h2>Zavolejte nám</h2><a class="bigtel" href="tel:+420777667737">+420 777 667 737</a><a class="btn" href="tel:+420777667737">Zavolat</a></div>
+<div><dl><dt>Adresa</dt><dd>Krapkova 610/44, 779 00 Olomouc, Nová Ulice</dd>
+<dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Krapkova%20610%2F44%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></dl></div>
+</div>
+</section>
+<footer>Kominictví Petr Fiala · Krapkova 610/44, 779 00 Olomouc</footer>
+<a class="fab" href="tel:+420777667737">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boot(){
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=.45;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const key=new THREE.DirectionalLight(0xffe7c2,1.6);key.position.set(4,6,6);scene.add(key);
+const root=new THREE.Group();scene.add(root);
+const curve=new THREE.CatmullRomCurve3([[-2.6,-4.4,0],[-2.4,-2.6,.4],[-.6,-1.2,-.2],[.9,.2,.5],[1.1,1.8,0],[-.2,3.2,-.4],[-.4,4.6,0]].map(a=>new THREE.Vector3(...a)));
+const duct=new THREE.Mesh(new THREE.TubeGeometry(curve,180,.62,48,false),new THREE.MeshPhysicalMaterial({color:0xb9a37a,roughness:.15,metalness:0,transparent:true,opacity:.2,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));root.add(duct);
+const wire=new THREE.Mesh(new THREE.TubeGeometry(curve,180,.615,48,false),new THREE.MeshBasicMaterial({color:0xc9a45c,wireframe:true,transparent:true,opacity:.07}));root.add(wire);
+const brass=new THREE.MeshStandardMaterial({color:0xc9a45c,metalness:1,roughness:.3,emissive:0xc9a45c,emissiveIntensity:0});
+const rings=[];const RN=22;
+for(let i=0;i<=RN;i++){const u=i/RN;const p=curve.getPointAt(u),tg=curve.getTangentAt(u);const m=new THREE.Mesh(new THREE.TorusGeometry(.64,.025,12,64),brass.clone());m.position.copy(p);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),tg);m.userData.u=u;root.add(m);rings.push(m);}
+// sonda
+const probe=new THREE.Group();
+const steel=new THREE.MeshPhysicalMaterial({color:0xdddddd,metalness:1,roughness:.18});
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.5,32),steel);body.rotation.x=Math.PI/2;probe.add(body);
+const nose=new THREE.Mesh(new THREE.SphereGeometry(.17,32,16,0,Math.PI*2,0,Math.PI/2),steel);nose.rotation.x=Math.PI/2;nose.position.z=.25;probe.add(nose);
+const lens=new THREE.Mesh(new THREE.CircleGeometry(.1,32),new THREE.MeshBasicMaterial({color:0xfff2cf}));lens.position.z=.405;probe.add(lens);
+const lamp=new THREE.PointLight(0xffd79a,12,5,2);lamp.position.z=.7;probe.add(lamp);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(.55,1.7,40,1,true),new THREE.MeshBasicMaterial({color:0xffd58a,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+cone.rotation.x=-Math.PI/2;cone.position.z=1.1;probe.add(cone);
+root.add(probe);
+let cable=null;
+function setCable(u){if(cable){root.remove(cable);cable.geometry.dispose();}
+const pts=[];const k=Math.max(2,Math.floor(u*90));for(let i=0;i<=k;i++)pts.push(curve.getPointAt(Math.max(0,u*i/k*.999)));
+const c2=new THREE.CatmullRomCurve3(pts);cable=new THREE.Mesh(new THREE.TubeGeometry(c2,Math.max(8,k),.045,10),new THREE.MeshStandardMaterial({color:0x242424,roughness:.5}));root.add(cable);}
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const wide=w>860;cam.position.set(0,.4,wide?21:19);root.position.x=wide?4:0;root.position.y=wide?0:-.3;root.scale.setScalar(1);cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function render(t){
+const u=reduce?.55:(.05+.9*((Math.sin(t*.35-1.2)+1)/2));
+const p=curve.getPointAt(u),tg=curve.getTangentAt(u);
+probe.position.copy(p);probe.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),tg);
+setCable(Math.max(.02,u-.02));
+rings.forEach(r=>{const d=Math.abs(r.userData.u-u);r.material.emissiveIntensity=Math.max(0,1.4-d*14);});
+root.rotation.y=-.35+mx*.4+Math.sin(t*.2)*.1;root.rotation.x=my*.08;
+renderer.render(scene,cam);}
+if(reduce){render(0);}else{renderer.setAnimationLoop(()=>render(clock.getElapsedTime()));}
+}
+boot();
+</script>
+</body>
+</html>

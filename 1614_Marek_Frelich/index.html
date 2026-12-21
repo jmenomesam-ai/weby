@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marek Frelich – opravy karoserií Prostějov, Žešov</title>
+<meta name="description" content="Marek Frelich: opravy karoserií všech typů vozidel a drobné mechanické práce. Žešov 15, Prostějov.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Newsreader:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#e3361f;--ink:#111;--paper:#f6f4f0;--g:#d9d6cf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 Archivo,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.notice{background:var(--ink);color:#f6f4f0;text-align:center;font-size:13px;padding:7px 12px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:3px solid var(--ink)}
+.logo{font:900 22px Archivo;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--red)}
+.ht{font:800 17px Archivo;text-decoration:none;background:var(--ink);color:#fff;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,60px);padding:clamp(28px,5vw,70px) 0 clamp(40px,6vw,80px);align-items:stretch}
+.meta{font:800 12px Archivo;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+h1{font:900 clamp(46px,7.4vw,112px)/.92 Archivo;letter-spacing:-.045em;margin:18px 0 26px}
+h1 i{font:italic 400 1em/.92 Newsreader,serif;letter-spacing:-.02em;color:var(--red)}
+.lede{font-size:clamp(18px,1.5vw,21px);max-width:26em;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--red);color:#fff;font:800 18px Archivo;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--ink);transform:translateX(4px)}
+.btn.o{background:transparent;color:var(--ink);border:3px solid var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.score{font-size:15px;color:#4b4944}
+.score b{color:var(--ink)}
+.stage{position:relative;min-height:520px}
+.stage:before{content:"";position:absolute;right:0;top:0;bottom:0;left:12%;background:var(--red)}
+.stage:after{content:"01";position:absolute;left:12%;bottom:-6px;font:900 clamp(90px,14vw,200px)/.8 Archivo;color:rgba(255,255,255,.18);letter-spacing:-.06em;padding-left:10px}
+#scene{position:absolute;inset:0;z-index:2}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fb{position:absolute;inset:0;display:grid;place-items:center;z-index:2}.ok .fb{display:none}
+.band{border-top:3px solid var(--ink);display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,60px);padding:clamp(40px,6vw,80px) 0}
+.band h2{font:900 clamp(34px,4.6vw,64px)/.98 Archivo;letter-spacing:-.035em;margin:0}
+.band h2 i{font:italic 400 1em/1 Newsreader,serif;color:var(--red)}
+.list{display:grid;gap:0}
+.list div{display:grid;grid-template-columns:70px 1fr;padding:22px 0;border-top:1px solid var(--g);align-items:baseline}
+.list div:first-child{border-top:0}
+.list span{font:900 20px Archivo;color:var(--red)}
+.list h3{margin:0;font:800 clamp(22px,2.4vw,30px)/1.15 Archivo;letter-spacing:-.02em}
+.list p{margin:4px 0 0;color:#47453f;font-size:17px}
+.call{background:var(--ink);color:#fff;margin-top:20px}
+.call .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,60px);padding-top:clamp(44px,6vw,90px);padding-bottom:clamp(44px,6vw,90px)}
+.call h2{font:900 clamp(34px,4.6vw,64px)/.98 Archivo;letter-spacing:-.035em;margin:0;color:#fff}
+.bigtel{display:block;font:900 clamp(34px,6vw,86px)/1 Archivo;letter-spacing:-.04em;color:var(--red);text-decoration:none;white-space:nowrap}
+.call p{margin:14px 0 0;color:#cfcbc2}
+.call a.m{color:#fff;font-weight:800}
+.call .btn{margin-top:26px;font-size:20px;min-height:62px;padding:0 40px}
+footer{padding:26px 0 100px;font-size:14px;color:#6c6a63}
+.float{display:none}
+@media(max-width:860px){
+ .hero,.band,.call .wrap{grid-template-columns:1fr}
+ .stage{min-height:420px;order:-1;margin:0 -18px}.stage:before{left:0}.stage:after{left:0}
+ .ht{display:none}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;min-height:56px;padding:0 26px;background:var(--red);color:#fff;font:800 18px Archivo;text-decoration:none;align-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+}
+@media(max-width:420px){.bigtel{font-size:9.4vw}.btn{width:100%}h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="notice">Ukázka nového webu: Marek Frelich – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+ <header><a class="logo" href="#">Marek <b>Frelich</b></a><a class="ht" href="tel:+420603931097">+420 603 931 097</a></header>
+ <section class="hero">
+  <div>
+   <div class="meta">Karosárna · Prostějov, Žešov</div>
+   <h1>Karoserie <i>zase</i> hladká.</h1>
+   <p class="lede">Opravy karoserií všech typů vozidel a provádění drobných mechanických prací.</p>
+   <div class="row"><a class="btn" href="tel:+420603931097">Zavolat 603 931 097</a><a class="btn o" href="#kontakt">Kde sídlíme</a></div>
+   <div class="score"><b>100 % spokojenosti</b> · 1 hodnocení na Firmy.cz</div>
+  </div>
+  <div class="stage"><div id="scene"><div class="fb"><svg viewBox="0 0 240 140" width="70%" fill="none" stroke="#fff" stroke-width="4"><path d="M20 110c20-60 60-80 110-80s70 30 90 80z"/><circle cx="120" cy="82" r="16"/></svg></div></div></div>
+ </section>
+</div>
+<div class="wrap">
+ <section class="band">
+  <h2>Co u nás <i>opravíte.</i></h2>
+  <div class="list">
+   <div><span>01</span><div><h3>Karoserie všech typů vozidel</h3><p>Opravy karoserií bez ohledu na typ vozu.</p></div></div>
+   <div><span>02</span><div><h3>Drobné mechanické práce</h3><p>Když je potřeba vyřešit i menší mechanickou opravu.</p></div></div>
+   <div><span>03</span><div><h3>Přímý kontakt</h3><p>Zavoláte a domluvíte se přímo.</p></div></div>
+  </div>
+ </section>
+</div>
+<section class="call" id="kontakt">
+ <div class="wrap">
+  <h2>Zavolejte.</h2>
+  <div>
+   <a class="bigtel" href="tel:+420603931097">+420 603 931 097</a>
+   <p>Žešov 15, 796 01 Prostějov</p>
+   <p><a class="m" href="https://mapy.cz/zakladni?q=Prost%C4%9Bjov%2C%20%C5%BDe%C5%A1ov%2015%2C%20796%2001" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+   <a class="btn" href="tel:+420603931097">Zavolat</a>
+  </div>
+ </div>
+</section>
+<div class="wrap"><footer>Marek Frelich · Žešov 15, Prostějov · Ukázka návrhu webu</footer></div>
+<a class="float" href="tel:+420603931097">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function start(){
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,.1,50);
+ const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(-3,4,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+ Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
+ const rig=new THREE.Group();scene.add(rig);
+
+ // panel dveří: zakřivená plocha s promáčklinou, která se vytahuje
+ const W=3.4,H=1.9,SX=170,SY=96;
+ const geo=new THREE.PlaneGeometry(W,H,SX,SY);
+ const pos=geo.attributes.position;const base=new Float32Array(pos.count*3);base.set(pos.array);
+ const paint=new THREE.MeshPhysicalMaterial({color:0xf3f1ec,metalness:.35,roughness:.22,clearcoat:1,clearcoatRoughness:.05,side:THREE.DoubleSide});
+ const panel=new THREE.Mesh(geo,paint);panel.castShadow=true;panel.position.y=1.25;rig.add(panel);
+ const DX=.35,DY=-.05;
+ function shape(depth){
+  for(let i=0;i<pos.count;i++){
+   const x=base[i*3],y=base[i*3+1];
+   let z=.18*Math.cos(x*.55)-.07*y*y+.05*Math.sin(x*2.2)*Math.exp(-y*y*3)*0; // zakřivení bočnice
+   const dx=x-DX,dy=y-DY,r2=dx*dx+dy*dy;
+   z-=depth*Math.exp(-r2/.1);
+   pos.setXYZ(i,x,y,z);
+  }
+  pos.needsUpdate=true;geo.computeVertexNormals();
+ }
+ shape(.32);
+ // rám a lišty
+ const chrome=new THREE.MeshPhysicalMaterial({color:0xdadada,metalness:1,roughness:.18});
+ const dark=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.5,metalness:.6});
+ const handle=new THREE.Mesh(new RoundedBoxGeometry(.7,.09,.11,4,.04),chrome);handle.position.set(-.85,2.05,.17);handle.castShadow=true;rig.add(handle);
+ const stand=new THREE.Mesh(new RoundedBoxGeometry(.16,1.25,.16,3,.05),dark);stand.position.set(-1.2,.62,-.15);stand.castShadow=true;rig.add(stand);
+ const stand2=stand.clone();stand2.position.x=1.2;rig.add(stand2);
+ const foot=new THREE.Mesh(new RoundedBoxGeometry(3.2,.1,1.2,4,.04),dark);foot.position.set(0,.05,-.1);foot.castShadow=true;foot.receiveShadow=true;rig.add(foot);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.ShadowMaterial({opacity:.28}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;rig.add(floor);
+ // vytahovací táhlo
+ const puller=new THREE.Group();
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.2,16),chrome);rod.rotation.x=Math.PI/2;rod.position.z=.6;puller.add(rod);
+ const cup=new THREE.Mesh(new THREE.CylinderGeometry(.13,.1,.08,32),dark);cup.rotation.x=Math.PI/2;puller.add(cup);
+ const grip=new THREE.Mesh(new RoundedBoxGeometry(.5,.12,.12,3,.05),dark);grip.position.z=1.2;puller.add(grip);
+ puller.position.set(DX,1.25+DY,.2);rig.add(puller);
+ const clock=new THREE.Clock();
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  cam.position.set(0,2.2,w/h<1?10.5:8.2);cam.lookAt(0,1.2,0)}
+ new ResizeObserver(size).observe(host);size();
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ let last=-1;
+ function draw(){
+  const t=clock.getElapsedTime();
+  if(!reduce){
+   const cyc=(t%7)/7; // 0..1
+   const depth=cyc<.15?.32:cyc<.65?.32*(1-(cyc-.15)/.5):cyc<.8?0:.32*((cyc-.8)/.2);
+   const d=Math.round(depth*60)/60;
+   if(d!==last){shape(d);last=d}
+   const ease=d/.32;
+   puller.position.z=.2+(1-ease)*.12+.02;
+   puller.visible=ease>.02||cyc<.8;
+   rig.rotation.y=-.4+Math.sin(t*.35)*.4+mx*.35;rig.rotation.x=my*.05;
+  }else rig.rotation.y=-.35;
+  renderer.render(scene,cam);
+  if(!reduce)requestAnimationFrame(draw);
+ }
+ host.classList.add('ok');draw();
+}
+start();
+</script>
+</body>
+</html>

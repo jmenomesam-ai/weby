@@ -161,7 +161,7 @@ function start(){
   rough.computeVertexNormals();
   const block=new THREE.Mesh(rough,granite);block.position.y=0.65;block.castShadow=block.receiveShadow=true;root.add(block);
   // vytočená váza na bloku (Lathe)
-  const vase=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[0.62,0],[0.66,0.06],[0.62,0.14],[0.3,0.2],[0.28,0.42],[0.5,0.7],[0.74,1.15],[0.78,1.5],[0.6,1.85],[0.46,1.95],[0.5,2.02],[0.46,2.1],[0.0,2.1]]),96),polished);
+  const vase=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(0.6,0)].concat(new THREE.SplineCurve(V([[0.62,0.02],[0.64,0.1],[0.3,0.2],[0.28,0.42],[0.5,0.7],[0.74,1.15],[0.78,1.5],[0.66,1.85],[0.5,1.97],[0.5,2.06]])).getPoints(80).map(q=>new THREE.Vector2(Math.max(q.x,0),q.y)),[new THREE.Vector2(0,2.06)]),96),polished);
   vase.position.y=1.3;vase.castShadow=vase.receiveShadow=true;root.add(vase);
   // dláto a palice
   const steel=new THREE.MeshPhysicalMaterial({color:0xb7bcc4,metalness:1,roughness:0.25});
@@ -180,7 +180,7 @@ function start(){
   // střepy
   const chips=[];for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.IcosahedronGeometry(0.05+(i%4)*0.02,0),granite);c.castShadow=true;root.add(c);chips.push({m:c,ph:i*0.9});}
   // podložka
-  const floor=new THREE.Mesh(new THREE.CylinderGeometry(4,4,0.1,64),new THREE.MeshStandardMaterial({color:0xb2ad9f,roughness:0.9}));floor.position.y=-0.05;floor.receiveShadow=true;root.add(floor);
+  const floor=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,0.1,64),new THREE.MeshStandardMaterial({color:0xb2ad9f,roughness:0.9}));floor.position.y=-0.05;floor.receiveShadow=true;root.add(floor);
   function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,1.0/camera.aspect);camera.position.set(0,5.5*f,12.5*f);camera.lookAt(0,1.5,0);}
   new ResizeObserver(size).observe(host);size();
   let mx=0,my=0,sx=0,sy=0;

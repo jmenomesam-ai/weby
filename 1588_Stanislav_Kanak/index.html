@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanislav Kaňák – zedník a obkladač, Čelechovice na Hané</title>
+<meta name="description" content="Kompletní zednické i obkladačské práce. Stanislav Kaňák, Čelechovice na Hané.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f2e8d3;--paper2:#e9dcc0;--ink:#3a2a20;--brick:#b2492f;--brick2:#8f3822;--teal:#2f7a80;--line:rgba(58,42,32,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Zilla Slab',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:18px;overflow-x:hidden;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3{font-weight:700;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.hand{font-family:'Caveat',cursive;font-weight:700;color:var(--brick)}
+.demo{background:var(--ink);color:#f2e8d3;font-size:13px;text-align:center;padding:6px 12px;line-height:1.35}
+header{position:sticky;top:0;z-index:20;background:rgba(242,232,211,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+.hw{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:19px;min-width:0}
+.brand svg{flex:none;width:40px;height:34px}
+.hphone{flex:none;white-space:nowrap;text-decoration:none;font-weight:700;background:var(--brick);color:#fff;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;box-shadow:0 3px 0 var(--brick2)}
+.hphone:hover{background:var(--brick2)}
+.hero{max-width:1180px;margin:0 auto;padding:46px 20px 30px;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.kick{font-size:23px;margin-bottom:6px;display:block}
+h1{font-size:clamp(42px,6.2vw,78px);letter-spacing:-.015em}
+h1 span{color:var(--brick)}
+.lead{font-size:21px;margin-top:18px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:6px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--brick);border-color:var(--brick2);color:#fff;box-shadow:0 4px 0 var(--brick2)}
+.btn.fill:hover{background:var(--brick2)}
+.btn:not(.fill):hover{background:var(--paper2)}
+.card3d{position:relative;transform:rotate(1.6deg);background:#f8f1e1;padding:14px 14px 40px;box-shadow:0 18px 40px -18px rgba(58,42,32,.55),0 0 0 1px var(--line)}
+.card3d::before,.card3d::after{content:"";position:absolute;width:92px;height:26px;background:rgba(190,160,100,.55);top:-12px}
+.card3d::before{left:22px;transform:rotate(-6deg)}.card3d::after{right:22px;transform:rotate(5deg)}
+#scene{position:relative;aspect-ratio:1/.9;background:radial-gradient(ellipse at 50% 30%,#fff7e6,#ead9b6);overflow:hidden}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#scene .fb{position:absolute;inset:0;display:grid;place-items:center}
+.gl #scene .fb{display:none}
+.card3d .note{position:absolute;left:22px;bottom:6px;font-size:25px}
+section{max-width:1180px;margin:0 auto;padding:64px 20px}
+.sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font-size:clamp(32px,4.4vw,52px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.torn{position:relative;background:#fbf5e6;padding:34px 30px 38px;box-shadow:0 10px 26px -14px rgba(58,42,32,.5),0 0 0 1px var(--line);clip-path:polygon(0 2%,6% 0,14% 1.5%,23% 0,35% 1.2%,48% 0,60% 1.5%,72% 0,84% 1.2%,93% 0,100% 1.5%,100% 98%,92% 100%,80% 98.6%,66% 100%,52% 98.6%,38% 100%,25% 98.8%,12% 100%,0 98.5%)}
+.torn h3{font-size:32px;margin-bottom:10px}
+.torn p{max-width:26em}
+.pat{height:46px;margin-bottom:18px;border:2px solid var(--ink);border-radius:4px}
+.pat.b{background:linear-gradient(90deg,transparent 0 47%,var(--ink) 47% 49%,transparent 49%) 0 0/36px 23px,linear-gradient(var(--ink) 0 2px,transparent 2px) 0 0/36px 23px,linear-gradient(90deg,transparent 0 47%,var(--ink) 47% 49%,transparent 49%) 18px 23px/36px 23px,var(--brick);background-blend-mode:normal}
+.pat.t{background:linear-gradient(90deg,#fbf5e6 0 3px,transparent 3px) 0 0/23px 23px,linear-gradient(#fbf5e6 0 3px,transparent 3px) 0 0/23px 23px,var(--teal)}
+.steps{position:relative;display:grid;gap:0;max-width:760px;margin-left:50px}
+.steps::before{content:"";position:absolute;left:-26px;top:10px;bottom:10px;border-left:3px dashed var(--ink);opacity:.45}
+.step{position:relative;padding:0 0 34px 10px}
+.step i{position:absolute;left:-46px;top:0;width:40px;height:40px;border-radius:50%;background:var(--brick);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 4px var(--paper)}
+.step h3{font-size:27px}
+.step p{max-width:34em}
+.contact{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+.box{background:#fbf5e6;border:2px solid var(--ink);border-radius:8px;padding:34px;box-shadow:8px 8px 0 var(--ink)}
+.bigphone{display:block;font-weight:700;font-size:clamp(30px,5vw,54px);text-decoration:none;color:var(--brick);white-space:nowrap;line-height:1.1;margin:6px 0 14px}
+.bigphone:hover{color:var(--brick2)}
+dl{display:grid;gap:12px}
+dt{font-family:'Caveat';font-size:23px;color:var(--teal);font-weight:700;line-height:1}
+dd{font-size:19px}
+dd a{color:var(--brick2)}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:16px;display:grid;gap:4px}
+input,textarea{font:inherit;padding:11px 12px;border:2px solid var(--ink);background:#fffdf6;border-radius:5px;min-height:46px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+footer{border-top:2px solid var(--ink);text-align:center;padding:24px 20px 92px;font-size:15px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 24px;border-radius:99px;background:var(--brick);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 8px 22px rgba(58,42,32,.45)}
+@media(max-width:900px){.hero,.two,.contact{grid-template-columns:1fr}.fab{display:inline-flex}.card3d{max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:520px){body{font-size:17px}.brand span{font-size:16px}.hw{padding:8px 12px}.hphone{padding:0 13px;font-size:16px}.hero,section{padding-left:16px;padding-right:16px}.box{padding:24px 18px;box-shadow:5px 5px 0 var(--ink)}.btn{width:100%}.steps{margin-left:44px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Stanislav Kaňák – návrh k nezávaznému posouzení</div>
+<header><div class="hw">
+ <a class="brand" href="#top" aria-label="Stanislav Kaňák, úvod"><svg viewBox="0 0 40 34" aria-hidden="true"><rect x="1" y="1" width="17" height="9" rx="2" fill="#b2492f"/><rect x="21" y="1" width="18" height="9" rx="2" fill="#b2492f"/><rect x="1" y="12.5" width="8" height="9" rx="2" fill="#b2492f"/><rect x="11" y="12.5" width="18" height="9" rx="2" fill="#b2492f"/><rect x="31" y="12.5" width="8" height="9" rx="2" fill="#b2492f"/><rect x="1" y="24" width="17" height="9" rx="2" fill="#b2492f"/><rect x="21" y="24" width="18" height="9" rx="2" fill="#2f7a80"/></svg><span>Stanislav Kaňák</span></a>
+ <a class="hphone" href="tel:+420737476275">737 476 275</a>
+</div></header>
+<main id="top">
+<div class="hero">
+ <div>
+  <span class="kick hand">zedník a obkladač z Hané</span>
+  <h1>Zeď po zdi, <span>dlaždice po dlaždici.</span></h1>
+  <p class="lead">Provádím kompletní zednické i obkladačské práce. Stačí zavolat a říct, co potřebujete.</p>
+  <div class="cta"><a class="btn fill" href="tel:+420737476275">Zavolat 737 476 275</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="card3d">
+  <div id="scene" role="img" aria-label="Trojrozměrná zeď z cihel, která se skládá po řadách, a obkládaný panel">
+   <div class="fb"><svg viewBox="0 0 300 220" width="80%" aria-hidden="true"><g fill="#b2492f"><rect x="30" y="150" width="60" height="22" rx="4"/><rect x="94" y="150" width="60" height="22" rx="4"/><rect x="62" y="124" width="60" height="22" rx="4"/><rect x="126" y="124" width="60" height="22" rx="4"/><rect x="30" y="98" width="60" height="22" rx="4"/><rect x="94" y="98" width="60" height="22" rx="4"/></g><g fill="#2f7a80"><rect x="200" y="98" width="38" height="38" rx="4"/><rect x="200" y="140" width="38" height="32" rx="4"/></g></svg></div>
+  </div>
+  <span class="note hand">zeď roste po řádcích</span>
+ </div>
+</div>
+
+<section aria-labelledby="h-prace">
+ <div class="sh"><h2 id="h-prace">Dvě řemesla v jedněch rukou</h2><span class="hand" style="font-size:26px">zednické i obkladačské práce</span></div>
+ <div class="two">
+  <article class="torn"><div class="pat b"></div><h3>Zednické práce</h3><p>Zdění, rovné stěny a pevný základ pro vše, co přijde potom. Kompletní zednické práce od začátku do konce.</p></article>
+  <article class="torn"><div class="pat t"></div><h3>Obkladačské práce</h3><p>Obklady a dlažby položené rovně a s pravidelnými spárami, aby se na ně dobře koukalo i po letech.</p></article>
+ </div>
+</section>
+
+<section aria-labelledby="h-jak" style="padding-top:20px">
+ <div class="sh"><h2 id="h-jak">Jak to chodí</h2><span class="hand" style="font-size:26px">žádná věda</span></div>
+ <div class="steps">
+  <div class="step"><i>1</i><h3>Ozvete se</h3><p>Zavoláte, nebo napíšete e-mail.</p></div>
+  <div class="step"><i>2</i><h3>Řeknete, co potřebujete</h3><p>Popíšete práci a domluvíme se, jak dál.</p></div>
+  <div class="step"><i>3</i><h3>Práce je hotová</h3><p>Pevná zeď, rovný obklad, spokojený majitel.</p></div>
+ </div>
+</section>
+
+<section id="kontakt" aria-labelledby="h-kon">
+ <div class="sh"><h2 id="h-kon">Ozvěte se</h2><span class="hand" style="font-size:26px">zvednu to rád</span></div>
+ <div class="contact">
+  <div class="box">
+   <a class="bigphone" href="tel:+420737476275">+420 737 476 275</a>
+   <dl>
+    <div><dt>e-mail</dt><dd><a href="mailto:kanakstanislav@seznam.cz">kanakstanislav@seznam.cz</a></dd></div>
+    <div><dt>adresa</dt><dd>Světničky 115<br>798 16 Čelechovice na Hané<br><a href="https://mapy.cz/zakladni?q=Sv%C4%9Btni%C4%8Dky%20115%2C%20798%2016%20%C4%8Celechovice%20na%20Han%C3%A9" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+   </dl>
+  </div>
+  <form id="f" class="box" aria-label="Poptávka">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete<textarea name="zprava" required></textarea></label>
+   <button class="btn fill" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Stanislav Kaňák · Světničky 115, Čelechovice na Hané · zednické a obkladačské práce</footer>
+<a class="fab" href="tel:+420737476275">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:kanakstanislav@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function start(){
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){return;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(34,1,.1,50);
+ const sun=new THREE.DirectionalLight(0xfff0d8,1.5);sun.position.set(3.5,6,5);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:5,bottom:-3,near:1,far:20});sun.shadow.bias=-.0006;sun.shadow.radius=4;
+ scene.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.28}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const root=new THREE.Group();scene.add(root);
+ const COLS=6,ROWS=9,px=.58,py=.24,Wd=COLS*px;
+ const mortar=new THREE.Mesh(new RoundedBoxGeometry(Wd+.02,ROWS*py+.04,.2,2,.02),new THREE.MeshStandardMaterial({color:0xd7cbb4,roughness:1}));
+ mortar.position.set(0,ROWS*py/2,-.02);mortar.castShadow=mortar.receiveShadow=true;root.add(mortar);
+ const bricks=[];
+ const mk=(x,r,w,i)=>{
+  const c=new THREE.Color().setHSL(.03+Math.random()*.02,.62+Math.random()*.12,.3+Math.random()*.06);
+  const m=new THREE.Mesh(new RoundedBoxGeometry(w,.215,.3,3,.045),new THREE.MeshPhysicalMaterial({color:c,roughness:.82,clearcoat:.05}));
+  m.castShadow=m.receiveShadow=true;m.userData={x,y:.12+r*py,start:r*.72+i*.07,rz:(Math.random()-.5)*.5};
+  m.position.set(x,m.userData.y,.02);root.add(m);bricks.push(m);
+ };
+ for(let r=0;r<ROWS;r++){
+  if(r%2===0){for(let i=0;i<COLS;i++)mk(-Wd/2+px*(i+.5),r,.56,i);}
+  else{mk(-Wd/2+px/4,r,.27,0);for(let i=0;i<COLS-1;i++)mk(-Wd/2+px*(i+1),r,.56,i+1);mk(Wd/2-px/4,r,.27,COLS);}
+ }
+ const slab=new THREE.Mesh(new RoundedBoxGeometry(1.42,ROWS*py+.04,.16,3,.03),new THREE.MeshStandardMaterial({color:0xcbbfa6,roughness:.9}));
+ const sx=Wd/2+1.05;slab.position.set(sx,ROWS*py/2,-.05);slab.castShadow=slab.receiveShadow=true;root.add(slab);
+ const tiles=[];
+ for(let r=0;r<5;r++)for(let c=0;c<3;c++){
+  const t=new THREE.Mesh(new RoundedBoxGeometry(.4,.4,.06,3,.02),new THREE.MeshPhysicalMaterial({color:(r+c)%2?0x2f7a80:0x3d9097,roughness:.15,clearcoat:1,clearcoatRoughness:.05}));
+  t.castShadow=t.receiveShadow=true;t.userData={x:sx+(c-1)*.455,y:.25+r*.43,start:1.2+r*.6+c*.2};t.position.set(t.userData.x,t.userData.y,.07);root.add(t);tiles.push(t);
+ }
+ // zednická lžíce
+ const trowel=new THREE.Group();
+ const bs=new THREE.Shape();bs.moveTo(0,.34);bs.quadraticCurveTo(.2,.05,.17,-.17);bs.lineTo(-.17,-.17);bs.quadraticCurveTo(-.2,.05,0,.34);
+ const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.015,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:3,curveSegments:16}),new THREE.MeshPhysicalMaterial({color:0xe4e7ea,metalness:.55,roughness:.35}));
+ blade.castShadow=true;trowel.add(blade);
+ const h=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.035,0],[.045,.05],[.04,.26],[.05,.3],[0,.31]].map(p=>new THREE.Vector2(p[0],p[1])),16),new THREE.MeshStandardMaterial({color:0x8a5530,roughness:.6}));
+ h.rotation.x=-Math.PI/2;h.position.set(0,-.17,-.04);h.castShadow=true;trowel.add(h);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.2,8),new THREE.MeshStandardMaterial({color:0xaaaaaa,metalness:1,roughness:.3}));neck.rotation.x=Math.PI/2;neck.position.set(0,-.1,-.02);trowel.add(neck);
+ trowel.scale.setScalar(1.15);root.add(trowel);
+ root.position.x=-.45;
+ let mx=0,my=0,tmx=0,tmy=0;
+ addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;},{passive:true});
+ function fit(){
+  const w=host.clientWidth,hh=host.clientHeight;renderer.setSize(w,hh,false);cam.aspect=w/hh;
+  const need=7,d=Math.max(7.4,(need/2)/(Math.tan(cam.fov*Math.PI/360)*cam.aspect));cam.userData.d=d;cam.updateProjectionMatrix();
+ }
+ new ResizeObserver(fit).observe(host);fit();
+ const ease=p=>1-Math.pow(1-p,3);
+ const T=15;
+ function pose(t){
+  const L=t%T;const fall=L>12.6?Math.max(0,1-(L-12.6)/1.2):1;
+  let last=null;
+  for(const b of bricks){
+   const p=Math.min(1,Math.max(0,(L-b.userData.start)/.55));
+   b.visible=p>0&&fall>0;const e=ease(p);
+   b.position.y=b.userData.y+(1-e)*1.9;b.rotation.z=(1-e)*b.userData.rz;b.scale.setScalar(fall);
+   if(p>0&&p<1)last=b;
+  }
+  for(const m of tiles){
+   const p=Math.min(1,Math.max(0,(L-m.userData.start)/.6));
+   m.visible=p>0&&fall>0;const e=ease(p);m.rotation.x=(1-e)*1.4;m.position.z=.07+(1-e)*.5;m.scale.setScalar(fall);
+  }
+  const lr=Math.min(ROWS-1,Math.floor(L/.72));
+  const tx=-Wd/2+((Math.sin(t*1.3)+1)/2)*Wd;
+  trowel.position.set(tx,Math.min(.12+(lr+1)*py+.2,ROWS*py+.25)+.06*Math.sin(t*3),.55);
+  trowel.rotation.set(.35,0,Math.sin(t*1.3)*.25-.55);
+  trowel.visible=fall>0&&L>.3&&L<12.6;
+ }
+ function render(t){
+  mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+  root.rotation.y=-.3+mx*.18;
+  cam.position.set(mx*.5,2.3+my*-.3,cam.userData.d);cam.lookAt(-.3,1.05,0);
+  renderer.render(scene,cam);
+ }
+ if(reduce){pose(11);render(0);}
+ else renderer.setAnimationLoop(ms=>{const t=ms/1000;pose(t);render(t);});
+ document.documentElement.classList.add('gl');
+}
+start();
+</script>
+</body>
+</html>

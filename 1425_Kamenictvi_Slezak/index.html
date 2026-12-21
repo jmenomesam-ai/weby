@@ -41,9 +41,8 @@ h1{font-size:clamp(2.7rem,5.8vw,5.2rem);margin:1rem 0}
 .row em{font-family:'Newsreader',serif;font-style:italic;font-size:2.2rem;color:var(--red);line-height:1}
 .row h3{font-size:1.5rem;margin-bottom:.3rem;letter-spacing:-.02em}
 .row p{color:var(--grey);max-width:38rem}
-.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;padding:0 clamp(1rem,4vw,3.5rem) 5rem;align-items:end}
-.gal figure img{width:100%;display:block;object-fit:cover;aspect-ratio:3/4}
-.gal figure:first-child img{aspect-ratio:4/5}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:0 clamp(1rem,4vw,3.5rem) 5rem;align-items:end}
+.gal figure img{width:100%;display:block;object-fit:cover;aspect-ratio:4/5}
 .gal figcaption{font-size:.85rem;color:var(--grey);margin-top:.5rem}
 .contact{background:var(--red);color:#fff;padding:5rem clamp(1rem,4vw,3.5rem) 6rem}
 .cin{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1200px}
@@ -57,7 +56,7 @@ textarea{min-height:110px;resize:vertical}
 .contact .btn{background:var(--ink)}.contact .btn:hover{background:#fff;color:var(--ink)}
 footer{background:var(--ink);color:#a9a69f;font-size:.88rem;padding:1rem clamp(1rem,4vw,3.5rem) 5rem}
 .fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;min-height:54px;padding:0 1.4rem;align-items:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px #0006}
-@media(max-width:860px){.hero,.idx,.cin{grid-template-columns:1fr}.hl{padding-right:0}.hr{min-height:440px}.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:1/-1}.fab{display:inline-flex}}
+@media(max-width:860px){.hero,.idx,.cin{grid-template-columns:1fr}.hl{padding-right:0}.hr{min-height:440px}.gal{grid-template-columns:1fr 1fr;gap:.6rem}.fab{display:inline-flex}}
 @media(max-width:440px){.hcall{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -79,7 +78,7 @@ footer{background:var(--ink);color:#a9a69f;font-size:.88rem;padding:1rem clamp(1
     <div><a class="btn" href="tel:+420734504649">Zavolat do kamenictví</a></div>
   </div>
   <div class="hr">
-    <div id="scene" role="img" aria-label="Žulové schody a leštěná deska s pozlacenými písmeny">
+    <div id="scene" role="img" aria-label="Hrob s žulovým obrubníkem a leštěným pomníkem se zlaceným nápisem">
       <svg class="fb" viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="560" fill="#e6e3dc"/><g fill="#bdbab2" stroke="#8d8a83" stroke-width="2"><rect x="150" y="420" width="400" height="40"/><rect x="190" y="380" width="360" height="40"/><rect x="230" y="340" width="320" height="40"/><rect x="270" y="300" width="280" height="40"/></g><rect x="300" y="170" width="220" height="130" rx="10" fill="#15151a"/><rect x="330" y="205" width="160" height="8" fill="#d6ad4f"/><rect x="345" y="235" width="130" height="8" fill="#d6ad4f"/></svg>
     </div>
   </div>
@@ -90,14 +89,13 @@ footer{background:var(--ink);color:#a9a69f;font-size:.88rem;padding:1rem clamp(1
   <div>
     <div class="row"><em>01</em><div><h3>Nápisy</h3><p>Sekání, zlacení a stříbření nápisů.</p></div></div>
     <div class="row"><em>02</em><div><h3>Hroby</h3><p>Kompletní realizace hrobů včetně základu.</p></div></div>
-    <div class="row"><em>03</em><div><h3>Terazzo</h3><p>Renovace teracových dílů včetně spárování, tmelení a impregnace.</p></div></div>
+    <div class="row"><em>03</em><div><h3>Terazzo</h3><p>Renovace teracových dílů.</p></div></div>
   </div>
 </section>
 
 <div class="gal">
   <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gX_6/CCPsL.jpeg?fl=res,1200,,3" alt="Venkovní schodiště z kamene před rodinným domem" loading="lazy"><figcaption>Kamenné schodiště</figcaption></figure>
   <figure><img src="https://d48-a.sdn.cz/d_48/c_img_QN_BB/uzYBU1.jpeg?fl=res,1200,,3" alt="Nové kamenné schody ke vchodu domu" loading="lazy"><figcaption>Nové schody ke vchodu</figcaption></figure>
-  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gX_4/uRJSk.jpeg?fl=res,1200,,3" alt="Schodiště z kamene a dlážděný chodník" loading="lazy"><figcaption>Schody a dlažba</figcaption></figure>
 </div>
 
 <section class="contact" id="kontakt">
@@ -155,24 +153,32 @@ function start(){
   const gold=new THREE.MeshPhysicalMaterial({color:0xe0b45a,metalness:1,roughness:0.22});
   const silver=new THREE.MeshPhysicalMaterial({color:0xd8dce0,metalness:1,roughness:0.2});
   const root=new THREE.Group();scene.add(root);
-  const steps=[];
-  for(let i=0;i<6;i++){const w=6.2-i*0.0,d=1.1;const s=new THREE.Mesh(new RoundedBoxGeometry(w,0.38,d,6,0.05),granite);s.position.set(0,0.19+i*0.38,-i*d*0.82);s.castShadow=s.receiveShadow=true;root.add(s);steps.push(s);}
-  // deska s nápisem na horním schodu
-  const plate=new THREE.Mesh(new RoundedBoxGeometry(3.6,2.4,0.3,6,0.06),black);plate.position.set(0,0.38*6+1.2,-4.6);plate.castShadow=true;root.add(plate);
-  const lines=[[2.4,0.14,0.5],[1.9,0.1,0.15],[2.2,0.1,-0.15],[1.2,0.1,-0.55]];
-  lines.forEach(([w,h,y],i)=>{const l=new THREE.Mesh(new RoundedBoxGeometry(w,h,0.06,3,0.025),i===3?silver:gold);l.position.set(0,0.38*6+1.2+y,-4.6+0.17);root.add(l);});
-  const stand=new THREE.Mesh(new RoundedBoxGeometry(3.9,0.2,0.8,4,0.05),granite);stand.position.set(0,0.38*6+0.1,-4.6);stand.castShadow=true;root.add(stand);
+  // hrob: obrubník, štěrk, krycí deska, podstavec a pomník se zlaceným nápisem
+  const gravelCv=document.createElement('canvas');gravelCv.width=gravelCv.height=128;const gx=gravelCv.getContext('2d');gx.fillStyle='#6b6a66';gx.fillRect(0,0,128,128);
+  for(let i=0;i<900;i++){const v=70+Math.random()*110|0;gx.fillStyle=`rgb(${v},${v},${v-4})`;gx.beginPath();gx.arc(Math.random()*128,Math.random()*128,1+Math.random()*2.4,0,7);gx.fill();}
+  const gtex=new THREE.CanvasTexture(gravelCv);gtex.wrapS=gtex.wrapT=THREE.RepeatWrapping;gtex.repeat.set(3,4);gtex.colorSpace=THREE.SRGBColorSpace;
+  const gravel=new THREE.Mesh(new RoundedBoxGeometry(4.5,0.2,6.0,2,0.03),new THREE.MeshStandardMaterial({map:gtex,roughness:0.95}));gravel.position.y=0.1;gravel.receiveShadow=true;root.add(gravel);
+  [[-2.42,0,0.3,6.3],[2.42,0,0.3,6.3]].forEach(([x,,w,l])=>{const k=new THREE.Mesh(new RoundedBoxGeometry(w,0.36,l,5,0.07),granite);k.position.set(x,0.18,0);k.castShadow=k.receiveShadow=true;root.add(k);});
+  [-3.0,3.0].forEach(z=>{const k=new THREE.Mesh(new RoundedBoxGeometry(5.1,0.36,0.3,5,0.07),granite);k.position.set(0,0.18,z);k.castShadow=k.receiveShadow=true;root.add(k);});
+  const cover=new THREE.Mesh(new RoundedBoxGeometry(3.7,0.14,2.4,5,0.05),black);cover.position.set(0,0.27,0.5);cover.castShadow=cover.receiveShadow=true;root.add(cover);
+  [[0.9,2.2],[0.4,1.5]].forEach(([z,w],i)=>{const l=new THREE.Mesh(new RoundedBoxGeometry(w,0.02,0.07,2,0.01),gold);l.position.set(0,0.35,0.5+(i?0.35:-0.25));root.add(l);});
+  const base=new THREE.Mesh(new RoundedBoxGeometry(3.6,0.55,0.95,6,0.07),granite);base.position.set(0,0.47,-2.2);base.castShadow=base.receiveShadow=true;root.add(base);
+  const sh=new THREE.Shape();const W=1.4,H=2.3,R=0.45;sh.moveTo(-W,0);sh.lineTo(W,0);sh.lineTo(W,H-R);sh.quadraticCurveTo(W,H,W-R,H);sh.lineTo(-W+R,H);sh.quadraticCurveTo(-W,H,-W,H-R);sh.lineTo(-W,0);
+  const slab=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.3,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.06,bevelSegments:6,curveSegments:24}),black);slab.position.set(0,0.75,-2.35);slab.castShadow=slab.receiveShadow=true;root.add(slab);
+  const golds=[];
+  [[1.5,0.12,1.55],[1.9,0.08,1.2],[1.6,0.08,0.95],[0.9,0.08,0.55]].forEach(([w,h,y],i)=>{const l=new THREE.Mesh(new RoundedBoxGeometry(w,h,0.05,3,0.02),i===3?silver:gold);l.position.set(0,0.75+y,-2.35+0.37);root.add(l);golds.push(l);});
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.03,16,48),gold);rim.position.set(0,0.75+1.95,-2.35+0.37);root.add(rim);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:0.2}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;root.add(floor);
-  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,1.15/camera.aspect);camera.position.set(0,6.5*f,15*f);camera.lookAt(0,2.4,-2);}
+  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,1.15/camera.aspect);camera.position.set(0,5.6*f,13.2*f);camera.lookAt(0,camera.aspect<1?-0.3:1.2,-0.4);}
   new ResizeObserver(size).observe(host);size();
   let mx=0,my=0,sx=0,sy=0;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;},{passive:true});
   const clock=new THREE.Clock();
   function update(t){
     sx+=(mx-sx)*0.05;sy+=(my-sy)*0.05;
-    root.rotation.y=-0.55+Math.sin(t*0.25)*0.18+sx*0.5;
-    steps.forEach((s,i)=>{s.position.y=0.19+i*0.38+Math.max(0,Math.sin(t*1.1-i*0.55))*0.06;});
-    camera.position.y=camera.position.y*0.95+(6.5-sy*2.5)*0.05;camera.lookAt(0,2.4,-2);
+    root.rotation.y=-0.6+Math.sin(t*0.25)*0.2+sx*0.5;
+    gold.emissive=new THREE.Color(0xc9962d);gold.emissiveIntensity=0.12+0.1*Math.sin(t*1.4);
+    camera.position.y=camera.position.y*0.95+(5.6*Math.max(1,1.15/camera.aspect)-sy*2)*0.05;camera.lookAt(0,camera.aspect<1?-0.3:1.2,-0.4);
   }
   function tick(){update(clock.getElapsedTime());renderer.render(scene,camera);if(!reduce)requestAnimationFrame(tick);}
   if(reduce){update(1.2);renderer.render(scene,camera);}else{tick();}

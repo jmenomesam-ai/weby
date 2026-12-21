@@ -30,7 +30,7 @@ h1 em{color:#6b7a63}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:.7rem 1.8rem;border-radius:0;font:inherit;font-weight:500;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
 .btn.p{background:var(--ink);color:#fff}
 .addr{font-size:.9rem;color:#5b6256;font-weight:300}
-.r{background:linear-gradient(180deg,#d6e0cf,var(--sage));position:relative;overflow:hidden;min-height:440px;display:grid;place-items:center}
+.r{background:linear-gradient(180deg,#d6e0cf,var(--sage));position:relative;overflow:hidden;min-height:440px;display:grid;place-items:end center;padding-top:2.5rem}
 .arch{position:relative;width:min(86%,520px);aspect-ratio:3/4;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#f5efe3,var(--wood));overflow:hidden;box-shadow:0 30px 60px -30px rgba(43,47,42,.5)}
 .arch canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fb{position:absolute;inset:0;display:none;place-items:center}.nogl .fb{display:grid}
@@ -94,20 +94,19 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
-const cam=new THREE.PerspectiveCamera(30,1,.1,60);cam.position.set(0,4.2,12.2);
+const cam=new THREE.PerspectiveCamera(30,1,.1,60);cam.position.set(0,3.6,10.4);
 const sun=new THREE.DirectionalLight(0xfff3e0,2.4);sun.position.set(-4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
 Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:20});scene.add(sun);
 const woodM=new THREE.MeshPhysicalMaterial({color:0xcaa77a,roughness:.55,clearcoat:.15});
 const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transparent:true,opacity:.28,clearcoat:1,side:THREE.DoubleSide});
 const prof=a=>a.map(([x,y])=>new THREE.Vector2(x,y));
-const bodyP=prof([[0,0],[.5,0],[.56,.06],[.58,.2],[.58,1.1],[.52,1.26],[.22,1.34],[.22,1.5],[.18,1.5],[.18,1.34]]);
-const capP=prof([[0,1.45],[.27,1.45],[.3,1.55],[.3,2.0],[.25,2.12],[0,2.12]]);
+const bodyP=prof([[0,0],[.44,0],[.5,.05],[.52,.18],[.52,1.05],[.48,1.22],[.3,1.3],[.2,1.38],[.2,1.5],[.17,1.5],[.17,1.38]]);
+const capP=prof([[0,1.34],[.23,1.34],[.265,1.4],[.265,2.25],[.23,2.33],[0,2.33]]);
 function bottle(color,h){const g=new THREE.Group();
  const body=new THREE.Mesh(new THREE.LatheGeometry(bodyP,64),glass);g.add(body);
- const liq=new THREE.Mesh(new THREE.LatheGeometry(prof([[0,.04],[.52,.04],[.54,.2],[.54,.95],[.5,1.1],[.2,1.2],[0,1.2]]),64),new THREE.MeshPhysicalMaterial({color,roughness:.2,clearcoat:1}));
+ const liq=new THREE.Mesh(new THREE.LatheGeometry(prof([[0,.04],[.42,.04],[.47,.1],[.48,.2],[.48,.95],[.44,1.1],[.26,1.2],[0,1.22]]),64),new THREE.MeshPhysicalMaterial({color,roughness:.18,clearcoat:1}));
  liq.castShadow=true;g.add(liq);
  const cap=new THREE.Mesh(new THREE.LatheGeometry(capP,48),woodM);cap.castShadow=true;g.add(cap);
- const brush=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,12),new THREE.MeshStandardMaterial({color:0x222222}));brush.position.y=1.3;g.add(brush);
  g.scale.setScalar(h);return g}
 const grp=new THREE.Group();scene.add(grp);
 const b1=bottle(0xa9b8a0,1.15),b2=bottle(0xe8b4a6,1.05),b3=bottle(0xd8c7a6,.85);
@@ -124,7 +123,7 @@ function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(
 new ResizeObserver(size).observe(stage);size();
 const clock=new THREE.Clock();
 function draw(t){grp.rotation.y=t*.18+mx*.5;b1.children[0].rotation.y=0;file.position.y=.35+Math.sin(t*1.2)*.05;
- cam.position.y=4.2-my*.8;cam.lookAt(0,1.3,0);renderer.render(scene,cam)}
+ cam.position.y=3.6-my*.6;cam.lookAt(0,1.15,0);renderer.render(scene,cam)}
 if(reduce){draw(.8)}else{renderer.setAnimationLoop(()=>draw(clock.getElapsedTime()))}
 }catch(err){stage.classList.add('nogl');console.warn(err)}
 </script>

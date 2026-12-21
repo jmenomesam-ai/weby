@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektroinstalace Miroslav Koudelka – Malé Hradisko</title>
+<meta name="description" content="Elektroinstalace Miroslav Koudelka, Malé Hradisko: elektroinstalace, hromosvody a solární (fotovoltaické) elektrárny.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#29324d;--sun:#ffc938;--peach:#ffdcc0;--sky:#cfeaff;--mint:#d6f2e2;--lav:#e7ddff;--soft:#59617c;--cream:#fffaf2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Literata',Georgia,serif;color:var(--soft);background:linear-gradient(180deg,var(--cream),#fff4e2 40%,#fdf0ff 100%);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Outfit',sans-serif;font-weight:600;color:var(--ink);margin:0;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid #4a6cff;outline-offset:3px;border-radius:12px}
+.strip{background:var(--ink);color:#e8ecff;font-family:'Outfit',sans-serif;font-size:.8rem;text-align:center;padding:.45rem 1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,5vw,4rem)}
+header b{font-family:'Outfit',sans-serif;font-weight:600;color:var(--ink);font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.7rem;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:600;border:0;cursor:pointer;font-size:1rem;white-space:nowrap}
+.btn:hover{background:#3b4770}
+.btn.sun{background:var(--sun);color:#3b2d00;box-shadow:0 12px 28px -10px rgba(255,201,56,.9)}
+.btn.sun:hover{background:#ffd65e}
+.hero{text-align:center;padding:1rem clamp(1rem,5vw,4rem) 0}
+.pill{display:inline-block;background:var(--mint);color:#1c6a47;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;padding:.35rem 1rem;border-radius:999px;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.4rem,4.4vw,3.7rem);max-width:22ch;margin:0 auto}
+.hero h1 span{background:linear-gradient(100deg,#ff9f40,#ffc938 50%,#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.l{font-size:1.1rem;max-width:62ch;margin:.8rem auto 1.1rem}
+.row{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap}
+.orbit{position:relative;width:min(620px,88vw,max(320px,calc(100vh - 340px)));margin:1.6rem auto 0;aspect-ratio:1/1}
+.circle{position:absolute;inset:6%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff7d6 0%,var(--sky) 55%,#b9d9f7 100%);box-shadow:0 40px 80px -40px rgba(41,50,77,.5),inset 0 0 0 10px rgba(255,255,255,.7)}
+.orbit::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(41,50,77,.25)}
+.orbit::after{content:"";position:absolute;inset:-2%;border-radius:50%;border:1px solid rgba(255,201,56,.7)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene.nogl::after{content:"";position:absolute;left:20%;right:20%;top:30%;bottom:20%;border-radius:20px;background:linear-gradient(135deg,#27407a,#4a6cff)}
+.tag{position:absolute;background:#fff;color:var(--ink);font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;padding:.55rem 1.1rem;border-radius:999px;box-shadow:0 14px 28px -14px rgba(41,50,77,.55);white-space:nowrap;z-index:2}
+.t1{left:-2%;top:30%}.t2{right:-3%;top:46%}.t3{left:6%;bottom:10%}
+section{padding:clamp(3rem,7vw,5.5rem) clamp(1rem,5vw,4rem)}
+.wrap{max-width:1100px;margin:0 auto}
+.wrap > h2{font-size:clamp(2rem,4.4vw,3.4rem);text-align:center;margin-bottom:2.4rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.card{border-radius:44px;padding:2.2rem 1.8rem;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end}
+.card:nth-child(1){background:linear-gradient(160deg,var(--peach),#fff0e0)}
+.card:nth-child(2){background:linear-gradient(160deg,var(--lav),#f6f1ff);margin-top:2rem}
+.card:nth-child(3){background:linear-gradient(160deg,var(--mint),#f0fbf5)}
+.card i{font-style:normal;font-size:2.4rem;margin-bottom:auto}
+.card h3{font-size:1.6rem;margin-bottom:.4rem}
+.card p{margin:0;font-size:.98rem}
+.rate{max-width:720px;margin:0 auto;text-align:center;font-family:'Outfit',sans-serif;font-weight:600;color:var(--ink);background:#fff;border-radius:999px;padding:1.1rem 1.6rem;box-shadow:0 14px 30px -18px rgba(41,50,77,.5)}
+.rate b{color:#f0a000;letter-spacing:.1em;margin-right:.6rem}
+.contact{background:linear-gradient(160deg,#fff1c9,var(--peach));border-radius:clamp(36px,6vw,80px);margin:0 clamp(.5rem,2vw,2rem) 2rem;padding:clamp(2rem,5vw,4.5rem)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);max-width:1050px;margin:0 auto}
+.contact h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:1rem}
+.bigtel{display:block;font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(1.6rem,7.2vw,3.1rem);color:var(--ink);text-decoration:none;white-space:nowrap;margin:.3rem 0 1rem}
+.bigtel:hover{color:#4a6cff}
+.contact p{margin:.25rem 0;overflow-wrap:anywhere;color:var(--ink)}
+.contact p a{font-weight:500;text-decoration-thickness:2px;text-underline-offset:4px}
+form{display:grid;gap:.9rem;background:rgba(255,255,255,.75);padding:clamp(1.2rem,3vw,2rem);border-radius:32px}
+label{display:grid;gap:.3rem;font-family:'Outfit',sans-serif;font-weight:600;color:var(--ink);font-size:.85rem}
+input,textarea{font:inherit;color:var(--ink);border:2px solid #f0dcc0;border-radius:18px;padding:.8rem 1rem;min-height:46px;background:#fff;width:100%}
+textarea{min-height:100px;resize:vertical}
+footer{text-align:center;font-size:.82rem;padding:1.2rem 1rem 5rem}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 1.5rem;align-items:center;border-radius:999px;background:var(--sun);color:#3b2d00;font-family:'Outfit',sans-serif;font-weight:700;text-decoration:none;box-shadow:0 14px 28px -8px rgba(41,50,77,.5)}
+@media(max-width:860px){
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .card:nth-child(2){margin-top:0}
+ .cg{grid-template-columns:minmax(0,1fr)}
+ .fab{display:inline-flex}
+ .orbit{width:88vw}
+ .t1{left:0;top:22%}.t2{right:0;top:40%}.t3{left:4%;bottom:6%}
+ .tag{font-size:.78rem;padding:.45rem .9rem}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Elektroinstalace Miroslav Koudelka – návrh k nezávaznému posouzení</div>
+<header>
+ <b>Miroslav Koudelka</b>
+ <a class="btn" href="tel:+420603555548">603 555 548</a>
+</header>
+
+<main>
+<div class="hero">
+ <span class="pill">Elektrikář · Malé Hradisko</span>
+ <h1>Slunce na střeše, <span>proud v zásuvce</span></h1>
+ <p class="l">Miroslav Koudelka provádí elektroinstalace, hromosvody a solární (fotovoltaické) elektrárny.</p>
+ <div class="row"><a class="btn sun" href="tel:+420603555548">Zavolat 603 555 548</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ <div class="orbit">
+  <div class="circle"><div id="scene" aria-hidden="true"></div></div>
+  <span class="tag t1">Elektroinstalace</span>
+  <span class="tag t2">Hromosvody</span>
+  <span class="tag t3">Fotovoltaika</span>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>Tři věci pod jednou střechou</h2>
+  <div class="cards">
+   <div class="card"><i>🔌</i><h3>Elektroinstalace</h3><p>Rozvody a zapojení elektřiny v domě.</p></div>
+   <div class="card"><i>⚡</i><h3>Hromosvody</h3><p>Ochrana budovy před úderem blesku.</p></div>
+   <div class="card"><i>☀️</i><h3>Fotovoltaické elektrárny</h3><p>Solární elektrárna, která vyrábí proud ze slunce.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="rate"><b>★★★★★</b>100 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="cg">
+  <div>
+   <h2>Ozvěte se</h2>
+   <a class="bigtel" href="tel:+420603555548">+420 603 555 548</a>
+   <p><a href="mailto:koudak01@email.cz">koudak01@email.cz</a></p>
+   <p>Malé Hradisko 181, 798 49</p>
+   <p><a href="https://mapy.cz/zakladni?q=Mal%C3%A9%20Hradisko%20181%2C%20798%2049" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+   <label>Zpráva<textarea name="zprava" required></textarea></label>
+   <button class="btn sun" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Elektroinstalace Miroslav Koudelka · Malé Hradisko 181, 798 49</footer>
+<a class="fab" href="tel:+420603555548" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = e.target;
+  const body = 'Dobrý den,\n\n' + f.zprava.value + '\n\nJméno: ' + f.jmeno.value + '\nTelefon: ' + f.tel.value;
+  location.href = 'mailto:koudak01@email.cz?subject=' + encodeURIComponent('Poptávka z webu') + '&body=' + encodeURIComponent(body);
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function cellTex(){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 256, 160); g.addColorStop(0, '#1d3a78'); g.addColorStop(1, '#3a5fc0');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 160);
+  x.strokeStyle = 'rgba(210,225,255,0.55)'; x.lineWidth = 2;
+  for(let i = 1; i < 6; i++){ x.beginPath(); x.moveTo(i * 256/6, 0); x.lineTo(i * 256/6, 160); x.stroke(); }
+  for(let j = 1; j < 4; j++){ x.beginPath(); x.moveTo(0, j * 40); x.lineTo(256, j * 40); x.stroke(); }
+  x.strokeStyle = 'rgba(230,240,255,0.9)'; x.lineWidth = 3; x.strokeRect(2, 2, 252, 156);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function tileTex(){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const x = c.getContext('2d'); x.fillStyle = '#c9694a'; x.fillRect(0, 0, 256, 256);
+  for(let r = 0; r < 8; r++){
+    x.fillStyle = r % 2 ? '#bd5d40' : '#d37452'; x.fillRect(0, r * 32, 256, 28);
+    x.fillStyle = 'rgba(70,25,10,0.35)'; x.fillRect(0, r * 32 + 28, 256, 4);
+    for(let k = 0; k < 8; k++){ x.fillStyle = 'rgba(70,25,10,0.2)'; x.fillRect(k * 32 + (r % 2) * 16, r * 32, 2, 28); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return t;
+}
+function glowTex(c0){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, c0); g.addColorStop(1, 'rgba(255,210,90,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+function boot(){
+  const host = document.getElementById('scene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
+  catch(err){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.75;
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  cam.position.set(0, 1.2, 15); cam.lookAt(0, 0.2, 0);
+
+  const sunL = new THREE.DirectionalLight(0xfff0c8, 3);
+  sunL.castShadow = true; sunL.shadow.mapSize.set(1024, 1024); sunL.shadow.radius = 5;
+  Object.assign(sunL.shadow.camera, { left:-5, right:5, top:5, bottom:-5, near:1, far:30 });
+  scene.add(sunL);
+
+  const rig = new THREE.Group(); scene.add(rig);
+  const roofG = new THREE.Group(); roofG.rotation.x = -0.62; roofG.position.y = -0.5; rig.add(roofG);
+  const plate = new THREE.Mesh(new RoundedBoxGeometry(5.6, 3.8, 0.3, 4, 0.08), new THREE.MeshPhysicalMaterial({ map:tileTex(), roughness:0.75 }));
+  plate.castShadow = true; plate.receiveShadow = true; roofG.add(plate);
+
+  const cell = cellTex();
+  const frameM = new THREE.MeshPhysicalMaterial({ color:0xdfe5ee, metalness:1, roughness:0.3 });
+  const panels = [];
+  for(let r = 0; r < 2; r++){
+    for(let c = 0; c < 3; c++){
+      const g = new THREE.Group(); g.position.set(-1.7 + c * 1.7, -0.85 + r * 1.1, 0.25); roofG.add(g);
+      const fr = new THREE.Mesh(new RoundedBoxGeometry(1.6, 1.0, 0.08, 3, 0.02), frameM); fr.castShadow = true; g.add(fr);
+      const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.9), new THREE.MeshPhysicalMaterial({ map:cell, roughness:0.12, clearcoat:1, clearcoatRoughness:0.05, metalness:0.2 }));
+      gl.position.z = 0.045; g.add(gl); panels.push(gl);
+    }
+  }
+  // hromosvod
+  const brass = new THREE.MeshPhysicalMaterial({ color:0xc9a04a, metalness:1, roughness:0.25 });
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.045, 1.5, 16), brass);
+  rod.rotation.x = Math.PI/2; rod.position.set(2.4, 1.5, 0.95); rod.castShadow = true; roofG.add(rod);
+  const rb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 10), brass); rb.position.set(2.4, 1.5, 1.7); roofG.add(rb);
+  // kabel
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.6,-1.4,0.3), new THREE.Vector3(1.8,-1.6,0.25), new THREE.Vector3(2.9,-1.2,0.2), new THREE.Vector3(3.6,-0.6,-0.2)]), 40, 0.04, 8, false), new THREE.MeshPhysicalMaterial({ color:0x1b1d26, roughness:0.5 }));
+  roofG.add(cable);
+  const pulses = [];
+  const cv = cable.geometry;
+  const cc = new THREE.CatmullRomCurve3([new THREE.Vector3(0.6,-1.4,0.34), new THREE.Vector3(1.8,-1.6,0.3), new THREE.Vector3(2.9,-1.2,0.26), new THREE.Vector3(3.6,-0.6,-0.1)]);
+  for(let i = 0; i < 4; i++){
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), new THREE.MeshBasicMaterial({ color:0xffe27a }));
+    roofG.add(p); pulses.push({ m:p, t:i/4 });
+  }
+  cv.dispose();
+
+  // slunce
+  const sunM = new THREE.Mesh(new THREE.SphereGeometry(0.7, 40, 28), new THREE.MeshBasicMaterial({ color:0xffd24a, toneMapped:false }));
+  rig.add(sunM);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex('rgba(255,244,190,0.95)'), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+  halo.scale.set(4.2, 4.2, 1); sunM.add(halo);
+  const rays = new THREE.Group(); sunM.add(rays);
+  for(let i = 0; i < 12; i++){
+    const r = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.28, 4, 8), new THREE.MeshBasicMaterial({ color:0xffc12e, toneMapped:false }));
+    const a = i/12 * Math.PI * 2; r.position.set(Math.cos(a) * 1.05, Math.sin(a) * 1.05, 0); r.rotation.z = a - Math.PI/2; rays.add(r);
+  }
+  // mráčky
+  const cm = new THREE.MeshPhysicalMaterial({ color:0xffffff, emissive:0xaab6c8, roughness:1, transparent:true, opacity:0.95 });
+  const clouds = [];
+  [[-3.2, 2.4, -2],[3.4, 2.9, -3]].forEach(function(p, k){
+    const g = new THREE.Group(); g.position.set(p[0], p[1], p[2]);
+    [[0,0,0.55],[0.6,-0.05,0.42],[-0.6,-0.05,0.42]].forEach(function(q){ const s = new THREE.Mesh(new THREE.SphereGeometry(q[2], 18, 12), cm); s.position.set(q[0], q[1], 0); s.scale.y = 0.75; g.add(s); });
+    rig.add(g); clouds.push({ g:g, sp:0.15 + k * 0.05 });
+  });
+
+  function size(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w/h; cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+  }
+  new ResizeObserver(size).observe(host);
+  size();
+
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+  addEventListener('pointermove', function(e){ tx = e.clientX/innerWidth - 0.5; ty = e.clientY/innerHeight - 0.5; });
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(host);
+  const clock = new THREE.Clock();
+  function place(t, dt){
+    const a = 2.55 - ((t * 0.08) % 1) * 1.95;
+    sunM.position.set(Math.cos(a) * 3.8, Math.sin(a) * 3.4 + 0.4, -2.5);
+    sunL.position.set(sunM.position.x * 1.6, sunM.position.y * 1.6 + 2, 8);
+    rays.rotation.z = t * 0.3;
+    pulses.forEach(function(p){ p.t = (p.t + dt * 0.25) % 1; p.m.position.copy(cc.getPoint(p.t)); });
+    clouds.forEach(function(c){ c.g.position.x += c.sp * dt * 0.6; if(c.g.position.x > 6) c.g.position.x = -6; });
+  }
+  place(0.6 / 0.08 * 0.35, 0);
+  function tick(){
+    if(!visible) return;
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime + 6;
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    rig.rotation.y = mx * 0.6 + Math.sin(t * 0.3) * 0.08;
+    rig.rotation.x = my * 0.1;
+    place(t, dt);
+    renderer.render(scene, cam);
+  }
+  if(reduce){ renderer.render(scene, cam); }
+  else { renderer.setAnimationLoop(tick); }
+}
+boot();
+</script>
+</body>
+</html>
