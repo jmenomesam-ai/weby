@@ -185,9 +185,9 @@ function speckle() {
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
@@ -195,11 +195,11 @@ function start() {
 
   const sun = new THREE.DirectionalLight(0xfff0d8, 1.6); sun.position.set(-4, 2, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 }); sun.shadow.radius = 4; scene.add(sun);
-  scene.add(new THREE.HemisphereLight(0xfff6e6, 0xd9c7a0, 1.5));
+  scene.add(new THREE.HemisphereLight(0xfff6e6, 0xd9c7a0, 0.85));
   const under = new THREE.PointLight(0xfff0d8, 60, 20, 1.6); under.position.set(1, 0.6, 3); scene.add(under);
 
   const Y = 3.2, N = 6, M = 5, T = 1;
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xe9e1cf, roughness: 0.9 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xd8cdb4, roughness: 0.9 });
   const wallL = new THREE.Mesh(new THREE.PlaneGeometry(M * T + 0.4, Y + 0.5), wallMat); wallL.position.set(-N / 2 - 0.02, Y / 2 - 0.25, 0); wallL.rotation.y = Math.PI / 2; wallL.receiveShadow = true; scene.add(wallL);
   const wallB = new THREE.Mesh(new THREE.PlaneGeometry(N * T + 0.4, Y + 0.5), wallMat); wallB.position.set(0, Y / 2 - 0.25, -M / 2 - 0.02); wallB.receiveShadow = true; scene.add(wallB);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(N + 0.4, M + 0.4), new THREE.MeshStandardMaterial({ color: 0xc9a977, roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.25; floor.receiveShadow = true; scene.add(floor);
@@ -212,7 +212,7 @@ function start() {
   for (let i = 1; i < N; i += 2) for (let j = 1; j < M; j += 2) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.8, 6), wire); w.position.set(-N / 2 + i * T, Y + 0.4, -M / 2 + j * T); scene.add(w); }
 
   const tex = speckle();
-  const tileMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: 0x3a362d, emissiveMap: tex });
+  const tileMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: 0x1e1b16, emissiveMap: tex });
   const lightMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2d0, emissiveIntensity: 1.4 });
   const tg = new RoundedBoxGeometry(T - 0.045, 0.04, T - 0.045, 2, 0.012);
   const tiles = [];

@@ -27,7 +27,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding-top:clamp(14px,3vw,36px);padding-bottom:clamp(50px,7vw,90px)}
 .polaroid{position:relative;background:#fffdf7;padding:14px 14px 56px;box-shadow:0 20px 44px -18px rgba(40,25,10,.5);transform:rotate(-2deg);border-radius:3px}
 .polaroid:before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:30px;margin-left:-55px;background:rgba(204,170,110,.55);transform:rotate(3deg)}
-.pic{position:relative;aspect-ratio:1/.86;background:linear-gradient(180deg,#e4ecf0,#efe6d2);overflow:hidden}
+.pic{position:relative;aspect-ratio:1/.82;background:linear-gradient(180deg,#e4ecf0,#efe6d2);overflow:hidden}
 #scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block}
 .fb{display:none;position:absolute;inset:0;width:100%;height:100%}.nogl canvas{display:none}.nogl .fb{display:block}
 .polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:'Kalam';font-size:19px;color:var(--mute)}
@@ -62,6 +62,7 @@ form button{min-height:52px;border:2px solid var(--brick);background:var(--brick
 form button:hover{background:var(--ink);border-color:var(--ink)}
 footer{text-align:center;font-size:15px;color:var(--mute);padding:0 14px 90px}
 .fab{display:none}
+@media(max-width:420px){.logo{font-size:19px}.logo small{font-size:14px}.tel{padding:0 14px;font-size:17px}.btn{padding:0 20px}}
 @media(max-width:860px){.hero,.card{grid-template-columns:1fr}.rows{columns:1}.polaroid{width:100%;max-width:560px;margin:0 auto;order:2}
 .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:52px;padding:0 24px;align-items:center;background:var(--brick);color:#fff;font-weight:700;border-radius:4px;border:2px solid var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--ink)}}
 </style>
@@ -73,9 +74,9 @@ footer{text-align:center;font-size:15px;color:var(--mute);padding:0 14px 90px}
 <div class="wrap hero">
  <figure class="polaroid"><div class="pic"><div id="scene"></div>
   <svg class="fb" viewBox="0 0 300 258" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="50" width="220" height="150" fill="#a8472a"/><rect x="150" y="50" width="110" height="150" fill="#f1ebdd"/></svg></div>
-  <figcaption>zeď, kterou štukujeme (3D)</figcaption></figure>
+  <figcaption>zeď, kterou štukujeme</figcaption></figure>
  <div>
-  <span class="note">poctivě a načas</span>
+  <span class="note">kvalita, rychlost, komunikace</span>
   <h1>Od holých cihel k <i>hladké stěně.</i></h1>
   <p class="lead">Nabízíme provedení veškerých zednických prací. Zaměřujeme se především na kompletní rekonstrukce bytů a domů.</p>
   <span class="rate">100 % spokojenosti · 1 hodnocení na Firmy.cz</span>
@@ -128,7 +129,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){host.classList.add('nogl');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(max-width:860px)').matches?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(renderer.domElement);
@@ -146,29 +147,30 @@ if(renderer){
  for(let r=0;r<ROWS;r++){const off=(r%2)*(BL/2);for(let c=0;c<COLS;c++){dm.position.set(-WW/2+c*(BL+G)+BL/2+off-(r%2?BL*.0:0),r*(BH+G)+BH/2+.05,0);dm.updateMatrix();bricks.setMatrixAt(n++,dm.matrix);}}
  bricks.count=n;bricks.castShadow=bricks.receiveShadow=true;scene.add(bricks);
  const plasterM=new THREE.MeshStandardMaterial({color:0xf2ece0,roughness:.92});
+ const TW=WW+BL/2+.08,XR=WW/2+BL/2+.04;
  const plG=new RoundedBoxGeometry(1,WH+.1,.12,2,.03);plG.translate(-.5,0,0);
- const plaster=new THREE.Mesh(plG,plasterM);plaster.position.set(WW/2+.05,WH/2+.05,.2);plaster.castShadow=plaster.receiveShadow=true;scene.add(plaster);
- const floor=new THREE.Mesh(new RoundedBoxGeometry(7,.16,3.4,3,.05),new THREE.MeshStandardMaterial({color:0xd9ccb4,roughness:.95}));floor.position.set(0,-.03,1.1);floor.receiveShadow=true;scene.add(floor);
+ const plaster=new THREE.Mesh(plG,plasterM);plaster.position.set(XR,WH/2+.05,.25);plaster.castShadow=plaster.receiveShadow=true;scene.add(plaster);
+ const floor=new THREE.Mesh(new RoundedBoxGeometry(6.6,.16,3.4,3,.05),new THREE.MeshStandardMaterial({color:0xd9ccb4,roughness:.95}));floor.position.set(0,-.03,1.1);floor.receiveShadow=true;scene.add(floor);
  // hladitko
  const fl=new THREE.Group();scene.add(fl);
  const board=new THREE.Mesh(new RoundedBoxGeometry(.9,.3,.04,3,.015),new THREE.MeshStandardMaterial({color:0xd8cfc0,roughness:.8,metalness:.1}));fl.add(board);
  const hd=new THREE.Mesh(new RoundedBoxGeometry(.1,.1,.18,3,.03),new THREE.MeshStandardMaterial({color:0x4a5560,roughness:.5}));hd.position.set(0,0,.11);fl.add(hd);
  fl.traverse(o=>o.castShadow=true);
  // vedro
- const bucket=new THREE.Mesh(new THREE.CylinderGeometry(.3,.24,.5,36,1,true),new THREE.MeshStandardMaterial({color:0x4a5560,roughness:.5,side:THREE.DoubleSide}));bucket.position.set(-2.9,.25,1.6);bucket.castShadow=true;scene.add(bucket);
- const mud=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.02,36),plasterM);mud.position.set(-2.9,.4,1.6);scene.add(mud);
- const bb=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.03,36),new THREE.MeshStandardMaterial({color:0x4a5560}));bb.position.set(-2.9,.015,1.6);scene.add(bb);
+ const bucket=new THREE.Mesh(new THREE.CylinderGeometry(.3,.24,.5,36,1,true),new THREE.MeshStandardMaterial({color:0x4a5560,roughness:.5,side:THREE.DoubleSide}));bucket.position.set(-2.45,.25,1.6);bucket.castShadow=true;scene.add(bucket);
+ const mud=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.02,36),plasterM);mud.position.set(-2.45,.4,1.6);scene.add(mud);
+ const bb=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.03,36),new THREE.MeshStandardMaterial({color:0x4a5560}));bb.position.set(-2.45,.015,1.6);scene.add(bb);
  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
  new ResizeObserver(resize).observe(host);resize();
  let mx=0;window.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;});
  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
  const CY=15000,t0=performance.now();
  const draw=(t)=>{const ph=still?.8:(t%CY)/CY;const run=Math.min(1,ph/.75);const e=run*run*(3-2*run);const fade=ph>.92?1-(ph-.92)/.08:1;
-  const w=Math.max(.001,e*WW);plaster.scale.x=w*Math.max(fade,0)+.0001;
-  const ex=WW/2+.05-w;fl.position.set(ex+.0,WH*(.5+.38*Math.sin(run*Math.PI*10))*0+ (.6+ (WH-1.2)*(.5+.5*Math.sin(run*Math.PI*9))),.32);fl.rotation.z=Math.sin(run*Math.PI*30)*.08;
+  const w=Math.max(.001,e*TW*.66);plaster.scale.x=w*Math.max(fade,0)+.0001;
+  const ex=XR-w;fl.position.set(ex+.0,WH*(.5+.38*Math.sin(run*Math.PI*10))*0+ (.6+ (WH-1.2)*(.5+.5*Math.sin(run*Math.PI*9))),.32);fl.rotation.z=Math.sin(run*Math.PI*30)*.08;
   fl.visible=!(ph>.75)&&!still;
-  const a=still?-.15:Math.sin(t*.0002)*.18-.1+mx*.25;const R=11.5;
-  cam.position.set(Math.sin(a)*R,3.0,Math.cos(a)*R);cam.lookAt(0,WH/2-.1,0);
+  const a=still?-.15:Math.sin(t*.0002)*.18-.1+mx*.25;const R=9.4;
+  cam.position.set(Math.sin(a)*R,3.0,Math.cos(a)*R);cam.lookAt(.1,WH/2-.25,0);
   renderer.render(scene,cam);};
  const tick=()=>{if(vis)draw(performance.now()-t0);requestAnimationFrame(tick);};
  draw(0);if(!still)tick();

@@ -63,7 +63,7 @@ input,textarea{font:inherit;border:1.5px solid var(--line);border-radius:1rem;pa
 textarea{min-height:110px;resize:vertical}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 1rem 6rem}
 .fab{display:none;position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;min-height:52px;padding:.9rem 1.5rem;border-radius:99px;box-shadow:0 10px 25px rgba(0,0,0,.35);align-items:center}
-@media(max-width:900px){.top,.kin{grid-template-columns:minmax(0,1fr)}.four,.sw{grid-template-columns:repeat(2,minmax(0,1fr))}#scene{aspect-ratio:4/3;min-height:0;border-radius:1.4rem}.fab{display:inline-flex}}
+@media(max-width:900px){.cap{display:none}.top,.kin{grid-template-columns:minmax(0,1fr)}.four,.sw{grid-template-columns:repeat(2,minmax(0,1fr))}#scene{aspect-ratio:4/3;min-height:0;border-radius:1.4rem}.fab{display:inline-flex}}
 @media(max-width:520px){.four,.sw{grid-template-columns:minmax(0,1fr)}.brand{font-size:1rem}.hdtel{padding:.5rem .75rem;font-size:.9rem}.bigtel{font-size:1.55rem}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 1rem 6rem}
       <div class="btns"><a class="btn" href="tel:+420602736487">Zavolat 602 736 487</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
     </div>
   </div>
-  <div id="scene" role="img" aria-label="Trojrozměrný model střešního krovu, který se skládá z trámů, a parketová podlaha rybí kost">
+  <div id="scene" role="img" aria-label="Trojrozměrný model střešního krovu, který se skládá z trámů, a parketová podlaha ze skládaných prken">
     <svg class="fb" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="280" fill="#ece3d1"/><path d="M180 200L320 60 460 200z" fill="none" stroke="#b98d57" stroke-width="14" stroke-linejoin="round"/><path d="M180 200H460M320 60V200" stroke="#b98d57" stroke-width="12"/></svg>
     <span class="cap">Krov se skládá z trámů. Pohybem myši otočíte pohled.</span>
   </div>
@@ -132,7 +132,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 host.prepend(renderer.domElement);
@@ -160,13 +160,15 @@ for(const z of [-2.2,0,2.2]){
  beam(V(-1.2,1.05),V(1.2,1.05),.17,.24,z,wood)}
 // vaznice podél
 for(const [x,y] of [[-1.25,1.1],[1.25,1.1],[0,2.2]]){const m=beam(V(0,0),V(0,0),.2,.2,0,oak);m.geometry.dispose();m.geometry=new RoundedBoxGeometry(.22,.22,6.0,3,.04);m.rotation.set(0,0,0);m.position.set(x,y,0);beams[beams.length-1].home=m.position.clone()}
-// parkety rybí kost
-const plankG=new RoundedBoxGeometry(.92,.07,.2,2,.02);
+// parketová podlaha: skládané čtverce po čtyřech prknech
+const plankG=new RoundedBoxGeometry(.8,.07,.19,2,.02);
 const cols=[0xd9b27c,0xc99a62,0xe3c696,0xb98350];
-const NX=9,NZ=13;const planks=new THREE.InstancedMesh(plankG,new THREE.MeshPhysicalMaterial({map:grain('#ffffff','#7a5222'),roughness:.5}),NX*NZ*2);planks.castShadow=planks.receiveShadow=true;
+const NT=9;const planks=new THREE.InstancedMesh(plankG,new THREE.MeshPhysicalMaterial({map:grain('#ffffff','#7a5222'),roughness:.5}),NT*NT*4);planks.castShadow=planks.receiveShadow=true;
 const d=new THREE.Object3D(),col=new THREE.Color();let k=0;
-for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){for(const s of [1,-1]){d.position.set((i-NX/2)*.74-(s>0?0:0)+(j%2?0:0),-.2,(j-NZ/2)*.5+ (s>0?0:.0));
-  d.position.x=(i-NX/2)*.9+j*.0;d.position.z=(j-NZ/2)*.42+(s>0?0:.0);d.rotation.set(0,s*Math.PI/4,0);d.position.x+=(s>0?0:.3);d.updateMatrix();planks.setMatrixAt(k,d.matrix);planks.setColorAt(k,col.set(cols[(i*3+j*5+(s>0?0:1))%4]));k++}}
+for(let i=0;i<NT;i++)for(let j=0;j<NT;j++){const alt=(i+j)%2;
+ for(let q=0;q<4;q++){const o=(q-1.5)*.2;
+  d.position.set((i-NT/2+.5)*.82+(alt?o:0),-.2,(j-NT/2+.5)*.82+(alt?0:o));
+  d.rotation.set(0,alt?Math.PI/2:0,0);d.updateMatrix();planks.setMatrixAt(k,d.matrix);planks.setColorAt(k,col.set(cols[(i*3+j*5+q+alt)%4]));k++}}
 planks.count=k;root.add(planks);planks.position.y=-.1;
 const mouse={x:0,y:0},cur={x:0,y:0};
 addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
@@ -180,7 +182,7 @@ function frame(t){const s=reduce?0:t/1000;const ph=(s+BUILD)%CYC;
  beams.forEach(b=>{let p=1;if(!reduce){if(ph<BUILD)p=Math.max(0,Math.min(1,(ph-b.delay)/1.2));else if(ph>BUILD+HOLD)p=1-Math.min(1,(ph-BUILD-HOLD)/OUT)}
   const e=ease(p);b.m.position.copy(b.home).addScaledVector(b.dir,(1-e)*3);b.m.visible=p>0.001});
  root.rotation.y=-.5+(reduce?0:Math.sin(s*.25)*.18)+cur.x*.8;root.rotation.x=cur.y*.1;
- cam.lookAt(0,.9,0);
+ cam.lookAt(0,.35,0);
  renderer.render(scene,cam)}
 if(reduce)frame(0);else renderer.setAnimationLoop(t=>{if(vis)frame(t)})
 }

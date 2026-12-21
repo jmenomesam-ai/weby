@@ -27,7 +27,7 @@ nav a{text-decoration:none;font-weight:500}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1320px;margin:0 auto;padding:clamp(28px,5vw,70px) clamp(18px,5vw,70px)}
 .hand{font-family:Caveat,cursive;font-size:1.7rem;color:var(--rust);transform:rotate(-2deg);display:inline-block}
 h1{font-weight:800;font-size:clamp(2.6rem,5.6vw,5rem);line-height:.98;margin:6px 0 20px;letter-spacing:-.01em}
-h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(168,69,42,.35) 62%)}
+h1 u{text-decoration:none;background:linear-gradient(transparent 52%,rgba(168,69,42,.35) 52%,rgba(168,69,42,.35) 82%,transparent 82%)}
 .lead{font-size:1.35rem;max-width:30ch;margin-bottom:26px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:6px;font:inherit;font-weight:800;text-decoration:none;background:var(--rust);color:#fff6e6;border:2px solid var(--brown);box-shadow:4px 4px 0 var(--brown);cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -106,9 +106,9 @@ footer{text-align:center;padding:24px 16px 96px;font-size:.95rem}
     <h2>Co <span>umíme</span></h2>
     <p>Roman Zetocha se věnuje pokládání podlahových krytin.</p>
     <div class="notes">
-      <div class="note"><h3>Pokládání podlah</h3><p>Pokládání podlahových krytin v bytech i domech.</p></div>
+      <div class="note"><h3>Pokládání podlah</h3><p>Pokládání podlahových krytin.</p></div>
       <div class="note"><h3>Rozhovor předem</h3><p>Zavolejte a řekněte, co máte za prostor a krytinu. Dohodnete se na dalším postupu.</p></div>
-      <div class="note"><h3>Jednoduchý kontakt</h3><p>Telefon, e-mail i adresa jsou přímo pod tímto textem.</p></div>
+      <div class="note"><h3>Kde nás najdete</h3><p>Jarohněvice u Dubňan. Telefon, e-mail i adresu máte hned pod tímto textem.</p></div>
     </div>
   </div>
 </section>
@@ -121,7 +121,7 @@ footer{text-align:center;padding:24px 16px 96px;font-size:.95rem}
       <div class="facts">
         <p>E-mail: <a href="mailto:roman.zetocha@seznam.cz">roman.zetocha@seznam.cz</a></p>
         <p>Jarohněvice 1402, 696 03 Dubňany</p>
-        <p><a href="https://mapy.cz/zakladni?q=Jarohn%C4%9Bvice%201402%2C%20696%2003%20Dubňany" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
+        <p><a href="https://mapy.cz/zakladni?q=Jarohn%C4%9Bvice%201402%2C%20696%2003%20Dub%C5%88any" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></p>
       </div>
     </div>
     <form id="f">
@@ -162,7 +162,7 @@ function grain() {
 }
 
 function boot() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -201,6 +201,11 @@ function boot() {
     items.push({ mi, id, px, pz, delay: (r * 0.07) + a * 0.05 + Math.random() * 0.1 });
   }
   meshes.forEach((m) => { m.instanceColor.needsUpdate = true; });
+  // podklad pod prkny a zeď za lištou
+  const under = new THREE.Mesh(new THREE.BoxGeometry(ARMS * A + 0.4, 0.04, ROWS * H + A + 0.6), new THREE.MeshStandardMaterial({ color: 0x5a3d24, roughness: 0.9 }));
+  under.position.set(0, -0.03, -0.45); under.receiveShadow = true; scene.add(under);
+  const bwall = new THREE.Mesh(new THREE.BoxGeometry(ARMS * A + 6, 4, 0.1), new THREE.MeshStandardMaterial({ color: 0xe6d9bd, roughness: 0.95 }));
+  bwall.position.set(0, 2, -ROWS * H / 2 - A - H - 0.22); bwall.receiveShadow = true; scene.add(bwall);
   // lišta u zdi
   const skirt = new THREE.Mesh(new RoundedBoxGeometry(ARMS * A + 0.4, 0.34, 0.12, 3, 0.03), new THREE.MeshPhysicalMaterial({ color: 0xf1e8d6, roughness: 0.6 }));
   skirt.position.set(0, 0.17, -ROWS * H / 2 - A - H - 0.1); skirt.castShadow = true; scene.add(skirt);
@@ -210,13 +215,13 @@ function boot() {
     const p = new THREE.Mesh(new RoundedBoxGeometry(1.7, 0.07, 0.28, 3, 0.02), new THREE.MeshPhysicalMaterial({ color: tones[i % 6], map, roughness: 0.45 }));
     p.position.set(0, 0.04 + i * 0.075, 0); p.rotation.y = (i % 2) * 0.08; p.castShadow = true; stack.add(p);
   }
-  stack.position.set(-3.2, 0, 1.6); scene.add(stack);
+  stack.position.set(-2.5, 0, 1.3); scene.add(stack);
   const mallet = new THREE.Group();
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.7, 14), new THREE.MeshStandardMaterial({ color: 0xc2955a, roughness: 0.6 }));
   handle.rotation.z = Math.PI / 2; mallet.add(handle);
   const head = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.2, 0.3, 4, 0.06), new THREE.MeshPhysicalMaterial({ color: 0x1f1a17, roughness: 0.7 }));
   head.position.x = 0.35; mallet.add(head);
-  mallet.position.set(3.0, 0.1, 1.9); mallet.rotation.y = 0.5; mallet.children.forEach((c) => { c.castShadow = true; }); scene.add(mallet);
+  mallet.position.set(2.4, 0.1, 1.5); mallet.rotation.y = 0.5; mallet.children.forEach((c) => { c.castShadow = true; }); scene.add(mallet);
 
   const st = { mx: 0, my: 0 };
   addEventListener('pointermove', (e) => { st.mx = e.clientX / innerWidth - 0.5; st.my = e.clientY / innerHeight - 0.5; });
@@ -238,8 +243,8 @@ function boot() {
       m4.compose(pos, q, sc); it.mi.setMatrixAt(it.id, m4);
     });
     meshes.forEach((m) => { m.instanceMatrix.needsUpdate = true; });
-    camera.position.set(st.mx * 2.2, 5.6 - st.my * 1.0, 5.2);
-    camera.lookAt(0, 0, -0.7 + Math.sin(t * 0.3) * 0.15);
+    camera.position.set(st.mx * 2.2, 7.0 - st.my * 1.0, 6.9);
+    camera.lookAt(0, 0, -0.5 + Math.sin(t * 0.3) * 0.15);
     renderer.render(scene, camera);
   }
   const clock = new THREE.Clock();

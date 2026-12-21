@@ -216,9 +216,9 @@ function start() {
   function draw(t) {
     mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
     const a = -0.5 + Math.sin(t * 0.00013) * 0.2 + mx * 0.6;
-    const R = cam.aspect < 1.1 ? 24 : 19;
-    cam.position.set(Math.sin(a) * R, 8.5 + my * 2, Math.cos(a) * R); cam.lookAt(-0.4, 2.0, 0);
-    if (cam.aspect >= 1.1) cam.setViewOffset(canvas.clientWidth, canvas.clientHeight, -canvas.clientWidth * 0.13, 0, canvas.clientWidth, canvas.clientHeight); else cam.clearViewOffset();
+    const mob = innerWidth < 860; const R = mob ? (cam.aspect < 1.1 ? 14.5 : 14.5) : 23;
+    cam.position.set(Math.sin(a) * R, 8.5 + my * 2, Math.cos(a) * R); cam.lookAt(-0.4, mob ? 1.8 : 1.2, 0);
+    if (!mob && cam.aspect >= 1.1) cam.setViewOffset(canvas.clientWidth, canvas.clientHeight, -canvas.clientWidth * 0.2, 0, canvas.clientWidth, canvas.clientHeight); else cam.clearViewOffset();
     const prog = reduce ? 0.7 : ((t % 9000) / 9000) * 1.3; layTiles(Math.min(prog, 1.05));
     renderer.render(scene, cam);
   }

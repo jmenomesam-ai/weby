@@ -63,16 +63,16 @@ footer{text-align:center;font-size:.85rem;padding:1.5rem 1rem 6rem;color:#7b624d
 <div>
 <div class="k">Zednické a obkladačské práce · Bohdíkov</div>
 <h1>Pevná zeď, <em>přesný obklad.</em></h1>
-<p class="lead">Nabízíme zednické a obkladačské práce. Ozvěte se a domluvíme se na tom, co potřebujete postavit nebo obložit.</p>
+<p class="lead">Zednické a obkladačské práce. Ozvěte se a domluvíme se na tom, co potřebujete postavit nebo obložit.</p>
 <a class="btn" href="tel:+420605447781">Zavolat 605 447 781</a><a class="btn o" href="#kontakt">Napsat e-mail</a>
 </div>
 </header>
 
 <section class="tiles"><div class="in">
-<h2>Dvě řemesla, jedna ruka</h2>
+<h2>Zdění a obkládání</h2>
 <div class="zig">
-<div class="row"><div class="num">I</div><div><h3>Zednické práce</h3><p>Od základního zdění po úpravy, které dům potřebuje.</p></div></div>
-<div class="row"><div class="num">II</div><div><h3>Obkladačské práce</h3><p>Koupelny, kuchyně i další plochy, kde záleží na pečlivých spárách.</p></div></div>
+<div class="row"><div class="num">I</div><div><h3>Zednické práce</h3><p>Zdění a zednické úpravy domu.</p></div></div>
+<div class="row"><div class="num">II</div><div><h3>Obkladačské práce</h3><p>Obklady, kde záleží na rovných plochách a pečlivých spárách.</p></div></div>
 </div></div></section>
 
 <section class="ctc" id="kontakt">
@@ -81,7 +81,7 @@ footer{text-align:center;font-size:.85rem;padding:1.5rem 1rem 6rem;color:#7b624d
 <p><a href="mailto:radek.katzer@seznam.cz">radek.katzer@seznam.cz</a></p>
 <p>Bohdíkov 89, 789 64</p>
 <p><a href="https://mapy.cz/zakladni?q=Bohd%C3%ADkov%2089%2C%20789%2064" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p></div>
-<form id="f"><label for="n">Jméno</label><input id="n" autocomplete="name" required><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"><label for="m">S čím vám můžeme pomoci?</label><textarea id="m" required></textarea><button class="btn" type="submit">Odeslat e-mailem</button></form>
+<form id="f"><label for="n">Jméno</label><input id="n" autocomplete="name" required><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"><label for="m">S čím vám mohu pomoci?</label><textarea id="m" required></textarea><button class="btn" type="submit">Odeslat e-mailem</button></form>
 </section>
 <footer>© Radek Katzer · Bohdíkov 89 · ukázka webu</footer>
 <a class="fab" href="tel:+420605447781">Zavolat</a>
@@ -99,23 +99,31 @@ const arch=document.getElementById('arch'),cv=document.getElementById('c');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
 const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
 const sc=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.8;
 const cam=new THREE.PerspectiveCamera(30,1,.1,60);
 const key=new THREE.DirectionalLight(0xfff0d8,2.4);key.position.set(-4,5,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
 Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});sc.add(key);
-const grout=new THREE.Mesh(new THREE.PlaneGeometry(4.6,5.2),new THREE.ShadowMaterial({opacity:.28}));grout.position.set(0,.2,-.08);grout.receiveShadow=true;sc.add(grout);
+const grout=new THREE.Mesh(new RoundedBoxGeometry(4.3,5.2,.1,4,.04),new THREE.MeshStandardMaterial({color:0xcdbb9c,roughness:.95}));grout.position.set(0,.2,-.1);grout.receiveShadow=true;sc.add(grout);
 const C=4,R=5,pitch=.98,S=.92;
-const pal=[0xc4613a,0xf7efe0,0x6b7035,0xe3a27a,0xf7efe0,0xa24a28];
+const pal=[0xc4613a,0xf7efe0,0x6b7035];
 const geo=new RoundedBoxGeometry(S,S,.14,5,.05);
 const tiles=[];
 for(let j=0;j<R;j++)for(let i=0;i<C;i++){
  const k=(i+j)%2?((i*2+j)%3?1:4):((i+j*2)%3===0?0:2);
- const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:pal[(i*3+j*5+(i^j))%pal.length],roughness:.22,clearcoat:1,clearcoatRoughness:.1}));
+ const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:pal[(i+j)%3],roughness:.22,clearcoat:1,clearcoatRoughness:.1}));
  m.castShadow=true;m.receiveShadow=true;sc.add(m);
  tiles.push({m,x:(i-(C-1)/2)*pitch,y:(j-(R-1)/2)*pitch+.2,d:(j*C+((j%2)?C-1-i:i))*.38,rx:(i*37%7-3)*.12,rz:(j*13%5-2)*.2})}
+const steel=new THREE.MeshStandardMaterial({color:0xdadde2,metalness:1,roughness:.22});
+const trowel=new THREE.Group();
+const bs=new THREE.Shape();bs.moveTo(0,-1.1);bs.quadraticCurveTo(.5,-.3,.46,.35);bs.lineTo(-.46,.35);bs.quadraticCurveTo(-.5,-.3,0,-1.1);
+const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.03,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3,curveSegments:16}),steel);blade.castShadow=true;trowel.add(blade);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.5,12),steel);neck.position.set(0,.55,.12);neck.rotation.x=.5;trowel.add(neck);
+const hp=[[0,0],[.1,.01],[.14,.25],[.12,.8],[.09,.95],[0,.97]].map(q=>new THREE.Vector2(q[0],q[1]));
+const grip=new THREE.Mesh(new THREE.LatheGeometry(hp,24),new THREE.MeshPhysicalMaterial({color:0xb5703f,roughness:.4,clearcoat:.6}));grip.position.set(0,.72,.28);grip.rotation.x=.5;grip.castShadow=true;trowel.add(grip);
+trowel.position.set(1.25,-1.9,.9);trowel.rotation.set(-.2,.1,.55);sc.add(trowel);
 const P=15,BUILD=.75;
 const ease=u=>1-Math.pow(1-u,3);
 function frame(t,mx,my){const cyc=t%P;
@@ -124,7 +132,7 @@ function frame(t,mx,my){const cyc=t%P;
   else if(lt<BUILD){const u=lt/BUILD;y=(1-ease(u))*3.2;z=(1-ease(u))*1.2;rx=(1-ease(u))*o.rx*3;s=1}
   else if(cyc>P-1.2){const u=(cyc-(P-1.2))/1.2;s=Math.max(.001,1-u);y=-u*.4}
   o.m.position.set(o.x,o.y+y,z);o.m.rotation.set(rx,0,(1-Math.min(1,Math.max(0,lt/BUILD)))*o.rz*(lt>=0?1:0));o.m.scale.setScalar(s)});
- cam.position.set(mx*1.2,my*-.8+.2,13.4);cam.lookAt(0,.2,0);r.render(sc,cam)}
+ trowel.position.y=-1.9+Math.sin(t*.8)*.08;trowel.rotation.z=.55+Math.sin(t*.8)*.05;cam.position.set(mx*1.2,my*-.8+.2,13.4);cam.lookAt(0,.2,0);r.render(sc,cam)}
 function size(){const w=arch.clientWidth,h=arch.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);arch.classList.add('ok');
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});

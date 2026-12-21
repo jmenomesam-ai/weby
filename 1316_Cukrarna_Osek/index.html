@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cukrárna Osek – Osek nad Bečvou</title>
+<meta name="description" content="Cukrárna Osek, Osek nad Bečvou 20. Zavolejte na +420 603 867 330.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--rose:#f6b8c8;--rose2:#e98aa6;--mint:#bfe8da;--cream:#fff6ec;--lav:#d9d0f5;--ink:#4a2f3d;--mut:#7d6272;--berry:#c93a68}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 17px/1.65 Figtree,system-ui,sans-serif;background:linear-gradient(180deg,#ffeef3 0%,#fff6ec 40%,#e9f7f1 100%);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:12px}
+.demo{background:var(--ink);color:#ffe9ef;text-align:center;font-size:14px;padding:8px 12px}
+.hero{position:relative;min-height:min(92vh,820px);overflow:hidden;background:radial-gradient(60% 70% at 78% 40%,#ffd6e2 0%,transparent 70%),radial-gradient(50% 60% at 10% 90%,#cdf1e4 0%,transparent 70%),linear-gradient(135deg,#fff0f4,#f3ecff)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:flex-end;padding-right:8%}
+#scene.nogl .fb{display:flex}#scene.nogl canvas{display:none}
+header.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,4vw,56px);flex-wrap:wrap}
+.logo{font:600 24px Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--rose2) 14%);box-shadow:0 6px 14px rgba(201,58,104,.3)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;background:#fff;box-shadow:0 8px 22px rgba(201,58,104,.18);white-space:nowrap}
+.card{position:relative;z-index:2;margin:clamp(10px,4vw,50px) clamp(16px,4vw,56px) 60px;max-width:520px;padding:clamp(24px,3.4vw,44px);border-radius:36px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(201,58,104,.18),inset 0 0 0 1.5px rgba(255,255,255,.9)}
+.tag{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--mint);font-weight:600;font-size:14px}
+h1{font:600 clamp(44px,6.4vw,84px)/1 Fredoka,sans-serif;margin:.3em 0 .2em;letter-spacing:-.01em;color:var(--berry)}
+h1 span{display:block;color:var(--ink);font-size:.55em;font-weight:500}
+.lead{font-size:19px;margin:0 0 22px;color:var(--mut)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:linear-gradient(135deg,var(--rose2),var(--berry));color:#fff;text-decoration:none;font:600 19px Fredoka,sans-serif;box-shadow:0 14px 28px rgba(201,58,104,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:0 10px 22px rgba(74,47,61,.12)}
+.rate{margin:16px 0 0;font-size:15px;color:var(--mut)}
+section{padding:70px clamp(16px,5vw,64px)}
+.blobs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:22px;max-width:1150px;margin:auto}
+.blob{padding:34px;border-radius:44px 44px 44px 12px;background:#fff;box-shadow:0 20px 40px rgba(201,58,104,.1)}
+.blob:nth-child(2){background:linear-gradient(160deg,#dff5ec,#fff);border-radius:44px 12px 44px 44px;margin-top:34px}
+.blob:nth-child(3){background:linear-gradient(160deg,#e8e1fb,#fff);border-radius:12px 44px 44px 44px;margin-top:68px}
+h2{font:600 clamp(28px,3.6vw,44px)/1.1 Fredoka,sans-serif;margin:0 0 .5em}
+.blob p{margin:0}
+.big{font:600 clamp(24px,2.6vw,30px)/1.2 Fredoka,sans-serif;display:block;margin-bottom:8px}
+.contact{max-width:1150px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);padding:clamp(26px,4vw,56px);border-radius:56px;background:linear-gradient(135deg,#ffe3ec,#efe8ff);box-shadow:0 30px 60px rgba(201,58,104,.14)}
+.tel{display:block;font:600 clamp(32px,5vw,58px)/1.05 Fredoka,sans-serif;color:var(--berry);text-decoration:none;white-space:nowrap;margin:.1em 0 .4em}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+dt{font-weight:600;color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+form{display:grid;gap:8px;padding:24px;border-radius:32px;background:rgba(255,255,255,.8)}
+label{font-weight:600;font-size:15px}
+input,textarea{font:inherit;padding:12px 16px;border:2px solid #f0cfdb;border-radius:18px;background:#fff;min-height:48px;width:100%;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+form button{font:600 19px Fredoka,sans-serif;min-height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;margin-top:6px}
+form button:hover{background:var(--berry)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 16px 110px}
+.float{display:none}
+@media(max-width:860px){.blobs,.contact{grid-template-columns:1fr}.blob:nth-child(n){margin-top:0}
+.hero{min-height:0;padding-bottom:0}#scene{position:relative;height:340px;order:2}
+.hero{display:flex;flex-direction:column}.card{margin:10px 16px 0;order:1}
+.float{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:54px;padding:0 26px;align-items:center;border-radius:999px;background:var(--berry);color:#fff;font:600 18px Fredoka,sans-serif;text-decoration:none;box-shadow:0 12px 26px rgba(201,58,104,.45)}}
+@media(max-width:420px){.tel{font-size:30px}header.top .pill{display:none}.btn{padding:0 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Cukrárna Osek – návrh k nezávaznému posouzení</div>
+<div class="hero">
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: třípatrový dort s krémem a jahodami na stojanu">
+    <canvas></canvas>
+    <div class="fb"><svg viewBox="0 0 240 260" width="46%" aria-hidden="true"><ellipse cx="120" cy="235" rx="90" ry="12" fill="#e7b7c6"/><rect x="40" y="160" width="160" height="62" rx="26" fill="#f6b8c8"/><rect x="62" y="108" width="116" height="58" rx="24" fill="#fff6ec"/><rect x="84" y="62" width="72" height="52" rx="22" fill="#e98aa6"/><circle cx="120" cy="50" r="14" fill="#c93a68"/></svg></div>
+  </div>
+  <header class="top">
+    <a class="logo" href="#top"><i></i>Cukrárna Osek</a>
+    <a class="pill" href="tel:+420603867330">603 867 330</a>
+  </header>
+  <div class="card" id="top">
+    <span class="tag">Osek nad Bečvou</span>
+    <h1>Cukrárna<span>Osek</span></h1>
+    <p class="lead">Provoz cukrárny v Oseku nad Bečvou. O nabídce vám rádi řekneme po telefonu.</p>
+    <div class="cta"><a class="btn" href="tel:+420603867330">Zavolat +420 603 867 330</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+    <p class="rate">86 % spokojenosti · 10 hodnocení na Firmy.cz</p>
+  </div>
+</div>
+<main>
+<section>
+  <div class="blobs">
+    <div class="blob"><h2>Sladká zastávka</h2><p>Cukrárna Osek najdete přímo v Oseku nad Bečvou. Zastavte se, nebo se nejdřív ozvěte telefonicky.</p></div>
+    <div class="blob"><span class="big">Zavolejte</span><p>Na čísle 603 867 330 se dozvíte vše o aktuální nabídce.</p></div>
+    <div class="blob"><span class="big">Napište</span><p>Dotaz pošlete e-mailem, odpověď dostanete co nejdřív.</p></div>
+  </div>
+</section>
+<section id="kontakt">
+  <div class="contact">
+    <div>
+      <h2>Kontakt</h2>
+      <a class="tel" href="tel:+420603867330">+420 603 867 330</a>
+      <dl>
+        <dt>Adresa</dt><dd>Osek nad Bečvou 20, 751 22</dd>
+        <dt>E-mail</dt><dd><a href="mailto:dobesovaeva@seznam.cz">dobesovaeva@seznam.cz</a></dd>
+        <dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Osek%20nad%20Be%C4%8Dvou%2020%2C%20751%2022" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></dd>
+      </dl>
+    </div>
+    <form id="f">
+      <label for="n">Jméno</label><input id="n" autocomplete="name" required>
+      <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+      <label for="m">Zpráva</label><textarea id="m" required></textarea>
+      <button type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Cukrárna Osek, Osek nad Bečvou · Ukázkový návrh webu</footer>
+<a class="float" href="tel:+420603867330">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var b='Jméno: '+n.value+'\nTelefon: '+t.value+'\n\n'+m.value;
+location.href='mailto:dobesovaeva@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene'),cv=host.querySelector('canvas');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(!hasGL()){host.classList.add('nogl')}else{start()}
+function start(){
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xfff1e6,2.2);sun.position.set(-3,7,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  const sc=sun.shadow.camera;sc.left=-4;sc.right=4;sc.top=5;sc.bottom=-3;sun.shadow.radius=8;sun.shadow.bias=-.0004;scene.add(sun);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const rig=new THREE.Group();scene.add(rig);
+  const M=function(c,r,o){return new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:r},o||{}))};
+  const rose=M(0xf6b8c8,.45,{clearcoat:.4}),cream=M(0xfff3e4,.5,{sheen:.5,sheenColor:new THREE.Color(0xffd6e0)}),pink=M(0xe98aa6,.4,{clearcoat:.5}),mint=M(0xbfe8da,.4,{clearcoat:.4}),lav=M(0xd9d0f5,.4,{clearcoat:.4}),berry=M(0xc9244f,.25,{clearcoat:1,clearcoatRoughness:.12});
+  function lathe(pts,mat){const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(function(p){return new THREE.Vector2(p[0],p[1])}),72),mat);m.castShadow=m.receiveShadow=true;return m}
+  // stojan
+  rig.add(lathe([[0,0],[1.55,0],[1.6,.04],[1.58,.1],[.2,.16],[.12,.2],[.12,1.0],[.5,1.1],[1.7,1.18],[1.74,1.24],[1.7,1.3],[0,1.3]],M(0xfffaf3,.2,{clearcoat:1})));
+  // patra: zaoblený válec přes lathe
+  function tier(r,h,y,mat){const g=new THREE.Group();const b=.08;
+    const m=lathe([[0,0],[r-b,0],[r,b],[r,h-b],[r-b,h],[0,h]],mat);g.add(m);
+    // krémový lem
+    const t=new THREE.Mesh(new THREE.TorusGeometry(r-.03,.075,16,80),cream);t.rotation.x=Math.PI/2;t.position.y=h;t.castShadow=true;g.add(t);
+    const t2=t.clone();t2.position.y=.01;g.add(t2);
+    // perličky
+    const n=Math.round(r*14);for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const s=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),cream);s.position.set(Math.cos(a)*(r+.0),h*.5+Math.sin(i*1.7)*.0,Math.sin(a)*r);s.position.y=h*.45;s.scale.set(1,1,1);s.castShadow=true;g.add(s)}
+    g.position.y=y;rig.add(g);return g}
+  tier(1.5,.62,1.3,rose);tier(1.1,.58,1.92,mint);tier(.74,.55,2.5,lav);
+  // šlehačková čepice
+  const sw=[];for(let i=0;i<=40;i++){const u=i/40;sw.push([Math.max(.01,.5*(1-u)*(1+.18*Math.sin(u*28))),u*.55])}
+  const swirl=lathe(sw,cream);swirl.position.y=3.05;rig.add(swirl);
+  const cherry=new THREE.Mesh(new THREE.SphereGeometry(.2,32,24),berry);cherry.position.y=3.68;cherry.castShadow=true;rig.add(cherry);
+  const stem=new THREE.Mesh(new THREE.TorusGeometry(.18,.015,8,24,Math.PI),M(0x4f7a3a,.6));stem.position.set(.1,3.9,0);stem.rotation.z=-.3;rig.add(stem);
+  // jahody po obvodu spodního patra
+  function strawberry(){const g=new THREE.Group();const pts=[[0,-.15],[.07,-.12],[.13,-.02],[.15,.08],[.11,.16],[.05,.2],[0,.21]];
+    const b=lathe(pts,berry);g.add(b);const leaf=new THREE.Mesh(new THREE.ConeGeometry(.1,.05,6),M(0x4f8a3e,.6));leaf.position.y=.2;g.add(leaf);g.scale.setScalar(1.15);return g}
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2;const s=strawberry();s.position.set(Math.cos(a)*1.2,1.95,Math.sin(a)*1.2);s.rotation.z=Math.cos(a)*.3;s.rotation.x=-Math.sin(a)*.3;rig.add(s)}
+  // makronky kolem
+  const macs=[];[[-2.2,.28,.9,0xf6b8c8],[2.3,.28,.6,0xbfe8da],[1.7,.28,1.9,0xd9d0f5],[-1.6,.28,1.8,0xffd7a8]].forEach(function(q,i){
+    const g=new THREE.Group();const sh=lathe([[0,0],[.32,.0],[.38,.05],[.4,.1],[.36,.16],[.2,.19],[0,.2]],M(q[3],.5));const top=sh.clone();top.position.y=.2;top.scale.y=-1;top.position.y=.42;
+    const fill=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.08,40),cream);fill.position.y=.21;g.add(sh,top,fill);
+    g.position.set(q[0],0,q[2]);g.rotation.set(.1*i,i,.15);g.traverse(function(o){if(o.isMesh)o.castShadow=true});rig.add(g);macs.push(g)});
+  // konfety
+  const conf=[];const cm=[pink,mint,lav,cream];for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.045+Math.random()*.04,12,10),cm[i%4]);m.position.set((Math.random()-.5)*7,.8+Math.random()*3.6,(Math.random()-.5)*3.5-.5);m.userData.p=Math.random()*6;m.userData.y=m.position.y;rig.add(m);conf.push(m)}
+  const mouse={x:0,y:0};addEventListener('pointermove',function(e){mouse.x=(e.clientX/innerWidth-.5)*2;mouse.y=(e.clientY/innerHeight-.5)*2},{passive:true});
+  let wide=true;
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;wide=innerWidth>860;cam.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(host);resize();
+  function draw(t){
+    rig.rotation.y=t*.25+mouse.x*.3;
+    if(wide){rig.position.x=2.6}else{rig.position.x=0}
+    cam.position.set(0,wide?4.6-mouse.y*.3:4.0,wide?13:10.2);cam.lookAt(wide?1.6:0,wide?1.9:1.9,0);
+    cherry.position.y=3.68+Math.sin(t*2)*.03;
+    conf.forEach(function(c){c.position.y=c.userData.y+Math.sin(t*.8+c.userData.p)*.12});
+    renderer.render(scene,cam);
+  }
+  if(reduce){draw(.6)}else{const clock=new THREE.Clock();renderer.setAnimationLoop(function(){draw(clock.getElapsedTime())})}
+}
+</script>
+</body>
+</html>

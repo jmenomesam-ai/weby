@@ -25,7 +25,7 @@ header{position:relative;z-index:5;display:flex;align-items:center;justify-conte
 .logo i{font-style:italic;font-weight:500;color:var(--sun)}
 .tel{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;border:2px solid var(--cream);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
 .tel:hover{background:var(--cream);color:var(--terra2)}
-.sceneW{position:relative;height:clamp(300px,42vw,520px);margin-top:-30px}
+.sceneW{position:relative;height:clamp(290px,31vw,420px);margin-top:-30px}
 #scene{position:absolute;inset:0}
 #scene canvas{width:100%;height:100%;display:block}
 .nogl canvas{display:none}
@@ -66,6 +66,7 @@ dd{overflow-wrap:anywhere}dd a{color:#fff}
 footer{background:#2a3018;color:#b8b99c;text-align:center;font-size:13px;padding:24px 18px 96px}
 .fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;min-height:54px;padding:0 26px;border-radius:99px;background:var(--terra);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 16px 36px -10px rgba(0,0,0,.6);border:2px solid var(--cream)}
 @media(max-width:860px){
+ .sceneW{margin-top:0;height:330px}
  .txt{grid-template-columns:1fr}
  .three{grid-template-columns:1fr}
  .it{border-radius:110px 110px 22px 22px}
@@ -114,11 +115,11 @@ footer{background:#2a3018;color:#b8b99c;text-align:center;font-size:13px;padding
   <div class="three">
     <article class="it">
       <svg viewBox="0 0 72 72" fill="none" stroke="#a63f2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 40c0-12 10-22 24-22 10 0 20 6 20 16 0 12-12 22-26 22-10 0-18-6-18-16z"/><circle cx="44" cy="32" r="4"/></svg>
-      <h3>Maso</h3><p>Prodáváme maso.</p>
+      <h3>Maso</h3><p>Prodej masa.</p>
     </article>
     <article class="it">
       <svg viewBox="0 0 72 72" fill="none" stroke="#a63f2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 8v10"/><rect x="24" y="18" width="24" height="46" rx="12"/><path d="M24 30h24M24 42h24M24 54h24" opacity=".6"/></svg>
-      <h3>Uzeniny</h3><p>Nabízíme uzeniny.</p>
+      <h3>Uzeniny</h3><p>Prodej uzenin.</p>
     </article>
     <article class="it">
       <svg viewBox="0 0 72 72" fill="none" stroke="#5b6a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 24h48l-5 34H17z"/><path d="M26 24c0-8 4-14 10-14s10 6 10 14"/></svg>
@@ -195,7 +196,7 @@ function ham(h, r) {
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   host.appendChild(renderer.domElement);
@@ -231,7 +232,7 @@ function start() {
   function resize() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    const narrow = w < 700; const halfW = narrow ? 3.5 : 6.6; camera.userData.d = Math.max(halfW / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect), 12);
+    const narrow = w < 700; const halfW = narrow ? 3.5 : 7.7; camera.userData.d = Math.max(halfW / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect), 8);
     items.forEach(p => { p.visible = !narrow || Math.abs(p.userData.x) < 3.3; });
     camera.updateProjectionMatrix();
   }
@@ -243,7 +244,7 @@ function start() {
     items.forEach(p => { p.rotation.z = Math.sin(t * 0.9 + p.userData.ph) * p.userData.sway; p.children[1].rotation.y = Math.sin(t * 0.5 + p.userData.ph) * 0.35; });
     m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
     const d = camera.userData.d || 18;
-    camera.position.set(m.x * 3, 1.1 - m.y * 1.0, d); camera.lookAt(0, 1.2, 0);
+    camera.position.set(m.x * 3, 1.5 - m.y * 1.0, d); camera.lookAt(0, 1.55, 0);
     renderer.render(scene, camera);
     if (!still) requestAnimationFrame(tick);
   }

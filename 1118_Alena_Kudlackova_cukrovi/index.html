@@ -33,7 +33,7 @@ nav{position:relative;z-index:3;display:flex;justify-content:space-between;align
 .copy small{display:inline-block;padding:.3rem 1rem;background:#fff;border-radius:999px;color:var(--berry);font-family:'Fredoka',sans-serif;font-size:.95rem}
 .copy h1{font-size:clamp(2.5rem,5.6vw,4.6rem);margin:1rem 0;font-weight:600}
 .copy h1 em{font-style:normal;color:var(--berry)}
-.copy p{margin:0 0 1.6rem;color:var(--mut);font-size:1.1rem;max-width:36ch}
+.copy p{text-wrap:balance;margin:0 0 1.6rem;color:var(--mut);font-size:1.1rem;max-width:36ch}
 .dock{position:absolute;z-index:3;left:50%;bottom:clamp(1rem,3vw,2rem);transform:translateX(-50%);display:flex;align-items:center;gap:1rem;background:#ffffffe6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.6rem .6rem .6rem 1.6rem;border-radius:999px;box-shadow:0 14px 34px #4a2b3526;max-width:calc(100% - 1.5rem)}
 .dock span{font-family:'Fredoka',sans-serif;font-size:1.15rem;white-space:nowrap}
 section{padding:clamp(3rem,7vw,6rem) clamp(1rem,4vw,3rem);max-width:1100px;margin:0 auto}
@@ -56,9 +56,9 @@ footer{padding:1.5rem 1rem 5.5rem;text-align:center;font-size:.88rem;color:var(-
 .float{position:fixed;right:1rem;bottom:1rem;z-index:20;display:none;min-height:54px;padding:0 1.6rem}
 @media(max-width:860px){
  .hero{min-height:0;display:flex;flex-direction:column;border-radius:0 0 40px 40px}
- #stage{position:relative;height:340px;order:2}
+ #stage{position:relative;height:400px;order:2}
  .copy{padding-bottom:.5rem}
- .dock{position:relative;left:auto;bottom:auto;transform:none;order:3;margin:-1.2rem auto 1.5rem;width:calc(100% - 2rem)}
+ .dock{justify-content:space-between;position:relative;left:auto;bottom:auto;transform:none;order:3;margin:-1.2rem auto 1.5rem;width:calc(100% - 2rem)}
  .row,.contact{grid-template-columns:1fr}
  .step:nth-child(2){margin-top:0}
  .float{display:inline-flex}
@@ -122,7 +122,7 @@ function build(THREE,RoomEnvironment,RBG){
   const cv=document.getElementById('c');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   const scene=new THREE.Scene();
@@ -178,15 +178,15 @@ function build(THREE,RoomEnvironment,RBG){
   function size(){
     const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
     renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;
-    const mob=innerWidth<860;cam.position.set(0,7.4,mob?15.5:14.5);cam.lookAt(0,0,0);
-    world.position.x=mob?0:3.4;
+    const mob=innerWidth<860;cam.position.set(0,7.4,mob?11.5:12.2);cam.lookAt(0,0,0);
+    world.position.x=mob?0:2.3;
     cam.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(holder);size();
   function pose(t){
     world.rotation.y=t*.12+mx*.4;world.rotation.x=my*.06;
     cookies.forEach((c,i)=>{c.position.y+=Math.sin(t*1.2+i)*.0006;});
-    fl.forEach((m,i)=>{m.rotation.set(t*.5+i,t*.35+i*2,0);m.position.y+=Math.sin(t+i)*.004;});
+    fl.forEach((m,i)=>{m.rotation.set(Math.sin(t*.5+i)*.5-.3,t*.6+i*2,0);m.position.y+=Math.sin(t+i)*.004;});
   }
   const clock=new THREE.Clock();
   function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}

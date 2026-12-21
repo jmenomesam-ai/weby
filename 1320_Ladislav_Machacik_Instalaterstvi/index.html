@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladislav Macháčík – Instalatérství | voda, topení a plyn, Věrovany</title>
+<meta name="description" content="Vodoinstalatérské, topenářské a plynařské práce. Montáže, opravy, revize a zkoušky plynových zařízení. Věrovany, Rakodavy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f2e8d3;--paper2:#e8d9bb;--ink:#35261a;--rust:#a8452a;--green:#4f6a3b;--muted:#6b5742}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya',Georgia,serif;font-size:20px;line-height:1.55;color:var(--ink);background-color:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");overflow-x:hidden}
+h1,h2,h3{font-weight:800;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:4px}
+.hand{font-family:'Caveat',cursive;font-weight:700;color:var(--rust)}
+.demo{background:var(--ink);color:#f2e8d3;font-size:14px;text-align:center;padding:8px 14px;line-height:1.35}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 26px;border-bottom:2px solid var(--ink);background:var(--paper)}
+.bar .name{font-size:22px;font-weight:800;text-decoration:none;line-height:1.1}
+.bar .name small{display:block;font-family:'Caveat';font-size:21px;color:var(--rust);font-weight:700;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;background:var(--rust);color:#fff6e6;font-weight:800;font-size:19px;text-decoration:none;border-radius:6px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.stagewrap{position:relative}
+#stage{position:relative;height:min(86vh,720px);min-height:520px;width:100%;overflow:hidden;background:#6b4a2e;border-bottom:2px solid var(--ink)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:linear-gradient(135deg,#8a5e38,#5d3f26)}
+#stage.nogl .fb{display:flex}#stage .fb svg{width:min(560px,86%)}
+.card{position:absolute;left:max(26px,calc((100vw - 1180px)/2));top:50%;transform:translateY(-50%);width:min(500px,calc(100% - 52px));background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.35);padding:34px 34px 30px;border-radius:6px;z-index:5}
+.card .hand{font-size:28px;display:block;margin-bottom:4px;transform:rotate(-2deg)}
+.card h1{font-size:clamp(36px,4.4vw,56px);margin-bottom:16px}
+.card p{margin-bottom:22px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.hint{position:absolute;right:22px;bottom:14px;color:#f2e8d3;font-size:15px;z-index:4;background:rgba(53,38,26,.7);padding:4px 12px;border-radius:4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.story{padding:90px 0 40px}
+.story h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:8px}
+.story .sub{font-style:italic;color:var(--muted);margin-bottom:50px;font-size:22px}
+.step{display:grid;grid-template-columns:120px 1fr;gap:26px;padding:30px 0;border-top:2px dashed #b99d74;position:relative}
+.step .no{font-family:'Caveat';font-size:96px;line-height:.8;color:var(--rust);font-weight:700}
+.step h3{font-size:32px;margin-bottom:8px}
+.step p{max-width:34em}
+.note{position:absolute;right:0;top:20px;font-family:'Caveat';font-size:26px;color:var(--green);transform:rotate(4deg);font-weight:700}
+.dark{background:var(--ink);color:var(--paper);margin-top:60px;padding:80px 24px;position:relative}
+.dark .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
+.dark h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:16px}
+.dark p{font-size:22px;color:#ddcfb4}
+.stamp{width:min(260px,64vw);aspect-ratio:1;border:3px solid var(--paper);border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:28px;line-height:1.15;transform:rotate(-8deg);justify-self:center;outline:2px dashed var(--paper);outline-offset:8px}
+.stamp span{display:block;font-family:'Caveat';color:#e69a7a;font-size:36px}
+.kontakt{padding:90px 24px 100px}
+.kontakt .in{max-width:1000px;margin:0 auto;background:var(--paper2);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);border-radius:8px;padding:48px 44px;text-align:center}
+.kontakt h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:6px}
+.kontakt .hand{font-size:30px;display:block;margin-bottom:22px}
+.tel{display:block;font-weight:800;font-size:clamp(40px,8vw,88px);line-height:1;text-decoration:none;color:var(--rust);margin:10px 0 22px;white-space:nowrap}
+.tel:hover{color:var(--ink)}
+.bigcall{font-size:24px;min-height:66px;padding:0 44px;margin-bottom:34px}
+.addr{font-size:22px;margin-bottom:6px;font-weight:700}
+footer{text-align:center;padding:10px 20px 110px;color:var(--muted);font-size:16px}
+.fcall{position:fixed;right:14px;bottom:14px;z-index:40;display:none}
+@media(max-width:820px){
+ .card{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-70px 14px 0;box-shadow:6px 6px 0 var(--ink);padding:26px 22px}
+ #stage{height:58vh;min-height:380px}
+ .hint{display:none}
+ .step{grid-template-columns:70px 1fr;gap:14px}.step .no{font-size:64px}.step h3{font-size:26px}.note{display:none}
+ .dark .in{grid-template-columns:1fr}
+ .kontakt .in{padding:32px 18px;box-shadow:6px 6px 0 var(--ink)}
+ .fcall{display:inline-flex}
+ .story{padding-top:60px}
+ .bar{padding:10px 14px}.bar .name{font-size:18px}.bar .btn{padding:0 18px;font-size:17px}
+ body{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Ladislav Macháčík – Instalatérství – návrh k nezávaznému posouzení</div>
+<div class="bar">
+ <a class="name" href="#top" aria-label="Ladislav Macháčík – Instalatérství">Ladislav Macháčík<small>instalatérství</small></a>
+ <a class="btn" href="tel:+420604708378" aria-label="Zavolat 604 708 378">Zavolat</a>
+</div>
+<main id="top">
+<div class="stagewrap">
+ <div id="stage" role="img" aria-label="Trojrozměrný model měděného potrubí s kulovým kohoutem a manometrem na dřevěné desce">
+  <div class="fb"><svg viewBox="0 0 500 260" aria-hidden="true"><path d="M20 160h460" stroke="#c97b4b" stroke-width="18" stroke-linecap="round"/><path d="M130 160V70" stroke="#c97b4b" stroke-width="14" stroke-linecap="round"/><circle cx="130" cy="50" r="42" fill="#f2e8d3" stroke="#e8b25c" stroke-width="8"/><path d="M130 50l18-18" stroke="#a8452a" stroke-width="5" stroke-linecap="round"/><rect x="280" y="136" width="90" height="48" rx="22" fill="#e8b25c"/><rect x="258" y="90" width="134" height="14" rx="7" fill="#a8452a"/><path d="M325 104v32" stroke="#e8b25c" stroke-width="10"/></svg></div>
+  <span class="hint">Pohněte myší – model se natáčí</span>
+ </div>
+ <div class="card">
+  <span class="hand">voda · topení · plyn</span>
+  <h1>Instalatér, topenář a plynař z Věrovan</h1>
+  <p>Nabízím vodoinstalatérské, topenářské a plynařské práce. Zaměřuji se na montáže, opravy, revize a zkoušky plynových zařízení.</p>
+  <div class="row"><a class="btn" href="tel:+420604708378">Zavolat 604 708 378</a><a class="btn alt" href="#kontakt">Kde sídlím</a></div>
+ </div>
+</div>
+
+<section class="story">
+ <div class="wrap">
+  <h2>Na čem se dá spolehnout</h2>
+  <p class="sub">Tři druhy práce, jeden telefon.</p>
+  <div class="step"><span class="no">1</span><div><h3>Vodoinstalatérské práce</h3><p>Vodoinstalatérské práce. Zavolejte, řekněte, co potřebujete, a domluvíme se.</p></div><span class="note">voda</span></div>
+  <div class="step"><span class="no">2</span><div><h3>Topenářské práce</h3><p>Topenářské práce. Zavolejte a domluvíme se.</p></div><span class="note">teplo</span></div>
+  <div class="step"><span class="no">3</span><div><h3>Plynařské práce</h3><p>Montáže, opravy, revize a zkoušky plynových zařízení.</p></div><span class="note">plyn</span></div>
+ </div>
+</section>
+
+<div class="dark">
+ <div class="in">
+  <div>
+   <h2>Revize a zkoušky plynových zařízení</h2>
+   <p>Zaměřuji se na montáže, opravy, revize a zkoušky plynových zařízení.</p>
+  </div>
+  <div class="stamp"><div><span>plynař</span>Věrovany<br>Rakodavy</div></div>
+ </div>
+</div>
+
+<section class="kontakt" id="kontakt">
+ <div class="in">
+  <h2>Zavolejte</h2>
+  <span class="hand">domluvíme se po telefonu</span>
+  <a class="tel" href="tel:+420604708378" aria-label="Zavolat 604 708 378">604 708 378</a>
+  <a class="btn bigcall" href="tel:+420604708378">Zavolat</a>
+  <p class="addr">Věrovany, Rakodavy 259, 783 75</p>
+  <p style="margin-top:18px"><a class="btn alt" href="https://mapy.cz/zakladni?q=V%C4%9Brovany%2C%20Rakodavy%20259%2C%20783%2075" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></p>
+ </div>
+</section>
+</main>
+<footer>© Ladislav Macháčík – Instalatérství · Věrovany</footer>
+<a class="btn fcall" href="tel:+420604708378" aria-label="Zavolat 604 708 378">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function woodTexture(){
+ const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
+ x.fillStyle='#8a5e38';x.fillRect(0,0,1024,512);
+ const plank=128;
+ for(let p=0;p<4;p++){
+  const y0=p*plank;
+  const tone=[ '#8f6239','#85582f','#946842','#7f552f'][p];
+  x.fillStyle=tone;x.fillRect(0,y0,1024,plank);
+  for(let i=0;i<70;i++){
+   const yy=y0+Math.random()*plank;
+   x.strokeStyle='rgba('+(40+Math.random()*30|0)+',20,5,'+(0.05+Math.random()*0.12)+')';
+   x.lineWidth=0.6+Math.random()*1.6;
+   x.beginPath();x.moveTo(0,yy);
+   for(let u=0;u<=1024;u+=64)x.lineTo(u,yy+Math.sin(u*0.01+i)*3+Math.sin(u*0.037+p)*1.5);
+   x.stroke();
+  }
+  x.fillStyle='rgba(30,12,2,.55)';x.fillRect(0,y0,1024,3);
+  x.fillStyle='rgba(255,220,170,.12)';x.fillRect(0,y0+3,1024,2);
+ }
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function dialTexture(){
+ const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+ x.fillStyle='#fbf4e3';x.fillRect(0,0,512,512);
+ x.translate(256,256);
+ x.strokeStyle='#35261a';x.fillStyle='#35261a';x.textAlign='center';x.textBaseline='middle';
+ for(let i=0;i<=30;i++){
+  const a=(-225+i*9)*Math.PI/180;const major=i%5===0;
+  x.lineWidth=major?7:3;
+  x.beginPath();x.moveTo(Math.cos(a)*(major?170:190),Math.sin(a)*(major?170:190));x.lineTo(Math.cos(a)*215,Math.sin(a)*215);x.stroke();
+  if(major){x.font='bold 40px Georgia';x.fillText(String(i/5),Math.cos(a)*135,Math.sin(a)*135);}
+ }
+ x.strokeStyle='#a8452a';x.lineWidth=14;x.beginPath();x.arc(0,0,232,(-225+24*9)*Math.PI/180,(-225+30*9)*Math.PI/180);x.stroke();
+ x.font='bold 34px Georgia';x.fillText('bar',0,80);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+
+function start(){
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){stage.classList.add('nogl');return;}
+ const mobile=matchMedia('(max-width:820px)').matches;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ stage.insertBefore(renderer.domElement,stage.firstChild);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x6b4a2e);
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const camera=new THREE.PerspectiveCamera(30,1,0.1,60);
+ const key=new THREE.DirectionalLight(0xfff0d8,2.6);
+ key.position.set(-4,6,6);key.castShadow=true;
+ key.shadow.mapSize.set(1536,1536);key.shadow.radius=6;key.shadow.bias=-0.0004;
+ Object.assign(key.shadow.camera,{left:-8,right:8,top:5,bottom:-5,near:1,far:22});
+ scene.add(key);
+ const g=new THREE.Group();scene.add(g);
+
+ const board=new THREE.Mesh(new THREE.PlaneGeometry(20,10),new THREE.MeshStandardMaterial({map:woodTexture(),roughness:.8}));
+ board.position.z=-0.2;board.receiveShadow=true;g.add(board);
+
+ const copper=new THREE.MeshStandardMaterial({color:0xd0825a,metalness:1,roughness:.24});
+ const brass=new THREE.MeshStandardMaterial({color:0xe3ae55,metalness:1,roughness:.3});
+ const red=new THREE.MeshPhysicalMaterial({color:0xb23a22,roughness:.4,clearcoat:.6});
+
+ function pipe(a,b,r,mat){
+  const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b);
+  const len=va.distanceTo(vb);
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,32),mat||copper);
+  m.position.copy(va).add(vb).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),vb.clone().sub(va).normalize());
+  m.castShadow=true;m.receiveShadow=true;g.add(m);return m;
+ }
+ function joint(p,r){const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,20),copper);m.position.set(...p);m.castShadow=true;g.add(m);}
+ function hex(p,r,len,axis){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,6),brass);m.position.set(...p);m.castShadow=true;
+  if(axis==='x')m.rotation.z=Math.PI/2;g.add(m);return m;
+ }
+ const R=0.1;
+ // hlavní řad
+ pipe([-9,-0.55,0.3],[-0.55,-0.55,0.3],R);
+ pipe([0.95,-0.55,0.3],[9,-0.55,0.3],R);
+ [-3.4,3.6].forEach(x=>{hex([x,-0.55,0.3],0.17,0.34,'x');
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.03,12,32),brass);ring.rotation.y=Math.PI/2;ring.position.set(x+0.22,-0.55,0.3);g.add(ring);});
+ // odbočka k manometru
+ pipe([-1.9,-0.55,0.3],[-1.9,0.95,0.3],R*0.9);joint([-1.9,-0.55,0.3],R*1.25);
+ hex([-1.9,0.6,0.3],0.15,0.3,'y');
+ // manometr
+ const gauge=new THREE.Group();gauge.position.set(-1.9,1.85,0.4);g.add(gauge);
+ const gb=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,0.34,64),brass);gb.rotation.x=Math.PI/2;gb.castShadow=true;gauge.add(gb);
+ const bez=new THREE.Mesh(new THREE.TorusGeometry(0.82,0.07,24,80),brass);bez.position.z=0.17;gauge.add(bez);
+ const face=new THREE.Mesh(new THREE.CircleGeometry(0.78,64),new THREE.MeshStandardMaterial({map:dialTexture(),roughness:.6}));face.position.z=0.172;gauge.add(face);
+ const glass=new THREE.Mesh(new THREE.CircleGeometry(0.78,64),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.12,roughness:0,clearcoat:1}));glass.position.z=0.3;gauge.add(glass);
+ const needleG=new THREE.Group();needleG.position.z=0.22;gauge.add(needleG);
+ const needle=new THREE.Mesh(new RoundedBoxGeometry(0.035,0.62,0.02,2,0.01),new THREE.MeshStandardMaterial({color:0xa8452a,roughness:.4}));needle.position.y=0.22;needleG.add(needle);
+ const cap=new THREE.Mesh(new THREE.SphereGeometry(0.06,24,16),brass);cap.position.z=0.03;needleG.add(cap);
+ // kulový kohout
+ const valve=new THREE.Group();valve.position.set(0.2,-0.55,0.3);g.add(valve);
+ const prof=[[0.11,-0.75],[0.2,-0.7],[0.3,-0.55],[0.42,-0.3],[0.48,-0.05],[0.48,0.05],[0.42,0.3],[0.3,0.55],[0.2,0.7],[0.11,0.75]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const vbody=new THREE.Mesh(new THREE.LatheGeometry(prof,64),brass);vbody.rotation.z=Math.PI/2;vbody.castShadow=true;vbody.receiveShadow=true;valve.add(vbody);
+ [-0.8,0.8].forEach(x=>{const n=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.2,6),brass);n.rotation.z=Math.PI/2;n.position.x=x;n.castShadow=true;valve.add(n);});
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.55,24),brass);stem.rotation.x=Math.PI/2;stem.position.z=0.55;valve.add(stem);
+ const hg=new THREE.Group();hg.position.z=0.86;valve.add(hg);
+ const handle=new THREE.Mesh(new RoundedBoxGeometry(1.5,0.12,0.12,4,0.05),red);handle.castShadow=true;hg.add(handle);
+ const nutTop=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.1,6),brass);nutTop.rotation.x=Math.PI/2;nutTop.position.z=0.07;hg.add(nutTop);
+ [-0.75,0.75].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.1,20,14),red);e.position.x=x;hg.add(e);});
+ // druhá odbočka nahoru + zátka
+ pipe([1.9,-0.55,0.3],[1.9,1.3,0.3],R);joint([1.9,-0.55,0.3],R*1.25);
+ const cp=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.3,32),brass);cp.position.set(1.9,1.4,0.3);cp.castShadow=true;g.add(cp);
+ const cp2=new THREE.Mesh(new THREE.SphereGeometry(0.17,24,16,0,Math.PI*2,0,Math.PI/2),brass);cp2.position.set(1.9,1.55,0.3);g.add(cp2);
+ // objímky
+ [[-5.8,-0.55],[3.4,-0.55],[6.3,-0.55],[1.9,0.3]].forEach(([x,y],i)=>{
+  const c=new THREE.Mesh(new THREE.TorusGeometry(R*1.35,0.03,12,32,Math.PI*1.6),brass);
+  c.position.set(x,y,0.3);c.rotation.y=i===3?0:Math.PI/2;if(i===3)c.rotation.x=Math.PI/2;g.add(c);
+  const scr=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.12,16),brass);scr.rotation.x=Math.PI/2;scr.position.set(x,y,0.12);g.add(scr);
+ });
+
+ let mx=0,my=0,tx=0,ty=0;
+ stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
+ stage.addEventListener('pointerleave',()=>{tx=0;ty=0;});
+ let aspect=1;
+ function size(){
+  const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);
+  aspect=w/h;camera.aspect=aspect;camera.updateProjectionMatrix();
+  const need=aspect>1.3?9.4:6.2;
+  const dist=Math.max((need/2)/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect),(5.0/2)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
+  camera.position.set(0,aspect>1.3?0.2:0.4,dist);camera.lookAt(aspect>1.3?-2.4:-0.2,aspect>1.3?0.5:0.5,0);
+ }
+ new ResizeObserver(size).observe(stage);size();
+ const clock=new THREE.Clock();
+ function frame(){
+  const t=reduce?0:clock.getElapsedTime();
+  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  g.rotation.y=Math.sin(t*.3)*.08+mx*.28;
+  g.rotation.x=my*.1;
+  needleG.rotation.z=reduce?-0.8:-0.8+Math.sin(t*.8)*.12;
+  hg.rotation.z=reduce?0.25:Math.sin(t*.5)*.28;
+  renderer.render(scene,camera);
+  if(!reduce)requestAnimationFrame(frame);
+ }
+ frame();
+}
+start();
+</script>
+</body>
+</html>

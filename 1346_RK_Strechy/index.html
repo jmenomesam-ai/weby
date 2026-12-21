@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RK Střechy – tesařské, pokrývačské a klempířské práce, Štěpánov</title>
+<meta name="description" content="RK Střechy, Štěpánov – Moravská Huzová: tesařské, pokrývačské a klempířské práce. Tel. +420 602 811 442.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --bg:#f5f6f4; --ink:#14201f; --mute:#58696a; --teal:#007c7c; --teal-d:#005a5a; --teal-l:#d4ebe9; --line:#c9d3d2;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'Spectral',Georgia,serif;
+  --pad:clamp(18px,4vw,60px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.demo{background:var(--teal-d);color:#fff;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px}
+.wrap{padding-inline:var(--pad);max-width:1400px;margin-inline:auto}
+header.top .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:center;min-height:76px}
+.brand{grid-column:1/6;display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em;min-width:0}
+.brand svg{flex:none}
+nav.main{grid-column:6/11;display:flex;gap:32px}
+nav.main a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute);padding:12px 0}
+nav.main a:hover{color:var(--teal)}
+.call-sm{grid-column:11/13;justify-self:end;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;border-radius:4px}
+.call-sm:hover{background:var(--teal-d)}
+
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding-block:clamp(14px,3vw,40px) clamp(50px,7vw,100px);align-items:stretch}
+.hero .copy{grid-column:1/7;display:flex;flex-direction:column;justify-content:center}
+.hero .scene-col{grid-column:7/13}
+.label{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font-weight:800;font-size:clamp(2.6rem,6vw,5.6rem);line-height:.98;letter-spacing:-.045em;margin:16px 0 24px}
+h1 span{color:var(--teal)}
+.lead{font-family:var(--serif);font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.45;color:var(--mute);max-width:24em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;font-family:inherit;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:4px}
+.btn.fill{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.fill:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn svg{width:19px;height:19px}
+.plate{position:relative;min-height:540px;height:100%;background:linear-gradient(180deg,#cfe8e6 0%,#e6f2f0 60%,#f1f6f4);isolation:isolate;overflow:hidden}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+.plate.ready canvas{opacity:1}
+.plate .fallback{position:absolute;inset:0;display:grid;place-items:center}
+.plate.ready .fallback{display:none}
+.plate .fallback svg{width:60%}
+.trades{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);background:#fff}
+.trades span{padding:12px 14px;font-weight:700;font-size:14px;border-top:3px solid var(--line);color:var(--mute);transition:color .3s,border-color .3s}
+.trades span.on{border-top-color:var(--teal);color:var(--ink)}
+
+section{scroll-margin-top:12px}
+.sec{padding-block:clamp(52px,7vw,100px)}
+.sec .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.sec-h{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-bottom:clamp(20px,3vw,40px)}
+.sec-h .label{grid-column:1/4;padding-top:10px;border-top:3px solid var(--teal)}
+h2{grid-column:4/13;font-weight:800;font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.02;letter-spacing:-.04em}
+h2 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--teal);letter-spacing:-.01em}
+.col{grid-column:span 4;padding-top:18px;border-top:1px solid var(--ink)}
+.col .no{font-weight:800;font-size:clamp(3.6rem,7vw,6.4rem);line-height:.9;letter-spacing:-.06em;color:var(--teal)}
+.col h3{font-weight:800;font-size:1.5rem;letter-spacing:-.03em;margin:12px 0 8px}
+.col p{color:var(--mute);max-width:20em}
+.rate{grid-column:1/13}
+.band{background:var(--teal);color:#fff;padding-block:clamp(40px,6vw,80px)}
+.band .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end}
+.band h2{grid-column:1/9;color:#fff}
+.band h2 em{color:#bff0ec}
+.band .r{grid-column:9/13;justify-self:end}
+.band .btn{border-color:#fff;color:#fff}
+.band .btn:hover{background:#fff;color:var(--teal-d)}
+
+.c-info{grid-column:1/7}
+.c-form{grid-column:8/13}
+.tel{display:block;font-weight:800;font-size:clamp(2rem,6.2vw,4.8rem);line-height:1.02;letter-spacing:-.05em;text-decoration:none;margin:0 0 22px}
+.tel:hover{color:var(--teal)}
+dl.facts div{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+dl.facts dt{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);padding-top:4px}
+dl.facts dd{min-width:0;overflow-wrap:anywhere}
+dl.facts a{text-underline-offset:4px;text-decoration-thickness:2px}
+.form h3{font-weight:800;font-size:1.5rem;letter-spacing:-.03em;margin-bottom:14px}
+label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.field{margin-bottom:14px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.form .hint{font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:26px 100px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.fab{display:none}
+@media (max-width:980px){
+  .hero .copy,.hero .scene-col{grid-column:1/13}
+  .plate{min-height:0;aspect-ratio:1/.95}
+  .sec-h .label,h2{grid-column:1/13}
+  .col{grid-column:span 12;display:grid;grid-template-columns:90px 1fr;column-gap:16px;align-items:start}
+  .col .no{grid-row:span 2;font-size:4.4rem}
+  .col h3{margin-top:4px}
+  .band h2,.band .r{grid-column:1/13;justify-self:start}
+  .c-info,.c-form{grid-column:1/13}
+}
+@media (max-width:700px){
+  nav.main{display:none}
+  header.top .wrap{display:flex;justify-content:space-between}
+  .call-sm{display:none}
+  .trades span{padding:10px 6px;font-size:12.5px}
+  dl.facts div{grid-template-columns:1fr;gap:2px}
+  .btn{flex:1 1 100%}
+  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:40;align-items:center;gap:10px;min-height:56px;padding:0 24px;background:var(--teal);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border-radius:4px;box-shadow:0 10px 26px rgba(0,60,60,.45)}
+  .fab svg{width:21px;height:21px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate canvas{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: RK Střechy – návrh k nezávaznému posouzení</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" aria-label="RK Střechy – nahoru"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#007c7c"/><path d="M5 20L17 8l12 12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M9 21v7h16v-7" fill="none" stroke="#fff" stroke-width="2.4"/></svg>RK Střechy</a>
+  <nav class="main" aria-label="Hlavní menu"><a href="#remesla">Řemesla</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="call-sm" href="tel:+420602811442" aria-label="Zavolat +420 602 811 442">602 811 442</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <span class="label">Štěpánov · Moravská Huzová</span>
+    <h1>Střecha od <span>trámu</span> po okap.</h1>
+    <p class="lead">Provádím tesařské, pokrývačské a klempířské práce.</p>
+    <div class="cta">
+      <a class="btn fill" href="tel:+420602811442"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+      <a class="btn line" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+  <div class="scene-col">
+    <div class="plate" id="stage">
+      <div class="fallback" aria-hidden="true"><svg viewBox="0 0 240 160" fill="none" stroke="#14201f" stroke-width="4" stroke-linejoin="round"><path d="M20 140V80h200v60M10 80L120 18l110 62" fill="#bfe0dd"/><path d="M200 80v60" stroke="#007c7c" stroke-width="6"/></svg></div>
+      <div class="trades" id="trades"><span>Tesařské</span><span>Pokrývačské</span><span>Klempířské</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="remesla"><div class="wrap">
+  <div class="sec-h"><span class="label">Tři řemesla</span><h2>Konstrukce, krytina, <em>odvodnění</em>.</h2></div>
+  <article class="col"><div class="no">1</div><h3>Tesařské práce</h3><p>Dřevěná konstrukce střechy.</p></article>
+  <article class="col"><div class="no">2</div><h3>Pokrývačské práce</h3><p>Krytina, která dům chrání před deštěm.</p></article>
+  <article class="col"><div class="no">3</div><h3>Klempířské práce</h3><p>Okapy, svody a další plechové prvky.</p></article>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Řešíte <em>střechu</em>? Zavolejte.</h2><div class="r"><a class="btn" href="tel:+420602811442">+420 602 811 442</a></div></div></section>
+
+<section class="sec" id="kontakt"><div class="wrap">
+  <div class="sec-h"><span class="label">Kontakt</span><h2>Ozvěte se <em>přímo</em>.</h2></div>
+  <div class="c-info">
+    <a class="tel" href="tel:+420602811442">+420&nbsp;602&nbsp;811&nbsp;442</a>
+    <dl class="facts">
+      <div><dt>E-mail</dt><dd><a href="mailto:renatakotoucova@email.cz">renatakotoucova@email.cz</a></dd></div>
+      <div><dt>Adresa</dt><dd>Benátky 205, 783 13 Štěpánov, Moravská Huzová<br><a href="https://mapy.cz/zakladni?q=Ben%C3%A1tky%20205%2C%20783%2013%20%C5%A0t%C4%9Bp%C3%A1nov%2C%20Moravsk%C3%A1%20Huzov%C3%A1" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+    </dl>
+  </div>
+  <form class="c-form form" id="form" novalidate>
+    <h3>Napište mi</h3>
+    <div class="field"><label for="f-jm">Jméno</label><input id="f-jm" autocomplete="name"></div>
+    <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="f-msg">Co potřebujete?</label><textarea id="f-msg" placeholder="Například opravu střechy nebo klempířské práce"></textarea></div>
+    <button class="btn fill" type="submit" style="width:100%">Odeslat e-mailem</button>
+    <p class="hint">Otevře se váš e-mailový program s předvyplněnou zprávou.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© RK Střechy · Benátky 205, 783 13 Štěpánov</span><span>Ukázka nového webu – návrh k nezávaznému posouzení</span></div></footer>
+<a class="fab" href="tel:+420602811442" aria-label="Zavolat +420 602 811 442"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var jm=document.getElementById('f-jm').value.trim(),tel=document.getElementById('f-tel').value.trim(),msg=document.getElementById('f-msg').value.trim();
+  var body='Dobrý den,\n\n'+(msg||'mám zájem o vaše služby.')+'\n\nJméno: '+jm+'\nTelefon: '+tel;
+  location.href='mailto:renatakotoucova@email.cz?subject='+encodeURIComponent('Poptávka')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const tradeEls = [...document.querySelectorAll('#trades span')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function woodTexture(base) {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+  const c = cv.getContext('2d'); c.fillStyle = base; c.fillRect(0, 0, 256, 128);
+  for (let i = 0; i < 70; i++) { c.strokeStyle = 'rgba(70,40,10,' + (.06 + Math.random() * .14).toFixed(2) + ')'; c.lineWidth = .6 + Math.random() * 1.4; const y = Math.random() * 128; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(80, y + 3, 170, y - 3, 256, y); c.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function startScene() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.setClearColor(0, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.insertBefore(renderer.domElement, stage.firstChild);
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
+  const sun = new THREE.DirectionalLight(0xfff6ea, 2.5); sun.position.set(-6, 11, 8); sun.castShadow = true;
+  const sm = innerWidth < 700 ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 9, bottom: -4, near: 1, far: 40 });
+  sun.shadow.radius = 5; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xe8fbff, 0x86a09c, .55));
+
+  const M = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m || 0 });
+  const timber = new THREE.MeshStandardMaterial({ map: woodTexture('#c08a52'), roughness: .72 });
+  const wall = M(0xf1f0ea, .95), trim = M(0xffffff, .6), glass = new THREE.MeshPhysicalMaterial({ color: 0x24505e, roughness: .06, clearcoat: 1 });
+  const tileMats = [M(0x2f3b3d, .6), M(0x38484a, .6), M(0x26312f, .6)];
+  const zinc = M(0xb8c4c6, .28, 1);
+  const ground = M(0xe1e8e5, 1);
+  const box = (w, h, d, r, mat, x, y, z) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+
+  const world = new THREE.Group(); scene.add(world);
+  const gr = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.3, .3, 80), ground); gr.position.y = -.15; gr.receiveShadow = true; world.add(gr);
+
+  const HX = 6.4, HZ = 4.4, HH = 2.5;
+  world.add(box(HX, HH, HZ, .03, wall, 0, HH / 2, 0));
+  [[-1.8, 1.4], [1.0, 1.4]].forEach(p => { world.add(box(1.0, 1.15, .05, .02, trim, p[0], p[1], HZ / 2 + .01)); world.add(box(.82, .97, .06, .02, glass, p[0], p[1], HZ / 2 + .03)); });
+  world.add(box(1.0, 1.9, .06, .03, M(0x007c7c, .5), -.4 + 3.0, .95, HZ / 2 + .03));
+  world.add(box(HX + .3, .1, HZ + .3, .03, trim, 0, HH + .03, 0));
+
+  const b = HZ / 2 + .3, h = 1.8, L = Math.hypot(b, h), WT = HH + .08;
+  const roof = new THREE.Group(); roof.position.y = WT; world.add(roof);
+  const up = new THREE.Vector3(0, 0, 1);
+  function beam(a, c, w, t, mat) { const d = new THREE.Vector3().subVectors(c, a), len = d.length(); const m = box(w, t, len, .02, mat, 0, 0, 0); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(up, d.normalize()); return m; }
+  const NP = 7, X0 = -HX / 2 + .1, DX = (HX - .2) / (NP - 1);
+  const frame = new THREE.Group(); roof.add(frame);
+  for (let i = 0; i < NP; i++) {
+    const x = X0 + i * DX;
+    frame.add(beam(new THREE.Vector3(x, 0, b), new THREE.Vector3(x, h, 0), .12, .2, timber));
+    frame.add(beam(new THREE.Vector3(x, 0, -b), new THREE.Vector3(x, h, 0), .12, .2, timber));
+    frame.add(box(.1, .12, b * 1.1, .02, timber, x, h * .55, 0));
+  }
+  frame.add(box(HX + .1, .16, .16, .03, timber, 0, h + .04, 0));
+  // krytina
+  const crow = 8, ccol = 14, tileW = (HX + .4) / ccol, SL = L - .02;
+  const tilesG = new THREE.Group(); roof.add(tilesG);
+  const tileRows = [];
+  [1, -1].forEach(side => {
+    const n = new THREE.Vector3(0, b / L, side * h / L), d = new THREE.Vector3(0, h / L, -side * b / L);
+    const zAxis = side === 1 ? d.clone().negate() : d.clone();
+    const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), n, zAxis));
+    for (let r = 0; r < crow; r++) {
+      const s = .1 + (r + .5) * (SL - .1) / crow, g = new THREE.Group();
+      const origin = new THREE.Vector3(0, 0, side * b).addScaledVector(d, s);
+      for (let c = 0; c < ccol; c++) {
+        const t = box(tileW - .02, .07, (SL - .1) / crow + .1, .025, tileMats[(c + r) % 3], 0, 0, 0);
+        t.position.copy(origin).addScaledVector(n, .13); t.position.x = -(HX + .4) / 2 + (c + .5) * tileW; t.quaternion.copy(q); g.add(t);
+      }
+      tilesG.add(g); tileRows.push({ g, r, side });
+    }
+  });
+  // okap + svod (přední okraj z = b)
+  const eaveY = WT - .02 + 0, gutter = new THREE.Group(); world.add(gutter);
+  const gl = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, HX + .5, 20, 1, true, Math.PI * .5, Math.PI), new THREE.MeshStandardMaterial({ color: 0xb8c4c6, roughness: .28, metalness: 1, side: THREE.DoubleSide }));
+  gl.rotation.z = Math.PI / 2; gl.position.set(0, eaveY - .02, b + .12); gl.castShadow = true; gutter.add(gl);
+  const px = HX / 2 + .1, pipe = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, eaveY - .12, 16), zinc); pipe.position.set(px, (eaveY - .12) / 2 + .05, b + .12); pipe.castShadow = true; gutter.add(pipe);
+  const elbow = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), zinc); elbow.position.set(px, eaveY - .02, b + .12); gutter.add(elbow);
+  // dešťové kapky
+  const dropGeo = new THREE.SphereGeometry(.05, 8, 6), dropMat = new THREE.MeshStandardMaterial({ color: 0x5fb6ff, roughness: .1, emissive: 0x2a7bc0, emissiveIntensity: .6 });
+  const drops = [];
+  for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(dropGeo, dropMat); m.userData = { x: -HX / 2 + Math.random() * HX, off: Math.random(), zr: .25 + Math.random() * .6 }; world.add(m); drops.push(m); }
+  // mrak
+  const cloud = new THREE.Group(); cloud.position.set(0, 7.6, 1.8);
+  const cm = M(0xffffff, 1); [[0, 0, 0, 1], [1, -.1, .1, .8], [-1, -.1, 0, .85], [.5, .3, -.1, .7], [-.55, .3, .1, .65]].forEach(c => { const s = new THREE.Mesh(new THREE.SphereGeometry(c[3] * .8, 20, 14), cm); s.position.set(c[0] * 1.5, c[1], c[2]); s.scale.y = .7; cloud.add(s); });
+  world.add(cloud);
+
+  let camDist = 20;
+  function resize() {
+    const w = stage.clientWidth, hh = stage.clientHeight;
+    renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.updateProjectionMatrix();
+    camDist = Math.max(18.5, 12 / (.536 * camera.aspect));
+  }
+  resize(); new ResizeObserver(() => { resize(); if (reduce) draw(0); }).observe(stage);
+  const mm = { x: 0, y: 0, tx: 0, ty: 0 };
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); mm.tx = ((e.clientX - r.left) / r.width - .5) * 2; mm.ty = ((e.clientY - r.top) / r.height - .5) * 2; });
+  stage.addEventListener('pointerleave', () => { mm.tx = 0; mm.ty = 0; });
+
+  const cl = v => Math.min(1, Math.max(0, v)), eo = t => 1 - Math.pow(1 - t, 3);
+  const CYC = 15; let curTrade = -1;
+  const roofY = z => h * (1 - z / b);   // výška střechy nad WT v místě z (strana +z)
+  function applyTime(u, tm) {
+    // 0-.28 tesař, .28-.58 pokrývač, .58-1 klempíř + déšť
+    frame.children.forEach((c, i) => { const a = cl((u - .02 - (i / 3 | 0) * .03) / .08); c.visible = a > 0; c.position.y = (1 - eo(a)) * 3; });
+    tileRows.forEach(t => { const a = cl((u - .28 - t.r * .03) / .06); t.g.visible = a > 0; t.g.position.y = (1 - eo(a)) * 2; });
+    const ga = cl((u - .6) / .06); gutter.visible = ga > 0; gutter.position.y = (1 - eo(ga)) * 1.5;
+    const rain = u > .66 && u < .97, rs = cl((u - .66) / .04) * (1 - cl((u - .94) / .03));
+    cloud.visible = rs > .02; cloud.scale.setScalar(Math.max(.01, rs));
+    drops.forEach(dm => {
+      if (!rain) { dm.visible = false; return; }
+      const p = (tm * .00045 + dm.userData.off) % 1, x = dm.userData.x, zr = dm.userData.zr;
+      let pos;
+      if (p < .35) { const k = p / .35; pos = [x, 7.2 - k * (7.2 - (WT + roofY(zr) + .2)), zr]; }
+      else if (p < .6) { const k = (p - .35) / .25; pos = [x, WT + roofY(zr) * (1 - k) + .2 - .0, zr + (b - zr) * k]; pos[1] = WT + roofY(zr + (b - zr) * k) + .18; }
+      else if (p < .8) { const k = (p - .6) / .2; pos = [x + (px - x) * k, WT - .02 + .0, b + .12]; }
+      else { const k = (p - .8) / .2; pos = [px, WT - .1 - k * (WT - .25), b + .12]; }
+      dm.visible = true; dm.position.set(pos[0], pos[1], pos[2]);
+    });
+    const idx = u < .28 ? 0 : (u < .58 ? 1 : 2);
+    if (idx !== curTrade) { curTrade = idx; tradeEls.forEach((e, i) => e.classList.toggle('on', i === idx)); }
+  }
+  function draw(t) {
+    mm.x += (mm.tx - mm.x) * .05; mm.y += (mm.ty - mm.y) * .05;
+    const ang = .5 + Math.sin(t * .0002) * .14 + mm.x * .4;
+    camera.position.set(Math.sin(ang) * camDist, 7.6 - mm.y * 1.4, Math.cos(ang) * camDist);
+    camera.lookAt(0, 2.5, 0);
+    renderer.render(scene, camera);
+  }
+  if (reduce) { applyTime(.99, 0); drops.forEach(d => d.visible = false); cloud.visible = false; tradeEls.forEach(e => e.classList.add('on')); draw(0); stage.classList.add('ready'); return; }
+  const t0 = performance.now() - CYC * 450; let first = true;
+  (function loop(now) { applyTime((((now - t0) / 1000) % CYC) / CYC, now); draw(now); if (first) { first = false; stage.classList.add('ready'); } requestAnimationFrame(loop); })(t0);
+}
+try { startScene(); } catch (e) { console.warn('3D scéna se nespustila', e); }
+</script>
+</body>
+</html>

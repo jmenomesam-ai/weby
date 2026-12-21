@@ -78,7 +78,7 @@ footer{background:var(--pink);text-align:center;font-size:13px;color:#7b5a50;pad
  .about,.cw{grid-template-columns:1fr}
  .fab{display:inline-flex}
 }
-@media(max-width:420px){.logo{font-size:19px}.tel{font-size:14px;padding:0 14px}.bigtel{font-size:30px}.band div{font-size:24px}}
+@media(max-width:420px){header{padding-inline:14px;gap:8px}.logo{font-size:18px}.tel{font-size:14px;padding:0 14px}.bigtel{font-size:28px}.band div{font-size:24px}}
 </style>
 </head>
 <body>
@@ -173,7 +173,7 @@ const shapes = {
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
@@ -217,7 +217,7 @@ function start() {
   const m = { x: 0, tx: 0, y: 0, ty: 0 };
   addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  new ResizeObserver(resize).observe(host); resize();
+  new ResizeObserver(() => { resize(); if (still) tick(); }).observe(host); resize();
 
   const clock = new THREE.Clock();
   function tick() {

@@ -160,7 +160,7 @@ else{
   for(let k=0;k<8;k++){const l=new THREE.Mesh(new THREE.BoxGeometry(0.01,0.002,1.45),mat(0x8f6a3a,.6));l.visible=false;root.add(l);lines.push(l);}
   let mx=0,w=1,h=1;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
-  function resize(){w=host.clientWidth||1;h=host.clientHeight||1;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<2?Math.min(62,30*2/(w/h)):30;cam.updateProjectionMatrix();}
+  function resize(){w=host.clientWidth||1;h=host.clientHeight||1;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<2?Math.min(62,36*2/(w/h)):36;cam.updateProjectionMatrix();}
   addEventListener('resize',resize);resize();
   const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
   const CYC=13;
@@ -177,7 +177,7 @@ else{
       o.roll.scale.set(1,1,1);
     });
     root.rotation.y=(reduce?-0.28:-0.28+Math.sin(ms/5000)*0.1)+mx*0.25;
-    cam.position.set(0,6.2,10.2);cam.lookAt(0,0.5,0.2);
+    const wd=w>=860;cam.position.set(0,wd?7.4:6.2,wd?13.2:10.6);cam.lookAt(0,0.3,wd?3.0:0.4);
     renderer.render(scene,cam);
     void lines;
     if(!reduce)requestAnimationFrame(tick);

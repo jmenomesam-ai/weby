@@ -166,7 +166,7 @@ function grain(c1, c2) {
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   host.appendChild(renderer.domElement);
@@ -212,8 +212,8 @@ function start() {
 
   const m = { x: 0, tx: 0, y: 0, ty: 0 };
   addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
-  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  new ResizeObserver(resize).observe(host); resize();
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (still && typeof tick === 'function') tick(); }
+  
 
   const clock = new THREE.Clock();
   function tick() {
@@ -225,6 +225,7 @@ function start() {
     if (!still) requestAnimationFrame(tick);
   }
   tick();
+  new ResizeObserver(resize).observe(host);
 }
 
 try { start(); } catch (e) { host.classList.add('nogl'); }

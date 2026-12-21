@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čištění koberců a čalounění v domácnosti – Martin Valenta, Hranice</title>
+<meta name="description" content="Martin Valenta, Hranice: čištění koberců a čalounění v domácnosti. Zavolejte na +420 604 101 744.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --ink:#2a2748;--soft:#5d5a7e;--violet:#6c5ce7;--violet-d:#4b3fc4;--mint:#bff1e0;--peach:#ffe3d6;--lilac:#e6e1ff;--cream:#fffaf6;
+  --r:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);line-height:1.6;
+  background:radial-gradient(1100px 700px at 8% -5%,var(--peach),transparent 60%),radial-gradient(900px 700px at 100% 10%,var(--lilac),transparent 60%),radial-gradient(900px 600px at 50% 100%,var(--mint),transparent 60%),var(--cream);
+  overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:.82rem;padding:.45rem 1rem;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,4vw,3rem)}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand i{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 200deg,var(--violet),#8fe3c8,var(--peach),var(--violet));flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.65rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:inherit;font-weight:600}
+.pill.main{background:var(--violet);color:#fff;box-shadow:0 10px 28px -10px rgba(108,92,231,.7)}
+.pill.main:hover{background:var(--violet-d)}
+.pill.ghost{background:rgba(255,255,255,.7);border:1px solid rgba(42,39,72,.14)}
+.hero{position:relative;margin:0 clamp(.6rem,2vw,1.5rem);border-radius:40px;overflow:hidden;min-height:min(78vh,720px);
+  background:linear-gradient(135deg,#fde8f0 0%,#ece8ff 45%,#d9f7ec 100%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.fallback.on{display:flex}
+.fallback svg{width:min(80%,560px);height:auto}
+.card{position:relative;z-index:2;margin:clamp(1rem,4vw,3rem);max-width:520px;padding:clamp(1.4rem,3vw,2.4rem);border-radius:var(--r);
+  background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -30px rgba(75,63,196,.45);
+  align-self:end}
+.hero{display:flex;align-items:flex-end}
+.kicker{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--violet-d);background:var(--lilac);padding:.25rem .8rem;border-radius:999px;margin-bottom:1rem}
+h1{font-size:clamp(2.2rem,5.2vw,3.9rem);font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet),#2fbf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.1rem;color:var(--soft);margin:1rem 0 1.4rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+section{padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem)}
+.wrap{max-width:1080px;margin:0 auto}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:.6rem}
+.sub{color:var(--soft);max-width:560px;margin:0 0 2.2rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.tile{border-radius:var(--r);padding:2rem;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile:nth-child(1){background:linear-gradient(160deg,#ffe3d6,#ffd0e0)}
+.tile:nth-child(2){background:linear-gradient(160deg,#dcd6ff,#bff1e0)}
+.tile h3{font-size:1.7rem;margin-bottom:.4rem}
+.tile p{margin:0;color:var(--soft)}
+.tile .blob{position:absolute;right:-30px;top:-30px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.55)}
+.tile .blob.b{right:50px;top:60px;width:90px;height:90px;background:rgba(255,255,255,.45)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:s}
+.step{background:rgba(255,255,255,.7);border-radius:var(--r);padding:1.6rem;border:1px solid rgba(255,255,255,.9)}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--violet);color:#fff;margin-bottom:.9rem;font-family:'Bricolage Grotesque',sans-serif}
+.step h3{font-size:1.2rem;margin-bottom:.3rem}
+.step p{margin:0;color:var(--soft)}
+.contact{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:start}
+.big-tel{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.9rem,5.2vw,3.2rem);text-decoration:none;color:var(--violet-d);letter-spacing:-.02em;margin:.3rem 0 1rem;white-space:nowrap}
+.info{list-style:none;padding:0;margin:0 0 1.4rem;display:grid;gap:.6rem}
+.info a{color:var(--violet-d);font-weight:600;overflow-wrap:anywhere}
+form{background:rgba(255,255,255,.75);border-radius:var(--r);padding:1.6rem;border:1px solid #fff;box-shadow:0 24px 50px -30px rgba(75,63,196,.5);display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.92rem}
+input,textarea{font:inherit;padding:.8rem 1rem;border-radius:16px;border:1.5px solid #d8d4f0;background:#fff;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{padding:2rem clamp(1rem,4vw,3rem) 6rem;text-align:center;color:var(--soft);font-size:.9rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;display:none;min-height:56px;padding:0 1.4rem;border-radius:999px;background:var(--violet);color:#fff;text-decoration:none;font-weight:700;align-items:center;gap:.5rem;box-shadow:0 14px 30px -8px rgba(75,63,196,.8)}
+@media (max-width:820px){
+  .cards,.steps,.contact{grid-template-columns:1fr}
+  .hero{display:block;min-height:0;border-radius:30px}
+  #scene{position:relative;height:58vw;min-height:300px;max-height:420px}
+  .card{margin:-3.2rem 1rem 1rem;max-width:none}
+  .fab{display:inline-flex}
+  header.top .pill{display:none}
+}
+@media (max-width:420px){.big-tel{font-size:1.65rem}.brand span{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Čištění koberců Martin Valenta – návrh k nezávaznému posouzení</div>
+<header class="top">
+  <a class="brand" href="#" aria-label="Čištění koberců Martin Valenta"><i></i><span>Martin Valenta</span></a>
+  <a class="pill main" href="tel:+420604101744">Zavolat 604 101 744</a>
+</header>
+
+<main>
+<div class="hero">
+  <div id="scene" aria-hidden="true">
+    <div class="fallback" id="fb">
+      <svg viewBox="0 0 560 340" role="img" aria-label="Čistý koberec"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d8c9bb"/><stop offset="1" stop-color="#f6e7d7"/></linearGradient></defs>
+        <rect x="30" y="60" width="500" height="230" rx="28" fill="#8d86f0"/><rect x="48" y="78" width="464" height="194" rx="18" fill="url(#g)"/>
+        <path d="M280 98 L420 175 L280 252 L140 175Z" fill="#bff1e0"/><circle cx="280" cy="175" r="26" fill="#ffd0e0"/></svg>
+    </div>
+  </div>
+  <div class="card">
+    <span class="kicker">Hranice</span>
+    <h1>Čisté koberce. <em>Svěží domov.</em></h1>
+    <p class="lead">Provádíme čištění koberců a čalounění v domácnosti.</p>
+    <div class="cta">
+      <a class="pill main" href="tel:+420604101744">Zavolat</a>
+      <a class="pill ghost" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+</div>
+
+<section id="sluzby">
+  <div class="wrap">
+    <h2>Co vám vyčistíme</h2>
+    <p class="sub">Čištění probíhá přímo ve vaší domácnosti.</p>
+    <div class="cards">
+      <article class="tile"><span class="blob"></span><span class="blob b"></span><h3>Koberce</h3><p>Čištění koberců v domácnosti.</p></article>
+      <article class="tile"><span class="blob"></span><span class="blob b"></span><h3>Čalounění</h3><p>Čištění čalounění v domácnosti.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Jak se domluvíme</h2>
+    <p class="sub">Žádné složitosti, stačí jedno zavolání.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Ozvete se</h3><p>Zavoláte, nebo napíšete e-mail.</p></div>
+      <div class="step"><b>2</b><h3>Popíšete, co čistit</h3><p>Koberec, čalounění, případně obojí.</p></div>
+      <div class="step"><b>3</b><h3>Domluvíme postup</h3><p>Dohodneme se na dalším kroku podle vašich potřeb.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2>Ozvěte se</h2>
+      <a class="big-tel" href="tel:+420604101744">+420 604 101 744</a>
+      <ul class="info">
+        <li>E-mail: <a href="mailto:valenta66@seznam.cz">valenta66@seznam.cz</a></li>
+        <li>Adresa: Struhlovsko 1415, 753 01 Hranice I-Město</li>
+        <li><a href="https://mapy.cz/zakladni?q=Struhlovsko%201415%2C%20753%2001%20Hranice%20I-M%C4%9Bsto" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></li>
+      </ul>
+      <a class="pill main" href="tel:+420604101744">Zavolat Martinu Valentovi</a>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete vyčistit?<textarea name="zprava" required></textarea></label>
+      <button class="pill main" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Čištění koberců Martin Valenta · Struhlovsko 1415, 753 01 Hranice I-Město</footer>
+<a class="fab" href="tel:+420604101744" aria-label="Zavolat">📞 Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(this);
+  var body='Dobrý den,\n\n'+(d.get('zprava')||'')+'\n\nJméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'');
+  location.href='mailto:valenta66@seznam.cz?subject='+encodeURIComponent('Poptávka čištění')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (err) { renderer = null; }
+
+if (!renderer) {
+  document.getElementById('fb').classList.add('on');
+} else {
+  startScene();
+}
+
+function roundedRect(w, h, r) {
+  const x = -w / 2, y = -h / 2, s = new THREE.Shape();
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+  s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  return s;
+}
+
+function makeRugCanvases(cw, ch) {
+  const clean = document.createElement('canvas'); clean.width = cw; clean.height = ch;
+  const c = clean.getContext('2d');
+  c.fillStyle = '#f6e9dc'; c.fillRect(0, 0, cw, ch);
+  c.strokeStyle = '#8d86f0'; c.lineWidth = 26; c.strokeRect(24, 24, cw - 48, ch - 48);
+  c.strokeStyle = '#ffb9a8'; c.lineWidth = 8; c.strokeRect(64, 64, cw - 128, ch - 128);
+  c.strokeStyle = '#7fd9bd'; c.lineWidth = 5; c.setLineDash([14, 12]); c.strokeRect(86, 86, cw - 172, ch - 172); c.setLineDash([]);
+  c.fillStyle = '#bff1e0'; c.beginPath(); c.moveTo(cw / 2, 120); c.lineTo(cw - 190, ch / 2); c.lineTo(cw / 2, ch - 120); c.lineTo(190, ch / 2); c.closePath(); c.fill();
+  c.lineWidth = 6; c.strokeStyle = '#8d86f0'; c.stroke();
+  c.fillStyle = '#ffd0e0'; c.beginPath(); c.arc(cw / 2, ch / 2, 74, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#8d86f0'; c.beginPath(); c.arc(cw / 2, ch / 2, 30, 0, Math.PI * 2); c.fill();
+  for (let i = 0; i < 18; i++) {
+    const a = i / 18 * Math.PI * 2;
+    c.fillStyle = i % 2 ? '#ffb9a8' : '#8d86f0';
+    c.beginPath(); c.arc(cw / 2 + Math.cos(a) * 128, ch / 2 + Math.sin(a) * 128, 7, 0, 7); c.fill();
+  }
+  const dirty = document.createElement('canvas'); dirty.width = cw; dirty.height = ch;
+  const d = dirty.getContext('2d');
+  d.drawImage(clean, 0, 0);
+  d.fillStyle = 'rgba(120,98,76,.34)'; d.fillRect(0, 0, cw, ch);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) {
+    const x = rnd() * cw, y = rnd() * ch, r = 18 + rnd() * 60;
+    const g = d.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(70,52,38,.38)'); g.addColorStop(1, 'rgba(70,52,38,0)');
+    d.fillStyle = g; d.beginPath(); d.arc(x, y, r, 0, 7); d.fill();
+  }
+  return { clean, dirty };
+}
+
+function startScene() {
+  const isMobile = matchMedia('(max-width: 820px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(-4, 8, 5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6;
+  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 20 });
+  scene.add(key);
+
+  const W = 6.4, H = 4.0;
+  const CW = 1024, CH = Math.round(CW * H / W);
+  const { clean, dirty } = makeRugCanvases(CW, CH);
+  const work = document.createElement('canvas'); work.width = CW; work.height = CH;
+  const wctx = work.getContext('2d');
+  wctx.drawImage(dirty, 0, 0);
+  const tex = new THREE.CanvasTexture(work);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  tex.repeat.set(1 / W, 1 / H); tex.offset.set(0.5, 0.5);
+
+  const rug = new THREE.Group();
+  const shape = roundedRect(W, H, 0.3);
+  const body = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(shape, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 4, curveSegments: 24 }),
+    new THREE.MeshStandardMaterial({ color: 0xe9ddcf, roughness: 0.95 }));
+  body.castShadow = true; body.receiveShadow = true;
+  const top = new THREE.Mesh(new THREE.ShapeGeometry(shape, 24),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
+  top.position.z = 0.146; top.receiveShadow = true;
+  rug.add(body, top);
+  rug.rotation.x = -Math.PI / 2;
+  scene.add(rug);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.18 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.045; floor.receiveShadow = true;
+  scene.add(floor);
+
+  // hubice
+  const nozzle = new THREE.Group();
+  const headMat = new THREE.MeshPhysicalMaterial({ color: 0x7ee0c2, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const head = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(roundedRect(0.62, 1.1, 0.18), { depth: 0.1, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 5, curveSegments: 20 }),
+    headMat);
+  head.rotation.x = -Math.PI / 2; head.position.y = 0.16; head.castShadow = true;
+  const lip = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.95, 6, 12), new THREE.MeshStandardMaterial({ color: 0x2a2748, roughness: 0.6 }));
+  lip.rotation.x = Math.PI / 2; lip.position.set(0, 0.1, 0);
+  const lipL = lip.clone(); lipL.position.x = -0.36; const lipR = lip.clone(); lipR.position.x = 0.36;
+  const glass = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.5, 8, 16),
+    new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transmission: 0.9, thickness: 0.3, ior: 1.4, transparent: true, opacity: 0.8 }));
+  glass.rotation.x = Math.PI / 2; glass.position.set(0, 0.36, 0);
+  const wand = new THREE.Group();
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 24), new THREE.MeshStandardMaterial({ color: 0xdfe2ec, metalness: 0.9, roughness: 0.25 }));
+  tube.position.y = 1.1;
+  const grip = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.07, 16, 40), new THREE.MeshPhysicalMaterial({ color: 0x6c5ce7, roughness: 0.35, clearcoat: 0.8 }));
+  grip.position.y = 2.2; grip.rotation.y = Math.PI / 2;
+  wand.add(tube, grip);
+  wand.position.set(0, 0.36, 0); wand.rotation.x = -0.95; // sklon dozadu
+  nozzle.add(head, lipL, lipR, glass, wand);
+  nozzle.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  scene.add(nozzle);
+
+  // bubliny
+  const N = 28;
+  const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 24, 16),
+    new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.22, iridescence: 1, iridescenceIOR: 1.6, envMapIntensity: 1.6, clearcoat: 1 }), N);
+  const seeds = Array.from({ length: N }, (_, i) => ({ x: (Math.random() - 0.5) * W * 0.9, z: (Math.random() - 0.5) * H * 0.9, s: 0.04 + Math.random() * 0.1, sp: 0.15 + Math.random() * 0.3, ph: Math.random() * 6.28 }));
+  scene.add(bubbles);
+  const dummy = new THREE.Object3D();
+
+  // dráha hubice
+  const ROWS = 4, ROWH = H / ROWS, ROWT = 2.4, HOLD = 2.2, FADE = 1.0;
+  const CYCLE = ROWS * ROWT + HOLD + FADE;
+  let lastPx = null, lastRow = -1;
+  function nozzlePos(t) {
+    const tt = Math.min(t, ROWS * ROWT - 0.0001);
+    const row = Math.floor(tt / ROWT), f = (tt - row * ROWT) / ROWT;
+    const e = f * f * (3 - 2 * f);
+    const dir = row % 2 === 0 ? 1 : -1;
+    const half = W / 2 - 0.55;
+    return { x: dir * (-half + 2 * half * e), z: -H / 2 + (row + 0.5) * ROWH, row };
+  }
+  function paintTo(x, z, row) {
+    const px = (x / W + 0.5) * CW, rowTop = (row * ROWH / H) * CH, rowHpx = (ROWH / H) * CH;
+    if (row !== lastRow || lastPx === null) { lastPx = px; lastRow = row; }
+    const a = Math.min(lastPx, px) - 34, b = Math.max(lastPx, px) + 34;
+    const x0 = Math.max(0, a), w = Math.min(CW, b) - x0;
+    if (w > 0) wctx.drawImage(clean, x0, rowTop, w, rowHpx, x0, rowTop, w, rowHpx);
+    lastPx = px; tex.needsUpdate = true;
+  }
+  function paintRows(upto) { // vykreslit hotové řádky najednou
+    wctx.drawImage(dirty, 0, 0);
+    const hpx = (ROWH / H) * CH;
+    wctx.drawImage(clean, 0, 0, CW, hpx * upto, 0, 0, CW, hpx * upto);
+    tex.needsUpdate = true;
+  }
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; mouse.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; }, { passive: true });
+
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.userData.dist = innerWidth > 820 ? 1.18 : (w / h > 1.5 ? 1.15 : 1.4);
+    renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  function layout(t, dt) {
+    const wide = host.clientWidth / host.clientHeight;
+    mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+    const dist = camera.userData.dist;
+    // na širokém úvodu posuň koberec doprava, aby ho nekryla karta
+    const shift = wide > 1.5 ? 1.25 : 0;
+    camera.position.set(shift * 0.0 + mouse.x * 0.9, (5.0 + mouse.y * 0.5) * dist, (6.4) * dist);
+    camera.lookAt(-shift * 0.0 + 0, 0, 0.1);
+    camera.setViewOffset && (wide > 1.5 && innerWidth > 820 ? camera.setViewOffset(host.clientWidth, host.clientHeight, -host.clientWidth * 0.12, 0, host.clientWidth, host.clientHeight) : camera.clearViewOffset());
+    camera.updateProjectionMatrix();
+    for (let i = 0; i < N; i++) {
+      const s = seeds[i];
+      const y = ((t * s.sp + s.ph) % 3) * 0.9;
+      dummy.position.set(s.x + Math.sin(t * 0.6 + s.ph) * 0.25, 0.25 + y, s.z + Math.cos(t * 0.5 + s.ph) * 0.2);
+      const sc = s.s * (1 - Math.max(0, y - 2.0) / 0.8);
+      dummy.scale.setScalar(Math.max(0.001, sc));
+      dummy.updateMatrix(); bubbles.setMatrixAt(i, dummy.matrix);
+    }
+    bubbles.instanceMatrix.needsUpdate = true;
+  }
+
+  function place(t) {
+    const p = nozzlePos(t);
+    nozzle.position.set(p.x, 0.1, p.z);
+    nozzle.rotation.y = 0;
+    wand.rotation.x = -0.95;
+    return p;
+  }
+
+  if (reduce) {
+    paintRows(2);
+    const p = place(2 * ROWT + 1.0); paintTo(p.x, p.z, p.row);
+    layout(2.0, 0); renderer.render(scene, camera);
+    addEventListener('resize', () => { resize(); renderer.render(scene, camera); });
+  } else {
+    let visible = true, last = performance.now(), clock = 0;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (!visible) { last = now; return; }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
+      const t = clock % CYCLE;
+      if (t < dt) { wctx.drawImage(dirty, 0, 0); tex.needsUpdate = true; lastPx = null; lastRow = -1; }
+      if (t < ROWS * ROWT) { const p = place(t); paintTo(p.x, p.z, p.row); }
+      else {
+        const p = place(ROWS * ROWT - 0.01);
+        const away = Math.min(1, (t - ROWS * ROWT) / 1.2);
+        nozzle.position.x = p.x + (p.x > 0 ? 1 : -1) * away * 3; nozzle.position.y = 0.1 + away * 1.4;
+      }
+      layout(clock, dt);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(tick);
+  }
+}
+</script>
+</body>
+</html>

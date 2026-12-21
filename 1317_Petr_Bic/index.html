@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petr Bič – zakázková výroba nábytku, Mrsklesy</title>
+<meta name="description" content="Petr Bič, Mrsklesy: zakázková výroba nábytku, pergoly, altány, schody, sauny, ploty a dveře. Zavolejte na +420 731 456 554.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#efe3cc;--paper2:#e6d6b8;--ink:#2e2217;--wood:#8a5a2b;--moss:#4b5a34;--rust:#a8452a;--mut:#6d5a43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 18px/1.65 'Zilla Slab',Georgia,serif;overflow-x:hidden;background-color:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .16 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.demo{background:var(--ink);color:#f3e6cc;text-align:center;font-size:14px;padding:8px 12px}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--rust)}
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0;flex-wrap:wrap}
+nav b{font:700 26px 'Zilla Slab',serif;letter-spacing:.01em}
+nav a.t{font-weight:700;text-decoration:none;border-bottom:3px solid var(--rust);padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;padding:10px 0 50px}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:radial-gradient(80% 60% at 50% 35%,#fbf1da,#d9c398);box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--wood),0 24px 40px rgba(60,40,15,.3)}
+.arch canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.arch .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.arch.nogl .fb{display:flex}.arch.nogl canvas{display:none}
+.kick{font-size:30px;line-height:1;margin:0}
+h1{font:700 clamp(46px,7vw,92px)/.98 'Zilla Slab',serif;margin:.1em 0 .25em;letter-spacing:-.01em}
+.lead{font-size:20px;max-width:30em;margin:0 0 26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;background:var(--rust);color:#fff6e6;text-decoration:none;font-weight:700;font-size:20px;border-radius:6px;box-shadow:0 5px 0 #6e2c18;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #6e2c18}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.story{padding:30px 0 20px}
+.story h2,.contact h2{font:700 clamp(32px,4.4vw,52px)/1.05 'Zilla Slab',serif;margin:.1em 0 .5em}
+.rows{border-left:3px dashed var(--wood);margin-left:14px;padding-left:clamp(22px,4vw,48px);display:grid;gap:26px}
+.row{position:relative}
+.row::before{content:"";position:absolute;left:calc(-1*clamp(22px,4vw,48px) - 9px - 3px);top:10px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--rust)}
+.row h3{font:700 26px 'Zilla Slab',serif;margin:0 0 4px}
+.row p{margin:0;max-width:46em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{padding:8px 18px;border:2px solid var(--wood);border-radius:999px;background:rgba(255,248,232,.6);font-weight:500}
+.contact{margin:50px 0 30px;padding:clamp(26px,4vw,56px);background:var(--ink);color:#f3e6cc;border-radius:6px 6px 26px 26px;position:relative}
+.contact::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(243,230,204,.4);border-radius:3px 3px 20px 20px;pointer-events:none}
+.contact h2{color:#fff6e6}
+.tel{display:block;font:700 clamp(36px,6.4vw,78px)/1 'Zilla Slab',serif;color:#ffcf9a;text-decoration:none;white-space:nowrap;margin:.1em 0 .3em}
+dl{margin:0 0 26px;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;position:relative}
+dt{color:#c9b48f;font-weight:600}dd{margin:0}
+.contact a.m{color:#ffcf9a}
+.contact .btn{position:relative}
+footer{text-align:center;color:var(--mut);font-size:15px;padding:16px 16px 110px}
+.float{display:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.arch{width:100%;max-width:420px;margin:0 auto;order:2}
+.float{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 26px;align-items:center;background:var(--rust);color:#fff6e6;font-weight:700;font-size:19px;text-decoration:none;border-radius:6px;box-shadow:0 5px 0 #6e2c18,0 12px 24px rgba(0,0,0,.35)}}
+@media(max-width:420px){.tel{font-size:30px}.contact{padding:26px 20px}.btn{padding:0 20px}nav b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Petr Bič – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+  <nav><b>Petr Bič</b><a class="t" href="tel:+420731456554">731 456 554</a></nav>
+  <header class="hero" id="top">
+    <div>
+      <p class="kick hand">stolařství · Mrsklesy</p>
+      <h1>Nábytek a dřevo na míru</h1>
+      <p class="lead">Zabývám se zakázkovou výrobou nábytku. Kuchyně, obývací stěny, dětské pokoje i kancelářský nábytek, a k tomu pergoly, altány, schody a další práce ze dřeva.</p>
+      <div class="cta"><a class="btn" href="tel:+420731456554">Zavolat +420 731 456 554</a><a class="btn o" href="#kontakt">Kontakt</a></div>
+    </div>
+    <div class="arch" id="scene" role="img" aria-label="Trojrozměrná scéna: dřevěná pergola s lavicí a schůdky na podstavci">
+      <canvas></canvas>
+      <div class="fb"><svg viewBox="0 0 260 260" width="80%" aria-hidden="true"><rect x="30" y="215" width="200" height="16" rx="6" fill="#8a5a2b"/><rect x="48" y="70" width="14" height="150" fill="#a8763d"/><rect x="198" y="70" width="14" height="150" fill="#a8763d"/><rect x="36" y="58" width="188" height="16" rx="4" fill="#8a5a2b"/><g fill="#a8763d"><rect x="70" y="44" width="10" height="22"/><rect x="100" y="44" width="10" height="22"/><rect x="130" y="44" width="10" height="22"/><rect x="160" y="44" width="10" height="22"/></g><rect x="84" y="170" width="92" height="12" rx="4" fill="#4b5a34"/></svg></div>
+    </div>
+  </header>
+  <main>
+  <section class="story">
+    <p class="kick hand">co vyrábím</p>
+    <h2>Od kuchyně po schodiště</h2>
+    <div class="rows">
+      <div class="row"><h3>Nábytek na zakázku</h3><p>Kuchyně, obývací stěny, dětské pokoje a kancelářský nábytek vyrobené podle vašeho prostoru.</p></div>
+      <div class="row"><h3>Dřevo na zahradě</h3><p>Pergoly, altány, ploty a sauny.</p></div>
+      <div class="row"><h3>Dřevo v domě</h3><p>Schody a schodiště, podhledy a obklady domů, dveře.</p></div>
+    </div>
+    <ul class="chips" aria-label="Přehled prací"><li>kuchyně</li><li>obývací stěny</li><li>dětské pokoje</li><li>kancelářský nábytek</li><li>pergoly</li><li>altány</li><li>schody</li><li>podhledy</li><li>obklady domů</li><li>sauny</li><li>ploty</li><li>dveře</li></ul>
+  </section>
+  <section class="contact" id="kontakt">
+    <p class="kick hand" style="color:#ffcf9a">ozvěte se</p>
+    <h2>Pojďme probrat vaši zakázku</h2>
+    <a class="tel" href="tel:+420731456554">+420 731 456 554</a>
+    <dl>
+      <dt>Adresa</dt><dd>Mrsklesy 23, 783 65</dd>
+      <dt>Mapa</dt><dd><a class="m" href="https://mapy.cz/zakladni?q=Mrsklesy%2023%2C%20783%2065" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></dd>
+    </dl>
+    <a class="btn" href="tel:+420731456554">Zavolat panu Bičovi</a>
+  </section>
+  </main>
+</div>
+<footer>© Petr Bič, Mrsklesy · Ukázkový návrh webu</footer>
+<a class="float" href="tel:+420731456554">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene'),cv=host.querySelector('canvas');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+if(!hasGL()){host.classList.add('nogl')}else{start()}
+function woodTex(base,dark){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);
+  for(let i=0;i<120;i++){g.strokeStyle='rgba('+dark+','+(.08+Math.random()*.2)+')';g.lineWidth=.8+Math.random()*2.4;const y=Math.random()*256;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(70,y+Math.random()*7-3.5,170,y+Math.random()*7-3.5,256,y+Math.random()*5-2.5);g.stroke()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t}
+function start(){
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(34,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xfff0d8,2.6);sun.position.set(-4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  const sc=sun.shadow.camera;sc.left=-5;sc.right=5;sc.top=5;sc.bottom=-4;sun.shadow.radius=7;sun.shadow.bias=-.0004;scene.add(sun);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.25}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const rig=new THREE.Group();scene.add(rig);
+  const light=new THREE.MeshStandardMaterial({map:woodTex('#c08a4c','80,45,15'),roughness:.55});
+  const dark=new THREE.MeshStandardMaterial({map:woodTex('#8a5a2b','50,28,8'),roughness:.6});
+  const moss=new THREE.MeshStandardMaterial({color:0x4b5a34,roughness:.8});
+  function box(w,h,d,x,y,z,mat,r){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r||Math.min(w,h,d)*.22),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;rig.add(m);return m}
+  // podstavec s trávou
+  const plinth=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.4,.28,64),dark);plinth.position.y=.14;plinth.receiveShadow=plinth.castShadow=true;rig.add(plinth);
+  const grass=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,.06,64),moss);grass.position.y=.3;grass.receiveShadow=true;rig.add(grass);
+  const floorW=new THREE.Group();rig.add(floorW);
+  // terasa z prken
+  for(let i=0;i<9;i++){box(2.8,.07,.26,-.2,.37,-1.3+i*.3,i%2?light:dark,.03)}
+  // pergola: sloupky
+  [[-1.5,-1.3],[1.1,-1.3],[-1.5,1.1],[1.1,1.1]].forEach(function(p){box(.2,2.6,.2,p[0],1.7,p[1],dark,.06)});
+  // trámy
+  box(.2,.22,2.7,-1.5,3.1,-.1,light,.06);box(.2,.22,2.7,1.1,3.1,-.1,light,.06);
+  for(let i=0;i<8;i++){box(3.2,.14,.14,-.2,3.28,-1.3+i*.36,dark,.05)}
+  // šikmé vzpěry
+  [[-1.5,-1.3],[1.1,-1.3]].forEach(function(p){const s=box(.12,.8,.12,p[0],2.7,p[1]+.35,light,.04);s.rotation.x=-.7});
+  // lavice
+  box(1.5,.1,.5,-.2,.95,-.95,light,.04);box(1.5,.6,.08,-.2,1.3,-1.2,light,.03);box(.1,.58,.4,-.8,.65,-.95,dark,.03);box(.1,.58,.4,.4,.65,-.95,dark,.03);
+  // schůdky
+  for(let i=0;i<4;i++){box(.9,.2,.38,1.9+i*.0,.5+i*.2,.9-i*.38-.0,i%2?light:dark,.04);}
+  // sloupky zábradlí schodů
+  // květináč se stromkem
+  const pot=new THREE.Mesh(new THREE.CylinderGeometry(.3,.22,.4,32),new THREE.MeshStandardMaterial({color:0x9a5a38,roughness:.7}));pot.position.set(-2.3,.55,.6);pot.castShadow=true;rig.add(pot);
+  const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,2),moss);bush.position.set(-2.3,1.1,.6);bush.scale.y=1.2;bush.castShadow=true;rig.add(bush);
+  // hoblina a hoblík na terase
+  const sh=new THREE.Mesh(new THREE.TorusGeometry(.1,.015,8,24,Math.PI*1.6),new THREE.MeshStandardMaterial({color:0xe6c58f,roughness:.8}));sh.position.set(.6,.46,.9);sh.rotation.x=-1.2;rig.add(sh);
+  const mouse={x:0,y:0};addEventListener('pointermove',function(e){mouse.x=(e.clientX/innerWidth-.5)*2;mouse.y=(e.clientY/innerHeight-.5)*2},{passive:true});
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(host);resize();
+  function draw(t){
+    rig.rotation.y=Math.sin(t*.35)*.55+mouse.x*.25-.45;
+    cam.position.set(0,5.6-mouse.y*.3,12.2);cam.lookAt(0,1.5,0);
+    renderer.render(scene,cam);
+  }
+  if(reduce){draw(1.0)}else{const clock=new THREE.Clock();renderer.setAnimationLoop(function(){draw(clock.getElapsedTime())})}
+}
+</script>
+</body>
+</html>

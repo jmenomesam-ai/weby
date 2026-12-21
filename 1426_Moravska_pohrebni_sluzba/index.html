@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moravská pohřební služba a krematorium v Šumperku</title>
+<meta name="description" content="Moravská pohřební služba, s.r.o., Šumperk: pohřební a kremační služby, výjezdy k zemřelým a převozy non-stop, smuteční obřady a sjednávání pohřbů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f7f1e6;--ink:#26231f;--mute:#6d665b;--rule:#cfc4ae;--deep:#33414f;--warm:#9a7b4f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Spectral',Georgia,serif;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.bar{background:var(--deep);color:#e8e4da;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1rem clamp(1rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.mast .t{font-family:'Spectral',serif;font-size:1.2rem;text-decoration:none}
+.mast .t small{display:block;font-family:'Work Sans',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.mast a.c{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;border-bottom:2px solid var(--warm)}
+.cover{display:grid;grid-template-columns:1.1fr 1fr;min-height:600px;border-bottom:1px solid var(--rule)}
+.ct{padding:clamp(1.5rem,5vw,4.5rem);display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--warm);font-weight:600}
+h1{font-size:clamp(2.6rem,5.8vw,5.2rem);line-height:1.02;margin:1rem 0 1.2rem;font-weight:300;letter-spacing:-.015em}
+h1 em{font-style:italic}
+.dek{font-family:'Spectral',serif;font-size:1.3rem;color:var(--mute);max-width:30rem;font-style:italic;font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.8rem;background:var(--deep);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;margin-top:1.6rem;align-self:flex-start}
+.btn:hover{background:#1f2a35}
+.cr{position:relative;background:radial-gradient(ellipse at 50% 38%,#ffffff 0,#efe6d3 55%,#d9ccb2 100%);min-height:460px}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{display:none;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+.body{max-width:1180px;margin:auto;padding:4.5rem clamp(1rem,5vw,4rem)}
+.cols{column-count:2;column-gap:3.5rem;column-rule:1px solid var(--rule)}
+.cols p{margin-bottom:1.1rem;font-size:1.06rem}
+.cols p:first-child::first-letter{font-family:'Spectral',serif;font-size:4.4rem;float:left;line-height:.8;padding:.35rem .6rem 0 0;color:var(--warm)}
+.pull{font-family:'Spectral',serif;font-style:italic;font-weight:300;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.25;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:1.6rem 0;margin:3rem 0;max-width:46rem}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:300;margin-bottom:1.4rem;line-height:1.1}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--rule)}
+.svc div{padding:1.6rem 2rem 1.6rem 0;border-bottom:1px solid var(--rule)}
+.svc div:nth-child(even){padding-left:2rem;border-left:1px solid var(--rule)}
+.svc h3{font-size:1.4rem;margin-bottom:.3rem}
+.svc p{color:var(--mute);font-size:.98rem}
+.photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:1.2rem;margin-top:3rem}
+.photos figure:first-child{grid-row:span 2}
+.photos img{width:100%;height:100%;display:block;object-fit:cover}
+.photos figure{position:relative;overflow:hidden;background:#e8dfcc}
+.photos figcaption{font-size:.8rem;color:var(--mute);padding:.4rem 0}
+.p1 img{aspect-ratio:4/3}.p2 img,.p3 img{aspect-ratio:16/10}
+.rate{display:inline-block;margin-top:1.5rem;font-size:.9rem;border:1px solid var(--rule);padding:.4rem 1rem;color:var(--mute)}
+.contact{background:var(--deep);color:#efeadf;padding:4.5rem clamp(1rem,5vw,4rem) 6rem}
+.cin{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem}
+.contact h2{color:#fff}
+.now{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#d6b98a;font-weight:600}
+.tel{display:block;font-family:'Spectral',serif;font-weight:300;font-size:clamp(1.8rem,6.4vw,4rem);color:#fff;text-decoration:none;white-space:nowrap;margin:.5rem 0 1rem}
+.cin p{margin:.3rem 0}.cin a.m{border-bottom:1px solid #d6b98a}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-size:.9rem}
+input,textarea{font:inherit;padding:.8rem 1rem;border:1px solid #ffffff44;background:#ffffff12;color:#fff;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{background:#d6b98a;color:#1f2a35;margin-top:0}
+footer{background:#222c36;color:#aeb4ba;font-size:.85rem;padding:1rem clamp(1rem,5vw,4rem) 5rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;min-height:54px;padding:0 1.4rem;align-items:center;background:var(--deep);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px #0006;border-radius:4px}
+@media(max-width:860px){.cover,.cin{grid-template-columns:1fr}.cols{column-count:1}.svc{grid-template-columns:1fr}.svc div:nth-child(even){padding-left:0;border-left:0}.photos{grid-template-columns:1fr}.photos figure:first-child{grid-row:auto}.cr{min-height:420px}.fab{display:inline-flex}}
+@media(max-width:440px){.mast a.c{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Moravská pohřební služba, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="mast">
+  <a class="t" href="#top">Moravská pohřební služba<small>a krematorium v Šumperku</small></a>
+  <a class="c" href="tel:+420800567890">☎ +420 800 567 890</a>
+</div>
+<main id="top">
+<div class="cover">
+  <div class="ct">
+    <span class="kicker">Šumperk · pohřební a kremační služby</span>
+    <h1>Nejste v tom <em>sami.</em></h1>
+    <p class="dek">Výjezdy k zemřelým a převozy non-stop, smuteční obřady a sjednání pohřbu.</p>
+    <a class="btn" href="tel:+420800567890">Zavolat non-stop</a>
+  </div>
+  <div class="cr">
+    <div id="scene" role="img" aria-label="Bílá holubice s olivovou ratolestí, symbol pokoje">
+      <svg class="fb" viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="460" fill="#efe6d3"/><path d="M130 250c60-30 90-110 170-130-20 40-10 70-30 100 40 0 80 20 110 60-60-10-120 10-170 40-40 10-70-20-80-70z" fill="#fff" stroke="#b8ab92" stroke-width="3"/><circle cx="148" cy="230" r="18" fill="#fff" stroke="#b8ab92" stroke-width="3"/></svg>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+  <div class="cols">
+    <p>Moravská pohřební služba působí v Šumperku jako pohřební služba i krematorium. Nabízí pohřební a kremační služby, výjezdy k zemřelým a převozy bez přestávky, tedy non-stop.</p>
+    <p>Zajišťuje také smuteční obřady a sjednávání pohřbů. Ve chvíli, kdy je třeba vyřídit hodně věcí najednou, stačí zavolat a vše se dá domluvit po telefonu.</p>
+    <p>Provozovnu najdete v Šumperku v Nerudově ulici. Kdykoli je potřeba, stačí zavolat.</p>
+  </div>
+  <p class="pull">Výjezdy k zemřelým a převozy non-stop.</p>
+
+  <h2>Co služba zajišťuje</h2>
+  <div class="svc">
+    <div><h3>Pohřební služby</h3><p>Sjednávání pohřbů a péče o to, aby vše proběhlo důstojně.</p></div>
+    <div><h3>Kremační služby</h3><p>Služby krematoria v Šumperku.</p></div>
+    <div><h3>Výjezdy a převozy</h3><p>K zemřelým a převozy non-stop.</p></div>
+    <div><h3>Smuteční obřady</h3><p>Organizace smutečního obřadu.</p></div>
+  </div>
+
+  <div class="photos">
+    <figure class="p1"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/z3BBkUF.jpeg?fl=res,1200,,3" alt="Budova Moravské pohřební služby a krematoria v Šumperku" loading="lazy"><figcaption>Provozovna v Šumperku, Nerudova 2630/12</figcaption></figure>
+    <figure class="p2"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/sHfBkUG.jpeg?fl=res,1200,,3" alt="Světlá budova krematoria na travnatém návrší" loading="lazy"><figcaption>Budova krematoria</figcaption></figure>
+    <figure class="p3"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/4zDBkBS.jpeg?fl=res,1200,,3" alt="Kancelář pro sjednání pohřbu" loading="lazy"><figcaption>Kancelář pro sjednání pohřbu</figcaption></figure>
+  </div>
+  <span class="rate">83 % spokojenosti · 10 hodnocení na Firmy.cz</span>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="cin">
+    <div>
+      <span class="now">Non-stop</span>
+      <h2>Zavolejte kdykoli</h2>
+      <a class="tel" href="tel:+420800567890">+420 800 567 890</a>
+      <p><a class="m" href="mailto:pohrebnisluzba@email.cz">pohrebnisluzba@email.cz</a></p>
+      <p>Nerudova 2630/12, 787 01 Šumperk</p>
+      <p><a class="m" href="https://mapy.cz/zakladni?q=Nerudova%202630%2F12%2C%20787%2001%20%C5%A0umperk">Zobrazit na Mapy.cz</a></p>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Moravská pohřební služba, s.r.o. · Nerudova 2630/12, Šumperk</footer>
+<a class="fab" href="tel:+420800567890" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('msg');
+location.href='mailto:pohrebnisluzba@email.cz?subject='+encodeURIComponent('Dotaz z webu – Moravská pohřební služba')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}else{start();}
+function start(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,80);
+  const sun=new THREE.DirectionalLight(0xfff4e0,1.6);sun.position.set(-4,6,5);scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd9ccb2,1.6));
+  const white=new THREE.MeshPhysicalMaterial({color:0xfbf9f4,emissive:0x3a3631,roughness:0.55,sheen:1,sheenRoughness:0.4,sheenColor:new THREE.Color(0xffffff),side:THREE.DoubleSide});
+  const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
+  const dove=new THREE.Group();scene.add(dove);
+  const body=new THREE.Mesh(new THREE.SphereGeometry(1,64,48),white);body.scale.set(1.9,0.85,0.8);dove.add(body);
+  const chest=new THREE.Mesh(new THREE.SphereGeometry(0.75,48,32),white);chest.position.set(1.0,-0.05,0);chest.scale.set(1,0.95,0.85);dove.add(chest);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.42,48,32),white);head.position.set(1.85,0.55,0);dove.add(head);
+  const beak=new THREE.Mesh(new THREE.ConeGeometry(0.08,0.38,20),new THREE.MeshStandardMaterial({color:0x7a6a58,roughness:0.5}));beak.rotation.z=-Math.PI/2;beak.position.set(2.4,0.5,0);dove.add(beak);
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(0.05,16,16),new THREE.MeshBasicMaterial({color:0x222222}));eye.position.set(2.0,0.65,0.34);dove.add(eye);const eye2=eye.clone();eye2.position.z=-0.34;dove.add(eye2);
+  // ocas: vějíř
+  const ts=new THREE.Shape();ts.moveTo(0,0);ts.lineTo(-1.5,0.55);ts.quadraticCurveTo(-1.75,0.15,-1.7,-0.1);ts.quadraticCurveTo(-1.75,-0.35,-1.5,-0.5);ts.lineTo(0,0);
+  const tail=new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:0.04,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.05,bevelSegments:4,curveSegments:24}),white);tail.rotation.x=Math.PI/2.6;tail.position.set(-1.7,0.0,-0.02);dove.add(tail);
+  tail.rotation.x=Math.PI/2;
+  // křídlo s pírky
+  const ws=new THREE.Shape();ws.moveTo(0,0);ws.bezierCurveTo(0.6,1.0,1.8,1.9,3.4,2.2);
+  ws.bezierCurveTo(3.1,1.9,3.0,1.8,3.2,1.6);ws.bezierCurveTo(2.9,1.5,2.8,1.35,3.0,1.1);ws.bezierCurveTo(2.6,1.0,2.5,0.8,2.7,0.55);ws.bezierCurveTo(2.2,0.5,2.0,0.2,2.1,-0.15);ws.bezierCurveTo(1.4,-0.2,0.8,-0.2,0,0);
+  const wingGeo=new THREE.ExtrudeGeometry(ws,{depth:0.06,bevelEnabled:true,bevelThickness:0.07,bevelSize:0.07,bevelSegments:6,curveSegments:40});wingGeo.translate(0,0,-0.03);
+  function wing(side){const g=new THREE.Group();const holder=new THREE.Group();holder.rotation.y=Math.PI/2;const m=new THREE.Mesh(wingGeo,white);m.rotation.x=-Math.PI/2;m.scale.x=side===1?-1:1;m.castShadow=false;holder.add(m);g.add(holder);g.position.set(0.5,0.5,0.3*side);dove.add(g);return g;}
+  const wl=wing(1),wr=wing(-1);
+  // olivová ratolest
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(2.35,0.45,0),new THREE.Vector3(2.9,0.2,0.2),new THREE.Vector3(3.5,0.25,0.15),new THREE.Vector3(4.0,0.5,0.05)]);
+  const twig=new THREE.Mesh(new THREE.TubeGeometry(curve,32,0.025,10,false),new THREE.MeshStandardMaterial({color:0x6c5b3c,roughness:0.7}));dove.add(twig);
+  const ls=new THREE.Shape();ls.moveTo(0,0);ls.quadraticCurveTo(0.12,0.15,0,0.45);ls.quadraticCurveTo(-0.12,0.15,0,0);
+  const leafGeo=new THREE.ExtrudeGeometry(ls,{depth:0.01,bevelEnabled:true,bevelThickness:0.01,bevelSize:0.01,bevelSegments:2});
+  const leafM=new THREE.MeshPhysicalMaterial({color:0x7f9a5a,roughness:0.4,clearcoat:0.3,side:THREE.DoubleSide});
+  for(let i=0;i<8;i++){const t=0.25+i*0.1;const p=curve.getPoint(Math.min(0.98,t));const l=new THREE.Mesh(leafGeo,leafM);l.position.copy(p);l.rotation.set(0,i%2?0.5:-0.5,(i%2?1:-1)*1.0+0.6);dove.add(l);}
+  dove.position.set(-0.6,0,0);dove.scale.setScalar(0.92);
+  // světelné částice
+  const motes=[];const mm=new THREE.MeshBasicMaterial({color:0xfff2cf,transparent:true,opacity:0.7});
+  for(let i=0;i<30;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.025+(i%4)*0.012,12,12),mm);scene.add(m);motes.push({m,x:-5+((i*37)%100)/10,y:-2.5+((i*53)%100)/20,s:0.1+(i%5)*0.04,p:i});}
+  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,1.0/camera.aspect);camera.position.set(0,3.2*f,15*f);camera.lookAt(0,0.5,0);}
+  new ResizeObserver(size).observe(host);size();
+  let mx=0,my=0,sx=0,sy=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;},{passive:true});
+  const clock=new THREE.Clock();
+  function update(t){
+    sx+=(mx-sx)*0.05;sy+=(my-sy)*0.05;
+    const f=Math.sin(t*1.5);
+    wl.rotation.x=-(0.2+f*0.55);wr.rotation.x=0.2+f*0.55;
+    dove.position.y=0.1+Math.sin(t*1.5-0.6)*0.18;
+    dove.rotation.y=-0.45+Math.sin(t*0.3)*0.1+sx*0.5;dove.rotation.z=0.06+f*0.03-sy*0.15;
+    motes.forEach(o=>{o.m.position.set(o.x+Math.sin(t*o.s+o.p)*0.3,((o.y+t*o.s)%6)-2.5,-1+Math.cos(o.p)*2);});
+  }
+  function tick(){update(clock.getElapsedTime());renderer.render(scene,camera);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){update(0.9);renderer.render(scene,camera);}else{tick();}
+}
+</script>
+</body>
+</html>

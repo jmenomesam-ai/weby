@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVEREST – čalounictví, Přáslavice</title>
+<meta name="description" content="EVEREST, Přáslavice: čalounění sedadel užitkových a nákladních automobilů, podlahy, výdřeva, potahování volantů do kůže a opravy čalounění nábytku.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0a2756;--blue:#1e5fd0;--sky:#dcebff;--pale:#f2f7ff;--acc:#3aa0ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--pale);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.bar{background:var(--ink);color:#e6f0ff;text-align:center;font-size:14px;padding:7px 12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,5vw,70px)}
+.logo{font-family:Sora,sans-serif;font-weight:800;font-size:24px;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:1fr minmax(320px,.9fr);gap:clamp(20px,5vw,80px);align-items:center;max-width:1280px;margin:auto;padding:20px clamp(16px,5vw,70px) 70px}
+.kick{font-family:Sora,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:600}
+h1{font-family:Sora,sans-serif;font-weight:300;font-size:clamp(36px,5vw,70px);line-height:1.04;margin:.2em 0 .4em;letter-spacing:-.025em}
+h1 b{font-weight:800;color:var(--blue)}
+.lead{max-width:32em;font-size:20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.orb{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-left:auto}
+.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.orb:before{inset:-4%;border:1.5px solid rgba(30,95,208,.35);border-top-color:var(--blue);border-right-color:transparent;animation:spin 18s linear infinite}
+.orb:after{inset:-9%;border:1px dashed rgba(30,95,208,.3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff 0%,#cfe3ff 55%,#9fc4fb 100%);box-shadow:0 40px 80px rgba(10,39,86,.25),inset 0 0 0 8px rgba(255,255,255,.6);overflow:hidden}
+#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:12%;width:76%;height:76%}.nogl .fb{display:block}
+.rail{background:var(--ink);color:#fff;padding:90px 0 80px}
+.rail .head{max-width:1280px;margin:0 auto 36px;padding:0 clamp(16px,5vw,70px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.rail h2{font-family:Sora,sans-serif;font-weight:300;font-size:clamp(30px,4vw,52px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.rail h2 b{font-weight:800;color:var(--acc)}
+.rail .hint{font-size:14px;opacity:.7}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px clamp(16px,5vw,70px) 24px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+.panel{flex:0 0 min(360px,82vw);scroll-snap-align:start;background:linear-gradient(160deg,#133a7a,#0d2f68);border-radius:28px;padding:30px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.panel svg{width:70px;height:70px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.panel h3{font-family:Sora,sans-serif;font-size:24px;font-weight:600;margin:20px 0 8px;line-height:1.2}
+.panel p{margin:0;color:#c6dbff}
+.panel .n{position:absolute;right:26px;top:22px;font-family:Sora,sans-serif;font-weight:300;font-size:46px;color:rgba(255,255,255,.18)}
+.cta{max-width:1280px;margin:auto;padding:100px clamp(16px,5vw,70px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.cta h2{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,50px);margin:0 0 8px;letter-spacing:-.02em}
+.tel{display:block;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,58px);color:var(--blue);text-decoration:none;white-space:nowrap;margin:10px 0 20px;line-height:1.1}
+.cta dl{margin:26px 0 0}.cta dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4d6791}.cta dd{margin:0 0 14px;font-size:20px;overflow-wrap:anywhere}
+form{display:grid;gap:12px;background:#fff;padding:clamp(20px,3vw,34px);border-radius:24px;box-shadow:0 20px 50px rgba(10,39,86,.12)}
+label{font-weight:700;font-size:15px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #b9cdeb;border-radius:10px;background:#f8fbff;min-height:48px;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;padding:24px 16px 100px;font-size:14px;color:#4d6791}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 26px rgba(10,39,86,.4)}
+@media (max-width:860px){.hero,.cta{grid-template-columns:1fr}.orb{max-width:380px;margin:10px auto 0;width:86%}header .btn{display:none}.float{display:inline-flex}.hero{padding-bottom:50px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb:before{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: EVEREST – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 26 12 7l5 9 3-5 8 15z" fill="#1e5fd0"/></svg>EVEREST</a>
+  <a class="btn" href="tel:+420602719103">Zavolat 602 719 103</a>
+</header>
+<main id="top">
+<section class="hero">
+  <div>
+    <div class="kick">Čalounictví · Přáslavice</div>
+    <h1>Do kabiny, do vozu i do <b>obýváku.</b></h1>
+    <p class="lead">Nabízíme čalounění sedadel užitkových a nákladních automobilů. Provádíme také potahování volantů do kůže a opravy čalounění nábytku.</p>
+    <div class="row"><a class="btn" href="tel:+420602719103">Zavolat</a><a class="btn line" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="orb" aria-label="Trojrozměrný volant potažený kůží s prošíváním">
+    <div class="disc"><div id="scene"></div>
+      <svg class="fb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" fill="none" stroke="#0a2756" stroke-width="16"/><circle cx="100" cy="100" r="16" fill="#0a2756"/><path d="M100 100 28 120M100 100l72 20M100 100v-60" stroke="#0a2756" stroke-width="10"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="rail" id="co">
+  <div class="head"><h2>Co všechno <b>děláme</b></h2><div class="hint">Posouvejte do stran →</div></div>
+  <div class="track" tabindex="0" aria-label="Nabídka služeb">
+    <article class="panel"><span class="n">01</span><div><svg viewBox="0 0 64 64"><path d="M14 8h22q6 0 7 6l3 26H12z"/><path d="M12 40h34v8H12zM20 48v8M38 48v8"/></svg><h3>Sedadla užitkových a nákladních automobilů</h3></div><p>Čalounění sedadel užitkových a nákladních automobilů.</p></article>
+    <article class="panel"><span class="n">02</span><div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="6"/><path d="M26 33 10 38M38 33l16 5M32 26V10"/></svg><h3>Volanty do kůže</h3></div><p>Potahování volantů do kůže.</p></article>
+    <article class="panel"><span class="n">03</span><div><svg viewBox="0 0 64 64"><path d="M6 44 32 30l26 14-26 14z"/><path d="M6 44v-6l26-14 26 14v6M18 37l26 14"/></svg><h3>Podlahy dřevěné i protiskluzové</h3></div><p>Pokládání dřevěných či protiskluzových podlah.</p></article>
+    <article class="panel"><span class="n">04</span><div><svg viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="44" rx="4"/><path d="M8 24h48M8 38h48M24 10v44M40 10v44"/></svg><h3>Výdřeva a kobercování</h3></div><p>Výdřeva a kobercování dělících stěn a podběhů.</p></article>
+    <article class="panel"><span class="n">05</span><div><svg viewBox="0 0 64 64"><rect x="8" y="28" width="48" height="20" rx="8"/><path d="M12 28V18q0-4 4-4h32q4 0 4 4v10M14 48v8M50 48v8"/></svg><h3>Opravy čalounění nábytku</h3></div><p>Realizujeme opravy čalounění nábytku.</p></article>
+  </div>
+</section>
+
+<section class="cta" id="kontakt">
+  <div>
+    <div class="kick">Kontakt</div>
+    <h2>Zavolejte, domluvíme se.</h2>
+    <a class="tel" href="tel:+420602719103">+420 602 719 103</a>
+    <a class="btn" href="tel:+420602719103">Zavolat teď</a>
+    <dl>
+      <dt>E-mail</dt><dd><a href="mailto:rubacekp@seznam.cz">rubacekp@seznam.cz</a></dd>
+      <dt>Adresa</dt><dd>Přáslavice 299, 783 54<br><a href="https://mapy.cz/zakladni?q=P%C5%99%C3%A1slavice%20299%2C%20783%2054" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+    </dl>
+  </div>
+  <form id="f">
+    <div><label for="n">Jméno</label><input id="n" name="n" autocomplete="name" required></div>
+    <div><label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel"></div>
+    <div><label for="m">Co potřebujete čalounit nebo opravit?</label><textarea id="m" name="m" required></textarea></div>
+    <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+</section>
+</main>
+<footer>EVEREST · Přáslavice 299, 783 54</footer>
+<a class="float" href="tel:+420602719103">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('m');
+location.href='mailto:rubacekp@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,0,7);
+  const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(-3,4,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+  Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(key);
+  // kůže – zrnitá textura
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,256,256);
+  for(let i=0;i<9000;i++){const v=110+Math.random()*60;x.fillStyle='rgb('+v+','+v+','+v+')';x.beginPath();x.arc(Math.random()*256,Math.random()*256,1+Math.random()*2.2,0,7);x.fill()}
+  const bump=new THREE.CanvasTexture(c);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(10,2);
+  const leather=new THREE.MeshPhysicalMaterial({color:0x151b26,roughness:.55,bumpMap:bump,bumpScale:1.4,clearcoat:.35,clearcoatRoughness:.5});
+  const thread=new THREE.MeshStandardMaterial({color:0x4aa3ff,roughness:.6});
+  const metal=new THREE.MeshStandardMaterial({color:0xcfd6e2,metalness:1,roughness:.25});
+  const wheel=new THREE.Group();scene.add(wheel);
+  const R=1.55,r=.17;
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(R,r,48,160),leather);rim.castShadow=true;wheel.add(rim);
+  // prošívání – drobné stehy podél věnce
+  const N=160,dash=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.008,.05,3,6),thread,N*2);
+  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(1,1,1);
+  let k=0;
+  for(const off of[-.5,.5]){
+    for(let i=0;i<N;i++){
+      const th=i/N*Math.PI*2,ph=Math.PI/2+off*.62*0+0,rr=R+Math.cos(ph)*r*1.0+off*.06;
+      const zz=Math.sqrt(Math.max(0,r*r-(off*.06)**2))+.004;
+      p.set(Math.cos(th)*rr,Math.sin(th)*rr,zz);
+      e.set(0,0,th);q.setFromEuler(e);
+      m.compose(p,q,s);dash.setMatrixAt(k++,m);
+    }
+  }
+  dash.instanceMatrix.needsUpdate=true;wheel.add(dash);
+  // paprsky
+  const spoke=(ang)=>{const sh=new THREE.Shape();sh.moveTo(-.2,0);sh.lineTo(-.14,R-.1);sh.lineTo(.14,R-.1);sh.lineTo(.2,0);sh.closePath();
+    const g=new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:6,curveSegments:12});
+    const mesh=new THREE.Mesh(g,leather);mesh.position.z=-.06;const grp=new THREE.Group();grp.add(mesh);grp.rotation.z=ang;wheel.add(grp);mesh.castShadow=true};
+  spoke(0);spoke(Math.PI*2/3);spoke(-Math.PI*2/3);
+  // náboj
+  const prof=[[.001,-.05],[.5,-.05],[.56,.02],[.5,.2],[.3,.3],[.001,.3]].map(a=>new THREE.Vector2(a[0],a[1]));
+  const hub=new THREE.Mesh(new THREE.LatheGeometry(prof,64),leather);hub.rotation.x=Math.PI/2;hub.castShadow=true;wheel.add(hub);
+  const badge=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.03,48),metal);badge.rotation.x=Math.PI/2;badge.position.z=.31;wheel.add(badge);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.018,16,48),metal);ring.position.z=.31;wheel.add(ring);
+  wheel.rotation.set(-.35,.5,.3);
+  let tx=0,ty=0,mx=0,my=0;
+  addEventListener('pointermove',ev=>{tx=ev.clientX/innerWidth-.5;ty=ev.clientY/innerHeight-.5});
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  let ready=false;new ResizeObserver(()=>{resize();if(still&&ready)tick()}).observe(host);resize();
+  const clock=new THREE.Clock();
+  function tick(){
+    const t=clock.getElapsedTime();
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    wheel.rotation.y=.55+Math.sin(t*.45)*.35+mx*.8;
+    wheel.rotation.x=-.3+Math.cos(t*.35)*.1+my*.6;
+    wheel.rotation.z=.25+t*(still?0:.12);
+    renderer.render(scene,cam);
+    if(!still)requestAnimationFrame(tick);
+  }
+  tick();ready=true;
+}catch(err){host.closest('.orb').classList.add('nogl')}
+</script>
+</body>
+</html>

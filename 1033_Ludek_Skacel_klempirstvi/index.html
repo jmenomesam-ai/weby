@@ -83,7 +83,7 @@ footer{border-top:3px double var(--rule);padding:22px 20px 100px;text-align:cent
  #stage{aspect-ratio:4/4.2}
  .three{grid-template-columns:1fr}.three article{padding:0 0 22px!important;border:0!important;border-bottom:1px solid var(--rule)!important;margin-bottom:22px}.three article:last-child{border-bottom:0!important;margin-bottom:0}
  .cgrid{grid-template-columns:1fr}
- .mast .top span{display:none}
+ .mast .top span{display:none}.mast .top{justify-content:center}
  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;font-size:17px;box-shadow:0 10px 26px rgba(40,10,0,.45)}
 }
 @media(max-width:480px){.rows li{grid-template-columns:1fr;gap:0}form{padding:20px 16px}.mast .top{justify-content:center}}
@@ -176,7 +176,7 @@ const stEl=[0,1,2].map(i=>document.getElementById('st'+i));const capn=document.g
 const caps=['Tesařský krov z kvádrů a trámů','Plechová krytina s drážkovanými spoji','Hřebenáč a okapový žlab z plechu'];
 try{
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 host.insertBefore(renderer.domElement,host.firstChild);
@@ -241,7 +241,7 @@ function build(p){
 }
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;const a=w/h;
- const d=15/Math.min(1,a*1.05)*.95+3;camera.position.set(d*.4,d*.42,d*.82);camera.lookAt(0,.6,0);camera.updateProjectionMatrix();}
+ const d=15/Math.min(1,a*1.05)*.95+3.7;camera.position.set(d*.4,d*.42,d*.82);camera.lookAt(0,.6,0);camera.updateProjectionMatrix();}
 new ResizeObserver(size).observe(host);size();
 function frame(t){t*=.001;const c=(t+5)%18;let p=c<10?c/10:c<16?1:1-(c-16)/2;if(reduce)p=1;
  build(p);root.rotation.y=(reduce?-.55:Math.sin(t*.25)*.2-.55)+mx*.2;root.rotation.x=my*.03;renderer.render(scene,camera);}

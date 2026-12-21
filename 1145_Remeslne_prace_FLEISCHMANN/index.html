@@ -130,7 +130,7 @@ let renderer=null;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
 if(!renderer){document.body.classList.add('nogl');}
 else{
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   host.appendChild(renderer.domElement);
@@ -161,8 +161,8 @@ else{
   col.rotation.z=Math.PI/2;roller.add(col);
   const wire=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-SW/2-0.02,0,0),new THREE.Vector3(-SW/2-0.05,0,0.14),new THREE.Vector3(0.1,0,0.28),new THREE.Vector3(0.28,0,0.28)]),24,0.012,8),new THREE.MeshStandardMaterial({color:0x777f8c,metalness:.9,roughness:.25}));
   roller.add(wire);
-  const grip=new THREE.Mesh(new THREE.CapsuleGeometry(0.045,0.55,6,16),new THREE.MeshStandardMaterial({color:0x8a7bff,roughness:.4}));
-  grip.rotation.set(0,0,Math.PI/2);grip.position.set(0.55,0,0.28);grip.castShadow=true;roller.add(grip);
+  const grip=new THREE.Mesh(new THREE.CapsuleGeometry(0.04,1.7,6,16),new THREE.MeshStandardMaterial({color:0x8a7bff,roughness:.4}));
+  {const d=new THREE.Vector3(.5,-.75,.55).normalize();grip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d);grip.position.set(.28,0,.28).addScaledVector(d,.95);}grip.castShadow=true;roller.add(grip);
   scene.add(roller);
   // plovouci vzorniky
   const sw=[];

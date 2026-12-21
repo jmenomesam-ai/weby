@@ -74,7 +74,6 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 16px 96p
 <div class="step"><h2>Pergoly a sauny</h2><p>Vyrábíme pergoly a sauny.</p></div>
 <div class="step"><h2>Obložení, zábradlí, předsíňové stěny</h2><p>Zaměřujeme se na obložení stropů i stěn, klasická a soustružená zábradlí a předsíňové stěny.</p></div>
 
-<div class="photo"><figure><img src="https://d48-a.sdn.cz/d_48/c_img_oV_A/kQOIvbF2D1CgWWKzECA5bVd/47fe.jpeg?fl=res,1200,,3" alt="Truhlářství v Hlubokých Mašůvkách – vrata s nápisem Truhlářství" loading="lazy"></figure><div class="figcap" style="font-size:.85rem;color:var(--mut);margin-top:10px">Truhlářství v Hlubokých Mašůvkách</div></div>
 
 <div class="kon" id="kontakt">
 <h2>Kontakt</h2>
@@ -115,7 +114,7 @@ const darkM=new THREE.MeshStandardMaterial({map:t2,roughness:.6});
 const g=new THREE.Group();scene.add(g);
 // trávník
 const lawn=new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.5,.5,96),new THREE.MeshStandardMaterial({color:0x6f9a4a,roughness:.95}));lawn.position.y=-.3;lawn.receiveShadow=true;g.add(lawn);
-const soil=new THREE.Mesh(new THREE.CylinderGeometry(5.5,4.6,.7,96),new THREE.MeshStandardMaterial({color:0x6b4a2b,roughness:1}));soil.position.y=-.9;g.add(soil);
+const soil=new THREE.Mesh(new THREE.CylinderGeometry(5.5,4.6,.7,96),new THREE.MeshStandardMaterial({color:0x8a6a45,roughness:1,emissive:0x2a1a0c,emissiveIntensity:.6}));soil.position.y=-.9;g.add(soil);
 // sauna
 const sa=new THREE.Group();
 const body=new THREE.Mesh(new RoundedBoxGeometry(3,2.5,2.6,6,.06),wallM);body.position.y=1.25;body.castShadow=body.receiveShadow=true;sa.add(body);
@@ -138,6 +137,11 @@ for(let i=0;i<9;i++){const rf=new THREE.Mesh(new RoundedBoxGeometry(.1,.12,2.8,3
 const bench=new THREE.Mesh(new RoundedBoxGeometry(1.8,.18,.55,3,.04),wallM);bench.position.set(0,.55,.4);bench.castShadow=true;pg.add(bench);
 for(const bx of[-.7,.7]){const l=new THREE.Mesh(new THREE.BoxGeometry(.12,.5,.45),darkM);l.position.set(bx,.28,.4);pg.add(l)}
 pg.position.set(3.2,0,.6);pg.rotation.y=-.35;g.add(pg);
+// točité schodiště
+const sp=new THREE.Group();
+const post2=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,2.6,20),darkM);post2.position.y=1.3;post2.castShadow=true;sp.add(post2);
+for(let i=0;i<9;i++){const s=new THREE.Mesh(new RoundedBoxGeometry(1.0,.09,.5,3,.03),wallM);s.geometry.translate(.5,0,0);s.position.y=.22+i*.27;s.rotation.y=-i*.62;s.castShadow=true;sp.add(s)}
+sp.position.set(-.2,0,2.4);sp.scale.setScalar(1.15);g.add(sp);
 // keře
 const leaf=new THREE.MeshStandardMaterial({color:0x3f7a3a,roughness:.9});
 [[-3.6,1.2,.8],[-3.1,-1.6,.6],[1.1,3.2,.7],[4.2,-1.8,.55],[-2,3.3,.5]].forEach(([x,z,s])=>{const b=new THREE.Group();for(let k=0;k<4;k++){const sp=new THREE.Mesh(new THREE.IcosahedronGeometry(s*(.6+Math.random()*.3),2),leaf);sp.position.set((Math.random()-.5)*s,s*.6+Math.random()*s*.3,(Math.random()-.5)*s);sp.castShadow=true;b.add(sp)}b.position.set(x,0,z);g.add(b)});

@@ -133,7 +133,7 @@ function fabric(kind){
 try{
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   const mobile=innerWidth<700;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   host.appendChild(renderer.domElement);
@@ -151,11 +151,11 @@ try{
   const coreMat=new THREE.MeshStandardMaterial({color:0xd7c3a0,roughness:.8});
   function bolt(kind,len,r){
     const g=new THREE.Group();
-    const t=fabric(kind);t.repeat.set(len*.7,2.6);
+    const t=fabric(kind);t.repeat.set(3,len*.8);
     const mat=new THREE.MeshPhysicalMaterial({map:t,roughness:.92,sheen:.6,sheenColor:new THREE.Color(0xffffff)});
-    const cyl=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,64,1,true),mat);cyl.rotation.z=Math.PI/2;cyl.castShadow=true;cyl.receiveShadow=true;g.add(cyl);
-    for(const s of[-1,1]){const cap=new THREE.Mesh(new THREE.RingGeometry(.09,r,48),new THREE.MeshStandardMaterial({map:t,roughness:.95,side:THREE.DoubleSide}));cap.position.x=s*len/2;cap.rotation.y=Math.PI/2;g.add(cap);
-      const core=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,len+.18,16),coreMat);core.rotation.z=Math.PI/2;g.add(core);}
+    const cyl=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,64,1,true),mat);cyl.rotation.x=Math.PI/2;cyl.castShadow=true;cyl.receiveShadow=true;g.add(cyl);
+    for(const s of[-1,1]){const cap=new THREE.Mesh(new THREE.RingGeometry(.09,r,48),new THREE.MeshStandardMaterial({map:t,roughness:.95,side:THREE.DoubleSide}));cap.position.z=s*len/2;g.add(cap);
+      const core=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,len+.18,16),coreMat);core.rotation.x=Math.PI/2;g.add(core);}
     return g;
   }
   const LEN=2.6,RR=.56;
@@ -173,7 +173,7 @@ try{
     arm.rotation.z=(i-(FN-1)/2)*.19;arm.position.z=i*.045;fan.add(arm);
   }
   const rivet=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.45,20),new THREE.MeshPhysicalMaterial({color:0xcfa14a,metalness:1,roughness:.25}));rivet.rotation.x=Math.PI/2;rivet.position.z=.15;fan.add(rivet);
-  fan.position.set(2.3,.35,1.7);fan.rotation.set(-.25,-.35,.0);scene.add(fan);
+  fan.position.set(1.75,.35,1.9);fan.scale.setScalar(.85);fan.rotation.set(-.25,-.35,.0);scene.add(fan);
   const fanBase=fan.position.clone();
 
   let mx=0,my=0,tx=0,ty=0;
@@ -184,9 +184,9 @@ try{
   function render(t){
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;
     const T=reduce?0:t;
-    stack.rotation.y=Math.sin(T*.0004)*.3-.25+mx*.4;
+    stack.rotation.y=Math.sin(T*.0004)*.25-.55+mx*.4;
     fan.rotation.z=Math.sin(T*.001)*.06;fan.position.y=fanBase.y+Math.sin(T*.0012)*.1;
-    cam.position.set(mx*.8,4.2+my*.5,14.8);cam.lookAt(.5,1.7,0);
+    cam.position.set(mx*.8,4.6+my*.5,aspect<.9?15:14.2);cam.lookAt(.35,1.5,.4);
     renderer.render(scene,cam);
   }
   if(reduce)render(0);else{const loop=t=>{render(t);requestAnimationFrame(loop);};requestAnimationFrame(loop);}

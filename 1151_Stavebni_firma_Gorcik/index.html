@@ -21,7 +21,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:1rem;pa
 .logo{font-weight:700;text-decoration:none;font-size:1.1rem;display:flex;align-items:center;gap:.6rem}
 .logo svg{width:34px;height:34px;flex:none}
 .hp{background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:.6rem 1.2rem;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-.hero{position:relative;background:linear-gradient(180deg,var(--sky),#f7faff);background-image:linear-gradient(rgba(44,103,201,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(44,103,201,.08) 1px,transparent 1px),linear-gradient(180deg,var(--sky),#f7faff);background-size:40px 40px,40px 40px,auto;border-bottom:1px solid var(--sky2)}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky),#f7faff);border-bottom:1px solid var(--sky2)}
 .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1rem,3vw,3rem);align-items:center;max-width:1300px;margin:0 auto;padding:clamp(1rem,3vw,2.5rem) clamp(1rem,4vw,3rem) clamp(2rem,4vw,3.5rem)}
 .kick{color:var(--blue);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
 h1{font-weight:700;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.04;margin:.6rem 0 1rem;color:var(--navy);letter-spacing:-.025em}
@@ -176,14 +176,15 @@ else{
   dormer.position.set(0.0,H+0.55,D/2*0.38);root.add(dormer);
   // izolacni desky na celni stene
   const boards=[];
-  const bg=new RoundedBoxGeometry(0.72,0.5,0.12,2,0.02);
+  const bgF=new RoundedBoxGeometry(0.73,0.54,0.12,2,0.02),bgH=new RoundedBoxGeometry(0.36,0.54,0.12,2,0.02);
   let n=0;
-  for(let r=0;r<4;r++)for(let c=0;c<5;c++){
-    const m=new THREE.Mesh(bg,mat(0xfafbfd,.95));
-    const off=r%2?0.36:0;
-    const x=-1.44+c*0.74+off;if(x>1.5)continue;
-    m.userData={x:Math.min(x,1.44),y:0.2+r*0.5+0.25,t:n*0.15};n++;
-    m.castShadow=m.receiveShadow=true;m.visible=false;root.add(m);boards.push(m);
+  for(let r=0;r<3;r++){
+    const cols=r%2?[[-0.74,bgF],[0,bgF],[0.74,bgF],[-1.295,bgH],[1.295,bgH]]:[[-1.11,bgF],[-0.37,bgF],[0.37,bgF],[1.11,bgF]];
+    for(const [x,g] of cols){
+      const m=new THREE.Mesh(g,mat(0xfafbfd,.95));
+      m.userData={x,y:0.1+0.27+r*0.55,t:n*0.15};n++;
+      m.castShadow=m.receiveShadow=true;m.visible=false;root.add(m);boards.push(m);
+    }
   }
   const TB=n*0.15+0.8;
   let mx=0,w=1,h=1;

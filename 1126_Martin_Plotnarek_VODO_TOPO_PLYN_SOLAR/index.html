@@ -152,6 +152,15 @@ for(let r=0;r<8;r++){for(let k=0;k<8;k++){const x=k*32+(r%2?16:0),y=r*32;g.fillS
 const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,2);return t})();
 const roof=new THREE.Group();roof.rotation.x=0.5;roof.position.set(-1.8,0.5,0);world.add(roof);
 add(new THREE.Mesh(new THREE.BoxGeometry(9,0.4,5.4),new THREE.MeshStandardMaterial({map:roofTex,roughness:0.75})),roof);
+/* dům */
+const wallM=new THREE.MeshStandardMaterial({color:0xf1ead8,roughness:0.9});
+const hp=new THREE.Shape();hp.moveTo(-2.3,-3.25);hp.lineTo(2.3,-3.25);hp.lineTo(2.3,-1.05);hp.lineTo(-2.3,1.2);hp.lineTo(-2.3,-3.25);
+const hg=new THREE.ExtrudeGeometry(hp,{depth:8.2,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.08,bevelSegments:2});hg.rotateY(-Math.PI/2);hg.translate(2.3,0,0);
+const house=add(new THREE.Mesh(hg,wallM));
+const winM=new THREE.MeshPhysicalMaterial({color:0x9fd0e8,roughness:0.05,metalness:0.1,clearcoat:1});
+[-4.6,-0.6].forEach(x=>{const f=add(new THREE.Mesh(new THREE.BoxGeometry(1.5,1.2,0.12),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.5})));f.position.set(x,-2.0,2.4);
+const g=new THREE.Mesh(new THREE.BoxGeometry(1.25,0.95,0.14),winM);g.position.set(x,-2.0,2.42);world.add(g)});
+const door=add(new THREE.Mesh(new THREE.BoxGeometry(1.2,2.0,0.14),new THREE.MeshStandardMaterial({color:0x1c4a37,roughness:0.6})));door.position.set(-2.6,-2.25,2.4);
 /* panely */
 const cellTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,256,256);gr.addColorStop(0,'#1d3f7a');gr.addColorStop(1,'#0e2147');g.fillStyle=gr;g.fillRect(0,0,256,256);g.strokeStyle='rgba(190,210,240,.55)';g.lineWidth=2;
 for(let i=0;i<=6;i++){g.beginPath();g.moveTo(i*256/6,0);g.lineTo(i*256/6,256);g.stroke();g.beginPath();g.moveTo(0,i*256/6);g.lineTo(256,i*256/6);g.stroke()}
@@ -186,7 +195,7 @@ const flow=[];for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.SphereGeomet
 const hill=new THREE.Mesh(new THREE.CircleGeometry(16,64),new THREE.MeshStandardMaterial({color:0x8dc277,roughness:1}));hill.rotation.x=-Math.PI/2;hill.position.y=-3.25;hill.receiveShadow=true;world.add(hill);
 for(let i=0;i<7;i++){const t=new THREE.Group();const x=-9+i*2.9+(i%2)*0.8,z=-4-(i%3)*1.2;const tr=add(new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,0.8,10),new THREE.MeshStandardMaterial({color:0x6b4a2f})),t);tr.position.y=0.4;
 const cr=add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.8+(i%3)*0.2,1),new THREE.MeshStandardMaterial({color:0x3f8a4f,roughness:0.9,flatShading:true})),t);cr.position.y=1.5;t.position.set(x,-3.25,z);world.add(t)}
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const wide=w/h;cam.position.set(2.5,1.4,wide>1.4?26:wide>1?31:40);cam.lookAt(wide>1.4?-1.5:0.8,-0.6,0);cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const wide=w/h;cam.position.set(wide>1.4?-1:2.5,1.4,wide>1.4?31:wide>1?33:40);cam.lookAt(wide>1.4?-5.5:0.8,wide>1.4?-1.4:-0.6,0);cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
 function draw(t){const a=reduce?0.9:(t*0.00022)%Math.PI;const ang=0.3+a*0.85;

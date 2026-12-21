@@ -87,7 +87,7 @@ footer{padding:22px clamp(18px,4vw,56px) 100px;color:var(--mu);font-size:.88rem}
   <div class="hl">
     <div class="eyebrow">Dambořice · Městečko 268</div>
     <h1><span>Pneu&shy;servis</span><span>a <em>prodej</em></span><span>pneumatik.</span></h1>
-    <p class="lead">Provozování pneuservisu. Prodej pneumatik. Zavolejte a domluvte se.</p>
+    <p class="lead">Pneuservis a prodej pneumatik v Dambořicích. Zavolejte a domluvte se.</p>
     <div class="cta"><a class="btn" href="tel:+420723181881">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
   </div>
   <div class="hr">
@@ -99,8 +99,8 @@ footer{padding:22px clamp(18px,4vw,56px) 100px;color:var(--mu);font-size:.88rem}
 
 <section id="nabidka">
   <div class="facts">
-    <div class="f"><b>01</b><h2>Pneuservis</h2><p>Provozování pneuservisu v Dambořicích.</p></div>
-    <div class="f"><b>02</b><h2>Prodej pneumatik</h2><p>Prodej pneumatik přímo na provozovně.</p></div>
+    <div class="f"><b>01</b><h2>Pneuservis</h2><p>Pneuservis v Dambořicích.</p></div>
+    <div class="f"><b>02</b><h2>Prodej pneumatik</h2><p>Prodej pneumatik.</p></div>
     <div class="f"><b>03</b><h2>Městečko 268</h2><p>Dambořice, 696 35. Mapu najdete níže.</p></div>
   </div>
 </section>
@@ -147,13 +147,14 @@ try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } ca
 if (!renderer) { host.parentElement.classList.add('nogl'); } else { boot(); }
 
 function boot() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 1.8;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-3, 5, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); sun.shadow.radius = 4; scene.add(sun);
@@ -177,7 +178,7 @@ function boot() {
   const chrome = new THREE.MeshPhysicalMaterial({ color: 0xd5dbe8, metalness: 1, roughness: 0.22, clearcoat: 0.3 });
   const barrel = new THREE.Mesh(new THREE.LatheGeometry([[0.5, -0.33], [0.66, -0.33], [0.68, -0.28], [0.62, -0.2], [0.62, 0.2], [0.68, 0.28], [0.66, 0.33], [0.5, 0.33]].map(([x, y]) => new THREE.Vector2(x, y)), 100), chrome);
   barrel.material.side = THREE.DoubleSide; barrel.castShadow = true; wheel.add(barrel);
-  const face = new THREE.Mesh(new THREE.LatheGeometry([[0.0, 0.2], [0.1, 0.2], [0.14, 0.24], [0.3, 0.2], [0.55, 0.12], [0.62, 0.12]].map(([x, y]) => new THREE.Vector2(x, y)), 80), new THREE.MeshPhysicalMaterial({ color: 0x2a2c33, metalness: 0.8, roughness: 0.4, side: THREE.DoubleSide }));
+  const face = new THREE.Mesh(new THREE.LatheGeometry([[0.0, 0.2], [0.1, 0.2], [0.14, 0.24], [0.3, 0.2], [0.55, 0.12], [0.62, 0.12]].map(([x, y]) => new THREE.Vector2(x, y)), 80), new THREE.MeshPhysicalMaterial({ color: 0xc4cde0, metalness: 0.85, roughness: 0.25, side: THREE.DoubleSide }));
   wheel.add(face);
   const spokeShape = new THREE.Shape(); spokeShape.moveTo(-0.07, 0.12); spokeShape.lineTo(-0.045, 0.58); spokeShape.lineTo(0.045, 0.58); spokeShape.lineTo(0.07, 0.12); spokeShape.closePath();
   for (let i = 0; i < 5; i++) {

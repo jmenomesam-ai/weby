@@ -67,7 +67,7 @@ footer{padding:28px clamp(18px,4vw,60px) 96px;color:var(--mut);font-size:14px;bo
 @media(max-width:820px){
 header{top:30px}.brand{font-size:18px}.hp{padding:10px 14px;font-size:15px}
 .hero{height:auto;min-height:0;display:flex;flex-direction:column;background:#121214}
-#scene{position:relative;height:380px;inset:auto;order:-0}
+#scene{position:relative;height:380px;inset:auto;order:-0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .fb{position:absolute}
 .ht{position:relative;left:0;bottom:0;padding:8px 18px 48px;max-width:none}
 .it{grid-template-columns:50px 1fr;gap:6px 14px}.it p{grid-column:2}
@@ -148,12 +148,12 @@ host.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(renderer);
 scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-scene.environmentIntensity=.55;
+scene.environmentIntensity=.55;scene.fog=new THREE.Fog(0x121214,20,38);
 const cam=new THREE.PerspectiveCamera(32,1,0.1,100);
 const spot=new THREE.SpotLight(0xffe2ad,260,30,.5,.6,1.6);spot.position.set(-2,9,4);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);spot.shadow.radius=8;scene.add(spot);
 const rim=new THREE.DirectionalLight(0x8aa4ff,.8);rim.position.set(6,3,-5);scene.add(rim);
 const brass=new THREE.MeshPhysicalMaterial({color:0xc9a45c,metalness:1,roughness:.28,clearcoat:.4});
-const floor=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshStandardMaterial({color:0x17171a,roughness:.5,metalness:.4}));
+const floor=new THREE.Mesh(new THREE.CircleGeometry(60,64),new THREE.MeshStandardMaterial({color:0x151518,roughness:.6,metalness:.3}));
 floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.receiveShadow=true;scene.add(floor);
 const stage=new THREE.Group();scene.add(stage);
 const tt=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.4,.22,96),new THREE.MeshPhysicalMaterial({color:0x232327,roughness:.25,metalness:.6,clearcoat:1}));
@@ -161,7 +161,7 @@ tt.position.y=.11;tt.receiveShadow=true;tt.castShadow=true;scene.add(tt);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(3.3,.045,16,128),brass);ring.rotation.x=Math.PI/2;ring.position.y=.23;scene.add(ring);
 const halo=new THREE.Mesh(new THREE.TorusGeometry(4.2,.02,12,160),new THREE.MeshStandardMaterial({color:0xe6c887,emissive:0xe6c887,emissiveIntensity:.8}));halo.position.y=2.2;halo.rotation.x=Math.PI/2.3;scene.add(halo);
 const mat=(c,r=.3,m=.5)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,clearcoat:1,clearcoatRoughness:.12});
-const glass=new THREE.MeshPhysicalMaterial({color:0x0b0e13,roughness:.04,metalness:.3,clearcoat:1});
+const glass=new THREE.MeshPhysicalMaterial({color:0x4b5a78,roughness:.04,metalness:.9,clearcoat:1});
 function wheel(r,w){const g=new THREE.Group();
 const tire=new THREE.Mesh(new THREE.TorusGeometry(r*.76,r*.26,24,48),new THREE.MeshStandardMaterial({color:0x111111,roughness:.9}));tire.scale.set(1,1,w/(r*.52));
 const rimM=new THREE.Mesh(new THREE.CylinderGeometry(r*.56,r*.56,w*.9,40),brass);rimM.rotation.x=Math.PI/2;
@@ -188,9 +188,9 @@ function pose(t){
 mx+=(tx-mx)*.04;my+=(ty-my)*.04;
 stage.rotation.y=t*.28+.9;
 halo.rotation.z=t*.2;
-const wide=cam.aspect>1.2;
-cam.position.set((wide?-1.2:0)+mx*1.5,(wide?4.2:4.4)-my*.8,wide?16:17.5);
-cam.lookAt(wide?-3.4:0,.9,0);
+const wide=host.clientWidth>860;
+cam.position.set((wide?-0.5:0)+mx*1.5,(wide?4.4:4.4)-my*.8,wide?17.5:17.5);
+cam.lookAt(wide?-2.3:0,.9,0);
 }
 const clock=new THREE.Clock();
 function tick(){pose(clock.getElapsedTime());renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}

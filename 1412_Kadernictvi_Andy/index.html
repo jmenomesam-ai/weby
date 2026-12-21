@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadeřnictví Andy – Postřelmůvek</title>
+<meta name="description" content="Kadeřnictví Andy v Postřelmůvku: provoz kadeřnictví, výroba paruk a příčesků.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#120f2a;--bg2:#1b1740;--card:rgba(255,255,255,.07);--line:rgba(200,186,255,.22);--txt:#ece8ff;--soft:#b3acd9;--lav:#b9a8ff;--glow:#ffcf9e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden;background-image:radial-gradient(900px 600px at 80% -10%,#2e2569 0%,transparent 70%),radial-gradient(700px 500px at -10% 60%,#271c55 0%,transparent 70%)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.demo{background:#0a0820;color:var(--soft);text-align:center;font-size:13px;padding:8px 14px;border-bottom:1px solid var(--line);position:relative;z-index:30}
+.hero{position:relative;min-height:min(92vh,860px);display:grid;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;right:0}
+.top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;gap:12px}
+.logo{font-family:"Bodoni Moda",serif;font-size:24px;letter-spacing:.02em;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.logo i{color:var(--lav)}
+.top nav{display:flex;gap:26px;align-items:center}
+.top nav a{text-decoration:none;color:var(--soft);font-size:14px;letter-spacing:.12em;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
+.top nav a.tel{color:var(--txt);font-weight:700;letter-spacing:.02em;font-size:16px;white-space:nowrap}
+.copy{position:relative;z-index:4;align-self:end;padding:0 5vw 7vh;max-width:680px;pointer-events:none}
+.copy>*{pointer-events:auto}
+.eyebrow{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);margin-bottom:14px}
+h1{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(52px,8vw,112px);line-height:.95;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--glow)}
+.sub{margin:22px 0 28px;color:var(--soft);font-size:19px;max-width:34ch}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:40px;background:linear-gradient(135deg,#d6c9ff,#9b86ff);color:#1a1440;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 0 34px rgba(155,134,255,.5)}
+.btn.o{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.glass{position:absolute;z-index:4;right:5vw;bottom:7vh;width:min(340px,38vw);background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;padding:26px}
+.glass small{color:var(--lav);letter-spacing:.24em;text-transform:uppercase;font-size:12px}
+.glass .big{display:block;font-family:"Bodoni Moda",serif;font-size:31px;line-height:1.2;margin:8px 0 4px;text-decoration:none;white-space:nowrap;padding:8px 0;min-height:44px}
+.glass p{color:var(--soft);font-size:15px}
+section{padding:96px 5vw;max-width:1280px;margin:0 auto}
+h2{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(36px,5vw,66px);line-height:1.02;letter-spacing:-.015em;margin-bottom:14px}
+h2 em{color:var(--glow)}
+.lead{color:var(--soft);max-width:52ch;margin-bottom:44px}
+.moons{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch}
+.moon{position:relative;border:1px solid var(--line);border-radius:36px;padding:40px;background:linear-gradient(160deg,rgba(185,168,255,.16),rgba(255,255,255,.03));overflow:hidden;min-height:300px}
+.moon:after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,207,158,.55),rgba(255,207,158,0) 70%)}
+.moon:nth-child(2){margin-top:60px;background:linear-gradient(200deg,rgba(255,207,158,.14),rgba(255,255,255,.03))}
+.moon:nth-child(2):after{background:radial-gradient(circle at 35% 35%,rgba(185,168,255,.6),rgba(185,168,255,0) 70%)}
+.moon .n{font-family:"Bodoni Moda",serif;font-style:italic;font-size:64px;color:var(--lav);line-height:1}
+.moon h3{font-family:"Bodoni Moda",serif;font-weight:400;font-size:34px;line-height:1.1;margin:14px 0 12px;position:relative;z-index:1}
+.moon p{color:var(--soft);position:relative;z-index:1;max-width:38ch}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;border:1px solid var(--line);border-radius:40px;padding:52px;background:linear-gradient(135deg,rgba(185,168,255,.1),rgba(255,255,255,.02))}
+dl{display:grid;gap:18px;margin-top:26px}
+dt{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--lav)}
+dd{font-size:20px}
+dd a{word-break:break-word}
+.tel2{font-family:"Bodoni Moda",serif;font-size:clamp(30px,4vw,46px);text-decoration:none;white-space:nowrap;display:inline-block;padding:6px 0}
+form{display:grid;gap:14px;align-content:start}
+label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--txt);background:rgba(10,8,32,.6);border:1px solid var(--line);border-radius:14px;padding:13px 16px;min-height:48px;text-transform:none;letter-spacing:0;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 5vw 100px;border-top:1px solid var(--line)}
+.fab{display:none}
+@media(max-width:900px){
+ .glass{position:relative;right:auto;bottom:auto;width:auto;margin:0 5vw 6vh;order:3}
+ .moons,.contact{grid-template-columns:1fr}.moon:nth-child(2){margin-top:0}
+ .contact{padding:34px 24px}
+ .top nav a:not(.tel){display:none}
+ .hero{display:block;min-height:0}
+ #scene{inset:0 0 auto 0;height:540px}
+ .copy{padding-top:470px;padding-bottom:26px;max-width:none}
+ .top{position:absolute;left:0;right:0;top:0}
+}
+@media(max-width:600px){
+ body{font-size:16px}section{padding:64px 5vw}
+ .moon{padding:30px 24px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;min-height:52px;padding:0 24px;align-items:center;border-radius:40px;background:linear-gradient(135deg,#d6c9ff,#9b86ff);color:#1a1440;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+ .logo{font-size:20px}.top nav a.tel{font-size:15px}
+ .glass .big{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Kadeřnictví Andy – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" aria-label="3D model figuríny s parukou"><div class="fb" id="fb"><svg viewBox="0 0 200 240" width="200" role="img" aria-label="Paruka na figuríně"><path d="M100 20c-40 0-62 36-62 80 0 40 8 70 0 110 20-10 24-30 24-50 0 18 10 32 38 32s38-14 38-32c0 20 4 40 24 50-8-40 0-70 0-110 0-44-22-80-62-80z" fill="#b9a8ff" opacity=".5"/></svg></div></div>
+ <header class="top"><a class="logo" href="#">Kadeřnictví <i>&nbsp;Andy</i></a><nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+420777771829">777 771 829</a></nav></header>
+ <div class="copy">
+  <p class="eyebrow">Postřelmůvek</p>
+  <h1>Kadeřnictví <em>Andy</em></h1>
+  <p class="sub">Provoz kadeřnictví a výroba paruk a příčesků.</p>
+  <div class="row"><a class="btn" href="tel:+420777771829">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <aside class="glass"><small>Telefon</small><a class="big" href="tel:+420777771829">+420 777 771 829</a><p>Postřelmůvek 74, 789 01</p></aside>
+</div>
+<main>
+<section id="nabidka">
+ <h2>Co <em>nabízím</em></h2>
+ <p class="lead">Kadeřnictví v Postřelmůvku, kde nabízím také výrobu paruk a příčesků.</p>
+ <div class="moons">
+  <article class="moon"><div class="n">I</div><h3>Provoz kadeřnictví</h3><p>Kadeřnictví v Postřelmůvku. Podrobnosti o službách vám rádi sdělíme po telefonu nebo e-mailem.</p></article>
+  <article class="moon"><div class="n">II</div><h3>Výroba paruk a příčesků</h3><p>Nabízím výrobu paruk a příčesků. Napište nebo zavolejte a probereme, co potřebujete.</p></article>
+ </div>
+</section>
+<section id="kontakt">
+ <div class="contact">
+  <div>
+   <h2>Ozvěte <em>se</em></h2>
+   <a class="tel2" href="tel:+420777771829">+420 777 771 829</a>
+   <dl>
+    <div><dt>E-mail</dt><dd><a href="mailto:andrea.skripcova@seznam.cz">andrea.skripcova@seznam.cz</a></dd></div>
+    <div><dt>Adresa</dt><dd>Postřelmůvek 74, 789 01 Postřelmůvek</dd></div>
+    <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Post%C5%99elm%C5%AFvek%2074%2C%20789%2001" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+   </dl>
+  </div>
+  <form id="f" autocomplete="on">
+   <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Zpráva<textarea name="zprava" required></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Kadeřnictví Andy · Postřelmůvek 74, 789 01 · Ukázka nového webu – návrh k nezávaznému posouzení</footer>
+<a class="fab" href="tel:+420777771829">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();var d=new FormData(this);
+ var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+d.get('zprava');
+ location.href='mailto:andrea.skripcova@seznam.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+(function(){
+ const host=document.getElementById('scene'),fb=document.getElementById('fb');
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+ if(!renderer||!renderer.getContext())return;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=0.35;
+ const cam=new THREE.PerspectiveCamera(30,1,0.1,80);
+ const key=new THREE.SpotLight(0xffd9b0,260,30,0.6,0.8,1.5);key.position.set(4,6,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+ const lav=new THREE.PointLight(0x9b86ff,70,20);lav.position.set(-5,2,-2);scene.add(lav);
+ const lav2=new THREE.PointLight(0x7a6bff,40,16);lav2.position.set(3,-1,-4);scene.add(lav2);
+ const porc=new THREE.MeshPhysicalMaterial({side:THREE.DoubleSide,color:0xe9e2f3,roughness:0.35,clearcoat:.8,clearcoatRoughness:.2});
+ const g=new THREE.Group();scene.add(g);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(1,64,48),porc);head.scale.set(0.82,1.08,0.92);head.position.y=0.4;head.castShadow=true;g.add(head);
+ const chin=new THREE.Mesh(new THREE.SphereGeometry(0.62,48,32),porc);chin.scale.set(0.9,0.9,0.95);chin.position.set(0,-0.38,0.3);chin.castShadow=true;g.add(chin);
+ const neckPts=[[0,-3.2],[0.3,-3.2],[0.34,-2.6],[0.3,-1.4],[0.3,-0.4],[0,-0.4]].map(p=>new THREE.Vector2(p[0],p[1]+0.9));
+ const neck=new THREE.Mesh(new THREE.LatheGeometry([[0,-2.9],[0.7,-2.9],[0.74,-2.82],[0.12,-2.7],[0.1,-1.3],[0.3,-0.9],[0.32,-0.2],[0,-0.2]].map(p=>new THREE.Vector2(p[0],p[1])),48),porc);neck.castShadow=true;g.add(neck);
+ const gold=new THREE.MeshPhysicalMaterial({color:0xd8b27a,metalness:1,roughness:0.25});
+ const baseM=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.2,0.12,64),gold);baseM.position.y=-3.0;baseM.receiveShadow=true;g.add(baseM);
+ // vlasy
+ const hm=new THREE.MeshPhysicalMaterial({color:0x2e1a24,roughness:0.34,sheen:.6,sheenColor:new THREE.Color(0x8a5ad0),clearcoat:.4,clearcoatRoughness:.4});
+ const hm2=new THREE.MeshPhysicalMaterial({color:0x4a2a30,roughness:0.3,sheen:.6,sheenColor:new THREE.Color(0xc08a6a),clearcoat:.4,clearcoatRoughness:.4});
+ const hair=new THREE.Group();g.add(hair);
+ const N=170;
+ for(let i=0;i<N;i++){
+  let phi=(i/N)*Math.PI*2+ (i%7)*0.01;
+  const fa=Math.abs(Math.atan2(Math.sin(phi),Math.cos(phi)-0)-Math.PI/2);
+  // z+ je obličej: phi=PI/2 míří dopředu (x=cos, z=sin)
+  const front=Math.abs(((phi-Math.PI/2+Math.PI*3)%(Math.PI*2))-Math.PI);
+  if(front<0.0)continue;
+  const dFront=Math.abs(((phi-Math.PI/2+Math.PI)%(Math.PI*2))-Math.PI);
+  const frontZone=dFront<0.62;
+  const pts=[];const seed=Math.sin(i*12.9898)*43758.5453;const rnd=seed-Math.floor(seed);
+  const thMax=frontZone?0.75+dFront*0.4:1.85;
+  for(let k=0;k<=12;k++){
+   const t=k/12;
+   if(t<0.5){
+    const th=(t/0.5)*thMax;const r=1.06+0.03*Math.sin(i);
+    pts.push(new THREE.Vector3(Math.sin(th)*Math.cos(phi)*0.82*r,0.4+Math.cos(th)*1.08*r,Math.sin(th)*Math.sin(phi)*0.92*r));
+   }else{
+    const u=(t-0.5)/0.5;
+    const th=thMax;const r=1.06+u*0.25+0.12*Math.sin(u*6+i*0.5)*u;
+    const bx=Math.sin(th)*0.82*r,by=0.4+Math.cos(th)*1.08*1.06;
+    const len=frontZone?0.15:2.7+rnd*0.7;
+    const wave=0.14*Math.sin(u*7+i*0.7)*u;
+    pts.push(new THREE.Vector3(bx*Math.cos(phi)+wave,by-u*len,bx*Math.sin(phi)*1.1+wave*0.5));
+   }
+  }
+  const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,0.05+0.015*rnd,5,false);
+  const m=new THREE.Mesh(geo,i%3?hm:hm2);m.castShadow=true;hair.add(m);
+ }
+ // cap pod vlasy
+ const cap=new THREE.Mesh(new THREE.SphereGeometry(1.04,48,32,0,Math.PI*2,0,Math.PI*0.3),new THREE.MeshStandardMaterial({color:0x24141c,roughness:.7}));cap.scale.set(0.82,1.08,0.92);cap.position.y=0.4;g.add(cap);
+ // hvezdy
+ const sp=[];for(let i=0;i<260;i++){const r=14+Math.random()*10,a=Math.random()*6.28,b=(Math.random()-.5)*2;sp.push(Math.cos(a)*r,b*8,Math.sin(a)*r-6)}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+ const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfc4ff,size:0.07,transparent:true,opacity:.8}));scene.add(stars);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(2.7,0.012,16,160),new THREE.MeshBasicMaterial({color:0xb9a8ff,transparent:true,opacity:.55}));halo.position.y=0.2;halo.rotation.x=1.2;scene.add(halo);
+ let mx=0,my=0;
+ addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2});
+ function resize(){
+  const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const wide=w/h>1.2;
+  cam.position.set(0,0.3,wide?15.5:17);cam.lookAt(0,wide?-0.2:-0.2,0);
+  g.position.x=wide?1.3:0;halo.position.x=g.position.x;
+  cam.updateProjectionMatrix();
+ }
+ addEventListener('resize',resize);resize();
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function draw(t){
+  g.rotation.y=Math.sin(t*0.35)*0.7+mx*0.3;g.rotation.x=my*0.06;
+  g.position.y=Math.sin(t*0.8)*0.07;
+  hair.rotation.z=Math.sin(t*0.9)*0.012;
+  halo.rotation.z=t*0.2;stars.rotation.y=t*0.01;
+  lav.position.x=-5+Math.sin(t*0.5)*1.5;
+  renderer.render(scene,cam);
+ }
+ let shown=false;const show=()=>{if(!shown){shown=true;fb.style.display='none'}};
+ if(still){draw(0.9);show()}
+ else{const loop=ms=>{draw(ms/1000);show();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+})();
+</script>
+</body>
+</html>

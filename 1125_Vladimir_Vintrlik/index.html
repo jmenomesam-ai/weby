@@ -129,7 +129,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(err){renderer=null}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 host.appendChild(renderer.domElement);
@@ -157,7 +157,7 @@ const blobs=[];const bm=new THREE.MeshStandardMaterial({color:0x6a4a2f,roughness
 [[0.30,0],[0.36,0.15],[0.42,-0.1],[0.47,0.12],[0.53,-0.05]].forEach((a,i)=>{const p=path.getPoint(a[0]);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.2+i*0.02,1),bm);m.position.copy(p).add(V(0,-0.2,a[1]*0.8));m.userData.u=a[0];world.add(m);blobs.push(m)});
 /* bublinky */
 const bub=[];for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,10),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.6}));world.add(m);bub.push(m)}
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,0.6,w/h<0.9?17:15);cam.lookAt(0,0.7,0);cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,0.6,w/h<0.9?19.5:18);cam.lookAt(0.3,0.5,0);cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
 function draw(t){const cyc=((t*0.00009)%1);const prog=reduce?0.72:Math.min(1,cyc*1.25);

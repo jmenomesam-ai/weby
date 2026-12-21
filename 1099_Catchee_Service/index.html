@@ -19,7 +19,7 @@ a{color:inherit}
 .demo{background:var(--ink);color:#e8e3ff;text-align:center;font-size:13px;padding:8px 12px}
 .shell{padding:clamp(10px,2vw,24px)}
 .hero{position:relative;border-radius:clamp(28px,4vw,56px);background:linear-gradient(135deg,var(--lilac) 0%,var(--sky) 45%,var(--mint) 80%,var(--peach) 120%);overflow:hidden;min-height:min(780px,calc(100vh - 80px))}
-.hero canvas{position:absolute;right:0;top:0;width:68%;height:100%;display:block}
+.hero canvas{position:absolute;right:0;top:0;width:62%;height:100%;display:block}
 .hero svg.fb{position:absolute;right:0;top:0;width:60%;height:100%;display:none}
 .hero.nogl svg.fb{display:block}
 .hero nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:clamp(18px,3vw,34px) clamp(20px,4vw,52px);gap:12px}
@@ -73,7 +73,7 @@ footer{padding:28px clamp(18px,5vw,72px) 100px;color:var(--mute);font-size:14px}
 .float{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--violet);color:#fff;text-decoration:none;font-weight:700;min-height:54px;padding:0 26px;border-radius:99px;display:none;align-items:center;box-shadow:0 12px 30px rgba(77,51,201,.45)}
 @media(max-width:860px){
  .hero{min-height:0}
- .hero canvas{position:relative;width:100%;height:44vh;min-height:320px;display:block;margin-top:-8px}
+ .hero canvas{position:relative;width:100%;height:38vh;min-height:320px;display:block;margin-top:-8px}
  .hero svg.fb{position:relative;width:100%;height:320px}
  .hero-t{padding-bottom:12px}
  .hero{display:flex;flex-direction:column}
@@ -161,6 +161,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const hero = document.getElementById('hero');
 const canvas = document.getElementById('c');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobQ = matchMedia('(max-width: 860px)');
 function start() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
@@ -225,8 +226,14 @@ function start() {
   // okno s rámem a skleněnou tabulí
   const win = new THREE.Group(); win.position.set(-2.3, 1.9, -1.4); win.rotation.y = 0.4; root.add(win);
   const fr = rbox(1.7, 2.4, 0.16, 0.1, white, 0.05); fr.castShadow = true; win.add(fr);
-  const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.1), new THREE.MeshPhysicalMaterial({ color: 0xcfe6ff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.45, clearcoat: 1 })); glass.position.z = 0.12; win.add(glass);
-  const bar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.05, 0.05), white); bar.position.z = 0.13; win.add(bar);
+  const sky = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 360; const x = c.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, '#8fc4ff'); gr.addColorStop(1, '#e3f1ff'); x.fillStyle = gr; x.fillRect(0, 0, 256, 360);
+    x.fillStyle = 'rgba(255,255,255,.85)'; [[70, 90, 40], [110, 100, 34], [165, 80, 30], [150, 250, 36], [200, 262, 28], [100, 262, 26]].forEach(q => { x.beginPath(); x.arc(q[0], q[1], q[2], 0, 6.28); x.fill(); });
+    x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.moveTo(30, 360); x.lineTo(110, 0); x.lineTo(150, 0); x.lineTo(70, 360); x.fill();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.1), new THREE.MeshPhysicalMaterial({ map: sky, roughness: 0.05, clearcoat: 1, envMapIntensity: 0.6 })); glass.position.z = 0.12; win.add(glass);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.06, 0.05), white); bar.position.z = 0.14; win.add(bar);
+  const bar2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.1, 0.05), white); bar2.position.z = 0.14; win.add(bar2);
   const squeegee = rbox(0.8, 0.1, 0.14, 0.04, violet, 0.03); squeegee.position.set(0, 0, 0.22); win.add(squeegee);
 
   // bubliny
@@ -236,14 +243,14 @@ function start() {
 
   let tx = 0, ty = 0, mx = 0, my = 0;
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
-  function resize() { const w = canvas.clientWidth || hero.clientWidth, h = canvas.clientHeight || hero.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.aspect < 1 ? 44 : 32; cam.updateProjectionMatrix(); }
+  function resize() { const w = canvas.clientWidth || hero.clientWidth, h = canvas.clientHeight || hero.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = mobQ.matches ? 44 : 32; cam.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
   let lastPaint = -1;
   function draw(t) {
     mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
     const a = 0.45 + Math.sin(t * 0.00014) * 0.2 + mx * 0.6;
-    const R = cam.aspect < 1 ? 8.6 : 13.5;
-    cam.position.set(Math.sin(a) * R, 4.8 + my * 1.4, Math.cos(a) * R); cam.lookAt(0.2, 1.1, 0);
+    const R = mobQ.matches ? 6.4 : 14.5;
+    cam.position.set(Math.sin(a) * R, 4.8 + my * 1.4, Math.cos(a) * R); cam.lookAt(mobQ.matches ? 0 : -1.0, mobQ.matches ? 0.9 : 1.1, 0);
     const cyc = (t % 9000) / 9000; const p = reduce ? 0.55 : Math.min(1, cyc / 0.8);
     const q = Math.round(p * 120) / 120; if (q !== lastPaint) { lastPaint = q; paint(q); }
     const x = -2.5 + p * 5.0; const z = Math.sin(t * 0.004) * 0.9;

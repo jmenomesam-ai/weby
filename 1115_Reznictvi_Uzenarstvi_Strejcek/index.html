@@ -44,7 +44,7 @@ figcaption{font-size:.78rem;color:var(--mut);padding-top:.5rem;border-top:1px so
 .pull{break-inside:avoid;font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;line-height:1.25;border-top:3px solid var(--red);border-bottom:1px solid var(--rule);padding:1rem 0;margin:0 0 1.2rem;color:var(--ink)}
 .gallery{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem;padding:0 clamp(1rem,5vw,4rem) clamp(2.5rem,5vw,4rem)}
 .gallery .big img{display:block;width:100%;aspect-ratio:16/6.5;object-fit:cover;object-position:50% 0}
-.gallery .col{display:grid;gap:1.4rem}
+.gallery .col{display:grid;gap:1.4rem;align-content:start}
 .gallery .col img{display:block;width:100%;aspect-ratio:16/6.5;object-fit:cover;object-position:50% 0}
 .gallery .tall img{aspect-ratio:4/3;object-position:50% 40%}
 .contact{background:var(--ink);color:#efe8d8;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);padding:clamp(2.5rem,6vw,5rem) clamp(1rem,5vw,4rem)}
@@ -98,7 +98,6 @@ footer{padding:1.4rem 1rem 5.5rem;text-align:center;font-size:.85rem;color:var(-
  <figure class="big"><img src="https://d48-a.sdn.cz/d_48/c_img_oV_A/nPt0vAiT3tBexr9VWCAOzzB/7d1a.jpeg?fl=res,1200,,3" alt="Prodejna řeznictví a uzenářství Strejček" width="1200" height="674" loading="lazy"><figcaption>Prodejna na Palackého náměstí v Řečkovicích.</figcaption></figure>
  <div class="col">
   <figure><img src="https://d48-a.sdn.cz/d_48/c_img_p9_A/kcHp2YdDtDgLT0BB9F9IFIw/c1bc.jpeg?fl=res,1200,,3" alt="Pohled na budovu prodejny Strejček" width="1200" height="675" loading="lazy"><figcaption>Řeznictví a uzenářství zblízka.</figcaption></figure>
-  <figure class="tall"><img src="https://d48-a.sdn.cz/d_48/c_img_QM_u/ioMMI4.jpeg?fl=res,1200,,3" alt="Boční strana prodejny a rozvozové vozidlo" width="1200" height="900" loading="lazy"><figcaption>Prodejna a rozvozové vozidlo.</figcaption></figure>
  </div>
 </div>
 
@@ -131,7 +130,7 @@ function build(THREE,RoomEnvironment,RBG){
   const cv=document.getElementById('c');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   const scene=new THREE.Scene();
@@ -154,6 +153,7 @@ function build(THREE,RoomEnvironment,RBG){
   const mMarble=new THREE.MeshStandardMaterial({color:0xf4f2ee,roughness:.2,metalness:.05});
   const mStr=new THREE.MeshStandardMaterial({color:0xe6d8b6,roughness:.9});
   const mGlass=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.02,metalness:0,transmission:1,thickness:.1,ior:1.45,transparent:true,opacity:.35,side:THREE.DoubleSide});
+  const mSausA=new THREE.MeshPhysicalMaterial({color:0x8e3b2c,roughness:.45,clearcoat:.5});const mSausB=new THREE.MeshPhysicalMaterial({color:0x6e2b2b,roughness:.6,clearcoat:.3});
   const mBrass=new THREE.MeshStandardMaterial({color:0xc8a45a,metalness:1,roughness:.25});
   const g=new THREE.Group();scene.add(g);
   const add=(geo,mat,x_,y,z,p=g)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x_,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;};
@@ -170,12 +170,19 @@ function build(THREE,RoomEnvironment,RBG){
   // vepřová kýta
   const pork=add(new THREE.CapsuleGeometry(.48,.9,10,28),mPork,1.7,.55,-1.0);pork.rotation.z=Math.PI/2;pork.rotation.y=.3;
   add(new RBG(1.6,.1,.5,3,.04),mFat,1.7,.98,-1.0).rotation.y=.3;
-  // kuře
-  const ch=new THREE.Group();ch.position.set(.7,0,1.2);g.add(ch);
-  const body=add(new THREE.SphereGeometry(.55,32,20),mChick,0,.5,0,ch);body.scale.set(1.15,.85,.85);
-  [-.38,.38].forEach(d=>{const l=add(new THREE.CapsuleGeometry(.11,.45,8,14),mChick,d,.28,.55,ch);l.rotation.x=1.1;l.rotation.z=d*.7;});
-  [-.5,.5].forEach(d=>{const w=add(new THREE.SphereGeometry(.2,16,12),mChick,d*1.3,.65,.05,ch);w.scale.set(.6,.9,1.4);});
-  ch.rotation.y=-.6;
+  // kuře ležící na zádech
+  const ch=new THREE.Group();ch.position.set(1.0,0,1.25);g.add(ch);
+  const body=add(new THREE.SphereGeometry(.6,40,24),mChick,0,.5,0,ch);body.scale.set(1.1,.82,.9);
+  const breast=add(new THREE.SphereGeometry(.42,32,18),mChick,0,.82,-.05,ch);breast.scale.set(1,.55,.9);
+  [-1,1].forEach(d=>{
+    const l=add(new THREE.CapsuleGeometry(.12,.5,8,16),mChick,d*.36,.5,.72,ch);l.rotation.x=1.25;l.rotation.z=-d*.25;
+    add(new THREE.SphereGeometry(.13,16,12),mChick,d*.42,.58,1.2,ch);
+    add(new THREE.CylinderGeometry(.035,.035,.14,10),mStr,d*.44,.6,1.3,ch).rotation.x=Math.PI/2;
+    const w=add(new THREE.SphereGeometry(.22,16,12),mChick,d*.62,.62,-.2,ch);w.scale.set(.5,.55,1.3);w.rotation.y=d*.3;
+  });
+  ch.rotation.y=-.5;
+  // uzeniny na pultu
+  for(let i=0;i<3;i++){const sp=add(new THREE.CapsuleGeometry(.13,.9,8,16),i%2?mSausB:mSausA,-1.7+i*.02,.13,1.35+i*.3);sp.rotation.z=Math.PI/2;sp.rotation.y=.12*i;}
   g.rotation.y=-.3;g.position.y=-.5;
 
   let mx=0,my=0;
@@ -183,7 +190,7 @@ function build(THREE,RoomEnvironment,RBG){
   function size(){
     const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
     renderer.setSize(w,h,false);cam.aspect=w/h;
-    cam.position.set(0,4.6,9.6*(w/h<.95?1.2:1));cam.lookAt(0,.3,0);cam.updateProjectionMatrix();
+    cam.position.set(0,5.4,10.6*(w/h<.95?1.1:1));cam.lookAt(0,-.9,0);cam.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(holder);size();
   function pose(t){g.rotation.y=-.3+Math.sin(t*.3)*.3+mx*.3;g.rotation.x=my*.05;cl.position.y=Math.max(0,Math.sin(t*.6))*.12;}

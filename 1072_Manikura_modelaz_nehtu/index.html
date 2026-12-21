@@ -117,7 +117,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
 if(!ok){host.classList.add('nogl')}else{
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.82;
 host.appendChild(r.domElement);
 const scene=new THREE.Scene();
@@ -130,9 +130,9 @@ const g=new THREE.Group();scene.add(g);
 // nehet: mandlový tvar s bevelem
 const sh=new THREE.Shape();sh.moveTo(0,-.8);sh.bezierCurveTo(.58,-.8,.62,-.1,.13,.78);sh.quadraticCurveTo(0,.98,-.13,.78);sh.bezierCurveTo(-.62,-.1,-.58,-.8,0,-.8);
 const ng=new THREE.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:true,bevelThickness:.07,bevelSize:.07,bevelSegments:8,curveSegments:40});ng.center();
-const cols=[0xe8478f,0xf08a4b,0xe2503c,0x3fc79a,0x7d5bea];
+const cols=[0xe8478f,0xf08a4b,0xd02f5e,0x3fc79a,0x7d5bea];
 const nails=cols.map((c,i)=>{const m=new THREE.Mesh(ng,new THREE.MeshPhysicalMaterial({color:c,roughness:.32,clearcoat:.25,clearcoatRoughness:.25,metalness:.02,envMapIntensity:.3}));
- const a=(i-2)*.42;m.position.set(Math.sin(a)*2.5,-.2+Math.cos(a)*-.5+.5,Math.cos(a)*.6);m.rotation.set(-.35,-a*.9,-a*.55);m.scale.setScalar(.66+(2-Math.abs(i-2))*.08);m.castShadow=true;g.add(m);return m});
+ const a=(i-2)*.42;m.position.set(Math.sin(a)*2.5,-.2+Math.cos(a)*-.5+.5,Math.cos(a)*.6);m.rotation.set(-.35-(i===2?.45:0),-a*.9,-a*.55);m.scale.setScalar(.66+(2-Math.abs(i-2))*.08);m.castShadow=true;g.add(m);return m});
 // lahvička laku
 const bottle=new THREE.Group();
 const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:0,transparent:true,opacity:.35,clearcoat:1,metalness:0});

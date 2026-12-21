@@ -30,11 +30,10 @@ h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(42px,6.4
 h1 i{color:var(--red)}
 .deck{font-size:clamp(18px,1.9vw,23px);line-height:1.5;margin-top:22px;max-width:30em;color:#3a342d}
 .cols{columns:2;column-gap:28px;margin-top:26px;color:var(--mute);font-size:15.5px}
-.cols::first-letter{font-family:'DM Serif Display';float:left;font-size:58px;line-height:.85;padding:5px 8px 0 0;color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font:700 16px 'DM Sans';text-decoration:none;border:2px solid var(--ink);border-radius:2px}
 .btn.p{background:var(--ink);color:var(--paper)}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-figure{position:relative;min-height:520px;background:linear-gradient(180deg,#e9dfcb,#d8cbb1);border:1px solid var(--ink)}
+figure{position:relative;min-height:520px;background:linear-gradient(180deg,#efe6d3 0%,#e4d8bd 52%,#d3c4a4 100%);border:1px solid var(--ink);overflow:hidden}
 #scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block}
 .fb{display:none;position:absolute;inset:0;width:100%;height:100%}.nogl canvas{display:none}.nogl .fb{display:block}
 figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;font-size:12px;color:var(--mute);background:rgba(245,239,227,.9);border-top:1px solid var(--rule);font-style:italic}
@@ -56,6 +55,7 @@ h2 i{color:var(--red)}
 .call:hover{background:#fff;color:var(--ink)}
 footer{background:var(--ink);color:#8f877a;font-size:13px;text-align:center;padding:18px 14px 90px;border-top:1px solid #3a352f}
 .fab{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:860px){.hero,.sec{grid-template-columns:1fr}figure{min-height:420px;order:2}.cols{columns:1}
 .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:52px;padding:0 24px;align-items:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:2px;box-shadow:0 8px 22px rgba(0,0,0,.3)}}
 </style>
@@ -101,7 +101,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){host.classList.add('nogl');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(max-width:860px)').matches?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(renderer.domElement);
@@ -110,7 +110,7 @@ if(renderer){
  const cam=new THREE.PerspectiveCamera(30,1,0.1,60);
  const sun=new THREE.DirectionalLight(0xfff0d8,2.4);sun.position.set(-4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
  const sc=sun.shadow.camera;sc.left=-6;sc.right=6;sc.top=5;sc.bottom=-5;scene.add(sun);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.MeshStandardMaterial({color:0xcbbd9f,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,24),new THREE.ShadowMaterial({opacity:.28}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  const paint=new THREE.MeshStandardMaterial({color:0x2a2c30,metalness:.6,roughness:.4});
  const red=new THREE.MeshStandardMaterial({color:0xb3261e,roughness:.35,metalness:.3});
  const concrete=new THREE.MeshStandardMaterial({color:0xb9b3a6,roughness:.95});
@@ -126,20 +126,22 @@ if(renderer){
  const gate=panel(W,H);scene.add(gate);
  const fence=panel(3.4,H);fence.position.set(W+.2,0,-.2);scene.add(fence);
  const fence2=panel(2.2,H);fence2.position.set(-2.4,0,0);scene.add(fence2);
+ const slab=box(10.4,.14,2.4,new THREE.MeshStandardMaterial({color:0xd7cfbd,roughness:.95}),.03);slab.position.set(2.1,-.075,.2);scene.add(slab);
  // sloupky
  for(const x of[-.12,W+.08,W+3.7]){const p=box(.2,1.9,.2,concrete,.02);p.position.set(x,.95,-.05);scene.add(p);const c=box(.26,.06,.26,concrete,.015);c.position.set(x,1.92,-.05);scene.add(c);const l=new THREE.Mesh(new THREE.SphereGeometry(.07,20,16),red);l.position.set(x,2.02,-.05);scene.add(l);}
  // kolejnice
  const rail=box(7.4,.05,.1,new THREE.MeshStandardMaterial({color:0x8a8f96,metalness:.9,roughness:.3}));rail.position.set(2.2,.03,0);scene.add(rail);
  for(const x of[.2,W-.2]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.05,20),red);wh.rotation.x=Math.PI/2;wh.position.set(x,.1,.0);gate.add(wh);}
- const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?50:34;cam.updateProjectionMatrix();};
+ let redraw=null;
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?44:38;cam.updateProjectionMatrix();if(still&&redraw)redraw();};
  new ResizeObserver(resize).observe(host);resize();
  let mx=0,my=0;window.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
  const t0=performance.now();
  const draw=(t)=>{const k=still?.4:(Math.sin(t*.0005)*.5+.5);const e=k*k*(3-2*k);gate.position.x=e*(W+.25)+(-0);gate.position.z=e>.02?.18:0;gate.position.z=.18*Math.min(1,e*8);
-  const a=still?.0:mx*.5;cam.position.set(2.0+Math.sin(a-.5)*13,2.6-my,Math.cos(a-.5)*13);cam.lookAt(2.0,.9,0);renderer.render(scene,cam);};
+  const a=still?.0:mx*.5;cam.position.set(1.7+Math.sin(a-.5)*16,3.4-my,Math.cos(a-.5)*16);cam.lookAt(1.7,.7,0);renderer.render(scene,cam);};
  const tick=()=>{if(vis)draw(performance.now()-t0);requestAnimationFrame(tick);};
- draw(0);if(!still)tick();
+ draw(0);redraw=()=>draw(0);if(!still)tick();
 }
 </script>
 </body>

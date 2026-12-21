@@ -96,7 +96,7 @@ footer{padding:26px clamp(20px,5vw,70px) 90px;color:var(--mute);font-size:14px;b
   <div class="hero-text">
     <div class="eyebrow">Přerov · Žeravice</div>
     <h1>Střecha, na kterou <em>se můžete</em> spolehnout</h1>
-    <p class="lead">Provádíme klempířské a pokrývačské práce, izolatérské a zednické práce menšího rozsahu. Na míru vyrábím také pergoly a zahradní domky.</p>
+    <p class="lead">Provádíme klempířské a pokrývačské práce, izolatérské a zednické práce menšího rozsahu. Na míru vyrábíme také pergoly a zahradní domky.</p>
     <div class="cta">
       <a class="btn fill" href="tel:+420775728488">Zavolat</a>
       <a class="btn ghost" href="#kontakt">Napsat zprávu</a>
@@ -139,7 +139,7 @@ footer{padding:26px clamp(20px,5vw,70px) 90px;color:var(--mute);font-size:14px;b
     <div class="frame"><img src="https://d48-a.sdn.cz/d_48/c_img_QK_r/oihLg.jpeg?fl=res,1200,,3" alt="Pokrývač při práci na nové plechové krytině střechy" loading="lazy" width="1200" height="900"></div>
     <div>
       <h2>Pergoly a domky <em>na míru</em></h2>
-      <p>Kromě střech vyrábím pergoly či zahradní domky přesně podle přání zákazníka.</p>
+      <p>Kromě střech vyrábíme pergoly či zahradní domky přesně podle přání zákazníka.</p>
       <ul><li>Pergoly na míru</li><li>Zahradní domky podle vašeho přání</li><li>Pronájem lešení</li></ul>
     </div>
   </div>
@@ -239,7 +239,11 @@ const glass=new THREE.Mesh(new THREE.BoxGeometry(0.72,0.96,0.02),new THREE.MeshP
 // chimney (world frame): local (u,v) -> world
 const cu=(8.5-(COLS-1)/2)*TW,cv=5*STEP+0.2;
 const cw=new THREE.Vector3(cu,cv*Math.cos(-SL),cv*Math.sin(-SL));
-const chim=new THREE.Mesh(new THREE.BoxGeometry(0.62,1.5,0.62),new THREE.MeshStandardMaterial({color:0xd9d2c3,roughness:.85}));
+const bc=document.createElement('canvas');bc.width=256;bc.height=256;const bg=bc.getContext('2d');bg.fillStyle='#cfc6b4';bg.fillRect(0,0,256,256);
+for(let r=0;r<12;r++)for(let c=-1;c<5;c++){const x=c*64+(r%2?32:0),y=r*21.3;bg.fillStyle='hsl('+(14+Math.random()*8)+',45%,'+(36+Math.random()*10)+'%)';bg.fillRect(x+2,y+2,60,17.5)}
+const bt=new THREE.CanvasTexture(bc);bt.colorSpace=THREE.SRGBColorSpace;bt.wrapS=bt.wrapT=THREE.RepeatWrapping;bt.repeat.set(1,1.6);
+const brickMat=new THREE.MeshStandardMaterial({map:bt,roughness:.85});
+const chim=new THREE.Mesh(new THREE.BoxGeometry(0.62,1.5,0.62),brickMat);
 chim.position.set(cw.x,cw.y+0.55,cw.z);chim.castShadow=chim.receiveShadow=true;world.add(chim);
 const cap=new THREE.Mesh(new THREE.BoxGeometry(0.78,0.09,0.78),brass);cap.position.set(cw.x,cw.y+1.33,cw.z);cap.castShadow=true;world.add(cap);
 const fl=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.04,0.8),brass);fl.position.set(cw.x,cw.y-0.03,cw.z);world.add(fl);

@@ -167,8 +167,8 @@ const host = document.getElementById('scene');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const mat = {
-  copper: new THREE.MeshPhysicalMaterial({ color: 0xb8764a, metalness: 0.85, roughness: 0.32, clearcoat: 0.5 }),
-  brass: new THREE.MeshPhysicalMaterial({ color: 0xcaa56a, metalness: 0.95, roughness: 0.25, clearcoat: 0.6 }),
+  copper: new THREE.MeshPhysicalMaterial({ color: 0xb8764a, metalness: 0.55, roughness: 0.38, clearcoat: 0.5 }),
+  brass: new THREE.MeshPhysicalMaterial({ color: 0xcaa56a, metalness: 0.7, roughness: 0.3, clearcoat: 0.6 }),
   graphite: new THREE.MeshPhysicalMaterial({ color: 0x25252b, metalness: 0.7, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 }),
   glass: new THREE.MeshPhysicalMaterial({ color: 0x07080b, metalness: 0.4, roughness: 0.04, clearcoat: 1 }),
   tyre: new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.85 }),
@@ -213,9 +213,9 @@ function buildTruck() {
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.3;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
@@ -227,7 +227,7 @@ function start() {
 
   const ped = new THREE.Mesh(new THREE.CylinderGeometry(7, 7.3, 0.5, 96), mat.graphite); ped.position.y = -0.25; ped.receiveShadow = true; scene.add(ped);
   const lip = new THREE.Mesh(new THREE.TorusGeometry(7.15, 0.05, 12, 128), mat.brass); lip.rotation.x = Math.PI / 2; lip.position.y = 0.0; scene.add(lip);
-  const truck = buildTruck(); truck.position.set(0.8, 0, 0); scene.add(truck);
+  const truck = buildTruck(); truck.position.set(2.65, 0, 0); scene.add(truck);
 
   const ringMat = new THREE.MeshBasicMaterial({ color: 0xcaa56a, transparent: true, opacity: 0.4 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 0.018, 8, 200), ringMat); ring.rotation.x = Math.PI / 2; ring.position.y = 2.2; scene.add(ring);
@@ -236,14 +236,14 @@ function start() {
 
   const m = { x: 0, tx: 0, y: 0, ty: 0 };
   addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
-  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.userData.k = w / h > 1.1 ? 1 : 1.25; camera.updateProjectionMatrix(); }
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.userData.k = w / h > 1.1 ? 1 : 1.0; camera.updateProjectionMatrix(); }
   new ResizeObserver(resize).observe(host); resize();
 
   const clock = new THREE.Clock();
   function tick() {
     const t = still ? 3.4 : clock.getElapsedTime();
     m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
-    const a = 2.5 + t * 0.14 + m.x * 0.7, d = 23 * (camera.userData.k || 1);
+    const a = 2.5 + t * 0.14 + m.x * 0.7, d = 27 * (camera.userData.k || 1);
     camera.position.set(Math.sin(a) * d, 7 - m.y * 3, Math.cos(a) * d); camera.lookAt(0, 1.7, 0);
     const b = t * 0.5; bead.position.set(Math.cos(b) * 9, 2.2, Math.sin(b) * 9);
     ring.rotation.z = t * 0.05;

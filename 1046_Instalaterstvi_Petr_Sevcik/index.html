@@ -144,7 +144,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.classList.add('nogl')}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 host.prepend(renderer.domElement);
@@ -184,13 +184,13 @@ const pipe2=pipe.clone?pipe:pipe;
 add(new THREE.TubeGeometry(pipe,60,.07,16),P(0xdfe6f0,.35,.1),0,0,-.22);
 const mouse={x:0,y:0},cur={x:0,y:0};
 addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
-function size(){const w=host.clientWidth;renderer.setSize(w,host.clientHeight,false);cam.aspect=1;cam.position.set(0,.5,w<300?12.5:10.8);cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth;renderer.setSize(w,host.clientHeight,false);cam.aspect=1;cam.position.set(0,.5,w<300?11.5:9.9);cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
 function frame(t){const s=reduce?0:t/1000;
  cur.x+=(mouse.x-cur.x)*.05;cur.y+=(mouse.y-cur.y)*.05;
  fan.rotation.z=-s*4;
- root.rotation.y=-.5+(reduce?0:Math.sin(s*.35)*.15)+cur.x*.6;root.rotation.x=cur.y*.1;root.position.x=-.7;
+ root.rotation.y=-.5+(reduce?0:Math.sin(s*.35)*.15)+cur.x*.6;root.rotation.x=cur.y*.1;root.position.x=-.95;
  cam.lookAt(0,.1,0);
  renderer.render(scene,cam)}
 if(reduce)frame(0);else renderer.setAnimationLoop(t=>{if(vis)frame(t)})

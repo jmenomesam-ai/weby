@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUTODOPRAVA Michal Sapara – Kolšov</title>
+<meta name="description" content="AUTODOPRAVA Michal Sapara, Kolšov: nákladní doprava do 3,5 tuny s kapacitou 12 palet, vnitrostátní i mezinárodní, a stěhování po ČR i do zahraničí.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#fbfaf6;--wood:#e4cfa7;--wood2:#c9a972;--sage:#a9bfa6;--sage-d:#4e6b52;--ink:#24302a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:8px}
+.bar{background:var(--sage-d);color:#fbfaf6;text-align:center;font-size:14px;padding:7px 12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,72px)}
+.logo{font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.logo span{font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 28px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font:inherit;font-weight:500;border:0;cursor:pointer}
+.btn:hover{background:var(--sage-d)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.hero{max-width:1360px;margin:auto;padding:10px clamp(16px,5vw,72px) 60px;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,4vw,60px);align-items:center}
+.kick{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage-d);font-weight:600}
+h1{font-weight:300;font-size:clamp(38px,5vw,70px);line-height:1.04;margin:.2em 0 .4em;letter-spacing:-.02em}
+h1 b{font-weight:600}
+h1 i{font-family:Literata,serif;font-weight:400;color:var(--sage-d)}
+.lead{font-size:20px;max-width:28em}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.pan{position:relative;border-radius:36px;background:linear-gradient(160deg,#f1f4ee,#dfe8dc);aspect-ratio:1.18;overflow:hidden;box-shadow:0 30px 70px rgba(60,80,60,.18),inset 0 0 0 1px rgba(255,255,255,.8)}
+#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:25% 15%;width:70%;height:50%}.nogl .fb{display:block}
+.count{position:absolute;right:18px;top:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:16px;padding:10px 18px;box-shadow:0 10px 30px rgba(60,80,60,.18);text-align:center;line-height:1.1}
+.count b{display:block;font-size:34px;font-weight:600;color:var(--sage-d)}
+.count small{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#6a7a6c}
+.stats{max-width:1360px;margin:auto;padding:30px clamp(16px,5vw,72px) 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stat{padding:30px 0;border-top:2px solid var(--wood2)}
+.stat b{display:block;font-size:clamp(40px,5vw,72px);font-weight:300;line-height:1;letter-spacing:-.03em}
+.stat b em{font-family:Literata,serif;font-style:italic;color:var(--sage-d)}
+.stat span{display:block;margin-top:8px;color:#566359}
+.two{max-width:1360px;margin:auto;padding:70px clamp(16px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
+.card{background:#f1ece0;border-radius:30px;padding:clamp(24px,3.5vw,48px)}
+.card:nth-child(2){background:#e5eddf}
+.card h2{font-weight:500;font-size:clamp(26px,3vw,38px);line-height:1.1;margin:0 0 12px}
+.card p{margin:0 0 10px}
+.cta{background:var(--sage-d);color:#fbfaf6;padding:100px clamp(16px,5vw,72px)}
+.cta .in{max-width:1360px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px)}
+.cta h2{font-weight:300;font-size:clamp(34px,4.6vw,64px);line-height:1;margin:0 0 8px;letter-spacing:-.02em}
+.tel{display:block;font-weight:600;font-size:clamp(34px,5vw,64px);text-decoration:none;white-space:nowrap;margin:12px 0 22px;line-height:1.1}
+.cta dl{margin:28px 0 0}.cta dt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}.cta dd{margin:0 0 14px;font-size:20px;overflow-wrap:anywhere}
+.cta .btn{background:#fbfaf6;color:var(--ink)}.cta .btn:hover{background:var(--wood)}
+form{display:grid;gap:12px;background:#fbfaf6;color:var(--ink);padding:clamp(20px,3vw,34px);border-radius:28px}
+label{font-weight:500;font-size:15px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #cfd8ca;border-radius:12px;background:#fff;min-height:48px;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:var(--ink);color:#fff}
+footer{text-align:center;padding:24px 16px 100px;font-size:14px;color:#6b776d}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 28px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+@media (max-width:900px){.hero,.two,.cta .in{grid-template-columns:1fr}.stats{grid-template-columns:1fr;gap:0}.pan{aspect-ratio:1.1}header .btn{display:none}.float{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: AUTODOPRAVA – Michal Sapara – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top">Autodoprava <span>Sapara</span></a>
+  <a class="btn" href="tel:+420602204421">Zavolat 602 204 421</a>
+</header>
+<main id="top">
+<section class="hero">
+  <div>
+    <div class="kick">Kolšov · nákladní doprava a stěhování</div>
+    <h1>Až <b>12 palet</b> v jedné jízdě, <i>doma i za hranice.</i></h1>
+    <p class="lead">Nabízíme nákladní dopravu do 3,5 tuny, vnitrostátní i mezinárodní. Cena po telefonické domluvě. Zajistíme také stěhování po ČR i do zahraničí.</p>
+    <div class="row"><a class="btn" href="tel:+420602204421">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="pan" aria-label="Trojrozměrný model ložné plochy, na kterou se postupně nakládá dvanáct palet">
+    <div id="scene"></div>
+    <svg class="fb" viewBox="0 0 200 100" aria-hidden="true"><rect x="10" y="50" width="140" height="30" rx="4" fill="#e4cfa7"/><rect x="20" y="20" width="120" height="30" rx="4" fill="#cfd8ca"/><rect x="150" y="40" width="40" height="40" rx="6" fill="#4e6b52"/></svg>
+    <div class="count" aria-live="off"><b id="cnt">12</b><small>palet</small></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>do <em>3,5</em> t</b><span>nákladní doprava</span></div>
+  <div class="stat"><b>až <em>12</em> palet</b><span>maximální kapacita</span></div>
+  <div class="stat"><b><em>ČR</em> i svět</b><span>vnitrostátní i mezinárodní doprava, stěhování po ČR i do zahraničí</span></div>
+</section>
+
+<section class="two">
+  <article class="card"><h2>Nákladní doprava</h2><p>Nákladní doprava do 3,5 tuny s maximální kapacitou 12 palet.</p><p>Vnitrostátní i mezinárodní. Cena po telefonické domluvě.</p></article>
+  <article class="card"><h2>Stěhování</h2><p>Nabízíme stěhování po ČR i do zahraničí.</p><p>Zavolejte, řekněte odkud kam, a domluvíme podrobnosti.</p></article>
+</section>
+
+<section class="cta" id="kontakt">
+  <div class="in">
+    <div>
+      <h2>Zavolejte pro cenu.</h2>
+      <a class="tel" href="tel:+420602204421">+420 602 204 421</a>
+      <a class="btn" href="tel:+420602204421">Zavolat teď</a>
+      <dl>
+        <dt>E-mail</dt><dd><a href="mailto:michalsapara@email.cz">michalsapara@email.cz</a></dd>
+        <dt>Adresa</dt><dd>Kolšov 91, 788 21<br><a href="https://mapy.cz/zakladni?q=Kol%C5%A1ov%2091%2C%20788%2021" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+      </dl>
+    </div>
+    <form id="f">
+      <div><label for="n">Jméno</label><input id="n" name="n" autocomplete="name" required></div>
+      <div><label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel"></div>
+      <div><label for="m">Co a odkud kam se bude vozit?</label><textarea id="m" name="m" required></textarea></div>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>AUTODOPRAVA – Michal Sapara · Kolšov 91, 788 21</footer>
+<a class="float" href="tel:+420602204421">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('m');
+location.href='mailto:michalsapara@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene'),cnt=document.getElementById('cnt');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,1.7);sun.position.set(-5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;
+  Object.assign(sun.shadow.camera,{left:-8,right:8,top:6,bottom:-6,far:40});scene.add(sun);
+  const pine=new THREE.MeshPhysicalMaterial({color:0xe6cfa3,roughness:.7});
+  const pine2=new THREE.MeshPhysicalMaterial({color:0xd3b681,roughness:.75});
+  const card=new THREE.MeshStandardMaterial({color:0xefe6d3,roughness:.85});
+  const band=new THREE.MeshStandardMaterial({color:0x6f8f73,roughness:.6});
+  const film=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.18,roughness:.1,clearcoat:1});
+  const body=new THREE.MeshStandardMaterial({color:0xf3f1ea,roughness:.4,metalness:.1});
+  const dark=new THREE.MeshStandardMaterial({color:0x24302a,roughness:.5});
+  const add=(g,m,x,y,z,p)=>{const a=new THREE.Mesh(g,m);a.position.set(x,y,z);a.castShadow=a.receiveShadow=true;(p||scene).add(a);return a};
+  // eur paleta 1,2 x 0,8 (osa x = délka)
+  const gBlock=new RoundedBoxGeometry(.14,.1,.14,2,.015),gRunner=new RoundedBoxGeometry(1.2,.022,.145,2,.008);
+  const gBoard=new RoundedBoxGeometry(.145,.022,.8,2,.008),gBoardL=new RoundedBoxGeometry(1.2,.022,.145,2,.008);
+  function pallet(){
+    const g=new THREE.Group();
+    for(const z of[-.33,0,.33]){add(gRunner,pine2,0,.011,z,g);for(const x of[-.5,0,.5])add(gBlock,pine2,x,.072,z,g);add(gRunner,pine2,0,.133,z,g)}
+    for(let i=0;i<7;i++){const x=-.525+i*.175;add(gBoard,pine,x,.156,0,g)}
+    // zboží
+    const h=.9+Math.random()*.0;
+    add(new RoundedBoxGeometry(1.08,h,.72,4,.04),card,0,.167+h/2,0,g);
+    add(new RoundedBoxGeometry(1.1,.06,.74,3,.02),band,0,.167+h*.55,0,g);
+    add(new RoundedBoxGeometry(1.1,h+.04,.74,4,.04),film,0,.167+h/2,0,g).castShadow=false;
+    return g;
+  }
+  const root=new THREE.Group();scene.add(root);
+  // ložná plocha
+  const L=4.95,Wd=2.5;
+  add(new RoundedBoxGeometry(L+.2,.14,Wd+.2,4,.04),dark,0,-.07,0,root);
+  // průhledné stěny (náznak ložného prostoru)
+  const wallM=new THREE.MeshPhysicalMaterial({color:0xcfe0d0,transparent:true,opacity:.1,roughness:.05});
+  const edge=new THREE.LineBasicMaterial({color:0x4e6b52});
+  const hgt=1.4;
+  const box=new THREE.Mesh(new THREE.BoxGeometry(L,hgt,Wd),wallM);box.position.y=hgt/2+.02;root.add(box);
+  const eg=new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry),edge);eg.position.copy(box.position);root.add(eg);
+  // kabina
+  const cab=new THREE.Group();cab.position.set(L/2+.95,0,0);root.add(cab);
+  add(new RoundedBoxGeometry(1.7,1.45,Wd+.1,8,.22),body,0,.8,0,cab);
+  add(new RoundedBoxGeometry(.9,.1,Wd+.15,4,.05),body,-.3,1.52,0,cab);
+  add(new RoundedBoxGeometry(.1,.6,Wd-.4,4,.04),new THREE.MeshPhysicalMaterial({color:0x22313a,roughness:.1,metalness:.3,clearcoat:1}),.85,1.1,0,cab);
+  for(const z of[-.8,.8])add(new RoundedBoxGeometry(.06,.18,.34,3,.02),new THREE.MeshStandardMaterial({color:0xfff2c9,emissive:0xffe9a8,emissiveIntensity:.5}),.86,.55,z,cab);
+  add(new RoundedBoxGeometry(2.1,.12,Wd+.25,4,.04),dark,.0,.1,0,cab);
+  // kola
+  const wheelG=new THREE.CylinderGeometry(.36,.36,.28,36);
+  for(const x of[-1.8,2.8])for(const z of[-1.05,1.05]){const w=add(wheelG,dark,x,-.2,z*1.0,root);w.rotation.x=Math.PI/2;
+    const hub=add(new THREE.CylinderGeometry(.16,.16,.3,24),new THREE.MeshStandardMaterial({color:0xc7cbc8,metalness:.8,roughness:.3}),x,-.2,z,root);hub.rotation.x=Math.PI/2}
+  // palety
+  const pal=[];
+  const rows=4;
+  for(let r=0;r<rows;r++)for(let c=0;c<3;c++){
+    const p=pallet();p.userData={x:-L/2+.65+r*1.2,z:(c-1)*.82};p.position.set(p.userData.x,3,p.userData.z);root.add(p);pal.push(p)}
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.position.y=-.56;ground.receiveShadow=true;scene.add(ground);
+  let tx=0,ty=0,mx=0,my=0,shown=-1;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  let ready=false;new ResizeObserver(()=>{resize();if(still&&ready)tick()}).observe(host);resize();
+  const clock=new THREE.Clock();
+  const ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3);
+  function tick(){
+    const t0=still?7:clock.getElapsedTime(),t=t0%12;
+    let n=0;
+    pal.forEach((p,i)=>{
+      let y;
+      if(t<6){const u=(t-i*.45)/.7;y=3*(1-ease(u))+(u>=1?0:Math.abs(Math.sin(u*Math.PI*2))*.0);if(u>=1)n++}
+      else if(t<9){y=0;n++}
+      else{const u=(t-9-(11-i)*.1)/.7;y=3*ease(u);if(u<1)n++}
+      p.position.y=y;p.position.y=Math.max(0,y);p.visible=y<2.95;
+    });
+    if(n!==shown){cnt.textContent=n;shown=n}
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const ang=-.62+Math.sin(t0*.25)*.12+mx*.5;
+    cam.position.set(Math.sin(ang)*13+1,5.2-my*1.5,Math.cos(ang)*13);
+    cam.lookAt(1,.5,0);
+    renderer.render(scene,cam);
+    if(!still)requestAnimationFrame(tick);
+  }
+  tick();ready=true;
+}catch(err){host.parentElement.classList.add('nogl')}
+</script>
+</body>
+</html>

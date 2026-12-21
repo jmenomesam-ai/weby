@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrik Horák – rekonstrukce bytů a domů, Přerov</title>
+<meta name="description" content="Patrik Horák, Přerov – rekonstrukce bytů a domů, zednické, bourací, obkladačské, sádrokartonářské a malířské práce, zateplení fasád, montáž oken a dveří. Tel. +420 739 753 044.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0d2a5c;--blue:#1d5fd1;--sky:#dbe9ff;--pale:#f1f6ff;--line:#b9cff5;--mute:#4a6191}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Red Hat Display',system-ui,sans-serif;background:var(--pale);color:var(--ink);line-height:1.6;font-size:18px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.strip{background:var(--ink);color:#dbe9ff;text-align:center;font-size:14px;padding:8px 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(18px,5vw,72px)}
+.logo{font-weight:900;font-size:21px;letter-spacing:.01em;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:30px;height:30px}
+.tel-top{background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.2fr minmax(340px,500px) .8fr;gap:clamp(16px,3vw,48px);align-items:center;padding:30px clamp(18px,4vw,64px) 70px;max-width:1500px;margin:auto}
+.circle{position:relative;aspect-ratio:1/1;width:100%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0%,#e4eeff 55%,#c5daff 100%);box-shadow:0 0 0 1px var(--line),0 0 0 18px rgba(29,95,209,.06),0 0 0 19px var(--line),0 40px 80px -40px rgba(13,42,92,.5);overflow:hidden}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:0;width:100%;height:100%}
+#scene.fallback .fb{display:block}
+.tag{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+h1{font-weight:900;font-size:clamp(36px,4.4vw,66px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 16px}
+h1 em{font-family:'Source Serif 4',serif;font-weight:400;font-style:italic;color:var(--blue)}
+.lead{font-family:'Source Serif 4',serif;font-size:clamp(17px,1.4vw,20px);color:var(--mute)}
+.bigtel{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;font-size:clamp(22px,2.2vw,32px);padding:14px 24px;white-space:nowrap;border-radius:14px;min-height:58px;box-shadow:0 16px 30px -14px rgba(13,42,92,.8)}
+.right{display:grid;gap:12px}
+.right .chip{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px 10px 12px;font-weight:700;font-size:16px;box-shadow:0 8px 18px -12px rgba(13,42,92,.5)}
+.right .chip i{width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;color:var(--blue);font-weight:900;font-size:14px;flex:none}
+.work{max-width:1200px;margin:auto;padding:60px clamp(18px,5vw,64px)}
+h2{font-weight:900;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.02em;line-height:1.05;margin-bottom:12px}
+.arc{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.arc div{flex:1 1 220px;background:#fff;border-radius:24px;padding:24px 24px;border:1px solid var(--line);font-weight:700;font-size:19px;position:relative;overflow:hidden}
+.arc div::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;border:2px solid var(--sky)}
+.contact{background:var(--ink);color:#fff;padding:70px clamp(18px,5vw,64px)}
+.contact .in{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.contact h2{color:#fff}
+.contact dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8db4ff;font-weight:700;margin-top:16px}
+.contact dd{font-size:22px;word-break:break-word}
+.contact dd a{text-decoration:none;border-bottom:2px solid var(--blue)}
+.maplink{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:#8db4ff;font-weight:700}
+form{display:grid;gap:10px}
+label{font-size:14px;font-weight:700;color:#bcd1f7}
+input,textarea{font:inherit;font-size:18px;width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #34558f;background:#14346d;color:#fff;min-height:48px}
+input:focus,textarea:focus{outline:none;border-color:#8db4ff}
+button{font:inherit;font-weight:900;font-size:20px;background:#fff;color:var(--ink);border:0;border-radius:12px;min-height:56px;cursor:pointer;margin-top:6px}
+button:hover{background:var(--sky)}
+footer{background:#08193a;color:#8aa3d6;text-align:center;font-size:14px;padding:22px 18px 100px}
+.fab{display:none}
+@media(max-width:1000px){
+ .hero{grid-template-columns:1fr;text-align:left}
+ .circle{max-width:480px;margin:auto;order:-1}
+ .right{grid-template-columns:1fr 1fr}
+ .contact .in{grid-template-columns:1fr}
+ .tel-top{display:none}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:0 24px;min-height:54px;border-radius:14px;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+}
+@media(max-width:560px){.right{grid-template-columns:1fr}.right .chip{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Patrik Horák – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15L16 4l13 11" fill="none" stroke="#1d5fd1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="15" width="18" height="13" rx="2" fill="#0d2a5c"/></svg>Patrik Horák</a>
+ <a class="tel-top" href="tel:+420739753044">739 753 044</a>
+</header>
+<div class="hero">
+ <div>
+  <div class="tag">Přerov · zedník</div>
+  <h1>Dům a byt <em>od základu</em> po výmalbu.</h1>
+  <p class="lead">Nabízím rekonstrukce bytů a domů, zednické, bourací, obkladačské, sádrokartonářské a malířské práce, zateplení fasád, montáž oken a dveří.</p>
+  <a class="bigtel" href="tel:+420739753044" aria-label="Zavolat +420 739 753 044">☎ +420 739 753 044</a>
+ </div>
+ <div class="circle" aria-label="Animovaný 3D model domu, do kterého se osazují okna a dveře">
+  <div id="scene"><svg class="fb" viewBox="0 0 400 400" aria-hidden="true"><path d="M80 200L200 100l120 100v110H80z" fill="#fff" stroke="#1d5fd1" stroke-width="5" stroke-linejoin="round"/><rect x="120" y="230" width="50" height="40" fill="#dbe9ff" stroke="#1d5fd1" stroke-width="4"/><rect x="230" y="230" width="50" height="40" fill="#dbe9ff" stroke="#1d5fd1" stroke-width="4"/></svg></div>
+ </div>
+ <div class="right" aria-label="Přehled prací">
+  <div class="chip"><i>1</i>Rekonstrukce bytů a domů</div>
+  <div class="chip"><i>2</i>Zednické a bourací práce</div>
+  <div class="chip"><i>3</i>Obkladačské a sádrokartonářské</div>
+  <div class="chip"><i>4</i>Zateplení fasád</div>
+  <div class="chip"><i>5</i>Montáž oken a dveří</div>
+  <div class="chip"><i>6</i>Malířské práce</div>
+ </div>
+</div>
+<section class="work" id="prace">
+ <div class="tag">Rozsah prací</div>
+ <h2>Celá rekonstrukce na jednom místě.</h2>
+ <p class="lead">Od bourání přes zdění a obklady až po poslední štětec.</p>
+ <div class="arc"><div>Zednické práce</div><div>Bourací práce</div><div>Obkladačské práce</div><div>Sádrokartonářské práce</div><div>Malířské práce</div><div>Zateplení fasád</div><div>Montáž oken a dveří</div></div>
+</section>
+<section class="contact" id="kontakt"><div class="in">
+ <div>
+  <h2>Kontakt</h2>
+  <dl><dt>Telefon</dt><dd><a href="tel:+420739753044">+420 739 753 044</a></dd>
+  <dt>E-mail</dt><dd><a href="mailto:ppatrik.horak@seznam.cz">ppatrik.horak@seznam.cz</a></dd>
+  <dt>Adresa</dt><dd>tř. 17. listopadu 292/26, 750 02 Přerov I-Město</dd></dl>
+  <a class="maplink" href="https://mapy.cz/zakladni?q=t%C5%99.%2017.%20listopadu%20292%2F26%2C%20750%2002%20P%C5%99erov" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+ </div>
+ <form id="f" aria-label="Poptávka e-mailem">
+  <label for="n">Jméno</label><input id="n" autocomplete="name" required>
+  <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+  <label for="m">Co plánujete</label><textarea id="m" rows="4" required></textarea>
+  <button type="submit">Připravit e-mail</button>
+ </form>
+</div></section>
+<footer>Ukázkový návrh webu pro Patrika Horáka, Přerov.</footer>
+<a class="fab" href="tel:+420739753044">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var n=document.getElementById('n').value,t=document.getElementById('t').value,m=document.getElementById('m').value;
+ var body='Dobrý den,\n\n'+m+'\n\nJméno: '+n+(t?'\nTelefon: '+t:'');
+ location.href='mailto:ppatrik.horak@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+try{ start(); }catch(err){ host.classList.add('fallback'); }
+function start(){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const sun=new THREE.DirectionalLight(0xffffff,2.4); sun.position.set(5,8,6); sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=6; sun.shadow.bias=-.0004;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25}); scene.add(sun);
+ const G=new THREE.Group(); scene.add(G);
+ const M=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const mesh=(g,mat,x,y,z,sh=true)=>{const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);m.castShadow=sh;m.receiveShadow=true;G.add(m);return m};
+ // půdorysná sít
+ const grid=new THREE.GridHelper(9,18,0x8db4ff,0xb9cff5); grid.position.y=-.01; G.add(grid);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(3.4,3.45,96),new THREE.MeshBasicMaterial({color:0x1d5fd1,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.y=.005; G.add(ring);
+ mesh(new THREE.CylinderGeometry(3.3,3.3,.12,72),M(0xf4f8ff,.9),0,-.07,0);
+ // dům
+ const wallMat=M(0xfdfdfb,.85);
+ mesh(new RoundedBoxGeometry(3.4,1.9,2.4,5,.06),wallMat,0,.95,0);
+ const prof=new THREE.Shape(); prof.moveTo(-1.95,0); prof.lineTo(1.95,0); prof.lineTo(0,1.0); prof.closePath();
+ const roofG=new THREE.ExtrudeGeometry(prof,{depth:2.9,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:4});
+ const roof=mesh(roofG,M(0x1d5fd1,.45,.1),0,1.9,-1.45); roof.rotation.y=0;
+ roof.scale.set(1,1,1);
+ mesh(new RoundedBoxGeometry(.3,.8,.3,3,.04),M(0x0d2a5c,.6),-1.0,2.5,-.3);
+ mesh(new RoundedBoxGeometry(3.5,.14,2.5,3,.03),M(0x9fb6e0,.7),0,.06,0);
+ // zateplení – poloprůsvitná vrstva
+ const ins=new THREE.Mesh(new RoundedBoxGeometry(3.55,1.95,2.55,5,.08),new THREE.MeshPhysicalMaterial({color:0xcfe0ff,transparent:true,opacity:.0,roughness:.3,transmission:0}));
+ ins.position.y=.97; G.add(ins);
+ // okna a dveře, které se osazují
+ const frameM=M(0x0d2a5c,.4), glassM=new THREE.MeshPhysicalMaterial({color:0xbfdcff,roughness:.05,metalness:0,transmission:.5,thickness:.1,transparent:true,opacity:.8});
+ function opening(w,h,x,y){
+  const g=new THREE.Group();
+  const f=new THREE.Mesh(new RoundedBoxGeometry(w,h,.1,3,.03),frameM); f.castShadow=true; g.add(f);
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(w-.16,h-.16),glassM); gl.position.z=.06; g.add(gl);
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(.05,h-.1,.12),frameM); bar.position.z=.04; g.add(bar);
+  g.userData={x,y,z:1.25}; g.position.set(x,y,1.25); G.add(g); return g;
+ }
+ const parts=[opening(.7,.65,-1.0,1.2),opening(.7,.65,1.0,1.2),opening(.55,1.3,.1,.75)];
+ const back=[opening(.7,.65,-1.0,1.2),opening(.7,.65,1.0,1.2)];
+ back.forEach(b=>{b.rotation.y=Math.PI;b.position.z=-1.25;b.userData.z=-1.25});
+ // lešení (trubky)
+ const pipe=M(0xcfd8ea,.3,1);
+ [[-2,1.2],[2,1.2],[-2,-1.2],[2,-1.2]].forEach(p=>{mesh(new THREE.CylinderGeometry(.04,.04,2.6,12),pipe,p[0],1.3,p[1])});
+ [.7,1.5,2.3].forEach(y=>{mesh(new THREE.CylinderGeometry(.03,.03,4,10),pipe,0,y,1.2).rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(.03,.03,4,10),pipe,0,y,-1.2).rotation.z=Math.PI/2});
+ mesh(new RoundedBoxGeometry(4.1,.06,.6,2,.02),M(0xb78d5a,.8),0,1.5,1.5);
+ const mouse={x:0,y:0}; addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5},{passive:true});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ size(); addEventListener('resize',size);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let vis=true; new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tick)}).observe(host);
+ function draw(t){
+  const c=(t*.00025)%1;
+  parts.concat(back).forEach((p,i)=>{
+   const d=Math.min(1,Math.max(0,(c*1.3-i*.12)/.5)), fly=(c>.85)?(c-.85)/.15:0;
+   const e=d*d*(3-2*d), off=(1-e)*1.4+fly*1.4, dir=p.userData.z>0?1:-1;
+   p.position.z=p.userData.z+dir*off; p.position.y=p.userData.y+(1-e)*.4;
+   p.rotation.z=(1-e)*.3*dir;
+  });
+  ins.material.opacity=Math.max(0,Math.min(.35,Math.sin(c*Math.PI)*.45));
+  const a=t*.00018+mouse.x*1.2;
+  cam.position.set(Math.sin(a)*10.5,5.2-mouse.y*1.8,Math.cos(a)*10.5); cam.lookAt(0,1.1,0);
+  renderer.render(scene,cam);
+ }
+ function tick(t){if(!vis)return;draw(t);if(!reduce)requestAnimationFrame(tick)}
+ if(reduce){draw(2300)} else requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

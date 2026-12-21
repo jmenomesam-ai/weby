@@ -164,7 +164,7 @@ const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   host.appendChild(renderer.domElement);
@@ -234,7 +234,7 @@ function start() {
   const m = { x: 0, tx: 0, y: 0, ty: 0 };
   addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.userData.d = Math.max(34, 30 / Math.min(1, camera.aspect * 0.9)); camera.updateProjectionMatrix(); }
-  new ResizeObserver(resize).observe(host); resize();
+  new ResizeObserver(() => { resize(); if (still) tick(); }).observe(host); resize();
 
   const clock = new THREE.Clock(), P = 17;
   function tick() {

@@ -117,7 +117,7 @@ footer{text-align:center;color:#7b79b5;font-size:.88rem;padding:0 1rem 6.5rem;ba
 </section>
 
 <section class="wrap" id="foto" style="padding-top:1rem">
- <h2>Z naší práce</h2>
+ <h2>Z práce</h2>
  <div class="gal">
   <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gU_1/SOWw6.jpeg?fl=res,1200,,3" alt="Nákladní auto s hydraulickou rukou převáží buňku" loading="lazy" width="1200" height="900"></figure>
   <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gZ_2/U7YJyp.jpeg?fl=res,1200,,3" alt="Hydraulická ruka zvedá žebřík na stěně haly" loading="lazy" width="900" height="1200"></figure>
@@ -179,7 +179,7 @@ try{
  const sp=new Float32Array(300*3);for(let i=0;i<300;i++){sp[i*3]=(Math.random()-.5)*60;sp[i*3+1]=4+Math.random()*16;sp[i*3+2]=-14-Math.random()*8;}
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfd0ff,size:.07,transparent:true,opacity:.8})));
- const mo=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,24),new THREE.MeshBasicMaterial({color:0xf3f0ff}));mo.position.set(-10,11,-18);scene.add(mo);
+ const mo=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,24),new THREE.MeshBasicMaterial({color:0xf3f0ff}));mo.position.set(-16,8,-18);scene.add(mo);
 
  const truck=new THREE.Group();scene.add(truck);
  const navy=new THREE.MeshPhysicalMaterial({color:0x243e9a,roughness:.3,metalness:.4,clearcoat:1,clearcoatRoughness:.2});
@@ -244,14 +244,14 @@ try{
  }
 
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
- function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?50:30;cam.updateProjectionMatrix();truck.position.x=w/h>1.4?4.4:-.2;}
+ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?50:30;cam.updateProjectionMatrix();truck.position.x=w/h>1.4?6.4:-.2;}
  new ResizeObserver(size).observe(host);size();
  const clock=new THREE.Clock();
  function frame(){
   const t=still?2.3:clock.getElapsedTime();
   animate(t);
   beacon.intensity=(Math.sin(t*6)>0.2?1:0)*14;beaconMesh.material.emissiveIntensity=Math.sin(t*6)>.2?2:.3;
-  const ang=.25+mx*.5+Math.sin(t*.2)*.1;const RR=host.clientWidth/host.clientHeight<1?20:17;cam.position.set(Math.sin(ang)*RR+truck.position.x*.4,4.2-my*.8,Math.cos(ang)*RR);cam.lookAt(truck.position.x*.5,2.3,0);
+  const w2=host.clientWidth/host.clientHeight>1.4;const ang=.25+mx*.5+Math.sin(t*.2)*.1;const RR=host.clientWidth/host.clientHeight<1?20:23;cam.position.set(Math.sin(ang)*RR+truck.position.x*.4,4.2-my*.8,Math.cos(ang)*RR);cam.lookAt(truck.position.x*.5,w2?2.9:2.3,0);
   renderer.render(scene,cam);
   if(!still)requestAnimationFrame(frame);
  }

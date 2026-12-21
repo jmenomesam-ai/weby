@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamenictví Slezák | Rohle</title>
+<meta name="description" content="Kamenictví Slezák, Rohle u Šumperka: sekání, zlacení a stříbření nápisů, realizace hrobů včetně základu, renovace teracových dílů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#d8381e;--ink:#101010;--grey:#6a6a6a;--bg:#f6f5f2;--line:#d9d7d1}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.03em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.bar{background:var(--ink);color:#e9e7e2;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,4vw,3.5rem);gap:1rem;flex-wrap:wrap}
+.logo{font-weight:800;text-decoration:none;font-size:1.2rem;letter-spacing:-.02em}
+.logo b{color:var(--red)}
+.hcall{background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:0 1.3rem;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:0;align-items:stretch;padding:0 clamp(1rem,4vw,3.5rem)}
+.hl{padding:3rem 2rem 3rem 0;display:flex;flex-direction:column;justify-content:space-between}
+.tag{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(2.7rem,5.8vw,5.2rem);margin:1rem 0}
+.lead{font-family:'Newsreader',Georgia,serif;font-size:1.3rem;color:#333;max-width:26rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.9rem;background:var(--ink);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;margin-top:1.5rem}
+.btn:hover{background:var(--red)}
+.hr{position:relative;min-height:560px;background:#e6e3dc}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{display:none;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+.idx{display:grid;grid-template-columns:1fr 3fr;gap:2rem;padding:5rem clamp(1rem,4vw,3.5rem);border-top:3px solid var(--ink);margin-top:3rem}
+.idx h2{font-size:clamp(1.8rem,3.5vw,2.8rem)}
+.row{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:0}
+.row em{font-family:'Newsreader',serif;font-style:italic;font-size:2.2rem;color:var(--red);line-height:1}
+.row h3{font-size:1.5rem;margin-bottom:.3rem;letter-spacing:-.02em}
+.row p{color:var(--grey);max-width:38rem}
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;padding:0 clamp(1rem,4vw,3.5rem) 5rem;align-items:end}
+.gal figure img{width:100%;display:block;object-fit:cover;aspect-ratio:3/4}
+.gal figure:first-child img{aspect-ratio:4/5}
+.gal figcaption{font-size:.85rem;color:var(--grey);margin-top:.5rem}
+.contact{background:var(--red);color:#fff;padding:5rem clamp(1rem,4vw,3.5rem) 6rem}
+.cin{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1200px}
+.contact h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:1rem}
+.tel{display:block;font-weight:800;letter-spacing:-.03em;font-size:clamp(1.55rem,6vw,3.6rem);text-decoration:none;white-space:nowrap;margin:.5rem 0 1rem}
+.cin p{margin:.3rem 0}.cin a.m{font-weight:700;border-bottom:2px solid #fff}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:700;font-size:.9rem}
+input,textarea{font:inherit;padding:.8rem 1rem;border:0;background:#fff;min-height:48px;width:100%;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{background:var(--ink)}.contact .btn:hover{background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#a9a69f;font-size:.88rem;padding:1rem clamp(1rem,4vw,3.5rem) 5rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;min-height:54px;padding:0 1.4rem;align-items:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px #0006}
+@media(max-width:860px){.hero,.idx,.cin{grid-template-columns:1fr}.hl{padding-right:0}.hr{min-height:440px}.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:1/-1}.fab{display:inline-flex}}
+@media(max-width:440px){.hcall{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Kamenictví Slezák – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="logo" href="#top">Kamenictví <b>Slezák</b></a>
+  <a class="hcall" href="tel:+420734504649">☎ +420 734 504 649</a>
+</header>
+<main id="top">
+<div class="hero">
+  <div class="hl">
+    <div>
+      <span class="tag">Rohle · kamenictví</span>
+      <h1>Kámen, který vydrží.</h1>
+      <p class="lead">Sekání, zlacení a stříbření nápisů. Kompletní realizace hrobů včetně základu. Renovace teracových dílů.</p>
+    </div>
+    <div><a class="btn" href="tel:+420734504649">Zavolat do kamenictví</a></div>
+  </div>
+  <div class="hr">
+    <div id="scene" role="img" aria-label="Žulové schody a leštěná deska s pozlacenými písmeny">
+      <svg class="fb" viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="560" fill="#e6e3dc"/><g fill="#bdbab2" stroke="#8d8a83" stroke-width="2"><rect x="150" y="420" width="400" height="40"/><rect x="190" y="380" width="360" height="40"/><rect x="230" y="340" width="320" height="40"/><rect x="270" y="300" width="280" height="40"/></g><rect x="300" y="170" width="220" height="130" rx="10" fill="#15151a"/><rect x="330" y="205" width="160" height="8" fill="#d6ad4f"/><rect x="345" y="235" width="130" height="8" fill="#d6ad4f"/></svg>
+    </div>
+  </div>
+</div>
+
+<section class="idx">
+  <h2>Co zajišťuji</h2>
+  <div>
+    <div class="row"><em>01</em><div><h3>Nápisy</h3><p>Sekání, zlacení a stříbření nápisů.</p></div></div>
+    <div class="row"><em>02</em><div><h3>Hroby</h3><p>Kompletní realizace hrobů včetně základu.</p></div></div>
+    <div class="row"><em>03</em><div><h3>Terazzo</h3><p>Renovace teracových dílů včetně spárování, tmelení a impregnace.</p></div></div>
+  </div>
+</section>
+
+<div class="gal">
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gX_6/CCPsL.jpeg?fl=res,1200,,3" alt="Venkovní schodiště z kamene před rodinným domem" loading="lazy"><figcaption>Kamenné schodiště</figcaption></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_QN_BB/uzYBU1.jpeg?fl=res,1200,,3" alt="Nové kamenné schody ke vchodu domu" loading="lazy"><figcaption>Nové schody ke vchodu</figcaption></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gX_4/uRJSk.jpeg?fl=res,1200,,3" alt="Schodiště z kamene a dlážděný chodník" loading="lazy"><figcaption>Schody a dlažba</figcaption></figure>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="cin">
+    <div>
+      <h2>Zavolejte.</h2>
+      <a class="tel" href="tel:+420734504649">+420 734 504 649</a>
+      <p><a class="m" href="mailto:slezak.oldrich@seznam.cz">slezak.oldrich@seznam.cz</a></p>
+      <p>Rohle, Nedvězí 54, 789 74</p>
+      <p><a class="m" href="https://mapy.cz/zakladni?q=Rohle%2C%20Nedv%C4%9B%C5%BE%C3%AD%2054%2C%20789%2074">Zobrazit na Mapy.cz</a></p>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Kamenictví Slezák · Rohle, Nedvězí 54</footer>
+<a class="fab" href="tel:+420734504649" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('msg');
+location.href='mailto:slezak.oldrich@seznam.cz?subject='+encodeURIComponent('Poptávka z webu – Kamenictví Slezák')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}else{start();}
+function start(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(28,1,0.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(-5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-0.0004;
+  Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-5});scene.add(sun);
+  // žulová textura se skvrnami
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');cx.fillStyle='#b9b8b3';cx.fillRect(0,0,256,256);
+  for(let i=0;i<2600;i++){const v=90+Math.random()*140|0;cx.fillStyle=`rgba(${v},${v},${v-5},${0.5+Math.random()*0.4})`;cx.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*2.2,1+Math.random()*2.2);}
+  const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,1);tex.colorSpace=THREE.SRGBColorSpace;
+  const granite=new THREE.MeshPhysicalMaterial({map:tex,roughness:0.55,clearcoat:0.25});
+  const black=new THREE.MeshPhysicalMaterial({color:0x0c0c10,roughness:0.08,metalness:0.1,clearcoat:1,clearcoatRoughness:0.04});
+  const gold=new THREE.MeshPhysicalMaterial({color:0xe0b45a,metalness:1,roughness:0.22});
+  const silver=new THREE.MeshPhysicalMaterial({color:0xd8dce0,metalness:1,roughness:0.2});
+  const root=new THREE.Group();scene.add(root);
+  const steps=[];
+  for(let i=0;i<6;i++){const w=6.2-i*0.0,d=1.1;const s=new THREE.Mesh(new RoundedBoxGeometry(w,0.38,d,6,0.05),granite);s.position.set(0,0.19+i*0.38,-i*d*0.82);s.castShadow=s.receiveShadow=true;root.add(s);steps.push(s);}
+  // deska s nápisem na horním schodu
+  const plate=new THREE.Mesh(new RoundedBoxGeometry(3.6,2.4,0.3,6,0.06),black);plate.position.set(0,0.38*6+1.2,-4.6);plate.castShadow=true;root.add(plate);
+  const lines=[[2.4,0.14,0.5],[1.9,0.1,0.15],[2.2,0.1,-0.15],[1.2,0.1,-0.55]];
+  lines.forEach(([w,h,y],i)=>{const l=new THREE.Mesh(new RoundedBoxGeometry(w,h,0.06,3,0.025),i===3?silver:gold);l.position.set(0,0.38*6+1.2+y,-4.6+0.17);root.add(l);});
+  const stand=new THREE.Mesh(new RoundedBoxGeometry(3.9,0.2,0.8,4,0.05),granite);stand.position.set(0,0.38*6+0.1,-4.6);stand.castShadow=true;root.add(stand);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:0.2}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;root.add(floor);
+  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const f=Math.max(1,1.15/camera.aspect);camera.position.set(0,6.5*f,15*f);camera.lookAt(0,2.4,-2);}
+  new ResizeObserver(size).observe(host);size();
+  let mx=0,my=0,sx=0,sy=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;},{passive:true});
+  const clock=new THREE.Clock();
+  function update(t){
+    sx+=(mx-sx)*0.05;sy+=(my-sy)*0.05;
+    root.rotation.y=-0.55+Math.sin(t*0.25)*0.18+sx*0.5;
+    steps.forEach((s,i)=>{s.position.y=0.19+i*0.38+Math.max(0,Math.sin(t*1.1-i*0.55))*0.06;});
+    camera.position.y=camera.position.y*0.95+(6.5-sy*2.5)*0.05;camera.lookAt(0,2.4,-2);
+  }
+  function tick(){update(clock.getElapsedTime());renderer.render(scene,camera);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){update(1.2);renderer.render(scene,camera);}else{tick();}
+}
+</script>
+</body>
+</html>

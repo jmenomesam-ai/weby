@@ -153,10 +153,10 @@ const world=new THREE.Group();scene.add(world);
 const brass=new THREE.MeshStandardMaterial({color:0xc9a35f,metalness:1,roughness:.28});
 const steel=new THREE.MeshStandardMaterial({color:0x2b2d31,metalness:.8,roughness:.35});
 const rubber=new THREE.MeshStandardMaterial({color:0x0c0c0d,roughness:.7});
-const glass=new THREE.MeshPhysicalMaterial({color:0xe6f3f3,roughness:.03,transmission:.95,thickness:.25,ior:1.5,attenuationColor:new THREE.Color(0x86bdb8),attenuationDistance:3,transparent:true,envMapIntensity:2.4});
+const glass=new THREE.MeshPhysicalMaterial({color:0xa8dcd6,roughness:.04,metalness:0,clearcoat:1,transparent:true,opacity:.38,ior:1.5,envMapIntensity:2.6,side:THREE.DoubleSide});
 const add=(geo,mat,x,y,z,p)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(p||world).add(m);return m};
 // podlaha
-const fl=new THREE.Mesh(new THREE.CircleGeometry(7,80),new THREE.MeshStandardMaterial({color:0x2a2a2c,metalness:.6,roughness:.35}));fl.rotation.x=-Math.PI/2;fl.position.y=-2.6;fl.receiveShadow=true;scene.add(fl);
+const fl=new THREE.Mesh(new THREE.CircleGeometry(7,80),new THREE.MeshStandardMaterial({color:0x24221f,metalness:.4,roughness:.5}));fl.rotation.x=-Math.PI/2;fl.position.y=-2.6;fl.receiveShadow=true;scene.add(fl);
 // závěs
 const rig=new THREE.Group();rig.position.set(0,4.4,0);world.add(rig);
 add(new THREE.CylinderGeometry(.012,.012,2.2,8),steel,0,-1.1,0,rig);
@@ -171,11 +171,12 @@ const arms=new THREE.Group();arms.position.set(0,-.12,.02);lift.add(arms);
  const cup=add(new THREE.LatheGeometry([[0,0],[.09,0],[.2,.05],[.3,.08],[.31,.12],[.25,.1],[.1,.1],[0,.1]].map(p=>new THREE.Vector2(p[0],p[1])),40),rubber,a[0]*.95,a[1]*.45,.035,arms);cup.rotation.x=Math.PI/2;
  add(new THREE.CylinderGeometry(.04,.04,.22,16),brass,a[0]*.95,a[1]*.45,-.05,arms).rotation.x=Math.PI/2});
 // tabule
-const pane=add(new RoundedBoxGeometry(3.2,2.1,.09,4,.02),glass,0,-.62,.2,lift);
+const pane=add(new RoundedBoxGeometry(3.2,2.1,.09,4,.02),glass,0,-.62,.2,lift);pane.castShadow=false;
+const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new RoundedBoxGeometry(3.2,2.1,.09,2,.02)),new THREE.LineBasicMaterial({color:0xd9f2ee}));edge.position.copy(pane.position);lift.add(edge);
 const gr=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.ShadowMaterial({opacity:.35}));gr.rotation.x=-Math.PI/2;gr.position.y=-2.59;gr.receiveShadow=true;scene.add(gr);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const tn=Math.tan(cam.fov*Math.PI/360);
- cam.position.set(0,.8,Math.max(4.2/tn,2.4/(tn*cam.aspect)));cam.updateProjectionMatrix()}
+ cam.position.set(0,.8,Math.max((w<860?3.3:4.2)/tn,2.4/(tn*cam.aspect)));cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 const clock=new THREE.Clock();
 function tick(){const t=reduce?1:clock.getElapsedTime();

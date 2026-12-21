@@ -34,7 +34,7 @@ h1 em{font-family:Newsreader,serif;font-weight:500;color:var(--lil)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;color:var(--n1);background:linear-gradient(135deg,var(--cy),var(--lil));border:0;cursor:pointer;box-shadow:0 8px 30px -8px rgba(134,227,255,.6)}
 .btn.o{background:transparent;color:#fff;border:1px solid rgba(185,166,255,.6);box-shadow:none}
-.rate{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.92rem}
+.rate{max-width:100%;display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.92rem}
 .rate b{color:var(--warm)}
 .orb{position:relative;justify-self:center;width:min(100%,560px);aspect-ratio:1}
 .orb::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 200deg,var(--cy),var(--lil),transparent 60%,var(--cy));filter:blur(18px);opacity:.55}
@@ -134,7 +134,7 @@ try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } ca
 if (!renderer) { host.parentElement.classList.add('nogl'); } else { boot(); }
 
 function boot() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -211,7 +211,7 @@ function boot() {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe2a8 })); bulb.position.copy(warm.position); world.add(bulb);
 
   // hvězdy
-  const sp = []; for (let i = 0; i < 260; i++) { const r = 7 + Math.random() * 5, a = Math.random() * 6.283, e = (Math.random() - 0.2) * 1.2; sp.push(Math.cos(a) * r, 1 + Math.abs(Math.sin(e)) * 7 + Math.random() * 2, Math.sin(a) * r - 2); }
+  const sp = []; for (let i = 0; i < 260; i++) { const r = 10 + Math.random() * 5, a = Math.random() * 6.283, e = (Math.random() - 0.2) * 1.2; sp.push(Math.cos(a) * r, 1 + Math.abs(Math.sin(e)) * 7 + Math.random() * 2, Math.sin(a) * r - 2); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
   const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xdfe6ff, size: 0.07, transparent: true, opacity: 0.9, sizeAttenuation: true })); scene.add(stars);
 
@@ -233,7 +233,7 @@ function boot() {
     warm.intensity = 14 + (reduce ? 0 : Math.sin(t * 2.1) * 1.2);
     world.rotation.y = (reduce ? 0.6 : -0.5 + t * 0.12) + st.mx * 0.35;
     stars.rotation.y = reduce ? 0 : t * 0.01;
-    camera.position.set(0, 4.3 - st.my * 0.8, 8.8);
+    camera.position.set(0, 4.5 - st.my * 0.8, 9.8);
     camera.lookAt(0, 1.1, 0);
     renderer.render(scene, camera);
   }

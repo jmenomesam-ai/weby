@@ -59,7 +59,7 @@ footer{padding:1.6rem clamp(1rem,4vw,3.5rem) 5.5rem;color:var(--mut);font-size:.
 @media(max-width:820px){
  .two,.contact{grid-template-columns:1fr}.tile:nth-child(2){margin-top:0}
  .hero{min-height:0;display:flex;flex-direction:column}nav.bar{order:-1}
- #stage{position:relative;height:340px;inset:auto}
+ #stage{position:relative;height:400px;inset:auto}
  .card{margin:-1rem 1rem 2rem}
  .float{display:inline-flex}
  .fb{position:relative;right:auto;top:auto;margin:1rem auto}
@@ -85,7 +85,7 @@ footer{padding:1.6rem clamp(1rem,4vw,3.5rem) 5.5rem;color:var(--mut);font-size:.
 <main>
 <section>
  <div class="two">
-  <article class="tile"><i></i><h2>Speleologická technika</h2><p>Stavební práce za pomoci lana a horolezeckého vybavení tam, kde se klasické lešení nedá použít.</p></article>
+  <article class="tile"><i></i><h2>Speleologická technika</h2><p>Stavební práce za pomoci speleologické techniky, tedy i tam, kam se běžně nedostanete.</p></article>
   <article class="tile"><i></i><h2>Montáže sádrokartonů</h2><p>Montáž sádrokartonových konstrukcí pro vaši stavbu nebo rekonstrukci.</p></article>
  </div>
 </section>
@@ -129,7 +129,7 @@ function build(THREE,RoomEnvironment,RBG){
   const cv=document.getElementById('c');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
   const scene=new THREE.Scene();
@@ -146,7 +146,7 @@ function build(THREE,RoomEnvironment,RBG){
   const mRock=new THREE.MeshStandardMaterial({color:0x3a3a74,roughness:.92,flatShading:false});
   const mRope=new THREE.MeshStandardMaterial({color:0xff7a3d,roughness:.7});
   const mMetal=new THREE.MeshStandardMaterial({color:0xdde3ee,metalness:1,roughness:.22});
-  const mBoard=new THREE.MeshStandardMaterial({color:0xefece6,roughness:.9});
+  const mBoard=new THREE.MeshStandardMaterial({color:0xf6f2ea,roughness:.85,emissive:0x8c8672,emissiveIntensity:.55});
   const mGlow=new THREE.MeshBasicMaterial({color:0xffd58a,fog:false,toneMapped:false});
   const world=new THREE.Group();scene.add(world);
 
@@ -185,8 +185,8 @@ function build(THREE,RoomEnvironment,RBG){
   function size(){
     const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
     renderer.setSize(w,h,false);cam.aspect=w/h;
-    const mob=innerWidth<=820;cam.position.set(0,1.4,mob?17:15);
-    world.position.x=mob?0:3.2;cam.lookAt(0,1.2,0);cam.updateProjectionMatrix();
+    const mob=innerWidth<=820;cam.position.set(0,1.4,mob?14:14);
+    world.position.x=mob?0:3.2;cam.lookAt(0,mob?1.2:1.2,0);cam.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(holder);size();
   function pose(t){

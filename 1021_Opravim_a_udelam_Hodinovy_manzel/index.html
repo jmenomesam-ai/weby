@@ -21,16 +21,16 @@ header{display:flex;justify-content:space-between;align-items:center;gap:14px;pa
 .lg{font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:19px;text-decoration:none}
 .lg b{color:var(--teal)}
 .hn{font-family:'Schibsted Grotesk';font-weight:600;text-decoration:none;background:var(--teal);color:#fff;padding:0 22px;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
-h1{font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(44px,8.4vw,120px);line-height:.95;letter-spacing:-.045em;padding:clamp(16px,4vw,50px) 0 clamp(16px,2vw,28px)}
+h1{font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(42px,6.6vw,92px);line-height:.95;letter-spacing:-.045em;padding:clamp(8px,2vw,24px) 0 clamp(14px,1.6vw,22px)}
 h1 b{color:var(--teal);font-weight:800}
-.lead{display:grid;grid-template-columns:5fr 7fr;gap:20px;align-items:start;padding-bottom:clamp(22px,3vw,40px)}
+.lead{display:grid;grid-template-columns:5fr 7fr;gap:20px;align-items:start;padding-bottom:clamp(18px,2vw,28px)}
 .lead span{font-family:'Schibsted Grotesk';font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);padding-top:6px}
 .lead p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:30em;color:#2a3330}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:'Schibsted Grotesk';font-weight:600;font-size:17px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
 .btn.p{background:var(--teal);border-color:var(--teal);color:#fff}.btn.p:hover{background:#056654;border-color:#056654}
 .btn:not(.p):hover{background:var(--ink);color:#fff}
-.stage{position:relative;height:min(58vh,540px);min-height:360px;background:linear-gradient(180deg,#e6ebe8,#d6ddd9);overflow:hidden}
+.stage{position:relative;height:min(52vh,500px);min-height:360px;background:linear-gradient(180deg,#eef2ef,#cdd7d2);overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
 .stage.nogl .fb{display:flex}
@@ -70,7 +70,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 100px;font-size:14px;colo
 </div>
 <div class="stage" id="scene" role="img" aria-label="Trojrozměrná animace: z desek se skládá kuchyňská skříňka a vedle ní leží akumulátorová vrtačka">
   <div class="fb"><svg viewBox="0 0 240 150" width="45%" aria-hidden="true"><rect x="60" y="20" width="120" height="110" fill="#fff" stroke="#07806b" stroke-width="4"/><path d="M120 20v110" stroke="#07806b" stroke-width="4"/></svg></div>
-  <span class="cap">Montáž nábytku skládáme před očima</span>
+  <span class="cap">Montáž nábytku se skládá před očima</span>
 </div>
 <main class="w">
 <section class="sec idx" id="sluzby">
@@ -133,7 +133,7 @@ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new R
 const cam=new THREE.PerspectiveCamera(30,1,.1,80);
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-6,right:6,top:5,bottom:-5,near:1,far:30});sun.shadow.radius=6;scene.add(sun);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0xd5dbd7,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 const white=new THREE.MeshPhysicalMaterial({color:0xf4f4f1,roughness:.5,clearcoat:.15});
 const oak=new THREE.MeshPhysicalMaterial({color:0xc79d62,roughness:.55});
 const teal=new THREE.MeshPhysicalMaterial({color:0x07806b,roughness:.4,clearcoat:.4});
@@ -161,9 +161,19 @@ const batt=new THREE.Mesh(new RoundedBoxGeometry(.6,.3,.44,4,.08),new THREE.Mesh
 const chuck=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.3,24),steel);chuck.rotation.z=Math.PI/2;chuck.position.set(.7,0,0);chuck.castShadow=true;dr.add(chuck);
 const bit=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,10),steel);bit.rotation.z=Math.PI/2;bit.position.set(1.1,0,0);dr.add(bit);
 dr.position.set(2.2,1.6,.8);dr.rotation.y=-.5;
+// paint can
+const can=new THREE.Group();scene.add(can);
+const cm=new THREE.MeshPhysicalMaterial({color:0xe9eceb,metalness:.6,roughness:.35});
+const cb=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.62,40),cm);cb.position.y=.31;cb.castShadow=true;can.add(cb);
+const cr=new THREE.Mesh(new THREE.TorusGeometry(.42,.035,12,48),cm);cr.rotation.x=Math.PI/2;cr.position.y=.62;can.add(cr);
+const cp=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.03,40),teal);cp.position.y=.62;can.add(cp);
+const bh=new THREE.Mesh(new THREE.TorusGeometry(.4,.015,8,32,Math.PI),steel);bh.position.y=.62;can.add(bh);
+can.position.set(-.2,0,2.0);
+// folding ruler
+const ru=new THREE.Mesh(new RoundedBoxGeometry(1.5,.03,.12,2,.01),new THREE.MeshPhysicalMaterial({color:0xf2c14e,roughness:.5}));ru.position.set(1.0,.02,2.1);ru.rotation.y=.35;ru.castShadow=true;scene.add(ru);
 function size(){const cv=renderer.domElement,w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  cam.userData.d=Math.max(9,3.8/(Math.tan(cam.fov*Math.PI/360)*cam.aspect))}
-size();addEventListener('resize',size);
+size();addEventListener('resize',()=>{size();if(reduce)frame()});
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const clock=new THREE.Clock();const ease=u=>1-Math.pow(1-u,3);
 function frame(){const t=reduce?99:clock.getElapsedTime();

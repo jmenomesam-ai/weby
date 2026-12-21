@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleš Vilček – Instalatérství a topenářství, Tovačov</title>
+<meta name="description" content="Instalatérské a topenářské práce, montáže i opravy vyhrazených plynových zařízení. Tovačov. Telefon +420 603 257 504.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--ink:#0a1f3d;--blue:#1d5fd1;--sky:#e8f1fc;--sky2:#d3e4f8;--line:#b4cdee;--paper:#f6f9fe;--cu:#b4672a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.demo{background:var(--ink);color:#cfe1fb;font-size:.8rem;text-align:center;padding:.45rem 1rem;letter-spacing:.01em}
+.demo b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:rgba(246,249,254,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:1.4rem;padding:.7rem 1.2rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-width:0}
+.brand svg{flex:none}
+.brand span{font-weight:800;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:#47628b;letter-spacing:.04em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:1.4rem;font-size:.95rem;font-weight:500}
+nav a{text-decoration:none;padding:.5rem 0}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav .btn{min-height:44px;padding:.5rem 1.1rem}
+.hero{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center;padding:3rem 1.2rem 4rem}
+.eyebrow{display:inline-flex;gap:.5rem;align-items:center;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:2.2rem;height:2px;background:var(--blue)}
+h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1;letter-spacing:-.035em;font-weight:800;margin:1rem 0 1.3rem}
+h1 em{font-family:'Source Serif 4',serif;font-weight:400;color:var(--blue)}
+.lead{font-size:1.15rem;max-width:34rem;color:#2c4770}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.rate{margin-top:1.6rem;font-size:.9rem;color:#47628b;display:flex;gap:.6rem;align-items:center}
+.rate i{width:.6rem;height:.6rem;border-radius:50%;background:#2fb36a;box-shadow:0 0 0 4px #2fb36a33}
+.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
+.stage::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--sky) 45%,var(--sky2) 100%);box-shadow:inset 0 0 0 1px var(--line)}
+.stage .ring{position:absolute;inset:-4%;width:108%;height:108%;pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.82rem;font-weight:700;box-shadow:0 8px 20px #0a1f3d14;display:flex;gap:.45rem;align-items:center}
+.chip i{width:.55rem;height:.55rem;border-radius:50%}
+.c1{left:-2%;top:18%}.c1 i{background:#2b9bff}
+.c2{right:-3%;top:44%}.c2 i{background:#f06a35}
+.c3{left:6%;bottom:8%}.c3 i{background:#f2c230}
+.fallback{position:absolute;inset:0;display:none;place-items:center}
+.nowebgl .fallback{display:grid}
+section{padding:4.5rem 1.2rem}
+.wrap{max-width:1200px;margin:auto}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+h2 em{font-family:'Source Serif 4',serif;font-weight:400;color:var(--blue)}
+.svc{background:#fff;border-block:1px solid var(--line)}
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.svc-head p{max-width:26rem;color:#2c4770}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:5rem 1fr 1.3fr 3.2rem;gap:1.5rem;align-items:center;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.row .n{font-family:'Source Serif 4',serif;font-style:italic;font-size:2.3rem;color:var(--blue)}
+.row h3{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15}
+.row p{color:#2c4770}
+.row svg{width:3rem;height:3rem;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gas{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.gas::before{content:"";position:absolute;right:-8rem;top:-8rem;width:26rem;height:26rem;border-radius:50%;border:1px solid #ffffff22;box-shadow:0 0 0 3rem #ffffff08,0 0 0 6rem #ffffff05}
+.gas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative}
+.gas h2 em{color:#7fb2ff}
+.gas p{color:#c3d6f2;font-size:1.1rem;max-width:30rem}
+.gas ul{list-style:none;display:grid;gap:.8rem}
+.gas li{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.3rem;border:1px solid #ffffff2b;border-radius:18px;background:#ffffff0d;font-weight:600}
+.gas li span{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:#2b82ff;font-family:'Source Serif 4',serif;font-style:italic}
+.contact{background:linear-gradient(180deg,var(--paper),var(--sky))}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
+.phone{display:block;font-size:clamp(1.9rem,6vw,3.6rem);font-weight:800;letter-spacing:-.03em;text-decoration:none;line-height:1.1;color:var(--blue);margin-bottom:1.5rem;white-space:nowrap}
+.phone:hover{color:var(--ink)}
+dl{display:grid;gap:1rem}
+dt{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#47628b}
+dd{font-size:1.1rem}
+dd a{text-underline-offset:4px;overflow-wrap:anywhere}
+.map{margin-top:1.4rem}
+form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:1.8rem;display:grid;gap:1rem;box-shadow:0 24px 50px #0a1f3d12}
+form h3{font-size:1.4rem;letter-spacing:-.02em}
+label{display:grid;gap:.35rem;font-size:.85rem;font-weight:600}
+input,textarea{font:inherit;font-size:1rem;padding:.8rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #1d5fd155;border-color:var(--blue)}
+footer{background:var(--ink);color:#9db6dc;text-align:center;padding:2rem 1.2rem;font-size:.85rem}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:30;display:none;align-items:center;gap:.6rem;min-height:56px;padding:0 1.4rem;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 30px #0a1f3d55}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){
+ nav{display:none}.nav .btn{margin-left:auto}
+ .hero{grid-template-columns:1fr;padding-top:2rem}
+ .stage{max-width:440px;order:-1}
+ .row{grid-template-columns:3rem 1fr 3rem;gap:.9rem}.row p{grid-column:2/4}.row svg{grid-column:3;grid-row:1}
+ .gas .wrap,.cgrid{grid-template-columns:1fr;gap:2rem}
+ .fab{display:flex}
+}
+@media(max-width:480px){
+ .brand small{display:none}.brand span{font-size:.95rem}
+ .nav .btn{padding:.5rem .9rem;font-size:.9rem}
+ .chip{font-size:.72rem}
+ section{padding:3.2rem 1.1rem}
+ form{padding:1.3rem}
+ .demo{font-size:.72rem}
+}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: <b>Aleš Vilček – Instalatérství a topenářství</b> – návrh k nezávaznému posouzení</div>
+<header>
+ <div class="nav">
+  <a class="brand" href="#top" aria-label="Aleš Vilček – Instalatérství a topenářství">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0a1f3d"/><path d="M20 7c4 6 8 9.500 8 14.500a8 8 0 0 1-16 0C12 16.500 16 13 20 7z" fill="#5aa4ff"/><path d="M20 17c2 3 4 4.500 4 7a4 4 0 0 1-8 0c0-2.500 2-4 4-7z" fill="#fff"/></svg>
+   <span>Aleš Vilček<small>Instalatérství a topenářství</small></span>
+  </a>
+  <nav aria-label="Hlavní nabídka"><a href="#sluzby">Služby</a><a href="#plyn">Plyn</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:+420603257504">Zavolat</a>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div>
+  <span class="eyebrow">Tovačov · voda · topení · plyn</span>
+  <h1>Teplo v domě,<br><em>voda</em> v pořádku.</h1>
+  <p class="lead">Nabízíme instalatérské a topenářské práce, montáže i opravy vyhrazených plynových zařízení.</p>
+  <div class="cta">
+   <a class="btn" href="tel:+420603257504">☎ +420 603 257 504</a>
+   <a class="btn ghost" href="#kontakt">Napsat zprávu</a>
+  </div>
+  <p class="rate"><i></i>90 % spokojenosti · 1 hodnocení na Firmy.cz</p>
+ </div>
+ <div class="stage" id="stage">
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.200" fill="none" stroke="#1d5fd1" stroke-width=".25" stroke-dasharray="0.6 1.6"/><circle cx="50" cy="50" r="46" fill="none" stroke="#b4cdee" stroke-width=".2"/></svg>
+  <canvas id="c" aria-label="Trojrozměrná scéna: nástěnný plynový kotel s měděným potrubím, kulovými ventily a radiátorem" role="img"></canvas>
+  <div class="fallback">
+   <svg viewBox="0 0 200 200" width="70%" aria-hidden="true"><rect x="20" y="40" width="70" height="100" rx="12" fill="#fff" stroke="#0a1f3d" stroke-width="3"/><circle cx="55" cy="95" r="16" fill="#0a1f3d"/><path d="M55 108c-8-4-8-12 0-20 8 8 8 16 0 20z" fill="#5aa4ff"/><path d="M90 65h50M90 120h50" stroke="#b4672a" stroke-width="7" stroke-linecap="round"/><g fill="#fff" stroke="#0a1f3d" stroke-width="3"><rect x="140" y="50" width="10" height="90" rx="5"/><rect x="154" y="50" width="10" height="90" rx="5"/><rect x="168" y="50" width="10" height="90" rx="5"/></g></svg>
+  </div>
+  <span class="chip c1"><i></i>Voda</span><span class="chip c2"><i></i>Topení</span><span class="chip c3"><i></i>Plyn</span>
+ </div>
+</div>
+
+<section class="svc" id="sluzby">
+ <div class="wrap">
+  <div class="svc-head reveal">
+   <h2>Co pro vás<br><em>zařídíme</em></h2>
+   <p>Tři obory v jedněch rukou. Stačí zavolat a popsat, co potřebujete.</p>
+  </div>
+  <div class="rows">
+   <article class="row reveal"><span class="n">01</span><h3>Instalatérské práce</h3><p>Montáže a opravy rozvodů v domácnosti i v provozovně – od drobné závady po novou instalaci.</p>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c6 8 10 12 10 18a10 10 0 0 1-20 0c0-6 4-10 10-18z"/><path d="M19 26a5 5 0 0 0 5 5"/></svg></article>
+   <article class="row reveal"><span class="n">02</span><h3>Topenářské práce</h3><p>Zajištění tepla pro váš domov: topení, kotle a radiátory od návrhu po montáž.</p>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="6" height="26" rx="3"/><rect x="18" y="12" width="6" height="26" rx="3"/><rect x="28" y="12" width="6" height="26" rx="3"/><rect x="38" y="12" width="3" height="26" rx="1.500"/><path d="M6 17h2M6 33h2"/></svg></article>
+   <article class="row reveal"><span class="n">03</span><h3>Vyhrazená plynová zařízení</h3><p>Montáže i opravy plynových zařízení, u kterých je důležitá odbornost a bezpečnost.</p>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c3 6 12 10 12 22a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 4 4 0-5-1-9 3-15z"/><path d="M24 40a5 5 0 0 1-5-5c0-3 3-5 5-8 2 3 5 5 5 8a5 5 0 0 1-5 5z"/></svg></article>
+  </div>
+ </div>
+</section>
+
+<section class="gas" id="plyn">
+ <div class="wrap">
+  <div class="reveal">
+   <span class="eyebrow" style="color:#7fb2ff">Plyn</span>
+   <h2 style="margin:1rem 0">Na plynu se <em>neimprovizuje</em></h2>
+   <p>Montáže i opravy vyhrazených plynových zařízení patří k tomu, co Aleš Vilček nabízí. Jde o práci, kterou je lepší svěřit člověku, který ji dělá.</p>
+  </div>
+  <ul class="reveal">
+   <li><span>1</span>Zavoláte a řeknete, co se děje</li>
+   <li><span>2</span>Domluvíte se na dalším postupu</li>
+   <li><span>3</span>Zařízení se namontuje nebo opraví</li>
+  </ul>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <h2 class="reveal">Ozvěte se, <em>rádi pomůžeme</em></h2>
+  <div class="cgrid">
+   <div class="reveal">
+    <a class="phone" href="tel:+420603257504">+420 603 257 504</a>
+    <dl>
+     <div><dt>E-mail</dt><dd><a href="mailto:ales.vilcek@seznam.cz">ales.vilcek@seznam.cz</a></dd></div>
+     <div><dt>Adresa</dt><dd>Dvořákova 480, 751 01 Tovačov I-Město</dd></div>
+    </dl>
+    <a class="btn ghost map" href="https://mapy.cz/zakladni?q=Dvo%C5%99%C3%A1kova%20480%2C%20751%2001%20Tova%C4%8Dov%20I-M%C4%9Bsto" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+   </div>
+   <form id="f" class="reveal">
+    <h3>Napište nám</h3>
+    <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Co potřebujete<textarea name="zprava" required></textarea></label>
+    <button class="btn" type="submit">Připravit e-mail</button>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Aleš Vilček – Instalatérství a topenářství · Dvořákova 480, 751 01 Tovačov I-Město · 90 % spokojenosti · 1 hodnocení na Firmy.cz</footer>
+<a class="fab" href="tel:+420603257504" aria-label="Zavolat +420 603 257 504">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();
+ var d=new FormData(e.target);
+ var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+d.get('zprava');
+ location.href='mailto:ales.vilcek@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage=document.getElementById('stage');
+const canvas=document.getElementById('c');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+}catch(err){renderer=null}
+if(!renderer){stage.classList.add('nowebgl');}
+else{ buildScene(); }
+
+function buildScene(){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.05;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+ const scene=new THREE.Scene();
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+
+ const camera=new THREE.PerspectiveCamera(32,1,0.1,60);
+ camera.position.set(0.6,2.6,11.4);
+ const look=new THREE.Vector3(0.2,1.0,0);
+
+ const sun=new THREE.DirectionalLight(0xffffff,2.2);
+ sun.position.set(3,6,5);
+ sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ sun.shadow.camera.left=-5;sun.shadow.camera.right=5;sun.shadow.camera.top=5;sun.shadow.camera.bottom=-3;
+ sun.shadow.radius=6;sun.shadow.bias=-0.0004;
+ scene.add(sun);
+ const glow=new THREE.PointLight(0x3d9bff,0,4,2);
+ glow.position.set(-1.75,0.8,1.0);
+ scene.add(glow);
+
+ const cu=new THREE.MeshStandardMaterial({color:0xc2733a,metalness:1,roughness:0.22});
+ const chrome=new THREE.MeshStandardMaterial({color:0xe9eef5,metalness:1,roughness:0.12});
+ const brass=new THREE.MeshStandardMaterial({color:0xd9a84a,metalness:1,roughness:0.28});
+ const white=new THREE.MeshPhysicalMaterial({color:0xf5f8fc,roughness:0.38,clearcoat:0.7,clearcoatRoughness:0.25});
+ const dark=new THREE.MeshStandardMaterial({color:0x0f1b2e,roughness:0.5,metalness:0.2});
+ const blueHandle=new THREE.MeshStandardMaterial({color:0x1d5fd1,roughness:0.4});
+ const yellow=new THREE.MeshStandardMaterial({color:0xf2c230,roughness:0.35,metalness:0.3});
+ const flameMat=new THREE.MeshStandardMaterial({color:0x2a8bff,emissive:0x2f90ff,emissiveIntensity:2.2,transparent:true,opacity:0.92});
+
+ const root=new THREE.Group();
+ scene.add(root);
+
+ // podstavec
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.7,0.18,96),new THREE.MeshStandardMaterial({color:0xdfeaf8,roughness:0.55}));
+ base.position.y=-0.1;base.receiveShadow=true;root.add(base);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(3.62,0.03,12,128),chrome);
+ rim.rotation.x=Math.PI/2;rim.position.y=-0.01;root.add(rim);
+
+ // kotel
+ const boiler=new THREE.Mesh(new RoundedBoxGeometry(1.9,2.1,0.75,6,0.14),white);
+ boiler.position.set(-1.75,1.25,0);boiler.castShadow=true;boiler.receiveShadow=true;root.add(boiler);
+ const panel=new THREE.Mesh(new RoundedBoxGeometry(1.5,0.34,0.05,3,0.02),dark);
+ panel.position.set(-1.75,2.0,0.37);root.add(panel);
+ const led=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.1,0.01),new THREE.MeshStandardMaterial({color:0x6fd0ff,emissive:0x4fc0ff,emissiveIntensity:1.6}));
+ led.position.set(-2.1,2.0,0.4);root.add(led);
+ for(let i=0;i<2;i++){
+  const knob=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.07,32),chrome);
+  knob.rotation.x=Math.PI/2;knob.position.set(-1.45+i*0.32,2.0,0.41);root.add(knob);
+ }
+ // průzor s plamenem
+ const frameW=new THREE.Mesh(new RoundedBoxGeometry(0.86,0.46,0.05,3,0.04),chrome);
+ frameW.position.set(-1.75,0.78,0.38);root.add(frameW);
+ const disc=new THREE.Mesh(new RoundedBoxGeometry(0.76,0.36,0.04,3,0.03),dark);
+ disc.position.set(-1.75,0.78,0.4);root.add(disc);
+ const bar=new THREE.Mesh(new RoundedBoxGeometry(0.5,0.05,0.07,2,0.02),chrome);
+ bar.position.set(-1.75,0.67,0.44);root.add(bar);
+ for(let i=0;i<5;i++){const g=new THREE.Mesh(new RoundedBoxGeometry(1.2,0.025,0.03,2,0.01),new THREE.MeshStandardMaterial({color:0xcfd8e4,roughness:0.5}));g.position.set(-1.75,1.5+i*0.07,0.38);root.add(g);}
+ const flameGeo=new THREE.LatheGeometry(Array.from({length:14},(_,i)=>{const t=i/13;return new THREE.Vector2(Math.max(0.001,Math.sin(Math.PI*Math.pow(t,0.65))*0.055*(1-t*0.35)),t*0.3)}),20);
+ const flames=[];
+ for(let i=0;i<7;i++){
+  const f=new THREE.Mesh(flameGeo,flameMat);
+  f.position.set(-1.75-0.21+i*0.07,0.695,0.44);
+  f.userData.ph=i*1.7;flames.push(f);root.add(f);
+ }
+ // radiátor
+ const rad=new THREE.Group();
+ for(let i=0;i<7;i++){
+  const fin=new THREE.Mesh(new RoundedBoxGeometry(0.17,1.5,0.34,4,0.07),white);
+  fin.position.set(i*0.24,0,0);fin.castShadow=true;rad.add(fin);
+ }
+ const topBar=new THREE.Mesh(new RoundedBoxGeometry(1.64,0.08,0.38,3,0.03),white);topBar.position.set(0.72,0.78,0);rad.add(topBar);
+ rad.position.set(1.35,0.98,0);root.add(rad);
+ // potrubí
+ const P=(pts,r,mat)=>{const g=new THREE.TubeGeometry(roundedPath(pts.map(v=>new THREE.Vector3(...v)),0.28),160,r,20,false);const m=new THREE.Mesh(g,mat);m.castShadow=true;return m};
+ root.add(P([[-0.8,1.7,0.3],[0.35,1.7,0.3],[0.35,1.7,0],[1.2,1.7,0]],0.065,cu));
+ root.add(P([[-0.8,0.5,0.3],[0.35,0.5,0.3],[0.35,0.5,0],[1.2,0.5,0]],0.065,cu));
+ root.add(P([[-2.4,0.2,0.1],[-2.4,-0.05,0.1],[-2.4,-0.05,-1.2]],0.07,yellow));
+ // koleno u přípoje
+ for(const y of [1.7,0.5]){
+  const nut=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.1,6),brass);
+  nut.rotation.z=Math.PI/2;nut.position.set(1.16,y,0);nut.castShadow=true;root.add(nut);
+ }
+
+ // kulové ventily
+ const valves=[];
+ function valve(x,y,z,handleMat){
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.SphereGeometry(0.15,32,24),brass);body.castShadow=true;g.add(body);
+  for(const s of [-1,1]){
+   const nut=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.1,6),brass);
+   nut.rotation.z=Math.PI/2;nut.position.x=s*0.2;g.add(nut);
+  }
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.2,16),chrome);stem.position.y=0.17;g.add(stem);
+  const lever=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.06,0.12,3,0.025),handleMat);
+  lever.position.y=0.28;lever.castShadow=true;g.add(lever);
+  g.position.set(x,y,z);root.add(g);valves.push({lever});return g;
+ }
+ valve(0.0,1.7,0.3,blueHandle);
+ valve(0.0,0.5,0.3,blueHandle);
+ const gasValve=valve(-2.4,0.0,0.1,yellow);gasValve.rotation.z=0;
+
+ root.position.y=-0.6;
+ root.rotation.y=-0.35;
+
+ function size(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+ }
+ size();
+ new ResizeObserver(size).observe(stage);
+
+ const mouse={x:0,y:0,tx:0,ty:0};
+ addEventListener('pointermove',e=>{mouse.tx=(e.clientX/innerWidth-0.5)*2;mouse.ty=(e.clientY/innerHeight-0.5)*2},{passive:true});
+
+ const clock=new THREE.Clock();
+ function draw(){
+  const t=clock.getElapsedTime();
+  mouse.x+=(mouse.tx-mouse.x)*0.05;mouse.y+=(mouse.ty-mouse.y)*0.05;
+  root.rotation.y=-0.35+Math.sin(t*0.35)*0.28+mouse.x*0.22;
+  camera.position.y=2.6+mouse.y*-0.4;
+  camera.lookAt(look);
+  flames.forEach(f=>{const k=0.8+0.35*Math.sin(t*9+f.userData.ph)*Math.sin(t*5.3+f.userData.ph*2);f.scale.set(1,k,1)});
+  glow.intensity=2.2+Math.sin(t*7)*0.5;
+  valves.forEach((v,i)=>{v.lever.rotation.y=Math.sin(t*0.6+i)*0.18});
+  renderer.render(scene,camera);
+ }
+ if(still){draw();}
+ else{
+  renderer.setAnimationLoop(draw);
+  document.addEventListener('visibilitychange',()=>{renderer.setAnimationLoop(document.hidden?null:draw)});
+ }
+}
+
+function roundedPath(pts,r){
+ const path=new THREE.CurvePath();
+ let prev=pts[0].clone();
+ for(let i=1;i<pts.length-1;i++){
+  const p=pts[i],a=pts[i-1],b=pts[i+1];
+  const d1=p.clone().sub(a),d2=b.clone().sub(p);
+  const rr=Math.min(r,d1.length()/2,d2.length()/2);
+  const s=p.clone().sub(d1.normalize().multiplyScalar(rr));
+  const e=p.clone().add(d2.normalize().multiplyScalar(rr));
+  path.add(new THREE.LineCurve3(prev,s));
+  path.add(new THREE.QuadraticBezierCurve3(s,p,e));
+  prev=e;
+ }
+ path.add(new THREE.LineCurve3(prev,pts[pts.length-1]));
+ return path;
+}
+</script>
+</body>
+</html>

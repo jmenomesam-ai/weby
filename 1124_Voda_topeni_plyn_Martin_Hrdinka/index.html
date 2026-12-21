@@ -127,7 +127,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(err){renderer=null}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 host.appendChild(renderer.domElement);
@@ -158,8 +158,8 @@ const neck=add(new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.55,24),stee
 const vb=add(new THREE.Mesh(new THREE.SphereGeometry(0.3,32,24),brass));vb.position.set(x,0.3,0);
 const nut=add(new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.16,6),brass));nut.position.set(x,0.0,0);nut.rotation.y=0.3;
 const stem=add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.3,16),steel));stem.position.set(x,0.58,0.3);stem.rotation.x=Math.PI/2;stem.position.set(x,0.3,0.4);
-const lg=new THREE.Group();const lv=add(new THREE.Mesh(new THREE.CapsuleGeometry(0.06,0.85,8,14),red));lv.rotation.z=Math.PI/2;lv.position.x=0.45;lg.add(lv);
-const kn=add(new THREE.Mesh(new THREE.SphereGeometry(0.11,16,12),red));kn.position.x=0.92;lg.add(kn);
+const lg=new THREE.Group();const lv=add(new THREE.Mesh(new THREE.CapsuleGeometry(0.06,0.4,8,14),red));lv.rotation.z=Math.PI/2;lv.position.x=0.28;lg.add(lv);
+const kn=add(new THREE.Mesh(new THREE.SphereGeometry(0.11,16,12),red));kn.position.x=0.6;lg.add(kn);
 lg.position.set(x,0.3,0.55);lg.userData.i=i;world.add(lg);levers.push(lg);
 pipe([V(x,-0.1,0),V(x,-0.9,0),V(x+(i-2)*0.22,-1.8,0)],0.1,cu,0.15)}
 /* přívody */
@@ -175,7 +175,7 @@ gg.position.set(0,2.5,0);world.add(gg);
 /* tok */
 const flow=[];[inl,inr].forEach((p,k)=>{for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10),new THREE.MeshBasicMaterial({color:k?0x2f7bff:0xe03a1c}));world.add(m);flow.push({m,p,o:i/8,r:k})}});
 const gnd=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:0.16}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-1.9;gnd.receiveShadow=true;world.add(gnd);
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,2.2,w/h<1?24:21);cam.lookAt(0,0.9,0);cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,2.0,w/h<1?22.5:19);cam.lookAt(0,0.6,0);cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
 function draw(t){world.rotation.y=Math.sin(t*0.0003)*0.5+mx*0.5-0.3;

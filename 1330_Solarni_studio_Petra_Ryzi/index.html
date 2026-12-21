@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solární studio – Petra Ryzí · Lipník nad Bečvou</title>
+<meta name="description" content="Solární studio Petry Ryzí v Lipníku nad Bečvou, náměstí T. G. Masaryka 92. Provozuji solární studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#120f2b;--bg2:#1b1640;--bg3:#241d52;--glow:#ffb36b;--glow2:#ff7a9c;--vio:#8f7dff;--tx:#efeaff;--mut:#a9a1d1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;font-size:18px;overflow-x:hidden}
+h1,h2,h3{font-family:'Syne',sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
+.strip{background:linear-gradient(90deg,#3a2c7a,#7a3a8a);color:#fff;font-size:13px;text-align:center;padding:6px 12px;line-height:1.35}
+.hero{position:relative;min-height:max(720px,calc(100vh - 30px));background:radial-gradient(ellipse at 50% 55%,#3a2a78 0%,var(--bg2) 45%,var(--bg) 85%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center}.fb svg{width:min(50%,360px)}
+#scene.ready .fb{display:none}
+header{position:absolute;z-index:10;left:0;right:0;top:0;padding:20px max(24px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:'Syne';font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--glow)}
+.tel{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid var(--glow);color:var(--glow);text-decoration:none;font-weight:700;white-space:nowrap;background:rgba(18,15,43,.5);backdrop-filter:blur(6px)}
+.tel:hover{background:var(--glow);color:#1b1235}
+.panel{position:absolute;z-index:5;left:max(24px,calc((100vw - 1200px)/2));bottom:56px;max-width:520px;background:rgba(27,22,64,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(143,125,255,.35);border-radius:28px;padding:34px 34px 30px}
+.kick{font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--glow)}
+h1{font-size:clamp(40px,5.2vw,68px);font-weight:800;margin:14px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--glow),var(--glow2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#cfc8f0;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;font-weight:700;text-decoration:none;transition:.2s}
+.btn.p{background:linear-gradient(90deg,var(--glow),var(--glow2));color:#2a1226}.btn.p:hover{filter:brightness(1.1)}
+.btn.s{border:1.5px solid var(--vio);color:#d9d2ff}.btn.s:hover{background:var(--vio);color:#120f2b}
+.rate{margin-top:18px;font-size:15px;color:var(--mut)}
+.rate b{color:var(--tx)}
+section{padding:96px 24px}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:800;margin:12px 0 18px}
+.story{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.st p{color:#cfc8f0}
+.moons{display:grid;gap:16px}
+.moon{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:22px 24px;border-radius:24px;background:rgba(143,125,255,.1);border:1px solid rgba(143,125,255,.25)}
+.moon i{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2b8,var(--glow) 55%,var(--glow2));box-shadow:0 0 24px rgba(255,150,100,.55)}
+.moon h3{font-size:22px;margin-bottom:2px}
+.moon p{color:var(--mut);font-size:16px}
+.contact{background:var(--bg3)}
+.cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.bigtel{display:block;font-family:'Syne';font-weight:800;font-size:clamp(34px,5.6vw,70px);letter-spacing:-.03em;text-decoration:none;line-height:1;margin:16px 0 26px;white-space:nowrap;background:linear-gradient(90deg,var(--glow),var(--glow2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.callbig{display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px;border-radius:99px;background:linear-gradient(90deg,var(--glow),var(--glow2));color:#2a1226;font-family:'Syne';font-weight:800;font-size:24px;text-decoration:none;box-shadow:0 0 40px rgba(255,140,110,.35)}
+.callbig:hover{filter:brightness(1.1)}
+.info{display:grid;gap:14px}
+.info div{padding:18px 22px;border-radius:22px;background:rgba(18,15,43,.55);border:1px solid rgba(143,125,255,.25)}
+.info b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+.info a{text-underline-offset:4px}
+footer{padding:26px;text-align:center;font-size:14px;color:var(--mut);background:var(--bg)}
+.float{display:none}
+@media(max-width:900px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:360px;margin-top:70px;order:1}
+ .panel{position:relative;order:2;left:auto;bottom:auto;max-width:none;margin:-30px 16px 44px;padding:26px 22px}
+ header{padding:14px 20px}.tel span{display:none}.tel{padding:0 16px}
+ section{padding:60px 20px}
+ .st,.cg{grid-template-columns:minmax(0,1fr);gap:32px}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:54px;padding:0 24px;align-items:center;border-radius:99px;background:linear-gradient(90deg,var(--glow),var(--glow2));color:#2a1226;font-weight:700;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+}
+@media(max-width:420px){body{font-size:17px}.logo{font-size:15px}.bigtel{font-size:32px}.callbig{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Solární studio – Petra Ryzí – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" role="img" aria-label="3D model stojící solární kabiny se zářivkami"><div class="fb"><svg viewBox="0 0 200 300" aria-hidden="true"><rect x="50" y="30" width="100" height="240" rx="40" fill="none" stroke="#ffb36b" stroke-width="5"/><g stroke="#ffd7a8" stroke-width="5" stroke-linecap="round"><path d="M80 60v180M100 60v180M120 60v180"/></g></svg></div></div>
+ <header>
+  <a class="logo" href="#top" aria-label="Solární studio Petra Ryzí, nahoru">Solární studio <span>·</span> Petra Ryzí</a>
+  <a class="tel" href="tel:+420603919575" aria-label="Zavolat 603 919 575">☎ <span>603 919 575</span></a>
+ </header>
+ <div class="panel" id="top">
+  <div class="kick">Lipník nad Bečvou</div>
+  <h1>Světlo, které <em>hřeje</em></h1>
+  <p class="lead">Provozuji solární studio v centru Lipníku nad Bečvou. Zavolejte a domluvte se.</p>
+  <div class="cta"><a class="btn p" href="tel:+420603919575">Zavolat 603 919 575</a><a class="btn s" href="#kontakt">Kde nás najdete</a></div>
+  <div class="rate"><b>95 % spokojenosti</b> · 2 hodnocení na Firmy.cz</div>
+ </div>
+</div>
+
+<main>
+<section class="story"><div class="wrap st">
+ <div>
+  <div class="kick">O studiu</div>
+  <h2>Malé studio, <br>osobní přístup</h2>
+  <p>Solární studio Petry Ryzí najdete na náměstí T. G. Masaryka v Lipníku nad Bečvou. Nejrychleji se domluvíte telefonicky.</p>
+ </div>
+ <div class="moons">
+  <div class="moon"><i></i><div><h3>Solární studio</h3><p>Provozuji solární studio.</p></div></div>
+  <div class="moon"><i></i><div><h3>V centru města</h3><p>náměstí T. G. Masaryka 92, Lipník nad Bečvou.</p></div></div>
+  <div class="moon"><i></i><div><h3>Dobré hodnocení</h3><p>95 % spokojenosti · 2 hodnocení na Firmy.cz</p></div></div>
+ </div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap cg">
+ <div>
+  <div class="kick">Kontakt</div>
+  <h2>Zavolejte a domluvte se</h2>
+  <a class="bigtel" href="tel:+420603919575">603 919 575</a>
+  <a class="callbig" href="tel:+420603919575">☎ Zavolat</a>
+ </div>
+ <div class="info">
+  <div><b>Adresa</b>náměstí T. G. Masaryka 92, 751 31 Lipník nad Bečvou I-Město<br><a href="https://mapy.cz/zakladni?q=n%C3%A1m%C4%9Bst%C3%AD%20T.%20G.%20Masaryka%2092%2C%20751%2031%20Lipn%C3%ADk%20nad%20Be%C4%8Dvou" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>
+  <div><b>Hodnocení</b>95 % spokojenosti · 2 hodnocení na Firmy.cz</div>
+ </div>
+</div></section>
+</main>
+<footer>Ukázka nového webu · Solární studio – Petra Ryzí</footer>
+<a class="float" href="tel:+420603919575">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{init();}catch(err){console.warn('3D nelze spustit',err);}
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,200,140,1)');r.addColorStop(.35,'rgba(255,150,100,.45)');r.addColorStop(1,'rgba(255,120,90,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+function init(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  scene.environmentIntensity=.35;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,80);
+  const key=new THREE.DirectionalLight(0xb9a8ff,1.1);key.position.set(-5,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-5,right:5,top:6,bottom:-4,near:1,far:20});key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key);
+  const inner=new THREE.PointLight(0xff9a60,20,9,1.4);inner.position.set(0,2.1,0);scene.add(inner);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshPhysicalMaterial({color:0x1a1540,metalness:.6,roughness:.18,clearcoat:1}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const ringM=new THREE.MeshStandardMaterial({color:0xffb36b,emissive:0xff8f4a,emissiveIntensity:1.4});
+  for(const r of[3.2,3.5]){const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.012,8,160),ringM);ring.rotation.x=Math.PI/2;ring.position.y=.01;scene.add(ring);}
+  const M={
+    shell:new THREE.MeshPhysicalMaterial({color:0xf4efe8,roughness:.2,clearcoat:1,clearcoatRoughness:.08,side:THREE.DoubleSide}),
+    dark:new THREE.MeshStandardMaterial({color:0x1d1a38,metalness:.7,roughness:.3}),
+    tube:new THREE.MeshStandardMaterial({color:0xffe6c8,emissive:0xff9448,emissiveIntensity:2.2,roughness:.3}),
+    acr:new THREE.MeshPhysicalMaterial({color:0xcfd8ff,roughness:.05,transparent:true,opacity:.22,clearcoat:1,side:THREE.DoubleSide})
+  };
+  const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m;};
+  const cab=new THREE.Group();scene.add(cab);
+  const R=1.25,H=3.6;
+  const base=sh(new THREE.Mesh(new THREE.CylinderGeometry(R+.15,R+.2,.2,64),M.dark));base.position.y=.1;cab.add(base);
+  const wall=sh(new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,64,1,true,.5,Math.PI*2-1.0),M.shell));wall.position.y=.2+H/2;cab.add(wall);
+  const inn=new THREE.Mesh(new THREE.CylinderGeometry(R-.02,R-.02,H,64,1,true,.5,Math.PI*2-1.0),new THREE.MeshStandardMaterial({color:0xffcf9f,emissive:0xff8a3c,emissiveIntensity:.55,side:THREE.BackSide}));inn.position.y=.2+H/2;cab.add(inn);
+  const cap=sh(new THREE.Mesh(new RoundedBoxGeometry(2*R+.3,.3,2*R+.3,6,.14),M.dark));cap.position.y=.2+H+.15;cap.scale.set(1,1,1);cab.add(cap);
+  // zářivky
+  const tubes=[];
+  for(let i=0;i<9;i++){const a=.5+.25+i*((Math.PI*2-1.5)/8);const t=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,H-.5,14),M.tube);
+    t.position.set(Math.cos(a)*(R-.14),.2+H/2,-Math.sin(a)*(R-.14));cab.add(t);tubes.push(t);}
+  // podložka uvnitř
+  const pad=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.05,48),M.acr);pad.position.y=.24;cab.add(pad);
+  // záře
+  const gt=glowTex();
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,transparent:true,opacity:.65,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(9,9,1);halo.position.set(0,2.2,0);scene.add(halo);
+  // jiskry
+  const N=160,pos=new Float32Array(N*3),seed=[];const rnd=i=>{const s=Math.sin(i*74.3)*43758.5453;return s-Math.floor(s);};
+  for(let i=0;i<N;i++)seed.push({a:rnd(i)*6.28,r:1.6+rnd(i+5)*2.6,y:rnd(i+9)*5,sp:.15+rnd(i+13)*.3});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const sp=new THREE.Points(g,new THREE.PointsMaterial({color:0xffc58a,size:.06,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));sp.frustumCulled=false;scene.add(sp);
+  cab.rotation.y=-.9;
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth||900,h=host.clientHeight||600;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function frame(now){
+    const t=reduce?2:now/1000;
+    cab.rotation.y=-.9+Math.sin(t*.25)*.9+mx*.6;
+    const p=.5+.5*Math.sin(t*1.6);M.tube.emissiveIntensity=1.6+p*1.4;inner.intensity=14+p*12;halo.material.opacity=.45+p*.25;
+    for(let i=0;i<N;i++){const s=seed[i];const y=(s.y+t*s.sp)%5.2;const a=s.a+t*.05;pos[i*3]=Math.cos(a)*s.r;pos[i*3+1]=y;pos[i*3+2]=Math.sin(a)*s.r;}
+    g.attributes.position.needsUpdate=true;
+    const w=host.clientWidth,asp=w/host.clientHeight;
+    const d=w<600?19:asp>1.5?17:20;
+    camera.position.set(0,3.4-my*.8,d);camera.lookAt(0,2.1,0);
+    if(w>900)camera.setViewOffset(w,host.clientHeight,-w*.2,0,w,host.clientHeight);
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  host.classList.add('ready');
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

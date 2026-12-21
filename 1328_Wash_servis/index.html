@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wash servis – automyčka Mohelnice</title>
+<meta name="description" content="Wash servis, provoz automyčky v Mohelnici, 1. máje 1372/20. Tři mycí stání a měnička na mince.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#e4311c;--ink:#111214;--mut:#62666d;--bg:#f3f2ee;--line:#d8d6cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Red Hat Text',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:18px;overflow-x:hidden}
+h1,h2,h3,.sg{font-family:'Schibsted Grotesk',sans-serif;letter-spacing:-.03em;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#eee;font-size:13px;text-align:center;padding:6px 12px;line-height:1.35}
+.hero{position:relative;min-height:max(780px,calc(100vh - 30px));overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#fff 0%,#ebeae5 60%,#dedcd4 100%)}
+.hero:before{content:"";position:absolute;right:6%;top:8%;width:min(30vw,420px);aspect-ratio:1;border-radius:50%;background:var(--red);opacity:.95}
+#scene{position:absolute;left:0;right:0;top:50px;bottom:350px}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center}.fb svg{width:min(70%,640px)}
+#scene.ready .fb{display:none}
+header{position:absolute;z-index:10;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px max(24px,calc((100vw - 1240px)/2))}
+.logo{font-family:'Schibsted Grotesk';font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.03em}
+.logo span{color:var(--red)}
+.tel{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;border-radius:4px}
+.tel:hover{background:var(--red)}
+.copy{position:absolute;z-index:5;left:max(24px,calc((100vw - 1240px)/2));bottom:48px;right:24px}
+.where{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(56px,8vw,112px);font-weight:800;margin:10px 0 16px}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:20px;max-width:24em;color:#33363c}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;font-weight:700;text-decoration:none;border-radius:4px;transition:.2s}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--ink)}
+.btn.s{border:2px solid var(--ink)}.btn.s:hover{background:var(--ink);color:#fff}
+section{padding:96px 24px}
+.wrap{max-width:1240px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.big{grid-column:1/8}
+.big h2{font-size:clamp(36px,5.4vw,76px);font-weight:800}
+.big h2 em{font-style:normal;color:var(--red)}
+.side{grid-column:9/13;align-self:end;color:var(--mut)}
+.side b{display:block;color:var(--ink);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.bays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:64px;border-top:3px solid var(--ink)}
+.bay{padding:26px 26px 30px 0;border-right:1px solid var(--line)}
+.bay+.bay{padding-left:26px}.bay:last-child{border-right:0}
+.bay .n{font-family:'Schibsted Grotesk';font-weight:800;font-size:clamp(64px,8vw,112px);color:var(--red);line-height:.9;letter-spacing:-.05em}
+.bay h3{font-size:24px;margin:16px 0 8px}
+.bay p{color:var(--mut)}
+.pics{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:36px}
+.gal figure{position:relative;overflow:hidden;background:#ddd;border-radius:6px}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-size:14px;padding:6px 14px}
+.gal figure:nth-child(1){grid-column:1/8;aspect-ratio:4/3}
+.gal figure:nth-child(2){grid-column:8/13;aspect-ratio:4/3}
+.gal figure:nth-child(3){grid-column:4/10;aspect-ratio:16/9}
+.gal h2{font-size:clamp(32px,4vw,52px)}
+.rate{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.rate strong{font-family:'Schibsted Grotesk';font-size:clamp(70px,10vw,140px);font-weight:800;color:var(--red);letter-spacing:-.05em;line-height:.9}
+.rate span{font-size:19px;color:var(--mut);max-width:14em}
+.contact{background:var(--ink);color:#f3f2ee}
+.cg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:end}
+.contact .where{color:#ff7a68}
+.contact h2{font-size:clamp(34px,5vw,64px);font-weight:800;margin:14px 0 26px}
+.bigtel{display:block;font-family:'Schibsted Grotesk';font-weight:800;font-size:clamp(40px,8vw,112px);letter-spacing:-.05em;line-height:.95;text-decoration:none;color:#fff;white-space:nowrap}
+.bigtel:hover{color:var(--red)}
+.callbig{display:inline-flex;margin-top:30px;min-height:68px;align-items:center;padding:0 40px;background:var(--red);color:#fff;font-family:'Schibsted Grotesk';font-weight:800;font-size:24px;text-decoration:none;border-radius:4px}
+.callbig:hover{background:#fff;color:var(--ink)}
+.cl{list-style:none;display:grid;gap:18px}
+.cl b{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#ff7a68}
+.cl a{text-underline-offset:4px}
+footer{padding:24px;text-align:center;font-size:14px;color:var(--mut)}
+.float{display:none}
+@media(max-width:900px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ .hero:before{width:60vw;right:-10vw;top:90px}
+ #scene{position:relative;height:340px;margin-top:70px;order:1}
+ .copy{position:relative;order:2;left:auto;right:auto;bottom:auto;padding:12px 20px 48px}
+ header{padding:14px 20px}.tel span{display:none}.tel{padding:0 16px}
+ section{padding:60px 20px}
+ .big,.side{grid-column:1/13}
+ .bays{grid-template-columns:minmax(0,1fr)}.bay,.bay+.bay{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .gal figure:nth-child(n){grid-column:1/13}
+ .cg{grid-template-columns:minmax(0,1fr);gap:34px}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:54px;padding:0 24px;align-items:center;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+}
+@media(max-width:420px){body{font-size:17px}h1{font-size:54px}.bigtel{font-size:38px}.callbig{width:100%;justify-content:center;padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Wash servis – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" role="img" aria-label="3D model tříbox automyčky s autem a proudem vody"><div class="fb"><svg viewBox="0 0 600 260" aria-hidden="true"><g fill="none" stroke="#111214" stroke-width="4"><path d="M60 80h480M90 80v130M250 80v130M410 80v130M510 80v130"/></g><rect x="60" y="64" width="480" height="18" fill="#e4311c"/></svg></div></div>
+ <header>
+  <a class="logo" href="#top" aria-label="Wash servis, nahoru">Wash<span>.</span>servis</a>
+  <a class="tel" href="tel:+420733216958" aria-label="Zavolat 733 216 958">☎ <span>733 216 958</span></a>
+ </header>
+ <div class="copy" id="top">
+  <div class="where">Mohelnice · 1. máje</div>
+  <h1>Umyto. <em>Tři</em> stání.</h1>
+  <p class="lead">Provoz automyčky v Mohelnici. Zajeďte, umyjte, odjeďte.</p>
+  <div class="cta"><a class="btn p" href="tel:+420733216958">Zavolat 733 216 958</a><a class="btn s" href="#kontakt">Kde nás najdete</a></div>
+ </div>
+</div>
+
+<main>
+<section><div class="wrap">
+ <div class="cols">
+  <div class="big"><h2>Jedna myčka. <em>Tři</em> místa k mytí.</h2></div>
+  <div class="side"><b>Automyčka Wash servis</b>Provoz automyčky v Mohelnici na ulici 1. máje. Na fotografiích vidíte tři očíslovaná mycí stání a měničku na mince.</div>
+ </div>
+ <div class="bays">
+  <div class="bay"><div class="n">1</div><h3>První stání</h3><p>Zajeďte pod střechu a myjte.</p></div>
+  <div class="bay"><div class="n">2</div><h3>Druhé stání</h3><p>Prostřední box, vedle dalších dvou.</p></div>
+  <div class="bay"><div class="n">3</div><h3>Třetí stání</h3><p>Když je jiný box obsazený, stačí popojet.</p></div>
+ </div>
+</div></section>
+
+<section class="pics"><div class="wrap">
+ <div class="where">Z provozu</div>
+ <h2 class="sg" style="font-size:clamp(32px,4vw,52px);margin-top:10px">Tak to u nás vypadá</h2>
+ <div class="gal">
+  <figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_od_A/kOy0N9usHcBTCYHBIMEWiMDZ/9b66.jpeg?fl=res,1200,,3" alt="Automyčka Wash servis s třemi očíslovanými stáními a modrými sloupy" width="1200" height="900"><figcaption>Tři mycí stání</figcaption></figure>
+  <figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_od_A/nPSV1TXV2nBusAfBoHEarcz1/eb4a.jpeg?fl=res,1200,,3" alt="Měnička na mince s logem Wash servis" width="900" height="1200" style="object-position:50% 40%"><figcaption>Měnička na mince</figcaption></figure>
+  <figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_p9_A/kcHp2YdDtzYqGcWF8AbNi/c5db.jpeg?fl=res,1200,,3" alt="Večerně osvětlená automyčka s fialovými světelnými pruhy" width="1200" height="675"><figcaption>Večerní osvětlení</figcaption></figure>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="rate"><strong>90 %</strong><span>spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap cg">
+ <div>
+  <div class="where">Kontakt</div>
+  <h2>Máte dotaz? Zavolejte.</h2>
+  <a class="bigtel" href="tel:+420733216958">733 216 958</a>
+  <a class="callbig" href="tel:+420733216958">☎ Zavolat</a>
+ </div>
+ <ul class="cl">
+  <li><b>Adresa</b>1. máje 1372/20, 789 85 Mohelnice<br><a href="https://mapy.cz/zakladni?q=1.%20m%C3%A1je%201372%2F20%2C%20789%2085%20Mohelnice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></li>
+  <li><b>Hodnocení</b>90 % spokojenosti · 1 hodnocení na Firmy.cz</li>
+ </ul>
+</div></section>
+</main>
+<footer>Ukázka nového webu · Wash servis</footer>
+<a class="float" href="tel:+420733216958">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{init();}catch(err){console.warn('3D nelze spustit',err);}
+function numTex(n){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.fillStyle='#111214';g.font='800 84px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),64,70);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function init(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-5,9,6);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:6,bottom:-6,near:1,far:30});sun.shadow.radius=6;sun.shadow.bias=-.0004;
+  scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.22}));
+  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  const slab=new THREE.Mesh(new RoundedBoxGeometry(11.4,.16,4.6,3,.05),new THREE.MeshStandardMaterial({color:0xcfcdc6,roughness:.8}));slab.position.y=.08;slab.receiveShadow=true;scene.add(slab);
+  const M={
+    navy:new THREE.MeshPhysicalMaterial({color:0x2f4a8c,metalness:.5,roughness:.3,clearcoat:.6}),
+    dark:new THREE.MeshStandardMaterial({color:0x17181c,metalness:.4,roughness:.5}),
+    red:new THREE.MeshPhysicalMaterial({color:0xe4311c,roughness:.3,clearcoat:1}),
+    glass:new THREE.MeshPhysicalMaterial({color:0xcfe0ee,roughness:.05,transparent:true,opacity:.28,clearcoat:1}),
+    neon:new THREE.MeshStandardMaterial({color:0xff4fd8,emissive:0xff2bd0,emissiveIntensity:1.6}),
+    car:new THREE.MeshPhysicalMaterial({color:0xf1f1ee,metalness:.35,roughness:.2,clearcoat:1}),
+    tire:new THREE.MeshStandardMaterial({color:0x14151a,roughness:.85}),
+    cglass:new THREE.MeshPhysicalMaterial({color:0x141a28,roughness:.04,clearcoat:1}),
+    steel:new THREE.MeshStandardMaterial({color:0xc4c8cf,metalness:1,roughness:.25})
+  };
+  const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m;};
+  const root=new THREE.Group();scene.add(root);
+  // střecha
+  const roof=sh(new THREE.Mesh(new RoundedBoxGeometry(11,.28,4.2,4,.06),M.dark));roof.position.set(0,3.6,0);root.add(roof);
+  const band=sh(new THREE.Mesh(new RoundedBoxGeometry(11.04,.3,.12,3,.04),M.red));band.position.set(0,3.5,2.1);root.add(band);
+  // sloupy + neon
+  for(let i=0;i<4;i++){const x=-5.2+i*3.467;
+    const p=sh(new THREE.Mesh(new RoundedBoxGeometry(.38,3.5,.38,4,.08),M.navy));p.position.set(x,1.9,1.7);root.add(p);
+    const p2=sh(new THREE.Mesh(new RoundedBoxGeometry(.38,3.5,.38,4,.08),M.navy));p2.position.set(x,1.9,-1.7);root.add(p2);
+    const n=new THREE.Mesh(new RoundedBoxGeometry(.06,3.1,.06,2,.02),M.neon);n.position.set(x+.2,1.9,1.7);root.add(n);}
+  // příčky z mléčného skla
+  for(let i=0;i<4;i++){const x=-5.2+i*3.467;const w=new THREE.Mesh(new THREE.BoxGeometry(.05,2.8,3.2),M.glass);w.position.set(x,1.6,0);root.add(w);}
+  // čísla
+  for(let i=0;i<3;i++){const x=-3.47+i*3.467;
+    const s=new THREE.Mesh(new THREE.CircleGeometry(.4,40),new THREE.MeshBasicMaterial({map:numTex(i+1),transparent:true}));s.position.set(x,3.15,2.06);root.add(s);}
+  // auto ve středním stání
+  const car=new THREE.Group();
+  const prof=new THREE.Shape();
+  prof.moveTo(-1.7,0);prof.lineTo(1.7,0);prof.quadraticCurveTo(1.8,0,1.8,.12);prof.lineTo(1.8,.42);
+  prof.quadraticCurveTo(1.8,.52,1.55,.58);prof.lineTo(.8,.66);prof.lineTo(.32,1.12);prof.quadraticCurveTo(.18,1.2,0,1.2);
+  prof.lineTo(-.85,1.2);prof.quadraticCurveTo(-1.2,1.18,-1.4,.9);prof.lineTo(-1.6,.68);prof.quadraticCurveTo(-1.8,.62,-1.8,.46);prof.lineTo(-1.8,.12);prof.quadraticCurveTo(-1.8,0,-1.7,0);
+  const bg=new THREE.ExtrudeGeometry(prof,{depth:1.2,bevelEnabled:true,bevelThickness:.14,bevelSize:.11,bevelSegments:6,curveSegments:18});bg.translate(0,0,-.6);
+  car.add(sh(new THREE.Mesh(bg,M.car)));
+  const wp=new THREE.Shape();wp.moveTo(.68,.72);wp.lineTo(.34,1.08);wp.lineTo(-.82,1.1);wp.lineTo(-1.28,.84);wp.lineTo(-1.46,.72);
+  const wg=new THREE.ExtrudeGeometry(wp,{depth:1.5,bevelEnabled:false});wg.translate(0,0,-.75);car.add(new THREE.Mesh(wg,M.cglass));
+  for(const x of[-1.1,1.1])for(const z of[-.72,.72]){const w=new THREE.Group();
+    const t=sh(new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.22,36),M.tire));t.rotation.x=Math.PI/2;w.add(t);
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.23,28),M.steel);r.rotation.x=Math.PI/2;w.add(r);w.position.set(x,.2,z);car.add(w);}
+  car.position.set(0,.16,0);car.rotation.y=Math.PI/2;root.add(car);
+  // tryska a vodní proud
+  const lance=sh(new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.4,12),M.steel));lance.position.set(-1.6,2.6,-1.5);lance.rotation.z=.9;root.add(lance);
+  const N=520;const pos=new Float32Array(N*3),vel=[];
+  const rnd=i=>{const s=Math.sin(i*91.7)*43758.5453;return s-Math.floor(s);};
+  for(let i=0;i<N;i++)vel.push({u:rnd(i),a:(rnd(i+7)-.5)*.5,b:(rnd(i+13)-.5)*.5,sp:.55+rnd(i+19)*.4});
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const spray=new THREE.Points(geo,new THREE.PointsMaterial({color:0x9fd0ff,size:.07,transparent:true,opacity:.85,depthWrite:false}));spray.frustumCulled=false;root.add(spray);
+  const origin=new THREE.Vector3(-2.1,3.0,-1.45),target=new THREE.Vector3(0,1.0,-.1);
+  function upd(t){for(let i=0;i<N;i++){const v=vel[i];const k=((v.u+t*v.sp*.8)%1);
+    const p=new THREE.Vector3().lerpVectors(origin,target,k);
+    p.x+=v.a*k*1.2;p.z+=v.b*k*1.2;p.y-=Math.sin(k*Math.PI)*-.0+k*k*.2;
+    pos[i*3]=p.x;pos[i*3+1]=p.y;pos[i*3+2]=p.z;}
+    geo.attributes.position.needsUpdate=true;}
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth||900,h=host.clientHeight||600;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function frame(now){
+    const t=reduce?2.5:now/1000;
+    root.rotation.y=-.5+Math.sin(t*.2)*.18+mx*.3;
+    car.position.y=.16+Math.sin(t*1.7)*.004;
+    upd(t);
+    const w=host.clientWidth,asp=w/host.clientHeight;
+    const d=w<600?30:asp>2?14.5:asp>1.5?18:24;
+    camera.position.set(0,5.2-my*1,d);camera.lookAt(0,1.7,0);
+    if(w>900)camera.setViewOffset(w,host.clientHeight,w*.1,0,w,host.clientHeight);
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  host.classList.add('ready');
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

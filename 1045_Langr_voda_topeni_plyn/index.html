@@ -61,7 +61,7 @@ input,textarea{font:inherit;color:var(--txt);border:1px solid var(--line);paddin
 textarea{min-height:110px;resize:vertical}
 footer{background:#0c0c0c;text-align:center;color:#716b5f;font-size:.82rem;padding:0 1rem 6rem}
 .fab{display:none;position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--brass);color:#141008;text-decoration:none;font-weight:700;min-height:52px;padding:.9rem 1.5rem;box-shadow:0 10px 25px rgba(0,0,0,.6);align-items:center}
-@media(max-width:900px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}#scene{position:relative;height:340px;order:1;margin-top:3.6rem}.hcopy{position:relative;left:auto;bottom:auto;order:0;max-width:none;padding:1.5rem clamp(1.2rem,5vw,4rem) 1rem;margin-top:4.6rem}#scene{margin-top:0}.cols,.kin{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}}
+@media(max-width:900px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}#scene{position:relative;height:380px;order:1;margin-top:3.6rem;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.hcopy{position:relative;left:auto;bottom:auto;order:0;max-width:none;padding:1.5rem clamp(1.2rem,5vw,4rem) 1rem;margin-top:4.6rem}#scene{margin-top:0}.cols,.kin{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}}
 @media(max-width:420px){.brand{font-size:1.05rem}.hdtel{padding:.5rem .7rem;font-size:.9rem}.bigtel{font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -84,7 +84,7 @@ footer{background:#0c0c0c;text-align:center;color:#716b5f;font-size:.82rem;paddi
 <section class="sec cols" id="sluzby">
   <div><p class="kick">Nabídka</p><h2>Co zajišťuji.</h2></div>
   <ol class="list">
-    <li><div><b>Vodoinstalatérské práce</b><span>Rozvody vody v domech a bytech.</span></div></li>
+    <li><div><b>Vodoinstalatérské práce</b><span>Rozvody vody a související instalace.</span></div></li>
     <li><div><b>Topenářské práce</b><span>Montáž a servis topení.</span></div></li>
     <li><div><b>Podlahové vytápění</b><span>Teplo rozložené po celé podlaze.</span></div></li>
     <li><div><b>Solární systémy</b><span>Montáž solárních systémů.</span></div></li>
@@ -143,9 +143,9 @@ const root=new THREE.Group();scene.add(root);
 const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;root.add(o);return o};
 const lv=pts=>pts.map(p=>new THREE.Vector2(p[0],p[1]));
 // podstavec
-add(new THREE.CylinderGeometry(6,6.2,.3,64),P(0x1b1a18,.4,.4),0,-1.65,0).receiveShadow=true;
+add(new THREE.CylinderGeometry(4.6,4.8,.3,96),P(0x1b1a18,.4,.4),0,-1.65,0).receiveShadow=true;
 // nádrž
-add(new THREE.LatheGeometry(lv([[0,-1.5],[.9,-1.5],[1.18,-1.42],[1.3,-1.2],[1.3,1.9],[1.24,2.25],[1.0,2.55],[.5,2.72],[0,2.76]]),72),copper,1.6,0,0);
+add(new THREE.LatheGeometry([new THREE.Vector2(.001,-1.5),new THREE.Vector2(.9,-1.5),...new THREE.SplineCurve([[1.0,-1.49],[1.2,-1.38],[1.3,-1.15]].map(p=>new THREE.Vector2(p[0],p[1]))).getPoints(8),new THREE.Vector2(1.3,1.9),...new THREE.SplineCurve([[1.3,1.9],[1.26,2.3],[1.0,2.6],[.55,2.76],[.001,2.8]].map(p=>new THREE.Vector2(p[0],p[1]))).getPoints(24)],96),copper,1.6,0,0);
 for(const y of [-1.0,0.1,1.3,2.1])add(new THREE.TorusGeometry(1.31,.035,10,72),brass,1.6,y,0).rotation.x=Math.PI/2;
 // nohy
 for(const a of [0,2.1,4.2])add(new RoundedBoxGeometry(.16,.4,.16,2,.04),dark,1.6+Math.cos(a)*1.05,-1.65,Math.sin(a)*1.05);
@@ -182,7 +182,7 @@ add(new THREE.CylinderGeometry(.1,.1,.9,16),brass,-.1,.95,.5).rotation.x=Math.PI
 const mouse={x:0,y:0},cur={x:0,y:0};
 addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
 let desk=true;
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;desk=w>900;cam.position.set(0,1.6,desk?17:15.5);cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;desk=w>900;cam.position.set(0,1.8,desk?18:13.5);cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
 function frame(t){const s=reduce?0:t/1000;
@@ -190,7 +190,7 @@ function frame(t){const s=reduce?0:t/1000;
  needle.rotation.z=-(Math.PI*.75+Math.PI*1.5*(.62+(reduce?0:Math.sin(s*.9)*.03)))-Math.PI/2;
  wheel.rotation.y=s*.5;
  root.rotation.y=-.5+(reduce?0:Math.sin(s*.3)*.1)+cur.x*.6;root.rotation.x=cur.y*.08;
- root.position.x=desk?2.6:0;
+ root.position.x=desk?3.2:0;
  cam.lookAt(0,.4,0);
  renderer.render(scene,cam)}
 if(reduce)frame(0);else renderer.setAnimationLoop(t=>{if(vis)frame(t)})

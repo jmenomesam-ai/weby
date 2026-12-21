@@ -24,7 +24,7 @@ a{color:inherit}
 header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px clamp(18px,5vw,64px)}
 .logo{font-family:'Bodoni Moda',serif;font-size:1.5rem;text-decoration:none;color:var(--gold2);font-style:italic}
 .hp{border-bottom:1px solid var(--gold);min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--gold2);letter-spacing:.08em}
-.panel{position:relative;z-index:2;margin:auto clamp(18px,5vw,64px) clamp(26px,5vw,60px) auto;width:min(480px,calc(100% - 36px));background:rgba(22,17,14,.72);backdrop-filter:blur(12px);border:1px solid var(--line);padding:clamp(24px,3.4vw,42px)}
+.panel{position:relative;z-index:2;margin:auto clamp(18px,5vw,64px) auto auto;width:min(480px,calc(100% - 36px));background:rgba(22,17,14,.72);backdrop-filter:blur(12px);border:1px solid var(--line);padding:clamp(24px,3.4vw,42px)}
 .k{letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:var(--gold)}
 h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.12;margin:12px 0 14px}
 h1 em{color:var(--gold2)}
@@ -111,10 +111,10 @@ let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('we
 if(!ok){host.classList.add('nogl')}else{
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
-r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.9;
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
 host.appendChild(r.domElement);
 const scene=new THREE.Scene();
-scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.5;
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.85;
 const cam=new THREE.PerspectiveCamera(30,1,.1,80);
 const key=new THREE.SpotLight(0xffe2b8,300,40,.6,.7);key.position.set(-5,9,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=5;scene.add(key);
 function wal(base,vert){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,256,256);
@@ -162,7 +162,7 @@ g.position.set(0,-2.2,0);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
 function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const a=w/h;
  cam.position.set(a>1.4?0:0,a>1.4?5:7,a>1.4?25:Math.max(27,21/a));
- if(a>1.4){g.position.set(-4.3,-2.2,0);g.scale.setScalar(.88)}else{g.position.set(0,.4,0);g.scale.setScalar(.8)}
+ if(a>1.4){g.position.set(-5.4,-1.2,0);g.scale.setScalar(.74)}else{g.position.set(0,.4,0);g.scale.setScalar(.8)}
  cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 const clock=new THREE.Clock();

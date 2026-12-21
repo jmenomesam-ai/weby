@@ -62,6 +62,7 @@ form button{min-height:52px;border:2px solid var(--rust);background:var(--rust);
 form button:hover{background:var(--ink);border-color:var(--ink)}
 footer{text-align:center;font-size:15px;color:var(--mute);padding:0 14px 90px}
 .fab{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.arch{max-height:480px;aspect-ratio:1/1.1;order:2}.card{grid-template-columns:1fr}.step{grid-template-columns:64px 1fr}.step b{font-size:44px}.steel{grid-template-columns:1fr}
 .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:52px;padding:0 24px;align-items:center;background:var(--rust);color:#fff6e8;font-weight:700;border-radius:6px;text-decoration:none;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}}
 </style>
@@ -85,10 +86,10 @@ footer{text-align:center;font-size:15px;color:var(--mute);padding:0 14px 90px}
 <div class="wrap story">
  <h2>Co všechno <i>vyrobím</i> ze železa a nerezu.</h2>
  <div class="steps">
-  <div class="step"><b>1</b><div><h3>Ploty a brány</h3><p>Zakázková výroba plotů a bran podle vašeho pozemku.</p></div></div>
-  <div class="step"><b>2</b><div><h3>Zábradlí a schodiště</h3><p>Zábradlí a schodiště pro domy, balkony i dvory.</p></div></div>
-  <div class="step"><b>3</b><div><h3>Ochranné mříže</h3><p>Mříže na okna a otvory, vyrobené na míru.</p></div></div>
-  <div class="step"><b>4</b><div><h3>Konstrukce</h3><p>Stavební a technologické konstrukce, svařování CO2.</p></div></div>
+  <div class="step"><b>1</b><div><h3>Ploty a brány</h3><p>Zakázková výroba plotů a bran.</p></div></div>
+  <div class="step"><b>2</b><div><h3>Zábradlí a schodiště</h3><p>Zábradlí a schodiště vyrobené na zakázku.</p></div></div>
+  <div class="step"><b>3</b><div><h3>Ochranné mříže</h3><p>Ochranné mříže vyrobené na míru.</p></div></div>
+  <div class="step"><b>4</b><div><h3>Konstrukce</h3><p>Ocelové konstrukce a svařování CO2.</p></div></div>
  </div>
  <div class="steel"><span class="note">i z nerezu</span><p>Všechny zmíněné druhy konstrukcí vyrábím i z nerez oceli.</p></div>
 </div>
@@ -124,7 +125,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){host.classList.add('nogl');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(max-width:820px)').matches?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(renderer.domElement);
@@ -154,15 +155,16 @@ if(renderer){
  const L=leaf(1),R=leaf(-1);L.position.x=-1.38;R.position.x=1.38;gate.add(L,R);
  for(const x of[-1.55,1.55]){const p=new THREE.Mesh(new RoundedBoxGeometry(.32,2.8,.32,3,.04),stone);p.position.set(x*1.0+(x<0?-.07:.07),1.4,0);p.castShadow=p.receiveShadow=true;gate.add(p);const cap=new THREE.Mesh(new RoundedBoxGeometry(.42,.09,.42,3,.03),stone);cap.position.set(p.position.x,2.82,0);cap.castShadow=true;gate.add(cap);const ball=new THREE.Mesh(new THREE.SphereGeometry(.1,20,16),iron);ball.position.set(p.position.x,2.96,0);ball.castShadow=true;gate.add(ball);}
  for(const s of[-1,1]){const w=new THREE.Mesh(new RoundedBoxGeometry(1.2,.9,.14,3,.02),stone);w.position.set(s*2.35,.45,0);w.castShadow=w.receiveShadow=true;gate.add(w);}
- const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.9?40:32;cam.updateProjectionMatrix();};
+ let redraw=null;
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.9?40:32;cam.updateProjectionMatrix();if(still&&redraw)redraw();};
  new ResizeObserver(resize).observe(host);resize();
  let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;});
  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
  const t0=performance.now();
  const draw=(t)=>{const open=still?.5:(Math.sin(t*.0006)*.5+.5)*1.0;L.rotation.y=open;R.rotation.y=-open;
-  const a=still?.2:mx*.5+Math.sin(t*.0003)*.15;cam.position.set(Math.sin(a)*8.8,2.2,Math.cos(a)*8.8);cam.lookAt(0,1.5,0);renderer.render(scene,cam);};
+  const a=still?.2:mx*.5+Math.sin(t*.0003)*.15;cam.position.set(Math.sin(a)*8.2,1.9,Math.cos(a)*8.2);cam.lookAt(0,1.25,0);renderer.render(scene,cam);};
  const tick=()=>{if(vis)draw(performance.now()-t0);requestAnimationFrame(tick);};
- draw(0);if(!still)tick();
+ draw(0);redraw=()=>draw(0);if(!still)tick();
 }
 </script>
 </body>

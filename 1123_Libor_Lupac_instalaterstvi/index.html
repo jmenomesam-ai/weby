@@ -22,7 +22,7 @@ a{color:inherit}
 .tel-s{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:30px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
 .tel-s:hover{background:var(--ink);color:#fff}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(16px,4vw,64px);padding:0 clamp(16px,4vw,56px)}
-.pin{position:sticky;top:0;height:100vh;max-height:880px;align-self:start}
+.pin{position:sticky;top:12px;height:min(calc(100vh - 160px),760px);min-height:460px;align-self:start}
 .stage{position:absolute;inset:20px 0 20px 0;border-radius:200px 200px 28px 28px;background:linear-gradient(180deg,#e5ece0 0,#d3dfcb 60%,var(--wood) 60%,#e4cfae 100%);overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage .fb{position:absolute;inset:0;display:grid;place-items:center}
@@ -84,7 +84,7 @@ footer{padding:30px 16px 100px;text-align:center;font-size:15px;opacity:.7}
 <ol class="steps">
 <li><b>1</b><div><h3>Zavoláte nebo napíšete</h3><p>Popíšete, co je potřeba udělat.</p></div></li>
 <li><b>2</b><div><h3>Domluvíte se</h3><p>Společně se dohodnete na dalším postupu.</p></div></li>
-<li><b>3</b><div><h3>Práce je hotová</h3><p>Instalatérské práce nabízíme jako službu pro vás.</p></div></li>
+<li><b>3</b><div><h3>Práce podle domluvy</h3><p>Instalatérské práce proběhnou tak, jak se dohodnete.</p></div></li>
 </ol>
 </section>
 <section id="kontakt">
@@ -119,7 +119,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(err){renderer=null}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 host.appendChild(renderer.domElement);
@@ -127,7 +127,7 @@ const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
 const cam=new THREE.PerspectiveCamera(30,1,0.1,60);cam.position.set(0,3.3,10.5);
 const sun=new THREE.DirectionalLight(0xfff6e8,2.4);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
-Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-4});scene.add(sun);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-4});scene.add(sun,new THREE.HemisphereLight(0xffffff,0xd9c9a8,1.3));
 const world=new THREE.Group();scene.add(world);
 const chrome=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0.95,roughness:0.22,clearcoat:0.6,envMapIntensity:2.2});
 const ceramic=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.2,clearcoat:1,clearcoatRoughness:0.08});
@@ -160,7 +160,7 @@ const drops=[];for(let i=0;i<7;i++){const d=new THREE.Mesh(new THREE.SphereGeome
 const rings=[];for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.RingGeometry(0.9,1,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.5,side:THREE.DoubleSide,depthWrite:false}));r.rotation.x=-Math.PI/2;r.position.set(0,0.15,-0.12);world.add(r);rings.push(r)}
 const water=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshPhysicalMaterial({color:0xd5ebff,roughness:0.05,transmission:0.6,transparent:true,opacity:0.55}));water.rotation.x=-Math.PI/2;water.position.set(0,0.14,0.0);water.scale.set(1.0,0.82,1);world.add(water);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.ShadowMaterial({opacity:0.14}));ground.rotation.x=-Math.PI/2;ground.position.y=-0.64;ground.receiveShadow=true;world.add(ground);
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<0.8?11.5:w/h<1?10.5:9.5;cam.position.y=2.6;cam.lookAt(0,0.9,0);cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<0.8?12.5:w/h<1?12:10.5;cam.position.y=2.6;cam.lookAt(0,0.9,0);cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
 function draw(t){world.rotation.y=Math.sin(t*0.0004)*0.3+mx*0.5-0.9;

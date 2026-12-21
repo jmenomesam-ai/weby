@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluger ART – svatební fotograf a kameraman | Olomouc</title>
+<meta name="description" content="Fluger ART: Ivo a Vojta, svatební fotograf a kameraman z Olomouce. Fotky a videa ze svateb a dalších akcí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#141233;--bg2:#1d1a4a;--line:#ffffff1f;--gold:#f2cf8e;--lilac:#b7a8ff;--txt:#ece9ff;--mute:#a7a3cf}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.bar{background:#0b0a22;color:var(--mute);text-align:center;font-size:.82rem;padding:.45rem 1rem;border-bottom:1px solid var(--line)}
+header{position:absolute;top:34px;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);gap:1rem;flex-wrap:wrap}
+.logo{font-family:'Bodoni Moda',serif;font-size:1.5rem;text-decoration:none;letter-spacing:.04em}
+.logo b{color:var(--gold);font-weight:400;font-style:italic}
+.hcall{border:1px solid var(--gold);color:var(--gold);text-decoration:none;padding:0 1.3rem;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;font-weight:500;white-space:nowrap}
+.hero{position:relative;height:min(100vh,860px);min-height:600px;background:radial-gradient(ellipse at 70% 40%,#3a2f8a 0,#1d1a4a 40%,#141233 75%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{display:none;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+.copy{position:absolute;left:clamp(1rem,6vw,6rem);bottom:12%;max-width:34rem;z-index:3}
+.copy .k{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--gold)}
+h1{font-size:clamp(2.8rem,7vw,5.6rem);margin:.8rem 0 1rem}
+h1 i{color:var(--lilac)}
+.copy p{color:var(--mute);font-size:1.1rem;max-width:28rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.8rem;border-radius:99px;background:var(--gold);color:#201a3a;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;margin-top:1.4rem}
+.btn:hover{background:#fff}
+.rail{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:4.5rem clamp(1rem,5vw,4rem) 2rem;-webkit-overflow-scrolling:touch}
+.panel{flex:0 0 min(78vw,420px);scroll-snap-align:start;border:1px solid var(--line);border-radius:28px;padding:2.2rem;background:linear-gradient(160deg,#25216b66,#14123300);min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.panel span{font-family:'Bodoni Moda',serif;font-style:italic;font-size:3.2rem;color:var(--gold);line-height:1}
+.panel h2{font-size:1.9rem;margin:1rem 0 .5rem}
+.panel p{color:var(--mute)}
+.hint{text-align:center;color:var(--mute);font-size:.85rem;padding-bottom:3rem}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,5vw,5rem);max-width:1100px;margin:auto;padding:3rem clamp(1rem,5vw,3rem) 5rem;align-items:center}
+.pic{aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 12px #f2cf8e18,0 30px 80px #0008}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.about h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:1rem}
+.about p{color:var(--mute);font-size:1.1rem;margin-bottom:.9rem}
+.contact{background:#0d0b28;border-top:1px solid var(--line);padding:5rem clamp(1rem,5vw,3rem) 6rem}
+.cin{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:.8rem}
+.tel{display:block;font-family:'Bodoni Moda',serif;font-size:clamp(1.5rem,5.4vw,3.1rem);color:var(--gold);text-decoration:none;white-space:nowrap;margin:.5rem 0 1rem}
+.cin p{margin:.3rem 0;color:var(--mute)}.cin a.m{color:var(--txt);font-weight:500;border-bottom:1px solid var(--gold)}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-size:.9rem;color:var(--mute)}
+input,textarea{font:inherit;color:var(--txt);background:#ffffff0d;border:1px solid #ffffff33;border-radius:14px;padding:.8rem 1rem;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+footer{text-align:center;font-size:.85rem;color:var(--mute);padding:1rem 1rem 5rem;background:#0d0b28}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;min-height:54px;padding:0 1.4rem;align-items:center;border-radius:99px;background:var(--gold);color:#201a3a;font-weight:600;text-decoration:none;box-shadow:0 10px 30px #0008}
+@media(max-width:800px){.about,.cin{grid-template-columns:1fr}.pic{max-width:300px;margin:auto}.copy{bottom:6%;right:1rem}.fab{display:inline-flex}.hero{height:min(92vh,760px)}}
+@media(max-width:480px){.hcall{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Fluger ART – návrh k nezávaznému posouzení</div>
+<div class="hero">
+  <header><a class="logo" href="#">Fluger <b>ART</b></a><a class="hcall" href="tel:+420737512332">+420 737 512 332</a></header>
+  <div id="scene" role="img" aria-label="Fotoaparát s objektivem a světelné bokeh kruhy">
+    <svg class="fb" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="#1d1a4a"/><circle cx="560" cy="120" r="50" fill="#f2cf8e" opacity=".3"/><circle cx="680" cy="330" r="70" fill="#b7a8ff" opacity=".25"/><rect x="420" y="180" width="260" height="160" rx="26" fill="#2b2a3d" stroke="#8a86b0" stroke-width="3"/><circle cx="550" cy="270" r="62" fill="#0e0e1c" stroke="#bbb8e0" stroke-width="6"/><circle cx="550" cy="270" r="30" fill="#304a8a"/></svg>
+  </div>
+  <div class="copy">
+    <div class="k">Svatební fotograf a kameraman · Olomouc</div>
+    <h1>Co není vidět na <i>první pohled</i></h1>
+    <p>Jsme Ivo a Vojta. Hledáme krásu světa a života a zaznamenáváme ji pro radost všech.</p>
+    <a class="btn" href="tel:+420737512332">Zavolat</a>
+  </div>
+</div>
+<main>
+<div class="rail" tabindex="0" aria-label="Co děláme">
+  <div class="panel"><div><span>01</span><h2>Svatby</h2><p>Fotky i video ze svatebního dne.</p></div></div>
+  <div class="panel"><div><span>02</span><h2>Další akce</h2><p>Fotky a videa i z jiných akcí, nejen ze svateb.</p></div></div>
+  <div class="panel"><div><span>03</span><h2>Dva pohledy</h2><p>Fotograf a kameraman v jednom týmu: Ivo a Vojta.</p></div></div>
+</div>
+<p class="hint">← posuňte →</p>
+
+<section class="about">
+  <div class="pic"><img src="https://d48-a.sdn.cz/d_48/c_img_QQ_4/RbiT6D.jpeg?fl=res,1200,,3" alt="Fotograf s fotoaparátem v ruce" loading="lazy"></div>
+  <div>
+    <h2>Dívat se hledáčkem</h2>
+    <p>Baví nás sledovat svět hledáčkem kamery a videa, všímat si toho, co není vidět na první pohled, hledat krásu světa a života.</p>
+    <p>Hledáme cesty, jak ji zaznamenat a uchovat pro radost všech.</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cin">
+    <div>
+      <h2>Domluvme se</h2>
+      <a class="tel" href="tel:+420737512332">+420 737 512 332</a>
+      <p><a class="m" href="mailto:flugerart@gmail.com">flugerart@gmail.com</a></p>
+      <p>Lermontovova 1232/23, 779 00 Olomouc, Hodolany</p>
+      <p><a class="m" href="https://mapy.cz/zakladni?q=Lermontovova%201232%2F23%2C%20779%2000%20Olomouc">Zobrazit na Mapy.cz</a></p>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva (datum, místo, o co jde)<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© Fluger ART · Lermontovova 1232/23, Olomouc</footer>
+<a class="fab" href="tel:+420737512332" aria-label="Zavolat">☎ Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('msg');
+location.href='mailto:flugerart@gmail.com?subject='+encodeURIComponent('Poptávka z webu – Fluger ART')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}else{start();}
+function start(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  scene.environmentIntensity=0.8;
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,80);
+  const key=new THREE.DirectionalLight(0xcdbdff,2.2);key.position.set(-4,5,6);scene.add(key);
+  const rim=new THREE.PointLight(0xf2cf8e,40,20);rim.position.set(4,2,-3);scene.add(rim);
+  const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
+  const cam=new THREE.Group();scene.add(cam);
+  const black=new THREE.MeshPhysicalMaterial({color:0x1a1a22,roughness:0.42,metalness:0.6,clearcoat:0.5});
+  const silver=new THREE.MeshPhysicalMaterial({color:0xc9c8d8,roughness:0.25,metalness:1});
+  const rubber=new THREE.MeshStandardMaterial({color:0x0e0e12,roughness:0.9});
+  // tělo
+  const body=new THREE.Mesh(new RoundedBoxGeometry(4.2,2.5,1.5,8,0.22),black);cam.add(body);
+  const top=new THREE.Mesh(new RoundedBoxGeometry(2.6,0.3,1.2,6,0.1),silver);top.position.set(-0.4,1.3,0);cam.add(top);
+  const grip=new THREE.Mesh(new RoundedBoxGeometry(1.2,2.3,1.1,8,0.3),rubber);grip.position.set(-1.9,0,0.55);cam.add(grip);
+  const dial=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.22,48),silver);dial.position.set(0.9,1.5,0);cam.add(dial);
+  const shutter=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.19,0.16,32),new THREE.MeshStandardMaterial({color:0xd74e4e,roughness:0.35,metalness:0.4}));shutter.position.set(-1.7,1.48,0.4);cam.add(shutter);
+  const evf=new THREE.Mesh(new RoundedBoxGeometry(0.9,0.5,0.5,5,0.12),black);evf.position.set(0.3,1.55,-0.55);cam.add(evf);
+  // objektiv (Lathe): osa Y, pak otočit k divákovi
+  const lensProfile=[[0,-1.1],[0.82,-1.1],[0.86,-1.05],[0.86,-0.5],[0.9,-0.46],[0.9,-0.1],[0.86,-0.06],[0.86,0.3],[0.95,0.34],[0.95,0.75],[0.9,0.8],[0.9,1.1],[0.78,1.14],[0.68,1.1],[0.62,1.0],[0.62,0.9],[0,0.9]];
+  const lens=new THREE.Mesh(new THREE.LatheGeometry(V(lensProfile),96),black);lens.rotation.x=Math.PI/2;lens.position.set(0.6,0,1.9);cam.add(lens);
+  // kroužek zaostření (rýhy)
+  for(let i=0;i<26;i++){const a=i/26*Math.PI*2;const r=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.34,0.05),rubber);r.position.set(0.6+Math.cos(a)*0.96,Math.sin(a)*0.96,1.9+0.55);r.rotation.z=a;cam.add(r);}
+  const ringRed=new THREE.Mesh(new THREE.TorusGeometry(0.9,0.025,16,96),new THREE.MeshStandardMaterial({color:0xd74e4e,roughness:0.4}));ringRed.position.set(0.6,0,1.9+0.15);cam.add(ringRed);
+  // sklo
+  const glass=new THREE.Mesh(new THREE.SphereGeometry(0.6,64,32,0,Math.PI*2,0,Math.PI/2.4),new THREE.MeshPhysicalMaterial({color:0x14204a,roughness:0.02,metalness:0.2,clearcoat:1,clearcoatRoughness:0,iridescence:1,iridescenceIOR:1.8,envMapIntensity:3}));
+  glass.rotation.x=Math.PI/2;glass.position.set(0.6,0,1.9+1.02-0.3);cam.add(glass);
+  const glass2=new THREE.Mesh(new THREE.CircleGeometry(0.4,48),new THREE.MeshBasicMaterial({color:0x6a7de0,transparent:true,opacity:0.35}));glass2.position.set(0.6,0,1.9+1.28);cam.add(glass2);
+  // sluneční clona
+  const hood=new THREE.Mesh(new THREE.LatheGeometry(V([[1.0,0.9],[1.08,0.9],[1.2,1.8],[1.14,1.8],[1.0,1.0]]),96,0,Math.PI*2),rubber);hood.material.side=THREE.DoubleSide;hood.rotation.x=Math.PI/2;hood.position.set(0.6,0,1.9+0.9);cam.add(hood);
+  cam.traverse(o=>{if(o.isMesh){o.castShadow=false;}});
+  cam.position.set(1.9,0,0);cam.rotation.set(0.12,-0.5,0);
+  // bokeh
+  const bok=[];const cols=[0xf2cf8e,0xb7a8ff,0xff9fc0,0x9fd0ff];
+  const bg=new THREE.CircleGeometry(1,48);
+  for(let i=0;i<26;i++){const m=new THREE.Mesh(bg,new THREE.MeshBasicMaterial({color:cols[i%4],transparent:true,opacity:0.12+(i%5)*0.05,blending:THREE.AdditiveBlending,depthWrite:false}));
+    const s=0.25+((i*41)%10)/10*0.9;m.scale.setScalar(s);m.position.set(-9+((i*53)%100)/100*18,-4+((i*29)%100)/100*8,-6-((i*17)%10)*0.6);scene.add(m);bok.push({m,sp:0.1+(i%7)*0.03,ph:i});}
+  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const wide=w/h>1.3;const d=wide?17:25;camera.position.set(0,0.4,d);camera.lookAt(wide?2.2:0,wide?0:2.2,0);cam.position.set(wide?5.2:1.2,wide?0:3.4,0);}
+  new ResizeObserver(size).observe(host);size();
+  let mx=0,my=0,sx=0,sy=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;},{passive:true});
+  const clock=new THREE.Clock();
+  function update(t){
+    sx+=(mx-sx)*0.05;sy+=(my-sy)*0.05;
+    cam.rotation.y=-0.5+Math.sin(t*0.4)*0.25+sx*0.5;cam.rotation.x=0.12+sy*0.25;
+    bok.forEach(b=>{b.m.position.y+=Math.sin(t*b.sp+b.ph)*0.002;b.m.position.x+=Math.cos(t*b.sp*0.7+b.ph)*0.0015;});
+  }
+  function tick(){update(clock.getElapsedTime());renderer.render(scene,camera);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){update(1);renderer.render(scene,camera);}else{tick();}
+}
+</script>
+</body>
+</html>

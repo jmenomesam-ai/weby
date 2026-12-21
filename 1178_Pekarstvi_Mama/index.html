@@ -170,7 +170,7 @@ function crust() {
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   host.appendChild(renderer.domElement);
@@ -236,7 +236,7 @@ function start() {
   const m = { x: 0, tx: 0, y: 0, ty: 0 };
   addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; m.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  new ResizeObserver(resize).observe(host); resize();
+  new ResizeObserver(() => { resize(); if (still) tick(); }).observe(host); resize();
 
   const clock = new THREE.Clock();
   function tick() {
@@ -246,7 +246,7 @@ function start() {
     const p = pg.attributes.position;
     seeds.forEach((s, i) => { const y = 5 - ((t * s.v * 3 + s.ph) % 5); p.setXYZ(i, s.x + Math.sin(t * 0.5 + s.ph) * 0.3, y, s.z); });
     p.needsUpdate = true;
-    camera.position.set(0, 8.2 - m.y * 1.5, 15.2); camera.lookAt(0, 0.4, 0);
+    camera.position.set(0, 8.6 - m.y * 1.5, 16.8); camera.lookAt(0, 0.4, 0);
     renderer.render(scene, camera);
     if (!still) requestAnimationFrame(tick);
   }

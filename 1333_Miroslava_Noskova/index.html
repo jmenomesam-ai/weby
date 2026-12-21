@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miroslava Nosková – kovoobrábění · Drozdov</title>
+<meta name="description" content="Nabídka kovoobráběčských prací. Miroslava Nosková, Drozdov 77.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--coal:#141414;--coal2:#1d1c1a;--coal3:#272522;--brass:#c8a35b;--brass2:#ecd08e;--tx:#ece5d5;--mut:#a59d8b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--coal);color:var(--tx);line-height:1.65;font-size:18px;overflow-x:hidden}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px;border-radius:4px}
+.strip{background:var(--brass);color:#1a1509;font-size:13px;font-weight:600;text-align:center;padding:6px 12px;line-height:1.35}
+.hero{position:relative;min-height:max(700px,calc(100vh - 30px));background:radial-gradient(ellipse at 68% 45%,#3c372d 0%,#1b1a18 50%,#0e0e0d 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center}.fb svg{width:min(60%,420px)}
+#scene.ready .fb{display:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,13,.9) 0%,rgba(14,14,13,.5) 34%,transparent 58%);pointer-events:none}
+header{position:absolute;z-index:10;left:0;right:0;top:0;padding:22px max(26px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mono{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Bodoni Moda';font-size:20px}
+.mono i{width:38px;height:38px;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-style:italic;color:var(--brass2);font-size:17px}
+.tel{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border:1.5px solid var(--brass);border-radius:99px;color:var(--brass2);text-decoration:none;font-weight:600;white-space:nowrap;background:rgba(14,14,13,.5);backdrop-filter:blur(6px)}
+.tel:hover{background:var(--brass);color:#1a1509}
+.copy{position:absolute;z-index:5;left:max(26px,calc((100vw - 1240px)/2));bottom:70px;max-width:560px}
+.kick{font-size:12.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+h1{font-size:clamp(44px,6.4vw,92px);margin:16px 0 20px}
+h1 em{color:var(--brass2)}
+.lead{color:#cbc3b0;font-size:19px;max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--brass);transition:.2s}
+.btn.g{background:linear-gradient(135deg,var(--brass2),var(--brass));color:#1a1509}.btn.g:hover{filter:brightness(1.1)}
+.btn.o{color:var(--brass2)}.btn.o:hover{background:rgba(200,163,91,.15)}
+section{padding:96px 26px}
+.wrap{max-width:1140px;margin:0 auto}
+.state{background:var(--coal2);border-top:1px solid rgba(200,163,91,.3);text-align:center}
+.state h2{font-size:clamp(32px,5vw,64px);max-width:15em;margin:16px auto 0}
+.state h2 em{color:var(--brass2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:70px;text-align:left}
+.st{padding:0 34px;border-left:1px solid rgba(200,163,91,.35)}
+.st:first-child{border-left:0;padding-left:0}
+.st b{font-family:'Bodoni Moda';font-size:56px;color:var(--brass);font-weight:500;display:block;line-height:1;margin-bottom:12px}
+.st h3{font-size:26px;margin-bottom:8px}
+.st p{color:var(--mut)}
+.contact{background:linear-gradient(180deg,var(--coal2),#0d0d0c)}
+.cbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;border:1.5px solid rgba(200,163,91,.5);border-radius:28px;padding:52px;background:rgba(39,37,34,.55)}
+.cbox h2{font-size:clamp(32px,4vw,52px);margin:12px 0 24px}
+.bigtel{display:block;font-family:'Bodoni Moda';font-size:clamp(34px,5.4vw,66px);color:var(--brass2);text-decoration:none;line-height:1;margin-bottom:26px;white-space:nowrap}
+.bigtel:hover{color:#fff}
+ul{list-style:none;display:grid;gap:14px}
+ul b{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+ul a{text-underline-offset:4px;overflow-wrap:anywhere}
+form{display:grid;gap:14px;align-content:start}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+input,textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--tx);background:#171614;border:1.5px solid #3d392f;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:112px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--brass);outline:0}
+form button{font:inherit;min-height:52px;border:0;border-radius:99px;font-weight:600;background:linear-gradient(135deg,var(--brass2),var(--brass));color:#1a1509;cursor:pointer}
+form button:hover{filter:brightness(1.1)}
+footer{padding:26px;text-align:center;font-size:13.5px;color:var(--mut);border-top:1px solid #2a2720}
+.float{display:none}
+@media(max-width:860px){
+ header{padding:14px 18px;top:46px}.mono{font-size:17px}.tel span{display:none}.tel{padding:0 16px}
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:340px;order:1;margin-top:60px}
+ .hero:after{display:none}
+ .copy{position:relative;order:2;left:auto;bottom:auto;padding:12px 20px 52px;max-width:none}
+ section{padding:64px 20px}
+ .steps{grid-template-columns:minmax(0,1fr);margin-top:44px;gap:30px}
+ .st,.st:first-child{padding:0;border-left:0;border-top:1px solid rgba(200,163,91,.35);padding-top:24px}.st:first-child{border-top:0;padding-top:0}
+ .cbox{grid-template-columns:minmax(0,1fr);gap:34px;padding:28px 20px}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:54px;padding:0 24px;border-radius:99px;align-items:center;background:linear-gradient(135deg,var(--brass2),var(--brass));color:#1a1509;font-weight:600;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+}
+@media(max-width:420px){body{font-size:17px}.bigtel{font-size:31px}h1{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Miroslava Nosková – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" role="img" aria-label="3D model ozubeného kola s mosaznou hřídelí"><div class="fb"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="none" stroke="#c8a35b" stroke-width="10" stroke-dasharray="14 8"/><circle cx="100" cy="100" r="44" fill="#272522" stroke="#c8a35b" stroke-width="3"/><circle cx="100" cy="100" r="14" fill="#ecd08e"/></svg></div></div>
+ <header>
+  <a class="mono" href="#top" aria-label="Miroslava Nosková, nahoru"><i>M</i>Miroslava Nosková</a>
+  <a class="tel" href="tel:+420728331179" aria-label="Zavolat 728 331 179">☎ <span>728 331 179</span></a>
+ </header>
+ <div class="copy" id="top">
+  <div class="kick">Kovoobrábění · Drozdov</div>
+  <h1>Kov, který dostane <em>tvar</em></h1>
+  <p class="lead">Nabídka kovoobráběčských prací. Pošlete zadání nebo zavolejte a domluvíme se.</p>
+  <div class="cta"><a class="btn g" href="tel:+420728331179">Zavolat 728 331 179</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div>
+ </div>
+</div>
+<main>
+<section class="state"><div class="wrap">
+ <div class="kick">Jak to chodí</div>
+ <h2>Od <em>zadání</em> k hotovému dílu</h2>
+ <div class="steps">
+  <div class="st"><b>I</b><h3>Ozvěte se</h3><p>Zavolejte nebo napište, co potřebujete.</p></div>
+  <div class="st"><b>II</b><h3>Domluvte zadání</h3><p>Společně projdeme, co a jak se má vyrobit.</p></div>
+  <div class="st"><b>III</b><h3>Převezměte dílo</h3><p>Hotové kovoobráběčské práce si vyzvednete osobně.</p></div>
+ </div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap"><div class="cbox">
+ <div>
+  <div class="kick">Kontakt</div>
+  <h2>Zavolejte nebo napište</h2>
+  <a class="bigtel" href="tel:+420728331179">728 331 179</a>
+  <ul>
+   <li><b>E-mail</b><a href="mailto:mirka.noskova@seznam.cz">mirka.noskova@seznam.cz</a></li>
+   <li><b>Adresa</b>Drozdov 77, 789 01<br><a href="https://mapy.cz/zakladni?q=Drozdov%2077%2C%20789%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></li>
+  </ul>
+ </div>
+ <form id="f" novalidate>
+  <label>Jméno<input name="jm" autocomplete="name"></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Co potřebujete?<textarea name="zp"></textarea></label>
+  <button type="submit">Připravit e-mail</button>
+ </form>
+</div></div></section>
+</main>
+<footer>Ukázka nového webu · Miroslava Nosková</footer>
+<a class="float" href="tel:+420728331179">☎ Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zp');
+location.href='mailto:mirka.noskova@seznam.cz?subject='+encodeURIComponent('Poptávka – kovoobrábění')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{init();}catch(err){console.warn('3D nelze spustit',err);}
+function gearShape(teeth,rIn,rOut,hole){
+  const s=new THREE.Shape();const n=teeth*4;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const ph=i%4;
+    const r=(ph===1||ph===2)?rOut:rIn;
+    const aa=a+(ph===1?-.012:ph===2?.012:0);
+    const x=Math.cos(aa)*r,y=Math.sin(aa)*r;
+    if(i===0)s.moveTo(x,y);else s.lineTo(x,y);}
+  s.closePath();
+  const h=new THREE.Path();h.absarc(0,0,hole,0,Math.PI*2,true);s.holes.push(h);
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const w=new THREE.Path();w.absarc(Math.cos(a)*(rIn*.62),Math.sin(a)*(rIn*.62),rIn*.17,0,Math.PI*2,true);s.holes.push(w);}
+  return s;
+}
+function init(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  scene.environmentIntensity=.6;
+  const camera=new THREE.PerspectiveCamera(30,1,.1,60);
+  const key=new THREE.SpotLight(0xffe2b0,260,40,.5,.6,1.4);key.position.set(-3,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0005;key.shadow.radius=5;scene.add(key,key.target);
+  const rim=new THREE.DirectionalLight(0x88a8ff,.7);rim.position.set(5,3,-6);scene.add(rim);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshStandardMaterial({color:0x1b1916,metalness:.6,roughness:.35}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  for(const r of[4.4,4.55]){const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.014,8,128),new THREE.MeshStandardMaterial({color:0xc8a35b,metalness:1,roughness:.25,emissive:0x4a3a12}));ring.rotation.x=Math.PI/2;ring.position.y=.01;scene.add(ring);}
+  const M={
+    brass:new THREE.MeshPhysicalMaterial({color:0xd2a94f,metalness:1,roughness:.2,clearcoat:.3}),
+    steel:new THREE.MeshPhysicalMaterial({color:0xc4c8cf,metalness:1,roughness:.2}),
+    dark:new THREE.MeshStandardMaterial({color:0x2a2a2e,metalness:.9,roughness:.35})
+  };
+  const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m;};
+  const asm=new THREE.Group();scene.add(asm);
+  // velké kolo
+  const gA=new THREE.Group();
+  const g1=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(gearShape(24,1.5,1.78,.36),{depth:.4,bevelEnabled:true,bevelThickness:.035,bevelSize:.03,bevelSegments:3}),M.steel));
+  g1.position.z=-.2;gA.add(g1);
+  gA.position.set(0,2.0,0);asm.add(gA);
+  // malé kolo
+  const gB=new THREE.Group();
+  const g2=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(gearShape(12,.72,.9,.2),{depth:.4,bevelEnabled:true,bevelThickness:.03,bevelSize:.025,bevelSegments:3}),M.brass));
+  g2.position.z=-.2;gB.add(g2);
+  gB.position.set(2.48,2.0,0);asm.add(gB);
+  // soustružená hřídel
+  const prof=[[0,-1.3],[.3,-1.3],[.3,-.9],[.42,-.85],[.42,-.55],[.3,-.5],[.3,.5],[.42,.55],[.42,.65],[.3,.7],[.3,1.15],[.24,1.2],[0,1.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const shaft=sh(new THREE.Mesh(new THREE.LatheGeometry(prof,64),M.brass));shaft.rotation.x=Math.PI/2;gA.add(shaft);
+  const shaft2=sh(new THREE.Mesh(new THREE.LatheGeometry(prof.map(v=>new THREE.Vector2(v.x*.55,v.y*.8)),48),M.steel));shaft2.rotation.x=Math.PI/2;gB.add(shaft2);
+  // matice
+  const nut=sh(new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.22,6),M.steel));nut.rotation.x=Math.PI/2;nut.position.z=.58;gA.add(nut);
+  // podstavec – deska
+  const plate=sh(new THREE.Mesh(new RoundedBoxGeometry(6.8,.26,2.6,5,.1),M.dark));plate.position.set(1.24,.13,0);asm.add(plate);
+  const post1=sh(new THREE.Mesh(new RoundedBoxGeometry(.5,1.4,.5,4,.12),M.dark));post1.position.set(0,.9,-.9);asm.add(post1);
+  const post2=sh(new THREE.Mesh(new RoundedBoxGeometry(.4,1.4,.4,4,.1),M.dark));post2.position.set(2.48,.9,-.9);asm.add(post2);
+  // pozice: kola nad deskou
+  asm.position.set(-1.2,0,0);
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth||900,h=host.clientHeight||600;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function frame(now){
+    const t=reduce?3.2:now/1000;
+    gA.rotation.z=t*.28;gB.rotation.z=-t*.56+Math.PI/12;
+    asm.rotation.y=-.5+Math.sin(t*.2)*.28+mx*.4;
+    const w=host.clientWidth,wide=w>860;
+    camera.position.set(0,wide?4.6-my*.8:4.2,wide?16:w<420?19:16);camera.lookAt(wide?1.3:.6,1.7,0);
+    if(wide)camera.setViewOffset(w,host.clientHeight,-w*.3,0,w,host.clientHeight);
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  host.classList.add('ready');
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

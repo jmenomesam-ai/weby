@@ -200,7 +200,7 @@ function carpetCanvas(dirty){
 try{
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   const mobile=innerWidth<700;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   renderer.localClippingEnabled=true;
@@ -240,7 +240,7 @@ try{
   const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,2.4,24),new THREE.MeshPhysicalMaterial({color:0xdfe9ff,metalness:.9,roughness:.2}));
   pipe.position.set(.15,1.2,0);pipe.rotation.z=-.12;pipe.castShadow=true;wand.add(pipe);
   const grip=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.5,6,16),blue);grip.position.set(.46,2.5,0);grip.rotation.z=-.12;wand.add(grip);
-  let hose=null;const hoseEnd=new THREE.Vector3(5.2,2.2,-2);
+  let hose=null;const hoseEnd=new THREE.Vector3(3.9,2.0,-2.6);
   const hoseMat=new THREE.MeshStandardMaterial({color:0x0a1c4a,roughness:.5});
 
   // bubbles
@@ -253,7 +253,7 @@ try{
   addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
   function size(){
     const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-    cam.userData.fit=w/h<0.9?2.1:(w/h<1.4?1.02:1);cam.updateProjectionMatrix();
+    cam.userData.fit=w/h<0.9?1.7:(w/h<1.4?1.02:1.3);cam.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(host);size();
 
@@ -262,7 +262,7 @@ try{
     mx+=(tx-mx)*.04;my+=(ty-my)*.04;
     const fit=cam.userData.fit;
     const wide=host.clientWidth/host.clientHeight>1.4;
-    const shift=wide?-2.7:0;
+    const shift=wide?-3.5:0;
     cam.position.set(shift+mx*1.4,8.6*fit+my*.6,12.2*fit);cam.lookAt(shift,0,.3);
     // sweep
     const ph=(Math.sin(t*.00035)*.5+.5);

@@ -75,6 +75,7 @@ footer{background:#0d0e10;color:#8d9096;font-size:13px;padding:22px 0 90px}
  .sh,.rent,.cgrid{grid-template-columns:1fr}.cell{grid-column:span 12}
  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:52px;padding:0 22px;align-items:center;background:var(--red);color:#fff;font-weight:800;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(min-width:861px) and (max-width:1100px){.cell{grid-column:span 6}}
 </style>
 </head>
@@ -95,7 +96,7 @@ footer{background:#0d0e10;color:#8d9096;font-size:13px;padding:22px 0 90px}
  <div class="hr">
   <div id="scene"></div>
   <svg class="fb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e7e5de"/><rect x="90" y="60" width="220" height="200" fill="#d8b89a"/><g stroke="#8c9399" stroke-width="5" fill="none"><path d="M70 40v230M170 40v230M270 40v230M330 40v230M70 120h260M70 200h260M70 40h260M70 120l100 80M170 120l100 80"/></g></svg>
-  <div class="tag">Pohyblivý 3D model lešení – myší ho natočíte</div>
+  <div class="tag">3D model lešení – natočíte ho myší</div>
  </div>
 </div>
 
@@ -103,11 +104,11 @@ footer{background:#0d0e10;color:#8d9096;font-size:13px;padding:22px 0 90px}
  <div class="sh"><span>Co děláme</span><h2>Práce ve výšce, <em>od základu po poslední nátěr.</em></h2></div>
  <div class="grid">
   <div class="cell"><b>01</b><h3>Lešenářské práce</h3><p>Postavíme lešení pro fasády, střechy i opravy domů.</p></div>
-  <div class="cell"><b>02</b><h3>Zateplování fasád</h3><p>Zateplení fasády a nátěry fasád včetně příprav ve výšce.</p></div>
+  <div class="cell"><b>02</b><h3>Zateplování fasád</h3><p>Zateplování fasád domů a dalších budov.</p></div>
   <div class="cell"><b>03</b><h3>Malířské práce</h3><p>Malířské práce uvnitř i vně budov.</p></div>
-  <div class="cell"><b>04</b><h3>Natěračské práce</h3><p>Nátěry střech a konstrukcí.</p></div>
-  <div class="cell"><b>05</b><h3>Nátěry fasád</h3><p>Nový nátěr, který dům ochrání i prosvětlí.</p></div>
-  <div class="cell"><b>06</b><h3>Vysokotlaké čištění</h3><p>K dispozici vysokotlak na přípravu povrchů.</p></div>
+  <div class="cell"><b>04</b><h3>Natěračské práce</h3><p>Natěračské práce podle vašeho zadání.</p></div>
+  <div class="cell"><b>05</b><h3>Pronájem lešení</h3><p>Lešení si můžete také půjčit.</p></div>
+  <div class="cell"><b>06</b><h3>Vysokotlak a řezačka</h3><p>Půjčíme i vysokotlak a řezačku Storch.</p></div>
  </div>
 </div></section>
 
@@ -148,7 +149,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){host.classList.add('nogl');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(max-width:860px)').matches?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -191,7 +192,8 @@ if(renderer){
  const lad=new THREE.Group();for(const s of[-.22,.22])lad.add(tube(v(s,0,0),v(s,1.9,0),.025,redM));for(let k=1;k<7;k++)lad.add(tube(v(-.22,k*.27,0),v(.22,k*.27,0),.018,redM));lad.position.set(bw*1.5-.7,.15,.1);lad.rotation.x=.08;rig.add(lad);
  // patky
  for(let i=0;i<=bays;i++)for(const z of[0,-dz]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,.05,24),steel);p.position.set(-bays*bw/2+i*bw,.025,z);p.castShadow=true;rig.add(p);}
- const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.9?48:34;cam.updateProjectionMatrix();};
+ let redraw=null;
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.9?48:34;cam.updateProjectionMatrix();if(still&&redraw)redraw();};
  new ResizeObserver(resize).observe(host);resize();
  let mx=0,my=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
@@ -201,7 +203,7 @@ if(renderer){
   const k=still?.8:(Math.sin(t*.0004)*.5+.5);paint.scale.y=.2+k*5.1;
   renderer.render(scene,cam);};
  const tick=()=>{if(vis)draw(performance.now()-t0);requestAnimationFrame(tick);};
- draw(0);if(!still)tick();
+ draw(0);redraw=()=>draw(0);if(!still)tick();
 }
 </script>
 </body>

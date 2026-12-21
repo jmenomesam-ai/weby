@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Čištění koberců a sedacích souprav – Jana Blinková, Uničov</title>
+<meta name="description" content="Jana Blinková, Uničov: čištění koberců a sedacích souprav. Zavolejte na +420 603 244 281.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--bg:#faf7f2;--ink:#27342d;--sage:#8fa88c;--sage-d:#4f6b53;--wood:#d8bf99;--mut:#66726a;--line:#e5ddcf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:300;margin:0;letter-spacing:-.015em;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
+.demo{background:var(--ink);color:#e9efe6;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:1100px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2rem)}
+.name{font-family:'Fraunces',serif;font-size:1.2rem;text-decoration:none;white-space:nowrap}
+.name i{font-style:italic;color:var(--sage-d)}
+.tl{font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--sage);padding:.7rem 0;min-height:44px;display:inline-flex;align-items:center}
+.intro{text-align:center;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2rem) 0;max-width:820px;margin:0 auto}
+.small{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-d);font-weight:500}
+h1{font-size:clamp(2.3rem,6vw,4rem);margin:.8rem 0 1rem}
+h1 em{font-style:italic;color:var(--sage-d)}
+.lead{color:var(--mut);font-size:1.15rem;max-width:520px;margin:0 auto}
+.arch-wrap{display:flex;justify-content:center;padding:clamp(2rem,5vw,3.5rem) 1rem 0}
+.arch{position:relative;width:min(100%,520px,70vh);aspect-ratio:5/6;border-radius:260px 260px 28px 28px;overflow:hidden;background:linear-gradient(#efe7d9,#f8f3ea 60%,#e8d9bd);box-shadow:0 50px 80px -50px rgba(39,52,45,.5)}
+.arch canvas{display:block;width:100%;height:100%}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.fallback.on{display:flex}
+.scroll{display:block;text-align:center;color:var(--mut);font-size:.85rem;margin:1.4rem 0 0}
+.story{max-width:1000px;margin:0 auto;padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,2rem) 0}
+.row{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:start;padding:2.4rem 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .no{font-family:'Fraunces',serif;font-style:italic;font-size:4rem;color:var(--wood);line-height:1}
+.row h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-top:.4rem}
+.row p{margin:0;color:var(--mut);font-size:1.1rem;padding-top:.7rem}
+.call{text-align:center;padding:clamp(4rem,10vw,7rem) clamp(1rem,4vw,2rem) 3rem;max-width:760px;margin:0 auto}
+.call h2{font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:1.4rem}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:64px;padding:.9rem 2.2rem;border-radius:999px;background:var(--sage-d);color:#fff;text-decoration:none;font-family:'Fraunces',serif;font-size:clamp(1.3rem,5vw,1.9rem);letter-spacing:.01em;box-shadow:0 18px 34px -18px rgba(39,52,45,.8);white-space:nowrap}
+.big:hover{background:#3d5841}
+.addr{margin:2rem 0 0;color:var(--mut)}
+.addr b{display:block;color:var(--ink);font-weight:500;margin-bottom:.3rem}
+.addr a{color:var(--sage-d);font-weight:500}
+.wood{height:10px;background:linear-gradient(90deg,var(--wood),#e8d5b4,var(--wood));margin-top:2rem}
+footer{padding:1.6rem 1rem 6rem;text-align:center;color:var(--mut);font-size:.9rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;display:none;min-height:56px;padding:0 1.5rem;border-radius:999px;background:var(--sage-d);color:#fff;text-decoration:none;font-weight:600;align-items:center;box-shadow:0 14px 30px -10px rgba(39,52,45,.8)}
+@media (max-width:700px){.row{grid-template-columns:1fr;gap:.6rem}.fab{display:inline-flex}.tl{display:none}.arch{border-radius:200px 200px 24px 24px}}
+@media (max-width:400px){.big{padding:.9rem 1.4rem;font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Jana Blinková – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="name" href="#" aria-label="Jana Blinková">Jana <i>Blinková</i></a>
+  <a class="tl" href="tel:+420603244281">603 244 281</a>
+</header>
+
+<main>
+<div class="intro">
+  <div class="small">Uničov</div>
+  <h1>Čisté koberce, <em>svěží sedačka.</em></h1>
+  <p class="lead">Nabídka čištění koberců a sedacích souprav.</p>
+</div>
+
+<div class="arch-wrap">
+  <div class="arch" id="scene" aria-hidden="true">
+    <div class="fallback" id="fb">
+      <svg viewBox="0 0 400 300" width="85%" role="img" aria-label="Sedací souprava"><rect x="40" y="130" width="320" height="80" rx="26" fill="#8fa88c"/><rect x="60" y="80" width="280" height="80" rx="26" fill="#a5bba2"/><rect x="30" y="120" width="50" height="100" rx="22" fill="#7d977a"/><rect x="320" y="120" width="50" height="100" rx="22" fill="#7d977a"/><rect x="60" y="215" width="10" height="30" fill="#d8bf99"/><rect x="330" y="215" width="10" height="30" fill="#d8bf99"/></svg>
+    </div>
+  </div>
+</div>
+<span class="scroll">Níže najdete nabídku</span>
+
+<div class="story">
+  <div class="row"><div><div class="no">01</div><h2>Koberce</h2></div><p>Čištění koberců. Ať je v bytě jeden, nebo více, stačí se ozvat a domluvit se.</p></div>
+  <div class="row"><div><div class="no">02</div><h2>Sedací soupravy</h2></div><p>Čištění sedacích souprav, aby zase vypadaly a voněly svěže.</p></div>
+</div>
+
+<section class="call" id="kontakt">
+  <h2>Stačí zavolat</h2>
+  <a class="big" href="tel:+420603244281">+420 603 244 281</a>
+  <p class="addr"><b>Sad míru 1234, 783 91 Uničov</b>
+  <a href="https://mapy.cz/zakladni?q=Sad%20m%C3%ADru%201234%2C%20783%2091%20Uni%C4%8Dov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+</section>
+<div class="wood"></div>
+</main>
+<footer>Jana Blinková · Sad míru 1234, 783 91 Uničov</footer>
+<a class="fab" href="tel:+420603244281">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (err) { renderer = null; }
+if (!renderer) { document.getElementById('fb').classList.add('on'); } else { startScene(); }
+
+function startScene() {
+  const mobile = matchMedia('(max-width: 700px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  const sun = new THREE.DirectionalLight(0xfff3e0, 2.2);
+  sun.position.set(-4, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 6;
+  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 18 });
+  scene.add(sun);
+
+  const dullC = new THREE.Color(0x85765f), freshC = new THREE.Color(0x7fa381);
+  const mkFabric = () => new THREE.MeshPhysicalMaterial({ color: dullC.clone(), roughness: 0.95, sheen: 0.4, sheenRoughness: 0.8, sheenColor: new THREE.Color(0xe9efe6) });
+  const frameMat = mkFabric();
+
+  const sofa = new THREE.Group(); scene.add(sofa);
+  const add = (geo, mat, x, y, z, rx = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; m.castShadow = true; m.receiveShadow = true; sofa.add(m); return m; };
+  add(new RoundedBoxGeometry(4.5, 0.55, 1.9, 6, 0.18), frameMat, 0, 0.62, 0.05);        // sedák korpus
+  add(new RoundedBoxGeometry(4.5, 1.25, 0.45, 6, 0.2), frameMat, 0, 1.2, -0.85, -0.08);  // opěradlo
+  add(new RoundedBoxGeometry(0.5, 1.0, 2.0, 6, 0.2), frameMat, -2.2, 0.95, 0.05);        // područky
+  add(new RoundedBoxGeometry(0.5, 1.0, 2.0, 6, 0.2), frameMat, 2.2, 0.95, 0.05);
+  const legMat = new THREE.MeshPhysicalMaterial({ color: 0xd8bf99, roughness: 0.55, clearcoat: 0.3 });
+  [[-2, -0.8], [2, -0.8], [-2, 0.85], [2, 0.85]].forEach(([x, z]) => add(new THREE.CylinderGeometry(0.07, 0.045, 0.4, 20), legMat, x, 0.2, z));
+
+  const seats = [], backs = [];
+  for (let i = 0; i < 3; i++) {
+    const m1 = mkFabric(), m2 = mkFabric();
+    add(new RoundedBoxGeometry(1.3, 0.32, 1.4, 6, 0.14), m1, (i - 1) * 1.33, 1.02, 0.28);
+    add(new RoundedBoxGeometry(1.3, 0.85, 0.34, 6, 0.14), m2, (i - 1) * 1.33, 1.45, -0.5, -0.2);
+    seats.push(m1); backs.push(m2);
+  }
+  // koberec pod sedačkou
+  const rug = new THREE.Mesh(new RoundedBoxGeometry(5.8, 0.06, 3.6, 4, 0.025), new THREE.MeshStandardMaterial({ color: 0xe9dfcd, roughness: 1 }));
+  rug.position.set(0, 0.03, 0.4); rug.receiveShadow = true; scene.add(rug);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.18 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  // hubice
+  const nozzle = new THREE.Group();
+  const head = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.14, 0.34, 5, 0.06), new THREE.MeshPhysicalMaterial({ color: 0xf6f3ec, roughness: 0.3, clearcoat: 1 }));
+  const strip = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.05, 0.1, 3, 0.02), new THREE.MeshStandardMaterial({ color: 0x4f6b53, roughness: 0.5 }));
+  strip.position.set(0, 0.08, 0);
+  const wand = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 1.5, 6, 12), new THREE.MeshPhysicalMaterial({ color: 0xd8bf99, roughness: 0.4, clearcoat: 0.6 }));
+  wand.position.set(0.35, 0.78, -0.45); wand.rotation.set(-0.5, 0, -0.35);
+  nozzle.add(head, strip, wand);
+  nozzle.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  scene.add(nozzle);
+
+  // jiskry
+  const NS = 36;
+  const sparks = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 }), NS);
+  const sd = Array.from({ length: NS }, () => ({ c: Math.floor(Math.random() * 6), ox: (Math.random() - 0.5) * 1.1, oy: Math.random(), oz: Math.random() - 0.5, ph: Math.random() * 6.3 }));
+  scene.add(sparks);
+  const dummy = new THREE.Object3D();
+
+  // časování: sedáky 0..5.4, opěrky 5.4..10.2, výdrž, návrat
+  const SEATT = 1.8, BACKT = 1.6, T1 = SEATT * 3, T2 = T1 + BACKT * 3, HOLD = 3, FADE = 1.6, CYC = T2 + HOLD + FADE;
+  const cl = new THREE.Color();
+  function apply(mat, k) { cl.copy(dullC).lerp(freshC, Math.max(0, Math.min(1, k))); mat.color.copy(cl); }
+  const ease = f => f * f * (3 - 2 * f);
+
+  function update(t) {
+    const amt = { s: [0, 0, 0], b: [0, 0, 0] };
+    let pos = null, onBack = false;
+    if (t < T1) {
+      const i = Math.floor(t / SEATT), f = (t - i * SEATT) / SEATT;
+      for (let k = 0; k < 3; k++) amt.s[k] = k < i ? 1 : (k === i ? f * 1.3 : 0);
+      pos = new THREE.Vector3((i - 1) * 1.33 + Math.sin(f * 12.5) * 0.38, 1.26, 0.28 + (f - 0.5) * 0.9);
+    } else if (t < T2) {
+      amt.s = [1, 1, 1]; onBack = true;
+      const i = Math.floor((t - T1) / BACKT), f = (t - T1 - i * BACKT) / BACKT;
+      for (let k = 0; k < 3; k++) amt.b[k] = k < i ? 1 : (k === i ? f * 1.3 : 0);
+      pos = new THREE.Vector3((i - 1) * 1.33 + Math.sin(f * 12.5) * 0.38, 1.15 + f * 0.6, -0.14 + f * 0.08);
+    } else if (t < T2 + HOLD) { amt.s = [1, 1, 1]; amt.b = [1, 1, 1]; }
+    else { const k = 1 - (t - T2 - HOLD) / FADE; amt.s = [k, k, k]; amt.b = [k, k, k]; }
+    for (let k = 0; k < 3; k++) { apply(seats[k], amt.s[k]); apply(backs[k], amt.b[k]); }
+    if (pos) {
+      nozzle.visible = true; nozzle.position.copy(pos);
+      nozzle.rotation.set(onBack ? -0.95 : 0, 0, 0);
+    } else { nozzle.visible = false; }
+    // jiskry nad vyčištěnými polštáři
+    for (let n = 0; n < NS; n++) {
+      const s = sd[n], isSeat = s.c < 3, k = s.c % 3, a = isSeat ? amt.s[k] : amt.b[k];
+      const tw = Math.max(0, Math.sin(t * 2.2 + s.ph));
+      const vis = a >= 1 ? tw : 0;
+      dummy.position.set((k - 1) * 1.33 + s.ox, isSeat ? 1.22 + s.oy * 0.5 : 1.5 + s.oy * 0.8, isSeat ? 0.28 + s.oz : -0.3);
+      dummy.scale.setScalar(0.001 + vis * 0.045); dummy.rotation.set(0, t, 0);
+      dummy.updateMatrix(); sparks.setMatrixAt(n, dummy.matrix);
+    }
+    sparks.instanceMatrix.needsUpdate = true;
+  }
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; mouse.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; }, { passive: true });
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+  function pose(t) {
+    mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+    const a = Math.sin(t * 0.22) * 0.25 + mouse.x * 0.25 - 0.18;
+    camera.position.set(Math.sin(a) * 12.5, 4.3 - mouse.y * 0.4, Math.cos(a) * 12.5);
+    camera.lookAt(0, 0.95, 0);
+  }
+
+  if (reduce) {
+    update(T1 + 2.0); pose(0); renderer.render(scene, camera);
+    addEventListener('resize', () => { resize(); renderer.render(scene, camera); });
+  } else {
+    let visible = true, last = performance.now(), clock = 0;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (!visible) { last = now; return; }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
+      update(clock % CYC); pose(clock);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(tick);
+  }
+}
+</script>
+</body>
+</html>

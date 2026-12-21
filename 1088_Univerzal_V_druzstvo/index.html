@@ -121,7 +121,7 @@ scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.
 const cam=new THREE.PerspectiveCamera(30,1,.1,80);
 const sun=new THREE.DirectionalLight(0xffffff,1.8);sun.position.set(-5,6,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;
 Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,far:40});scene.add(sun);
-const world=new THREE.Group();scene.add(world);
+const world=new THREE.Group();world.position.x=-1.2;scene.add(world);
 const W=3.6,H=3.2;
 const layers=[];
 function layer(z,dz){const g=new THREE.Group();g.userData={z,dz};world.add(g);layers.push(g);return g}
@@ -146,13 +146,13 @@ const fin=layer(.9,2.2);box(fin,W,H,.07,.03,new THREE.MeshPhysicalMaterial({colo
 const gr=new THREE.Mesh(new THREE.PlaneGeometry(30,16),new THREE.ShadowMaterial({opacity:.16}));gr.rotation.x=-Math.PI/2;gr.position.y=-2.1;gr.receiveShadow=true;scene.add(gr);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
- const tn=Math.tan(cam.fov*Math.PI/360);const need=Math.max(3.0/tn,2.7/(tn*cam.aspect));cam.position.set(0,.4,need);cam.updateProjectionMatrix()}
+ const tn=Math.tan(cam.fov*Math.PI/360);const need=Math.max(3.4/tn,3.3/(tn*cam.aspect));cam.position.set(0,.4,need);cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 const clock=new THREE.Clock();
 function tick(){const t=reduce?3.2:clock.getElapsedTime();
  const e=reduce?.7:.45+.55*(.5-.5*Math.cos(t*.5));
- layers.forEach(g=>{g.position.z=g.userData.z+g.userData.dz*e*1.15-1.1});
- world.rotation.y=-.95+Math.sin(t*.25)*.1+mx*.2;world.rotation.x=.12+my*.05;
+ layers.forEach(g=>{g.position.z=g.userData.z+g.userData.dz*e*1.15-1.4});
+ world.rotation.y=-1.05+Math.sin(t*.25)*.1+mx*.2;world.rotation.x=.12+my*.05;
  cam.lookAt(0,0,0);r.render(scene,cam);if(!reduce)requestAnimationFrame(tick)}
 tick();}
 </script>

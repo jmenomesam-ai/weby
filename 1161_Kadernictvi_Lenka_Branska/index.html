@@ -121,7 +121,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   const mobile=innerWidth<700;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   host.appendChild(renderer.domElement);
@@ -133,31 +133,39 @@ try{
   key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6});key.shadow.radius=5;scene.add(key);
   const back=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.18}));back.position.z=-1.2;back.receiveShadow=true;scene.add(back);
 
-  // three-strand braid made of thin fibres
+  // round brush with a blow-dried lock wrapped around it
   const braid=new THREE.Group();scene.add(braid);
-  const tones=[0xd9a15f,0xc98c4a,0xb87a3a,0xe2b172,0x9d6a30];
-  const mats=tones.map(c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.38,sheen:1,sheenColor:new THREE.Color(0xffe3b5),sheenRoughness:.4,clearcoat:.35,clearcoatRoughness:.3}));
-  const L=7.2,N=200,A=.6,B=.3,OM=2.9;
+  const brush=new THREE.Group();braid.add(brush);
   let seed=3;const rn=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  for(let s=0;s<3;s++){
-    const ph=s*2*Math.PI/3;
-    for(let f=0;f<7;f++){
-      const al=f/7*6.28,off=.26*(f?1:0);
-      const pts=[];
-      for(let i=0;i<=N;i++){
-        const y=L/2-i/N*L;
-        const taper=i/N>.88?1-(i/N-.88)/.12*.75:1;
-        const th=OM*y+ph;
-        pts.push(new THREE.Vector3(A*Math.sin(th)*taper+Math.cos(al)*off*taper,y,B*Math.cos(th)*taper+Math.sin(al)*off*taper));
-      }
-      const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),N*2,.115+rn()*.02,7),mats[(s+f)%5]);
-      m.castShadow=true;braid.add(m);
-    }
+  const gold=new THREE.MeshPhysicalMaterial({color:0xd9a98c,metalness:1,roughness:.22,clearcoat:.5});
+  const green=new THREE.MeshPhysicalMaterial({color:0x3f6b3a,roughness:.3,clearcoat:1,clearcoatRoughness:.15});
+  const BL=2.8,BR=.72;
+  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(BR,BR,BL,48),gold);barrel.position.y=BL/2;barrel.castShadow=true;brush.add(barrel);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(BR,32,16,0,Math.PI*2,0,Math.PI/2),gold);cap.position.y=BL;cap.castShadow=true;brush.add(cap);
+  const handle=new THREE.Mesh(new THREE.LatheGeometry([[.01,-3.6],[.2,-3.58],[.34,-3.4],[.34,-2.6],[.4,-1.6],[.46,-.6],[.5,-.15],[.4,-.05],[.01,-.05]].map(q=>new THREE.Vector2(q[0],q[1])),48),green);handle.castShadow=true;brush.add(handle);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.05,12,40),gold);ring.rotation.x=Math.PI/2;ring.position.y=-.1;brush.add(ring);
+  // bristles
+  const NR=30,NA=46,bm=new THREE.InstancedMesh(new THREE.CylinderGeometry(.016,.022,.5,5),new THREE.MeshStandardMaterial({color:0x2b2623,roughness:.6}),NR*NA);
+  const dm=new THREE.Object3D();let bi=0;
+  for(let r=0;r<NR;r++)for(let k=0;k<NA;k++){
+    const ang=k/NA*Math.PI*2+(r%2)*Math.PI/NA,y=.12+r*(BL-.24)/(NR-1);
+    dm.position.set(Math.cos(ang)*(BR+.22),y,Math.sin(ang)*(BR+.22));
+    dm.rotation.set(0,-ang,-Math.PI/2);dm.updateMatrix();bm.setMatrixAt(bi++,dm.matrix);
   }
-  // tie
-  const tie=new THREE.Mesh(new THREE.TorusGeometry(.62,.1,16,48),new THREE.MeshPhysicalMaterial({color:0x3f6b3a,roughness:.35,clearcoat:.8}));
-  tie.rotation.x=Math.PI/2;tie.position.y=-L/2+.7;tie.scale.set(1,1,1.2);tie.castShadow=true;braid.add(tie);
-  braid.position.y=.3;braid.rotation.z=.1;
+  bm.castShadow=true;brush.add(bm);
+  // lock of hair winding round the brush and falling away
+  const hairMat=new THREE.MeshPhysicalMaterial({color:0xd09a55,roughness:.34,sheen:1,sheenColor:new THREE.Color(0xffe3b5),sheenRoughness:.4,clearcoat:.45,clearcoatRoughness:.25});
+  const tones=[0xd09a55,0xe2b172,0xb87a3a,0xdcab68];
+  for(let f=0;f<44;f++){
+    const pts=[],turns=1.6+rn()*.5,y0=2.3+rn()*.3,rr=BR+.38+(f%3)*.05,ph=rn()*.5;
+    for(let i=0;i<=26;i++){const u=i/26,ang=ph+u*turns*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(ang)*rr,y0-u*2.2,Math.sin(ang)*rr));}
+    const ex=Math.cos(ph+turns*Math.PI*2),ez=Math.sin(ph+turns*Math.PI*2),dir=rn()*.4+.6;
+    for(let i=1;i<=14;i++){const u=i/14;pts.push(new THREE.Vector3(ex*rr+ex*u*1.1+Math.sin(u*5+f)*.12,y0-2.2-u*(1.7+rn()*.3),ez*rr+ez*u*.9*dir+Math.cos(u*4+f)*.1));}
+    const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.05+rn()*.018,7),f%4?hairMat:new THREE.MeshPhysicalMaterial({color:tones[f%4],roughness:.34,sheen:1,clearcoat:.4}));
+    m.castShadow=true;brush.add(m);
+  }
+  brush.position.y=-.7;brush.scale.setScalar(.8);
+  braid.position.y=0;braid.rotation.z=.32;
 
   // leaves
   const leafMat=new THREE.MeshStandardMaterial({color:0x6e9a5c,roughness:.5,side:THREE.DoubleSide});
@@ -172,8 +180,8 @@ try{
   function render(t){
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;
     const T=reduce?1500:t;
-    braid.rotation.y=Math.sin(T*.0004)*.5+mx*.6;braid.rotation.x=my*.2;
-    braid.position.y=.3+Math.sin(T*.0008)*.1;
+    brush.rotation.y=T*.0005+mx*.6;braid.rotation.x=my*.2;braid.rotation.z=.32+Math.sin(T*.0006)*.04;
+    braid.position.y=Math.sin(T*.0008)*.1;
     for(const l of leaves){const u=l.userData;const a=u.a+T*.0002*u.sp*4;
       l.position.set(Math.cos(a)*u.r,u.y+Math.sin(T*.0007+u.a)*.2,Math.sin(a)*u.r*.5-.4);l.rotation.set(a*2,a,a*.5);}
     renderer.render(scene,cam);

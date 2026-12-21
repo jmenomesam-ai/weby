@@ -124,7 +124,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(err){renderer=null}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 host.appendChild(renderer.domElement);
@@ -170,14 +170,14 @@ const gas=pipe([V(4.9,-1.8,0.5),V(4.9,-3.0,0.5),V(-0.2,-3.0,0.5),V(-0.2,-2.0,0.5
 [[V(-1.9,-0.4,0.07),'y'],[V(-1.9,2.1,0.07),'y'],[V(3.4,-1.5,0.07),'x'],[V(3.4,1.2,0.07),'x']].forEach(a=>nut(a[0],a[1],0.17));
 /* kulový kohout */
 const vb=new THREE.Mesh(new THREE.SphereGeometry(0.26,32,24),brass);vb.position.set(0.8,-2.0,0.07);world.add(vb);
-const vh=new THREE.Mesh(new THREE.CapsuleGeometry(0.04,0.8,6,12),new THREE.MeshPhysicalMaterial({color:0xd53b3b,roughness:.4}));vh.rotation.z=Math.PI/2;vh.position.set(0.8,-1.5,0.07);vh.rotation.x=0;vh.rotation.z=0;vh.position.y=-1.55;vh.scale.set(1,1,1);world.add(vh);
+const vh=new THREE.Mesh(new THREE.CapsuleGeometry(0.04,0.8,6,12),new THREE.MeshPhysicalMaterial({color:0xd53b3b,roughness:.4}));vh.rotation.z=Math.PI/2;vh.position.set(0.8,-1.6,0.07);world.add(vh);const vs=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.4,16),brass);vs.position.set(0.8,-1.8,0.07);vs.castShadow=true;world.add(vs);
 nut(V(0.8,-2.0,0.07),'x',0.2);
 /* tekoucí body */
 const flow=[];const mk=(path,col,n)=>{for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.075,12,10),new THREE.MeshBasicMaterial({color:col}));world.add(m);flow.push({m,path,o:i/n})}};
 mk(sup,0xff5a3c,9);mk(ret,0x2f8cff,9);
-const bg2=new THREE.Mesh(new THREE.PlaneGeometry(40,24),new THREE.ShadowMaterial({opacity:0.12}));bg2.position.set(0,0,-0.7);bg2.receiveShadow=true;world.add(bg2);
+const bg2=new THREE.Mesh(new THREE.PlaneGeometry(40,24),new THREE.ShadowMaterial({opacity:0.06}));bg2.position.set(0,0,-0.7);bg2.receiveShadow=true;world.add(bg2);
 function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-const wide=w/h;cam.position.set(0,0.4,wide>1.2?21:wide>0.8?28:34);cam.lookAt(wide>1.2?-3.6:0,wide>1.2?-0.6:0,0);cam.updateProjectionMatrix()}
+const wide=w/h;cam.position.set(0,0.4,wide>1.2?23:wide>0.8?28:34);cam.lookAt(wide>1.2?-4.5:0,wide>1.2?-0.4:0,0);cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 let mx=0,my=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
 function draw(t){world.rotation.y=Math.sin(t*0.0004)*0.12+mx*0.35;world.rotation.x=my*0.12;needle.rotation.z=Math.sin(t*0.002)*0.4-0.6;

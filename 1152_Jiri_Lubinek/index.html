@@ -25,7 +25,7 @@ a{color:inherit}
 .hero{position:relative;height:min(92vh,800px);min-height:600px;overflow:hidden;background:radial-gradient(80% 70% at 60% 40%,#2a251c,#0e0d0b)}
 #scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nogl #scene{background:repeating-linear-gradient(45deg,#6b4a2a 0 40px,#4a3320 40px 80px);opacity:.6;top:40%}
-.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,11,.85) 0,rgba(14,13,11,.45) 45%,transparent 70%),linear-gradient(0deg,#121110 0,transparent 25%);pointer-events:none}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,11,.92) 0,rgba(14,13,11,.7) 42%,transparent 72%),linear-gradient(0deg,#121110 0,transparent 25%);pointer-events:none}
 .copy{position:absolute;z-index:2;left:clamp(1rem,4vw,3.5rem);bottom:clamp(2rem,9vh,5rem);max-width:min(560px,calc(100% - 2rem))}
 .kick{color:var(--brass);letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;font-weight:700}
 h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1.04;margin:.8rem 0 1rem}
@@ -142,7 +142,7 @@ else{
   const L=1.0,Wd=0.25;
   const g=new RoundedBoxGeometry(L,0.07,Wd-0.012,2,0.012);
   const planks=[];
-  const NX=14,NY=9,dx=L*0.7071,dyr=Wd*1.4142;
+  const NX=16,NY=20,dx=L*0.7071,dyr=Wd*1.4142;
   for(let r=0;r<NY;r++)for(let i=0;i<NX;i++){
     const m=new THREE.Mesh(g,mat(woods[(i*3+r*2)%5],.38));
     const sgn=i%2?-1:1;
@@ -159,7 +159,7 @@ else{
   const base=new THREE.Mesh(new THREE.PlaneGeometry(60,60),mat(0x14120f,1));base.rotation.x=-Math.PI/2;base.position.y=-0.05;base.receiveShadow=true;scene.add(base);
   let mx=0,w=1,h=1;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
-  function resize(){w=host.clientWidth||1;h=host.clientHeight||1;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1.2?Math.min(58,32*1.2/(w/h)):32;cam.updateProjectionMatrix();}
+  function resize(){w=host.clientWidth||1;h=host.clientHeight||1;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?Math.max(38,Math.min(64,38*1.5/(w/h))):32;cam.updateProjectionMatrix();}
   addEventListener('resize',resize);resize();
   const ease=x=>1-Math.pow(1-x,3);
   const CYC=14;
@@ -170,7 +170,7 @@ else{
       p.visible=k>0&&fade>0.01;p.position.set(p.userData.x,0.02+(1-e)*2.0,p.userData.z);p.scale.setScalar(Math.max(0.001,fade));}
     frame.visible=t>8&&fade>0.01;frame.scale.setScalar(Math.max(0.001,fade));
     root.rotation.y=(reduce?0:Math.sin(ms/6000)*0.12)+mx*0.2;
-    const wide=w/h>1.9;cam.position.set(wide?2.2:0,wide?7.2:6.4,wide?9.6:8.8);cam.lookAt(wide?2.2:0,0,0.3);
+    const wide=w>=1000;const cx=wide?-3.4:0;cam.position.set(cx,wide?10.5:9.2,wide?11:10.5);cam.lookAt(cx,0,0.3);
     spot.intensity=260;
     renderer.render(scene,cam);
     if(!reduce)requestAnimationFrame(tick);

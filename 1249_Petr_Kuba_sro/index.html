@@ -70,7 +70,7 @@ footer{padding:26px 0 100px;text-align:center;font:400 13px var(--sans);color:#4
 .fab{display:none}
 @media (max-width:860px){
   .hero{min-height:0}
-  #scene{position:relative;height:46svh;min-height:300px;order:1}
+  #scene{position:relative;height:46svh;min-height:300px;order:1;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
   .lead{order:0;padding-bottom:6px}
   .dock{order:2;grid-template-columns:minmax(0,1fr);margin-top:-30px;margin-bottom:22px}
   .tabs,.contact{grid-template-columns:minmax(0,1fr)}
@@ -214,7 +214,7 @@ function floorTexture(){
     g.fillStyle = (x+y)%2 ? '#173a78' : '#122f66';
     g.fillRect(x*s+3,y*s+3,s-6,s-6);
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2,2);
   return t;
 }
 
@@ -239,9 +239,9 @@ function start(){
   scene.add(sun);
 
   const floorMat = new THREE.MeshPhysicalMaterial({map:floorTexture(), roughness:.4, metalness:.1, clearcoat:.4, clearcoatRoughness:.3});
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(6,96), floorMat);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40,40), floorMat);
   floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
-  floor.material.map.repeat.set(1,1);
+  scene.fog = new THREE.Fog(0x0c2a56, 13, 26);
 
   // stroj
   const mach = new THREE.Group(); scene.add(mach);
@@ -261,13 +261,16 @@ function start(){
     bl.position.set(Math.cos(a)*0.55, 0.02, Math.sin(a)*0.55); bl.rotation.y = -a; pad.add(bl);
   }
   mach.add(pad);
-  const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.12,1.9,24), steel);
-  neckMesh.position.set(0,1.2,-0.4); neckMesh.rotation.x = 0.55; neckMesh.castShadow = true; mach.add(neckMesh);
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.42,0.05,16,48,Math.PI), blue);
-  handle.position.set(0,2.05,-0.92); handle.rotation.set(0,0,Math.PI); handle.rotation.x = 0.55; mach.add(handle);
-  const tank = new THREE.Mesh(new THREE.CapsuleGeometry(0.28,0.6,10,24), white);
-  tank.position.set(0,1.0,-0.3); tank.rotation.z = Math.PI/2; tank.castShadow = true; mach.add(tank);
-
+  const body = new THREE.Mesh(new RoundedBoxGeometry(1.0,0.62,0.8,6,0.22), white);
+  body.position.set(0,0.78,-0.12); body.castShadow = true; mach.add(body);
+  const stripe = new THREE.Mesh(new RoundedBoxGeometry(1.02,0.1,0.82,3,0.04), blue);
+  stripe.position.set(0,0.78,-0.12); mach.add(stripe);
+  const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.09,1.9,24), steel);
+  neckMesh.position.set(0,1.55,-0.72); neckMesh.rotation.x = -0.48; neckMesh.castShadow = true; mach.add(neckMesh);
+  const handle = new THREE.Mesh(new THREE.CapsuleGeometry(0.07,0.95,8,20), blue);
+  handle.position.set(0,2.42,-1.17); handle.rotation.z = Math.PI/2; handle.castShadow = true; mach.add(handle);
+  const knobL = new THREE.Mesh(new THREE.SphereGeometry(0.11,20,20), white); knobL.position.set(-0.55,2.42,-1.17);
+  const knobR = knobL.clone(); knobR.position.x = 0.55; mach.add(knobL, knobR);
   // lesk za strojem
   const trail = [];
   const tg = new THREE.CircleGeometry(0.8, 40);

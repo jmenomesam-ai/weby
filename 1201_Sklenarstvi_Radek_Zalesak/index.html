@@ -100,8 +100,8 @@ footer{text-align:center;padding:14px 16px 100px;color:var(--mu);font-size:.88re
   <div class="in">
     <h2>S čím vám <em>pomůžu</em></h2>
     <div class="bento">
-      <div class="b b1"><h3>Zasklívání oken a dveří</h3><p>Zasklívání oken a dveří v bytech i domech.</p><svg class="ic" viewBox="0 0 100 100"><rect x="12" y="8" width="76" height="84" rx="12" fill="#fff"/><path d="M50 8v84M12 50h76" stroke="#2b2745" stroke-width="4"/></svg></div>
-      <div class="b b2"><h3>Výměna izolačních dvojskel</h3><p>Výměna izolačních dvojskel v oknech.</p><svg class="ic" viewBox="0 0 100 100"><rect x="16" y="14" width="56" height="70" rx="8" fill="#fff"/><rect x="28" y="22" width="56" height="70" rx="8" fill="none" stroke="#2b2745" stroke-width="4"/></svg></div>
+      <div class="b b1"><h3>Zasklívání oken a dveří</h3><p>Nová nebo opravená skla do oken a dveří.</p><svg class="ic" viewBox="0 0 100 100"><rect x="12" y="8" width="76" height="84" rx="12" fill="#fff"/><path d="M50 8v84M12 50h76" stroke="#2b2745" stroke-width="4"/></svg></div>
+      <div class="b b2"><h3>Výměna izolačních dvojskel</h3><p>Staré dvojsklo v oknech nahradíme novým.</p><svg class="ic" viewBox="0 0 100 100"><rect x="16" y="14" width="56" height="70" rx="8" fill="#fff"/><rect x="28" y="22" width="56" height="70" rx="8" fill="none" stroke="#2b2745" stroke-width="4"/></svg></div>
       <div class="b b3"><h3>Drobné sklenářské práce a opravy</h3><p>Menší zakázky a opravy. Zavolejte a popište, co potřebujete.</p><svg class="ic" viewBox="0 0 100 100"><path d="M20 80 80 20M30 85l50-50" stroke="#2b2745" stroke-width="5" stroke-linecap="round"/></svg></div>
       <div class="b b4"><h3>Domluva</h3><p>Telefonem nebo e-mailem.</p></div>
     </div>
@@ -159,7 +159,7 @@ function sky() {
 }
 
 function boot() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -200,19 +200,20 @@ function boot() {
   function resize() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1 ? 40 : 30; camera.updateProjectionMatrix();
-    g.position.x = w / h < 1.1 ? 0 : 2.8; g.position.y = w / h < 1.1 ? -0.4 : -0.2;
+    g.position.x = w / h < 1.1 ? 0 : 2.5; g.position.y = w / h < 1.1 ? -0.4 : -0.2;
   }
   new ResizeObserver(resize).observe(host); resize();
 
   const sm = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const base = FH / 2 + 0.3;
+  const w_ar = () => (host.clientWidth || 1) / (host.clientHeight || 1);
   function update(t) {
     const c = reduce ? 5 : t % 11;
     let out = 0; if (c > 2 && c < 4) out = sm((c - 2) / 2); else if (c >= 4 && c < 7) out = 1; else if (c >= 7 && c < 9) out = 1 - sm((c - 7) / 2);
     igu.position.set(out * 0.9, base + out * 0.25, out * 1.9);
     igu.rotation.y = out * (0.55 + Math.sin(t * 0.8) * 0.06);
     g.rotation.y = (reduce ? -0.22 : -0.22 + Math.sin(t * 0.25) * 0.12) + st.mx * 0.3;
-    camera.position.set(0, 3.0 - st.my * 0.8, 9.6);
+    camera.position.set(0, 3.0 - st.my * 0.8, w_ar() < 1.1 ? 9.6 : 12);
     camera.lookAt(g.position.x * 0.0, 2.1, 0);
     renderer.render(scene, camera);
   }

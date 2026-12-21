@@ -17,7 +17,7 @@ body{margin:0;font-family:'Lexend',system-ui,sans-serif;font-weight:300;font-siz
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
 .bar{background:#27215a;color:#d7d1ff;text-align:center;font-size:14px;padding:7px 12px}
-.hero{position:relative;height:min(88vh,780px);min-height:580px;overflow:hidden;background:linear-gradient(180deg,#0a0820 0,#1b1750 70%,#2a2268 100%)}
+.hero{position:relative;height:min(88vh,780px);min-height:580px;overflow:hidden;background:linear-gradient(180deg,#0a0820 0,#1b1750 70%,#23244a 100%)}
 #scene{position:absolute;inset:0}
 #scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #scene .fb{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:12%}
@@ -167,7 +167,7 @@ const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bevel,bevelEnabled:true,bevelSize
 return add(new THREE.Mesh(g,mat),parent)}
 const silver=new THREE.MeshPhysicalMaterial({color:0xc9ccd6,metalness:0.8,roughness:0.3,clearcoat:0.6});
 const dark=new THREE.MeshPhysicalMaterial({color:0x2a2c3a,metalness:0.6,roughness:0.4,clearcoat:0.4});
-const glassM=new THREE.MeshPhysicalMaterial({color:0x0b0d1c,metalness:0.2,roughness:0.08,clearcoat:1});
+const glassM=new THREE.MeshPhysicalMaterial({color:0x5d6fb8,metalness:0.9,roughness:0.06,clearcoat:1,envMapIntensity:1.6});
 const tire=new THREE.MeshStandardMaterial({color:0x141414,roughness:0.9});
 const rim=new THREE.MeshPhysicalMaterial({color:0xdadde6,metalness:1,roughness:0.25});
 function wheel(x,z,r,parent){const g=new THREE.Group();const t=add(new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.5,40),tire),g);const h=add(new THREE.Mesh(new THREE.CylinderGeometry(r*0.6,r*0.6,0.52,32),rim),g);g.rotation.x=Math.PI/2;g.position.set(x,r,z);parent.add(g);return g}
@@ -177,11 +177,14 @@ rbox(9.0,0.4,2.5,0.15,dark,truck).position.set(-1.2,1.15,0);
 rbox(5.8,0.22,2.7,0.1,silver,truck).position.set(-1.9,1.55,0);
 for(const z of[-1.28,1.28]){rbox(5.8,0.22,0.12,0.04,silver,truck).position.set(-1.9,1.78,z)}
 const ramp=rbox(1.8,0.16,2.4,0.05,silver,truck);ramp.position.set(-5.2,1.1,0);ramp.rotation.z=0.2;
-rbox(1.6,2.2,2.4,0.3,silver,truck).position.set(3.3,1.9,0);
-const cab=rbox(1.9,1.8,2.4,0.4,silver,truck);cab.position.set(2.4,3.0,0);
-rbox(0.1,1.0,2.0,0.3,glassM,truck).position.set(3.34,3.2,0);
-rbox(1.0,0.9,0.1,0.15,glassM,truck).position.set(2.5,3.2,1.24);rbox(1.0,0.9,0.1,0.15,glassM,truck).position.set(2.5,3.2,-1.24);
-rbox(0.7,0.12,2.2,0.05,dark,truck).position.set(3.3,3.98,0);
+const cp=new THREE.Shape();cp.moveTo(1.4,1.25);cp.lineTo(4.05,1.25);cp.lineTo(4.05,2.55);cp.quadraticCurveTo(4.05,2.85,3.75,2.95);cp.lineTo(3.25,4.05);cp.quadraticCurveTo(3.2,4.2,3.0,4.2);cp.lineTo(1.6,4.2);cp.quadraticCurveTo(1.4,4.2,1.4,4.0);cp.lineTo(1.4,1.25);
+const cg=new THREE.ExtrudeGeometry(cp,{depth:2.2,bevelEnabled:true,bevelThickness:0.12,bevelSize:0.12,bevelSegments:4,curveSegments:12});cg.translate(0,0,-1.1);
+add(new THREE.Mesh(cg,silver),truck);
+const ws=rbox(0.08,1.2,2.0,0.2,glassM,truck);ws.position.set(3.55,3.5,0);ws.rotation.z=0.42;
+const sw=new THREE.Shape();sw.moveTo(1.8,3.05);sw.lineTo(3.55,3.05);sw.lineTo(3.17,3.95);sw.lineTo(1.8,3.95);sw.closePath();
+for(const z of[-1.25,1.25]){const g=new THREE.ExtrudeGeometry(sw,{depth:0.04,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.04,bevelSegments:2});const m=new THREE.Mesh(g,glassM);m.position.z=z-0.02;truck.add(m)}
+rbox(0.06,0.7,1.6,0.1,dark,truck).position.set(4.2,2.0,0);
+rbox(0.06,0.25,1.8,0.08,silver,truck).position.set(4.2,1.55,0);
 rbox(0.4,0.5,2.7,0.15,dark,truck).position.set(3.95,0.85,0);
 const hl=new THREE.MeshBasicMaterial({color:0xfff3cc});
 for(const z of[-0.85,0.85]){const m=new THREE.Mesh(new THREE.SphereGeometry(0.2,20,14),hl);m.position.set(4.12,1.55,z);m.scale.x=0.5;truck.add(m)}
@@ -203,7 +206,7 @@ wheel(1.1,0.82,0.34,car).position.y=0.34;wheel(1.1,-0.82,0.34,car).position.y=0.
 const coneM=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0.1,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
 for(const z of[-0.85,0.85]){const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,8,28,1,true),coneM);c.rotation.z=-Math.PI/2;c.position.set(8.2,1.4,z);truck.add(c)}
 /* silnice */
-const road=new THREE.Mesh(new THREE.PlaneGeometry(80,9),new THREE.MeshStandardMaterial({color:0x23244a,roughness:0.9}));road.rotation.x=-Math.PI/2;road.receiveShadow=true;world.add(road);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(120,36),new THREE.MeshStandardMaterial({color:0x23244a,roughness:0.9}));road.rotation.x=-Math.PI/2;road.receiveShadow=true;world.add(road);
 const dashes=[];for(let i=0;i<20;i++){const d=new THREE.Mesh(new THREE.BoxGeometry(2,0.02,0.18),new THREE.MeshBasicMaterial({color:0xb8b2ff}));d.position.set(-38+i*4,0.02,3.4);world.add(d);dashes.push(d)}
 const edge=new THREE.Mesh(new THREE.BoxGeometry(80,0.03,0.12),new THREE.MeshBasicMaterial({color:0x6e66d6}));edge.position.set(0,0.02,-3.9);world.add(edge);
 /* hvězdy a kopce */
@@ -211,7 +214,7 @@ const sp=new Float32Array(260*3);for(let i=0;i<260;i++){sp[i*3]=(Math.random()-.
 const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xe6e1ff,size:0.28,transparent:true,opacity:0.85})));
 for(let i=0;i<5;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(10+i*2,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x17143a,roughness:1}));h.position.set(-30+i*16,0,-20-(i%2)*4);h.scale.y=0.5;scene.add(h)}
 const mn=new THREE.Mesh(new THREE.SphereGeometry(2,32,24),new THREE.MeshBasicMaterial({color:0xf4f0ff}));mn.position.set(-18,22,-35);scene.add(mn);
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;cam.position.set(a>1.4?-1:2,a>1.4?6:7,a>1.4?24:a>1?28:34);cam.lookAt(a>1.4?-4.2:0.5,a>1.4?1.6:1.8,0);cam.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;cam.position.set(a>1.4?-1:2,a>1.4?6.5:7,a>1.4?22:a>1?28:34);cam.lookAt(a>1.4?-3.6:0.5,a>1.4?2.4:1.8,0);cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5});
 function draw(t){truck.rotation.y=-0.45+Math.sin(t*0.0003)*0.15+mx*0.3;truck.position.y=Math.sin(t*0.004)*0.012;

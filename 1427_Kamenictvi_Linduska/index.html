@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamenictví Linduška | Prostějov – Krasice</title>
+<meta name="description" content="Kamenictví Linduška, Prostějov-Krasice: hřbitovní architektura, návrhy a výroba pomníků a hrobů, rekonstrukce starých nebo poškozených pomníků.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--terra:#b8583a;--terra-d:#8f3f27;--olive:#6b7347;--cream:#f8efde;--sand:#ecd9b8;--ink:#2d2118}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Gloock',Georgia,serif;font-weight:400;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+.bar{background:var(--olive);color:#f5f1de;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+.hero{position:relative;min-height:min(92vh,780px);background:linear-gradient(180deg,#f1cba2 0,#e5a27a 55%,#c9704a 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{display:none;width:100%;height:100%}
+#scene.nogl .fb{display:block}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3.5rem);gap:1rem;flex-wrap:wrap}
+.logo{font-family:'Gloock',serif;font-size:1.35rem;text-decoration:none;color:#fff8ee}
+.hcall{background:var(--cream);text-decoration:none;font-weight:700;padding:0 1.3rem;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;white-space:nowrap}
+.panel{position:absolute;z-index:3;right:clamp(1rem,6vw,6rem);top:50%;transform:translateY(-44%);width:min(460px,calc(100% - 2rem));background:var(--cream);border-radius:200px 200px 24px 24px;padding:clamp(3rem,8vw,5rem) clamp(1.4rem,3.5vw,2.8rem) 2.4rem;text-align:center;box-shadow:0 30px 70px #5b2a1855}
+.panel .k{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+.panel h1{font-size:clamp(2rem,4.5vw,3.1rem);margin:.7rem 0}
+.panel p{color:#5c4a3a}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.8rem;background:var(--terra);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;border-radius:99px;cursor:pointer;margin-top:1.3rem}
+.btn:hover{background:var(--terra-d)}
+.strip{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:4.5rem clamp(1rem,5vw,4rem) 1.5rem;-webkit-overflow-scrolling:touch}
+.arc{flex:0 0 min(78vw,300px);scroll-snap-align:start;background:var(--sand);border-radius:150px 150px 22px 22px;padding:4.2rem 1.6rem 2rem;text-align:center}
+.arc:nth-child(2n){background:#e3dcc0}.arc:nth-child(3n){background:#efc9b0}
+.arc h3{font-size:1.4rem;margin-bottom:.5rem}
+.arc p{color:#5c4a3a;font-size:.97rem}
+.ttl{padding:4.5rem clamp(1rem,5vw,4rem) 0;max-width:1200px;margin:auto}
+.ttl h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.ttl p{max-width:36rem;color:#5c4a3a;margin-top:.7rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1200px;margin:auto;padding:3rem clamp(1rem,5vw,4rem) 5rem;align-items:center}
+.photo{border-radius:24px 24px 200px 24px;overflow:hidden;box-shadow:0 24px 60px #5b2a1840;background:var(--sand)}
+.photo img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.split h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.8rem}
+.rate{display:inline-block;margin-top:1rem;background:#e7e8cf;color:#47501e;font-weight:600;border-radius:99px;padding:.4rem 1rem;font-size:.92rem}
+.contact{background:var(--terra);color:#fff3e4;padding:4.5rem clamp(1rem,5vw,4rem) 6rem;border-radius:48px 48px 0 0}
+.cin{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:.8rem;color:#fff}
+.tel{display:block;font-family:'Gloock',serif;font-size:clamp(1.5rem,5.8vw,3.4rem);color:#fff;text-decoration:none;white-space:nowrap;margin:.4rem 0 1rem}
+.cin p{margin:.3rem 0}.cin a.m{font-weight:700;border-bottom:2px solid #ffffff99}
+.cbtn{display:flex;align-items:center;justify-content:center;min-height:84px;border-radius:99px;background:var(--cream);color:var(--terra-d);font-size:1.5rem;font-weight:700;text-decoration:none}
+footer{background:#6f2f1b;color:#e2c4b0;text-align:center;font-size:.85rem;padding:1rem 1rem 5rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;min-height:54px;padding:0 1.4rem;align-items:center;border-radius:99px;background:var(--terra);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px #0005}
+@media(max-width:860px){.split,.cin{grid-template-columns:1fr}.hero{min-height:760px}.panel{top:auto;bottom:1.2rem;transform:none;right:50%;margin-right:calc(min(460px,100% - 2rem)/-2);left:auto;border-radius:140px 140px 24px 24px;padding-top:3.5rem}.fab{display:inline-flex}}
+@media(max-width:440px){.hcall{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Kamenictví Linduška – návrh k nezávaznému posouzení</div>
+<div class="hero">
+  <div id="scene" role="img" aria-label="Leštěný kamenný pomník s obloukem na otočném podstavci">
+    <svg class="fb" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="600" fill="#e5a27a"/><rect x="150" y="430" width="300" height="40" rx="8" fill="#6d6a64"/><path d="M200 430V250a100 100 0 0 1 200 0v180z" fill="#3b3b40"/></svg>
+  </div>
+  <header>
+    <a class="logo" href="#top">Kamenictví Linduška</a>
+    <a class="hcall" href="tel:+420725686326">☎ +420 725 686 326</a>
+  </header>
+  <div class="panel" id="top">
+    <span class="k">Prostějov · Krasice</span>
+    <h1>Hřbitovní architektura s respektem</h1>
+    <p>Návrhy i výroba pomníků, památníků a hrobů. Rekonstrukce starých nebo poškozených pomníků.</p>
+    <a class="btn" href="tel:+420725686326">Zavolat</a>
+  </div>
+</div>
+<main>
+<div class="ttl"><h2>Co kamenictví zajišťuje</h2><p>Realizace hřbitovní architektury od návrhu po výrobu.</p></div>
+<div class="strip" tabindex="0" aria-label="Služby">
+  <div class="arc"><h3>Pomníky a památníky</h3><p>Návrhy i výroba.</p></div>
+  <div class="arc"><h3>Hroby</h3><p>Jednoduché, dvojité, urnové i deskové hroby.</p></div>
+  <div class="arc"><h3>Rekonstrukce</h3><p>Staré nebo poškozené pomníky i hroby.</p></div>
+  <div class="arc"><h3>Návrh na míru</h3><p>Řešení podle místa a přání rodiny.</p></div>
+</div>
+
+<div class="split">
+  <div class="photo"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/IRqP2M.jpeg?fl=res,1200,,3" alt="Budova kamenictví Linduška s modrou svislou cedulí Kamenictví" loading="lazy"></div>
+  <div>
+    <h2>Kamenictví v Krasicích</h2>
+    <p>Provozovnu najdete v Prostějově v části Krasice, na adrese Západní 122/8. Před návštěvou stačí zavolat.</p>
+    <span class="rate">100 % spokojenosti · 1 hodnocení na Firmy.cz</span>
+  </div>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="cin">
+    <div>
+      <h2>Zavolejte nám</h2>
+      <a class="tel" href="tel:+420725686326">+420 725 686 326</a>
+      <p>Západní 122/8, 796 04 Prostějov, Krasice</p>
+      <p><a class="m" href="https://mapy.cz/zakladni?q=Z%C3%A1padn%C3%AD%20122%2F8%2C%20796%2004%20Prost%C4%9Bjov">Zobrazit na Mapy.cz</a></p>
+    </div>
+    <div style="display:grid;align-content:center"><a class="cbtn" href="tel:+420725686326">☎ Zavolat</a></div>
+  </div>
+</section>
+</main>
+<footer>© Kamenictví Linduška · Západní 122/8, Prostějov</footer>
+<a class="fab" href="tel:+420725686326" aria-label="Zavolat">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}else{start();}
+function start(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(28,1,0.1,80);
+  const sun=new THREE.DirectionalLight(0xfff0d8,2.4);sun.position.set(-5,8,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=8;sun.shadow.bias=-0.0004;
+  Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-5});scene.add(sun);
+  const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
+  const polished=new THREE.MeshPhysicalMaterial({color:0x2b2c33,roughness:0.1,metalness:0.1,clearcoat:1,clearcoatRoughness:0.05});
+  const grey=new THREE.MeshPhysicalMaterial({color:0x9b9a95,roughness:0.5,clearcoat:0.2});
+  const light=new THREE.MeshPhysicalMaterial({color:0xcfcbc2,roughness:0.35,clearcoat:0.4});
+  const brass=new THREE.MeshPhysicalMaterial({color:0xcaa25a,metalness:1,roughness:0.28});
+  const turn=new THREE.Group();scene.add(turn);
+  const root=new THREE.Group();turn.add(root);
+  // otočný podstavec
+  const disc=new THREE.Mesh(new THREE.LatheGeometry(V([[0,-0.25],[4.2,-0.25],[4.3,-0.2],[4.3,-0.05],[4.15,0],[0,0]]),96),new THREE.MeshPhysicalMaterial({color:0xe9d6b6,roughness:0.5}));disc.receiveShadow=true;disc.castShadow=true;root.add(disc);
+  // hrobové obrubníky (deskový hrob)
+  const slab=new THREE.Mesh(new RoundedBoxGeometry(5.2,0.3,3.2,5,0.06),grey);slab.position.set(0,0.15,0.4);slab.castShadow=slab.receiveShadow=true;root.add(slab);
+  const inner=new THREE.Mesh(new RoundedBoxGeometry(4.3,0.12,2.4,5,0.04),polished);inner.position.set(0,0.34,0.5);inner.receiveShadow=true;root.add(inner);
+  // stéla s obloukem (Extrude + bevel)
+  const sh=new THREE.Shape();const W=1.6,H=3.0;sh.moveTo(-W,0);sh.lineTo(W,0);sh.lineTo(W,H);sh.absarc(0,H,W,0,Math.PI,false);sh.lineTo(-W,0);
+  const stele=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.35,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.08,bevelSegments:8,curveSegments:48}),polished);
+  stele.position.set(0,0.5,-1.0);stele.castShadow=true;root.add(stele);
+  const base=new THREE.Mesh(new RoundedBoxGeometry(3.8,0.5,0.9,5,0.08),light);base.position.set(0,0.4,-0.8);base.castShadow=true;root.add(base);
+  // mosazné linky místo nápisu
+  [[1.5,0.07,3.3],[1.0,0.06,3.0],[1.3,0.06,2.7]].forEach(([w,h,y])=>{const l=new THREE.Mesh(new RoundedBoxGeometry(w,h,0.04,3,0.02),brass);l.position.set(0,y,-1.0+0.35+0.1);root.add(l);});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.04,16,64),brass);ring.position.set(0,4.35,-1.0+0.35+0.1);root.add(ring);
+  // urna
+  const urn=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[0.3,0],[0.34,0.05],[0.3,0.12],[0.22,0.2],[0.4,0.55],[0.52,0.95],[0.38,1.2],[0.2,1.3],[0.24,1.38],[0.0,1.42]]),80),light);
+  urn.position.set(2.0,0.4,1.0);urn.castShadow=true;root.add(urn);
+  const leaves=[];
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:0.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.26;floor.receiveShadow=true;scene.add(floor);
+  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const wide=camera.aspect>1.15;const f=wide?1:Math.max(1,1.25/camera.aspect);camera.position.set(0,wide?6:8*f,wide?25:22*f);camera.lookAt(0,wide?1.8:2.8,0);turn.position.x=wide?-4.6:0;turn.position.y=wide?0:2.6;}
+  new ResizeObserver(size).observe(host);size();
+  let mx=0,my=0,sx=0,sy=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-0.5;my=e.clientY/innerHeight-0.5;},{passive:true});
+  const clock=new THREE.Clock();
+  function update(t){
+    sx+=(mx-sx)*0.05;sy+=(my-sy)*0.05;
+    turn.rotation.y=-0.5+t*0.22+sx*0.6;turn.rotation.x=sy*0.04;
+    leaves.forEach((l,i)=>{l.rotation.y=Math.sin(t*0.8+i)*0.1;});
+  }
+  function tick(){update(clock.getElapsedTime());renderer.render(scene,camera);if(!reduce)requestAnimationFrame(tick);}
+  if(reduce){update(1.1);renderer.render(scene,camera);}else{tick();}
+}
+</script>
+</body>
+</html>

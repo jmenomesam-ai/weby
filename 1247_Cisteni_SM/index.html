@@ -158,20 +158,22 @@ const host = document.getElementById('scene');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function carpetTex(dirty){
-  const c = document.createElement('canvas'); c.width = 768; c.height = 512;
+  const c = document.createElement('canvas'); c.width = 1536; c.height = 1024;
   const g = c.getContext('2d');
+  g.scale(2,2);
   g.fillStyle = '#b9a8ff'; g.fillRect(0,0,768,512);
   for(let i=0;i<14;i++){ g.fillStyle = i%2 ? '#ffffff' : '#7a69ea'; g.globalAlpha = i%2 ? .55 : .5; g.fillRect(0,i*40+10,768,16); }
   g.globalAlpha = 1;
-  for(let y=0;y<512;y+=4){ g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(0,y,768,1); }
+  for(let y=0;y<512;y+=2){ g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(0,y,768,1); }
+  for(let i=0;i<2600;i++){ g.fillStyle = Math.random()<.5?'rgba(255,255,255,.12)':'rgba(60,40,140,.10)'; g.fillRect(Math.random()*768,Math.random()*512,1.5,1.5); }
   if(dirty){
-    for(let i=0;i<70;i++){
-      const x = Math.random()*768, y = Math.random()*512, r = 20+Math.random()*70;
+    for(let i=0;i<45;i++){
+      const x = Math.random()*768, y = Math.random()*512, r = 14+Math.random()*44;
       const gr = g.createRadialGradient(x,y,0,x,y,r);
-      gr.addColorStop(0,'rgba(96,70,40,.55)'); gr.addColorStop(1,'rgba(96,70,40,0)');
+      gr.addColorStop(0,'rgba(96,70,40,.7)'); gr.addColorStop(1,'rgba(96,70,40,0)');
       g.fillStyle = gr; g.fillRect(x-r,y-r,r*2,r*2);
     }
-    g.fillStyle = 'rgba(110,95,80,.28)'; g.fillRect(0,0,768,512);
+    g.fillStyle = 'rgba(110,95,80,.22)'; g.fillRect(0,0,768,512);
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
@@ -235,7 +237,7 @@ function start(){
   // bubliny
   const bubs = [];
   const bGeo = new THREE.SphereGeometry(1, 28, 28);
-  const bMat = new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:0, metalness:0, transmission:0, transparent:true, opacity:.4, iridescence:1, iridescenceIOR:1.4, clearcoat:1});
+  const bMat = new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:0, metalness:0, transmission:0, transparent:true, opacity:.55, iridescence:1, iridescenceIOR:1.4, clearcoat:1});
   for(let i=0;i<30;i++){
     const b = new THREE.Mesh(bGeo, bMat);
     b.userData = {ph:Math.random(), sc:0.08+Math.random()*0.2, sp:0.12+Math.random()*0.12, dx:(Math.random()-.5)*2.4, dz:Math.random()*1.0};
@@ -249,8 +251,8 @@ function start(){
     camera.aspect = w/h; wide = w/h > 1.2;
     camera.fov = wide ? 30 : 44;
     camera.position.set(0, 2.6, wide ? 14 : 12.5);
-    rig.position.x = wide ? 3.7 : 0;
-    rig.scale.setScalar(wide ? 1.05 : 0.8);
+    rig.position.x = wide ? 5.3 : 0;
+    rig.scale.setScalar(wide ? 0.86 : 1.4);
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host); resize();

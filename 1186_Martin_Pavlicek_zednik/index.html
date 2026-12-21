@@ -54,7 +54,7 @@ footer{text-align:center;font-size:14px;color:var(--mute);padding:0 14px 90px}
 .fab{display:none}
 @media(max-width:900px){.arches{grid-template-columns:repeat(2,1fr)}.arch:nth-child(even){margin-top:0}.arch:last-child{grid-column:span 2}
 .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:52px;padding:0 24px;align-items:center;background:var(--terra);color:#fff;font-weight:700;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(60,20,0,.4)}}
-@media(max-width:420px){.stage{border-radius:28px 28px 70px 70px}}
+@media(max-width:420px){.logo{font-size:19px}.tel{padding:0 14px;font-size:15px}.btn{padding:0 20px}.stage{border-radius:28px 28px 70px 70px}}
 </style>
 </head>
 <body>
@@ -99,7 +99,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){host.classList.add('nogl');}
 if(renderer){
- renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(max-width:900px)').matches?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(renderer.domElement);
@@ -142,8 +142,8 @@ if(renderer){
   for(const g of items){if(g.userData.row!==undefined){const rr=g.userData.row/ROWS;g.visible=build>=rr&&ph<.93;continue;}
    const k=Math.max(0,Math.min(1,(build-g.userData.t)/.06));const e=ph>.9?1-((ph-.9)/.1):1;
    g.visible=k>0&&e>0;const s=ease(k)*Math.max(0,e);g.position.y=g.userData.y+(1-ease(k))*1.2+(1-Math.max(0,e))*.0;g.scale.setScalar(Math.max(.001,Math.min(1,s>1?1:s)));}
-  const a=still?-.3:Math.sin(t*.0002)*.25-.2+mx*.4;const asp=cam.aspect;const R=asp<.9?11:asp<1.6?13:13;
-  cam.position.set(Math.sin(a)*R,3.4,Math.cos(a)*R);cam.lookAt(asp<.9?.6:.3,1.1,0);
+  const a=still?-.3:Math.sin(t*.0002)*.25-.2+mx*.4;const asp=cam.aspect;const R=asp<.9?10:asp<1.6?9.8:10.2;
+  cam.position.set(Math.sin(a)*R,3.0,Math.cos(a)*R);cam.lookAt(asp<.9?.6:.4,.9,0);
   renderer.render(scene,cam);};
  const tick=()=>{if(vis)draw(performance.now()-t0);requestAnimationFrame(tick);};
  draw(0);if(!still)tick();

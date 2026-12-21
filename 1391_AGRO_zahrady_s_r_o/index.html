@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGRO zahrady, s.r.o. | Olomouc-Řepčín</title>
+<meta name="description" content="Realizace zahrad, výsadby stromů a alejí, automatické závlahy, jezírka, terénní úpravy, sadové úpravy, mulčování a návrhy zahrad. Olomouc-Řepčín. Tel. +420 775 099 412.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--forest:#1d3a26;--moss:#4d7a3a;--leaf:#a6cf72;--cream:#f4f6e6;--clay:#c98a4b;--ink:#17261b}
+body{font-family:'Albert Sans',system-ui,sans-serif;color:var(--ink);line-height:1.65;overflow-x:hidden;background:linear-gradient(180deg,#d9ecbd 0,#bddb95 55%,#8fbf6b 100%) fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:8px}
+#scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.nogl .fb{display:block}.fb{display:none;position:fixed;left:6%;top:30%;width:min(300px,50%);z-index:0}
+.strip{position:relative;z-index:5;background:var(--forest);color:#e6f2cf;text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.page{position:relative;z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:1rem clamp(1rem,4vw,3rem)}
+.logo{font-family:Literata,serif;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--forest);line-height:1.1}
+.logo small{display:block;font-family:'Albert Sans';font-weight:500;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--moss)}
+.tel{background:var(--forest);color:#fff;text-decoration:none;font-weight:700;padding:.65rem 1.3rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.blk{display:flex;align-items:center;min-height:86vh;padding:2rem clamp(1rem,4vw,3rem)}
+.blk.r{justify-content:flex-end}
+.pan{width:min(540px,100%);background:rgba(244,246,230,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(1.6rem,3vw,2.6rem);border-radius:48px 48px 48px 12px;box-shadow:0 30px 60px -30px rgba(29,58,38,.55)}
+.blk.r .pan{border-radius:48px 12px 48px 48px}
+.k{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);font-weight:700}
+h1{font-family:Literata,serif;font-weight:700;font-size:clamp(2.2rem,4.8vw,3.8rem);line-height:1.06;margin:.7rem 0 1rem;color:var(--forest)}
+h1 em{font-style:italic;color:var(--moss);font-weight:500}
+h2{font-family:Literata,serif;font-weight:700;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.12;margin:.6rem 0 1rem;color:var(--forest)}
+.pan p{color:#33463a}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.8rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:700}
+.btn.p{background:var(--moss);color:#fff;box-shadow:0 12px 22px -10px var(--forest)}
+.btn.s{border:2px solid var(--forest);color:var(--forest)}
+ul.t{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+ul.t li{background:#fff;border-radius:999px;padding:.35rem 1rem;font-weight:500;font-size:.95rem;box-shadow:inset 0 0 0 1.5px #cfe3b0}
+.kon .pan{width:min(920px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem}
+.ph{display:block;font-family:Literata,serif;font-weight:700;font-size:clamp(1.8rem,4.6vw,2.8rem);color:var(--moss);text-decoration:none;margin:.8rem 0;line-height:1.1}
+.kon ul{list-style:none;color:#33463a}.kon li{padding:.15rem 0}.kon li a{font-weight:700}
+form{display:grid;gap:.8rem}
+label{display:grid;gap:.25rem;font-weight:700;font-size:.85rem}
+input,textarea{font:inherit;font-weight:400;border:1.5px solid #b8d596;background:#fff;border-radius:14px;padding:.7rem .85rem;min-height:44px;width:100%}
+textarea{min-height:100px;resize:vertical}
+button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:999px;background:var(--forest);color:#fff;cursor:pointer}
+footer{background:var(--forest);color:#b9cfa2;text-align:center;font-size:.8rem;padding:1.3rem 1rem 6rem;position:relative;z-index:2}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:52px;padding:0 1.5rem;align-items:center;background:var(--forest);color:#fff;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 12px 24px -8px rgba(0,0,0,.45)}
+@media(max-width:860px){.blk{min-height:auto;padding-top:38vh}.blk:first-of-type{padding-top:34vh}.blk.r{justify-content:flex-start}.kon .pan{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}.pan,.blk.r .pan{border-radius:36px}}
+@media(max-width:420px){.logo{font-size:1.05rem}.logo small{display:none}.tel{padding:.55rem .9rem;font-size:.9rem}}
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="Trojrozměrná zahrada s automatickým zavlažovačem, mladým stromem, alejí a hromadou mulče, která se otáčí při posouvání stránky"></canvas>
+<svg class="fb" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="150" rx="90" ry="30" fill="#6fa04b"/><rect x="96" y="70" width="8" height="80" fill="#6a4a2e"/><circle cx="100" cy="60" r="38" fill="#2f6b3a"/></svg>
+<div class="strip">Ukázka nového webu: AGRO zahrady, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="page">
+<header>
+  <a class="logo" href="#top">AGRO zahrady, s.r.o.<small>Olomouc-Řepčín</small></a>
+  <a class="tel" href="tel:+420775099412">775 099 412</a>
+</header>
+<main id="top">
+  <section class="blk" aria-labelledby="h1">
+    <div class="pan">
+      <div class="k">Zahrady · sady · závlahy</div>
+      <h1 id="h1">Od návrhu po <em>zalitou</em> zahradu.</h1>
+      <p>Navrhujeme, vysazujeme a zakládáme zahrady, sady i aleje a postaráme se i o automatické závlahy.</p>
+      <div class="cta"><a class="btn p" href="tel:+420775099412">Zavolat</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div>
+    </div>
+  </section>
+
+  <section class="blk r" aria-labelledby="h2">
+    <div class="pan">
+      <div class="k">Zakládáme</div>
+      <h2 id="h2">Zahrady, stromy a aleje</h2>
+      <p>Od projektu po výsadbu. Pomůžeme s návrhy, projekty a projekcí zahrad.</p>
+      <ul class="t"><li>Realizace zahrad</li><li>Výsadby stromů a alejí</li><li>Ovocnářství</li><li>Agrolesnictví</li><li>Návrhy, projekty a projekce</li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="h3">
+    <div class="pan">
+      <div class="k">Voda a terén</div>
+      <h2 id="h3">Závlahy, jezírka a úpravy terénu</h2>
+      <p>Zavlažování bez starostí a upravený pozemek pro novou zahradu.</p>
+      <ul class="t"><li>Automatické závlahové systémy</li><li>Jezírka</li><li>Terénní úpravy</li><li>Rekultivace zahrad</li><li>Rovnání zahrad</li></ul>
+    </div>
+  </section>
+
+  <section class="blk r" aria-labelledby="h4">
+    <div class="pan">
+      <div class="k">Péče a materiál</div>
+      <h2 id="h4">Sadové úpravy, sečení a mulč</h2>
+      <p>Zahradu po založení udržíme a na záhony nabízíme mulčovací kůru.</p>
+      <ul class="t"><li>Sadové úpravy</li><li>Sečení</li><li>Mulčování</li><li>Prodej mulčovací kůry</li></ul>
+    </div>
+  </section>
+
+  <section class="blk kon" id="kontakt" aria-labelledby="h5">
+    <div class="pan">
+      <div>
+        <div class="k">Kontakt</div>
+        <h2 id="h5">Řekněte nám, jakou zahradu chcete</h2>
+        <a class="ph" href="tel:+420775099412">+420 775 099 412</a>
+        <ul>
+          <li>E-mail: <a href="mailto:info@agrozahrady.cz">info@agrozahrady.cz</a></li>
+          <li>gen. Píky 319/14, 779 00 Olomouc, Řepčín</li>
+          <li><a href="https://mapy.cz/zakladni?q=gen.%20P%C3%ADky%20319%2F14%2C%20779%2000%20Olomouc%2C%20%C5%98ep%C4%8D%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></li>
+        </ul>
+      </div>
+      <form id="f">
+        <label>Jméno<input name="jm" required autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>Co plánujete?<textarea name="msg" required></textarea></label>
+        <button type="submit">Připravit e-mail</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>AGRO zahrady, s.r.o. · gen. Píky 319/14, 779 00 Olomouc, Řepčín</footer>
+</div>
+<a class="fab" href="tel:+420775099412">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+  const body=`Jméno: ${d.get('jm')}\nTelefon: ${d.get('tel')||''}\n\n${d.get('msg')}`;
+  location.href='mailto:info@agrozahrady.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+try{
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(32,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xfff4d8,2.8);sun.position.set(-5,8,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;
+  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:26});scene.add(sun);
+
+  const world=new THREE.Group();scene.add(world);
+  // kopec trávníku
+  const hill=new THREE.Mesh(new THREE.SphereGeometry(4.6,96,48),new THREE.MeshStandardMaterial({color:0x6fa04b,roughness:.95}));
+  hill.scale.set(1,.22,.85);hill.position.y=-.95;hill.receiveShadow=true;world.add(hill);
+  const soil=new THREE.Mesh(new THREE.CylinderGeometry(4.5,3.7,.8,96),new THREE.MeshStandardMaterial({color:0x6a4a2e,roughness:1}));soil.position.y=-1.5;world.add(soil);
+
+  const trunk=new THREE.MeshStandardMaterial({color:0x6a4a2e,roughness:.9});
+  const canopy=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+  const swayers=[];
+  function tree(x,z,s,c,fruit){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
+    const t=new THREE.Mesh(new THREE.CylinderGeometry(.05,.09,.9,12),trunk);t.position.y=.45;t.castShadow=true;g.add(t);
+    [[0,1.2,0,.5],[.25,1.0,.1,.32],[-.22,1.05,-.12,.34]].forEach(([a,b,d,r])=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,3),canopy(c));m.position.set(a,b,d);m.castShadow=true;g.add(m);});
+    if(fruit)for(let i=0;i<9;i++){const a=i*2.4,r=.42+((i*37)%10)/100;const f=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),new THREE.MeshStandardMaterial({color:0xd8392f,roughness:.35}));f.position.set(Math.cos(a)*r,1.0+((i*13)%10)/22,Math.sin(a)*r);g.add(f);}
+    world.add(g);swayers.push(g);return g;}
+  tree(-1.9,-.4,1.15,0x3f8a45,true);
+  // mladý strom s kůlem
+  const young=new THREE.Group();young.position.set(.4,-.62,1.0);world.add(young);
+  const yt=new THREE.Mesh(new THREE.CylinderGeometry(.03,.04,1.1,10),trunk);yt.position.y=.55;yt.castShadow=true;young.add(yt);
+  const yc=new THREE.Mesh(new THREE.IcosahedronGeometry(.3,2),canopy(0x7fb85a));yc.position.y=1.2;yc.castShadow=true;young.add(yc);
+  const stake=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.0,8),new THREE.MeshStandardMaterial({color:0xcaa46a,roughness:.8}));stake.position.set(.14,.5,0);young.add(stake);
+  swayers.push(young);
+  // alej
+  for(let i=0;i<5;i++){const a=-.1+i*.42;tree(Math.cos(a)*3.3+.4,-Math.sin(a)*1.8-1.4,.6,0x2f6b3a);}
+  // jezírko
+  const pond=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.06,48),new THREE.MeshPhysicalMaterial({color:0x4aa3c7,roughness:.05,clearcoat:1}));
+  pond.scale.z=.65;pond.position.set(2.2,-.66,.9);world.add(pond);
+  const pr=new THREE.Mesh(new THREE.TorusGeometry(.92,.07,12,48),new THREE.MeshStandardMaterial({color:0x9a9384,roughness:.95}));pr.rotation.x=Math.PI/2;pr.scale.y=.65;pr.position.set(2.2,-.64,.9);pr.castShadow=true;world.add(pr);
+  // mulč
+  const mulch=new THREE.Group();mulch.position.set(-2.4,-.7,1.7);world.add(mulch);
+  const mm=new THREE.MeshStandardMaterial({color:0x7a4a2a,roughness:1});
+  for(let i=0;i<70;i++){const a=Math.random()*6.28,r=Math.random()*.6,h=Math.max(0,.45-r*.7);const p=new THREE.Mesh(new THREE.BoxGeometry(.1,.04,.06),mm);p.position.set(Math.cos(a)*r,h*Math.random()+.02,Math.sin(a)*r);p.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);mulch.add(p);}
+  const mc=new THREE.Mesh(new THREE.ConeGeometry(.62,.5,24),mm);mc.position.y=.2;mulch.add(mc);
+  // zavlažovač
+  const head=new THREE.Group();head.position.set(-.5,-.62,.2);world.add(head);
+  const steel=new THREE.MeshStandardMaterial({color:0xb9c0c8,metalness:1,roughness:.3});
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,.22,16),steel);stem.position.y=.1;head.add(stem);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.07,.06,.06,16),new THREE.MeshStandardMaterial({color:0x2f6b3a,roughness:.5}));cap.position.y=.23;head.add(cap);
+  const N=420,pos=new Float32Array(N*3),ph=new Float32Array(N),az=new Float32Array(N),sp=new Float32Array(N);
+  for(let i=0;i<N;i++){ph[i]=Math.random();az[i]=Math.random()*.9;sp[i]=1.6+Math.random()*.5;}
+  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const drops=new THREE.Points(dg,new THREE.PointsMaterial({color:0xcfefff,size:.05,transparent:true,opacity:.9}));drops.frustumCulled=false;head.add(drops);
+  function updateDrops(t){const sweep=t*.9;for(let i=0;i<N;i++){const tau=((t*.9+ph[i])%1)*1.1;const a=sweep+az[i]*.35;const v=sp[i];
+    pos[i*3]=Math.cos(a)*v*tau*.8;pos[i*3+1]=.25+2.3*tau-2.6*tau*tau;pos[i*3+2]=Math.sin(a)*v*tau*.8;}
+    dg.attributes.position.needsUpdate=true;}
+
+  let narrow=false;
+  function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();narrow=w<860;}
+  addEventListener('resize',size);size();
+  let target=0,cur=0;
+  function prog(){const m=document.documentElement.scrollHeight-innerHeight;return m>0?scrollY/m:0;}
+  addEventListener('scroll',()=>{target=prog();},{passive:true});
+  const t0=performance.now();
+  function tick(now){
+    const t=(now-t0)/1000;
+    cur+=(target-cur)*.06;
+    const a=.5+cur*Math.PI*1.1;
+    const d=narrow?30:17;
+    camera.position.set(Math.sin(a)*d,(narrow?9:6.5)-cur*1.2,Math.cos(a)*d);
+    camera.lookAt(narrow?0:-3.2*Math.cos(cur*Math.PI*4),narrow?-3.2:0,0);
+    if(!reduce){updateDrops(t);swayers.forEach((s,i)=>s.rotation.z=Math.sin(t*1.1+i)*.012);}
+    renderer.render(scene,camera);
+    requestAnimationFrame(tick);
+  }
+  if(reduce){updateDrops(.4);renderer.render(scene,camera);addEventListener('scroll',()=>{cur=prog();const a=.5+cur*Math.PI*1.1;camera.position.set(Math.sin(a)*17,6.5,Math.cos(a)*17);camera.lookAt(0,0,0);renderer.render(scene,camera);},{passive:true});
+    camera.position.set(Math.sin(.5)*17,6.5,Math.cos(.5)*17);camera.lookAt(0,0,0);renderer.render(scene,camera);}
+  else requestAnimationFrame(tick);
+}catch(err){document.body.classList.add('nogl');console.warn(err);}
+</script>
+</body>
+</html>

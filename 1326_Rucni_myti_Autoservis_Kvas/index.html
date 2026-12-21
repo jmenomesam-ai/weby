@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruční mytí – Autoservis Kvaš · Lipník nad Bečvou</title>
+<meta name="description" content="Ruční mytí vozidel, mytí motoru a čištění interiéru vozu. Autoservis Kvaš, Na Bečvě 1579, Lipník nad Bečvou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#27324d;--mut:#5d6a88;--mint:#bff0e4;--sky:#c9e4ff;--lilac:#e2d7ff;--peach:#ffe3d3;--pri:#4c6bff;--pri2:#7a5cff;--card:rgba(255,255,255,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#f6f8ff;line-height:1.65;font-size:18px;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.025em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:10px}
+.strip{background:var(--ink);color:#e9edff;font-size:13px;text-align:center;padding:6px 12px;line-height:1.35}
+.hero{position:relative;min-height:max(700px,calc(100vh - 30px));background:linear-gradient(135deg,var(--mint) 0%,var(--sky) 40%,var(--lilac) 75%,var(--peach) 100%);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;pointer-events:none}
+.hero:before{width:520px;height:520px;background:#fff;left:-120px;top:-140px}
+.hero:after{width:420px;height:420px;background:#ffd9ef;right:-80px;bottom:-100px}
+#scene{position:absolute;inset:0;z-index:1}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center}
+.fb svg{width:min(70%,620px)}
+#scene.ready .fb{display:none}
+nav{position:absolute;z-index:10;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 32px));display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(76,107,255,.15)}
+nav b{font-family:'Bricolage Grotesque';font-size:18px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav b i{font-style:normal;color:var(--pri)}
+.callp{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
+.callp:hover{filter:brightness(1.08)}
+.card{position:absolute;z-index:5;left:max(24px,calc((100vw - 1120px)/2));top:50%;transform:translateY(-44%);width:min(500px,calc(100% - 48px));background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:36px;padding:38px 36px;box-shadow:0 30px 60px rgba(76,107,255,.18)}
+.pill{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.04em;background:#fff;color:var(--pri);border-radius:99px;padding:5px 14px}
+h1{font-size:clamp(38px,5vw,60px);font-weight:800;margin:16px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;font-weight:800;text-decoration:none;transition:.2s}
+.btn.p{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 12px 24px rgba(76,107,255,.3)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.s{background:#fff;color:var(--ink)}.btn.s:hover{background:var(--ink);color:#fff}
+.rate{margin-top:20px;font-size:15px;color:var(--mut)}
+.rate b{color:var(--ink)}
+section{padding:92px 24px}
+.wrap{max-width:1120px;margin:0 auto}
+.kick{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);margin-bottom:12px}
+h2{font-size:clamp(30px,4vw,48px);font-weight:800;margin-bottom:12px}
+.sub{color:var(--mut);max-width:34em;margin-bottom:46px}
+.bub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.b{border-radius:40px;padding:34px 30px 38px;position:relative;overflow:hidden;min-height:260px}
+.b:nth-child(1){background:linear-gradient(160deg,#d7f7ef,#cfe7ff)}
+.b:nth-child(2){background:linear-gradient(160deg,#e9defe,#cfe0ff);margin-top:34px}
+.b:nth-child(3){background:linear-gradient(160deg,#ffe7da,#f7dcf5)}
+.b .ic{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:22px;box-shadow:0 10px 20px rgba(76,107,255,.14)}
+.b h3{font-size:25px;margin-bottom:10px}
+.b p{color:#44506f}
+.b:after{content:"";position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.5)}
+.flow{background:linear-gradient(180deg,#f6f8ff,#fff)}
+.flow .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.bigq{font-family:'Bricolage Grotesque';font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.bigq em{font-style:normal;color:var(--pri)}
+.steps{display:grid;gap:16px}
+.step{display:flex;align-items:center;gap:18px;background:#fff;border-radius:28px;padding:18px 24px;box-shadow:0 12px 30px rgba(76,107,255,.09)}
+.step i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:'Bricolage Grotesque';font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+.step b{display:block;font-size:19px}
+.step span{color:var(--mut);font-size:16px}
+.contact{background:linear-gradient(135deg,var(--sky),var(--lilac) 60%,var(--peach))}
+.cwrap{background:var(--card);backdrop-filter:blur(14px);border-radius:48px;padding:56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;box-shadow:0 30px 60px rgba(76,107,255,.15)}
+.bigtel{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(34px,5.6vw,68px);letter-spacing:-.03em;text-decoration:none;color:var(--pri);line-height:1;margin:14px 0 22px;white-space:nowrap}
+.bigtel:hover{color:var(--pri2)}
+.callbig{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;border-radius:99px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:26px;text-decoration:none;box-shadow:0 16px 34px rgba(76,107,255,.35)}
+.callbig:hover{transform:translateY(-2px)}
+.info{display:grid;gap:18px}
+.info div{background:#fff;border-radius:26px;padding:18px 22px}
+.info b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.info a{text-underline-offset:4px}
+footer{padding:26px;text-align:center;font-size:14px;color:var(--mut)}
+.float{display:none}
+@media(max-width:900px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:340px;order:1;margin-top:74px}
+ .card{position:relative;order:2;left:auto;top:auto;transform:none;width:auto;margin:-24px 16px 40px;padding:28px 22px}
+ nav{padding-left:16px}
+ .bub{grid-template-columns:minmax(0,1fr)}.b:nth-child(2){margin-top:0}
+ .b{min-height:0}
+ .flow .wrap,.cwrap{grid-template-columns:minmax(0,1fr);gap:32px}.cwrap{padding:32px 20px;border-radius:36px}
+ section{padding:64px 18px}
+ .callp span{display:none}.callp{padding:0 16px}
+ .float{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:54px;padding:0 24px;border-radius:99px;align-items:center;gap:8px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 28px rgba(76,107,255,.45)}
+}
+@media(max-width:420px){body{font-size:17px}.bigtel{font-size:32px}.callbig{font-size:22px}nav b{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Ruční mytí – Autoservis Kvaš – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <nav><b>Ruční mytí <i>·</i> Autoservis Kvaš</b><a class="callp" href="tel:+420581627270" aria-label="Zavolat 581 627 270">☎ <span>581 627 270</span></a></nav>
+ <div id="scene" role="img" aria-label="3D model auta s pěnou a bublinami při ručním mytí"><div class="fb"><svg viewBox="0 0 520 260" aria-hidden="true"><path d="M60 190h400l-14-48-72-18-52-48H200l-52 48-70 16z" fill="#fff" stroke="#4c6bff" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="196" r="30" fill="#27324d"/><circle cx="380" cy="196" r="30" fill="#27324d"/><g fill="#fff" stroke="#7a5cff" stroke-width="3"><circle cx="90" cy="70" r="22"/><circle cx="440" cy="60" r="16"/><circle cx="330" cy="40" r="10"/><circle cx="210" cy="50" r="13"/></g></svg></div></div>
+ <div class="card">
+  <span class="pill">Lipník nad Bečvou</span>
+  <h1>Ruční mytí, <em>až se lesknete</em></h1>
+  <p class="lead">Nabízíme ruční mytí vozidel, mytí motoru a čištění interiéru vozu.</p>
+  <div class="cta"><a class="btn p" href="tel:+420581627270">Zavolat 581 627 270</a><a class="btn s" href="#kontakt">Kde nás najdete</a></div>
+  <div class="rate"><b>100 % spokojenosti</b> · 1 hodnocení na Firmy.cz</div>
+ </div>
+</div>
+
+<main>
+<section><div class="wrap">
+ <div class="kick">Co nabízíme</div>
+ <h2>Tři služby, žádný kartáč z automatu</h2>
+ <p class="sub">Vůz se myje ručně, od karoserie přes motor až po interiér.</p>
+ <div class="bub">
+  <div class="b"><div class="ic"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#4c6bff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h24l-2-7-5-2-4-4h-6l-4 4-5 2z"/><circle cx="11" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/></svg></div><h3>Ruční mytí vozidel</h3><p>Ruční mytí karoserie vašeho auta.</p></div>
+  <div class="b"><div class="ic"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#7a5cff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="24" height="14" rx="3"/><path d="M10 11V8h6M24 11V8M2 16v4M32 16v4M12 18h10"/></svg></div><h3>Mytí motoru</h3><p>Mytí motorového prostoru.</p></div>
+  <div class="b"><div class="ic"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#e0679a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l3 10h12l-3 12H12L9 6z"/><path d="M6 6h5"/></svg></div><h3>Čištění interiéru</h3><p>Čištění interiéru vozu, aby se v něm dobře sedělo.</p></div>
+ </div>
+</div></section>
+
+<section class="flow"><div class="wrap">
+ <div>
+  <div class="kick">Jak to chodí</div>
+  <p class="bigq">Zavoláte, <em>domluvíte se</em> a auto je zase čisté.</p>
+ </div>
+ <div class="steps">
+  <div class="step"><i>1</i><div><b>Zavolejte</b><span>581 627 270</span></div></div>
+  <div class="step"><i>2</i><div><b>Přijeďte na Bečvu</b><span>Na Bečvě 1579, Lipník nad Bečvou</span></div></div>
+  <div class="step"><i>3</i><div><b>Odjeďte v čistém</b><span>Ručně umyté, uvnitř i venku</span></div></div>
+ </div>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap"><div class="cwrap">
+ <div>
+  <div class="kick">Kontakt</div>
+  <h2>Objednejte se telefonem</h2>
+  <a class="bigtel" href="tel:+420581627270">581 627 270</a>
+  <a class="callbig" href="tel:+420581627270">☎ Zavolat</a>
+ </div>
+ <div class="info">
+  <div><b>Adresa</b>Na Bečvě 1579, 751 31 Lipník nad Bečvou I-Město<br><a href="https://mapy.cz/zakladni?q=Na%20Be%C4%8Dv%C4%9B%201579%2C%20751%2031%20Lipn%C3%ADk%20nad%20Be%C4%8Dvou" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>
+  <div><b>Hodnocení</b>100 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+ </div>
+</div></div></section>
+</main>
+<footer>Ukázka nového webu · Ruční mytí – Autoservis Kvaš</footer>
+<a class="float" href="tel:+420581627270">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{init();}catch(err){console.warn('3D nelze spustit',err);}
+function init(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(32,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-4,8,5);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:24});sun.shadow.radius=8;sun.shadow.bias=-.0004;
+  scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.ShadowMaterial({opacity:.18}));
+  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  const puddle=new THREE.Mesh(new THREE.CircleGeometry(3.6,64),new THREE.MeshPhysicalMaterial({color:0xcfe6ff,roughness:.05,metalness:0,transparent:true,opacity:.55,clearcoat:1}));
+  puddle.rotation.x=-Math.PI/2;puddle.position.y=.005;scene.add(puddle);
+
+  const M={
+    paint:new THREE.MeshPhysicalMaterial({color:0x6f8bff,metalness:.45,roughness:.2,clearcoat:1,clearcoatRoughness:.06}),
+    glass:new THREE.MeshPhysicalMaterial({color:0x1a2340,metalness:.1,roughness:.04,clearcoat:1}),
+    tire:new THREE.MeshStandardMaterial({color:0x181b25,roughness:.85}),
+    rim:new THREE.MeshStandardMaterial({color:0xe9eefc,metalness:1,roughness:.2}),
+    foam:new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.55,sheen:1,sheenColor:new THREE.Color(0xdde6ff)}),
+    sponge:new THREE.MeshStandardMaterial({color:0xffd54a,roughness:.9}),
+    bubble:new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transparent:true,opacity:.28,iridescence:1,iridescenceIOR:1.4,clearcoat:1,depthWrite:false})
+  };
+  const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m;};
+  const car=new THREE.Group();scene.add(car);
+  const prof=new THREE.Shape();
+  prof.moveTo(-1.8,0);prof.lineTo(1.8,0);prof.quadraticCurveTo(1.92,0,1.92,.14);prof.lineTo(1.92,.46);
+  prof.quadraticCurveTo(1.92,.56,1.65,.62);prof.lineTo(.9,.7);prof.lineTo(.4,1.2);
+  prof.quadraticCurveTo(.25,1.3,0,1.3);prof.lineTo(-.9,1.3);prof.quadraticCurveTo(-1.28,1.28,-1.5,.98);
+  prof.lineTo(-1.72,.72);prof.quadraticCurveTo(-1.92,.66,-1.92,.48);prof.lineTo(-1.92,.14);prof.quadraticCurveTo(-1.92,0,-1.8,0);
+  const bg=new THREE.ExtrudeGeometry(prof,{depth:1.4,bevelEnabled:true,bevelThickness:.18,bevelSize:.14,bevelSegments:8,curveSegments:24});bg.translate(0,0,-.7);
+  const body=sh(new THREE.Mesh(bg,M.paint));body.position.y=.34;car.add(body);
+  const win=new THREE.Shape();win.moveTo(.8,.8);win.lineTo(.4,1.18);win.lineTo(-.9,1.2);win.lineTo(-1.38,.9);win.lineTo(-1.58,.8);
+  const wg=new THREE.ExtrudeGeometry(win,{depth:1.82,bevelEnabled:false});wg.translate(0,0,-.91);
+  const wm=new THREE.Mesh(wg,M.glass);wm.position.y=.34;car.add(wm);
+  for(const x of[-1.2,1.2])for(const z of[-.8,.8]){
+    const w=new THREE.Group();
+    const t=sh(new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.26,40),M.tire));t.rotation.x=Math.PI/2;w.add(t);
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.27,32),M.rim);r.rotation.x=Math.PI/2;w.add(r);
+    w.position.set(x,.38,z);car.add(w);}
+  // pěna na střeše a kapotě
+  const foamG=new THREE.Group();car.add(foamG);
+  const rnd=(i)=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s);};
+  for(let i=0;i<46;i++){
+    const r=.1+rnd(i)*.17;const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),M.foam);
+    const onRoof=i<26;
+    m.position.set(onRoof?-.9+rnd(i+9)*1.4:.9+rnd(i+3)*.9,onRoof?1.66+rnd(i+5)*.1:1.02+rnd(i+7)*.1,(rnd(i+11)-.5)*(onRoof?1.1:1.0));
+    m.scale.y=.7;m.castShadow=true;foamG.add(m);}
+  // houba
+  const sponge=sh(new THREE.Mesh(new THREE.CapsuleGeometry(.2,.34,6,16),M.sponge));sponge.rotation.z=Math.PI/2;scene.add(sponge);
+  // bubliny
+  const bubbles=[];const bgeo=new THREE.SphereGeometry(1,32,24);
+  for(let i=0;i<34;i++){
+    const b=new THREE.Mesh(bgeo,M.bubble);const s=.08+rnd(i+30)*.28;b.scale.setScalar(s);
+    const a=rnd(i+50)*Math.PI*2,rr=1.8+rnd(i+70)*2.4;
+    b.userData={a,rr,s,sp:.12+rnd(i+90)*.25,y0:rnd(i+110)*4,ph:rnd(i+130)*6};
+    scene.add(b);bubbles.push(b);}
+  car.rotation.y=-.5;
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function size(){const w=host.clientWidth||800,h=host.clientHeight||600;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  function frame(now){
+    const t=reduce?2.5:now/1000;
+    car.rotation.y=-.5+Math.sin(t*.22)*.35+mx*.5;
+    car.position.y=Math.sin(t*1.1)*.025;
+    sponge.position.set(Math.cos(t*.9)*.9-.1,1.95+Math.sin(t*2.6)*.07,Math.sin(t*.9)*.35);
+    sponge.rotation.y=Math.sin(t*.9)*.5;
+    for(const b of bubbles){const u=b.userData;
+      const y=((u.y0+t*u.sp*1.2)%4.6)+.15;
+      b.position.set(Math.cos(u.a+t*.08)*u.rr+Math.sin(t+u.ph)*.12,y,Math.sin(u.a+t*.08)*u.rr*.7);
+      b.visible=true;}
+    const narrow=host.clientWidth<700;
+    const wide=host.clientWidth/host.clientHeight;
+    const dk=host.clientWidth>900;
+    const d=narrow?11.5:11.8;
+    camera.position.set(1.2,3.4-my*.8,d);camera.lookAt(0,1,0);
+    if(dk)camera.setViewOffset(host.clientWidth,host.clientHeight,-host.clientWidth*.2,0,host.clientWidth,host.clientHeight);
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  host.classList.add('ready');
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

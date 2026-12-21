@@ -97,7 +97,7 @@ footer{border-top:1px solid #2a2722;padding:26px 0 100px;text-align:center;color
 <section class="sec" id="sluzby">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--brass)">Služby</div>
-    <h2>Co ve Šternberku děláme</h2>
+    <h2>Co nabízí karosárna</h2>
     <p class="hint" style="margin-top:12px">Posuňte do strany →</p>
   </div>
   <div class="rail" tabindex="0" aria-label="Služby karosárny">
@@ -199,7 +199,7 @@ function start(){
   const sweep = new THREE.PointLight(0xffffff, 18, 8, 1.6); scene.add(sweep);
 
   // plošina
-  const plate = new THREE.Mesh(new THREE.CylinderGeometry(3.7,3.8,0.14,96), new THREE.MeshStandardMaterial({color:0x151517, roughness:.2, metalness:.8}));
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(3.7,3.8,0.14,96), new THREE.MeshStandardMaterial({color:0x2a2a30, roughness:.32, metalness:.7}));
   plate.position.y = -0.07; plate.receiveShadow = true; scene.add(plate);
   const brassRing = new THREE.Mesh(new THREE.TorusGeometry(3.72,0.03,12,120), new THREE.MeshStandardMaterial({color:0xc9a35b, metalness:1, roughness:.25}));
   brassRing.rotation.x = Math.PI/2; scene.add(brassRing);
@@ -212,7 +212,7 @@ function start(){
   car.add(body);
   const glassGeo = new THREE.ExtrudeGeometry(glassShape(), {depth:1.84, bevelEnabled:true, bevelThickness:0.02, bevelSize:0.01, bevelSegments:2});
   glassGeo.translate(0,0,-0.92);
-  const glass = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({color:0x0b0d12, metalness:.2, roughness:.04, clearcoat:1}));
+  const glass = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({color:0x26354d, metalness:.85, roughness:.06, clearcoat:1}));
   glass.position.set(0,0.07,0);  car.add(glass);
 
   // kola
@@ -249,14 +249,25 @@ function start(){
   const grille = new THREE.Mesh(new THREE.BoxGeometry(0.06,0.2,0.5), new THREE.MeshStandardMaterial({color:0x0b0b0c, roughness:.4, metalness:.6}));
   grille.position.set(2.31,0.48,0); car.add(grille);
 
+
+  // detaily karoserie: chromový pás, spáry dveří, zrcátka
+  const trim = new THREE.MeshStandardMaterial({color:0xe7c98c, metalness:1, roughness:.2});
+  const seamM = new THREE.MeshStandardMaterial({color:0x2a0509, roughness:.6});
+  [1,-1].forEach(sd => {
+    const st = new THREE.Mesh(new THREE.BoxGeometry(4.3,0.035,0.03), trim); st.position.set(0.02,0.66,sd*0.905); car.add(st);
+    [-1.12,-0.28,0.62].forEach(x => { const sm = new THREE.Mesh(new THREE.BoxGeometry(0.018,0.5,0.02), seamM); sm.position.set(x,0.9,sd*0.9); car.add(sm); });
+    const mir = new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12), paint); mir.scale.set(1.3,.8,.6); mir.position.set(0.55,1.12,sd*0.98); car.add(mir);
+  });
+  const bump = new THREE.Mesh(new THREE.BoxGeometry(0.08,0.07,1.7), trim); bump.position.set(2.38,0.43,0); car.add(bump);
+
   let wide = true;
   function resize(){
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w,h,false);
     camera.aspect = w/h; wide = w/h > 1.1;
     camera.fov = wide ? 30 : 40;
-    camera.position.set(0, wide ? 3.0 : 3.4, wide ? 14 : 12.5);
-    car.position.set(wide ? 2.5 : 0, 0, 0);
+    camera.position.set(0, wide ? 2.4 : 3.4, wide ? 14.2 : 12.5);
+    car.position.set(wide ? 3.3 : 0, 0, 0);
     plate.position.x = brassRing.position.x = car.position.x;
     camera.updateProjectionMatrix();
   }
@@ -273,7 +284,7 @@ function start(){
     sweep.position.set(car.position.x + Math.sin(t*0.8)*2.6, 2.1, 1.8);
     const pulse = 1.3 + Math.sin(t*2.2)*0.35;
     lampGlow.forEach(m => m.material.emissiveIntensity = pulse);
-    camera.lookAt(wide ? 1.6 : 0, 0.8, 0);
+    camera.lookAt(wide ? 2.1 : 0, wide ? 0.1 : 0.8, 0);
     renderer.render(scene, camera);
   }
   const clock = new THREE.Clock();

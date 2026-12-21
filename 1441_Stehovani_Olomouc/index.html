@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stěhování Olomouc</title>
+<meta name="description" content="Stěhování Olomouc: stěhování bytů a domů, firem, vyklízení sklepů, půd a garáží, stěhování těžkých břemen nad 100 kg.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--v:#4b2bff;--ink:#0d0d12;--bg:#f4f3ef;--g:#e4e2dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Epilogue,system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:7px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;background:var(--v);color:#fff;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stick{position:sticky;top:0;height:calc(100vh - 36px);background:linear-gradient(160deg,#e9e7ff 0%,#d3cdff 100%);overflow:hidden}
+#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:20%;width:60%;height:60%}.nogl .fb{display:block}
+.stick .lab{position:absolute;left:24px;bottom:22px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--v);z-index:2}
+.stick .nav{position:absolute;left:24px;top:22px;z-index:2;font-weight:900;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.stick .nav i{font-style:normal;color:var(--v)}
+.col{padding:0 clamp(18px,5vw,80px)}
+.ch{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 0;border-bottom:3px solid var(--ink)}
+.ch:last-of-type{border-bottom:0}
+.ch .no{font-weight:900;font-size:14px;letter-spacing:.1em;color:var(--v);margin-bottom:12px}
+h1,h2.big{font-size:clamp(40px,5.2vw,82px);font-weight:900;line-height:.95;letter-spacing:-.04em;margin:0 0 .35em}
+h1 span,h2.big span{color:var(--v)}
+.lead{font-family:"Source Serif 4",serif;font-size:clamp(20px,1.8vw,26px);line-height:1.35;max-width:22em;margin:0 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{padding:8px 18px;background:var(--ink);color:#fff;font-weight:600}
+.chips li:nth-child(odd){background:var(--v)}
+.cta{background:var(--ink);color:#fff;padding:100px clamp(18px,5vw,80px)}
+.cta .in{max-width:1250px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px)}
+.cta h2{font-size:clamp(36px,5vw,72px);font-weight:900;line-height:.95;letter-spacing:-.04em;margin:0 0 10px}
+.tel{display:block;font-size:clamp(34px,5vw,66px);font-weight:900;letter-spacing:-.04em;color:#a99cff;text-decoration:none;white-space:nowrap;line-height:1.05;margin:14px 0 22px}
+.cta dl{margin:26px 0 0}.cta dt{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a9a6c9}.cta dd{margin:0 0 14px;font-size:20px;overflow-wrap:anywhere}
+.cta .btn{background:#fff;color:var(--ink)}.cta .btn:hover{background:#a99cff}
+form{display:grid;gap:12px;align-content:start}
+label{font-weight:700;font-size:14px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid #fff;border-radius:0;background:transparent;min-height:48px;color:#fff}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:var(--v);color:#fff}form .btn:hover{background:#fff;color:var(--ink)}
+footer{padding:24px clamp(18px,5vw,80px) 100px;font-size:14px;color:#666}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 28px;background:var(--v);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+@media (max-width:860px){.story{grid-template-columns:1fr}.stick{height:44vh;z-index:3}.stick .lab{display:none}.ch{min-height:auto;padding:56px 0}.ch:first-of-type{padding-top:34px}.cta .in{grid-template-columns:1fr}.float{display:inline-flex}.col{background:var(--bg)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Stěhování Olomouc – návrh k nezávaznému posouzení</div>
+<main id="top">
+<div class="story">
+  <div class="stick" id="stick">
+    <a class="nav" href="#top">Stěhování<i> Olomouc</i></a>
+    <div id="scene" aria-label="Trojrozměrná scéna: stěhovací krabice, trezor a piano"></div>
+    <svg class="fb" viewBox="0 0 200 160" aria-hidden="true"><rect x="40" y="80" width="80" height="60" fill="#c79a62"/><rect x="60" y="30" width="70" height="50" fill="#b98b58"/><rect x="110" y="90" width="60" height="50" fill="#4b2bff"/></svg>
+    <span class="lab" id="lab">Byty a domy</span>
+  </div>
+  <div class="col">
+    <section class="ch" data-st="0" data-lab="Byty a domy">
+      <div class="no">01 / Olomouc · Nová Ulice</div>
+      <h1>Zajistíme <span>stěhování</span> bytů a domů.</h1>
+      <p class="lead">Stěhování Olomouc. Zavolejte, domluvíme, co a kdy se bude stěhovat.</p>
+      <div class="row"><a class="btn" href="tel:+420777780980">Zavolat 777 780 980</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+    </section>
+    <section class="ch" data-st="0" data-lab="Firmy a kanceláře">
+      <div class="no">02</div>
+      <h2 class="big">Stěhování <span>firem.</span></h2>
+      <p class="lead">Stěhujeme také firmy. Co všechno přijde na řadu, probereme předem.</p>
+    </section>
+    <section class="ch" data-st="0" data-lab="Vyklízení">
+      <div class="no">03</div>
+      <h2 class="big"><span>Vyklízení</span> sklepů, půd a garáží.</h2>
+      <ul class="chips"><li>sklepy</li><li>půdy</li><li>garáže</li><li>a podobně</li></ul>
+    </section>
+    <section class="ch" data-st="1" data-lab="Těžká břemena">
+      <div class="no">04</div>
+      <h2 class="big">Těžká břemena <span>nad 100 kg.</span></h2>
+      <p class="lead">Stěhování těžkých břemen nad 100 kg: trezory, kotle, piana a podobně.</p>
+      <ul class="chips"><li>trezory</li><li>kotle</li><li>piana</li></ul>
+    </section>
+    <section class="ch" data-st="2" data-lab="Piana a další">
+      <div class="no">05</div>
+      <h2 class="big">Co je těžké, <span>zvládneme.</span></h2>
+      <p class="lead">Zavolejte nám. Řekněte, co a odkud kam.</p>
+      <div class="row"><a class="btn" href="tel:+420777780980">Zavolat</a></div>
+    </section>
+  </div>
+</div>
+
+<section class="cta" id="kontakt">
+  <div class="in">
+    <div>
+      <h2>Ozvěte se.</h2>
+      <a class="tel" href="tel:+420777780980">+420 777 780 980</a>
+      <a class="btn" href="tel:+420777780980">Zavolat teď</a>
+      <dl>
+        <dt>E-mail</dt><dd><a href="mailto:jevgenij@email.cz">jevgenij@email.cz</a></dd>
+        <dt>Adresa</dt><dd>Wolkerova 799/38, 779 00 Olomouc, Nová Ulice<br><a href="https://mapy.cz/zakladni?q=Wolkerova%20799%2F38%2C%20779%2000%20Olomouc%2C%20Nov%C3%A1%20Ulice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+      </dl>
+    </div>
+    <form id="f">
+      <div><label for="n">Jméno</label><input id="n" name="n" autocomplete="name" required></div>
+      <div><label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel"></div>
+      <div><label for="m">Co a odkud kam se bude stěhovat?</label><textarea id="m" name="m" required></textarea></div>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Stěhování Olomouc · Wolkerova 799/38, 779 00 Olomouc, Nová Ulice</footer>
+<a class="float" href="tel:+420777780980">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('m');
+location.href='mailto:jevgenij@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let station=0;
+const chs=[...document.querySelectorAll('.ch')],lab=document.getElementById('lab');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){station=+e.target.dataset.st;lab.textContent=e.target.dataset.lab}})},{rootMargin:'-45% 0px -45% 0px'});
+chs.forEach(c=>io.observe(c));
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+  const sun=new THREE.DirectionalLight(0xffffff,1.7);sun.position.set(-5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,1024);sun.shadow.radius=6;
+  Object.assign(sun.shadow.camera,{left:-14,right:14,top:6,bottom:-6,far:40});scene.add(sun);
+  const add=(g,m,x,y,z,p)=>{const a=new THREE.Mesh(g,m);a.position.set(x,y,z);a.castShadow=a.receiveShadow=true;(p||scene).add(a);return a};
+  // --- A: krabice
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d');c.fillStyle='#c6975e';c.fillRect(0,0,256,256);
+  c.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<256;i+=4)c.fillRect(0,i,256,1);
+  c.fillStyle='#e6cf9c';c.fillRect(108,0,40,256);c.strokeStyle='#2a1d10';c.lineWidth=5;c.font='bold 22px sans-serif';c.fillStyle='#2a1d10';c.fillText('↑ ↑',8,236);c.fillText('KŘEHKÉ',150,236);
+  const bt=new THREE.CanvasTexture(cv);bt.colorSpace=THREE.SRGBColorSpace;bt.anisotropy=4;
+  const bm=new THREE.MeshStandardMaterial({map:bt,roughness:.85});
+  const A=new THREE.Group();A.position.x=-8;scene.add(A);
+  [[1.6,1.1,1.3,-.9,.55,0,.1],[1.5,1.2,1.2,.9,.6,.2,-.12],[1.4,.9,1.2,-.5,1.55,-.05,.2],[1.2,.8,1.1,1.1,1.55,.2,-.3],[1.0,.7,1.0,-.9,2.25,0,-.1]].forEach(([w,h,d,x,y,z,r])=>{
+    const b=add(new RoundedBoxGeometry(w,h,d,4,.06),bm,x,y,z,A);b.rotation.y=r});
+  const trol=new THREE.MeshStandardMaterial({color:0x4b2bff,metalness:.4,roughness:.35});
+  // rudl
+  const rudl=new THREE.Group();A.add(rudl);rudl.position.set(2.5,0,0);rudl.rotation.y=-.3;
+  for(const s of[-.28,.28])add(new THREE.CylinderGeometry(.04,.04,2.6,12),trol,s,1.3,0,rudl);
+  add(new RoundedBoxGeometry(.7,.06,.5,2,.02),trol,0,.1,.25,rudl);
+  for(const s of[-.45,.45]){const w=add(new THREE.CylinderGeometry(.28,.28,.12,28),new THREE.MeshStandardMaterial({color:0x111,roughness:.8}),s,.28,-.02,rudl);w.rotation.z=Math.PI/2}
+  add(new THREE.CylinderGeometry(.04,.04,.7,12),trol,0,2.6,0,rudl).rotation.z=Math.PI/2;
+  // --- B: trezor
+  const B=new THREE.Group();B.position.x=0;scene.add(B);
+  const steel=new THREE.MeshPhysicalMaterial({color:0x8a92a0,metalness:.55,roughness:.38,clearcoat:.3});
+  const steel2=new THREE.MeshPhysicalMaterial({color:0xa7aebb,metalness:.7,roughness:.3});
+  add(new RoundedBoxGeometry(2.2,2.6,1.8,6,.12),steel,0,1.3,0,B);
+  add(new RoundedBoxGeometry(1.8,2.2,.1,6,.05),steel2,0,1.3,.93,B);
+  const dial=add(new THREE.CylinderGeometry(.42,.46,.12,48),new THREE.MeshStandardMaterial({color:0x15161a,metalness:.6,roughness:.3}),-.05,1.7,1.02,B);dial.rotation.x=Math.PI/2;
+  const dring=add(new THREE.TorusGeometry(.5,.03,12,64),new THREE.MeshStandardMaterial({color:0xc9c9d3,metalness:1,roughness:.2}),-.05,1.7,1.0,B);
+  const ticks=new THREE.Group();dial.add(ticks);
+  for(let i=0;i<24;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(.012,.03,.12),new THREE.MeshStandardMaterial({color:0xffffff}));const a=i/24*Math.PI*2;t.position.set(Math.sin(a)*.34,.06,Math.cos(a)*.34);t.rotation.y=a;ticks.add(t)}
+  const wheel=new THREE.Group();wheel.position.set(0,.75,1.05);B.add(wheel);
+  add(new THREE.CylinderGeometry(.12,.12,.12,24),steel2,0,0,0,wheel).rotation.x=Math.PI/2;
+  for(let i=0;i<3;i++){const sp=add(new THREE.CylinderGeometry(.03,.03,.9,10),steel2,0,0,.05,wheel);sp.rotation.z=i*Math.PI/3;const k=add(new THREE.SphereGeometry(.06,12,10),steel2,Math.sin(i*Math.PI/3)*.45*-1,Math.cos(i*Math.PI/3)*.45,.05,wheel)}
+  // --- C: piano
+  const C=new THREE.Group();C.position.x=8;scene.add(C);
+  const lacq=new THREE.MeshPhysicalMaterial({color:0x0e0e12,roughness:.15,clearcoat:1,clearcoatRoughness:.08,metalness:.1});
+  add(new RoundedBoxGeometry(3.4,2.3,1.2,6,.1),lacq,0,1.55,-.1,C);
+  add(new RoundedBoxGeometry(3.5,.14,1.35,4,.05),lacq,0,2.72,-.05,C);
+  add(new RoundedBoxGeometry(3.3,.18,.5,3,.04),lacq,0,1.02,.7,C);
+  const key=new THREE.MeshStandardMaterial({color:0xf8f6ef,roughness:.35}),bk=new THREE.MeshStandardMaterial({color:0x0a0a0c,roughness:.3});
+  for(let i=0;i<24;i++)add(new RoundedBoxGeometry(.125,.06,.5,2,.015),key,-1.45+i*.126,1.14,.7,C);
+  [0,1,3,4,5,7,8,10,11,12,14,15,17,18,19,21,22].forEach(i=>add(new RoundedBoxGeometry(.07,.06,.3,2,.01),bk,-1.39+i*.126+.0,1.2,.6,C));
+  for(const s of[-1.5,1.5])add(new RoundedBoxGeometry(.18,.9,.7,3,.05),lacq,s,.45,.0,C);
+  add(new THREE.CylinderGeometry(.05,.05,.6,12),new THREE.MeshStandardMaterial({color:0xc9a35e,metalness:1,roughness:.25}),0,.5,.65,C).rotation.z=Math.PI/2;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,30),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const ST=[-8,0,8];let camx=ST[0],mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.userData.d=w/h<.9?15.5:13;cam.updateProjectionMatrix()}
+  let ready=false;new ResizeObserver(()=>{resize();if(still&&ready)tick()}).observe(host);resize();
+  const clock=new THREE.Clock();
+  function tick(){
+    const t=still?1:clock.getElapsedTime();
+    camx+=(ST[station]-camx)*(still?1:.06);
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    const ang=-.5+Math.sin(t*.3)*.15+mx*.7;
+    cam.position.set(camx+Math.sin(ang)*cam.userData.d,4.2-my*1.5,Math.cos(ang)*cam.userData.d);
+    cam.lookAt(camx,1.5,0);
+    dial.rotation.y=Math.sin(t*.7)*2.2;wheel.rotation.z=t*.25*(still?0:1);
+    renderer.render(scene,cam);
+    if(!still)requestAnimationFrame(tick);
+  }
+  tick();ready=true;
+}catch(err){host.parentElement.classList.add('nogl')}
+</script>
+</body>
+</html>

@@ -91,7 +91,7 @@ footer{padding:1.5rem 1rem 5.5rem;text-align:center;font-size:.88rem;color:var(-
  <div class="track" tabindex="0">
   <article class="lay"><span>I.</span><h3>Listové těsto</h3><p>Výroba listového těsta ručním způsobem.</p></article>
   <article class="lay"><span>II.</span><h3>Pekařské výrobky</h3><p>Pekařské výrobky z listového těsta.</p></article>
-  <article class="lay"><span>III.</span><h3>Pro firmy i pro vás</h3><p>Zavolejte a domluvíme, co potřebujete.</p></article>
+  <article class="lay"><span>III.</span><h3>Domluva telefonem</h3><p>Zavolejte a domluvíme, co potřebujete.</p></article>
  </div>
 </section>
 
@@ -132,7 +132,7 @@ function build(THREE,RoomEnvironment,RBG){
   const cv=document.getElementById('c');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
   const scene=new THREE.Scene();
@@ -150,7 +150,7 @@ function build(THREE,RoomEnvironment,RBG){
   const mTable=new THREE.MeshStandardMaterial({color:0xefe0c3,roughness:.7});
   const world=new THREE.Group();scene.add(world);
   const add=(geo,mat,x,y,z,p=world)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;};
-  add(new RBG(7.6,.3,5.2,4,.08),mTable,0,-.15,0);
+  add(new RBG(6.0,.3,4.2,4,.08),mTable,0,-.15,0);
   const N=26,layers=[];
   for(let i=0;i<N;i++){const l=add(new RBG(3.3,.07,2.3,2,.025),i%2?mButter:mDough,0,.1+i*.075,0);layers.push(l);}
   // váleček
@@ -168,7 +168,7 @@ function build(THREE,RoomEnvironment,RBG){
   function size(){
     const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;
     renderer.setSize(w,h,false);cam.aspect=w/h;const a=w/h;
-    cam.position.set(0,5.2,a<1.1?17:12.5);cam.lookAt(0,1,0);cam.updateProjectionMatrix();
+    cam.position.set(0,5.2,a<1.1?(innerWidth<860?15:18):12.5);cam.lookAt(0,1,0);cam.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(holder);size();
   const ease=t=>.5-.5*Math.cos(Math.PI*t);

@@ -144,7 +144,7 @@ try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
  host.appendChild(renderer.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
@@ -162,6 +162,8 @@ try{
  const curb=new THREE.Mesh(new THREE.BoxGeometry(40,.12,1.6),new THREE.MeshStandardMaterial({color:0xcdd6e6,roughness:.8}));curb.position.set(0,.04,-3.3);curb.receiveShadow=true;scene.add(curb);
  const grass=new THREE.Mesh(new THREE.PlaneGeometry(40,12),new THREE.MeshStandardMaterial({color:0x9fc98a,roughness:1}));grass.rotation.x=-Math.PI/2;grass.position.set(0,-.02,-10);grass.receiveShadow=true;scene.add(grass);
 
+ const pave=new THREE.Mesh(new THREE.PlaneGeometry(40,14),new THREE.MeshStandardMaterial({color:0xd7e2f3,roughness:1}));pave.rotation.x=-Math.PI/2;pave.position.set(0,-.01,9.5);pave.receiveShadow=true;scene.add(pave);
+ const fcurb=new THREE.Mesh(new THREE.BoxGeometry(40,.12,.4),new THREE.MeshStandardMaterial({color:0xf1f5fc,roughness:.8}));fcurb.position.set(0,.04,2.7);scene.add(fcurb);
  // dodávka
  const van=new THREE.Group();scene.add(van);
  const prof=new THREE.Shape();
@@ -219,7 +221,7 @@ try{
   wheels.forEach(w=>w.rotation.z-=still?0:dt*9);
   if(!still)lamps.forEach(l=>{l.position.x-=dt*2.6;if(l.position.x<-15)l.position.x+=36.4;});
   van.position.y=.02+(still?0:Math.sin(t*9)*.006);van.rotation.z=still?0:Math.sin(t*3.1)*.004;
-  cam.position.set(1+mx*2,4.2-my*.7,17);cam.lookAt(van.position.x*.4,1.1,0);
+  cam.position.set(1+mx*2,4.2-my*.7,17);cam.lookAt(van.position.x*.4,2.1,0);
   renderer.render(scene,cam);
   if(!still)requestAnimationFrame(frame);
  }

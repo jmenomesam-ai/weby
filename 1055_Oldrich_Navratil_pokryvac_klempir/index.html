@@ -206,8 +206,8 @@ tree(-2.8,1.2,1.1,0xb4e49a);tree(3.0,-1.6,1.3,0xa6dbb8);tree(2.7,2.1,0.8,0xf4b6c
 function cloud(x,y,z,s){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);for(const [px,py,r] of [[-.5,0,.42],[0,.18,.55],[.55,0,.4],[.1,-.1,.5]]){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),clay(0xffffff,.9));m.position.set(px,py,0);m.castShadow=false;g.add(m);}world.add(g);return g;}
 const clouds=[cloud(-2.4,4.6,-1,1),cloud(2.6,5.2,0.5,0.8)];
 // rain
-const NR=140;const dropG=new THREE.CapsuleGeometry(0.018,0.16,3,6);
-const drops=new THREE.InstancedMesh(dropG,new THREE.MeshPhysicalMaterial({color:0x7fb9ff,roughness:.1,clearcoat:1,transparent:true,opacity:.85}),NR);world.add(drops);
+const NR=140;const dropG=new THREE.CapsuleGeometry(0.015,0.2,2,5);
+const drops=new THREE.InstancedMesh(dropG,new THREE.MeshBasicMaterial({color:0x6aa8f5,transparent:true,opacity:.7}),NR);world.add(drops);
 const dp=[];for(let i=0;i<NR;i++)dp.push({x:(Math.random()-.5)*5.4,z:(Math.random()-.5)*4.6,y:Math.random()*5,v:2.2+Math.random()*1.6});
 function roofY(x){const ax=Math.abs(x);return ax<=HW/2+0.4?HP+0.2-ax*((HP-HH+0.1)/(HW/2)):0.0;}
 function rain(t,dt){for(let i=0;i<NR;i++){const p=dp[i];p.y-=p.v*dt;const floor=Math.abs(p.x)<4.0&&Math.abs(p.z)<2.3?Math.max(0.05,roofY(p.x)):0.05;if(p.y<floor){p.y=4.8+Math.random()*1.5;p.x=(Math.random()-.5)*5.4;p.z=(Math.random()-.5)*4.6;}
@@ -215,7 +215,7 @@ function rain(t,dt){for(let i=0;i<NR;i++){const p=dp[i];p.y-=p.v*dt;const floor=
 rain(0,0.01);
 world.position.y=-0.6;
 function fit(){const W=wrap.clientWidth,H=wrap.clientHeight;if(!W||!H)return;renderer.setSize(W,H,false);const a=W/H;camera.aspect=a;
- const z=a>1.1?15:a>0.8?17:22;camera.position.set(z*0.5,z*0.4,z*0.8);camera.lookAt(0,1.2,0);camera.updateProjectionMatrix();}
+ const z=W>600?(a>1.1?17:22):(a>1.1?15:a>0.8?17:22);camera.position.set(z*0.5,z*0.4,z*0.8);camera.lookAt(0,1.2,0);camera.updateProjectionMatrix();}
 new ResizeObserver(fit).observe(wrap);fit();
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(wrap);

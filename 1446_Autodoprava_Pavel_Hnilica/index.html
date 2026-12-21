@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autodoprava Pavel Hnilica – nákladní a kontejnerová doprava, Velký Týnec</title>
+<meta name="description" content="Autodoprava Pavel Hnilica, Zábraní 244, Velký Týnec: nákladní a kontejnerová autodoprava až do 7 tun, přistavení kontejneru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0e2247;--blue:#1f4aa8;--sky:#dbe8fb;--sky2:#eef4fd;--line:#b7cbec;--soft:#41567d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--sky2);overflow-x:hidden}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.08;letter-spacing:-.025em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.demo{background:var(--ink);color:#dbe8fb;text-align:center;font-size:14px;padding:9px 14px;line-height:1.35}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(16px,4vw,56px);background:rgba(238,244,253,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:'Sora',sans-serif;font-weight:700;text-decoration:none;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:12px;background:var(--blue);color:#fff;font-family:'Sora',sans-serif;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background .15s}
+.btn:hover{background:var(--ink)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(28px,5vw,64px) clamp(16px,5vw,72px)}
+.hero .kick{font-family:'Sora',sans-serif;font-size:14px;font-weight:600;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.hero .kick::before{content:"";width:34px;height:2px;background:var(--blue)}
+h1{font-size:clamp(40px,5.6vw,82px);font-weight:800}
+h1 b{color:var(--blue)}
+.lead{margin:22px 0 28px;font-size:clamp(18px,1.5vw,21px);color:var(--soft);max-width:32em}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.tel{display:block;margin-top:26px;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,44px);text-decoration:none}
+.circle{position:relative;aspect-ratio:1/1;width:min(100%,640px);justify-self:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfe0f8 65%,#b7cdf0);box-shadow:inset 0 0 0 1px var(--line),0 40px 70px -40px rgba(14,34,71,.5)}
+.circle::before,.circle::after{content:"";position:absolute;border-radius:50%;border:1px dashed var(--line);inset:-4%;pointer-events:none}
+.circle::after{inset:-9%;border-style:solid;opacity:.6}
+#stage,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%}
+.nogl #stage{display:none}
+.fb{display:none;position:absolute;inset:14%}
+.nogl .fb{display:block}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,80px);align-items:center;padding:clamp(40px,6vw,80px) clamp(16px,5vw,72px);background:var(--ink);color:#fff}
+.spec .num{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(90px,15vw,220px);line-height:.85;letter-spacing:-.05em;color:#8fb4f4}
+.spec .num small{font-size:.28em;letter-spacing:0;color:#dbe8fb;margin-left:.15em}
+.spec p{font-size:clamp(20px,2.2vw,30px);font-family:'Sora',sans-serif;font-weight:600;line-height:1.3;max-width:20em}
+.spec span{display:block;color:#a9c0e8;font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:18px;margin-top:10px}
+.services{padding:clamp(48px,7vw,96px) clamp(16px,5vw,72px)}
+.services h2,.contact h2{font-size:clamp(32px,4.4vw,58px);margin-bottom:34px}
+.rows{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:90px 1fr 1.2fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.row i{font-style:normal;font-family:'Sora',sans-serif;font-weight:700;color:var(--blue);font-size:15px;padding-top:8px}
+.row h3{font-size:clamp(22px,2.4vw,32px)}
+.row p{color:var(--soft)}
+.contact{padding:clamp(40px,6vw,88px) clamp(16px,5vw,72px);background:var(--sky)}
+.cwrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.bigtel{display:block;font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(32px,6vw,82px);line-height:1.02;text-decoration:none;letter-spacing:-.03em;margin-bottom:18px}
+address{font-style:normal;margin-bottom:16px;font-size:19px}
+.map{font-weight:600;color:var(--blue)}
+.callcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;display:grid;gap:16px;box-shadow:0 20px 40px -28px rgba(14,34,71,.5)}
+.callcard .btn{min-height:68px;font-size:22px}
+footer{text-align:center;padding:20px;font-size:14px;color:var(--soft)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;align-items:center;background:var(--blue);color:#fff;font-family:'Sora',sans-serif;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px rgba(14,34,71,.4)}
+@media(max-width:900px){
+ .hero,.cwrap{grid-template-columns:1fr}
+ .circle{width:min(92%,460px)}
+ .spec{grid-template-columns:1fr}
+ .row{grid-template-columns:50px 1fr}
+ .row p{grid-column:2}
+ .fab{display:inline-flex}
+ header .btn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Autodoprava Pavel Hnilica – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#1f4aa8" stroke-width="2"/><path d="M8 24h14v-8H8zM22 19h6l4 4v1H22z" fill="#1f4aa8"/><circle cx="13" cy="26" r="3" fill="#0e2247"/><circle cx="27" cy="26" r="3" fill="#0e2247"/></svg>Autodoprava Pavel Hnilica</a>
+  <a class="btn" href="tel:+420777004415">Zavolat 777 004 415</a>
+</header>
+<main id="top">
+<div class="hero">
+  <div>
+    <p class="kick">Velký Týnec · autodoprava</p>
+    <h1>Náklad na místě, <b>kontejner přistaven.</b></h1>
+    <p class="lead">Nabízíme nákladní a kontejnerovou autodopravu až do 7 tun. Poskytneme přistavení kontejneru.</p>
+    <div class="acts"><a class="btn" href="tel:+420777004415">Zavolat</a><a class="btn line" href="#kontakt">Kontakt</a></div>
+    <a class="tel" href="tel:+420777004415">+420 777 004 415</a>
+  </div>
+  <div class="circle" aria-label="Animovaná 3D scéna: nákladní vůz s kontejnerem na točně">
+    <div id="stage"></div>
+    <svg class="fb" viewBox="0 0 200 140" role="img" aria-label="Nákladní vůz s kontejnerem"><rect x="10" y="40" width="110" height="60" rx="6" fill="#1f4aa8"/><path d="M124 56h34l20 24v20h-54z" fill="#fff" stroke="#0e2247" stroke-width="3"/><circle cx="46" cy="106" r="14" fill="#0e2247"/><circle cx="150" cy="106" r="14" fill="#0e2247"/></svg>
+  </div>
+</div>
+
+<div class="spec">
+  <div class="num">7<small>tun</small></div>
+  <p>Nákladní a kontejnerová autodoprava až do 7 tun.<span>Přistavení kontejneru poskytneme.</span></p>
+</div>
+
+<section class="services">
+  <h2>Co zajišťujeme</h2>
+  <div class="rows">
+    <div class="row"><i>01</i><h3>Nákladní doprava</h3><p>Nákladní autodoprava až do 7 tun.</p></div>
+    <div class="row"><i>02</i><h3>Kontejnerová doprava</h3><p>Kontejnerová autodoprava až do 7 tun.</p></div>
+    <div class="row"><i>03</i><h3>Přistavení kontejneru</h3><p>Kontejner vám přistavíme. Podrobnosti domluvíte telefonicky.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cwrap">
+    <div>
+      <h2>Kontakt</h2>
+      <a class="bigtel" href="tel:+420777004415">+420 777 004 415</a>
+      <address>Zábraní 244<br>783 72 Velký Týnec</address>
+      <a class="map" href="https://mapy.cz/zakladni?q=Z%C3%A1bran%C3%AD%20244%2C%20783%2072%20Velk%C3%BD%20T%C3%BDnec" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a>
+    </div>
+    <div class="callcard">
+      <p>Pro objednávku dopravy nebo přistavení kontejneru stačí zavolat.</p>
+      <a class="btn" href="tel:+420777004415">Zavolat</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Autodoprava Pavel Hnilica · Zábraní 244, 783 72 Velký Týnec · ukázka webu</footer>
+<a class="fab" href="tel:+420777004415">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('stage');
+const wrap = host.parentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function start() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch (e) { wrap.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 2.3);
+  sun.position.set(5, 8, 5); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 24 });
+  sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+  scene.add(sun);
+
+  const M = (c, r = 0.5, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+  const truck = new THREE.Group(); scene.add(truck);
+  const add = (o, parent = truck) => { o.traverse(k => { if (k.isMesh) { k.castShadow = true; k.receiveShadow = true; } }); parent.add(o); return o; };
+
+  // točna
+  const dais = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.4, 0.3, 96), M(0xe9f0fb, 0.4));
+  dais.position.y = -0.15; dais.receiveShadow = true; scene.add(dais);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(4.85, 0.03, 8, 128), M(0x1f4aa8, 0.3));
+  ring.rotation.x = Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
+
+  // podvozek
+  add(new THREE.Mesh(new RoundedBoxGeometry(6.2, 0.28, 1.5, 3, 0.06), M(0x1b2a44, 0.5, 0.4)), truck).position.set(-0.6, 0.72, 0);
+  // kabina - extruze profilu s bevelem
+  const s = new THREE.Shape();
+  s.moveTo(0, 0); s.lineTo(1.9, 0); s.lineTo(1.9, 0.9);
+  s.quadraticCurveTo(1.92, 1.1, 1.7, 1.4);
+  s.lineTo(1.45, 2.1); s.quadraticCurveTo(1.4, 2.25, 1.2, 2.25);
+  s.lineTo(0.15, 2.25); s.quadraticCurveTo(0, 2.25, 0, 2.1); s.lineTo(0, 0);
+  const cabGeo = new THREE.ExtrudeGeometry(s, { depth: 1.5, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.07, bevelSegments: 5, curveSegments: 16 });
+  cabGeo.translate(0, 0, -0.75);
+  const cab = add(new THREE.Mesh(cabGeo, M(0xf6f8fc, 0.32, 0.1)));
+  cab.position.set(2.4, 0.86, 0);
+  // pruh na kabině
+  const stripe = add(new THREE.Mesh(new RoundedBoxGeometry(1.95, 0.18, 1.62, 2, 0.03), M(0x1f4aa8, 0.4)));
+  stripe.position.set(3.37, 1.78, 0);
+  // okna
+  const glass = M(0x14233f, 0.05, 0.6);
+  const wind = add(new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.75, 1.3, 2, 0.02), glass)); wind.position.set(4.12, 2.45, 0); wind.rotation.z = -0.28;
+  [-1, 1].forEach(z => { const w = add(new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.72, 0.05, 2, 0.02), glass)); w.position.set(3.35, 2.5, z * 0.85); });
+  // maska, světla, nárazník
+  const bump = add(new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.3, 1.7, 3, 0.06), M(0x1b2a44, 0.4, 0.5))); bump.position.set(4.42, 0.85, 0);
+  [-1, 1].forEach(z => { const l = add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xffe9a8, emissiveIntensity: 0.8 }))); l.scale.set(0.5, 1, 1.3); l.position.set(4.4, 1.28, z * 0.55); });
+  // kola
+  const tire = M(0x151a24, 0.85), rim = M(0xc9d3e6, 0.25, 0.9);
+  function wheel(x, z) {
+    const g = new THREE.Group();
+    const t = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.2, 18, 40), tire); g.add(t);
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 32), rim); r.rotation.x = Math.PI / 2; g.add(r);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.34, 20), M(0x1f4aa8, 0.3, 0.6)); hub.rotation.x = Math.PI / 2; g.add(hub);
+    g.position.set(x, 0.7, z); add(g); g.userData.spin = true; return g;
+  }
+  const wheels = [];
+  [[-2.5, 0.85], [-2.5, -0.85], [-1.2, 0.85], [-1.2, -0.85], [3.3, 0.85], [3.3, -0.85]].forEach(p => wheels.push(wheel(p[0], p[1])));
+  // blatníky
+  [-1, 1].forEach(z => {
+    const f = add(new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.05, 8, 24, Math.PI), M(0xf6f8fc, 0.4)));
+    f.position.set(3.3, 0.7, z * 0.85); f.rotation.z = 0;
+  });
+  // rám kontejneru + kontejner
+  const cont = new THREE.Group(); cont.position.set(-1.9, 0.95, 0); truck.add(cont);
+  const blue = M(0x1f4aa8, 0.55, 0.2);
+  const cw = 4.0, ch = 1.5, cd = 1.7, th = 0.07;
+  add(new THREE.Mesh(new RoundedBoxGeometry(cw, th, cd, 2, 0.02), blue), cont).position.y = th / 2;
+  [-1, 1].forEach(z => {
+    const w = new THREE.Mesh(new RoundedBoxGeometry(cw, ch, th, 2, 0.02), blue); w.position.set(0, ch / 2, z * (cd / 2 - th / 2)); add(w, cont);
+    for (let i = 0; i < 9; i++) { const rb = new THREE.Mesh(new RoundedBoxGeometry(0.09, ch - 0.1, 0.07, 2, 0.02), M(0x173b86, 0.5, 0.2)); rb.position.set(-cw / 2 + 0.25 + i * (cw - 0.5) / 8, ch / 2, z * (cd / 2 + 0.03)); add(rb, cont); }
+    const top = new THREE.Mesh(new RoundedBoxGeometry(cw + 0.06, 0.1, 0.14, 2, 0.03), M(0x173b86, 0.4, 0.3)); top.position.set(0, ch, z * (cd / 2 - 0.03)); add(top, cont);
+  });
+  [-1, 1].forEach(x => { const w = new THREE.Mesh(new RoundedBoxGeometry(th, ch, cd, 2, 0.02), blue); w.position.set(x * (cw / 2 - th / 2), ch / 2, 0); add(w, cont); });
+  // náplň do kontejneru (štěrk) – hladké kameny
+  const gravel = M(0x9aa6b8, 0.9);
+  for (let i = 0; i < 26; i++) { const st = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2 + Math.random() * 0.14, 1), gravel); st.position.set(-1.4 + Math.random() * 2.8, 0.25 + Math.random() * 0.1, -0.5 + Math.random()); st.rotation.set(Math.random() * 3, Math.random() * 3, 0); add(st, cont); }
+  // háček
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.04, 10, 24, Math.PI * 1.5), M(0xc9d3e6, 0.3, 0.9)); hook.position.set(-4.1 + 0.15, 1.1, 0); hook.rotation.y = Math.PI / 2; add(hook);
+
+  truck.position.set(-0.6, 0, 0);
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  function resize() {
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.fov = 38;
+    camera.position.set(0, 8.2, 17); camera.lookAt(0, 0.7, 0);
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(wrap); resize();
+
+  const clock = new THREE.Clock();
+  function tick() {
+    const t = clock.getElapsedTime();
+    mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
+    scene.rotation.y = -0.5 + t * 0.12 + mouse.x * 0.5;
+    scene.rotation.x = mouse.y * 0.05;
+    truck.position.y = Math.sin(t * 2) * 0.008;
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  if (reduce) { scene.rotation.y = -0.5; renderer.render(scene, camera); }
+  else tick();
+}
+start();
+</script>
+</body>
+</html>

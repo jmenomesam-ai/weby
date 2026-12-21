@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vojtěch Tylšar – kontejnerová doprava, odvoz sutě a prodej kameniva v Prostějově</title>
+<meta name="description" content="Vojtěch Tylšar, Husovo nám. 2080/52, Prostějov: kontejnerová doprava, odvoz sutě, betonu a komunálního odpadu včetně uložení. Prodej písku, kameniva, betonu a palivového dřeva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Karla:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--leaf:#2f5d3a;--leaf2:#4f8a58;--moss:#dfead2;--cream:#f6f3e8;--bark:#6b4a2b;--sand:#d8bf8a;--ink:#1c2b20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Karla',system-ui,sans-serif;font-size:19px;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:800;line-height:1.04;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf2);outline-offset:3px;border-radius:10px}
+.demo{background:var(--leaf);color:#e8f2dc;text-align:center;font-size:14px;padding:9px 14px;line-height:1.35}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(16px,5vw,64px)}
+.brand{font-family:'Fraunces',serif;font-weight:800;font-size:21px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand svg{width:30px;height:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--leaf);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.btn:hover{background:var(--ink);transform:translateY(-2px)}
+.btn.soft{background:var(--moss);color:var(--leaf)}
+.btn.soft:hover{background:var(--leaf);color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(18px,3vw,50px);align-items:center;padding:clamp(10px,3vw,40px) clamp(16px,5vw,64px) clamp(40px,6vw,80px)}
+.kick{display:inline-block;padding:6px 16px;background:var(--moss);color:var(--leaf);border-radius:999px;font-weight:700;font-size:15px;margin-bottom:18px}
+h1{font-size:clamp(42px,5.6vw,86px)}
+h1 em{font-style:italic;color:var(--leaf2);font-weight:600}
+.lead{margin:20px 0 26px;font-size:clamp(18px,1.5vw,21px);color:#3a4d3f;max-width:30em}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.tel{display:block;margin-top:24px;font-family:'Fraunces',serif;font-weight:800;font-size:clamp(28px,3.4vw,44px);text-decoration:none}
+.blob{position:relative;aspect-ratio:1/.9;width:100%;border-radius:58% 42% 55% 45% / 52% 58% 42% 48%;overflow:hidden;background:linear-gradient(#e7f1da,#c8dcb4);box-shadow:0 40px 70px -40px rgba(30,60,30,.6)}
+#stage,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nogl #stage{display:none}
+.fb{display:none;position:absolute;inset:14%}
+.nogl .fb{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);padding:0 clamp(16px,5vw,64px) clamp(40px,6vw,90px)}
+.leaf{padding:clamp(26px,4vw,50px);border-radius:70px 14px 70px 14px;background:var(--leaf);color:#eaf3df;position:relative;overflow:hidden}
+.leaf:nth-child(2){background:var(--sand);color:#3b2a14;border-radius:14px 70px 14px 70px}
+.leaf h2{font-size:clamp(30px,3.6vw,50px);margin-bottom:18px}
+.leaf ul{list-style:none;display:grid;gap:10px;font-size:21px}
+.leaf li{display:flex;gap:12px;align-items:flex-start}
+.leaf li::before{content:"";flex:0 0 14px;height:14px;margin-top:9px;border-radius:50% 0 50% 0;background:currentColor;opacity:.7}
+.place{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,5vw,70px);align-items:center;padding:clamp(30px,5vw,70px) clamp(16px,5vw,64px)}
+.photo{aspect-ratio:4/3;border-radius:44% 56% 40% 60% / 56% 44% 56% 44%;overflow:hidden;background:var(--moss)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.place h2{font-size:clamp(32px,4vw,56px);margin-bottom:14px}
+.place p{color:#3a4d3f;max-width:30em}
+.contact{background:var(--leaf);color:#eaf3df;padding:clamp(40px,6vw,90px) clamp(16px,5vw,64px);border-radius:60px 60px 0 0}
+.cg{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px)}
+.contact h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:16px}
+.bigtel{display:block;font-family:'Fraunces',serif;font-weight:800;font-size:clamp(32px,5.4vw,76px);text-decoration:none;line-height:1.05;margin-bottom:20px;color:#fff}
+address{font-style:normal;margin-bottom:10px}
+.contact a.l{color:#fff;text-underline-offset:4px}
+form{display:grid;gap:12px;background:rgba(255,255,255,.09);padding:26px;border-radius:28px}
+label{display:grid;gap:5px;font-weight:700;font-size:16px}
+input,textarea{font:inherit;font-size:18px;padding:12px 14px;min-height:48px;border-radius:14px;border:0;background:#f6f3e8;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{background:var(--sand);color:#3b2a14}
+.contact .btn:hover{background:#fff}
+footer{background:var(--leaf);color:#a9c79b;text-align:center;padding:0 16px 24px;font-size:14px}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 28px;align-items:center;background:var(--leaf);color:#fff;font-weight:700;font-size:19px;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px rgba(20,50,25,.45)}
+@media(max-width:860px){
+ .hero,.place,.cg{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+ .blob{aspect-ratio:1/1}
+ .fab{display:inline-flex}
+ header .btn{display:none}
+ .contact{border-radius:36px 36px 0 0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Vojtěch Tylšar – kontejnerová doprava – návrh k nezávaznému posouzení</div>
+<header>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8 8 5 14 8 22c3 5 12 6 16 0 3-6 1-13-8-19z" fill="#4f8a58"/><path d="M16 8v18" stroke="#f6f3e8" stroke-width="1.8" fill="none"/></svg>Vojtěch Tylšar</a>
+  <a class="btn" href="tel:+420602949193">Zavolat 602 949 193</a>
+</header>
+<main id="top">
+<div class="hero">
+  <div>
+    <span class="kick">Prostějov · kontejnerová doprava</span>
+    <h1>Kontejner přistaven, <em>suť odvezena.</em></h1>
+    <p class="lead">Nabídka kontejnerové dopravy podle požadavků klientů. Odvoz sutě, betonu a komunálního odpadu včetně uložení. Prodej písku, kameniva, betonu a palivového dřeva.</p>
+    <div class="acts"><a class="btn" href="tel:+420602949193">Zavolat</a><a class="btn soft" href="#kontakt">Napsat e-mail</a></div>
+    <a class="tel" href="tel:+420602949193">+420 602 949 193</a>
+  </div>
+  <div class="blob" aria-label="Animovaná 3D scéna: nákladní vůz s kontejnerem, hromady písku a kameniva a dříví">
+    <div id="stage"></div>
+    <svg class="fb" viewBox="0 0 200 140" role="img" aria-label="Kontejner"><path d="M20 40h160l-18 70H38z" fill="#2f5d3a"/><circle cx="60" cy="120" r="10" fill="#1c2b20"/><circle cx="140" cy="120" r="10" fill="#1c2b20"/></svg>
+  </div>
+</div>
+
+<div class="two">
+  <div class="leaf">
+    <h2>Odvoz</h2>
+    <ul><li>kontejnerová doprava podle požadavků klientů</li><li>odvoz sutě</li><li>odvoz betonu</li><li>odvoz komunálního odpadu včetně uložení</li></ul>
+  </div>
+  <div class="leaf">
+    <h2>Prodej</h2>
+    <ul><li>písek</li><li>kamenivo</li><li>beton</li><li>palivové dřevo</li></ul>
+  </div>
+</div>
+
+<section class="place">
+  <div class="photo"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/pk9L3m.jpeg?fl=res,1200,,3" alt="Provozovna Vojtěcha Tylšara v Prostějově" width="1200" height="800" loading="lazy"></div>
+  <div>
+    <h2>Najdete nás v Prostějově</h2>
+    <p>Husovo náměstí 2080/52, Prostějov. Kontejnerovou dopravu a odvoz materiálu domluvíte telefonicky nebo e-mailem.</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="cg">
+    <div>
+      <h2>Kontakt</h2>
+      <a class="bigtel" href="tel:+420602949193">+420 602 949 193</a>
+      <address>Husovo nám. 2080/52<br>796 01 Prostějov</address>
+      <p><a class="l" href="mailto:v.tylsar@seznam.cz">v.tylsar@seznam.cz</a></p>
+      <p style="margin-top:10px"><a class="l" href="https://mapy.cz/zakladni?q=Husovo%20n%C3%A1m.%202080%2F52%2C%20796%2001%20Prost%C4%9Bjov" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></p>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete odvézt nebo koupit?<textarea name="zprava" required></textarea></label>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Vojtěch Tylšar – kontejnerová doprava · Husovo nám. 2080/52, 796 01 Prostějov · ukázka webu</footer>
+<a class="fab" href="tel:+420602949193">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  const body='Jméno: '+d.get('jmeno')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+d.get('zprava');
+  location.href='mailto:v.tylsar@seznam.cz?subject='+encodeURIComponent('Poptávka kontejneru / materiálu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('stage');
+const wrap = host.parentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function start() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch (e) { wrap.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const sun = new THREE.DirectionalLight(0xfff2d6, 2.4);
+  sun.position.set(-6, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 7, bottom: -7, near: 1, far: 30 }); sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+  scene.add(sun); scene.add(new THREE.HemisphereLight(0xdff3cf, 0x6a8a50, 0.6));
+
+  const M = (c, r = 0.5, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+  const world = new THREE.Group(); scene.add(world);
+  const add = (o, p = world) => { o.traverse(k => { if (k.isMesh) { k.castShadow = true; k.receiveShadow = true; } }); p.add(o); return o; };
+
+  // ostrůvek trávy
+  const isl = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.9, 0.5, 96), M(0x77a85f, 0.95)); isl.position.y = -0.25; isl.receiveShadow = true; world.add(isl);
+  const soil = new THREE.Mesh(new THREE.CylinderGeometry(6.9, 6.2, 1.2, 96), M(0x6b4a2b, 0.95)); soil.position.y = -1.1; world.add(soil);
+  const road = new THREE.Mesh(new THREE.RingGeometry(3.2, 5.0, 96, 1, 0, Math.PI * 1.1), M(0xb7b19f, 0.9)); road.rotation.x = -Math.PI / 2; road.position.y = 0.005; road.rotation.z = 0.2; road.receiveShadow = true; world.add(road);
+
+  // hromady (sypký materiál)
+  function pile(color, rough, x, z, s) {
+    const g = new THREE.IcosahedronGeometry(1, 5);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+      const n = 1 + (Math.sin(vx * 7 + vz * 5) * Math.cos(vz * 6 - vy * 4)) * 0.05;
+      pos.setXYZ(i, vx * 1.25 * n, Math.max(vy, -0.05) * 0.75 * n, vz * 1.25 * n);
+    }
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, M(color, rough)); m.scale.setScalar(s); m.position.set(x, 0, z); return add(m);
+  }
+  pile(0xe0c68e, 0.95, -4.4, -2.2, 1.0);       // písek
+  pile(0x8f949c, 0.9, -2.8, -3.9, 0.95);        // kamenivo
+  pile(0xa8a8a4, 0.85, -5.3, 0.1, 0.7);         // beton
+  // dříví
+  const logs = new THREE.Group();
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4 - r; c++) {
+    const l = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 1.6, 20), M(r % 2 ? 0xa4703d : 0x8d5d30, 0.8));
+    l.rotation.z = Math.PI / 2; l.position.set(0, 0.17 + r * 0.31, -0.6 + c * 0.36 + r * 0.18); add(l, logs);
+    const cap = new THREE.Mesh(new THREE.CircleGeometry(0.15, 20), M(0xd8b37a, 0.9)); cap.position.set(0.81, l.position.y, l.position.z); cap.rotation.y = Math.PI / 2; logs.add(cap);
+  }
+  logs.position.set(3.6, 0, -3.5); logs.rotation.y = 0.5; world.add(logs);
+
+  // nákladní vůz s kontejnerem
+  const truck = new THREE.Group(); truck.position.set(0.6, 0, 0.6); truck.rotation.y = -0.35; world.add(truck);
+  add(new THREE.Mesh(new RoundedBoxGeometry(5.8, 0.26, 1.4, 3, 0.05), M(0x24302a, 0.5, 0.4)), truck).position.set(-0.4, 0.72, 0);
+  const cs = new THREE.Shape();
+  cs.moveTo(0, 0); cs.lineTo(1.8, 0); cs.lineTo(1.8, 0.9); cs.quadraticCurveTo(1.82, 1.1, 1.6, 1.4); cs.lineTo(1.4, 2.05); cs.quadraticCurveTo(1.35, 2.2, 1.15, 2.2); cs.lineTo(0.15, 2.2); cs.quadraticCurveTo(0, 2.2, 0, 2.05); cs.lineTo(0, 0);
+  const cg = new THREE.ExtrudeGeometry(cs, { depth: 1.4, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 5, curveSegments: 16 }); cg.translate(0, 0, -0.7);
+  add(new THREE.Mesh(cg, M(0xf2f6ea, 0.35, 0.1)), truck).position.set(2.4, 0.85, 0);
+  const gl = M(0x2a3a4a, 0.1, 0.4);
+  [-1, 1].forEach(z => add(new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.7, 0.05, 2, 0.02), gl), truck).position.set(3.3, 2.5, z * 0.76));
+  const stripe = add(new THREE.Mesh(new RoundedBoxGeometry(1.86, 0.16, 1.5, 2, 0.03), M(0x2f5d3a, 0.4)), truck); stripe.position.set(3.3, 1.7, 0);
+  [-1, 1].forEach(z => { const l = add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xffe9a8, emissiveIntensity: 0.6 })), truck); l.scale.set(0.5, 1, 1.3); l.position.set(4.2, 1.2, z * 0.5); });
+  const tire = M(0x15181a, 0.85), rim = M(0xcfd6cb, 0.25, 0.9);
+  [[-2.3, 0.78], [-2.3, -0.78], [-1.1, 0.78], [-1.1, -0.78], [3.2, 0.78], [3.2, -0.78]].forEach(p => {
+    const w = new THREE.Group(); w.add(new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.2, 16, 36), tire));
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 28), rim); r.rotation.x = Math.PI / 2; w.add(r);
+    w.position.set(p[0], 0.66, p[1]); add(w, truck);
+  });
+  // kontejner (náklopný)
+  const hinge = new THREE.Group(); hinge.position.set(-3.3, 0.88, 0); truck.add(hinge);
+  const cont = new THREE.Group(); cont.position.set(2.0, 0, 0); hinge.add(cont);
+  const green = M(0x2f6b3d, 0.55, 0.2), dk = M(0x1f4a2a, 0.5, 0.3);
+  const L = 4.0, Hh = 1.3, W = 1.7, t = 0.07;
+  add(new THREE.Mesh(new RoundedBoxGeometry(L, t, W, 2, 0.02), green), cont).position.set(0, t / 2, 0);
+  [-1, 1].forEach(z => {
+    add(new THREE.Mesh(new RoundedBoxGeometry(L, Hh, t, 2, 0.02), green), cont).position.set(0, Hh / 2, z * (W / 2 - t / 2));
+    for (let i = 0; i < 8; i++) add(new THREE.Mesh(new RoundedBoxGeometry(0.08, Hh - 0.1, 0.06, 2, 0.02), dk), cont).position.set(-L / 2 + 0.3 + i * (L - 0.6) / 7, Hh / 2, z * (W / 2 + 0.03));
+    add(new THREE.Mesh(new RoundedBoxGeometry(L + 0.06, 0.09, 0.13, 2, 0.03), dk), cont).position.set(0, Hh, z * (W / 2 - 0.03));
+  });
+  [-1, 1].forEach(x => add(new THREE.Mesh(new RoundedBoxGeometry(t, Hh, W, 2, 0.02), green), cont).position.set(x * (L / 2 - t / 2), Hh / 2, 0));
+  // suť v kontejneru
+  for (let i = 0; i < 30; i++) { const b = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + Math.random() * 0.12, 0), M(i % 3 ? 0xb06a4a : 0x9a9a98, 0.9)); b.position.set(-1.5 + Math.random() * 3, 0.25 + Math.random() * 0.15, -0.55 + Math.random() * 1.1); b.rotation.set(Math.random() * 3, Math.random() * 3, 0); add(b, cont); }
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  function resize() {
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = 34; camera.position.set(0, 10.5, 19.5); camera.lookAt(-0.2, 0.4, 0);
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(wrap); resize();
+
+  const clock = new THREE.Clock();
+  const ease = x => x * x * (3 - 2 * x);
+  function tilt(t) {
+    const c = t % 12;
+    let k = 0;
+    if (c > 8 && c < 10) k = ease((c - 8) / 2); else if (c >= 10 && c < 11.5) k = 1 - ease((c - 10) / 1.5);
+    hinge.rotation.z = k * 0.42;
+  }
+  function frameUpdate(t) {
+    mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
+    world.rotation.y = -0.35 + Math.sin(t * 0.2) * 0.25 + mouse.x * 0.5;
+    world.rotation.x = mouse.y * 0.05;
+    tilt(t);
+  }
+  if (reduce) { frameUpdate(0); renderer.render(scene, camera); }
+  else (function tick() { frameUpdate(clock.getElapsedTime()); renderer.render(scene, camera); requestAnimationFrame(tick); })();
+}
+start();
+</script>
+</body>
+</html>

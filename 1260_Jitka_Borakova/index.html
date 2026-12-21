@@ -25,7 +25,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 .hero{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1300px;margin:auto;padding:clamp(10px,3vw,40px) clamp(16px,5vw,64px) clamp(50px,6vw,90px)}
 .note{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--olive);transform:rotate(-2deg);display:inline-block}
 h1{font-weight:700;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;margin:6px 0 18px;letter-spacing:-.01em}
-h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(184,88,47,.35) 62%);padding:0 4px}
+h1 u{white-space:nowrap;text-decoration:none;background:linear-gradient(transparent 62%,rgba(184,88,47,.35) 62%);padding:0 4px}
 .lead{max-width:27em;font-size:1.2rem;color:var(--muted)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--brown);color:var(--brown);font-size:1.05rem;font-family:inherit;background:transparent;cursor:pointer}
@@ -165,7 +165,7 @@ const rollers=defs.map(([r,h,col,x,z])=>{const {g}=roller(r,h,col);g.position.se
 // lokna (helix)
 const hp=[];for(let i=0;i<=120;i++){const t=i/120;const a=t*Math.PI*2*5.5;hp.push(new THREE.Vector3(Math.cos(a)*.26*(1-t*.2),1.7-t*1.4,Math.sin(a)*.26*(1-t*.2)));}
 const curl=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hp),300,.04,8),new THREE.MeshPhysicalMaterial({color:0xb97a3c,roughness:.25,clearcoat:.9}));
-curl.position.set(-.35,.12,-.5);curl.castShadow=true;root.add(curl);
+curl.position.set(.25,.12,-1.15);curl.castShadow=true;root.add(curl);
 // hřeben
 // jednodušší: tělo + zuby jako boxy
 const comb=new THREE.Group();
@@ -183,7 +183,7 @@ function draw(t){
  root.rotation.y=reduce?-.35:Math.sin(k*.3)*.35-.2+mx*.4;
  rollers.forEach((g,i)=>g.rotation.y=reduce?i:k*.5*(i%2?-1:1));
  curl.rotation.y=reduce?0:k*.6;
- cam.position.set(0,4.2-my*.8,10.6);cam.lookAt(0,.7,0);
+ const w=cam.aspect;cam.position.set(0,4.4-my*.8,Math.max(11.4,3.95/(.268*w)));cam.lookAt(0,.25,0);
  renderer.render(scene,cam);}
 let vis=true,on=false;
 function tick(t){if(!vis||reduce){on=false;return;}draw(t/1000);requestAnimationFrame(tick);}

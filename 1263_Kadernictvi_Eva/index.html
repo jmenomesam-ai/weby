@@ -40,7 +40,7 @@ section{padding:clamp(44px,6vw,96px) clamp(16px,5vw,72px)}
 .wrap{max-width:1200px;margin:auto}
 .g12{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2.4vw,32px);align-items:start}
 .pic{grid-column:1/6}
-.pic img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pic img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .pic small{display:block;margin-top:8px;color:var(--grey);font-size:.82rem}
 .offers{grid-column:7/13}
 h2{font-weight:800;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1;letter-spacing:-.035em;margin-bottom:22px}
@@ -166,14 +166,14 @@ const D=new THREE.Group();scene.add(D);
 // válec sušiče: x = osa
 const prof=[[0,0],[.66,0],[.73,.1],[.75,.6],[.7,1.4],[.62,2.1],[.56,2.5],[.5,2.62],[0,2.62]];
 const barrel=new THREE.Mesh(new THREE.LatheGeometry(V(prof),64),white);barrel.rotation.z=-Math.PI/2;barrel.position.x=-1.5;barrel.castShadow=true;D.add(barrel);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(.66,.05,16,64),gold);ring.rotation.y=Math.PI/2;ring.position.set(-1.5+.45,0,0);D.add(ring);
-const ring2=ring.clone();ring2.position.x=-1.5+2.35;D.add(ring2);
-// zadní mřížka
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.745,.035,16,64),gold);ring.rotation.y=Math.PI/2;ring.position.set(-1.5+.5,0,0);D.add(ring);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(.585,.035,16,64),gold);ring2.rotation.y=Math.PI/2;ring2.position.set(-1.5+2.15,0,0);D.add(ring2);
 const grille=new THREE.Mesh(new THREE.CylinderGeometry(.46,.46,.12,48),dark);grille.rotation.z=Math.PI/2;grille.position.x=-1.5-.03;D.add(grille);
 for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.12+i*.1,.012,8,40),gold);r.rotation.y=Math.PI/2;r.position.x=-1.5-.1;D.add(r);}
 // koncentrátor
-const nz=new THREE.Mesh(new RoundedBoxGeometry(.9,1.05,.5,6,.2),dark);nz.position.set(1.62+.15,0,0);nz.scale.set(1,1,1.7);nz.castShadow=true;D.add(nz);
-const neck=new THREE.Mesh(new THREE.CylinderGeometry(.5,.52,.3,40),dark);neck.rotation.z=Math.PI/2;neck.position.x=.98;D.add(neck);
+const nz=new THREE.Mesh(new THREE.CylinderGeometry(.46,.58,.72,56),white);nz.rotation.z=-Math.PI/2;nz.position.set(1.12+.3,0,0);nz.scale.set(1,1,.55);nz.castShadow=true;D.add(nz);
+const nzEnd=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.03,56),dark);nzEnd.rotation.z=-Math.PI/2;nzEnd.position.set(1.12+.3+.36,0,0);nzEnd.scale.set(1,1,.5);D.add(nzEnd);
+const neck=new THREE.Mesh(new THREE.TorusGeometry(.52,.03,12,56),dark);neck.rotation.y=Math.PI/2;neck.position.x=1.1;D.add(neck);
 const slot=new THREE.Mesh(new RoundedBoxGeometry(.04,.82,.6,3,.015),new THREE.MeshBasicMaterial({color:0x5b46ff}));slot.position.set(2.08,0,0);slot.scale.set(1,1,1.6);
 // rukojeť
 const hdl=new THREE.Group();hdl.position.set(-.1,-.55,0);hdl.rotation.z=.2;D.add(hdl);
@@ -181,7 +181,7 @@ const h1=new THREE.Mesh(new THREE.CapsuleGeometry(.22,1.15,12,32),white);h1.posi
 const gp=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.5,32),new THREE.MeshPhysicalMaterial({color:0x3a2bd0,roughness:.45,clearcoat:.5}));gp.position.y=-.7;hdl.add(gp);
 const sw=new THREE.Mesh(new RoundedBoxGeometry(.16,.3,.12,3,.04),dark);sw.position.set(0,-.2,.24);hdl.add(sw);
 // kabel
-const cable=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.3,-1.9,0),new THREE.Vector3(-.8,-2.6,.3),new THREE.Vector3(-1.8,-2.5,.6),new THREE.Vector3(-2.7,-2.2,.3)]),40,.05,8),dark);D.add(cable);
+const cable=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(.2,-1.95,0),new THREE.Vector3(.05,-2.5,.2),new THREE.Vector3(-.8,-2.7,.4),new THREE.Vector3(-1.8,-2.5,.6),new THREE.Vector3(-2.7,-2.2,.3)]),40,.05,8),dark);D.add(cable);
 D.rotation.y=-.45;D.rotation.z=.05;
 // proud vzduchu
 const air=[];const ag=new THREE.CapsuleGeometry(.03,.5,4,8);ag.rotateZ(Math.PI/2);
@@ -192,15 +192,15 @@ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;re
 size();new ResizeObserver(()=>{size();draw(t0);}).observe(host);
 function draw(t){
  t0=t;const k=reduce?0:t;const w=cam.aspect;const wide=w>1.4;
- D.position.set(wide?3.2:0,Math.sin(k*.9)*.1,0);
+ D.position.set(wide?3.0:0.3,Math.sin(k*.9)*.1,0);
  D.rotation.y=-.45+(reduce?0:Math.sin(k*.4)*.18)+mx*.3;D.rotation.x=-my*.15;
- const base=new THREE.Vector3(1.7,0,0).applyEuler(D.rotation).add(D.position);
+ const base=new THREE.Vector3(1.9,0,0).applyEuler(D.rotation).add(D.position);
  const dir=new THREE.Vector3(1,0,0).applyEuler(D.rotation);
  air.forEach(m=>{const u=m.userData;const p=reduce?u.o:(k*.55+u.o)%1;const dist=p*5.2;
   m.position.copy(base).addScaledVector(dir,dist);
   m.position.y+=Math.sin(u.a+k*3)*u.r*p*1.4;m.position.z+=Math.cos(u.a+k*3)*u.r*p*1.4;
   m.rotation.y=-D.rotation.y;m.material.opacity=Math.sin(Math.PI*p)*.7;m.scale.x=.6+p*1.6;});
- cam.position.set(wide?0:0,1.2,15);cam.lookAt(wide?1.5:1.8,-.3,0);
+ cam.position.set(0,1.2,wide?14.5:Math.max(13,5.2/(.268*w)));cam.lookAt(wide?.8:.2,-.2,0);
  renderer.render(scene,cam);}
 let vis=true,on=false;
 function tick(t){if(!vis||reduce){on=false;return;}draw(t/1000);requestAnimationFrame(tick);}
