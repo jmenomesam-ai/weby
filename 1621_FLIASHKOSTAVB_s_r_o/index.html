@@ -129,7 +129,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start(){
  let renderer;
  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
@@ -165,7 +165,8 @@ function start(){
  const deck=new THREE.Mesh(new RoundedBoxGeometry(2.3,.32,1.7,5,.1),green);deck.position.y=.0;deck.castShadow=true;upper.add(deck);
  const cw=new THREE.Mesh(new RoundedBoxGeometry(.9,.85,1.7,5,.18),green);cw.position.set(-.8,.55,0);cw.castShadow=true;upper.add(cw);
  const hood=new THREE.Mesh(new RoundedBoxGeometry(.7,.45,.8,4,.12),green);hood.position.set(-.1,.4,-.45);hood.castShadow=true;upper.add(hood);
- const cab=new THREE.Mesh(new RoundedBoxGeometry(.95,1.15,.85,5,.12),glass);cab.position.set(.4,.73,.4);cab.castShadow=true;upper.add(cab);
+ const cab=new THREE.Mesh(new RoundedBoxGeometry(1.0,1.15,.9,5,.12),green);cab.position.set(.4,.73,.4);cab.castShadow=true;upper.add(cab);
+ const win=new THREE.Mesh(new RoundedBoxGeometry(.86,.78,.96,4,.08),glass);win.position.set(.4,.82,.4);upper.add(win);
  const roof=new THREE.Mesh(new RoundedBoxGeometry(1.1,.08,1.0,3,.04),green);roof.position.set(.4,1.34,.4);upper.add(roof);
  const beacon=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),new THREE.MeshStandardMaterial({color:0xffaa00,emissive:0xffaa00,emissiveIntensity:1.5}));beacon.position.set(.2,1.45,.4);upper.add(beacon);
  // rameno
@@ -173,14 +174,14 @@ function start(){
  const boom=new THREE.Mesh(new RoundedBoxGeometry(2.5,.3,.32,4,.1),green);boom.position.x=1.2;boom.castShadow=true;boomG.add(boom);
  const stickG=new THREE.Group();stickG.position.x=2.45;boomG.add(stickG);
  const stick=new THREE.Mesh(new RoundedBoxGeometry(1.7,.24,.26,4,.09),green);stick.position.x=.8;stick.castShadow=true;stickG.add(stick);
- const cylB=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.6,12),steel);cylB.rotation.z=Math.PI/2;cylB.position.set(1.2,.34,0);boomG.add(cylB);
+ const cylB=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.3,16),steel);cylB.rotation.z=Math.PI/2;cylB.position.set(1.1,.22,0);boomG.add(cylB);
  const bucketG=new THREE.Group();bucketG.position.x=1.65;stickG.add(bucketG);
  const bs=new THREE.Shape();bs.moveTo(0,0);bs.quadraticCurveTo(.1,-.6,.75,-.55);bs.lineTo(.8,-.45);bs.quadraticCurveTo(.4,-.4,.3,.05);bs.closePath();
  const bk=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.5,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3}),M(0x2d3430,.5,.6));bk.position.z=-.25;bk.castShadow=true;bucketG.add(bk);
  for(let i=0;i<4;i++){const t=new THREE.Mesh(new THREE.ConeGeometry(.04,.12,6),steel);t.rotation.z=-Math.PI/2-.2;t.position.set(.86,-.5,-.18+i*.12);bucketG.add(t)}
 
  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  const dist=Math.max(15.5,12.5/(w/h)+4);cam.position.set(3,dist*.42,dist);cam.lookAt(.5,.5,-2.2);}
+  const dist=Math.max(17.5,12.5/(w/h)+5);cam.position.set(3,dist*.42,dist);cam.lookAt(.5,.5,-2.2);}
  new ResizeObserver(size).observe(host);size();
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
  const clock=new THREE.Clock();

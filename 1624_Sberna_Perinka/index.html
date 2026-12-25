@@ -78,7 +78,7 @@ footer{padding:30px clamp(18px,5vw,72px) 100px;color:var(--mute);font-size:14px;
  <div class="hero-txt">
   <div class="eyebrow">Jeseník · prádlo, peří, peřiny</div>
   <h1>Měkké spaní začíná <em>čistým peřím</em></h1>
-  <p class="lead">Praní prádla, čištění a opravy oděvů, čištění peří a šití péřových dek a polštářů. Vše na jednom místě v centru Jeseníku.</p>
+  <p class="lead">Praní prádla, čištění a opravy oděvů, čištění peří a šití péřových dek a polštářů. Vše na jednom místě v Jeseníku.</p>
   <div class="cta"><a class="btn" href="tel:+420724240942">Zavolat</a><a class="btn ghost" href="#kontakt">Napsat zprávu</a></div>
   <p class="rate"><b>100 % spokojenosti</b> · 1 hodnocení na Firmy.cz</p>
  </div>
@@ -165,18 +165,18 @@ function start(){
  const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({map:tex,roughness:.7}));floor.rotation.x=-Math.PI/2;floor.position.y=-.55;floor.receiveShadow=true;scene.add(floor);
  // polštář: superelipsoid z koule
  function pillow(w,d,h,col){
-  const g=new THREE.SphereGeometry(1,96,64);const p=g.attributes.position;const n=2.4;
+  const g=new THREE.SphereGeometry(1,120,80);const p=g.attributes.position;const n=4.2;
   for(let i=0;i<p.count;i++){
    let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
    const f=v=>Math.sign(v)*Math.pow(Math.abs(v),2/n);
    x=f(x);y=f(y);z=f(z);
    const edge=Math.max(Math.abs(x),Math.abs(z));
-   const puff=1-.62*Math.pow(edge,3);
-   let yy=y*h*puff;
    const corner=Math.abs(x)*Math.abs(z);
-   yy+=Math.sign(y)*Math.sin(x*3.1)*Math.sin(z*3.1)*.012;
-   p.setXYZ(i,x*w,yy,z*d);
-   if(corner>.7){p.setY(i,p.getY(i)*(1-.25*(corner-.7)));}
+   const puff=1-.55*Math.pow(edge,5);
+   let yy=y*h*puff*(1+.35*Math.exp(-(x*x+z*z)*2.2));
+   yy*=1-.5*Math.pow(corner,2);
+   const st=1+.07*corner;
+   p.setXYZ(i,x*w*st,yy,z*d*st);
   }
   g.computeVertexNormals();
   const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:col,roughness:.9,sheen:.6,sheenRoughness:.6,envMapIntensity:1.6,sheenColor:new THREE.Color(0xffffff)}));
@@ -207,7 +207,7 @@ function start(){
   p2.position.y=.82+Math.sin(t*.8+1)*.04;
   feathers.forEach(g=>{const u=g.userData;const yy=((u.y-t*u.sp)%5.6+5.6)%5.6-.5;
    g.position.set(u.x+Math.sin(t*.6+u.ph)*.5,yy,u.z);g.rotation.set(Math.sin(t*u.rs+u.ph)*1.1,t*u.rs*.5+u.ph,Math.cos(t*u.rs+u.ph)*.9);});
-  const dist=narrow?11.5:9;cam.position.set(Math.sin(mx*.9)*2.2,2.6-my*.8+(narrow?.6:0),dist);cam.lookAt(0,narrow?1.1:.9,0);
+  const dist=narrow?12.5:10.5;cam.position.set(Math.sin(mx*.9)*2.2,4.6-my*.8+(narrow?.6:0),dist);cam.lookAt(0,narrow?.9:.6,0);
   renderer.render(scene,cam);
   if(!reduce)requestAnimationFrame(draw);}
  draw();

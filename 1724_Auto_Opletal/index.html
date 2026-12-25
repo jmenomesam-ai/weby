@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Opletal – autoklempířská dílna, Olomouc</title>
+<meta name="description" content="Auto Opletal, Olomouc – Slavonín: autoklempířská dílna, brzdy, výfuky, výměna čelních skel, příprava na STK, mechanické práce a lakování.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0b1d46;--blue:#2559e8;--sky:#e6eeff;--mid:#a9c0f5;--line:#c4d4f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:300 18px/1.65 'Sora',system-ui,sans-serif;color:var(--ink);background:#f6f9ff;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.strip{background:var(--ink);color:#c7d6fa;text-align:center;font-size:13px;padding:8px 12px;line-height:1.3}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(18px,5vw,72px)}
+.brand{font:700 22px 'Sora',sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.brand svg{width:34px;height:34px}
+.hp{font-weight:700;font-size:18px;text-decoration:none;background:var(--ink);color:#fff;padding:0 24px;min-height:46px;display:inline-flex;align-items:center;border-radius:12px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:.9fr 1.3fr;gap:clamp(10px,3vw,50px);align-items:center;max-width:1400px;margin:0 auto;padding:10px clamp(18px,5vw,72px) 70px}
+.kick{font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+h1{font:700 clamp(38px,5vw,72px)/1.04 'Sora',sans-serif;letter-spacing:-.04em;margin:.3em 0 .4em}
+h1 em{font:italic 400 1em 'Spectral',serif;color:var(--blue);letter-spacing:-.01em}
+.lead{max-width:27em;color:#34476f;margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font:700 17px 'Sora',sans-serif;text-decoration:none;border-radius:12px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 26px -10px rgba(37,89,232,.8)}
+.stage{position:relative;aspect-ratio:1.25;min-height:320px}
+.ring{position:absolute;inset:2% 6% 2% 6%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#dbe7ff 60%,#c1d4fb);border:1.5px solid var(--mid)}
+.ring:before,.ring:after{content:"";position:absolute;border-radius:50%;border:1px dashed var(--mid)}
+.ring:before{inset:-5%}.ring:after{inset:11%}
+#scene{position:absolute;inset:0}
+#scene canvas,#scene .fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{display:none}#scene:not(.gl) .fb{display:block}
+.svc{background:var(--ink);color:#e7efff;padding:clamp(56px,8vw,100px) clamp(18px,5vw,72px)}
+.svc-in{max-width:1300px;margin:0 auto}
+.svc h2{font:700 clamp(30px,4vw,54px)/1.08 'Sora',sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+.svc h2 em{font:italic 400 1em 'Spectral',serif;color:var(--mid)}
+.svc .sub{color:#9db4e8;margin:0 0 40px;max-width:34em}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.t{background:rgba(255,255,255,.05);border:1px solid rgba(169,192,245,.28);border-radius:20px;padding:26px 24px 28px;transition:background .2s,transform .2s}
+.t:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.t svg{width:44px;height:44px;margin-bottom:14px}
+.t h3{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.t p{margin:0;font-size:15.5px;color:#a9bde9}
+.contact{max-width:1100px;margin:0 auto;padding:clamp(56px,8vw,100px) clamp(18px,5vw,72px) 130px;text-align:center}
+.contact h2{font:700 clamp(30px,4vw,54px)/1.08 'Sora',sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:14px;font:700 clamp(32px,6vw,80px)/1 'Sora',sans-serif;letter-spacing:-.04em;color:#fff;background:var(--blue);text-decoration:none;white-space:nowrap;padding:.28em .6em;border-radius:24px;margin:14px 0 26px;box-shadow:0 22px 40px -18px rgba(37,89,232,.8)}
+.big:hover{background:var(--ink)}
+address{font-style:normal;line-height:1.9}
+address a{font-weight:700;color:var(--blue)}
+footer{background:var(--ink);color:#8da6dd;font-size:14px;text-align:center;padding:18px 16px 90px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--blue);color:#fff;font:700 17px 'Sora',sans-serif;text-decoration:none;min-height:54px;padding:0 26px;border-radius:14px;display:none;align-items:center;box-shadow:0 12px 28px -8px rgba(11,29,70,.7)}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:1.1;min-height:0}.g{grid-template-columns:repeat(2,1fr)}.fab{display:inline-flex}}
+@media(max-width:560px){.g{grid-template-columns:minmax(0,1fr)}.big{font-size:8.6vw;padding:.3em .5em;gap:8px}.hp{font-size:16px;padding:0 16px}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Auto Opletal – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="brand" href="#"><svg viewBox="0 0 34 34" fill="none" stroke="#2559e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21l3-8c.5-1.2 1.6-2 3-2h14c1.4 0 2.5.8 3 2l3 8v5H4z"/><circle cx="10" cy="26" r="3" fill="#fff"/><circle cx="24" cy="26" r="3" fill="#fff"/></svg>Auto Opletal</a>
+ <a class="hp" href="tel:+420603953544">603 953 544</a>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="kick">Autoklempířská dílna · Olomouc</div>
+  <h1>Vaše auto zase <em>jako nové</em>.</h1>
+  <p class="lead">Autoklempířské práce a lakování, brzdy, výfuky, výměna čelních skel i příprava na STK. Zavolejte a domluvíme, co auto potřebuje.</p>
+  <div class="btns"><a class="btn p" href="tel:+420603953544">Zavolat 603 953 544</a><a class="btn" href="#kontakt">Kde nás najdete</a></div>
+ </div>
+ <div class="stage">
+  <div class="ring" aria-hidden="true"></div>
+  <div id="scene" role="img" aria-label="Trojrozměrná scéna: auto na otočné platformě, jehož lak se postupně mění">
+   <svg class="fb" viewBox="0 0 400 320" aria-hidden="true"><path d="M60 200l20-60c6-14 18-22 34-22h110c14 0 26 7 34 18l36 50 20 4v30H60z" fill="#2559e8"/><path d="M120 150l12-24h70l36 34z" fill="#cfe0ff"/><circle cx="130" cy="232" r="26" fill="#0b1d46"/><circle cx="300" cy="232" r="26" fill="#0b1d46"/></svg>
+  </div>
+ </div>
+</section>
+
+<section class="svc" aria-labelledby="sl">
+ <div class="svc-in">
+  <h2 id="sl">Co všechno <em>v dílně</em> zvládneme</h2>
+  <p class="sub">Autoklempířská dílna, mechanické práce i prodej náhradních dílů na jednom místě.</p>
+  <div class="g">
+   <article class="t"><svg viewBox="0 0 44 44" fill="none" stroke="#a9c0f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 28l4-10c.6-1.5 2-2.5 3.6-2.5h16.8c1.6 0 3 1 3.6 2.5l4 10v6H6z"/><path d="M14 22h16"/></svg><h3>Autoklempířské práce</h3><p>Oprava karoserie a plechových dílů.</p></article>
+   <article class="t"><svg viewBox="0 0 44 44" fill="none" stroke="#a9c0f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34V20l8-10h8l8 10v14z"/><path d="M18 34V24h8v10"/></svg><h3>Lakování</h3><p>Lakování, aby auto zase vypadalo dobře.</p></article>
+   <article class="t"><svg viewBox="0 0 44 44" fill="none" stroke="#a9c0f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="5"/><path d="M22 8v4M22 32v4M8 22h4M32 22h4"/></svg><h3>Opravy brzd</h3><p>Aby auto spolehlivě zastavilo.</p></article>
+   <article class="t"><svg viewBox="0 0 44 44" fill="none" stroke="#a9c0f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26h20a6 6 0 0 0 6-6v-2h8"/><path d="M5 22v8h12"/></svg><h3>Výfuky</h3><p>Opravy a výměny výfukové soustavy.</p></article>
+   <article class="t"><svg viewBox="0 0 44 44" fill="none" stroke="#a9c0f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 32l5-16c.4-1.2 1.4-2 2.7-2h14.6c1.3 0 2.3.8 2.7 2l5 16z"/><path d="M12 20h20"/></svg><h3>Čelní skla</h3><p>Výměna čelních skel.</p></article>
+   <article class="t"><svg viewBox="0 0 44 44" fill="none" stroke="#a9c0f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6l14 5v10c0 9-6 15-14 18-8-3-14-9-14-18V11z"/><path d="M15 22l5 5 9-10"/></svg><h3>Příprava na STK</h3><p>Auto připravené na technickou kontrolu.</p></article>
+  </div>
+  <p class="sub" style="margin:26px 0 0">Provádíme také veškeré mechanické práce a prodáváme náhradní díly.</p>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <h2>Zavolejte nám</h2>
+ <a class="big" href="tel:+420603953544" aria-label="Zavolat 603 953 544">☎ 603 953 544</a>
+ <address>
+  Zolova 488/40, 783 01 Olomouc, Slavonín<br>
+  <a href="https://mapy.cz/zakladni?q=Zolova%20488%2F40%2C%20783%2001%20Olomouc%2C%20Slavon%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+ </address>
+</section>
+</main>
+<footer>© Auto Opletal · Olomouc · ukázkový návrh</footer>
+<a class="fab" href="tel:+420603953544" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(renderer){
+ host.classList.add('gl');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(28,1,.1,100);
+ const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-5,9,6);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.bias=-.0004;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
+ const root=new THREE.Group();scene.add(root);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.2,color:0x0b1d46}));sh.rotation.x=-Math.PI/2;sh.position.y=-.01;sh.receiveShadow=true;root.add(sh);
+ const table=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.3,.18,72),new THREE.MeshPhysicalMaterial({color:0xdfe7f6,roughness:.3,metalness:.4,clearcoat:.6}));
+ table.position.y=.09;table.receiveShadow=true;root.add(table);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(3.25,.04,12,96),new THREE.MeshStandardMaterial({color:0x2559e8,emissive:0x2559e8,emissiveIntensity:.8}));
+ rim.rotation.x=Math.PI/2;rim.position.y=.19;root.add(rim);
+ const car=new THREE.Group();car.position.y=.18;root.add(car);
+ /* karoserie */
+ const s=new THREE.Shape();
+ s.moveTo(-2.2,.55);s.lineTo(2.2,.55);s.lineTo(2.26,.95);s.quadraticCurveTo(2.2,1.1,1.9,1.15);s.lineTo(1.25,1.22);
+ s.bezierCurveTo(.95,1.5,.55,1.78,0,1.78);s.lineTo(-.55,1.78);s.bezierCurveTo(-1.05,1.78,-1.3,1.38,-1.7,1.24);s.lineTo(-2.1,1.2);
+ s.quadraticCurveTo(-2.27,1.15,-2.2,.9);s.closePath();
+ const paint=new THREE.MeshPhysicalMaterial({color:0x2559e8,roughness:.25,metalness:.35,clearcoat:1,clearcoatRoughness:.04});
+ const bodyG=new THREE.ExtrudeGeometry(s,{depth:1.35,bevelEnabled:true,bevelSize:.2,bevelThickness:.25,bevelSegments:7,curveSegments:32});
+ bodyG.translate(0,0,-.675);
+ const body=new THREE.Mesh(bodyG,paint);body.castShadow=true;car.add(body);
+ const gs=new THREE.Shape();
+ gs.moveTo(-1.18,1.3);gs.lineTo(1.12,1.3);gs.bezierCurveTo(.88,1.52,.52,1.7,.02,1.7);gs.lineTo(-.52,1.7);gs.bezierCurveTo(-.9,1.7,-1.05,1.45,-1.18,1.3);
+ const glassG=new THREE.ExtrudeGeometry(gs,{depth:1.5,bevelEnabled:true,bevelSize:.1,bevelThickness:.16,bevelSegments:5,curveSegments:24});glassG.translate(0,0,-.75);
+ const glass=new THREE.Mesh(glassG,new THREE.MeshPhysicalMaterial({color:0x0a1226,roughness:.05,metalness:.2,clearcoat:1}));glass.scale.set(1,1,1.02);car.add(glass);
+ /* kola */
+ const tireM=new THREE.MeshStandardMaterial({color:0x14161b,roughness:.8});
+ const rimM=new THREE.MeshStandardMaterial({color:0xdde3ee,metalness:1,roughness:.2});
+ for(const [x,z] of [[-1.38,.98],[1.38,.98],[-1.38,-.98],[1.38,-.98]]){
+  const w=new THREE.Group();w.position.set(x,.5,z);
+  const tire=new THREE.Mesh(new THREE.TorusGeometry(.38,.17,20,40),tireM);tire.castShadow=true;w.add(tire);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.18,32),rimM);disc.rotation.x=Math.PI/2;w.add(disc);
+  for(let k=0;k<5;k++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.06,.3,.04),new THREE.MeshStandardMaterial({color:0x7e8aa3,metalness:1,roughness:.3}));sp.position.z=.1*(z>0?1:-1);sp.rotation.z=k*Math.PI*2/5;sp.position.x=0;sp.geometry.translate(0,.13,0);w.add(sp);}
+  car.add(w);
+ }
+ /* světla */
+ const hl=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xcfe4ff,emissiveIntensity:2});
+ const tl=new THREE.MeshStandardMaterial({color:0xff3b3b,emissive:0xff1010,emissiveIntensity:1.4});
+ for(const z of [-.5,.5]){
+  const a=new THREE.Mesh(new RoundedBoxGeometry(.12,.16,.36,3,.04),hl);a.position.set(2.5,.97,z);car.add(a);
+  const b=new THREE.Mesh(new RoundedBoxGeometry(.1,.14,.36,3,.04),tl);b.position.set(-2.47,.98,z);car.add(b);
+ }
+ /* paprsek lakování */
+ const beam=new THREE.Mesh(new THREE.TorusGeometry(1.2,.025,10,80),new THREE.MeshBasicMaterial({color:0xbcd2ff,transparent:true,opacity:.75}));
+ beam.rotation.y=Math.PI/2;root.add(beam);
+ const cols=[0x2559e8,0x0f2a66,0x2f6bff,0x7ea2f5].map(c=>new THREE.Color(c));
+ const tmp=new THREE.Color();
+ let mx=0,my=0;
+ addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;});
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(3.55/(t*cam.aspect),2.3/t);cam.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(host);resize();
+ const STEP=3.2;
+ function draw(time){
+  const t=still?.2:time/1000,d=cam.userData.d;
+  car.rotation.y=still?-.6:-.6+t*.35;
+  const k=Math.floor(t/STEP),f=(t/STEP)%1;
+  const a=cols[k%cols.length],b=cols[(k+1)%cols.length];
+  const m=Math.min(Math.max((f-.55)/.4,0),1);
+  paint.color.copy(tmp.copy(a).lerp(b,m*m*(3-2*m)));
+  const sweep=f>.5&&f<.97&&!still?(f-.5)/.47:-1;
+  beam.visible=sweep>=0;
+  if(sweep>=0){beam.position.set(-2.6+sweep*5.2,1.0,0);beam.rotation.y=Math.PI/2+car.rotation.y*0;beam.scale.set(.5+Math.sin(sweep*Math.PI)*.6,1,1);}
+  const ax=still?0:mx*.4,ay=still?0:my*.15;
+  cam.position.set(Math.sin(ax)*d*.38,d*.42+ay*2,d*.9*Math.cos(ax));cam.lookAt(0,.9,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(draw);
+ }
+ requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>

@@ -76,7 +76,7 @@ textarea{min-height:110px;resize:vertical}
 footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:#4a6290;padding:24px 20px 96px}
 .fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;background:var(--blue);color:#fff;border-radius:99px;font-family:'Sora';font-weight:600;text-decoration:none;align-items:center;box-shadow:0 10px 26px rgba(11,42,91,.45)}
 @media(max-width:900px){.hero{min-height:0;display:flex;flex-direction:column}.ht{padding:36px 20px 8px}#scene{position:relative;height:380px;order:2}.dim{display:none}.intro,.contact,.band .in{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.fab{display:inline-flex}}
-@media(max-width:560px){body{font-size:16px}.brand span{display:none}.hphone{padding:0 15px}section{padding:58px 16px}.card{padding:26px 18px}.btn{width:100%}h1{max-width:none}}
+@media(max-width:560px){body{font-size:16px}.brand span{font-size:16px}.hphone{padding:0 15px}section{padding:58px 16px}.card{padding:26px 18px}.btn{width:100%}h1{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -196,7 +196,7 @@ function start(){
  function fit(){
   const w=host.clientWidth,hh=host.clientHeight;renderer.setSize(w,hh,false);cam.aspect=w/hh;
   wide=w/hh>1.35;
-  const need=wide?11:7.2,d=Math.max(9,(need/2)/(Math.tan(cam.fov*Math.PI/360)*cam.aspect));cam.userData.d=d;
+  const need=wide?11:7.2,d=Math.max(wide?9:6.6,(need/2)/(Math.tan(cam.fov*Math.PI/360)*cam.aspect));cam.userData.d=d;
   root.position.x=wide?2.8:.5;cam.updateProjectionMatrix();
  }
  new ResizeObserver(fit).observe(host);fit();
@@ -211,7 +211,7 @@ function start(){
  function render(){
   mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
   root.rotation.y=-.35+mx*.15;
-  cam.position.set(mx*.5,2.6-my*.3,cam.userData.d);cam.lookAt(wide?0:.3,1.35,0);
+  cam.position.set(mx*.5,2.6-my*.3,cam.userData.d);cam.lookAt(wide?0:.3,wide?1.35:1.1,0);
   renderer.render(scene,cam);
  }
  if(reduce){pose(8);render();}

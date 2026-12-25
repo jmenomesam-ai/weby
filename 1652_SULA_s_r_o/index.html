@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SULA, s.r.o. – mramor, pískovec, žula a travertin, Bludov</title>
+<meta name="description" content="Zpracování přírodního kamene: mramory, pískovce, žuly a travertiny. Mramorové mozaiky, kostky, dlažby, parapety. Bludov.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Spectral:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#d6361d;--ink:#161616;--g:#f3f2ef;--g2:#e2e0da;--mu:#5d5b56}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.bar{background:var(--red);color:#fff;font-size:13px;text-align:center;padding:8px 14px;font-weight:500}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px clamp(16px,4vw,56px)}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.02em;text-decoration:none}
+.logo b{color:var(--red)}
+.tel{background:var(--ink);color:#fff;min-height:46px;padding:0 22px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{position:relative;height:680px;background:linear-gradient(180deg,#fff 0%,var(--g) 100%);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+.card{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(20px,5vw,56px);background:#fff;padding:clamp(24px,3vw,44px);max-width:560px;box-shadow:0 30px 60px rgba(0,0,0,.14)}
+.card:before{content:"";position:absolute;left:0;top:0;width:8px;height:100%;background:var(--red)}
+h1{font-weight:800;font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.03em}
+h1 i{font-family:Spectral,serif;font-weight:300;color:var(--red)}
+.lead{color:var(--mu);margin:16px 0 22px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.k{background:var(--ink);margin-left:8px}
+main{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.row{display:grid;grid-template-columns:4fr 8fr;gap:clamp(20px,4vw,70px);padding:90px 0}
+h2{font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1.05;letter-spacing:-.025em}
+.row p{font-size:20px;max-width:34em;color:var(--mu)}
+.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:90px}
+.mat{padding-top:70px;position:relative}
+.mat:before{content:"";position:absolute;top:0;left:0;width:56px;height:56px;background:var(--c)}
+.mat h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.mat p{color:var(--mu);font-size:16px}
+.prods{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.prods span{background:var(--g);padding:10px 20px;font-weight:600}
+.contact{background:var(--ink);color:#fff;margin:0 calc(-1*clamp(16px,4vw,56px));padding:clamp(36px,6vw,80px) clamp(16px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact h2{color:#fff;margin-bottom:16px}
+.bigtel{display:block;font-weight:800;font-size:clamp(34px,5.4vw,70px);letter-spacing:-.03em;color:#fff;text-decoration:none;line-height:1;margin:6px 0 18px}
+.contact p{margin:4px 0;color:#d6d3cc}
+.contact a.l{color:#fff}
+form{display:grid;gap:10px}
+label{font-size:14px;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:0;background:#fff;color:var(--ink);min-height:44px}
+footer{text-align:center;color:var(--mu);padding:30px 16px 100px;font-size:14px}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{height:auto}
+ #scene{position:relative;height:360px}
+ .card{position:relative;left:auto;bottom:auto;margin:-40px 16px 30px;max-width:none}
+ .row,.contact{grid-template-columns:1fr;padding-top:56px;padding-bottom:56px}
+ .mats{grid-template-columns:1fr 1fr;padding-bottom:56px}
+ .btn.k{margin:10px 0 0}
+ .logo{font-size:22px}.tel{padding:0 14px;font-size:15px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--red);color:#fff;min-height:52px;padding:0 24px;align-items:center;text-decoration:none;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: SULA, s.r.o. – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">SULA<b>.</b></a><a class="tel" href="tel:+420583238817">583 238 817</a></header>
+<div class="hero">
+ <div id="scene" aria-label="Trojrozměrná vlnící se mozaika z kamenných kostek">
+  <div class="fb"><svg viewBox="0 0 280 120" width="80%" aria-hidden="true"><g fill="#e2e0da" stroke="#d6361d" stroke-width="2"><rect x="10" y="10" width="50" height="50"/><rect x="70" y="10" width="50" height="50"/><rect x="130" y="10" width="50" height="50"/><rect x="190" y="10" width="50" height="50"/><rect x="40" y="65" width="50" height="50"/><rect x="100" y="65" width="50" height="50"/><rect x="160" y="65" width="50" height="50"/></g></svg></div>
+ </div>
+ <div class="card">
+  <h1>Kámen, který <i>vydrží</i> a zdobí</h1>
+  <p class="lead">Zpracováváme ušlechtilé stavební materiály: přírodní mramory, pískovce, žuly a travertiny.</p>
+  <a class="btn" href="tel:+420583238817">Zavolat</a><a class="btn k" href="#kontakt">Napsat</a>
+ </div>
+</div>
+<main>
+ <div class="row">
+  <h2>Čím se zabýváme</h2>
+  <p>Zabýváme se zpracováním ušlechtilých stavebních materiálů. Zaměřujeme se na přírodní mramory, pískovce, žuly a travertiny.</p>
+ </div>
+ <div class="mats">
+  <div class="mat" style="--c:#e7e3da"><h3>Mramor</h3><p>Přírodní mramory.</p></div>
+  <div class="mat" style="--c:#d9c7a3"><h3>Pískovec</h3><p>Přírodní pískovce.</p></div>
+  <div class="mat" style="--c:#8a8d91"><h3>Žula</h3><p>Přírodní žuly.</p></div>
+  <div class="mat" style="--c:#cdb48a"><h3>Travertin</h3><p>Přírodní travertiny.</p></div>
+ </div>
+ <div class="row" style="padding-top:0">
+  <h2>Co vyrábíme</h2>
+  <div><p>Vyrábíme mramorové mozaiky, kostky, dlažby, parapety a další.</p><div class="prods"><span>mramorové mozaiky</span><span>kostky</span><span>dlažby</span><span>parapety</span><span>a další</span></div></div>
+ </div>
+ <div class="contact" id="kontakt">
+  <div>
+   <h2>Napište nebo zavolejte</h2>
+   <a class="bigtel" href="tel:+420583238817">+420 583 238 817</a>
+   <p><a class="l" href="mailto:sula.kamen@seznam.cz">sula.kamen@seznam.cz</a></p>
+   <p>8. května 69, 789 61 Bludov</p>
+   <p><a class="l" href="https://mapy.cz/zakladni?q=8.%20kv%C4%9Btna%2069%2C%20789%2061%20Bludov">Zobrazit na Mapy.cz</a></p>
+  </div>
+  <form id="f">
+   <label for="n">Jméno</label><input id="n" required autocomplete="name">
+   <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+   <label for="m">Co potřebujete?</label><textarea id="m" rows="3"></textarea>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</main>
+<footer>SULA, s.r.o. · 8. května 69 · Bludov</footer>
+<a class="fab" href="tel:+420583238817">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var b='Jméno: '+n.value+'\nTelefon: '+t.value+'\n\n'+m.value;
+ location.href='mailto:sula.kamen@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-6,12,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;
+ Object.assign(sun.shadow.camera,{left:-14,right:14,top:10,bottom:-10,far:40});scene.add(sun);
+ // veined marble texture
+ const cv=document.createElement('canvas');cv.width=cv.height=512;const c=cv.getContext('2d');
+ c.fillStyle='#f4f2ee';c.fillRect(0,0,512,512);
+ for(let i=0;i<26;i++){c.strokeStyle=`rgba(90,90,95,${.05+Math.random()*.2})`;c.lineWidth=.6+Math.random()*2.4;c.beginPath();let x=Math.random()*512,y=0;c.moveTo(x,y);for(let k=0;k<9;k++){x+=(Math.random()-.5)*90;y+=60;c.lineTo(x,y)}c.stroke()}
+ for(let i=0;i<4000;i++){c.fillStyle=`rgba(0,0,0,${Math.random()*.05})`;c.fillRect(Math.random()*512,Math.random()*512,2,2)}
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+ const COLS=17,ROWS=9,S=1.02,count=COLS*ROWS;
+ const mat=new THREE.MeshPhysicalMaterial({map:tex,roughness:.18,clearcoat:.8,clearcoatRoughness:.1});
+ const mesh=new THREE.InstancedMesh(new RoundedBoxGeometry(.96,.3,.96,4,.06),mat,count);mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);
+ const palette=[0xf4f1ea,0xe1c9a0,0x9fa2a6,0xd4b98b,0xf4f1ea,0xc3604c,0xe9e5dc].map(v=>new THREE.Color(v));
+ const base=[];const col=new THREE.Color();
+ for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){const i=r*COLS+q;base.push([(q-COLS/2+.5)*S,(r-ROWS/2+.5)*S]);mesh.setColorAt(i,col.copy(palette[(q*3+r*5+((q*r)%4))%palette.length]))}
+ mesh.instanceColor.needsUpdate=true;
+ const dummy=new THREE.Object3D();
+ function layout(t){for(let i=0;i<count;i++){const [x,z]=base[i];const w=Math.sin(t*.9+x*.5+z*.35);dummy.position.set(x,w*.35,z);dummy.rotation.set(Math.cos(t*.9+x*.5)*.12,0,-Math.cos(t*.9+x*.5+z*.35)*.14);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)}mesh.instanceMatrix.needsUpdate=true}
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.ShadowMaterial({opacity:.12}));floor.rotation.x=-Math.PI/2;floor.position.y=-.55;floor.receiveShadow=true;scene.add(floor);
+ const mouse={x:0,y:0};
+ addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.position.set(0,11+(w/h<1?10:0),13+(w/h<1?8:0));cam.updateProjectionMatrix()}
+ size();addEventListener('resize',size);
+ function tick(t){t*=.001;layout(t);scene.rotation.y=mouse.x*.35;cam.lookAt(0,0,2.2);renderer.render(scene,cam)}
+ if(reduce){tick(1000)}else{renderer.setAnimationLoop(tick)}
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

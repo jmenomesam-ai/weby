@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dodávková autodoprava – Radek Olbort, Rovensko</title>
+<meta name="description" content="Doprava, stěhování, osobní a nákladní přeprava dodávkou a velkým zakrytým vozíkem. Pravidelný rozvoz pro firmy. Rovensko 208.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#e23a1c;--ink:#141414;--g:#f3f2ef;--mute:#5d5d5a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.bar{background:var(--red);color:#fff;font:500 13px/1.35 "Instrument Sans";text-align:center;padding:8px 12px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--ink)}
+.logo{font:800 20px/1.1 "Hanken Grotesk";text-decoration:none;letter-spacing:-.01em}
+.logo small{display:block;font:500 13px "Instrument Sans";color:var(--mute);letter-spacing:0}
+nav{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a.tel{background:var(--ink);color:#fff;padding:0 22px;border-radius:50px;font-weight:600}
+.hero{display:grid;grid-template-columns:7fr 6fr;gap:clamp(20px,4vw,70px);align-items:center;padding:56px 0 70px}
+.kick{font:600 15px "Instrument Sans";color:var(--red);margin:0 0 18px}
+h1{font:800 clamp(42px,6.6vw,98px)/.98 "Hanken Grotesk";letter-spacing:-.035em;margin:0 0 26px}
+h1 b{color:var(--red)}
+.lead{font-size:21px;max-width:520px;color:#2d2d2b;margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:50px;text-decoration:none;font:700 17px "Hanken Grotesk";border:2px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink);transition:.2s}
+.btn.f{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.disc{position:relative;aspect-ratio:1;border-radius:50%;background:var(--red);overflow:hidden;width:100%;max-width:620px;margin-left:auto}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+.fb{display:none;position:absolute;inset:22%}
+.nogl .fb{display:block}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+.s{padding:34px 28px 40px 0}
+.s+.s{padding-left:28px;border-left:1px solid #14141422}
+.s h2{font:800 26px/1.15 "Hanken Grotesk";margin:0 0 10px;letter-spacing:-.02em}
+.s p{margin:0;color:var(--mute);font-size:17px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);margin-bottom:18px}
+.statement{background:var(--g);margin:50px 0 0;padding:clamp(50px,8vw,110px) 0}
+.statement p{font:800 clamp(30px,5vw,68px)/1.05 "Hanken Grotesk";letter-spacing:-.03em;margin:0;max-width:1000px}
+.statement p span{color:var(--red)}
+.contact{padding:90px 0 120px}
+.cg{display:grid;grid-template-columns:7fr 6fr;gap:clamp(24px,5vw,80px)}
+.contact h2{font:800 clamp(34px,5vw,64px)/1 "Hanken Grotesk";letter-spacing:-.03em;margin:0 0 20px}
+.phone{display:block;font:800 clamp(26px,5.6vw,76px)/1.05 "Hanken Grotesk";letter-spacing:-.03em;color:var(--red);text-decoration:none;margin:0 0 26px;white-space:nowrap}
+.k{font:600 14px "Instrument Sans";color:var(--mute);margin:0}
+.v{margin:0 0 18px;font-size:21px}
+.v a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--red)}
+form{display:grid;gap:14px;align-content:start}
+label{display:grid;gap:6px;font:600 15px "Instrument Sans"}
+input,textarea{font:400 18px "Instrument Sans";border:0;border-bottom:2px solid var(--ink);background:var(--g);padding:14px 14px;min-height:50px;width:100%;color:var(--ink);border-radius:0}
+textarea{min-height:120px;resize:vertical}
+footer{border-top:1px solid var(--ink);padding:24px 0 110px;color:var(--mute);font-size:15px}
+.fab{display:none}
+@media(max-width:860px){
+ nav a:not(.tel){display:none}nav a.tel{display:none}
+ .hero,.cg{grid-template-columns:1fr}
+ .hero{padding-top:36px}
+ .disc{max-width:440px;margin:0 auto}
+ .svc{grid-template-columns:1fr 1fr}
+ .s{padding:26px 16px 30px 0}.s+.s{padding-left:0;border-left:0}.s:nth-child(even){padding-left:16px;border-left:1px solid #14141422}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 28px;border-radius:50px;align-items:center;background:var(--red);color:#fff;font:700 17px "Hanken Grotesk";text-decoration:none;box-shadow:0 10px 30px #0004}
+}
+@media(max-width:520px){.svc{grid-template-columns:1fr}.s:nth-child(even){padding-left:0;border-left:0}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Dodávková autodoprava – Radek Olbort – návrh k nezávaznému posouzení</div>
+<div class="wrap">
+<header><a class="logo" href="#top">Radek Olbort<small>Dodávková autodoprava</small></a><nav><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+420774378379">+420 774 378 379</a></nav></header>
+<main id="top">
+<div class="hero">
+ <div>
+  <p class="kick">Doprava · stěhování · přeprava</p>
+  <h1>Naložíme, <b>odvezeme</b>, dovezeme.</h1>
+  <p class="lead">Dopravu, stěhování, osobní i nákladní přepravu zajišťujeme dodávkou a velkým zakrytým vozíkem.</p>
+  <div class="btns"><a class="btn f" href="tel:+420774378379">Zavolat</a><a class="btn" href="#kontakt">Napsat poptávku</a></div>
+ </div>
+ <div class="disc"><div id="scene" aria-hidden="true"><svg class="fb" viewBox="0 0 200 120" fill="#fff"><rect x="10" y="30" width="120" height="60" rx="10"/><rect x="132" y="48" width="56" height="42" rx="10"/><circle cx="50" cy="95" r="14" fill="#141414"/><circle cx="150" cy="95" r="14" fill="#141414"/></svg></div></div>
+</div>
+
+<section id="sluzby" class="svc">
+ <div class="s"><div class="dot"></div><h2>Doprava a stěhování</h2><p>Doprava a stěhování dodávkou a velkým zakrytým vozíkem.</p></div>
+ <div class="s"><div class="dot"></div><h2>Osobní i nákladní přeprava</h2><p>Přeprava lidí i věcí podle vaší domluvy.</p></div>
+ <div class="s"><div class="dot"></div><h2>Rozvoz pro firmy</h2><p>Možnost pravidelného rozvozu pro firmy.</p></div>
+ <div class="s"><div class="dot"></div><h2>Do školy, k lékaři, na akce</h2><p>Přeprava do školy, k lékaři, na akce a podobně.</p></div>
+</section>
+</main>
+</div>
+<div class="statement"><div class="wrap"><p>Potřebujete něco <span>převézt</span>? Zavolejte, domluvíme se.</p></div></div>
+
+<div class="wrap contact" id="kontakt"><div class="cg">
+ <div>
+  <h2>Kontakt</h2>
+  <a class="phone" href="tel:+420774378379">+420 774 378 379</a>
+  <p class="k">E-mail</p><p class="v"><a href="mailto:seat.tdi@seznam.cz">seat.tdi@seznam.cz</a></p>
+  <p class="k">Adresa</p><p class="v">Rovensko 208<br>789 01</p>
+  <a class="btn" href="https://mapy.cz/zakladni?q=Rovensko%20208%2C%20789%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="n" required autocomplete="name"></label>
+  <label>Telefon nebo e-mail<input name="k" required></label>
+  <label>Co a kam potřebujete převézt?<textarea name="z" required></textarea></label>
+  <button class="btn f" type="submit">Odeslat poptávku</button>
+ </form>
+</div></div>
+<footer><div class="wrap">Radek Olbort – dodávková autodoprava · Rovensko 208, 789 01</div></footer>
+<a class="fab" href="tel:+420774378379">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target);
+ const body='Jméno: '+d.get('n')+'\nKontakt: '+d.get('k')+'\n\n'+d.get('z');
+ location.href='mailto:seat.tdi@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}
+else{
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(28,1,0.1,80);cam.position.set(0,4.2,24);cam.lookAt(0,.5,0);
+ const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.radius=7;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{left:-9,right:9,top:6,bottom:-6,near:1,far:40});scene.add(sun);
+ const g=new THREE.Group();scene.add(g);
+ const white=new THREE.MeshPhysicalMaterial({color:0xf6f6f4,roughness:.25,clearcoat:1,clearcoatRoughness:.15});
+ const glass=new THREE.MeshPhysicalMaterial({color:0x1a2530,roughness:.05,metalness:.3,clearcoat:1});
+ const black=new THREE.MeshStandardMaterial({color:0x151515,roughness:.7});
+ const chrome=new THREE.MeshPhysicalMaterial({color:0xdddddd,metalness:1,roughness:.2});
+ const c=new THREE.Group();c.position.x=2.05;g.add(c);const van=new THREE.Group();c.add(van);
+ // profil dodavky (zleva doprava, y nahoru)
+ const p=new THREE.Shape();
+ p.moveTo(-2.2,.45);p.lineTo(-2.2,2.0);p.quadraticCurveTo(-2.2,2.15,-2.05,2.15);p.lineTo(.8,2.15);
+ p.quadraticCurveTo(1.0,2.15,1.1,2.0);p.lineTo(1.7,1.2);p.quadraticCurveTo(1.8,1.05,2.0,1.0);
+ p.lineTo(2.3,.9);p.quadraticCurveTo(2.45,.85,2.45,.7);p.lineTo(2.45,.45);p.closePath();
+ const W=1.9;
+ const body=new THREE.Mesh(new THREE.ExtrudeGeometry(p,{depth:W-.3,bevelEnabled:true,bevelSize:.14,bevelThickness:.14,bevelSegments:8,curveSegments:24}),white);
+ body.position.z=-(W-.3)/2;body.castShadow=true;van.add(body);
+ // cerveny pruh
+ const stripe=new THREE.Mesh(new THREE.BoxGeometry(4.5,.16,W+.02),new THREE.MeshPhysicalMaterial({color:0xe23a1c,roughness:.3,clearcoat:1}));stripe.position.set(-.1,1.0,0);van.add(stripe);
+ // okno kabiny z boku
+ const ws=new THREE.Shape();ws.moveTo(.2,1.55);ws.lineTo(.2,2.0);ws.lineTo(.85,2.0);ws.lineTo(1.35,1.4);ws.lineTo(1.35,1.55);ws.closePath();
+ const ws2=new THREE.Shape();ws2.moveTo(.25,1.35);ws2.lineTo(.25,1.95);ws2.lineTo(.85,1.95);ws2.lineTo(1.45,1.3);ws2.closePath();
+ const win=new THREE.Mesh(new THREE.ExtrudeGeometry(ws2,{depth:W+.01,bevelEnabled:false}),glass);win.position.z=-(W+.01)/2;van.add(win);
+ const front=new THREE.Mesh(new THREE.PlaneGeometry(1.55,.95),glass);front.position.set(1.4+.8*.2,1.6+.6*.2,0);front.lookAt(front.position.x+.8,front.position.y+.6,0);van.add(front);
+ // svetla a naraznik
+ [-.6,.6].forEach(z=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.14,20,16),new THREE.MeshPhysicalMaterial({color:0xfff4d0,emissive:0xffe9a8,emissiveIntensity:.8}));l.scale.set(.5,.8,1.3);l.position.set(2.46,.85,z);van.add(l);});
+ const bump=new THREE.Mesh(new THREE.BoxGeometry(.3,.22,W-.1),black);bump.position.set(2.4,.42,0);bump.castShadow=true;van.add(bump);
+ // kola
+ const wheelAt=(x,z)=>{const w=new THREE.Group();
+  const tire=new THREE.Mesh(new THREE.TorusGeometry(.36,.14,20,40),black);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.2,32),chrome);rim.rotation.x=Math.PI/2;
+  const arch=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.04,40),black);arch.rotation.x=Math.PI/2;arch.position.z=z>0?-.12:.12;
+  w.add(tire,rim,arch);tire.castShadow=true;w.position.set(x,.5,z);w.userData.spin=true;van.add(w);return w;};
+ const wheels=[wheelAt(-1.3,W/2-.2),wheelAt(-1.3,-(W/2-.2)),wheelAt(1.5,W/2-.2),wheelAt(1.5,-(W/2-.2))];
+ // vozik
+ const tr=new THREE.Group();tr.position.set(-5,0,0);c.add(tr);
+ const rr=(w,h,r)=>{const s=new THREE.Shape(),x=0,y=0;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;};
+ const tb=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(3.2,1.7,.3),{depth:1.4,bevelEnabled:true,bevelSize:.1,bevelThickness:.1,bevelSegments:6,curveSegments:16}),new THREE.MeshPhysicalMaterial({color:0xe9e9e6,roughness:.7,sheen:1}));
+ tb.position.set(-1.6,.6,-.7);tb.castShadow=true;tr.add(tb);
+ const tstripe=new THREE.Mesh(new THREE.BoxGeometry(3.25,.12,1.62),new THREE.MeshStandardMaterial({color:0xe23a1c,roughness:.5}));tstripe.position.set(0,1.0,0);tr.add(tstripe);
+ [-.82,.82].forEach(z=>{const w=new THREE.Group();const t=new THREE.Mesh(new THREE.TorusGeometry(.3,.12,16,32),black);const r=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.16,24),chrome);r.rotation.x=Math.PI/2;w.add(t,r);w.position.set(0,.42,z);w.userData.spin=true;t.castShadow=true;tr.add(w);wheels.push(w);});
+ const hitch=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1.4,10),black);hitch.rotation.z=Math.PI/2;hitch.position.set(2.2,.55,0);tr.add(hitch);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.ShadowMaterial({opacity:.35}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;});
+ function layout(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ new ResizeObserver(layout).observe(host);layout();
+ function tick(ms){
+  const t=ms/1000;
+  if(!reduce){g.rotation.y=-.55+Math.sin(t*.4)*.35+mx*.4;wheels.forEach(w=>w.rotation.z=-t*2.5);}
+  renderer.render(scene,cam);
+  if(!reduce)requestAnimationFrame(tick);
+ }
+ if(reduce){g.rotation.y=-.5;tick(0);}else{requestAnimationFrame(tick);}
+}
+</script>
+</body>
+</html>

@@ -68,6 +68,7 @@ section{padding:60px 0}
 }
 @media(max-width:420px){.logo{font-size:19px}.bigtel{font-size:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.fab{transition:opacity .2s}.fab.off{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -111,6 +112,11 @@ section{padding:60px 0}
 </section>
 <footer>Kominictví Petr Fiala · Krapkova 610/44, 779 00 Olomouc</footer>
 <a class="fab" href="tel:+420777667737">Zavolat</a>
+<script>
+(function(){var fab=document.querySelector('.fab'),hero=document.querySelector('.hero');if(!fab||!hero)return;
+function u(){fab.classList.toggle('off',hero.getBoundingClientRect().bottom>innerHeight*.6);}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -118,7 +124,7 @@ const host=document.getElementById('stage');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function boot(){
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 host.appendChild(renderer.domElement);

@@ -120,7 +120,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const H=(x,z)=>-0.3*z+.18*Math.sin(x*.55+z*.3);
 function boot(){
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 host.appendChild(renderer.domElement);
@@ -160,7 +160,7 @@ function pose(s){const seg=LEN+CON;const r=Math.min(ROWS-1,Math.floor(s/seg));co
 if(u<LEN){return{x:d>0?-7+u:7-u,z,d,row:r,conn:false};}
 const x=d>0?7:-7;return{x,z:z-(u-LEN),d,row:r,conn:true,ang:d};}
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,w>860?6.4:7.8,w>860?13.5:15);cam.lookAt(w>860?-1.2:0,1.0,0);cam.updateProjectionMatrix();}
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(w>860?-3:0,w>860?6.4:7.8,w>860?13.5:15);cam.lookAt(w>860?-4.2:0,1.0,0);cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 const o=new THREE.Object3D(),clock=new THREE.Clock();let cutsDirty=false;
 function render(t,sOverride){

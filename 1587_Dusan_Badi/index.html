@@ -153,16 +153,17 @@ else{
  const tr=new THREE.Group();
  const ts=new THREE.Shape();ts.moveTo(0,.7);ts.bezierCurveTo(.2,.4,.22,.05,0,-.05);ts.bezierCurveTo(-.22,.05,-.2,.4,0,.7);
  const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(ts,{depth:.012,bevelEnabled:true,bevelSize:.012,bevelThickness:.01,bevelSegments:4,curveSegments:24}),cu);blade.castShadow=true;tr.add(blade);
- const neck=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.3,12),cu);neck.position.set(0,-.12,.06);neck.rotation.x=.4;tr.add(neck);
+ const grip=new THREE.Group();grip.position.set(0,-.05,0);grip.rotation.x=Math.PI-.55;tr.add(grip);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.3,12),cu);neck.position.y=.15;grip.add(neck);
  const hp=[];for(let i=0;i<=12;i++){const t=i/12;hp.push(new THREE.Vector2(.035+.02*Math.sin(t*Math.PI),t*.45));}
- const handle=new THREE.Mesh(new THREE.LatheGeometry(hp,20),dark);handle.position.set(0,-.55,.17);handle.rotation.x=.4;tr.add(handle);
- tr.scale.setScalar(1.25);rig.add(tr);
+ const handle=new THREE.Mesh(new THREE.LatheGeometry(hp,20),new THREE.MeshPhysicalMaterial({color:0x8a5a3a,roughness:.35,clearcoat:.6}));handle.position.y=.29;handle.castShadow=true;grip.add(handle);
+ tr.scale.setScalar(1.8);rig.add(tr);
  // hladítko
  const fl=new THREE.Group();
  const pad=new THREE.Mesh(new RoundedBoxGeometry(.9,.03,.35,3,.012),cu);fl.add(pad);
  const hg=new THREE.Mesh(new THREE.CapsuleGeometry(.03,.3,8,16),dark);hg.rotation.z=Math.PI/2;hg.position.y=.1;fl.add(hg);
  [-.2,.2].forEach(x=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.09,8),cu);s.position.set(x,.05,0);fl.add(s);});
- fl.traverse(o=>{if(o.isMesh)o.castShadow=true;});rig.add(fl);
+ fl.scale.setScalar(1.5);fl.traverse(o=>{if(o.isMesh)o.castShadow=true;});rig.add(fl);
  const key=new THREE.DirectionalLight(0xfff0e0,2.6);key.position.set(-3,5,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
  Object.assign(key.shadow.camera,{left:-4,right:4,top:5,bottom:-3});scene.add(key);
  const rim=new THREE.PointLight(0xffb98a,14,10);rim.position.set(3,2,-2);scene.add(rim);scene.add(new THREE.AmbientLight(0xffffff,.2));
@@ -177,7 +178,7 @@ else{
    if(!keep&&e>.02&&e<1)last=m;});
   const s=Math.sin(time*.9);
   tr.position.set(last?last.position.x+.45:1.25,last?last.position.y+.75:1.6+s*.05,.7);tr.rotation.set(-.2,0,last?-.5:-.3);
-  fl.position.set(-1.35,1.4+Math.sin(time*.7)*.1,.9);fl.rotation.set(.3,Math.sin(time*.5)*.3,.2);
+  fl.position.set(-1.25,1.55+Math.sin(time*.7)*.1,.9);fl.rotation.set(.3,Math.sin(time*.5)*.3,.2);
  }
  function fit(){
   const w=host.clientWidth||600,h=host.clientHeight||600;renderer.setSize(w,h,false);cam.aspect=w/h;

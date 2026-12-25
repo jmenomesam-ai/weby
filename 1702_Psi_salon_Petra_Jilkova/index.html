@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psí salón – Petra Jílková, Zábřeh</title>
+<meta name="description" content="Psí salón Petry Jílkové v Zábřehu: salon pro psy, Dvorská 284/15.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--sage:#8fa58b;--sage2:#dfe8da;--wood:#d9bd96;--ink:#2d3a2f;--bg:#fbfaf6;--mut:#667563}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.65 'Crimson Pro',Georgia,serif;overflow-x:hidden}
+h1,h2,h3,.s{font-family:'Albert Sans',system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:6px}
+.strip{background:var(--sage);color:#fff;text-align:center;font:500 13px/1.3 'Albert Sans',sans-serif;padding:8px 12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,64px);gap:12px;flex-wrap:wrap}
+.logo{font:700 19px 'Albert Sans',sans-serif;text-decoration:none;letter-spacing:.01em}
+.logo span{font-weight:400;color:var(--mut)}
+.hp{font:700 17px 'Albert Sans',sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:99px;padding:8px 20px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{position:relative;margin:0 clamp(10px,3vw,40px);border-radius:36px;overflow:hidden;background:linear-gradient(135deg,#f5eddd,#e8efe3);min-height:min(78vh,640px)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{position:absolute;inset:0;width:100%;height:100%;display:none}
+#scene:not(.gl) .fb{display:block}
+.panel{position:absolute;z-index:2;left:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);max-width:470px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-radius:28px;padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -30px rgba(45,58,47,.45)}
+.k{font:700 13px 'Albert Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+h1{font-size:clamp(38px,4.8vw,62px);line-height:1.04;margin:.25em 0 .3em;font-weight:800;letter-spacing:-.025em}
+.panel p{margin:0 0 22px;color:var(--mut);font-size:21px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;font:700 17px 'Albert Sans',sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:var(--ink);color:#fff}
+.btn.s{border:2px solid var(--ink);margin-left:8px}
+.hs{margin-top:70px}
+.hs h2{padding:0 clamp(18px,5vw,64px);font-size:clamp(28px,3.4vw,42px);margin:0 0 20px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(18px,5vw,64px) 24px;scrollbar-width:thin}
+.card{flex:0 0 min(340px,82vw);scroll-snap-align:start;border-radius:28px;background:var(--sage2);padding:28px;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.card.w{background:#f2e6d2}
+.card .n{position:absolute;top:18px;right:24px;font:800 64px/1 'Albert Sans',sans-serif;color:rgba(45,58,47,.1)}
+.card h3{margin:0 0 6px;font-size:26px}.card p{margin:0;color:#4f5e4c}
+.card.ph{padding:0;background:#ccc}
+.card.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.ph div{position:relative;background:linear-gradient(0deg,rgba(25,32,26,.8),transparent);color:#fff;padding:60px 24px 22px;margin-top:auto;width:100%}
+.card.ph h3{font-size:22px}.card.ph p{color:#e6efe3}
+.rate b{font:800 54px/1 'Albert Sans',sans-serif;color:var(--sage)}
+.contact{max-width:1050px;margin:60px auto 0;padding:0 clamp(18px,5vw,48px) 120px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.contact h2{font-size:clamp(30px,4vw,48px);margin:0 0 10px;line-height:1.1}
+.big{display:block;font:800 clamp(30px,5vw,58px)/1.05 'Albert Sans',sans-serif;text-decoration:none;white-space:nowrap;margin:8px 0 16px}
+address{font-style:normal;line-height:1.9}
+address a{text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:3px;font-weight:600}
+.callbox{background:var(--sage2);border-radius:32px;padding:34px;text-align:center}
+.callbox p{margin:0 0 18px}
+.callbox .btn{width:100%;min-height:62px;font-size:20px}
+footer{text-align:center;color:var(--mut);font:14px 'Albert Sans',sans-serif;padding:0 16px 90px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--ink);color:#fff;font:700 17px 'Albert Sans',sans-serif;text-decoration:none;min-height:52px;padding:0 24px;border-radius:99px;display:none;align-items:center;box-shadow:0 12px 30px -6px rgba(0,0,0,.4)}
+@media(max-width:860px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #scene{position:relative;height:300px;order:2}
+ .panel{position:relative;transform:none;left:auto;top:auto;max-width:none;margin:16px;order:1}
+ .contact{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}.btn.s{margin:10px 0 0}
+}
+@media(max-width:420px){.big{font-size:8.2vw}.hp{font-size:16px;padding:8px 14px}header{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Psí salón – Petra Jílková – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Psí salón <span>· Petra Jílková</span></a><a class="hp" href="tel:+420724799874">724 799 874</a></header>
+<main>
+<section class="hero">
+ <div id="scene" role="img" aria-label="Trojrozměrné stříhací nůžky, kartáč a chomáč srsti">
+  <svg class="fb" viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="#9aa6a0" stroke-width="8" stroke-linecap="round"><path d="M250 60 190 190M290 60 180 190"/><circle cx="160" cy="220" r="24"/><circle cx="215" cy="230" r="24"/></g></svg>
+ </div>
+ <div class="panel">
+  <div class="k">Zábřeh · salon pro psy</div>
+  <h1>Upravený pes, spokojený pes.</h1>
+  <p>Provozujeme salón pro psy. Stačí zavolat a domluvit se.</p>
+  <a class="btn p" href="tel:+420724799874">Zavolat 724 799 874</a><a class="btn s" href="#kontakt">Kde jsme</a>
+ </div>
+</section>
+<section class="hs" aria-label="O salonu">
+ <h2>Salon v kostce</h2>
+ <div class="track" tabindex="0">
+  <article class="card"><span class="n">01</span><h3>Salón pro psy</h3><p>Provozujeme salón pro psy v Zábřehu.</p></article>
+  <article class="card w rate"><span class="n">02</span><b>100 %</b><h3>spokojenosti</h3><p>5 hodnocení na Firmy.cz</p></article>
+  <article class="card ph"><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/IfjBICy.jpeg?fl=res,1200,,3" alt="Vchod do salonu pro psy s žlutou cedulí" loading="lazy"><div><h3>Vchod do salonu</h3><p>Dvorská 284/15, Zábřeh</p></div></article>
+  <article class="card"><span class="n">04</span><h3>Zavolejte</h3><p>Domluvte se na termínu telefonicky na čísle 724 799 874.</p></article>
+ </div>
+</section>
+<section class="contact" id="kontakt">
+ <div>
+  <h2>Kde nás najdete</h2>
+  <a class="big" href="tel:+420724799874">724 799 874</a>
+  <address>Dvorská 284/15<br>789 01 Zábřeh<br><a href="https://mapy.cz/zakladni?q=Dvorská 284/15, 789 01 Zábřeh" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
+ </div>
+ <div class="callbox"><p>Objednávky a dotazy vyřídíme telefonicky.</p><a class="btn p" href="tel:+420724799874">Zavolat do salonu</a></div>
+</section>
+</main>
+<footer>© Psí salón – Petra Jílková · Zábřeh · ukázkový návrh</footer>
+<a class="fab" href="tel:+420724799874" aria-label="Zavolat">☎ Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(renderer){
+ host.classList.add('gl');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(28,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xfff3df,2.2);sun.position.set(-3,6,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
+ const root=new THREE.Group();scene.add(root);
+ const steel=new THREE.MeshPhysicalMaterial({color:0xf1f3f5,metalness:.55,roughness:.22,clearcoat:.5});
+ const sage=new THREE.MeshPhysicalMaterial({color:0x8fa58b,roughness:.35,clearcoat:.8});
+ // nůžky
+ const bladeShape=new THREE.Shape();bladeShape.moveTo(-.16,-.1);bladeShape.lineTo(.14,-.1);bladeShape.lineTo(.12,.3);bladeShape.quadraticCurveTo(.1,1.6,-.02,2.7);bladeShape.lineTo(-.07,2.7);bladeShape.quadraticCurveTo(-.15,1.2,-.16,.3);bladeShape.closePath();
+ const bladeGeo=new THREE.ExtrudeGeometry(bladeShape,{depth:.05,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3});
+ function half(sign){const g=new THREE.Group();
+  const bl=new THREE.Mesh(bladeGeo,steel);bl.castShadow=true;bl.position.z=sign*.04;g.add(bl);
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.95,16),steel);sh.position.set(0,-.55,sign*.07);sh.castShadow=true;g.add(sh);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.09,18,48),sage);ring.position.set(0,-1.35,sign*.07);ring.scale.set(.85,1,1);ring.castShadow=true;g.add(ring);
+  return g;}
+ const sc=new THREE.Group();const A=half(1),B=half(-1);sc.add(A,B);
+ const pin=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.3,20),sage);pin.rotation.x=Math.PI/2;sc.add(pin);
+ sc.position.set(.2,.35,0);sc.scale.setScalar(.75);sc.rotation.z=-.5;root.add(sc);
+ // chomáč srsti
+ const fur=new THREE.MeshPhysicalMaterial({color:0xfff3df,roughness:.9,sheen:1,sheenColor:new THREE.Color(0xffffff)});
+ const puff=new THREE.Group();puff.position.set(2.5,-1.0,.4);root.add(puff);
+ for(let i=0;i<70;i++){const r=.16+Math.random()*.22;const a=Math.random()*6.28,b=Math.acos(2*Math.random()-1);const R=.55*Math.cbrt(Math.random());
+  const s=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),fur);s.position.set(R*Math.sin(b)*Math.cos(a),R*Math.sin(b)*Math.sin(a)+.1,R*Math.cos(b));s.castShadow=true;puff.add(s);}
+ // kartáč
+ const wood=new THREE.MeshPhysicalMaterial({color:0xd9bd96,roughness:.55,clearcoat:.3});
+ const br=new THREE.Group();br.position.set(3.7,-.5,.3);br.rotation.z=.35;br.scale.setScalar(.8);root.add(br);
+ const head=new THREE.Mesh(new RoundedBoxGeometry(1.5,.14,.95,4,.06),wood);head.castShadow=true;br.add(head);
+ const han=new THREE.Mesh(new RoundedBoxGeometry(.28,1.6,.16,4,.07),wood);han.position.set(0,-1.0,0);han.castShadow=true;br.add(han);
+ const pinsG=new THREE.CylinderGeometry(.012,.012,.25,6);const pins=new THREE.InstancedMesh(pinsG,steel,8*5);const m4=new THREE.Matrix4();let k=0;
+ for(let x=0;x<8;x++)for(let z=0;z<5;z++){m4.setPosition(-.6+x*.17,.18,-.32+z*.16);pins.setMatrixAt(k++,m4);}br.add(pins);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.2,color:0x3b4a3c}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.9;floor.receiveShadow=true;root.add(floor);
+ let mx=0,my=0;
+ addEventListener('pointermove',e=>{const q=host.getBoundingClientRect();mx=((e.clientX-q.left)/q.width-.5)*2;my=((e.clientY-q.top)/q.height-.5)*2;});
+ let shiftX=0;
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const t=Math.tan(cam.fov*Math.PI/360);const wide=w>860;cam.userData.d=Math.max((wide?5.6:3.4)/(t*cam.aspect),(wide?4.0:2.7)/t);cam.updateProjectionMatrix();shiftX=wide?1.6:-1.5;}
+ new ResizeObserver(resize).observe(host);resize();
+ function draw(time){
+  const t=time/1000,d=cam.userData.d;
+  const op=still?.18:.12+(Math.sin(t*2.2)*.5+.5)*.22;
+  A.rotation.z=op;B.rotation.z=-op;
+  sc.rotation.y=still?.3:Math.sin(t*.5)*.5+mx*.3;
+  puff.rotation.y=still?0:t*.3;
+  root.position.x=shiftX;root.position.y=Math.sin(t)*(still?0:.06);
+  cam.position.set(0,.8+(still?0:my*.3),d);cam.lookAt(shiftX*.4,-.2,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(draw);
+ }
+ requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>

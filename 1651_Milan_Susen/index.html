@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milan Sušeň – kamenictví Radslavice</title>
+<meta name="description" content="Zhotovování a restaurování kamenných prvků a soch z kamene i štuku, výroba rotačních těles. Radslavice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Caveat:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f1e6d0;--paper2:#e8d9bb;--ink:#3b2f24;--rust:#a4512b;--moss:#5d6b43;--mu:#6e5d49}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya Sans',system-ui,sans-serif;font-size:18px;color:var(--ink);line-height:1.6;overflow-x:hidden;
+ background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.bar{background:var(--ink);color:var(--paper);font-size:14px;text-align:center;padding:8px 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,5vw,64px)}
+.logo{font-family:Alegreya,serif;font-weight:800;font-size:26px;text-decoration:none;line-height:1}
+.logo small{display:block;font-family:Caveat,cursive;font-size:22px;color:var(--rust);font-weight:700}
+.tel{border:2px solid var(--ink);border-radius:6px;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;padding:20px clamp(16px,5vw,64px) 70px;max-width:1300px;margin:0 auto}
+h1{font-family:Alegreya,serif;font-weight:800;font-size:clamp(40px,5.2vw,74px);line-height:1.02}
+h1 span{color:var(--rust);font-style:italic;font-weight:500}
+.hand{font-family:Caveat,cursive;color:var(--moss);font-size:30px;margin-bottom:6px;font-weight:700}
+.lead{font-size:20px;color:var(--mu);margin:20px 0 28px;max-width:28em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;background:var(--rust);color:#fff6e8;text-decoration:none;font-weight:700;border-radius:6px;font-size:20px;box-shadow:0 4px 0 #6f3319}
+.arch{position:relative;height:560px;border-radius:300px 300px 14px 14px;overflow:hidden;background:linear-gradient(#efe0bf,#d9c39a);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--paper2),10px 10px 0 3px var(--ink)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+.strip{background:var(--ink);color:var(--paper);padding:26px clamp(16px,5vw,64px);display:flex;gap:18px 46px;flex-wrap:wrap;justify-content:center;font-family:Alegreya,serif;font-size:22px;font-weight:700}
+.strip span:before{content:"✦ ";color:var(--rust)}
+section{max-width:1100px;margin:0 auto;padding:80px clamp(16px,5vw,64px)}
+h2{font-family:Alegreya,serif;font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.05;margin-bottom:34px}
+h2 small{display:block;font-family:Caveat,cursive;color:var(--rust);font-size:28px;font-weight:700}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tag{background:var(--paper2);border:2px solid var(--ink);padding:30px 24px;position:relative;border-radius:4px 4px 30px 4px;box-shadow:6px 6px 0 rgba(59,47,36,.18)}
+.tag:nth-child(2){transform:rotate(-1.2deg)}.tag:nth-child(3){transform:rotate(1deg)}
+.tag h3{font-family:Alegreya,serif;font-size:26px;font-weight:800;line-height:1.1;margin-bottom:10px}
+.tag p{color:var(--mu)}
+.tag:before{content:"";position:absolute;top:12px;right:14px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story p{margin-bottom:14px;color:var(--mu)}
+.quote{font-family:Caveat,cursive;font-size:40px;line-height:1.1;color:var(--moss);border-left:5px solid var(--rust);padding-left:22px}
+.contact{background:var(--ink);color:var(--paper);border-radius:6px;padding:clamp(28px,5vw,60px);text-align:center}
+.contact h2{margin-bottom:12px}
+.contact .bigcall{display:inline-flex;align-items:center;justify-content:center;min-height:72px;padding:0 clamp(20px,5vw,56px);background:var(--rust);color:#fff6e8;text-decoration:none;font-family:Alegreya,serif;font-size:clamp(28px,6vw,48px);font-weight:800;border-radius:8px;margin:18px 0 22px;box-shadow:0 5px 0 #6f3319}
+.contact p{margin:4px 0}
+.contact a.l{text-decoration:underline}
+footer{text-align:center;color:var(--mu);padding:24px 16px 110px;font-size:15px}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .arch{height:430px}
+ .tags,.story{grid-template-columns:1fr}
+ .tag:nth-child(n){transform:none}
+ .logo{font-size:20px}.logo small{font-size:19px}.tel{padding:0 12px;font-size:16px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--rust);color:#fff6e8;min-height:54px;padding:0 26px;border-radius:8px;align-items:center;text-decoration:none;font-weight:700;font-size:19px;box-shadow:0 4px 0 #6f3319,0 10px 24px rgba(0,0,0,.3)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Milan Sušeň – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Milan Sušeň<small>kamenictví</small></a><a class="tel" href="tel:+420603707909">603 707 909</a></header>
+<div class="hero">
+ <div>
+  <div class="hand">Radslavice</div>
+  <h1>Kámen, který dostane <span>tvar</span></h1>
+  <p class="lead">Zhotovování a restaurování kamenných prvků a soch z kamene i štuku. Výroba rotačních těles.</p>
+  <a class="btn" href="tel:+420603707909">Zavolat 603 707 909</a>
+ </div>
+ <div class="arch"><div id="scene" aria-label="Trojrozměrné soustružené kamenné prvky na točně">
+  <div class="fb"><svg viewBox="0 0 120 240" width="40%" aria-hidden="true"><path d="M40 10h40v20H70l8 40-14 30 16 50-8 40h-60l-8-40 16-50-14-30 8-40H40z" fill="#c9b48c" stroke="#3b2f24" stroke-width="4"/></svg></div>
+ </div></div>
+</div>
+<div class="strip"><span>kamenné prvky</span><span>sochy z kamene</span><span>sochy ze štuku</span><span>rotační tělesa</span></div>
+<section>
+ <h2><small>čím se zabýváme</small>Tři druhy práce</h2>
+ <div class="tags">
+  <div class="tag"><h3>Zhotovování kamenných prvků</h3><p>Výroba kamenných prvků a soch z kamene.</p></div>
+  <div class="tag"><h3>Restaurování</h3><p>Obnova kamenných prvků a soch z kamene i štuku.</p></div>
+  <div class="tag"><h3>Rotační tělesa</h3><p>Výroba rotačních těles, tedy soustružených tvarů.</p></div>
+ </div>
+</section>
+<section class="story">
+ <div class="quote">Kámen i štuk, od prvku po sochu.</div>
+ <div><p>Pan Sušeň působí v Radslavicích a věnuje se zhotovování a restaurování kamenných prvků a soch. Pracuje s kamenem i se štukem.</p><p>Chcete se na něco zeptat nebo si domluvit nabídku? Stačí zavolat.</p></div>
+</section>
+<section id="kontakt">
+ <div class="contact">
+  <h2><small style="color:#e0a27f">ozvěte se</small>Domluvte si zakázku</h2>
+  <a class="bigcall" href="tel:+420603707909">Zavolat 603 707 909</a>
+  <p>Na Návsi 12, 751 11 Radslavice</p>
+  <p><a class="l" href="https://mapy.cz/zakladni?q=Na%20N%C3%A1vsi%2012%2C%20751%2011%20Radslavice">Zobrazit na Mapy.cz</a></p>
+ </div>
+</section>
+<footer>Milan Sušeň · kamenictví · Radslavice</footer>
+<a class="fab" href="tel:+420603707909">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xfff0d6,2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:7,bottom:-4});scene.add(sun);
+ // stone texture
+ const cv=document.createElement('canvas');cv.width=cv.height=512;const c=cv.getContext('2d');
+ c.fillStyle='#cdb892';c.fillRect(0,0,512,512);
+ for(let i=0;i<9000;i++){const v=150+Math.random()*90|0;c.fillStyle=`rgba(${v},${v-14},${v-45},.35)`;c.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*2.5,1+Math.random()*2.5)}
+ for(let i=0;i<14;i++){c.strokeStyle='rgba(120,100,70,.18)';c.lineWidth=1+Math.random()*2;c.beginPath();c.moveTo(Math.random()*512,Math.random()*512);c.bezierCurveTo(Math.random()*512,Math.random()*512,Math.random()*512,Math.random()*512,Math.random()*512,Math.random()*512);c.stroke()}
+ const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;
+ const stone=new THREE.MeshPhysicalMaterial({map:tex,bumpMap:tex,bumpScale:1.5,roughness:.8,color:0xffffff});
+ const lathe=(pts,seg=96)=>{const curve=new THREE.SplineCurve(pts.map(p=>new THREE.Vector2(p[0],p[1])));return new THREE.LatheGeometry(curve.getPoints(90),seg)};
+ const turn=new THREE.Group();scene.add(turn);
+ const disc=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.5,.3,96),new THREE.MeshPhysicalMaterial({color:0x5b4632,roughness:.5,clearcoat:.3}));disc.position.y=-.15;disc.receiveShadow=true;turn.add(disc);
+ const bal=new THREE.Mesh(lathe([[.02,0],[.9,0],[.9,.15],[.72,.22],[.5,.4],[.48,.7],[.62,1],[.44,1.3],[.3,1.6],[.36,2],[.6,2.4],[.72,2.6],[.5,2.78],[.02,2.8]]),stone);
+ bal.position.set(0,.15,0);bal.scale.setScalar(1.15);bal.castShadow=bal.receiveShadow=true;turn.add(bal);
+ const urn=new THREE.Mesh(lathe([[.02,0],[.55,0],[.6,.1],[.35,.2],[.3,.4],[.7,.9],[.95,1.4],[.8,1.9],[.55,2.0],[.7,2.1],[.7,2.25],[.02,2.25]]),stone);
+ urn.position.set(-2.1,.15,.5);urn.castShadow=urn.receiveShadow=true;turn.add(urn);
+ const ped=new THREE.Mesh(new RoundedBoxGeometry(1.3,.9,1.3,5,.08),stone);ped.position.set(2.1,.6,.2);ped.castShadow=ped.receiveShadow=true;turn.add(ped);
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(.85,64,48),stone);ball.position.set(2.1,1.9,.2);ball.castShadow=true;turn.add(ball);
+ // mallet + chisel on the disc
+ const mal=new THREE.Group();
+ const head=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.6,32),new THREE.MeshPhysicalMaterial({color:0x6a5a48,roughness:.5,metalness:.2}));head.rotation.z=Math.PI/2;mal.add(head);
+ const hd=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,1.1,24),new THREE.MeshPhysicalMaterial({color:0x9a6a3a,roughness:.55}));hd.rotation.x=Math.PI/2;hd.position.z=.6;mal.add(hd);
+ mal.position.set(-.6,.4,2.3);mal.rotation.y=.5;mal.traverse(m=>m.castShadow=true);turn.add(mal);
+ const ch=new THREE.Mesh(new THREE.CylinderGeometry(.05,.03,1.2,6),new THREE.MeshPhysicalMaterial({color:0x9ea3a8,metalness:1,roughness:.25}));ch.rotation.z=Math.PI/2;ch.rotation.y=.4;ch.position.set(.9,.08,2.4);ch.castShadow=true;turn.add(ch);
+ // dust
+ const N=90,dp=new Float32Array(N*3);for(let i=0;i<N;i++){dp[i*3]=(Math.random()-.5)*8;dp[i*3+1]=Math.random()*5;dp[i*3+2]=(Math.random()-.5)*5}
+ const dust=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(dp,3)),new THREE.PointsMaterial({color:0xfff2d0,size:.04,transparent:true,opacity:.7}));scene.add(dust);
+ const mouse={x:0,y:0};
+ addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;const d=w/h<.9?19:15;cam.position.set(0,4.2,d);cam.lookAt(0,1.4,0);cam.updateProjectionMatrix()}
+ size();addEventListener('resize',size);
+ function tick(t){t*=.001;turn.rotation.y=t*.28+mouse.x*1.2;turn.rotation.x=mouse.y*.08;
+  const p=dust.geometry.attributes.position;for(let i=0;i<N;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>5)p.array[i*3+1]=0}p.needsUpdate=true;
+  renderer.render(scene,cam)}
+ if(reduce){tick(1500)}else{renderer.setAnimationLoop(tick)}
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

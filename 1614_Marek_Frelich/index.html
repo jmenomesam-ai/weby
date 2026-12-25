@@ -113,14 +113,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start(){
  let renderer;
  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  host.appendChild(renderer.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.03).texture;
  const cam=new THREE.PerspectiveCamera(32,1,.1,50);
- const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(-3,4,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+ const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(-4,3.5,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
  const rig=new THREE.Group();scene.add(rig);
 
@@ -128,15 +128,15 @@ function start(){
  const W=3.4,H=1.9,SX=170,SY=96;
  const geo=new THREE.PlaneGeometry(W,H,SX,SY);
  const pos=geo.attributes.position;const base=new Float32Array(pos.count*3);base.set(pos.array);
- const paint=new THREE.MeshPhysicalMaterial({color:0xf3f1ec,metalness:.35,roughness:.22,clearcoat:1,clearcoatRoughness:.05,side:THREE.DoubleSide});
+ const paint=new THREE.MeshPhysicalMaterial({color:0xe9e7e1,metalness:.08,roughness:.38,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.9,side:THREE.DoubleSide});
  const panel=new THREE.Mesh(geo,paint);panel.castShadow=true;panel.position.y=1.25;rig.add(panel);
  const DX=.35,DY=-.05;
  function shape(depth){
   for(let i=0;i<pos.count;i++){
    const x=base[i*3],y=base[i*3+1];
-   let z=.18*Math.cos(x*.55)-.07*y*y+.05*Math.sin(x*2.2)*Math.exp(-y*y*3)*0; // zakřivení bočnice
+   let z=.3*Math.cos(x*.62)-.1*y*y+.045*Math.tanh((y-.25)*9)-.05*Math.exp(-(y+.55)*(y+.55)*40); // zakřivení bočnice s lisem
    const dx=x-DX,dy=y-DY,r2=dx*dx+dy*dy;
-   z-=depth*Math.exp(-r2/.1);
+   z-=depth*Math.exp(-r2/.14);
    pos.setXYZ(i,x,y,z);
   }
   pos.needsUpdate=true;geo.computeVertexNormals();

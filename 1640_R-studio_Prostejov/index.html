@@ -135,22 +135,23 @@ const host=document.getElementById('scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
   host.appendChild(renderer.domElement);
   const scene=new THREE.Scene();
   scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
-  const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,1.4,15.5);cam.lookAt(0,.2,0);
+  const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,1.6,12.6);cam.lookAt(0,.2,0);
   const sun=new THREE.DirectionalLight(0xfffbe8,1.5);sun.position.set(4,8,6);sun.castShadow=true;sun.shadow.radius=8;sun.shadow.mapSize.set(1024,1024);
   Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
   const V=(a)=>a.map(p=>new THREE.Vector2(p[0],p[1]));
   const jar=new THREE.Group();
-  const glass=new THREE.MeshPhysicalMaterial({color:0xd9ecd5,roughness:.12,transmission:.9,thickness:.8,ior:1.45,clearcoat:1,attenuationColor:new THREE.Color(0x8fb98f),attenuationDistance:2.2});
-  const body=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[1.3,0],[1.5,.1],[1.55,.5],[1.55,1.6],[1.46,1.85],[1.35,1.9],[1.35,1.97]]),72),glass);body.castShadow=true;jar.add(body);
-  const cream=new THREE.Mesh(new THREE.LatheGeometry(V([[0,.12],[1.2,.12],[1.34,.4],[1.34,1.35],[1.1,1.52],[0,1.62]]),64),new THREE.MeshPhysicalMaterial({color:0xfbf6ec,roughness:.45,sheen:1,sheenColor:new THREE.Color(0xffffff)}));jar.add(cream);
-  const lid=new THREE.Mesh(new THREE.LatheGeometry(V([[0,2.35],[1.2,2.35],[1.62,2.3],[1.66,2.15],[1.66,1.95],[1.56,1.9],[1.5,2.05],[0,2.08]]),72),new THREE.MeshPhysicalMaterial({color:0xc9a27a,roughness:.35,clearcoat:.6}));lid.castShadow=true;jar.add(lid);
-  jar.position.y=-1.3;jar.rotation.z=.06;scene.add(jar);
+  const glass=new THREE.MeshPhysicalMaterial({color:0xf3f6ec,roughness:.22,clearcoat:1,clearcoatRoughness:.08,sheen:.6,sheenColor:new THREE.Color(0xcfe3c8),side:THREE.DoubleSide});
+  const body=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[1.3,0],[1.5,.1],[1.58,.5],[1.58,1.7],[1.5,1.9],[1.42,1.96],[1.3,1.96],[0,1.9]]),72),glass);body.castShadow=true;jar.add(body);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(1.595,1.595,.22,72,1,true),new THREE.MeshPhysicalMaterial({color:0x8fb98f,roughness:.3,clearcoat:.6,side:THREE.DoubleSide}));band.position.y=.9;jar.add(band);
+  const lid=new THREE.Mesh(new THREE.LatheGeometry(V([[0,1.93],[1.55,1.93],[1.68,2.0],[1.7,2.25],[1.62,2.42],[1.4,2.48],[0,2.5]]),72),new THREE.MeshPhysicalMaterial({color:0xc9a27a,roughness:.32,clearcoat:.7,side:THREE.DoubleSide}));lid.castShadow=true;jar.add(lid);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(.34,40,24),new THREE.MeshPhysicalMaterial({color:0xb48a64,roughness:.28,clearcoat:.8}));knob.scale.y=.6;knob.position.y=2.52;jar.add(knob);
+  jar.position.y=-1.5;jar.rotation.z=.06;scene.add(jar);
   // listy
   const leafShape=()=>{const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(.9,.5,1.0,1.6,0,2.6);s.bezierCurveTo(-1.0,1.6,-.9,.5,0,0);return s;};
   const leafGeo=new THREE.ExtrudeGeometry(leafShape(),{depth:.03,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:4,curveSegments:24});
@@ -159,15 +160,15 @@ try{
     m.scale.setScalar(.45+Math.random()*.3);m.castShadow=true;m.userData={a:i/7*6.283,r:2.4+Math.random()*.5,y:-.8+Math.random()*3.2,s:.15+Math.random()*.15,rs:Math.random()*2-1};scene.add(m);leaves.push(m);}
   // kapky
   const drops=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.2+Math.random()*.12,32,24),new THREE.MeshPhysicalMaterial({color:0xcfeaf5,roughness:.05,metalness:.1,clearcoat:1}));m.scale.y=1.25;m.userData={a:Math.random()*6.28,y:Math.random()*3.4-.6,s:.3+Math.random()*.3};scene.add(m);drops.push(m);}
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.31;floor.receiveShadow=true;scene.add(floor);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.51;floor.receiveShadow=true;scene.add(floor);
   function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
   new ResizeObserver(size).observe(host);
   let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
   function tick(ts){const t=reduce?2:ts/1000;
-    jar.rotation.y=t*.35+mx;jar.position.y=-1.3+Math.sin(t*.8)*.05;
+    jar.rotation.y=t*.35+mx;jar.position.y=-1.5+Math.sin(t*.8)*.05;
     for(const l of leaves){const u=l.userData,a=u.a+t*u.s;l.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*.7+u.a)*.2,Math.sin(a)*u.r*.7-1);l.rotation.set(t*.3*u.rs,t*.5*u.rs,u.a);}
     for(const d of drops){const u=d.userData;d.position.set(Math.cos(u.a+t*u.s)*1.9,((u.y+t*.35)%4)-1,Math.sin(u.a+t*u.s)*1.2+.5);}
-    cam.position.x=mx*1.4;cam.position.y=1.4-my*.8;cam.lookAt(0,.2,0);
+    cam.position.x=mx*1.4;cam.position.y=1.6-my*.8;cam.lookAt(0,.3,0);
     renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
   size();host.classList.add('gl');requestAnimationFrame(tick);
 }catch(err){console.warn('3D se nespustilo',err);}

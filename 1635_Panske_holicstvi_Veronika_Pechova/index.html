@@ -67,7 +67,6 @@ footer{display:none}
  .pane.p1 .txt{max-width:none;order:1}
  .sc{position:relative;width:100%;height:380px;order:2}
  .dim,.hint{display:none}
- .btn.o{margin-left:0;margin-top:10px}
  .tel{padding:0 14px;font-size:15px}
  .p3{padding-bottom:20px}
  .big{margin:10px 24px 90px}
@@ -165,27 +164,25 @@ function start(){
  const lineM=new THREE.MeshBasicMaterial({color:0x2f7bff,transparent:true,opacity:.55});
  [2.8,3.6,4.2].forEach(r=>{const l=new THREE.Mesh(new THREE.RingGeometry(r,r+.025,128),lineM);l.rotation.x=-Math.PI/2;l.position.y=-.99;root.add(l);});
  for(let i=0;i<72;i++){const a=i/72*Math.PI*2;const len=i%6===0?.4:.2;const t=new THREE.Mesh(new THREE.PlaneGeometry(.025,len),lineM);t.rotation.x=-Math.PI/2;t.rotation.z=a;t.position.set(Math.cos(a)*(4.2-len/2),-.985,-Math.sin(a)*(4.2-len/2));t.rotation.z=a+Math.PI/2;root.add(t);}
- // břitva: čepel + hřbet
+ // břitva: čepel se hřbetem + dvě střenky na čepu
  const razor=new THREE.Group();
- const bs=new THREE.Shape();bs.moveTo(0,0);bs.lineTo(4.2,0);bs.bezierCurveTo(4.5,.1,4.5,.5,4.3,.7);bs.lineTo(.2,.7);bs.bezierCurveTo(-.05,.5,-.05,.2,0,0);
- const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.05,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:4}),steel);blade.castShadow=true;razor.add(blade);
- const spine=new THREE.Mesh(new THREE.BoxGeometry(4.0,.12,.14),steel);spine.position.set(2.2,.74,.025);spine.castShadow=true;razor.add(spine);
- // rukojeť – dvě destičky
- function plate(){const s=new THREE.Shape();s.moveTo(0,-.1);s.bezierCurveTo(1.6,-.25,3,-.1,3.6,.3);s.bezierCurveTo(3.6,.7,3,.85,1.6,.75);s.lineTo(0,.75);s.bezierCurveTo(-.3,.5,-.3,.1,0,-.1);return new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.07,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:5}),navy);}
- const h1=plate(),h2=plate();h1.position.set(0,-.05,.14);h2.position.set(0,-.05,-.22);
- h1.scale.x=h2.scale.x=1;h1.castShadow=h2.castShadow=true;
- const hg=new THREE.Group();hg.add(h1,h2);hg.scale.x=-1;hg.position.x=0;
- const pin=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.5,24),steel);pin.rotation.x=Math.PI/2;pin.position.set(.15,.32,0);
- const inl=new THREE.Mesh(new THREE.BoxGeometry(2.2,.05,.52),ivory);inl.position.set(-1.9,.35,0);
- razor.add(hg,pin);
- razor.position.set(-1.9,-.55,.2);razor.rotation.set(0,.25,0);
- hg.position.set(.1,0,0);hg.scale.x=-1;hg.rotation.z=0;
- razor.scale.setScalar(.9);root.add(razor);
+ const bs=new THREE.Shape();bs.moveTo(0,.1);bs.lineTo(3.7,0);bs.bezierCurveTo(4.25,.0,4.5,.25,4.4,.62);bs.lineTo(4.25,.8);bs.lineTo(.1,.8);bs.lineTo(0,.1);
+ const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.05,bevelEnabled:true,bevelThickness:.035,bevelSize:.03,bevelSegments:6,curveSegments:24}),steel);blade.position.z=-.025;blade.castShadow=true;razor.add(blade);
+ const spine=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,4.2,20),steel);spine.rotation.z=Math.PI/2;spine.position.set(2.2,.82,0);spine.castShadow=true;razor.add(spine);
+ const groove=new THREE.Mesh(new THREE.BoxGeometry(3.3,.03,.02),new THREE.MeshStandardMaterial({color:0x6d84a8,roughness:.4,metalness:.8}));groove.position.set(2.2,.5,.065);razor.add(groove);
+ function scale(z){const s=new THREE.Shape();s.moveTo(0,.05);s.bezierCurveTo(-1.2,-.1,-2.6,-.35,-3.7,-.2);s.bezierCurveTo(-4.0,-.05,-4.0,.55,-3.7,.8);s.bezierCurveTo(-2.6,.95,-1.2,.8,0,.75);s.bezierCurveTo(.2,.55,.2,.25,0,.05);
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.07,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:6,curveSegments:28}),navy);m.position.z=z;m.castShadow=true;return m;}
+ const scl=new THREE.Group();scl.add(scale(.06),scale(-.18));
+ const pin=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.62,24),steel);pin.rotation.x=Math.PI/2;pin.position.set(-.08,.4,-.06);scl.add(pin);
+ scl.rotation.z=-.18;scl.position.y=-.05;
+ razor.add(scl);
+ razor.position.set(-1.6,-.75,.2);razor.rotation.set(0,.25,0);razor.scale.setScalar(.78);root.add(razor);
  // štětka na holení
  const br=new THREE.Group();
  const handle=lathe([[0,0],[.34,0],[.4,.2],[.3,1.0],[.32,1.8],[.5,2.3],[.3,2.7],[0,2.7]],navy);
  const ring=lathe([[.46,2.4],[.54,2.4],[.54,2.62],[.46,2.62]],steel);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.75,48,32,0,Math.PI*2,0,Math.PI*.62),new THREE.MeshStandardMaterial({color:0xd9c9a8,roughness:1}));hair.scale.set(1,1.2,1);hair.position.y=2.65;
+ const hc=document.createElement('canvas');hc.width=256;hc.height=128;const hx=hc.getContext('2d');hx.fillStyle='#d9c9a8';hx.fillRect(0,0,256,128);for(let i=0;i<900;i++){hx.fillStyle=`rgba(${i%2?255:120},${i%2?248:100},${i%2?230:70},.35)`;hx.fillRect(Math.random()*256,0,1,128);}const hT=new THREE.CanvasTexture(hc);hT.colorSpace=THREE.SRGBColorSpace;
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.75,64,40,0,Math.PI*2,0,Math.PI*.62),new THREE.MeshStandardMaterial({map:hT,roughness:1}));hair.scale.set(1,1.2,1);hair.position.y=2.65;
  br.add(handle,ring,hair);br.traverse(o=>{if(o.isMesh)o.castShadow=true;});
  br.position.set(2.9,-1,-1.0);br.scale.setScalar(.85);root.add(br);
  // hřeben
@@ -195,15 +192,15 @@ function start(){
  comb.traverse(o=>{if(o.isMesh)o.castShadow=true;});
  comb.position.set(-.4,-.95,2.3);comb.rotation.set(-Math.PI/2,0,-.18);root.add(comb);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
- let narrow=false;
- function size(){const w=host.clientWidth||700,h=host.clientHeight||700;renderer.setSize(w,h,false);cam.aspect=w/h;narrow=w/h>1.3;cam.updateProjectionMatrix();}
+ let camD=22;
+ function size(){const w=host.clientWidth||700,h=host.clientHeight||700;renderer.setSize(w,h,false);cam.aspect=w/h;camD=Math.max(14,Math.min(24,10/(.498*(w/h))));cam.updateProjectionMatrix();}
  size();addEventListener('resize',size);
  const clock=new THREE.Clock();
  function draw(){
   const t=reduce?1.2:clock.getElapsedTime();
   root.rotation.y=Math.sin(t*.3)*.45+mx*.5-.3;
-  razor.position.y=-.55+Math.sin(t*.9)*.04;
-  const d=narrow?26:23.5;cam.position.set(0,narrow?9:8.5-my*1.2,d);cam.lookAt(0,-.2,0);
+  razor.position.y=-.75+Math.sin(t*.9)*.04;
+  const d=camD;cam.position.set(0,d*.36-my*1.2,d);cam.lookAt(0,-.2,0);
   renderer.render(scene,cam);
   if(!reduce)requestAnimationFrame(draw);}
  draw();

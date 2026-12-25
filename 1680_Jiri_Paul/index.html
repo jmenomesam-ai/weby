@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiří Paul – žaluzie a stínící technika, Myslejovice</title>
+<meta name="description" content="Stínící technika: dodání, montáž a opravy interiérových i meziskelních žaluzií a protihmyzových sítí. Jiří Paul, Myslejovice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--w:#faf8f4;--wood:#d9bd92;--sage:#8fa58a;--sage2:#e4ebdf;--ink:#2b2f2a;--mu:#6a7066}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;font-weight:400;font-size:18px;color:var(--ink);background:var(--w);line-height:1.7;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:6px}
+.bar{background:var(--sage2);color:#4a5a46;font-size:13px;text-align:center;padding:8px 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px clamp(16px,5vw,72px)}
+.logo{font-weight:500;font-size:22px;text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:22px;height:22px;background:repeating-linear-gradient(#8fa58a 0 3px,transparent 3px 6px);border-radius:3px}
+.tel{min-height:46px;padding:0 24px;border:1.5px solid var(--ink);border-radius:99px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,80px);align-items:center;max-width:1300px;margin:0 auto;padding:10px clamp(16px,5vw,72px) 80px}
+.kick{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:500}
+h1{font-family:Literata,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6vw,62px);line-height:1.1;letter-spacing:-.01em;margin:14px 0 20px}
+h1 em{font-style:italic;color:#6e866a}
+.lead{color:var(--mu);font-size:19px;max-width:27em;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.win{position:relative;aspect-ratio:4/5;border-radius:34px;overflow:hidden;background:#e9e4da;box-shadow:0 30px 70px rgba(60,60,40,.18)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+main{max-width:1100px;margin:0 auto;padding:0 clamp(16px,5vw,72px)}
+h2{font-family:Literata,Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin-bottom:34px}
+.item{display:grid;grid-template-columns:80px 1fr 1.3fr;gap:24px;padding:30px 0;border-top:1px solid #d9d6cc;align-items:baseline}
+.item:last-child{border-bottom:1px solid #d9d6cc}
+.item b{font-family:Literata,serif;font-weight:400;color:var(--sage);font-size:28px}
+.item h3{font-family:Literata,serif;font-weight:500;font-size:24px;line-height:1.2}
+.item p{color:var(--mu)}
+.contact{margin:110px 0 0;background:var(--sage2);padding:90px clamp(16px,5vw,72px)}
+.cin{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px)}
+.contact h2{margin-bottom:12px}
+.bigtel{display:block;font-family:Literata,serif;font-size:clamp(34px,5.4vw,68px);color:var(--ink);text-decoration:none;line-height:1.1;margin:8px 0 18px;white-space:nowrap}
+.contact p{margin:4px 0;color:#4d5649}.contact a.l{font-weight:500;color:var(--ink)}
+form{background:#fff;padding:28px;border-radius:26px;display:grid;gap:12px}
+label{font-weight:500;font-size:14px}
+input,textarea{width:100%;min-height:46px;border:1.5px solid #d4d9cd;border-radius:14px;padding:10px 14px;font:inherit;background:var(--w)}
+textarea{min-height:100px;resize:vertical}
+form .btn{width:100%}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:30px 16px 110px}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding-bottom:50px}.win{aspect-ratio:1/1.05;order:-1}
+ .item{grid-template-columns:50px 1fr;gap:6px 14px}.item p{grid-column:2}
+ .cin{grid-template-columns:1fr}
+ .logo{font-size:18px}.tel{padding:0 14px;font-size:15px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;align-items:center;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+}
+@media(max-width:400px){.logo{font-size:16px}.logo i{width:18px;height:18px}.tel{padding:0 12px;font-size:14px}.bigtel{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Jiří Paul – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#"><i></i>Jiří Paul</a><a class="tel" href="tel:+420602764713">602 764 713</a></header>
+<div class="hero">
+ <div>
+  <div class="kick">Stínící technika · Myslejovice</div>
+  <h1>Žaluzie <em>na míru</em> pro vaše okna</h1>
+  <p class="lead">Dodání, montáž a opravy interiérových i meziskelních žaluzií do plastových i dřevěných oken a dveří.</p>
+  <div class="row"><a class="btn" href="tel:+420602764713">Zavolat 602 764 713</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div>
+ </div>
+ <div class="win"><div id="scene" aria-label="Trojrozměrné okno s žaluziemi, jejichž lamely se naklápí a stíní světlo">
+  <div class="fb"><svg viewBox="0 0 200 240" width="50%" aria-hidden="true"><rect x="20" y="10" width="160" height="220" rx="6" fill="#fff" stroke="#d9bd92" stroke-width="8"/><g fill="#8fa58a"><rect x="30" y="30" width="140" height="8"/><rect x="30" y="50" width="140" height="8"/><rect x="30" y="70" width="140" height="8"/><rect x="30" y="90" width="140" height="8"/><rect x="30" y="110" width="140" height="8"/></g></svg></div>
+ </div></div>
+</div>
+<main>
+ <h2>Co zajišťuji</h2>
+ <div class="item"><b>01</b><h3>Interiérové a meziskelní žaluzie</h3><p>Dodání, montáž a opravy žaluzií do plastových i dřevěných oken a dveří.</p></div>
+ <div class="item"><b>02</b><h3>Žaluzie a protihmyzové sítě</h3><p>Žaluzie a protihmyzové sítě dodáváme od firem Isotra a Climax.</p></div>
+ <div class="item"><b>03</b><h3>Opravy od všech výrobců</h3><p>Opravujeme žaluzie i sítě od všech výrobců.</p></div>
+ <div class="item"><b>04</b><h3>Výroba na míru</h3><p>Žaluzie vyrábíme na míru podle požadavků zákazníka.</p></div>
+</main>
+<div class="contact" id="kontakt"><div class="cin">
+ <div>
+  <h2>Domluvme se</h2>
+  <a class="bigtel" href="tel:+420602764713">+420 602 764 713</a>
+  <p><a class="l" href="mailto:pauljiri@seznam.cz">pauljiri@seznam.cz</a></p>
+  <p style="margin-top:14px">Myslejovice 110, 798 05</p>
+  <p><a class="l" href="https://mapy.cz/zakladni?q=Myslejovice%20110%2C%20798%2005" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <form id="f">
+  <div><label for="n">Jméno</label><input id="n" autocomplete="name" required></div>
+  <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel" required></div>
+  <div><label for="m">Jaká okna chcete stínit?</label><textarea id="m"></textarea></div>
+  <button class="btn" type="submit">Odeslat poptávku</button>
+ </form>
+</div></div>
+<footer>Jiří Paul · Myslejovice 110, 798 05</footer>
+<a class="fab" href="tel:+420602764713">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var b='Jméno: '+n.value+'\nTelefon: '+t.value+'\n\n'+m.value;
+ location.href='mailto:pauljiri@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=1.0;
+ const fill=new THREE.DirectionalLight(0xfff8ee,1.6);fill.position.set(3,4,9);scene.add(fill);
+ const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+ const sun=new THREE.DirectionalLight(0xfff1d8,5);sun.position.set(-3.5,5.5,-7);sun.target.position.set(0,-1,2);scene.add(sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=3;sun.shadow.bias=-.0005;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});scene.add(sun);
+ const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.6},o));
+ const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+ const wall=M(0xf6f3ee,{roughness:.95}),wood=M(0xe2c799,{roughness:.55,clearcoat:.2}),frame=M(0xfbfaf6,{roughness:.4,clearcoat:.3});
+ // stěna s otvorem 2.4 × 3.0 (x -1.2..1.2, y -.2..2.8)
+ const WL=2.4,WH=3.0,Y0=-.2;
+ const part=(w,h,x,y)=>{const m=sh(new THREE.Mesh(new THREE.BoxGeometry(w,h,.5),wall));m.position.set(x,y,-.05);scene.add(m)};
+ part(9,6,-6.0-.0,1.3);part(9,6,6.0,1.3);   // vlevo / vpravo
+ part(WL,3.5,0,Y0+WH+1.75);part(WL,3.0,0,Y0-1.5);  // nad / pod
+ // okno
+ const f=(w,h,d,x,y,z)=>{const m=sh(new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,.02),frame));m.position.set(x,y,z);scene.add(m)};
+ f(WL+.2,.12,.3,0,Y0+WH+.06,0);f(WL+.2,.12,.3,0,Y0-.06,0);f(.12,WH,.3,-WL/2-.06,Y0+WH/2,0);f(.12,WH,.3,WL/2+.06,Y0+WH/2,0);f(.06,WH,.22,0,Y0+WH/2,0);
+ const sill=sh(new THREE.Mesh(new RoundedBoxGeometry(WL+.7,.09,.55,3,.03),wood));sill.position.set(0,Y0-.1,.22);scene.add(sill);
+ const glass=new THREE.Mesh(new THREE.PlaneGeometry(WL,WH),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.12,roughness:0}));glass.position.set(0,Y0+WH/2,-.02);scene.add(glass);
+ // obloha venku
+ const sc=document.createElement('canvas');sc.width=4;sc.height=256;const sx=sc.getContext('2d');const sg=sx.createLinearGradient(0,0,0,256);sg.addColorStop(0,'#bfdcf0');sg.addColorStop(.6,'#eaf4fa');sg.addColorStop(1,'#cfe3b8');sx.fillStyle=sg;sx.fillRect(0,0,4,256);
+ const sky=new THREE.Mesh(new THREE.PlaneGeometry(30,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),toneMapped:false}));sky.position.set(0,2,-7);scene.add(sky);
+ const tr=new THREE.Mesh(new THREE.SphereGeometry(1.4,24,16),new THREE.MeshBasicMaterial({color:0x9fbf8a}));tr.position.set(-2.2,.2,-6.5);scene.add(tr);
+ // podlaha
+ const fc=document.createElement('canvas');fc.width=fc.height=512;const fx=fc.getContext('2d');
+ for(let i=0;i<8;i++){const l=205+(i*17%25);fx.fillStyle=`rgb(${l},${l-22},${l-60})`;fx.fillRect(0,i*64,512,62);fx.fillStyle='rgba(120,80,40,.25)';fx.fillRect(0,i*64+62,512,2)}
+ for(let i=0;i<500;i++){fx.fillStyle='rgba(150,100,50,.07)';fx.fillRect(Math.random()*512,Math.random()*512,40+Math.random()*60,1)}
+ const ft=new THREE.CanvasTexture(fc);ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(2,2);ft.colorSpace=THREE.SRGBColorSpace;
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,12),new THREE.MeshStandardMaterial({map:ft,roughness:.55}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.7,3);floor.receiveShadow=true;scene.add(floor);
+ const skirt=sh(new THREE.Mesh(new RoundedBoxGeometry(14,.2,.06,2,.01),frame));skirt.position.set(0,-1.6,.22);scene.add(skirt);
+ // žaluzie
+ const N=26,SW=2.3,blind=new THREE.Group();blind.position.set(0,Y0+WH,.16);scene.add(blind);
+ const slatMat=new THREE.MeshPhysicalMaterial({color:0xf2f6ec,roughness:.4,clearcoat:.3,side:THREE.DoubleSide});
+ const slatG=new THREE.CylinderGeometry(.5,.5,SW,24,1,true,Math.PI-.26,.52);slatG.rotateZ(Math.PI/2);slatG.translate(0,0,0);
+ const slats=[];for(let i=0;i<N;i++){const m=sh(new THREE.Mesh(slatG,slatMat));m.position.z=0;blind.add(m);slats.push(m)}
+ const head=sh(new THREE.Mesh(new RoundedBoxGeometry(SW+.04,.12,.14,3,.03),frame));head.position.y=.06;blind.add(head);
+ const rail=sh(new THREE.Mesh(new RoundedBoxGeometry(SW+.02,.06,.1,3,.02),M(0xcfd9c6,{roughness:.4})));blind.add(rail);
+ const cords=[-.95,.95].map(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.007,.007,1,6),M(0xf0f0ea));c.position.x=x;blind.add(c);return c});
+ // rostlina
+ const pot=sh(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.28,0],[.36,.5],[.34,.62],[.29,.62]].map(p=>new THREE.Vector2(p[0],p[1])),32),M(0xf3eee6,{roughness:.8})));pot.position.set(1.9,-1.7,.9);scene.add(pot);
+ const leafM=M(0x5f8a58,{roughness:.6,clearcoat:.2,side:THREE.DoubleSide});
+ for(let i=0;i<11;i++){const a=i/11*6.2832,L=.9+(i%3)*.25;const lf=sh(new THREE.Mesh(new THREE.SphereGeometry(.2,16,10),leafM));lf.scale.set(.5,L,.12);lf.position.set(1.9+Math.cos(a)*.17*(L),-1.1+L*.5,.9+Math.sin(a)*.17*(L));lf.rotation.set(Math.sin(a)*.55,-a,Math.cos(a)*-.55);scene.add(lf)}
+ // cup na parapetu
+ const cup=sh(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.09,0],[.11,.14],[.1,.15],[.08,.14],[.0,.02]].map(p=>new THREE.Vector2(p[0],p[1])),24),M(0xf5f1ea,{roughness:.4,clearcoat:.5})));cup.position.set(-.9,Y0-.055,.25);scene.add(cup);
+ const mouse={x:0,y:0};
+ addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ size();addEventListener('resize',size);
+ function tick(t){t*=.001;
+  const open=(Math.sin(t*.5)*.5+.5);            // 0 zavřeno .. 1 otevřeno
+  const tilt=-.15+open*1.1; // sklon lamel
+  const raise=.78+Math.sin(t*.17)*.2;          // jak nízko je žaluzie spuštěná
+  const Hh=WH*raise,step=Hh/N;
+  slats.forEach((s,i)=>{s.position.y=-.1-i*step;s.rotation.x=tilt});
+  rail.position.y=-.1-N*step-.05;
+  cords.forEach(c=>{c.scale.y=(N*step+.12);c.position.y=-(N*step+.12)/2+.02});
+  cam.position.set(2.4+mouse.x*1.0+Math.sin(t*.2)*.3,1.6-mouse.y*.5,9.6);cam.lookAt(.1,.2,0);
+  renderer.render(scene,cam)}
+ if(reduce){tick(2200)}else{renderer.setAnimationLoop(tick)}
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danuše Vacková – zakázkové šití, Olomouc</title>
+<meta name="description" content="Zakázkové šití dámských a pánských oděvů v Olomouci.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#121214;--bg2:#1b1b1f;--br:#c9a45c;--br2:#e8d0a0;--tx:#ece8df;--mu:#9d9a92}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--br2);outline-offset:3px}
+.bar{background:var(--br);color:#121214;font-size:13px;text-align:center;padding:8px 14px;font-weight:600}
+.stage{position:relative;height:760px;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#2a2a30,#121214 70%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+nav{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,5vw,64px)}
+.logo{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--br2);text-decoration:none}
+.tel{border:1px solid var(--br);color:var(--br2);min-height:44px;padding:0 20px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;font-weight:400;background:rgba(18,18,20,.55)}
+.panel{position:absolute;left:clamp(16px,5vw,64px);bottom:clamp(24px,7vh,70px);width:min(520px,calc(100% - 32px));padding:clamp(24px,3vw,40px);background:rgba(27,27,31,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(201,164,92,.35);z-index:3}
+.kick{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--br)}
+h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:12px 0 14px}
+h1 i{color:var(--br2)}
+.panel p{color:var(--mu);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--br);color:#121214;text-decoration:none;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;border:0;font-family:inherit;cursor:pointer}
+.btn.g{background:none;color:var(--br2);border:1px solid var(--br);margin-left:8px}
+main{max-width:1100px;margin:0 auto;padding:0 clamp(16px,5vw,48px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);padding:100px 0}
+.two h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:10px 0 14px}
+.two h2:after{content:"";display:block;width:60px;height:2px;background:var(--br);margin-top:16px}
+.two p{color:var(--mu);max-width:26em}
+.wide{text-align:center;padding:30px 0 100px;border-top:1px solid #34332f}
+.wide h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:50px 0 12px}
+.wide p{color:var(--mu);max-width:36em;margin:0 auto}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:50px;background:var(--bg2);border:1px solid #34332f;margin-bottom:90px}
+.bigtel{display:block;font-family:'Playfair Display',serif;font-size:clamp(30px,4.2vw,52px);color:var(--br2);text-decoration:none;line-height:1.1;margin:12px 0 14px}
+.contact p{margin:3px 0;color:var(--mu)}
+.contact h2{font-family:'Playfair Display',serif;font-weight:400;font-size:34px}
+form{display:grid;gap:10px}
+label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--br)}
+input,textarea{width:100%;background:#0e0e10;border:1px solid #4a463c;color:var(--tx);font:inherit;padding:12px 14px;min-height:44px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:0 16px 110px;letter-spacing:.08em}
+.fab{display:none}
+@media(max-width:860px){
+ .stage{height:auto;display:flex;flex-direction:column}
+ #scene{position:relative;height:420px;order:1}
+ .panel{position:relative;order:2;left:auto;bottom:auto;width:auto;margin:-20px 16px 30px}
+ nav{position:relative;order:0;background:#121214}
+ .logo{font-size:19px}.tel{padding:0 14px;font-size:15px}
+ .two,.contact{grid-template-columns:1fr}
+ .two{padding:60px 0}.contact{padding:26px 20px}
+ .btn.g{margin:10px 0 0}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--br);color:#121214;min-height:52px;padding:0 26px;align-items:center;text-decoration:none;font-weight:600;letter-spacing:.06em;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Danuše Vacková – návrh k nezávaznému posouzení</div>
+<div class="stage">
+ <nav><a class="logo" href="#">Danuše Vacková</a><a class="tel" href="tel:+420603211808">603 211 808</a></nav>
+ <div id="scene" aria-label="Trojrozměrná látka, nůžky a krejčovský metr">
+  <div class="fb"><svg viewBox="0 0 300 160" width="70%" aria-hidden="true"><path d="M10 90Q80 30 150 90T290 90V130Q220 80 150 130T10 130z" fill="#2b2b30" stroke="#c9a45c" stroke-width="3"/></svg></div>
+ </div>
+ <div class="panel">
+  <div class="kick">Krejčovství · Olomouc</div>
+  <h1>Oděv ušitý <i>na vaši míru</i></h1>
+  <p>Zakázkové šití dámských a pánských oděvů.</p>
+  <a class="btn" href="tel:+420603211808">Zavolat</a><a class="btn g" href="#kontakt">Napsat</a>
+ </div>
+</div>
+<main>
+ <div class="two">
+  <div><div class="kick">I.</div><h2>Dámské oděvy</h2><p>Zakázkové šití dámských oděvů.</p></div>
+  <div><div class="kick">II.</div><h2>Pánské oděvy</h2><p>Zakázkové šití pánských oděvů.</p></div>
+ </div>
+ <div class="wide"><h2>Šité zakázkově</h2><p>Zakázkové šití znamená, že oděv vzniká podle vašich požadavků. Domluvte se s paní Vackovou telefonicky nebo e-mailem.</p></div>
+ <div class="contact" id="kontakt">
+  <div>
+   <h2>Kontakt</h2>
+   <a class="bigtel" href="tel:+420603211808">+420 603 211 808</a>
+   <p><a href="mailto:da.vackova@seznam.cz">da.vackova@seznam.cz</a></p>
+   <p>Na Vozovce 549/12, 779 00 Olomouc, Nová Ulice</p>
+   <p><a href="https://mapy.cz/zakladni?q=Na%20Vozovce%20549%2F12%2C%20779%2000%20Olomouc">Zobrazit na Mapy.cz</a></p>
+  </div>
+  <form id="f">
+   <label for="n">Jméno</label><input id="n" required autocomplete="name">
+   <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+   <label for="m">Co byste chtěli ušít?</label><textarea id="m" rows="3"></textarea>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</main>
+<footer>DANUŠE VACKOVÁ · NA VOZOVCE 549/12 · OLOMOUC</footer>
+<a class="fab" href="tel:+420603211808">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var b='Jméno: '+n.value+'\nTelefon: '+t.value+'\n\n'+m.value;
+ location.href='mailto:da.vackova@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.6;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const key=new THREE.SpotLight(0xffe4b8,300,40,.7,.8);key.position.set(-4,9,9);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;scene.add(key);
+ const rim=new THREE.PointLight(0xc9a45c,50,20);rim.position.set(6,2,-2);scene.add(rim);
+ // pinstripe wool
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d');
+ c.fillStyle='#2c2c33';c.fillRect(0,0,256,256);
+ for(let x=0;x<256;x+=16){c.fillStyle='rgba(215,190,130,.55)';c.fillRect(x,0,1.6,256)}
+ for(let i=0;i<5000;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.05})`;c.fillRect(Math.random()*256,Math.random()*256,1.5,1.5)}
+ const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(6,1.5);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+ const wool=new THREE.MeshPhysicalMaterial({map:tex,roughness:.9,sheen:1,sheenColor:new THREE.Color(0xc9a45c),sheenRoughness:.5,side:THREE.DoubleSide});
+ const g=new THREE.Group();scene.add(g);
+ // roll
+ const core=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,2.6,64),wool);core.rotation.x=Math.PI/2;core.position.set(-3.6,.2,0);core.castShadow=true;core.rotation.z=0;g.add(core);
+ const tube=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,3.2,24),new THREE.MeshPhysicalMaterial({color:0xc9a45c,metalness:1,roughness:.3}));tube.rotation.x=Math.PI/2;tube.position.copy(core.position);g.add(tube);
+ // waving ribbon
+ const W=9,H=2.5,rg=new THREE.PlaneGeometry(W,H,140,20);const rp=rg.attributes.position;const r0=rp.array.slice();
+ const ribbon=new THREE.Mesh(rg,wool);ribbon.castShadow=ribbon.receiveShadow=true;g.add(ribbon);
+ // scissors
+ const brass=new THREE.MeshPhysicalMaterial({color:0xc9a45c,metalness:1,roughness:.22});
+ const steel=new THREE.MeshPhysicalMaterial({color:0xd4d6da,metalness:1,roughness:.12});
+ const bs=new THREE.Shape();bs.moveTo(-.2,-.1);bs.lineTo(2.3,-.04);bs.lineTo(2.5,.02);bs.lineTo(-.2,.16);bs.closePath();
+ const bgeo=new THREE.ExtrudeGeometry(bs,{depth:.04,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2});
+ const half=(sgn)=>{const h=new THREE.Group();const b=new THREE.Mesh(bgeo,steel);b.castShadow=true;h.add(b);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.07,16,48),brass);ring.position.set(-.95,-.1*sgn,.02);ring.rotation.z=0;ring.castShadow=true;h.add(ring);
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.85,12),brass);arm.rotation.z=Math.PI/2;arm.position.set(-.5,-.02,.02);h.add(arm);return h};
+ const sc=new THREE.Group();const h1=half(1),h2=half(-1);h2.scale.y=-1;sc.add(h1,h2);
+ const pin=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),brass);pin.position.z=.03;sc.add(pin);
+ sc.position.set(2.6,.9,1.6);sc.rotation.set(-1.1,0,.35);sc.scale.setScalar(.9);g.add(sc);
+ // tape
+ const pts=[];for(let i=0;i<=60;i++){const a=i/60*Math.PI*3.2;pts.push(new THREE.Vector3(-1.4+Math.cos(a)*(.5+i*.012),-.1+i*.006,2.0+Math.sin(a)*(.5+i*.012)))}
+ const tape=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,.04,8),new THREE.MeshPhysicalMaterial({color:0xf0e6cc,roughness:.6}));tape.scale.y=.5;tape.castShadow=true;g.add(tape);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.4;floor.receiveShadow=true;scene.add(floor);
+ const mouse={x:0,y:0};
+ addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;const wide=w/h>1.2;cam.position.set(wide?2.5:.5,wide?8.5:8,wide?15.5:15);g.position.x=wide?2.6:0;cam.lookAt(wide?1.5:0,wide?-.6:.3,.6);cam.updateProjectionMatrix()}
+ size();addEventListener('resize',size);
+ function tick(t){t*=.001;
+  for(let i=0;i<rp.count;i++){const x=r0[i*3],y=r0[i*3+1];const u=(x+W/2)/W;
+   rp.setXYZ(i,x*.95+.4,y*.9+.4+Math.sin(u*5+t*1.1)*.28*u,Math.sin(u*6-t*1.3)*.55*u+Math.cos(y*2+t)*.08*u)}
+  rp.needsUpdate=true;rg.computeVertexNormals();
+  const o=.12+.16*(.5+.5*Math.sin(t*1.8));h1.rotation.z=o;h2.rotation.z=-o;
+  g.rotation.y=-.2+mouse.x*.25+Math.sin(t*.3)*.08;g.rotation.x=mouse.y*.1;
+  renderer.render(scene,cam)}
+ if(reduce){tick(1500)}else{renderer.setAnimationLoop(tick)}
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>
