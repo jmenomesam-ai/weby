@@ -79,7 +79,7 @@ footer{padding:22px clamp(18px,5vw,64px) 90px;font-size:14px;color:var(--mut);di
 <div class="story">
  <div class="ch"><span class="hand">první steh</span><h2>Pánská konfekce</h2><p>Stříhání pánské konfekce. Přijďte se poradit, co je potřeba udělat.</p></div>
  <div class="ch"><span class="hand">druhý steh</span><h2>Dámská konfekce</h2><p>Stejná péče o dámské oblečení. Ke každému kusu se přistupuje zvlášť.</p>
-  <div class="note">Nabídka je krátká a poctivá: stříhání pánské a dámské konfekce. Podrobnosti rádi probereme po telefonu.</div></div>
+  <div class="note">V nabídce je stříhání pánské a dámské konfekce. Podrobnosti rádi probereme po telefonu.</div></div>
  <div class="ch"><span class="hand">poslední steh</span><h2>Zastavte se nebo zavolejte</h2><p>Najdete nás na Vrahovické ulici v Prostějově. Stačí vytočit číslo níže.</p></div>
 </div>
 
@@ -116,7 +116,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start(){
  let r;
  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
  r.toneMapping=THREE.ACESFilmicToneMapping;
  host.appendChild(r.domElement);
@@ -140,25 +140,37 @@ function start(){
  wound.position.copy(spool.position);wound.castShadow=true;g.add(wound);
  const topc=new THREE.Mesh(new THREE.CircleGeometry(.84,72),new THREE.MeshStandardMaterial({color:0x9a3328,roughness:.8}));
  topc.rotation.x=-Math.PI/2;topc.position.set(-1.4,1.05+.83,-.2);g.add(topc);
- // nit
- const pts=[[-.7,1.9,.2],[.1,2.3,.9],[.8,1.2,1.6],[1.3,.45,1.4],[1.55,.1,.95],[2.0,.05,1.0],[2.35,.07,1.15]].map(p=>new THREE.Vector3(...p));
- const thread=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.028,8),new THREE.MeshStandardMaterial({color:0xa83a2d,roughness:.8}));
- thread.castShadow=true;g.add(thread);
- // jehla
+ // jehla s navlečenou nití
  const needleMat=new THREE.MeshStandardMaterial({color:0xdfe3e8,metalness:1,roughness:.18});
- const nl=new THREE.LatheGeometry([[0,-1.6],[.012,-1.55],[.03,-1.1],[.032,1.0],[.03,1.35],[0,1.4]].map(p=>new THREE.Vector2(p[0],p[1])),16);
- const needle=new THREE.Mesh(nl,needleMat);needle.castShadow=true;
- needle.rotation.z=Math.PI/2;needle.rotation.y=-.2;needle.position.set(3.2,.04,1.05);g.add(needle);
- const eye=new THREE.Mesh(new THREE.TorusGeometry(.04,.012,12,24),needleMat);eye.position.set(2.35,.05,1.1);eye.rotation.y=.4;g.add(eye);
+ const nl=new THREE.LatheGeometry([[0,-1.6],[.012,-1.55],[.04,-1.1],[.045,1.0],[.04,1.3],[0,1.34]].map(p=>new THREE.Vector2(p[0],p[1])),16);
+ const needle=new THREE.Mesh(nl,needleMat);needle.castShadow=true;needle.rotation.z=Math.PI/2;needle.scale.set(1,.62,1);needle.position.set(1.55,.06,2.5);g.add(needle);
+ const eye=new THREE.Mesh(new THREE.TorusGeometry(.085,.028,12,32),needleMat);eye.rotation.x=Math.PI/2;eye.position.set(.7,.06,2.5);g.add(eye);
+ const pts=[[-.72,1.9,.2],[0,2.3,.9],[.45,1.3,1.6],[.3,.3,2.1],[.5,.07,2.45],[.7,.08,2.5],[.95,.05,2.75],[.6,.04,3.0],[.1,.04,2.95]].map(p=>new THREE.Vector3(...p));
+ const thread=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,.028,8),new THREE.MeshStandardMaterial({color:0xa83a2d,roughness:.8}));
+ thread.castShadow=true;g.add(thread);
+ // krejčovské nůžky
+ const steelS=new THREE.MeshStandardMaterial({color:0xc9ced6,metalness:1,roughness:.24}),black=new THREE.MeshStandardMaterial({color:0x2b2523,roughness:.35,metalness:.4});
+ const scis=new THREE.Group();
+ for(const side of [1,-1]){
+  const half=new THREE.Group();half.rotation.y=side*.2;half.position.y=side>0?.05:0;
+  const bs=new THREE.Shape();bs.moveTo(-.2,.1);bs.lineTo(1.75,.015);bs.quadraticCurveTo(1.82,0,1.75,-.015);bs.lineTo(.1,-.11);bs.lineTo(-.2,-.08);bs.closePath();
+  const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.035,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3}),steelS);
+  blade.rotation.x=-Math.PI/2;blade.castShadow=true;half.add(blade);
+  const sh=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.15,.02,0),new THREE.Vector3(-.55,.02,side*.12),new THREE.Vector3(-.82,.02,side*.2)]),20,.06,10),black);sh.castShadow=true;half.add(sh);
+  const loop=new THREE.Mesh(new THREE.TorusGeometry(.28,.07,14,40),black);loop.rotation.x=-Math.PI/2;loop.scale.set(1.25,1,1);loop.position.set(-1.1,.04,side*.3);loop.castShadow=true;half.add(loop);
+  scis.add(half);
+ }
+ const screw=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.14,24),black);screw.position.y=.07;scis.add(screw);
+ scis.position.set(2.35,.02,1.95);scis.rotation.y=.42;scis.scale.setScalar(.85);g.add(scis);
  // metr
  const tc=document.createElement('canvas');tc.width=1024;tc.height=96;const t=tc.getContext('2d');
  t.fillStyle='#f2dc8e';t.fillRect(0,0,1024,96);t.fillStyle='#2b1d12';
  for(let i=0;i<=128;i++){const x=i*8;t.fillRect(x,0,2,i%10===0?46:i%5===0?32:20);t.fillRect(x,96-(i%10===0?46:i%5===0?32:20),2,i%10===0?46:i%5===0?32:20);}
- t.font='bold 26px sans-serif';for(let i=1;i<13;i++)t.fillText(String(i*10),i*80-14,60);
+ t.font='bold 26px sans-serif';for(let i=1;i<13;i++)t.fillText(String(i),i*80-7,60);
  const tt=new THREE.CanvasTexture(tc);tt.wrapS=THREE.RepeatWrapping;tt.colorSpace=THREE.SRGBColorSpace;tt.anisotropy=4;
  const N=160,pos=[],uv=[],idx=[],W=.3;
  for(let i=0;i<=N;i++){const u=i/N;const x=-3.6+7.2*u,z=.55+Math.sin(u*Math.PI*2.4)*.75+.9;
-  pos.push(x,0,z,x,W,z);uv.push(u*3.4,0,u*3.4,1);if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+  pos.push(x,0,z,x,W,z);uv.push(u,0,u,1);if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
  const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));tg.setIndex(idx);tg.computeVertexNormals();
  const tape=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({map:tt,roughness:.6,side:THREE.DoubleSide}));tape.castShadow=true;tape.position.z=-.2;g.add(tape);
  let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;});
@@ -171,5 +183,8 @@ function start(){
 }
 start();
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

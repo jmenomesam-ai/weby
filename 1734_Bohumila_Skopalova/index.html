@@ -61,7 +61,7 @@ footer{padding:22px clamp(18px,5vw,64px) 90px;font-size:14px;color:var(--mut);di
 <body>
 <div class="strip">Ukázka nového webu: Bohumila Skopalová – návrh k nezávaznému posouzení</div>
 <div class="hero">
- <div id="scene" aria-label="Trojrozměrná krejčovská figurína s šaty">
+ <div id="scene" aria-label="Trojrozměrná krejčovská figurína v šatech s metrem, vedle cívky nití a knoflíky">
   <svg class="fb" viewBox="0 0 400 400" role="img" aria-label="Figurína s šaty"><path d="M170 70q30-20 60 0l10 90 70 180H90l70-180z" fill="#e8628b"/><rect x="195" y="340" width="10" height="50" fill="#a98"/></svg>
  </div>
  <header>
@@ -70,7 +70,7 @@ footer{padding:22px clamp(18px,5vw,64px) 90px;font-size:14px;color:var(--mut);di
  </header>
  <div class="card">
   <span class="tag">šití dámských oděvů · Olomouc</span>
-  <h1>Oblečení, které <span>šije</span> na míru vám.</h1>
+  <h1>Oblečení <span>šité</span> vám na míru.</h1>
   <p>Nabízím šití dámských oděvů. Najdete mě v Hodolanech, na Smetanově ulici.</p>
   <div class="cta"><a class="btn" href="tel:+420585243900">Zavolat</a><a class="btn o" href="#kontakt">Kde sídlím</a></div>
  </div>
@@ -79,7 +79,7 @@ footer{padding:22px clamp(18px,5vw,64px) 90px;font-size:14px;color:var(--mut);di
 <section>
  <h2>Stručně a jasně</h2>
  <div class="grid">
-  <div class="b b1"><h3>Šití dámských oděvů</h3><p>Šaty, sukně, halenky a další dámské oděvy. Domluvte si, co potřebujete.</p></div>
+  <div class="b b1"><h3>Šití dámských oděvů</h3><p>Dámské oděvy podle domluvy. Zavolejte a řekněte, co byste chtěla.</p></div>
   <div class="b b2"><div class="big">100 %</div><p>spokojenosti · 2 hodnocení na Firmy.cz</p></div>
   <div class="b b3"><h3>Hodolany</h3><p>Smetanova 387/23, Olomouc. Snadno k nalezení.</p></div>
  </div>
@@ -103,7 +103,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start(){
  let r;
  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
  host.appendChild(r.domElement);
@@ -137,23 +137,42 @@ function start(){
  for(let i=0;i<3;i++){const a=i*Math.PI*2/3+.4;const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.95,8,16),wood);
   leg.position.set(Math.cos(a)*.34,-3.0,Math.sin(a)*.34);leg.rotation.z=Math.cos(a)*.6;leg.rotation.x=-Math.sin(a)*.6;leg.castShadow=true;form.add(leg);}
  form.position.y=.2;
- // knoflíky
- const bp=V([[0,0],[.3,0],[.34,.03],[.34,.09],[.28,.11],[.2,.07],[0,.06]]);
- const cols=[0xffd8cc,0xdcd5ff,0xcdeee2,0xffe9a8,0xf6b7cf];const bt=[];
- cols.forEach((c,i)=>{const b=new THREE.Mesh(new THREE.LatheGeometry(bp,40),new THREE.MeshPhysicalMaterial({color:c,roughness:.25,clearcoat:1}));
-  b.castShadow=true;scene.add(b);bt.push([b,i]);});
+ // krejčovský metr přes ramena
+ const tc=document.createElement('canvas');tc.width=1024;tc.height=64;const t2=tc.getContext('2d');t2.fillStyle='#ffe08a';t2.fillRect(0,0,1024,64);t2.fillStyle='#3b2f4d';
+ for(let i=0;i<=200;i++){t2.fillRect(i*5.12,0,2,i%10===0?30:i%5===0?22:12);}
+ t2.font='bold 22px sans-serif';for(let i=1;i<20;i++)t2.fillText(String(i*5),i*51.2-10,55);
+ const tt=new THREE.CanvasTexture(tc);tt.colorSpace=THREE.SRGBColorSpace;tt.anisotropy=4;
+ const curve=new THREE.CatmullRomCurve3([[-.5,.2,.74],[-.42,.85,.66],[-.34,1.5,.55],[-.24,1.78,.2],[0,1.84,-.24],[.24,1.78,.2],[.36,1.45,.57],[.46,.8,.64],[.62,0,.82],[.74,-.55,1.0]].map(a=>new THREE.Vector3(...a)));
+ const N=120,pos=[],uv=[],idx=[];
+ for(let i=0;i<=N;i++){const u=i/N,q=curve.getPoint(u);pos.push(q.x-.055,q.y,q.z+.02,q.x+.055,q.y,q.z+.02);uv.push(u,0,u,1);if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+ const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));tg.setIndex(idx);tg.computeVertexNormals();
+ form.add(new THREE.Mesh(tg,new THREE.MeshStandardMaterial({map:tt,roughness:.6,side:THREE.DoubleSide})));
+ // kobereček, cívky a knoflíky na zemi
+ const base=new THREE.Group();scene.add(base);
+ const rug=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.35,.1,96),new THREE.MeshStandardMaterial({color:0xe9e1fb,roughness:.9}));rug.position.y=-3.45;rug.receiveShadow=true;base.add(rug);
+ const spoolP=V([[0,0],[.26,0],[.26,.07],[.14,.09],[.14,.49],[.26,.51],[.26,.58],[0,.58]]);
+ [[-1.45,.5,0xe8628b],[-1.0,1.25,0x7fc9ac],[1.5,.6,0x9c8ae0]].forEach(([x,z,c])=>{
+  const sp=new THREE.Mesh(new THREE.LatheGeometry(spoolP,40),wood);sp.position.set(x,-3.4,z);sp.castShadow=true;base.add(sp);
+  const th=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.4,40),new THREE.MeshStandardMaterial({color:c,roughness:.7}));th.position.set(x,-3.11,z);th.castShadow=true;base.add(th);});
+ const bp=V([[0,0],[.22,0],[.25,.03],[.25,.08],[.2,.1],[.15,.06],[0,.05]]);
+ [[.9,1.5,0xf6b7cf],[.3,1.85,0xffd37a],[1.35,1.3,0x7fc9ac]].forEach(([x,z,c])=>{
+  const b=new THREE.Mesh(new THREE.LatheGeometry(bp,40),new THREE.MeshPhysicalMaterial({color:c,roughness:.25,clearcoat:1}));b.position.set(x,-3.38,z);b.castShadow=true;base.add(b);
+  for(const [dx,dz] of [[-.055,-.055],[.055,-.055],[-.055,.055],[.055,.055]]){const h=new THREE.Mesh(new THREE.CircleGeometry(.028,16),new THREE.MeshBasicMaterial({color:0x3b2f4d}));h.rotation.x=-Math.PI/2;h.position.set(x+dx,-3.322,z+dz);base.add(h);}});
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
  let wide=true;
  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=w/h>1.3;
-  cam.position.set(0,.1,wide?13.2:14.5);cam.lookAt(0,-.45,0);form.position.x=wide?2.6:0;}
+  cam.position.set(0,1.2,wide?14.3:15);cam.lookAt(0,-.7,0);form.position.x=wide?2.6:0;base.position.x=form.position.x;}
  new ResizeObserver(size).observe(host);size();
  let t=0,ry=0;
  function tick(){t+=.016;ry+=((mx*.6+Math.sin(t*.45)*.35)-ry)*.05;form.rotation.y=ry;form.rotation.x=my*.05;
-  bt.forEach(([b,i])=>{const a=t*.3+i*1.256;const cx=form.position.x;b.position.set(cx+Math.cos(a)*2.4,.9+Math.sin(t*.8+i)*.4+Math.sin(a)*.5,Math.sin(a)*1.6);b.rotation.set(t*.5+i,t*.4,i);});
+  
   r.render(scene,cam);if(!still)requestAnimationFrame(tick);}
  tick();
 }
 start();
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

@@ -87,7 +87,7 @@ footer{text-align:center;font-family:'Kalam';color:#6b5b47;font-size:16px;paddin
   <div>
     <span class="hand top">Olšany · zámečnická dílna</span>
     <h1>Z kusu železa uděláme <em>to, co potřebujete.</em></h1>
-    <p class="lead">Zámečnické, svářečské a montérské práce. Výroba svařenců, renovace i výroba jakýchkoliv projektů z kovu.</p>
+    <p class="lead">Zámečnické, svářečské a montérské práce. Výroba svařenců, renovace i výroba jakýchkoli projektů z kovu.</p>
     <div class="cta"><a class="btn r" href="tel:+420732946105">Zavolat 732 946 105</a><a class="btn" href="#kontakt">Napsat do dílny</a></div>
   </div>
   <div class="frame" id="stage">
@@ -107,7 +107,7 @@ footer{text-align:center;font-family:'Kalam';color:#6b5b47;font-size:16px;paddin
     </div>
     <div class="cols">
       <p>Zámečnické, svářečské a montérské práce, to je to, čemu se v JR-KOV věnujeme. Vyrábíme svařence, renovujeme, montujeme i demontujeme.</p>
-      <p>Když potřebujete vložkovat plechem nebo vyrobit něco z kovu, co na pultech nenajdete, zavolejte. Vyrobíme jakýkoliv projekt z kovu.</p>
+      <p>Když potřebujete vložkovat plechem nebo vyrobit něco z kovu, co na pultech nenajdete, zavolejte. Vyrobíme jakýkoli projekt z kovu.</p>
       <p>Napište nebo zavolejte, co potřebujete. Domluvíme se přímo, bez zbytečných okolků.</p>
     </div>
   </div>
@@ -156,7 +156,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 try {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
   cv.prepend(renderer.domElement);
@@ -199,7 +199,8 @@ try {
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, .6, 20), new THREE.MeshStandardMaterial({ color: 0x151515, roughness: .5 })); handle.position.y = .45; torch.add(handle);
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(.03, .045, .28, 20), new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 1, roughness: .3 })); neck.position.y = .12; torch.add(neck);
   torch.rotation.z = .5; torch.rotation.x = -.25; rig.add(torch);
-  const spot = new THREE.Mesh(new THREE.SphereGeometry(.06, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfff1c9 })); rig.add(spot);
+  const gc = document.createElement('canvas'); gc.width = gc.height = 64; const gx = gc.getContext('2d'); const gg = gx.createRadialGradient(32, 32, 0, 32, 32, 32); gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(.18, 'rgba(205,228,255,.95)'); gg.addColorStop(.5, 'rgba(255,150,50,.35)'); gg.addColorStop(1, 'rgba(255,120,20,0)'); gx.fillStyle = gg; gx.fillRect(0, 0, 64, 64);
+  const spot = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); spot.scale.setScalar(.55); rig.add(spot);
 
   // jiskry
   const NS = 180, pos = new Float32Array(NS * 3), vel = new Float32Array(NS * 3), life = new Float32Array(NS);
@@ -253,5 +254,8 @@ try {
   else renderer.setAnimationLoop(draw);
 } catch (e) { stage.classList.add('nogl'); }
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

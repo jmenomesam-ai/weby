@@ -138,13 +138,13 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start(){
  let r;
  try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.classList.add('nogl');return;}
- r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
  host.appendChild(r.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
- const cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,0.1,9.8);
+ const cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,0,11.1);
  const key=new THREE.DirectionalLight(0xffe2b0,2.2);key.position.set(3,4,5);key.castShadow=true;
  key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;
  scene.add(key,new THREE.AmbientLight(0x554a3a,.5));
@@ -168,9 +168,9 @@ function start(){
  inner.castShadow=true;
  // zadní deska
  const plate=new THREE.Mesh(new THREE.CircleGeometry(3.6,96),new THREE.MeshStandardMaterial({color:0x2a251e,roughness:.8,metalness:.1}));
- plate.position.z=-1.2;plate.receiveShadow=true;scene.add(plate);
+ plate.position.z=-1.2;scene.add(plate);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.7,.04,16,128),brass);ring.position.z=-1.15;scene.add(ring);
- pole.position.y=-.1;
+ pole.position.y=.08;
  let mx=0,my=0;
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
@@ -188,5 +188,8 @@ function start(){
 }
 start();
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

@@ -138,7 +138,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 try {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   cv.prepend(renderer.domElement);
@@ -147,7 +147,7 @@ try {
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(30, 1, .1, 50);
-  camera.position.set(0, .5, 11.5);
+  camera.position.set(0, 1.3, 11.2); camera.lookAt(0, -.1, 0);
 
   const key = new THREE.DirectionalLight(0xffe7b8, 2.2); key.position.set(3, 4, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(key);
@@ -159,43 +159,51 @@ try {
   const blackM = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: .6 });
 
   const rig = new THREE.Group(); scene.add(rig);
-  const lockG = new THREE.Group(); rig.add(lockG);
-  lockG.rotation.x = Math.PI / 2; // osa válce k z -> přesuneme níže
-  lockG.rotation.x = 0;
+  const inner = new THREE.Group(); inner.position.z = -1.62; rig.add(inner);
+  const lockG = new THREE.Group(); inner.add(lockG);
+  const add = (geo, mat, x = 0, y = 0, z = 0, parent = lockG) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
 
-  // tělo vložky (osa z): podlouhlý profil
-  const body = new THREE.Mesh(new RoundedBoxGeometry(.9, 1.5, 1.9, 6, .14), brassDark);
-  body.position.set(0, -.28, -.2); body.castShadow = body.receiveShadow = true; lockG.add(body);
-  // rýhy po bocích těla
-  for (let i = 0; i < 3; i++){
-    const g = new THREE.Mesh(new THREE.BoxGeometry(.93, .035, 1.92), blackM); g.position.set(0, -.6 + i * .3, -.2); lockG.add(g);
+  // profilová vložka: kulatá hlava s válcem a úzký spodní nos, rozdělená zubem závory
+  const prof = new THREE.Shape();
+  prof.moveTo(-.3, .2);
+  prof.lineTo(-.3, -.82); prof.absarc(0, -.82, .3, Math.PI, Math.PI * 2, false);
+  prof.lineTo(.3, .2); prof.absarc(0, .55, .46, -.86, Math.PI + .86, false);
+  const half = { depth: .98, bevelEnabled: true, bevelSize: .035, bevelThickness: .035, bevelSegments: 5, curveSegments: 48 };
+  const halfGeo = new THREE.ExtrudeGeometry(prof, half);
+  add(halfGeo, brass, 0, 0, .17); add(halfGeo, brass, 0, 0, -1.15);
+  // střední můstek a zub
+  add(new RoundedBoxGeometry(.42, .5, .34, 4, .06), brassDark, 0, -.78, 0);
+  const cam = add(new THREE.CylinderGeometry(.34, .34, .2, 48), nickel, 0, .55, 0); cam.rotation.x = Math.PI / 2;
+  add(new RoundedBoxGeometry(.2, .55, .18, 4, .05), nickel, .0, .1, 0);
+  // otvor pro upevňovací šroub
+  const sh = add(new THREE.CylinderGeometry(.1, .1, .64, 32), blackM, 0, -.45, -.62); sh.rotation.z = Math.PI / 2;
+  // důlky bezpečnostních stavítek na bocích
+  for (const sx of [-1, 1]) for (let i = 0; i < 4; i++){
+    const d = add(new THREE.CylinderGeometry(.055, .055, .03, 24), brassDark, sx * .335, -.12, .32 + i * .22); d.rotation.z = Math.PI / 2;
   }
-  // otočný válec (jádro)
+  // otočný válec s drážkou pro klíč
   const plug = new THREE.Group(); plug.position.set(0, .55, 0); lockG.add(plug);
-  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 2.05, 64), brass); cyl.rotation.x = Math.PI / 2; cyl.position.z = -.12; cyl.castShadow = true; plug.add(cyl);
-  const cap = new THREE.Mesh(new THREE.TorusGeometry(.43, .035, 20, 64), brass); cap.position.z = .9; plug.add(cap);
-  const face = new THREE.Mesh(new THREE.CircleGeometry(.4, 64), new THREE.MeshPhysicalMaterial({ color: 0xd8b66b, metalness: 1, roughness: .22 })); face.position.z = .915; plug.add(face);
-  const slit = new THREE.Mesh(new THREE.BoxGeometry(.07, .3, .02), blackM); slit.position.z = .92; plug.add(slit);
-  const slit2 = new THREE.Mesh(new THREE.BoxGeometry(.2, .07, .02), blackM); slit2.position.set(.07, .1, .92); plug.add(slit2);
+  add(new THREE.TorusGeometry(.315, .022, 16, 64), brassDark, 0, 0, 1.19, plug);
+  add(new THREE.CircleGeometry(.3, 64), nickel, 0, 0, 1.19, plug);
+  add(new RoundedBoxGeometry(.075, .36, .02, 2, .008), blackM, 0, 0, 1.195, plug);
 
-  // klíč
-  const keyG = new THREE.Group(); rig.add(keyG);
-  const bow = new THREE.Shape(); bow.absarc(0, 0, .52, 0, Math.PI * 2, false);
-  const hole = new THREE.Path(); hole.absarc(0, 0, .15, 0, Math.PI * 2, true); bow.holes.push(hole);
-  const ex = { depth: .07, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 4, curveSegments: 40 };
-  const bowM = new THREE.Mesh(new THREE.ExtrudeGeometry(bow, ex), nickel); bowM.castShadow = true;
-  const bl = new THREE.Shape(); bl.moveTo(.4, -.15); bl.lineTo(2.0, -.15); bl.lineTo(2.12, -.06);
-  const tops = [.15, .08, .15, .02, .12, .06, .15];
-  bl.lineTo(2.12, tops[0]);
-  tops.forEach((h, i) => { const x = 2.0 - i * .24; bl.lineTo(x, h); bl.lineTo(x - .12, h); });
-  bl.lineTo(.4, .15); bl.lineTo(.4, -.15);
-  const bladeM = new THREE.Mesh(new THREE.ExtrudeGeometry(bl, { depth: .06, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 3 }), nickel); bladeM.castShadow = true;
-  const keyMesh = new THREE.Group(); keyMesh.add(bowM, bladeM); bowM.position.z = -.035; bladeM.position.z = -.03;
-  keyMesh.rotation.y = Math.PI / 2; // špička klíče míří k vložce (-z)
-  keyG.add(keyMesh); keyG.position.set(0, .55, 3.9);
+  // klíč: plochá hlava se závěsným otvorem a list se zuby
+  const keyG = new THREE.Group(); inner.add(keyG);
+  const bow = new THREE.Shape();
+  bow.moveTo(1.75, -.2); bow.bezierCurveTo(1.9, -.56, 2.75, -.6, 2.78, 0); bow.bezierCurveTo(2.75, .6, 1.9, .56, 1.75, .2);
+  const hole = new THREE.Path(); hole.absarc(2.45, 0, .14, 0, Math.PI * 2, true); bow.holes.push(hole);
+  const bl = new THREE.Shape(); bl.moveTo(0, -.04); bl.lineTo(.14, -.14); bl.lineTo(1.78, -.14); bl.lineTo(1.78, .14); bl.lineTo(1.55, .14);
+  [.03, .11, .0, .09, .02, .12].forEach((h, i) => { const x = 1.4 - i * .22; bl.lineTo(x, h); bl.lineTo(x - .08, h); bl.lineTo(x - .15, .14); });
+  bl.lineTo(0, .1);
+  const exb = { depth: .1, bevelEnabled: true, bevelSize: .025, bevelThickness: .025, bevelSegments: 4, curveSegments: 48 };
+  const keyMesh = new THREE.Group(); keyG.add(keyMesh);
+  add(new THREE.ExtrudeGeometry(bow, exb), nickel, 0, 0, -.05, keyMesh);
+  add(new THREE.ExtrudeGeometry(bl, { depth: .05, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 3 }), nickel, 0, 0, -.025, keyMesh);
+  add(new RoundedBoxGeometry(1.45, .03, .08, 2, .012), brassDark, .9, -.05, 0, keyMesh);
+  keyMesh.rotation.y = -Math.PI / 2; // hrot klíče míří k vložce (-z)
 
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, .08, 96), new THREE.MeshPhysicalMaterial({ color: 0x1a1b1d, metalness: .8, roughness: .22 }));
-  base.position.y = -1.3; base.receiveShadow = true; rig.add(base);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.12, .12, 96), new THREE.MeshPhysicalMaterial({ color: 0x2a2c30, metalness: .85, roughness: .3 }));
+  base.position.y = -1.34; base.receiveShadow = true; rig.add(base);
 
   let mx = 0, my = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
@@ -208,14 +216,17 @@ try {
     const u = still ? .2 : ((t * .00011) % 1);
     const ins = ease(seg(u, .05, .35)) - ease(seg(u, .75, .95));
     const turn = ease(seg(u, .42, .6)) - ease(seg(u, .6, .72));
-    keyG.position.z = 3.9 - ins * 2.44;
+    keyG.position.set(0, .55, 1.55 - ins * 1.33);
     keyG.rotation.z = turn * Math.PI / 2; plug.rotation.z = turn * Math.PI / 2;
-    rig.rotation.y = still ? -1.2 : -1.2 + mx * .3 + Math.sin(t * .0003) * .1;
+    rig.rotation.y = still ? -1.08 : -1.08 + mx * .25 + Math.sin(t * .0003) * .1;
     rig.rotation.x = still ? .14 : .1 + my * .12;
     renderer.render(scene, camera);
   }
   if (still) draw(0); else renderer.setAnimationLoop(draw);
 } catch (e) { stage.classList.add('nogl'); }
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

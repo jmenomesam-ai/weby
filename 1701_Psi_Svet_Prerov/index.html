@@ -22,7 +22,7 @@ header{position:relative;z-index:3;display:flex;justify-content:space-between;al
 .logo{font:700 24px 'Vollkorn',serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo svg{width:32px;height:32px}
 .hp{font:700 17px 'Figtree',sans-serif;text-decoration:none;background:#fff;color:var(--g1);border-radius:99px;padding:10px 22px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-#scene{position:absolute;inset:0;z-index:1}
+#scene{position:absolute;top:60px;right:0;bottom:40px;left:44%;z-index:1}
 #scene canvas{width:100%;height:100%;display:block}
 #scene .fb{position:absolute;inset:0;width:100%;height:100%;display:none}
 #scene:not(.gl) .fb{display:block}
@@ -55,7 +55,7 @@ footer{background:var(--g1);color:#a9d2b7;text-align:center;font-size:14px;paddi
 .fab{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--orange);color:#2a1604;font:700 17px 'Figtree',sans-serif;text-decoration:none;min-height:52px;padding:0 24px;border-radius:99px;display:none;align-items:center;box-shadow:0 12px 30px -6px rgba(0,0,0,.5)}
 @media(max-width:860px){
  .hero{padding-bottom:70px}
- #scene{position:relative;height:340px;order:2}
+ #scene{position:relative;inset:auto;height:360px;order:2}
  .hero{display:flex;flex-direction:column}
  header{order:0}.txt{order:1;padding-top:20px;margin-left:0}
  .sv{grid-template-columns:minmax(0,1fr)}.contact{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}
@@ -70,7 +70,7 @@ footer{background:var(--g1);color:#a9d2b7;text-align:center;font-size:14px;paddi
   <a class="logo" href="#"><svg viewBox="0 0 32 32" fill="#ffd9a8" aria-hidden="true"><ellipse cx="16" cy="21" rx="7" ry="6"/><ellipse cx="6" cy="14" rx="3" ry="4"/><ellipse cx="12" cy="8" rx="3" ry="4"/><ellipse cx="20" cy="8" rx="3" ry="4"/><ellipse cx="26" cy="14" rx="3" ry="4"/></svg>Psí Svět Přerov</a>
   <a class="hp" href="tel:+420776677647">776 677 647</a>
  </header>
- <div id="scene" role="img" aria-label="Trojrozměrný chlupatý pes na stříhacím stole mezi bublinami">
+ <div id="scene" role="img" aria-label="Trojrozměrný nastříhaný pudl na stole, nůžky, hřeben a bubliny">
   <svg class="fb" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="290" cy="200" rx="60" ry="42" fill="#fff6e6"/><circle cx="340" cy="150" r="32" fill="#fff6e6"/><circle cx="355" cy="145" r="5" fill="#183428"/></svg>
  </div>
  <div class="txt">
@@ -92,7 +92,7 @@ footer{background:var(--g1);color:#a9d2b7;text-align:center;font-size:14px;paddi
  <div>
   <h2>Přijďte na pobočku</h2>
   <a class="big" href="tel:+420776677647">776 677 647</a>
-  <address>nábř. Protifašistických bojovníků 3119/8<br>750 02 Přerov I-Město<br><a href="https://mapy.cz/zakladni?q=nábř. Protifašistických bojovníků 3119/8, 750 02 Přerov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
+  <address>nábř. Protifašistických bojovníků 3119/8<br>750 02 Přerov I-Město<br><a href="https://mapy.cz/zakladni?q=n%C3%A1b%C5%99.%20Protifa%C5%A1istick%C3%BDch%20bojovn%C3%ADk%C5%AF%203119/8%2C%20750%2002%20P%C5%99erov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
  </div>
  <div class="callbox"><p>Objednejte se nebo se zeptejte telefonicky.</p><a class="btn" href="tel:+420776677647">Zavolat do salonu</a></div>
 </section>
@@ -109,7 +109,7 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
 if(renderer){
  host.classList.add('gl');
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
  host.appendChild(renderer.domElement);
@@ -119,45 +119,86 @@ if(renderer){
  const sun=new THREE.DirectionalLight(0xfff0d8,2.4);sun.position.set(-3,6,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;
  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
  const root=new THREE.Group();scene.add(root);
- const fur=new THREE.MeshPhysicalMaterial({color:0xfff1d6,roughness:.85,sheen:1,sheenColor:new THREE.Color(0xffffff),sheenRoughness:.5});
- const dark=new THREE.MeshPhysicalMaterial({color:0x1d1a17,roughness:.25,clearcoat:1});
- const dog=new THREE.Group();dog.position.y=0;root.add(dog);
- const S=(g,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;return o;};
- const sph=new THREE.SphereGeometry(1,40,28);
- dog.add(S(sph,fur,0,0,0,1.35,.85,.8));                // tělo
- dog.add(S(sph,fur,-.95,.12,0,.6,.62,.62));            // zadek
- const head=new THREE.Group();head.position.set(1.15,.65,0);dog.add(head);
- head.add(S(sph,fur,0,0,0,.62,.6,.58));
- head.add(S(sph,fur,.5,-.12,0,.38,.3,.34));            // čumák
- head.add(S(sph,dark,.82,-.04,0,.1,.08,.1));            // nos
- for(const z of [-.2,.2]){head.add(S(sph,dark,.4,.14,z*1.1,.1,.12,.1));}
- for(const z of [-1,1]){const e=S(sph,fur,-.1,-.12,z*.55,.2,.42,.14);e.rotation.x=z*.5;head.add(e);}
- const topknot=S(sph,fur,.05,.55,0,.3,.26,.3);head.add(topknot);
- for(const [x,z] of [[.75,.45],[.75,-.45],[-.85,.45],[-.85,-.45]]){dog.add(S(new THREE.CapsuleGeometry(.2,.5,8,16),fur,x,-.8,z));dog.add(S(sph,fur,x,-1.15,z,.26,.14,.26));}
- const tail=new THREE.Group();tail.position.set(-1.5,.4,0);dog.add(tail);tail.add(S(sph,fur,-.25,.2,0,.4,.15,.15));
+ /* pudl: kadeře jsou instancované kuličky na povrchu elipsoidů */
+ function poodle(color){
+  const dog=new THREE.Group();
+  const fur=new THREE.MeshPhysicalMaterial({color,roughness:.9,sheen:.8,sheenColor:new THREE.Color(0xffffff),sheenRoughness:.6});
+  const skin=new THREE.MeshPhysicalMaterial({color,roughness:.75,sheen:.6,sheenColor:new THREE.Color(0xffffff)});
+  const dark=new THREE.MeshPhysicalMaterial({color:0x17120f,roughness:.15,clearcoat:1});
+  const ball=new THREE.SphereGeometry(1,14,10),smooth=new THREE.SphereGeometry(1,40,28),M=new THREE.Object3D();
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const add=(o,par=dog)=>{o.castShadow=o.receiveShadow=true;par.add(o);return o;};
+  const sm=(x,y,z,sx,sy,sz,m=skin,par)=>{const o=new THREE.Mesh(smooth,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);return add(o,par);};
+  function puff(x,y,z,rx,ry,rz,r,par=dog){
+   sm(x,y,z,rx*.96,ry*.96,rz*.96,fur,par);
+   const n=Math.round(5.2*Math.pow((rx*ry+ry*rz+rx*rz)/3,1)/(r*r));
+   const im=new THREE.InstancedMesh(ball,fur,n);
+   for(let i=0;i<n;i++){const v=1-2*(i+.5)/n,q=Math.sqrt(1-v*v),a=i*2.39996;
+    M.position.set(x+Math.cos(a)*q*rx+(rnd()-.5)*r*.5,y+v*ry+(rnd()-.5)*r*.5,z+Math.sin(a)*q*rz+(rnd()-.5)*r*.5);
+    M.scale.setScalar(r*(.75+rnd()*.5));M.updateMatrix();im.setMatrixAt(i,M.matrix);}
+   add(im,par);}
+  const limb=(a,b,r,par=dog)=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(...a),new THREE.Vector3(...b)]);
+   add(new THREE.Mesh(new THREE.TubeGeometry(c,8,r,16,false),skin),par);sm(...a,r,r,r,skin,par);sm(...b,r,r,r,skin,par);};
+  sm(-.2,0,0,.72,.34,.34);                       // ostříhaný trup
+  puff(.38,.1,0,.52,.55,.46,.085);               // hříva
+  for(const z of [-.2,.2])puff(-.72,.06,z,.27,.27,.23,.065);
+  for(const [x,z] of [[.5,.24],[.5,-.24],[-.76,.25],[-.76,-.25]]){
+   limb([x,-.12,z],[x+(x<0?-.08:.02),-.95,z],.095);
+   puff(x+(x<0?-.08:.02),-.9,z,.16,.19,.16,.05);
+   sm(x+(x<0?-.02:.08),-1.12,z,.17,.08,.13);}
+  limb([.55,.35,0],[.92,.84,0],.2);
+  const head=new THREE.Group();head.position.set(1.0,.98,0);dog.add(head);
+  sm(0,0,0,.34,.32,.31,skin,head);
+  limb([.18,-.07,0],[.55,-.13,0],.14,head);
+  sm(.68,-.1,0,.085,.075,.095,dark,head);
+  for(const z of [-1,1]){sm(.27,.07,z*.17,.055,.065,.055,dark,head);sm(.318,.095,z*.175,.014,.014,.014,new THREE.MeshBasicMaterial({color:0xffffff}),head);
+   puff(-.08,-.1,z*.34,.17,.36,.12,.055,head);}
+  puff(-.02,.34,0,.29,.24,.27,.065,head);
+  const tail=new THREE.Group();tail.position.set(-.9,.18,0);dog.add(tail);
+  limb([0,0,0],[-.3,.52,0],.055,tail);puff(-.34,.62,0,.19,.19,.19,.055,tail);
+  dog.userData={head,tail};return dog;
+ }
+ const dog=poodle(0xf6dcb4);root.add(dog);
+ const {head,tail}=dog.userData;
+ const steel=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:.75,roughness:.34});
+ const gold=new THREE.MeshPhysicalMaterial({color:0xf2b45a,metalness:.9,roughness:.25});
+ const orange=new THREE.MeshPhysicalMaterial({color:0xf2994a,roughness:.35,clearcoat:.8});
+ /* nůžky */
+ const sc=new THREE.Group();root.add(sc);
+ const blades=[1,-1].map(s=>{const g=new THREE.Group();sc.add(g);
+  const sh=new THREE.Shape();sh.moveTo(-.04,0);sh.lineTo(.07,0);sh.quadraticCurveTo(.07,.55,.005,.9);sh.quadraticCurveTo(-.06,.5,-.04,0);
+  const bl=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.025,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2}),steel);bl.position.z=s*.02;g.add(bl);
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.032,.28,6,12),gold);arm.position.set(0,-.17,s*.02);g.add(arm);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.13,.038,14,36),gold);ring.position.set(s*.06,-.46,s*.02);g.add(ring);return g;});
+ const screw=new THREE.Mesh(new THREE.SphereGeometry(.055,20,14),gold);screw.position.z=.07;sc.add(screw);
+ /* hřeben */
+ const comb=new THREE.Group();root.add(comb);
+ const bar=new THREE.Mesh(new RoundedBoxGeometry(1,.17,.08,4,.035),orange);bar.castShadow=true;comb.add(bar);
+ for(let i=0;i<17;i++){const t=new THREE.Mesh(new THREE.CapsuleGeometry(.016,.2,4,8),orange);t.position.set(-.44+i*.055,-.18,0);comb.add(t);}
  // stůl
- const table=new THREE.Mesh(new RoundedBoxGeometry(4.2,.22,2.6,6,.1),new THREE.MeshPhysicalMaterial({color:0x3f9a6e,roughness:.4,clearcoat:.6}));table.position.y=-1.4;table.castShadow=table.receiveShadow=true;root.add(table);
- const leg=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1.5,20),new THREE.MeshStandardMaterial({color:0xcfd8d2,metalness:.8,roughness:.3}));leg.position.y=-2.2;root.add(leg);
- const plate=new THREE.Mesh(new THREE.CylinderGeometry(.8,.9,.12,40),new THREE.MeshStandardMaterial({color:0xcfd8d2,metalness:.8,roughness:.3}));plate.position.y=-2.95;root.add(plate);
+ const table=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.62,.18,72),new THREE.MeshPhysicalMaterial({color:0x3f9a6e,roughness:.4,clearcoat:.6}));table.position.y=-1.29;table.castShadow=table.receiveShadow=true;root.add(table);
+ const leg=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.9,20),new THREE.MeshStandardMaterial({color:0xcfd8d2,metalness:.8,roughness:.3}));leg.position.y=-1.8;root.add(leg);
+ const plate=new THREE.Mesh(new THREE.CylinderGeometry(.8,.9,.12,40),new THREE.MeshStandardMaterial({color:0xcfd8d2,metalness:.8,roughness:.3}));plate.position.y=-2.3;root.add(plate);
  // bubliny
  const bm=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0,metalness:0,transmission:.9,thickness:.2,ior:1.3,transparent:true,opacity:.65,clearcoat:1,iridescence:1});
- const bubs=[];for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.12+Math.random()*.2,24,16),bm);b.userData={x:(Math.random()-.5)*5,z:(Math.random()-.5)*2,s:.3+Math.random()*.5,o:Math.random()*6};root.add(b);bubs.push(b);}
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.25,color:0x06241a}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.02;floor.receiveShadow=true;root.add(floor);
+ const bubs=[];for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.06+Math.random()*.11,24,16),bm);b.userData={x:(i%2?1:-1)*(1.2+Math.random()*1.1),z:(Math.random()-.5)*2,s:.3+Math.random()*.5,o:Math.random()*6};root.add(b);bubs.push(b);}
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.25,color:0x06241a}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.37;floor.receiveShadow=true;root.add(floor);
  let mx=0,my=0;
  addEventListener('pointermove',e=>{const q=host.getBoundingClientRect();mx=((e.clientX-q.left)/q.width-.5)*2;my=((e.clientY-q.top)/q.height-.5)*2;});
- let shiftX=0;
  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(4.3/(t*cam.aspect),3.6/t);cam.updateProjectionMatrix();shiftX=w>860?2.0:0;}
- new ResizeObserver(resize).observe(host);resize();
+  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(2.35/(t*cam.aspect),2.35/t)+.6;cam.updateProjectionMatrix();}
+ new ResizeObserver(()=>{resize();if(still)draw(0)}).observe(host);resize();
  function draw(time){
-  const t=time/1000,d=cam.userData.d;
-  head.rotation.z=still?0:Math.sin(t*1.2)*.08;head.rotation.y=still?0:mx*.4;
-  tail.rotation.y=still?0:Math.sin(t*9)*.5;
-  dog.position.y=(still?0:Math.sin(t*2)*.02);
-  bubs.forEach(b=>{const u=still?b.userData.o*.1:((t*.12*b.userData.s+b.userData.o)%1);b.position.set(b.userData.x+Math.sin(t+b.userData.o)*.2,-1.3+u*4.6,b.userData.z+.5);});
-  root.position.x=shiftX;
-  root.rotation.y=-.45+(still?0:mx*.15+Math.sin(t*.3)*.1);
-  cam.position.set(0,1.2+(still?0:my*.3),d);cam.lookAt(shiftX*.5,-.9,0);
+  const t=still?.6:time/1000,d=cam.userData.d;
+  head.rotation.z=still?0:Math.sin(t*1.2)*.08;head.rotation.y=still?0:mx*.3;
+  tail.rotation.x=still?0:Math.sin(t*8)*.3;
+  const open=.22+(still?0:Math.abs(Math.sin(t*2.4))*.2);
+  blades[0].rotation.z=open;blades[1].rotation.z=-open;
+  sc.position.set(-1.55,1.25+Math.sin(t*1.1)*.08,.5);sc.rotation.set(0,.6,-.85);
+  comb.position.set(1.55,-.45+Math.sin(t*.9+2)*.08,1.0);comb.rotation.set(.3,.4,.55+Math.sin(t*.7)*.06);
+  bubs.forEach(b=>{const u=still?b.userData.o*.16:((t*.12*b.userData.s+b.userData.o)%1);b.position.set(b.userData.x+Math.sin(t+b.userData.o)*.15,-1.2+u*3.6,b.userData.z*.5);});
+  dog.rotation.y=-.6+(still?0:mx*.18+Math.sin(t*.3)*.12);
+  cam.position.set(0,.55+(still?0:my*.3),d);cam.lookAt(0,-.25,0);
   renderer.render(scene,cam);
   if(!still)requestAnimationFrame(draw);
  }

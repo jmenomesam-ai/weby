@@ -23,7 +23,7 @@ header.top{position:relative;z-index:20;display:flex;align-items:center;justify-
 .tel{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:0 20px;min-height:46px;border-radius:10px;display:inline-flex;align-items:center;white-space:nowrap;font-size:15px}
 /* úvod: scéna přes celou šířku */
 .hero{position:relative;margin-top:-76px;height:min(92vh,820px);min-height:600px;background:radial-gradient(120% 90% at 70% 30%,#ffffff 0%,#dbe9fb 55%,#b9d1f2 100%);overflow:hidden}
-.cv{position:absolute;inset:0}
+.cv{position:absolute;top:76px;right:0;bottom:0;left:40%}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
 .hero.nogl .fb{display:flex}
@@ -35,7 +35,7 @@ header.top{position:relative;z-index:20;display:flex;align-items:center;justify-
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);font-size:16px}
 .btn.fill{background:var(--blue);border-color:var(--blue);color:#fff}
-@media(max-width:700px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}.hero .cv{height:360px;position:relative;margin-top:84px}.hero canvas{position:absolute}.card{position:relative;left:auto;bottom:auto;margin:-30px 16px 28px;max-width:none}.hero::after{display:none}}
+@media(max-width:700px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}.hero .cv{height:340px;position:relative;inset:auto;margin-top:76px;order:2;margin-bottom:8px}.hero canvas{position:absolute}.card{position:relative;order:1;left:auto;bottom:auto;margin:92px 16px 0;max-width:none}.hero .cv{margin-top:0}.hero::after{display:none}}
 /* sekce */
 section{padding:clamp(56px,8vw,104px) 0}
 .pad{padding-inline:clamp(16px,5vw,72px)}
@@ -85,7 +85,7 @@ footer{padding:0 16px 96px;text-align:center;color:var(--steel);font-size:14px}
   <div class="card">
     <p class="k">Zábřeh · izolace a zámečnické práce</p>
     <h1>Potrubí zaizolované, oplechované a zabezpečené.</h1>
-    <p>Specializujeme se na stavební práce v oborech tepelné a protipožární izolace rozvodů, na oplechování i zámečnické práce.</p>
+    <p>Specializujeme se na tepelné a protipožární izolace rozvodů včetně oplechování. Děláme i zámečnické a natěračské práce.</p>
     <div class="btns"><a class="btn fill" href="tel:+420602277250">Zavolat 602 277 250</a><a class="btn" href="#kontakt">Kontakt</a></div>
   </div>
 </div>
@@ -162,81 +162,84 @@ try {
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 6, bottom: -5 }); sun.shadow.radius = 6; sun.shadow.bias = -.0005;
   scene.add(sun);
 
-  const steel = new THREE.MeshPhysicalMaterial({ color: 0xcfd7e4, metalness: 1, roughness: .28, clearcoat: .3 });
-  const steelDark = new THREE.MeshPhysicalMaterial({ color: 0x8e9bb0, metalness: 1, roughness: .38 });
-  const blueGlow = new THREE.MeshStandardMaterial({ color: 0x2f6cf0, emissive: 0x1c5bd8, emissiveIntensity: 1.6, roughness: .4 });
-
+  const M = (c, r = .35, m = .8) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, metalness: m, clearcoat: .3 });
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xdde4ee, metalness: .85, roughness: .34, clearcoat: .4, flatShading: true, side: THREE.DoubleSide });
+  const alu2 = M(0xd5dde9, .3, .85), seam = M(0x7f8da6, .4, .8), red = M(0xc9402f, .35, .35), blue = M(0x1c5bd8, .35, .35);
+  const wool = new THREE.MeshStandardMaterial({ color: 0xf0c23c, roughness: 1 });
   const world = new THREE.Group(); scene.add(world);
+  const add = (geo, mat, x = 0, y = 0, z = 0, par = world) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
 
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(14, .3, 6), new THREE.MeshStandardMaterial({ color: 0xe3ebf6, roughness: .95 }));
-  roof.position.set(0, -1.25, 0); roof.receiveShadow = true; world.add(roof);
-
-  const pipes = [];
-  function pipe(pts, r, z, mat){
-    const v = pts.map(p => new THREE.Vector3(p[0], p[1], z));
-    const curve = new THREE.CatmullRomCurve3(v, false, 'catmullrom', .08);
-    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 260, r, 40, false), mat);
-    m.castShadow = m.receiveShadow = true; world.add(m);
-    // spoje a objímky
-    for (let i = 1; i < 14; i++){
-      const t = i / 14, p = curve.getPointAt(t), tg = curve.getTangentAt(t);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.015, r * .05, 10, 40), steelDark);
-      ring.position.copy(p); ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tg); ring.castShadow = true; world.add(ring);
-    }
-    // stojky
-    for (let i = 0; i < 4; i++){
-      const p = curve.getPointAt(.08 + i * .27);
-      if (p.y > -.9){
-        const h = p.y + 1.1; const leg = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, h, 16), steelDark);
-        leg.position.set(p.x, p.y - h / 2 - r * .6, p.z); leg.castShadow = true; world.add(leg);
-      }
-    }
-    // světelné proudové kroužky = proudění vzduchu
-    const flow = [];
-    for (let i = 0; i < 5; i++){
-      const f = new THREE.Mesh(new THREE.TorusGeometry(r * 1.06, r * .08, 12, 48), blueGlow); world.add(f); flow.push(f);
-    }
-    pipes.push({ curve, flow });
+  /* hranaté vzduchotechnické potrubí s oplechováním a prolisy do kříže */
+  const path = new THREE.CurvePath(), V = (x, y) => new THREE.Vector3(x, y, -.75);
+  path.add(new THREE.LineCurve3(V(-1.75, -1.2), V(-1.75, 1.15)));
+  path.add(new THREE.QuadraticBezierCurve3(V(-1.75, 1.15), V(-1.75, 1.95), V(-.95, 1.95)));
+  path.add(new THREE.LineCurve3(V(-.95, 1.95), V(.95, 1.95)));
+  path.add(new THREE.QuadraticBezierCurve3(V(.95, 1.95), V(1.75, 1.95), V(1.75, 1.15)));
+  path.add(new THREE.LineCurve3(V(1.75, 1.15), V(1.75, -1.2)));
+  const N = 14, A = .4, Z = new THREE.Vector3(0, 0, 1), pos = [], frames = [];
+  for (let i = 0; i <= N; i++){
+    const c = path.getPointAt(i / N), n = new THREE.Vector3().crossVectors(Z, path.getTangentAt(i / N)).normalize();
+    frames.push([[1,1],[-1,1],[-1,-1],[1,-1]].map(([u, w]) => c.clone().addScaledVector(n, u * A).addScaledVector(Z, w * A)));
   }
-  pipe([[-6.8, -.55], [-3.2, -.55], [-1.6, -.55], [-.2, .6], [.6, 1.2], [1.6, 1.25], [6.8, 1.25]], .4, -.9, steel);
-  pipe([[-6.8, -.65], [-3.6, -.65], [-1.9, -.65], [-.7, .0], [.9, .15], [2.8, .15], [6.8, .15]], .3, .15, steel);
-  pipe([[-6.8, -.8], [-2.4, -.8], [-1.0, -.8], [.3, -.35], [1.6, -.35], [3.4, -.35], [6.8, -.35]], .22, 1.05, steel);
-
-  // hranatý vzduchovod s žebrováním
-  const duct = new THREE.Group();
-  const dm = new THREE.MeshPhysicalMaterial({ color: 0xbfc9d8, metalness: 1, roughness: .35 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.2, 1.2), dm); body.castShadow = body.receiveShadow = true; duct.add(body);
-  for (let i = 0; i < 5; i++){
-    const rib = new THREE.Mesh(new THREE.BoxGeometry(.04, 1.24, 1.24), steelDark); rib.position.x = -1.0 + i * .5; duct.add(rib);
+  const tri = (...v) => v.forEach(q => pos.push(q.x, q.y, q.z));
+  for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++){
+    const q = [frames[i][k], frames[i][(k+1)%4], frames[i+1][(k+1)%4], frames[i+1][k]];
+    const mid = q.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(.25);
+    const out = mid.clone().sub(path.getPointAt((i + .5) / N)).normalize(); mid.addScaledVector(out, .045);
+    for (let e = 0; e < 4; e++) tri(q[e], q[(e+1)%4], mid);
   }
-  duct.position.set(4.2, .3 - 0.0, -2.2); world.add(duct); duct.scale.setScalar(.9); duct.position.y = -.35;
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); dg.computeVertexNormals();
+  add(dg, alu);
+  const bar = (a, b, r, mat) => add(new THREE.TubeGeometry(new THREE.LineCurve3(a, b), 1, r, 8, false), mat);
+  frames.forEach(f => f.forEach((v, k) => bar(v, f[(k+1)%4], .022, seam)));
+  for (const x of [-1.75, 1.75]) add(new THREE.BoxGeometry(1.05, .1, 1.05), seam, x, -1.2, -.75);
+
+  /* izolované trubky v řezu: trubka, minerální vata, oplechování */
+  const flows = [];
+  function pipe(y, z, r, len, core, x0){
+    const g = new THREE.Group(); g.position.set(x0, y, z); world.add(g);
+    const cyl = (rad, from, to, mat, open) => { const m = add(new THREE.CylinderGeometry(rad, rad, to - from, 48, 1, open), mat, (from + to) / 2, 0, 0, g); m.rotation.z = -Math.PI / 2; return m; };
+    const disc = (ri, ro, x, mat) => { const m = add(new THREE.RingGeometry(ri, ro, 48), mat, x, 0, 0, g); m.rotation.y = Math.PI / 2; };
+    cyl(r, 0, len, alu2); disc(r * .9, r, len + .002, seam); disc(r * .42, r * .9, len + .004, wool);
+    cyl(r * .9, len, len + .3, wool, true); disc(r * .42, r * .9, len + .3, wool);
+    cyl(r * .42, len, len + .66, core, true); disc(r * .3, r * .42, len + .66, core);
+    add(new THREE.CircleGeometry(r * .3, 32), M(0x14213d, .8, .2), len + .655, 0, 0, g).rotation.y = Math.PI / 2;
+    for (let x = .25; x < len; x += .62){
+      add(new THREE.TorusGeometry(r * 1.005, .016, 8, 56), seam, x, 0, 0, g).rotation.y = Math.PI / 2;
+      for (const a of [.3, 1.1, 1.9]) add(new THREE.SphereGeometry(.028, 10, 8), seam, x + .09, Math.sin(a) * r, Math.cos(a) * r, g);
+    }
+    for (let x = .5; x < len; x += 1.5){
+      add(new THREE.BoxGeometry(.09, y + 1.25, .09), seam, x, -(y + 1.25) / 2 - r * .3, 0, g);
+      add(new THREE.TorusGeometry(r * 1.03, .035, 10, 56), seam, x, 0, 0, g).rotation.y = Math.PI / 2;
+    }
+    const f = add(new THREE.TorusGeometry(r * 1.04, .022, 10, 56), new THREE.MeshBasicMaterial({ color: core.color }), 0, 0, 0, g);
+    f.rotation.y = Math.PI / 2; f.castShadow = false; flows.push({ f, len });
+  }
+  pipe(.05, .15, .37, 2.9, red, -2.7);
+  pipe(-.7, .75, .3, 3.3, blue, -2.7);
+
+  const floor = add(new THREE.CylinderGeometry(3.6, 3.6, .16, 96), new THREE.MeshStandardMaterial({ color: 0xdce6f5, roughness: .9 }), 0, -1.33, -.1);
+  floor.scale.z = .6;
 
   let mx = 0, my = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-  let wide = 1;
   function size(){
     const w = cv.clientWidth, h = cv.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    const a = w / h; camera.position.set(0, 1.5, a < 1.1 ? 19 : (a < 1.7 ? 15.5 : 12.8)); camera.updateProjectionMatrix();
-    wide = a;
+    const k = Math.tan(camera.fov * Math.PI / 360);
+    camera.userData.d = Math.max(3.1 / (k * camera.aspect), 2.3 / k) + 1.2; camera.updateProjectionMatrix();
+    if (still) draw(2000);
   }
-  new ResizeObserver(size).observe(cv); size();
-
   function draw(t){
-    const s = t * .001;
-    pipes.forEach((p, k) => p.flow.forEach((f, i) => {
-      const u = ((s * .07 + i / p.flow.length + k * .13) % 1);
-      const pt = p.curve.getPointAt(u), tg = p.curve.getTangentAt(u);
-      f.position.copy(pt); f.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tg);
-      const e = Math.sin(u * Math.PI); f.scale.setScalar(.9 + e * .15); f.material.emissiveIntensity = .4 + e * 2;
-    }));
-    world.rotation.y = still ? -.45 : -.45 + mx * .18 + Math.sin(s * .25) * .08;
-    camera.position.y = 1.5 + my * -.5 + (wide < 1.1 ? 1.5 : 0);
-    camera.lookAt(0, wide < 1.1 ? -.2 : .1, 0);
+    const s = t * .001, d = camera.userData.d;
+    flows.forEach((o, i) => { const u = (s * .18 + i * .5) % 1; o.f.position.x = u * o.len; o.f.scale.setScalar(.98 + Math.sin(u * Math.PI) * .06); });
+    world.rotation.y = still ? -.38 : -.38 + mx * .15 + Math.sin(s * .25) * .1;
+    camera.position.set(0, d * .24 - (still ? 0 : my * .4), d); camera.lookAt(0, .35, 0);
     renderer.render(scene, camera);
   }
-  if (still) draw(2000); else renderer.setAnimationLoop(draw);
+  new ResizeObserver(size).observe(cv); size();
+  if (!still) renderer.setAnimationLoop(draw);
 } catch (e) { hero.classList.add('nogl'); }
 </script>
 </body>

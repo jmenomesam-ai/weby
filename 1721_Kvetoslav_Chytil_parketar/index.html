@@ -73,20 +73,20 @@ footer{background:#24160b;color:#a8967a;font-size:14px;text-align:center;padding
 <main>
 <section class="hero">
  <div class="card">
-  <span class="note hand">pěkná podlaha vydrží na celý život</span>
-  <h1>Dřevo, které se <br>hezky chodí.</h1>
+  <span class="note hand">pěkná podlaha potěší každý den</span>
+  <h1>Dřevo, po kterém<br>se hezky chodí.</h1>
   <p class="lead">Pokládání a renovace dřevěných parketových podlah. Zavolejte nebo napište, domluvíme se na všem potřebném.</p>
   <div class="btns"><a class="btn p" href="tel:+420603992599">Zavolat 603 992 599</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
  </div>
- <div id="scene" role="img" aria-label="Trojrozměrná scéna: dřevěné parkety se skládají do rybí kosti, nad nimi kolébá dřevěná palička">
+ <div id="scene" role="img" aria-label="Trojrozměrná scéna: v rohu místnosti se pokládají parkety do rybí kosti a dřevěná palička je doklepává">
   <svg class="fb" viewBox="0 0 360 390" aria-hidden="true"><rect width="360" height="390" fill="#e8d4ab"/><g fill="#a8672f" stroke="#7a4a1f" stroke-width="2"><rect x="70" y="180" width="110" height="30" rx="6" transform="rotate(-45 125 195)"/><rect x="130" y="180" width="110" height="30" rx="6" transform="rotate(45 185 195)"/><rect x="170" y="230" width="110" height="30" rx="6" transform="rotate(-45 225 245)"/><rect x="100" y="240" width="110" height="30" rx="6" transform="rotate(45 155 255)"/></g></svg>
  </div>
 </section>
 
 <section class="work" aria-labelledby="wl">
  <div class="wi">
-  <h2 id="wl">S čím vám pomůže</h2>
-  <span class="hand">dvě věci, které umí nejlíp</span>
+  <h2 id="wl">S čím vám pomůžu</h2>
+  <span class="hand">dvě věci, na které se zaměřuji</span>
   <div class="two">
    <article class="tag"><b>1.</b><h3>Pokládání parket</h3><p>Dřevěné parketové podlahy položené pečlivě, aby vám dlouho sloužily.</p></article>
    <article class="tag"><b>2.</b><h3>Renovace parket</h3><p>Stará dřevěná podlaha se může vrátit k životu. Stačí se ozvat.</p></article>
@@ -136,71 +136,86 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
 if(renderer){
  host.classList.add('gl');
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
  host.appendChild(renderer.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ renderer.localClippingEnabled=true;renderer.toneMappingExposure=1.0;
  const cam=new THREE.PerspectiveCamera(32,1,.1,80);
- const sun=new THREE.DirectionalLight(0xfff0d8,2.6);sun.position.set(-4,8,5);sun.castShadow=true;
- sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;sun.shadow.bias=-.0004;
+ const sun=new THREE.DirectionalLight(0xfff0d8,2.2);sun.position.set(5,7,3);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
  const root=new THREE.Group();scene.add(root);
- /* podklad */
- const slab=new THREE.Mesh(new RoundedBoxGeometry(7.2,.3,5.2,4,.08),new THREE.MeshStandardMaterial({color:0x5a3a20,roughness:.8}));
- slab.position.y=-.2;slab.receiveShadow=true;root.add(slab);
- const sh=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.18,color:0x3a2616}));
- sh.rotation.x=-Math.PI/2;sh.position.y=-.36;sh.receiveShadow=true;root.add(sh);
- /* parkety do rybí kosti */
- const W=.3,L=4,PL=W*L;
- const woods=[0xb97a3e,0xa8672f,0xc78a4d,0x9a5c28,0xb27036];
- const geo=new RoundedBoxGeometry(PL-.015,.07,W-.015,3,.022);
- const planks=[];const s2=Math.SQRT1_2;
+ const std=(color,roughness)=>new THREE.MeshStandardMaterial({color,roughness});
+ const box=(w,h,d,m,x,y,z,r=.03)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2.2,h/2.2,d/2.2)),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;root.add(o);return o;};
+ /* roh místnosti: podklad, dvě stěny, lišty a okno */
+ const HX=3,HZ=2.6;
+ box(HX*2+.3,.34,HZ*2+.3,std(0x6b4a2e,.85),-.0,-.22,0,.06);
+ const wallM=std(0xdfe0c8,.95),trim=std(0xfbf6ea,.5);
+ box(HX*2+.3,2.7,.18,wallM,0,1.3,-HZ-.12);
+ box(.18,2.7,HZ*2+.3,wallM,-HX-.12,1.3,0);
+ box(HX*2,.22,.08,trim,0,.15,-HZ+.01);
+ box(.08,.22,HZ*2,trim,-HX+.01,.15,0);
+ box(2.0,1.5,.1,trim,.7,1.65,-HZ-.0);
+ box(1.8,1.3,.1,new THREE.MeshStandardMaterial({color:0xcfe6ee,emissive:0xbfdde8,emissiveIntensity:.55,roughness:.2}),.7,1.65,-HZ+.02,.01);
+ box(.07,1.34,.08,trim,.7,1.65,-HZ+.09,.02);box(1.84,.07,.08,trim,.7,1.65,-HZ+.09,.02);
+ box(2.2,.09,.3,trim,.7,.86,-HZ+.05);
+ /* parkety do rybí kosti, oříznuté podle stěn */
+ const W=.28,L=4,PL=W*L,s2=Math.SQRT1_2;
+ const clip=[new THREE.Plane(new THREE.Vector3(1,0,0),HX),new THREE.Plane(new THREE.Vector3(-1,0,0),HX),new THREE.Plane(new THREE.Vector3(0,0,1),HZ),new THREE.Plane(new THREE.Vector3(0,0,-1),HZ)];
+ const woods=[0xb97a3e,0xa86a31,0xc2854a,0x9c5f2b,0xb27238,0xbd8147].map(c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.36,clearcoat:.7,clearcoatRoughness:.18,clippingPlanes:clip,clipShadows:true}));
+ const geo=new RoundedBoxGeometry(PL-.008,.08,W-.008,2,.012);
+ const planks=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  function add(u,v,ang){
   const px=u*W,pz=v*W,x=(px-pz)*s2,z=(px+pz)*s2;
-  if(Math.abs(x)>3.25||Math.abs(z)>2.15)return;
-  const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:woods[planks.length*3%5],roughness:.42,clearcoat:.55,clearcoatRoughness:.2}));
-  m.userData={x,z,ang,d:(x+3.4)*.5+Math.random()*.25};
-  m.castShadow=m.receiveShadow=true;root.add(m);planks.push(m);
+  if(Math.abs(x)>HX+.45||Math.abs(z)>HZ+.45)return;
+  const m=new THREE.Mesh(geo,woods[(rnd()*6)|0]);
+  m.position.set(x,0,z);m.rotation.y=ang;m.receiveShadow=true;m.userData={x,z,ang};root.add(m);planks.push(m);
  }
- for(let k=-4;k<=4;k++)for(let i=-14;i<=14;i++){
-  const tu=k*L,tv=-k*L;
-  add(i+L/2+tu,i+.5+tv,-Math.PI/4);
-  add(i+L+.5+tu,i+1-L/2+tv,Math.PI/4);
+ for(let k=-4;k<=4;k++)for(let i=-22;i<=22;i++){
+  add(i+L/2+k*L,i+.5-k*L,-Math.PI/4);
+  add(i+L+.5+k*L,i+1-L/2-k*L,Math.PI/4);
  }
- const CYC=(6.7*.5)+.25+6.5;
- /* dřevěná palička */
+ /* posledních pár lamel se teprve pokládá */
+ const inside=planks.filter(m=>Math.abs(m.userData.x)<HX-.45&&Math.abs(m.userData.z)<HZ-.45);
+ const fresh=inside.sort((a,b)=>(b.userData.x+b.userData.z)-(a.userData.x+a.userData.z)).slice(0,7).reverse();
+ fresh.forEach(m=>m.castShadow=true);
+ /* dřevěná palička a zásoba lamel */
  const mallet=new THREE.Group();
- const head=new THREE.Mesh(new RoundedBoxGeometry(.9,.5,.5,5,.12),new THREE.MeshPhysicalMaterial({color:0x6b4222,roughness:.5,clearcoat:.35}));
- const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,1.5,20),new THREE.MeshPhysicalMaterial({color:0xc9965a,roughness:.5,clearcoat:.3}));
- shaft.position.set(0,.85,0);const knob=new THREE.Mesh(new THREE.SphereGeometry(.12,20,16),shaft.material);knob.position.set(0,1.62,0);
- mallet.add(head,shaft,knob);mallet.traverse(o=>{if(o.isMesh)o.castShadow=true});root.add(mallet);
- const ease=x=>1-Math.pow(1-x,3);
+ const head=new THREE.Mesh(new RoundedBoxGeometry(.8,.46,.46,5,.12),new THREE.MeshPhysicalMaterial({color:0x5f3a1e,roughness:.45,clearcoat:.4}));
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,1.25,20),new THREE.MeshPhysicalMaterial({color:0xd9ad74,roughness:.45,clearcoat:.4}));
+ shaft.rotation.x=Math.PI/2;shaft.position.set(0,0,.8);mallet.add(head,shaft);mallet.traverse(o=>{if(o.isMesh)o.castShadow=true});root.add(mallet);
+ for(let i=0;i<4;i++){const q=box(PL,.085,W,woods[i*2%6].clone(),1.9,.09+i*.09,-1.7,.015);q.material.clippingPlanes=null;q.rotation.y=.35+(i%2)*.08;}
+ const ease=x=>x*x*(3-2*x);
  let mx=0,my=0;
  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;});
  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(3.6/(t*cam.aspect),3.3/t);cam.updateProjectionMatrix();}
+  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(4.05/(t*cam.aspect),3.5/t);cam.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(host);resize();
+ const CYC=10;
  function draw(time){
-  const t=still?CYC-1:(time/1000)%CYC,d=cam.userData.d;
-  const fadeT=CYC-.8;const out=t>fadeT?Math.min((t-fadeT)/.7,1):0;
-  for(const m of planks){
-   const u=m.userData,p=Math.min(Math.max((t-u.d)/.6,0),1),e=ease(p);
-   m.position.set(u.x,.04+(1-e)*3.2,u.z);m.rotation.set((1-e)*.7,u.ang+(1-e)*.6,(1-e)*.3);
-   m.scale.setScalar(Math.max(e*(1-out),.001));
-  }
-  const fx=Math.min(Math.max(t*2-3.2,-3.4),3.4);
-  mallet.visible=t<CYC-1;
-  mallet.position.set(still?2.6:fx,still?1.5:.55+Math.abs(Math.sin(t*5))*.55,still?.2:Math.sin(t*1.3)*1.1);
-  mallet.rotation.set(0,.5,-.2+(still?0:Math.sin(t*5)*.12));
-  const ax=still?0:mx*.4,ay=still?0:my*.15;
-  cam.position.set(Math.sin(ax)*d*.5,d*.8+ay*2,d*.62*Math.cos(ax));cam.lookAt(0,0,.1);
+  const t=still?6:(time/1000)%CYC,d=cam.userData.d;
+  let last=fresh[0];
+  fresh.forEach((m,i)=>{
+   const u=m.userData;let p=Math.min(Math.max((t-.3-i*.8)/.7,0),1);
+   if(t>CYC-1.2)p*=1-Math.min((t-(CYC-1.2))/1,1);
+   const e=ease(p);if(p>0)last=m;
+   m.position.set(u.x+(1-e)*1.0,(1-e)*1.3+.004,u.z+(1-e)*1.0);m.visible=p>0;
+  });
+  const tap=still?.3:Math.abs(Math.sin(t*4.5));
+  mallet.position.set(last.userData.x+.45,.28+tap*.4,last.userData.z+.45);mallet.rotation.set(-.12-tap*.35,.75,0);
+  const ax=.5+(still?0:mx*.18),ay=still?0:my*.5;
+  cam.position.set(Math.sin(ax)*d*.74,d*.66+ay,Math.cos(ax)*d*.74);cam.lookAt(0,.45,-.1);
   renderer.render(scene,cam);
   if(!still)requestAnimationFrame(draw);
  }
  requestAnimationFrame(draw);
 }
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

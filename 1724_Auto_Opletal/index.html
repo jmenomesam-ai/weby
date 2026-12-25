@@ -117,7 +117,7 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
 if(renderer){
  host.classList.add('gl');
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
  host.appendChild(renderer.domElement);
@@ -134,36 +134,55 @@ if(renderer){
  const rim=new THREE.Mesh(new THREE.TorusGeometry(3.25,.04,12,96),new THREE.MeshStandardMaterial({color:0x2559e8,emissive:0x2559e8,emissiveIntensity:.8}));
  rim.rotation.x=Math.PI/2;rim.position.y=.19;root.add(rim);
  const car=new THREE.Group();car.position.y=.18;root.add(car);
- /* karoserie */
+ /* karoserie s výřezy blatníků */
+ const std=(color,roughness,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ const add=(g,m,x=0,y=0,z=0,par=car)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;par.add(o);return o;};
+ const rbox=(w,h,d,m,x,y,z,r=.04)=>add(new RoundedBoxGeometry(w,h,d,4,Math.min(r,h/2.2,w/2.2,d/2.2)),m,x,y,z);
+ const paint=new THREE.MeshPhysicalMaterial({color:0x2559e8,roughness:.3,metalness:.45,clearcoat:1,clearcoatRoughness:.05});
+ const WX=1.42,WY=.48;
+ const tumble=(g,y0,k)=>{const a=g.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i);if(y>y0)a.setZ(i,a.getZ(i)*(1-(y-y0)*k));}g.computeVertexNormals();return g;};
  const s=new THREE.Shape();
- s.moveTo(-2.2,.55);s.lineTo(2.2,.55);s.lineTo(2.26,.95);s.quadraticCurveTo(2.2,1.1,1.9,1.15);s.lineTo(1.25,1.22);
- s.bezierCurveTo(.95,1.5,.55,1.78,0,1.78);s.lineTo(-.55,1.78);s.bezierCurveTo(-1.05,1.78,-1.3,1.38,-1.7,1.24);s.lineTo(-2.1,1.2);
- s.quadraticCurveTo(-2.27,1.15,-2.2,.9);s.closePath();
- const paint=new THREE.MeshPhysicalMaterial({color:0x2559e8,roughness:.25,metalness:.35,clearcoat:1,clearcoatRoughness:.04});
- const bodyG=new THREE.ExtrudeGeometry(s,{depth:1.35,bevelEnabled:true,bevelSize:.2,bevelThickness:.25,bevelSegments:7,curveSegments:32});
- bodyG.translate(0,0,-.675);
- const body=new THREE.Mesh(bodyG,paint);body.castShadow=true;car.add(body);
- const gs=new THREE.Shape();
- gs.moveTo(-1.18,1.3);gs.lineTo(1.12,1.3);gs.bezierCurveTo(.88,1.52,.52,1.7,.02,1.7);gs.lineTo(-.52,1.7);gs.bezierCurveTo(-.9,1.7,-1.05,1.45,-1.18,1.3);
- const glassG=new THREE.ExtrudeGeometry(gs,{depth:1.5,bevelEnabled:true,bevelSize:.1,bevelThickness:.16,bevelSegments:5,curveSegments:24});glassG.translate(0,0,-.75);
- const glass=new THREE.Mesh(glassG,new THREE.MeshPhysicalMaterial({color:0x0a1226,roughness:.05,metalness:.2,clearcoat:1}));glass.scale.set(1,1,1.02);car.add(glass);
+ s.moveTo(-2.22,.48);s.lineTo(-WX-.6,.48);s.absarc(-WX,WY,.6,Math.PI,0,true);s.lineTo(WX-.6,.48);s.absarc(WX,WY,.6,Math.PI,0,true);s.lineTo(2.2,.48);
+ s.quadraticCurveTo(2.34,.55,2.32,.76);s.quadraticCurveTo(2.28,1.0,1.95,1.05);s.quadraticCurveTo(1.5,1.14,1.05,1.19);s.lineTo(-1.55,1.23);
+ s.quadraticCurveTo(-2.2,1.24,-2.26,1.0);s.lineTo(-2.3,.66);s.quadraticCurveTo(-2.3,.5,-2.22,.48);
+ const bodyG=new THREE.ExtrudeGeometry(s,{depth:1.46,bevelEnabled:true,bevelSize:.08,bevelThickness:.16,bevelSegments:6,curveSegments:40});bodyG.translate(0,0,-.73);
+ add(bodyG,paint);
+ /* prosklená kabina, nahoře užší */
+ const gs=new THREE.Shape();gs.moveTo(-1.5,1.2);gs.bezierCurveTo(-1.15,1.45,-.95,1.76,-.5,1.79);gs.quadraticCurveTo(-.05,1.84,.3,1.75);gs.quadraticCurveTo(.7,1.56,1.14,1.2);gs.closePath();
+ const gg=new THREE.ExtrudeGeometry(gs,{depth:1.42,bevelEnabled:true,bevelSize:.035,bevelThickness:.08,bevelSegments:5,curveSegments:32});gg.translate(0,0,-.71);
+ add(tumble(gg,1.2,.3),new THREE.MeshPhysicalMaterial({color:0x16233f,roughness:.04,metalness:.55,clearcoat:1,envMapIntensity:1.5}));
+ const zAt=y=>(.79)*(1-(y-1.2)*.3)+.012;
+ const frame=(pts,r=.045)=>{for(const sz of [1,-1]){const c=new THREE.CatmullRomCurve3(pts.map(([x,y])=>new THREE.Vector3(x,y,sz*zAt(y))));add(new THREE.TubeGeometry(c,48,r,10),paint);}};
+ frame([[-1.52,1.21],[-1.18,1.46],[-.9,1.73],[-.5,1.82],[-.08,1.83],[.32,1.78],[.7,1.57],[1.17,1.21]],.055);
+ frame([[-.18,1.22],[-.2,1.52],[-.22,1.82]],.05);
+ const roofS=new THREE.Shape();roofS.moveTo(-1.0,1.74);roofS.quadraticCurveTo(-.3,1.93,.38,1.73);roofS.quadraticCurveTo(-.3,1.82,-1.0,1.74);
+ const rg=new THREE.ExtrudeGeometry(roofS,{depth:1.2,bevelEnabled:true,bevelSize:.02,bevelThickness:.05,bevelSegments:4,curveSegments:32});rg.translate(0,0,-.6);add(rg,paint);
+ /* prahy, nárazníky, spáry dveří, kliky, zrcátka */
+ const trim=std(0x101624,.55,.3),chrome=std(0xdde3ee,.18,1);
+ rbox(1.6,.14,1.82,trim,0,.5,0,.06);rbox(.28,.2,1.7,trim,2.24,.56,0,.09);rbox(.26,.2,1.7,trim,-2.22,.6,0,.09);
+ for(const sz of [1,-1]){
+  for(const x of [-.82,-.18,.92])rbox(.014,.6,.012,trim,x,.88,sz*.895,.004);
+  for(const x of [-.55,.14])rbox(.22,.045,.04,chrome,x,1.04,sz*.9,.02);
+  rbox(.2,.13,.24,paint,.98,1.3,sz*.96,.06);rbox(.06,.05,.12,trim,.98,1.23,sz*.86,.02);
+ }
  /* kola */
- const tireM=new THREE.MeshStandardMaterial({color:0x14161b,roughness:.8});
- const rimM=new THREE.MeshStandardMaterial({color:0xdde3ee,metalness:1,roughness:.2});
- for(const [x,z] of [[-1.38,.98],[1.38,.98],[-1.38,-.98],[1.38,-.98]]){
-  const w=new THREE.Group();w.position.set(x,.5,z);
-  const tire=new THREE.Mesh(new THREE.TorusGeometry(.38,.17,20,40),tireM);tire.castShadow=true;w.add(tire);
-  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.18,32),rimM);disc.rotation.x=Math.PI/2;w.add(disc);
-  for(let k=0;k<5;k++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.06,.3,.04),new THREE.MeshStandardMaterial({color:0x7e8aa3,metalness:1,roughness:.3}));sp.position.z=.1*(z>0?1:-1);sp.rotation.z=k*Math.PI*2/5;sp.position.x=0;sp.geometry.translate(0,.13,0);w.add(sp);}
-  car.add(w);
+ const tireM=std(0x15171c,.82),rimM=std(0xe3e8f2,.22,1),darkM=std(0x2a3142,.5,.7);
+ const tp=[[.3,-.17],[.42,-.18],[.47,-.14],[.49,-.06],[.49,.06],[.47,.14],[.42,.18],[.3,.17]].map(q=>new THREE.Vector2(q[0],q[1]));
+ const tg=new THREE.LatheGeometry(tp,56);
+ for(const x of [-WX,WX])for(const sz of [1,-1]){
+  const w=new THREE.Group();w.position.set(x,WY+.02,sz*.82);car.add(w);
+  add(tg,tireM,0,0,0,w).rotation.x=Math.PI/2;
+  add(new THREE.CylinderGeometry(.31,.31,.24,40),darkM,0,0,0,w).rotation.x=Math.PI/2;
+  add(new THREE.TorusGeometry(.305,.028,12,56),rimM,0,0,sz*.14,w);
+  for(let k=0;k<5;k++){const h=new THREE.Group();h.rotation.z=k*Math.PI*2/5;h.position.z=sz*.135;w.add(h);
+   for(const dx of [-.038,.038])add(new RoundedBoxGeometry(.035,.27,.04,2,.012),rimM,dx,.155,0,h);}
+  add(new THREE.CylinderGeometry(.075,.075,.05,24),rimM,0,0,sz*.15,w).rotation.x=Math.PI/2;
  }
- /* světla */
- const hl=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xcfe4ff,emissiveIntensity:2});
- const tl=new THREE.MeshStandardMaterial({color:0xff3b3b,emissive:0xff1010,emissiveIntensity:1.4});
- for(const z of [-.5,.5]){
-  const a=new THREE.Mesh(new RoundedBoxGeometry(.12,.16,.36,3,.04),hl);a.position.set(2.5,.97,z);car.add(a);
-  const b=new THREE.Mesh(new RoundedBoxGeometry(.1,.14,.36,3,.04),tl);b.position.set(-2.47,.98,z);car.add(b);
- }
+ /* světla a maska */
+ const hl=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xcfe4ff,emissiveIntensity:1.3,roughness:.1});
+ const tl=new THREE.MeshStandardMaterial({color:0xe0262c,emissive:0x9a0a0a,emissiveIntensity:1.1,roughness:.2});
+ for(const z of [-.55,.55]){rbox(.1,.14,.42,hl,2.36,.87,z,.05);rbox(.09,.15,.4,tl,-2.33,.98,z,.05);}
+ rbox(.08,.16,.55,trim,2.38,.8,0,.04);rbox(.04,.03,.5,chrome,2.43,.82,0,.012);
  /* paprsek lakování */
  const beam=new THREE.Mesh(new THREE.TorusGeometry(1.2,.025,10,80),new THREE.MeshBasicMaterial({color:0xbcd2ff,transparent:true,opacity:.75}));
  beam.rotation.y=Math.PI/2;root.add(beam);
@@ -177,7 +196,7 @@ if(renderer){
  const STEP=3.2;
  function draw(time){
   const t=still?.2:time/1000,d=cam.userData.d;
-  car.rotation.y=still?-.6:-.6+t*.35;
+  car.rotation.y=still?-.55:-.55+t*.35;
   const k=Math.floor(t/STEP),f=(t/STEP)%1;
   const a=cols[k%cols.length],b=cols[(k+1)%cols.length];
   const m=Math.min(Math.max((f-.55)/.4,0),1);
@@ -193,5 +212,8 @@ if(renderer){
  requestAnimationFrame(draw);
 }
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

@@ -32,7 +32,8 @@ h1 i{color:var(--brass2)}
 .card p{margin:0 0 22px;color:#cfcabd}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:99px;font:600 17px 'Jost',sans-serif;text-decoration:none;border:0;cursor:pointer}
 .gold{background:linear-gradient(180deg,var(--brass2),var(--brass));color:#1a1409}
-.line{border:1px solid var(--brass);color:var(--brass2);margin-left:10px}
+.line{border:1px solid var(--brass);color:var(--brass2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
 .sec{max-width:1100px;margin:0 auto;padding:90px clamp(18px,5vw,48px) 30px;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:start}
 .sec h2{font-size:clamp(30px,4vw,50px);line-height:1.1;margin:0}
 .sec h2 i{color:var(--brass2)}
@@ -57,7 +58,6 @@ footer{text-align:center;color:#7d786b;font-size:14px;padding:20px 16px 90px;bor
  #scene{position:relative;height:340px;order:1}
  .card{position:relative;order:2;left:auto;bottom:auto;margin:-30px 16px 30px;max-width:none}
  .sec,.contact{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}
- .line{margin:10px 0 0 10px}
 }
 @media(max-width:420px){.big{font-size:8.2vw}.nphone{padding:8px 16px;font-size:16px}.nav{justify-content:center}}
 </style>
@@ -73,7 +73,7 @@ footer{text-align:center;color:#7d786b;font-size:14px;padding:20px 16px 90px;bor
   <div class="eyebrow">Ústí · opravy</div>
   <h1>Opravy <i>elektromotorů</i></h1>
   <p>Elektromotor přestal fungovat? Zavolejte a domluvíme se.</p>
-  <a class="btn gold" href="tel:+420607703891">Zavolat 607 703 891</a><a class="btn line" href="#kontakt">Napsat</a>
+  <div class="acts"><a class="btn gold" href="tel:+420607703891">Zavolat 607 703 891</a><a class="btn line" href="#kontakt">Napsat zprávu</a></div>
  </div>
 </section>
 
@@ -90,7 +90,7 @@ footer{text-align:center;color:#7d786b;font-size:14px;padding:20px 16px 90px;bor
  <div>
   <h2>Kontakt</h2>
   <a class="big" href="tel:+420607703891">607 703 891</a>
-  <address>E-mail: <a href="mailto:zeravik.t@volny.cz">zeravik.t@volny.cz</a><br>Ústí 45, 753 01<br><a href="https://mapy.cz/zakladni?q=Ústí 45, 753 01" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
+  <address>E-mail: <a href="mailto:zeravik.t@volny.cz">zeravik.t@volny.cz</a><br>Ústí 45, 753 01<br><a href="https://mapy.cz/zakladni?q=%C3%9Ast%C3%AD%2045%2C%20753%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
  </div>
  <form id="f">
   <label>Jméno<input name="n" autocomplete="name" required></label>
@@ -115,14 +115,14 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
 if(renderer){
  host.classList.add('gl');
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
  host.appendChild(renderer.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
- const key=new THREE.DirectionalLight(0xffe2b0,2.4);key.position.set(-3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=5;
+ const key=new THREE.DirectionalLight(0xffe2b0,2.4);key.position.set(-3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=9;
  Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(key);
  const rim=new THREE.PointLight(0xc9a35b,30,14);const fill=new THREE.DirectionalLight(0xbcd0ff,1.2);fill.position.set(5,2,4);scene.add(fill);rim.position.set(4,2,-3);scene.add(rim);
  const root=new THREE.Group();scene.add(root);
@@ -150,13 +150,24 @@ if(renderer){
  const foot=new THREE.Mesh(new RoundedBoxGeometry(.24,2.3,2.2,4,.08),steel);foot.position.set(R+.12,0,0);foot.castShadow=true;m.add(foot);
  m.rotation.z=-Math.PI/2;
  motor.rotation.set(.22,-.7,0);
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.45}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.75;floor.receiveShadow=true;root.add(floor);
+ // víka s mezikružím a šrouby, svorkovnice, závěsné oko
+ const face=new THREE.MeshPhysicalMaterial({color:0x7a818d,metalness:.85,roughness:.38,clearcoat:.3});
+ for(const s of [1,-1]){
+  for(const [r,w,mt] of [[1.28,.05,face],[.98,.035,face],[.68,.07,face]]){const g=new THREE.Mesh(new THREE.TorusGeometry(r,w,16,80),mt);g.rotation.x=Math.PI/2;g.position.y=s*1.66;m.add(g);}
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.66,.72,.14,64),face);disc.position.y=s*1.68;if(s<0)disc.rotation.x=Math.PI;m.add(disc);
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.4;const b=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.14,6),lam);b.position.set(Math.sin(a)*1.13,s*1.7,Math.cos(a)*1.13);m.add(b);}
+ }
+ const tb=new THREE.Group();m.add(tb);tb.position.set(-R-.3,0,0);
+ const tbox=new THREE.Mesh(new RoundedBoxGeometry(.5,1.15,.95,5,.1),steel);tbox.castShadow=true;tb.add(tbox);
+ const lid=new THREE.Mesh(new RoundedBoxGeometry(.1,1.25,1.05,4,.045),face);lid.position.x=-.28;tb.add(lid);
+ const gland=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.22,8),brass);gland.position.set(0,-.66,0);tb.add(gland);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.32}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.75;floor.receiveShadow=true;root.add(floor);
  let mx=0,my=0;
  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;});
  let shift=0;
  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(4.7/(t*cam.aspect),3.3/t);cam.updateProjectionMatrix();shift=w>860?1.9:0;}
- new ResizeObserver(resize).observe(host);resize();
+  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max((w>860?5:3.7)/(t*cam.aspect),3.3/t);cam.updateProjectionMatrix();shift=w>860?2.25:0;}
+ new ResizeObserver(()=>{resize();if(still)draw(0)}).observe(host);resize();
  function draw(time){
   const t=time/1000,d=cam.userData.d;
   rotor.rotation.y=still?0:t*3;

@@ -61,7 +61,7 @@ footer{background:#000;color:#7d766a;font-size:14px;text-align:center;padding:18
 <body>
 <div class="strip">Ukázka nového webu: Kominictví Břetislav Vláčil – návrh k nezávaznému posouzení</div>
 <section class="hero">
- <div id="scene" role="img" aria-label="Trojrozměrná scéna: komín na střeše, kominický kartáč na pružné tyči a vystupující kouř">
+ <div id="scene" role="img" aria-label="Trojrozměrná scéna: cihlový komín na taškové střeše, kominický kartáč se závažím a stoupající kouř">
   <svg class="fb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#1a1714"/><path d="M0 250 200 150 400 250V300H0z" fill="#2a2520"/><rect x="230" y="70" width="44" height="120" rx="6" fill="#5a4034"/><rect x="224" y="62" width="56" height="12" rx="5" fill="#c9a35b"/><circle cx="252" cy="30" r="18" fill="#c9a35b"/></svg>
  </div>
  <header>
@@ -80,7 +80,7 @@ footer{background:#000;color:#7d766a;font-size:14px;text-align:center;padding:18
  <h2 id="sl">Co <em>kominík</em> zařídí</h2>
  <div class="cols">
   <article class="col"><b>I.</b><h3>Kominické služby</h3><p>Péče o komíny a spalinové cesty pod jednou střechou.</p></article>
-  <article class="col"><b>II.</b><h3>Opravy a čištění komínů</h3><p>Aby komín bezpečně odváděl spaliny a topení se nezahltilo.</p></article>
+  <article class="col"><b>II.</b><h3>Opravy a čištění komínů</h3><p>Aby komín dobře táhl a bezpečně odváděl spaliny.</p></article>
   <article class="col"><b>III.</b><h3>Kontroly spalinových cest</h3><p>Prohlídka, která odhalí potíže dřív, než se projeví.</p></article>
  </div>
 </section>
@@ -123,75 +123,107 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
 if(renderer){
  host.classList.add('gl');
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
  host.appendChild(renderer.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ renderer.toneMappingExposure=1.0;
  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
- const key=new THREE.SpotLight(0xffd9a0,260,40,.6,.6);key.position.set(-5,9,6);key.target.position.set(2.5,2,0);key.castShadow=true;
- key.shadow.mapSize.set(1024,1024);key.shadow.radius=5;key.shadow.bias=-.0004;scene.add(key,key.target);
- const rim=new THREE.PointLight(0x7aa0ff,30,30);rim.position.set(8,5,-4);scene.add(rim);
- const root=new THREE.Group();root.position.x=2.4;scene.add(root);
- const brick=new THREE.MeshPhysicalMaterial({color:0x6a3f30,roughness:.8});
- const brass=new THREE.MeshPhysicalMaterial({color:0xc9a35b,metalness:1,roughness:.28});
- const steel=new THREE.MeshStandardMaterial({color:0xcfd4da,metalness:1,roughness:.25});
- /* střecha */
- const rs=new THREE.Shape();rs.moveTo(-2.4,0);rs.lineTo(0,1.45);rs.lineTo(2.4,0);rs.lineTo(2.4,-.5);rs.lineTo(-2.4,-.5);
- const roof=new THREE.Mesh(new THREE.ExtrudeGeometry(rs,{depth:11,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:3}),new THREE.MeshStandardMaterial({color:0x2c2a2b,roughness:.7}));
- roof.rotation.y=Math.PI/2;roof.position.set(-5.5,-.5,0);roof.receiveShadow=roof.castShadow=true;root.add(roof);
- const ridge=new THREE.Mesh(new THREE.CapsuleGeometry(.12,10,6,12),new THREE.MeshStandardMaterial({color:0x3a3637,roughness:.5}));
- ridge.rotation.z=Math.PI/2;ridge.position.set(0,1.08,0);root.add(ridge);
- /* komín */
- const ch=new THREE.Group();ch.position.set(1.2,.02,.5);root.add(ch);
- const body=new THREE.Mesh(new RoundedBoxGeometry(1.25,3.0,1.25,5,.06),brick);body.position.y=2.2;body.castShadow=body.receiveShadow=true;ch.add(body);
- for(let i=0;i<7;i++){const line=new THREE.Mesh(new THREE.BoxGeometry(1.27,.03,1.27),new THREE.MeshStandardMaterial({color:0x2a1c16,roughness:1}));line.position.y=.9+i*.42;ch.add(line);}
- const cap=new THREE.Mesh(new RoundedBoxGeometry(1.7,.26,1.7,4,.09),new THREE.MeshStandardMaterial({color:0x8d8479,roughness:.6}));cap.position.y=3.78;cap.castShadow=true;ch.add(cap);
- const flue=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.3,32,1,true),new THREE.MeshStandardMaterial({color:0x151515,roughness:.9,side:THREE.DoubleSide}));flue.position.y=3.95;ch.add(flue);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.045,16,40),brass);ring.rotation.x=Math.PI/2;ring.position.y=4.1;ch.add(ring);
- const band=new THREE.Mesh(new THREE.BoxGeometry(1.31,.09,1.31),brass);band.position.y=3.4;ch.add(band);
- /* kartáč s tyčí */
+ scene.add(new THREE.HemisphereLight(0x9fb4e0,0x2a1d14,.55));
+ const key=new THREE.DirectionalLight(0xffd9a0,2.6);key.position.set(-5,8,7);key.castShadow=true;
+ key.shadow.mapSize.set(1024,1024);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
+ Object.assign(key.shadow.camera,{left:-6,right:6,top:7,bottom:-4});scene.add(key);
+ const rim=new THREE.DirectionalLight(0x7aa0ff,1.6);rim.position.set(6,5,-5);scene.add(rim);
+ const root=new THREE.Group();scene.add(root);
+ const std=(color,roughness,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ const brass=std(0xc9a35b,.28,1),steel=std(0xd5dae0,.3,1);
+ const add=(g,m,x,y,z,par=root)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o;};
+ const rb=(w,h,d,m,x,y,z,r=.04,par=root)=>add(new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2.2,h/2.2,d/2.2)),m,x,y,z,par);
+ /* štít domu */
+ const W=4.8,RY=1.5,Z=1.9,slope=Math.atan2(RY+.2,Z),SL=Math.hypot(RY+.2,Z);
+ const gs=new THREE.Shape();gs.moveTo(-Z+.12,-1.1);gs.lineTo(Z-.12,-1.1);gs.lineTo(Z-.12,-.3);gs.lineTo(0,RY-.14);gs.lineTo(-Z+.12,-.3);
+ const house=add(new THREE.ExtrudeGeometry(gs,{depth:W-.3,bevelEnabled:false}),std(0x8f8474,.95),-(W-.3)/2,0,0);house.rotation.y=Math.PI/2;
+ rb(.5,.6,.04,new THREE.MeshStandardMaterial({color:0xffc978,emissive:0xffaa44,emissiveIntensity:1.1}),-1.3,-.65,Z-.09,.02);
+ rb(.5,.6,.04,std(0x2a3345,.2,.3),1.3,-.65,Z-.09,.02);
+ /* tašky */
+ const tg=new RoundedBoxGeometry(.37,.09,.46,3,.04);
+ const ROWS=8,COLS=13,tiles=new THREE.InstancedMesh(tg,std(0xffffff,.62),ROWS*COLS*2);
+ const pal=[0x8f3f2a,0x9c4a30,0x7f3625,0xa65436,0x873a28].map(c=>new THREE.Color(c));
+ const dm=new THREE.Object3D();let n=0;
+ for(const side of [1,-1]){
+  rb(W,.14,SL,std(0x3b2219,.9),0,(RY-.2)/2-.06,side*Z/2,.03).rotation.x=side*slope;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+   const f=(r+.5)/ROWS;
+   dm.position.set(-W/2+.2+c*(W-.4)/(COLS-1),RY-f*(RY+.2)+.07,side*f*Z);dm.rotation.set(side*(slope-.09),0,0);dm.updateMatrix();
+   tiles.setMatrixAt(n,dm.matrix);tiles.setColorAt(n,pal[(r*3+c*7+(c*r)%4)%5]);n++;
+  }
+ }
+ tiles.castShadow=tiles.receiveShadow=true;root.add(tiles);
+ const ridge=add(new THREE.CapsuleGeometry(.13,W-.1,8,20),std(0x6e2f20,.6),0,RY+.08,0);ridge.rotation.z=Math.PI/2;
+ /* cihlový komín */
+ const ch=new THREE.Group();ch.position.set(.1,0,.55);root.add(ch);
+ rb(1.02,3.1,1.02,std(0xbfb4a4,.95),0,2.05,0,.02,ch);
+ const clay=[0x9a4a35,0xab563c,0x87402f,0xb4603f].map(c=>std(c,.85));
+ const BH=.2,bw=.36;
+ for(let r=0;r<14;r++){
+  const y=.65+r*(BH+.028);
+  for(let i=0;i<3;i++){
+   const x=-.367+i*.367,m=clay[(r*5+i*3)%4];
+   if(r%2){rb(i===1?.62:.21,BH,.06,m,i===1?0:(i?.42:-.42),y,.52,.015,ch);}
+   else rb(.34,BH,.06,m,x,y,.52,.015,ch);
+   for(const sx of [-.52,.52]) rb(.06,BH,(r+1)%2?.34:(i===1?.62:.21),clay[(r*3+i)%4],sx,y,(r+1)%2?x:(i===1?0:(i?.42:-.42)),.015,ch);
+  }
+ }
+ rb(1.42,.2,1.42,std(0xb8b0a2,.65),0,3.69,0,.06,ch);
+ rb(1.18,.09,1.18,brass,0,.62+.03,0,.02,ch);
+ const flue=add(new THREE.CylinderGeometry(.33,.33,.34,40,1,true),new THREE.MeshStandardMaterial({color:0x8a8f96,metalness:.9,roughness:.35,side:THREE.DoubleSide}),0,3.95,0,ch);
+ const soot=add(new THREE.CircleGeometry(.32,40),std(0x0b0a09,1),0,4.02,0,ch);soot.rotation.x=-Math.PI/2;
+ const ring=add(new THREE.TorusGeometry(.34,.035,12,48),brass,0,4.12,0,ch);ring.rotation.x=Math.PI/2;
+ /* kartáč se závažím na laně */
  const brush=new THREE.Group();ch.add(brush);
- brush.add(new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),brass));
- const bristle=new THREE.CylinderGeometry(.014,.01,.85,5);bristle.translate(0,.42,0);
- const N=140;
- for(let i=0;i<N;i++){
-  const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;
-  const b=new THREE.Mesh(bristle,steel);b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r));brush.add(b);
+ const bristle=new THREE.CylinderGeometry(.009,.006,.52,5);bristle.translate(0,.26,0);
+ const bm=std(0x9aa2ab,.35,1),N=64;
+ for(let l=0;l<9;l++)for(let i=0;i<N/2;i++){
+  const a=i/(N/2)*Math.PI*2+l*.11,b=new THREE.Mesh(bristle,bm);b.position.y=-.22+l*.055;
+  b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.cos(a),(l-4)*.035,Math.sin(a)).normalize());b.scale.y=1-Math.abs(l-4)*.07;brush.add(b);
  }
- const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,12),new THREE.MeshPhysicalMaterial({color:0xe8e2d6,roughness:.35,clearcoat:.4}));rod.castShadow=true;ch.add(rod);
- /* kouř */
+ add(new THREE.CylinderGeometry(.07,.07,.7,20),brass,0,0,0,brush);
+ add(new THREE.SphereGeometry(.2,32,24),std(0x2f3033,.35,.9),0,-.58,0,brush);
+ const eye=add(new THREE.TorusGeometry(.09,.025,10,28),brass,0,.43,0,brush);
+ const rope=add(new THREE.CylinderGeometry(.022,.022,1,10),std(0xe8e2d6,.6),0,0,0,ch);
+ /* kouř – měkké obláčky */
+ const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');
+ const gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(235,228,214,.55)');gr.addColorStop(.55,'rgba(235,228,214,.22)');gr.addColorStop(1,'rgba(235,228,214,0)');
+ g.fillStyle=gr;g.fillRect(0,0,128,128);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
  const puffs=[];
- for(let i=0;i<12;i++){
-  const m=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),new THREE.MeshBasicMaterial({color:0xd8d1c4,transparent:true,opacity:.2,depthWrite:false}));
-  m.userData={o:i/12};ch.add(m);puffs.push(m);
- }
- /* cívka tyče na střeše */
- const pts=[];for(let i=0;i<=120;i++){const a=i*.42;const rr=.55+i*.0028;pts.push(new THREE.Vector3(Math.cos(a)*rr,.12+Math.floor(i/40)*.05,Math.sin(a)*rr));}
- const coil=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),240,.035,8),new THREE.MeshPhysicalMaterial({color:0xe8e2d6,roughness:.35,clearcoat:.4}));
- coil.position.set(4.0,.95,1.0);coil.rotation.x=.38;coil.rotation.z=-.4;coil.castShadow=true;root.add(coil);
- let mx=0,my=0;
+ for(let i=0;i<16;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false,rotation:i*1.7}));m.userData.o=i/16;ch.add(m);puffs.push(m);}
+ let mx=0,my=0,side=false;
  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;});
  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(9/(t*cam.aspect)*(w<700?.72:.62),4.8/t);
-  cam.userData.shift=w<700?0:-1.6;cam.updateProjectionMatrix();}
+  side=innerWidth>900;const t=Math.tan(cam.fov*Math.PI/360);
+  cam.userData.d=side?Math.max(4.75/t,6.6/(t*cam.aspect)):Math.max(4.25/t,3.9/(t*cam.aspect));
+  if(side)cam.setViewOffset(w,h,-w*(w<1100?.27:.23),0,w,h);else cam.clearViewOffset();
+  cam.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(host);resize();
  function draw(time){
   const t=still?2.2:time/1000,d=cam.userData.d;
-  const top=4.1;
-  const by=top+1.2+Math.sin(t*.9)*.9;
-  brush.position.y=by;brush.rotation.y=t*3;
-  rod.scale.y=by-1.2;rod.position.y=1.2+(by-1.2)/2;
-  puffs.forEach(p=>{const k=((t*.12+p.userData.o)%1);p.position.set(Math.sin(k*6+p.userData.o*9)*.35*k,4.3+k*3.2,Math.cos(k*5+p.userData.o*7)*.25*k);
-   const s=.5+k*1.7;p.scale.setScalar(s);p.material.opacity=.17*(1-k)*Math.min(k*6,1);});
-  const ax=still?0:mx*.25,ay=still?0:my*.08;
-  cam.position.set(Math.sin(ax+.2)*d+(innerWidth<700?3.4:1.6),1.8+ay*3,Math.cos(ax+.2)*d);cam.lookAt(innerWidth<700?3.4:1.6,2.7,0);
+  const by=5.0+Math.sin(t*.9)*.3;
+  brush.position.y=by;brush.rotation.y=t*.8;
+  const top=by+1.15;rope.scale.y=top-(by+.45);rope.position.y=by+.45+(top-by-.45)/2;
+  puffs.forEach(p=>{const k=(t*.09+p.userData.o)%1;p.position.set(k*k*1.7+Math.sin(k*9+p.userData.o*9)*.14,4.2+k*2.6,-.1);
+   p.scale.setScalar(.45+k*1.5);p.material.opacity=(1-k)*Math.min(k*8,1)*.75;});
+  const ax=.55+(still?0:mx*.16),ay=still?0:my*.3;
+  cam.position.set(Math.sin(ax)*d,3.6+ay,Math.cos(ax)*d);cam.lookAt(0,2.05,0);
   renderer.render(scene,cam);
   if(!still)requestAnimationFrame(draw);
  }
  requestAnimationFrame(draw);
 }
 </script>
+<script>(function(){var all=[].slice.call(document.querySelectorAll('a[href^="tel:"]')),fab=all.filter(function(a){return getComputedStyle(a).position==='fixed'||/(^| )(fab|float)( |$)/.test(a.className)})[0];
+if(!fab||!window.IntersectionObserver)return;var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});fab.style.visibility=seen.size?'hidden':''});
+all.forEach(function(a){if(a!==fab)io.observe(a)})})();</script>
 </body>
 </html>

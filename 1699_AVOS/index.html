@@ -60,12 +60,20 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 90px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:20;background:linear-gradient(135deg,var(--a),#a07cf5);color:#fff;font:700 17px 'Plus Jakarta Sans',sans-serif;text-decoration:none;min-height:52px;padding:0 24px;border-radius:99px;display:none;align-items:center;box-shadow:0 14px 30px -8px rgba(90,70,200,.7)}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}.float{display:none}}
 @media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}.cd{min-height:0}#scene{border-radius:32px}.big{font-size:7.6vw}.hp{font-size:16px;padding:9px 16px}header{justify-content:center}}
+.top{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;padding:10px clamp(18px,4vw,40px) 0}
+.hero{text-align:left;padding:0;margin:0}.hero h1{font-size:clamp(38px,4.8vw,66px);margin:.35em 0 .3em}.hero .lead{margin:0}.btns{justify-content:flex-start;margin:26px 0 0}
+.stagewrap{padding:0;width:100%}
+#scene{height:clamp(380px,46vw,580px);border-radius:999px 999px 40px 40px;background:radial-gradient(80% 60% at 50% 30%,#fff 0%,transparent 70%),linear-gradient(180deg,#cdc3ff,#e6e0ff 55%,#ffd9e4)}
+.cards{grid-template-columns:1.25fr 1fr 1fr}.c1{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end}.c1 h3{font:400 34px/1.15 'DM Serif Display',serif}.c4{grid-column:span 2}.cd{min-height:190px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}#scene{height:340px;border-radius:180px 180px 32px 32px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.c1,.c4{grid-column:1/-1;grid-row:auto}}
+@media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:40px}}
 </style>
 </head>
 <body>
 <div class="strip">Ukázka nového webu: AVOS – návrh k nezávaznému posouzení</div>
 <header><a class="logo" href="#"><i></i>AVOS</a><a class="hp" href="tel:+420602749188">602 749 188</a></header>
 <main>
+<div class="top">
 <section class="hero">
  <span class="pill">Jeseník · prodejna a servis</span>
  <h1>Televize, antény a satelity <span>bez starostí</span></h1>
@@ -73,10 +81,10 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 90px}
  <div class="btns"><a class="btn p" href="tel:+420602749188">Zavolat 602 749 188</a><a class="btn s" href="#kontakt">Napsat zprávu</a></div>
 </section>
 <div class="stagewrap">
- <div id="scene" role="img" aria-label="Trojrozměrná scéna: televizor a satelitní parabola se signálem">
-  <div class="float f1">Montáž antén a satelitů</div><div class="float f2">Servis elektroniky</div>
+ <div id="scene" role="img" aria-label="Trojrozměrná scéna: televizor na skříňce, satelitní parabola a družice se signálem">
   <svg class="fb" viewBox="0 0 600 300" aria-hidden="true"><rect x="110" y="60" width="250" height="150" rx="22" fill="#fff" stroke="#b9aef8" stroke-width="4"/><rect x="126" y="76" width="218" height="118" rx="12" fill="#cdbfff"/><path d="M400 90a70 70 0 0 1 0 120z" fill="#fff" stroke="#ff9fb8" stroke-width="4"/></svg>
  </div>
+</div>
 </div>
 <section class="cards" aria-label="Služby">
  <article class="cd c1"><svg viewBox="0 0 46 46" fill="none" stroke="#7a6cf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="36" height="24" rx="6"/><path d="M17 40h12M23 33v7"/></svg><h3>Prodej elektroniky</h3><p>Spotřební elektronika a televizory v naší prodejně.</p></article>
@@ -90,7 +98,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 90px}
  <div class="panel">
   <h2>Navštivte nás nebo zavolejte</h2>
   <a class="big" href="tel:+420602749188">602 749 188</a>
-  <address>E-mail: <a href="mailto:avosjesenik@seznam.cz">avosjesenik@seznam.cz</a><br>Lipovská 42/20, 790 01 Jeseník<br><a href="https://mapy.cz/zakladni?q=Lipovská 42/20, 790 01 Jeseník" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
+  <address>E-mail: <a href="mailto:avosjesenik@seznam.cz">avosjesenik@seznam.cz</a><br>Lipovská 42/20, 790 01 Jeseník<br><a href="https://mapy.cz/zakladni?q=Lipovsk%C3%A1%2042/20%2C%20790%2001%20Jesen%C3%ADk" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
  </div>
  <form class="panel" id="f">
   <label>Jméno<input name="n" autocomplete="name" required></label>
@@ -116,53 +124,71 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
 if(renderer){
  host.classList.add('gl');
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
- const cam=new THREE.PerspectiveCamera(28,1,.1,60);
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
  const sun=new THREE.DirectionalLight(0xfff2f6,2.2);sun.position.set(-4,6,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=8;
  Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6});scene.add(sun);
  const root=new THREE.Group();scene.add(root);
- const pastel=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.38,clearcoat:.6,clearcoatRoughness:.3});
- // televizor
- const tv=new THREE.Group();tv.position.set(-1.6,.15,0);root.add(tv);
- const body=new THREE.Mesh(new RoundedBoxGeometry(3.7,2.2,.22,6,.1),pastel(0xf4f0ff));body.castShadow=true;tv.add(body);
- const cv=document.createElement('canvas');cv.width=512;cv.height=300;const cx=cv.getContext('2d');
+ const gl=(c,r=.35,m=0)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,clearcoat:.6,clearcoatRoughness:.25});
+ const navy=gl(0x25233f),lilac=gl(0x8d7ff2),pink=gl(0xff7fa3),white=gl(0xf7f5ff),chrome=gl(0xc8c8da,.2,.9),peach=gl(0xffc98a);
+ const add=(geo,mat,x,y,z,par=root)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);return m;};
+ const rb=(w,hh,d,rad,mat,x,y,z,par)=>add(new RoundedBoxGeometry(w,hh,d,4,rad),mat,x,y,z,par);
+ const cyl=(r1,r2,hh,mat,x,y,z,par)=>add(new THREE.CylinderGeometry(r1,r2,hh,40),mat,x,y,z,par);
+ /* skříňka v prodejně */
+ rb(5.6,.85,1.6,.16,white,0,-1.45,0);
+ for(const x of [-1.85,0,1.85]){rb(1.7,.6,.08,.06,x?lilac:peach,x,-1.45,.82);rb(.5,.07,.06,.02,chrome,x,-1.27,.88);}
+ for(const x of [-2.4,2.4])for(const z of [-.55,.55])cyl(.08,.05,.3,navy,x,-2.02,z);
+ /* televizor */
+ const tv=new THREE.Group();tv.position.set(-.75,.42,0);tv.rotation.y=.12;root.add(tv);
+ rb(3.55,2.12,.18,.08,navy,0,0,0,tv);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=298;const cx=cv.getContext('2d');
  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
- const scr=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.92),new THREE.MeshBasicMaterial({map:tex}));scr.position.z=.115;tv.add(scr);
- const stand=new THREE.Mesh(new RoundedBoxGeometry(.5,.7,.16,4,.06),pastel(0xd9ccff));stand.position.set(0,-1.35,-.05);stand.castShadow=true;tv.add(stand);
- const foot=new THREE.Mesh(new RoundedBoxGeometry(1.6,.14,.7,4,.06),pastel(0xd9ccff));foot.position.set(0,-1.7,0);foot.castShadow=true;tv.add(foot);
- // parabola
- const dish=new THREE.Group();dish.position.set(2.5,.35,.2);root.add(dish);
- const pr=[];for(let i=0;i<=24;i++){const r=i/24*1.15;pr.push(new THREE.Vector2(r,.42*r*r));}
- pr.push(new THREE.Vector2(1.18,.58),new THREE.Vector2(1.14,.6));
- const bowl=new THREE.Mesh(new THREE.LatheGeometry(pr,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.3,clearcoat:.8,side:THREE.DoubleSide}));
- bowl.rotation.x=Math.PI/2;bowl.castShadow=true;dish.add(bowl);
- const arm=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.1,12),pastel(0xff9fb8));arm.rotation.x=Math.PI/2;arm.position.z=.55;dish.add(arm);
- const lnb=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.2,8,16),pastel(0xff9fb8));lnb.rotation.x=Math.PI/2;lnb.position.z=1.1;dish.add(lnb);
- dish.rotation.y=-.5;dish.rotation.x=-.15;
- const mast=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,1.7,20),pastel(0xd9ccff));mast.position.set(2.6,-.85,.1);mast.castShadow=true;root.add(mast);
- const mbase=new THREE.Mesh(new THREE.CylinderGeometry(.5,.55,.14,40),pastel(0xd9ccff));mbase.position.set(2.6,-1.75,.1);root.add(mbase);
- // signál
- const rings=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(.5,.03,12,60,Math.PI*1.2),new THREE.MeshBasicMaterial({color:0x7a6cf0,transparent:true}));m.position.set(1.4,.7,.9);m.rotation.y=-.5;root.add(m);rings.push(m);}
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.16,color:0x5a46c8}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.82;floor.receiveShadow=true;root.add(floor);
+ add(new THREE.PlaneGeometry(3.36,1.94),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}),0,0,.093,tv).castShadow=false;
+ rb(.28,.3,.14,.04,chrome,0,-1.18,-.04,tv);rb(1.4,.08,.6,.03,chrome,0,-1.34,0,tv);
+ /* reproduktor a ovladač */
+ cyl(.3,.3,1,pink,-2.4,-.52,.1);const gr=add(new THREE.TorusGeometry(.17,.035,12,40),navy,-2.4,-.32,.4);cyl(.3,.3,.05,navy,-2.4,0,.1);
+ const rem=new THREE.Group();rem.position.set(.7,-.96,.55);rem.rotation.y=-.45;root.add(rem);rb(.85,.11,.32,.05,navy,0,0,0,rem);
+ for(let i=0;i<5;i++)cyl(.045,.045,.04,i?white:pink,-.28+i*.13,.07,0,rem);
+ /* parabola */
+ cyl(.34,.4,.12,navy,1.9,-.96,0);cyl(.06,.07,1.15,chrome,1.9,-.4,0);
+ const dish=new THREE.Group();dish.position.set(1.95,.45,.05);dish.rotation.set(-.5,-.75,0,'YXZ');root.add(dish);
+ const pr=[];for(let i=0;i<=24;i++){const r=i/24*.95;pr.push(new THREE.Vector2(r,.4*r*r));}
+ const bowl=add(new THREE.LatheGeometry(pr,64),new THREE.MeshPhysicalMaterial({color:0xece9fb,roughness:.3,clearcoat:.8,side:THREE.DoubleSide}),0,0,0,dish);bowl.rotation.x=Math.PI/2;
+ add(new THREE.TorusGeometry(.95,.045,14,72),lilac,0,0,.361,dish);
+ for(const k of [-1,0,1]){const a=new THREE.Vector3(Math.sin(k*2.1)*.9,-Math.cos(k*2.1)*.9,.37),e=new THREE.Vector3(0,0,1.05);
+  add(new THREE.TubeGeometry(new THREE.LineCurve3(a,e),8,.024,8,false),chrome,0,0,0,dish);}
+ add(new THREE.CapsuleGeometry(.1,.16,8,20),pink,0,0,1.08,dish).rotation.x=Math.PI/2;
+ /* družice */
+ const sat=new THREE.Group();root.add(sat);
+ rb(.36,.36,.36,.08,peach,0,0,0,sat);
+ for(const s of [-1,1]){cyl(.02,.02,.2,chrome,s*.26,0,0,sat).rotation.z=Math.PI/2;
+  for(let i=0;i<3;i++)rb(.17,.34,.035,.012,navy,s*(.45+i*.185),0,0,sat);}
+ add(new THREE.SphereGeometry(.09,24,16),white,0,.24,0,sat);
+ /* signál od družice k parabole */
+ const dots=[...Array(9)].map(()=>add(new THREE.SphereGeometry(.05,16,12),new THREE.MeshBasicMaterial({color:0x6a55ee,transparent:true}),0,0,0));
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.2,color:0x3b2a9a}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.18;floor.receiveShadow=true;root.add(floor);
  let mx=0,my=0;
  addEventListener('pointermove',e=>{const q=host.getBoundingClientRect();mx=((e.clientX-q.left)/q.width-.5)*2;my=((e.clientY-q.top)/q.height-.5)*2;});
  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(4.9/(t*cam.aspect),2.8/t);cam.updateProjectionMatrix();}
- new ResizeObserver(resize).observe(host);resize();
- function paint(t){const g=cx.createLinearGradient(0,0,512,300);g.addColorStop(0,'#ffb6cf');g.addColorStop(.5,'#9b8cff');g.addColorStop(1,'#7fd6e8');cx.fillStyle=g;cx.fillRect(0,0,512,300);
-  cx.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<4;i++){const y=150+Math.sin(t*.8+i)*60+i*10;cx.beginPath();cx.moveTo(0,300);for(let x=0;x<=512;x+=16)cx.lineTo(x,y+Math.sin(x*.015+t+i)*22);cx.lineTo(512,300);cx.fill();}
-  cx.fillStyle='rgba(255,255,255,.9)';cx.beginPath();cx.arc(380,80,34,0,7);cx.fill();tex.needsUpdate=true;}
+  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(3.3/(t*cam.aspect),2.55/t)+.6;cam.updateProjectionMatrix();}
+ new ResizeObserver(()=>{resize();if(still)draw(0)}).observe(host);resize();
+ function paint(t){const g=cx.createLinearGradient(0,0,512,298);g.addColorStop(0,'#ff5f93');g.addColorStop(.5,'#6a55ee');g.addColorStop(1,'#22a9c9');cx.fillStyle=g;cx.fillRect(0,0,512,298);
+  cx.fillStyle='rgba(255,214,150,.95)';cx.beginPath();cx.arc(385,82,36,0,7);cx.fill();
+  ['rgba(60,40,140,.45)','rgba(45,30,110,.65)','rgba(30,22,80,.9)'].forEach((c,i)=>{cx.fillStyle=c;const y=165+i*38;cx.beginPath();cx.moveTo(0,298);for(let x=0;x<=512;x+=8)cx.lineTo(x,y+Math.sin(x*.014+i*2.1+t*(.3+i*.15))*24);cx.lineTo(512,298);cx.fill();});
+  cx.fillStyle='#fff';cx.font='800 34px sans-serif';cx.fillText('AVOS',28,52);tex.needsUpdate=true;}
+ const from=new THREE.Vector3(),to=new THREE.Vector3(1.6,.75,.6);
  function draw(time){
-  const t=time/1000,d=cam.userData.d;
-  paint(still?0:t);
-  rings.forEach((m,i)=>{const k=still?.4+i*.3:((t*.5+i/3)%1);m.scale.setScalar(.6+k*2.2);m.material.opacity=(1-k)*.7;});
-  root.rotation.y=still?0:Math.sin(t*.4)*.12+mx*.18;
-  cam.position.set(0,.6+(still?0:my*.4),d);cam.lookAt(.1,-.05,0);
+  const t=still?1:time/1000,d=cam.userData.d;
+  paint(t);
+  sat.position.set(.55+Math.sin(t*.35)*.35,1.85+Math.sin(t*.8)*.05,-.2);sat.rotation.set(.3,t*.25,-.18);from.copy(sat.position);
+  dots.forEach((m,i)=>{const k=(t*.35+i/9)%1;m.position.lerpVectors(from,to,k);m.scale.setScalar(.6+k);m.material.opacity=Math.sin(k*Math.PI);});
+  root.rotation.y=still?0:Math.sin(t*.3)*.12+mx*.18;
+  cam.position.set(0,1.1+(still?0:my*.4),d);cam.lookAt(0,-.05,0);
   renderer.render(scene,cam);
   if(!still)requestAnimationFrame(draw);
  }

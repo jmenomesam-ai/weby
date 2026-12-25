@@ -1,0 +1,133 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Langer Instal – voda, plyn, topení, Ohrozim</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#10255c;--sky:#dcebfa;--line:#9dbde3;--blue:#1d56c4;--paper:#f6faff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font:400 17px/1.65 "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid #ff8a3d;outline-offset:3px}
+h1,h2,h3,.brand,.num{font-family:Sora,sans-serif;font-weight:600;letter-spacing:-.02em}
+.demo{font-size:13px;text-align:center;padding:6px 12px;background:var(--ink);color:#dcebfa}
+.top{position:relative;min-height:760px;height:calc(100vh - 32px);max-height:900px;background:linear-gradient(#e6f1fd,#cfe2f8);overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#1d56c412 1px,transparent 1px),linear-gradient(90deg,#1d56c412 1px,transparent 1px);background-size:40px 40px}
+#view{position:absolute;inset:0 0 0 38%}#view canvas{display:block;width:100%;height:100%}
+.fb{display:none;width:100%;height:100%}.nogl .fb{display:block}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw}
+.brand{font-size:21px;text-decoration:none}.bar a.small{min-height:44px;display:flex;align-items:center;white-space:nowrap;text-decoration:none;font-weight:500;border-bottom:2px solid var(--blue)}
+.card{position:absolute;z-index:2;left:4vw;top:50%;transform:translateY(-50%);width:min(470px,38vw);background:#fff;border:1px solid var(--line);padding:38px;box-shadow:14px 14px 0 #1d56c41c}
+h1{font-size:clamp(30px,3.2vw,46px);line-height:1.12;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--blue);color:#fff;text-decoration:none;font:600 16px Sora,sans-serif;border:2px solid var(--blue);cursor:pointer;white-space:nowrap}
+.btn.alt{background:#fff;color:var(--blue)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.wrap{max-width:1160px;margin:auto;padding:90px 24px}h2{font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin-bottom:30px}
+.serv{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);background:#fff}
+.serv article{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:34px;border:1px solid var(--sky)}
+.serv svg{width:72px;height:72px;fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.serv h3{font-size:21px;margin-bottom:6px}
+.flow{background:var(--ink);color:#fff}.flow .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.flow div{border-top:2px solid #5f8fe0;padding:22px 28px 0 0;position:relative}
+.flow div::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;border-radius:50%;background:#ff8a3d}
+.flow h3{margin-bottom:8px}.flow p{color:#c5d6f3}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.num{display:block;font-size:clamp(30px,4.6vw,58px);white-space:nowrap;text-decoration:none;color:var(--blue);margin-bottom:14px}
+.contact p{margin-bottom:12px}.contact p a{display:inline-block;padding:9px 0;overflow-wrap:anywhere}
+form{display:grid;gap:14px;background:var(--sky);padding:30px}label{display:grid;gap:5px;font-weight:500;font-size:14px}
+input,textarea{font:inherit;min-height:48px;padding:12px;border:1px solid var(--line);background:#fff;width:100%}
+footer{padding:30px 24px 100px;text-align:center;font-size:14px;border-top:1px solid var(--line)}
+.fab{display:none}
+@media(max-width:860px){.top{height:auto;max-height:none;min-height:0}#view{position:relative;inset:auto;height:390px;z-index:1}.card{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 18px 30px;padding:26px}
+.serv,.flow .wrap,.contact{grid-template-columns:1fr}.flow .wrap{gap:36px}.wrap{padding:64px 20px}
+.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:9;border-radius:40px;box-shadow:0 8px 22px #0005}}
+@media(max-width:420px){.serv article{grid-template-columns:1fr;padding:24px}.num{font-size:30px}.bar a.small{font-size:14px}.brand{font-size:18px}form{padding:20px}}
+</style></head><body>
+<div class="demo">Ukázka nového webu: Langer Instal – návrh k nezávaznému posouzení</div>
+<div class="top">
+ <div class="bar"><a href="#" class="brand">Langer Instal</a><a class="small" href="tel:+420728970346">Zavolat 728 970 346</a></div>
+ <div id="view" aria-label="3D model tepelného čerpadla propojeného potrubím s kotlem a radiátorem">
+  <svg class="fb" viewBox="0 0 500 400"><g fill="#fff" stroke="#1d56c4" stroke-width="4"><rect x="60" y="190" width="170" height="130" rx="12"/><circle cx="135" cy="255" r="46"/><rect x="290" y="80" width="90" height="130" rx="10"/><path d="M270 270h170v60H270z"/></g><path d="M230 230h105v-20M360 210v60" stroke="#c97a48" stroke-width="10" fill="none"/></svg>
+ </div>
+ <div class="card">
+  <h1>Voda, plyn a teplo v&nbsp;dobrých rukou</h1>
+  <p>Vodoinstalatérské, plynařské a topenářské práce a servis kotlů i tepelných čerpadel. Langer Instal, Ohrozim.</p>
+  <div class="row"><a class="btn" href="tel:+420728970346">+420 728 970 346</a><a class="btn alt" href="#kontakt">Napsat</a></div>
+ </div>
+</div>
+<main>
+<section class="wrap"><h2>S čím vám pomůžeme</h2>
+ <div class="serv">
+  <article><svg viewBox="0 0 64 64"><path d="M8 20h26a10 10 0 0 1 10 10v8M38 38h12M22 20V9M14 9h16M44 48c-4 5-4 9 0 9s4-4 0-9z"/></svg><div><h3>Voda</h3><p>Vodoinstalatérské práce v domě i bytě.</p></div></article>
+  <article><svg viewBox="0 0 64 64"><path d="M32 6c4 14 18 18 18 34a18 18 0 0 1-36 0c0-9 6-14 9-20 1 7 5 10 8 11-3-9-2-17 1-25z"/></svg><div><h3>Plyn</h3><p>Plynařské práce od odborníka na plyn.</p></div></article>
+  <article><svg viewBox="0 0 64 64"><path d="M10 16v34M22 16v34M34 16v34M46 16v34M4 22h50M4 44h50M58 22v22"/></svg><div><h3>Topení</h3><p>Topenářské práce, aby doma bylo teplo.</p></div></article>
+  <article><svg viewBox="0 0 64 64"><rect x="5" y="14" width="54" height="36" rx="5"/><circle cx="24" cy="32" r="12"/><path d="M24 20v24M12 32h24M44 24h8M44 32h8M14 50v6M50 50v6"/></svg><div><h3>Kotle a tepelná čerpadla</h3><p>Servis kotlů i tepelných čerpadel.</p></div></article>
+ </div>
+</section>
+<section class="flow"><div class="wrap">
+ <div><h3>Zavoláte</h3><p>Popíšete, co je potřeba udělat nebo co přestalo fungovat.</p></div>
+ <div><h3>Domluvíme se</h3><p>Probereme rozsah práce a termín.</p></div>
+ <div><h3>Přijedeme</h3><p>Uděláme práci přímo u vás.</p></div>
+</div></section>
+<section class="wrap contact" id="kontakt">
+ <div><h2>Kontakt</h2><a class="num" href="tel:+420728970346">+420 728 970 346</a>
+  <p><a href="mailto:langerinstal@seznam.cz">langerinstal@seznam.cz</a></p><p>Ohrozim 179<br>798 03 Ohrozim</p>
+  <p><a href="https://mapy.cz/zakladni?q=Ohrozim%20179%2C%20798%2003" target="_blank" rel="noopener">Najít na Mapy.cz</a></p></div>
+ <form id="f"><label>Jméno<input name="j" required></label><label>Telefon<input name="t" type="tel"></label><label>Co potřebujete?<textarea name="m" rows="4" required></textarea></label><button class="btn">Otevřít e-mail s poptávkou</button></form>
+</section>
+</main>
+<footer>Langer Instal · Ohrozim 179</footer>
+<a class="btn fab" href="tel:+420728970346">Zavolat</a>
+<script>document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:langerinstal@seznam.cz?subject='+encodeURIComponent('Poptávka – '+d.get('j'))+'&body='+encodeURIComponent(d.get('m')+'\n\n'+d.get('j')+'\n'+d.get('t'))})</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const el=document.getElementById('view');
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;el.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+const L=new THREE.DirectionalLight(0xffffff,1.6);L.position.set(3,7,6);L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=7;Object.assign(L.shadow.camera,{left:-6,right:6,top:6,bottom:-6});S.add(L);
+const P=(c,o)=>new THREE.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:.5,...o});
+const white=P(0xf5f7fa),dark=P(0x1b2b55,{roughness:.5}),blue=P(0x1d56c4),steel=P(0xc9d3e0,{metalness:.9,roughness:.25}),copper=P(0xc9784a,{metalness:1,roughness:.22}),orange=P(0xff8a3d);
+const G=new THREE.Group();S.add(G);
+function add(geo,m,x,y,z,p=G){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+const rb=(w,h,d,r=.08)=>new RoundedBoxGeometry(w,h,d,4,r);
+/* čerpadlo */
+add(rb(2.3,1.6,.85,.14),white,-1.5,1,.3);add(new THREE.CylinderGeometry(.66,.66,.08,64),dark,-1.8,1,.73).rotation.x=Math.PI/2;
+const fan=new THREE.Group();fan.position.set(-1.8,1,.79);G.add(fan);
+const sh=new THREE.Shape();sh.moveTo(0,.08);sh.bezierCurveTo(.2,.2,.3,.5,.08,.57);sh.bezierCurveTo(-.16,.6,-.2,.3,-.04,.08);
+const blade=new THREE.ExtrudeGeometry(sh,{depth:.02,bevelThickness:.012,bevelSize:.012,bevelSegments:3});
+for(let i=0;i<5;i++){add(blade,blue,0,0,0,fan).rotation.z=i*Math.PI*2/5}
+add(new THREE.SphereGeometry(.13,32,20),steel,0,0,.02,fan);
+[.22,.44,.66].forEach(r=>add(new THREE.TorusGeometry(r,.015,10,80),steel,-1.8,1,.9));
+for(let i=0;i<8;i++){const b=add(new THREE.BoxGeometry(.015,1.32,.015),steel,-1.8,1,.9);b.rotation.z=i*Math.PI/8}
+for(let i=0;i<7;i++)add(rb(.5,.035,.04,.015),steel,-.73,1.45-i*.15,.73);
+[-2.3,-.7].forEach(x=>add(rb(.22,.2,.95,.05),dark,x,.1,.3));
+/* kotel */
+add(rb(1.15,1.55,.6,.14),white,.65,2.55,-.55);add(rb(.62,.26,.05,.04),dark,.65,2.2,-.23);
+const flame=add(new THREE.SphereGeometry(.05,20,14),orange,.45,2.2,-.19);add(new THREE.CylinderGeometry(.13,.13,.55,32),steel,.65,3.55,-.55);
+ /* stěna s obkladem, odtah a manometr */
+add(rb(2.7,4.3,.1,.05),P(0xe8f1fc,{roughness:.55,clearcoat:.2}),.55,2.15,-1);
+for(let y=.55;y<4.2;y+=.55)add(new THREE.BoxGeometry(2.66,.012,.01),P(0xb9d0ee),.55,y,-.945);
+for(let x=-.3;x<1.6;x+=.55)add(new THREE.BoxGeometry(.012,4.24,.01),P(0xb9d0ee),x,2.15,-.945);
+add(new THREE.TorusGeometry(.14,.025,12,40),steel,.65,3.82,-.55).rotation.x=Math.PI/2;
+add(new THREE.CylinderGeometry(.17,.17,.08,40),white,-.05,2.95,-.9).rotation.x=Math.PI/2;add(new THREE.TorusGeometry(.17,.02,10,48),copper,-.05,2.95,-.85);add(new THREE.BoxGeometry(.015,.13,.01),orange,-.02,3,-.85).rotation.z=-.6;
+/* radiátor */
+for(let i=0;i<9;i++)add(rb(.17,1.15,.24,.08),white,1.35+i*.2,.8,.15);
+[.35,1.25].forEach(y=>{const c=add(new THREE.CylinderGeometry(.07,.07,1.85,24),white,2.15,y,.15);c.rotation.z=Math.PI/2});
+add(new THREE.CylinderGeometry(.11,.11,.18,32),orange,3.18,1.25,.15).rotation.z=Math.PI/2;
+/* potrubí */
+const v=(a)=>new THREE.Vector3(...a);const flows=[];
+function pipe(pts,m,dot){const path=new THREE.CurvePath();for(let i=0;i<pts.length-1;i++){const a=v(pts[i]),b=v(pts[i+1]);path.add(new THREE.LineCurve3(a,b));add(new THREE.CylinderGeometry(.065,.065,a.distanceTo(b),20),m,0,0,0).position.copy(a).lerp(b,.5);G.children.at(-1).quaternion.setFromUnitVectors(v([0,1,0]),b.clone().sub(a).normalize())}
+ pts.forEach(p=>add(new THREE.SphereGeometry(.078,20,14),m,...p));
+ for(let i=0;i<4;i++){const d=add(new THREE.SphereGeometry(.072,16,12),dot,0,0,0);d.castShadow=false;flows.push([d,path,i/4])}}
+pipe([[-.35,1.55,-.1],[.35,1.55,-.1],[.35,1.8,-.55]],copper,orange);
+pipe([[.95,1.8,-.55],[.95,1.25,-.55],[.95,1.25,.15],[1.3,1.25,.15]],copper,orange);
+pipe([[1.3,.35,.15],[.6,.35,.15],[.6,.35,-.2],[-.35,.35,-.2]],steel,blue);
+add(new THREE.TorusGeometry(.14,.03,12,40),blue,.35,1.55,.04);
+add(rb(7,.12,2.4,.05),P(0xbcd3f0,{roughness:.8}),.15,-.06,0);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function draw(t){const s=still?0:t/1000;fan.rotation.z=-s*3.2;flame.scale.setScalar(1+Math.sin(s*9)*.2);flows.forEach(([d,p,o])=>d.position.copy(p.getPointAt((o+s*.22)%1)));
+ const h=Math.tan(C.fov*Math.PI/360);const d=Math.max(3.75/(h*C.aspect),2.7/h);
+ const a=.28+mx*.3+Math.sin(s*.25)*.05;C.position.set(Math.sin(a)*d,1.7+d*.2-my,Math.cos(a)*d);C.lookAt(.2,1.6,0);R.render(S,C)}
+function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();draw(performance.now())}
+new ResizeObserver(size).observe(el);size();if(!still)R.setAnimationLoop(draw);
+}catch(e){el.classList.add('nogl')}
+</script></body></html>
