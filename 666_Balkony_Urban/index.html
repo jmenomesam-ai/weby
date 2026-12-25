@@ -63,7 +63,7 @@ footer{text-align:center;color:#7d79b0;font-size:14px;padding:20px 20px 90px;bac
 </style></head><body>
 <div class="topbar">Ukázka nového webu: Balkony Urban – návrh k nezávaznému posouzení</div>
 <div class="split"><div class="side"><div><a class="logo" href="#">Balkony Urban</a></div><div><h1>Balkon, který <span>svítí</span> i v zimě</h1><p>Zasklívání balkonů a lodžií rámovým i bezrámovým systémem. Nabízíme také zábradlí, zimní zahrady, altány a interiérové dělicí stěny.</p><div class="cta"><a class="btn" href="tel:+420734501161">Zavolat</a><a class="btn alt" href="#kontakt">Napsat zprávu</a></div></div><a class="tel" href="tel:+420734501161">+420 734 501 161</a></div>
-<div class="view stage" id="stage"><canvas role="img" aria-label="Trojrozměrný večerní balkon, jehož bezrámové skleněné panely se rozsouvají"></canvas><div class="fb"><svg viewBox="0 0 400 300"><rect x="70" y="60" width="260" height="180" fill="#2a2563"/><rect x="100" y="150" width="200" height="70" fill="none" stroke="#9d8cff" stroke-width="4"/></svg></div></div></div>
+<div class="view stage" id="stage"><canvas role="img" aria-label="Trojrozměrný zasklený balkon s posuvnými tabulemi, nábytkem a padajícím sněhem"></canvas><div class="fb"><svg viewBox="0 0 400 300"><rect x="70" y="60" width="260" height="180" fill="#2a2563"/><rect x="100" y="150" width="200" height="70" fill="none" stroke="#9d8cff" stroke-width="4"/></svg></div></div></div>
 <section class="sec"><h2>Co zasklíme a postavíme</h2><div class="glass"><div class="gp"><h3>Balkony a lodžie</h3><p>Zasklívání rámovým i bezrámovým systémem.</p></div><div class="gp"><h3>Zábradlí</h3><p>Zábradlí pro zasklené balkony a lodžie.</p></div><div class="gp"><h3>Zimní zahrady</h3><p>Zimní zahrady na míru.</p></div><div class="gp"><h3>Altány</h3><p>Altány pro zahradu.</p></div><div class="gp"><h3>Dělicí stěny</h3><p>Interiérové dělicí stěny.</p></div></div></section>
 <section class="contact" id="kontakt"><div><h2>Ozvěte se</h2><a class="big-tel" href="tel:+420734501161">+420 734 501 161</a><a class="mail" href="mailto:balkonyurban@seznam.cz">balkonyurban@seznam.cz</a><address>Luční 4584, 760 05 Zlín</address><a class="map" href="https://mapy.cz/zakladni?q=Lu%C4%8Dn%C3%AD%204584%2C%20760%2005%20Zl%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div><div><form id="f" class="form" data-mail="balkonyurban@seznam.cz" autocomplete="on"><label>Jméno<input name="jmeno" required autocomplete="name"></label><label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label><label>S čím potřebujete pomoci?<textarea name="zprava" rows="4" required></textarea></label><button class="btn" type="submit">Odeslat poptávku</button></form></div></section>
 <footer>Ukázka nového webu – Balkony Urban</footer>
@@ -75,35 +75,66 @@ if (CFG.sx && innerWidth < 900) { CFG.cam[0] -= CFG.sx; CFG.look[0] -= CFG.sx; }
 function build(c){
   const {THREE,root}=c;
   const g=new THREE.Group();root.add(g);
-  const wall=c.mesh(c.RBox(4.2,3.6,0.35,0.03),c.std(0x3b3868,{roughness:0.85}));wall.position.set(0,1.6,-0.7);g.add(wall);
-  // okna osvětlená
-  const lit=new THREE.MeshBasicMaterial({color:0xffd48a});
-  for(const x of [-1.5,1.5]){const w=new THREE.Mesh(new THREE.PlaneGeometry(0.8,1.0),lit);w.position.set(x,2.4,-0.51);g.add(w);}
-  // balkonový vchod
-  const door=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.6),new THREE.MeshBasicMaterial({color:0xffc56b}));door.position.set(0,0.95,-0.51);g.add(door);
-  const slab=c.mesh(c.RBox(3.8,0.14,1.5,0.04),c.std(0x6c6aa6,{roughness:0.6}));slab.position.set(0,0.05,0.1);g.add(slab);
-  const steel=c.std(0xd5d9ef,{metalness:1,roughness:0.22});
-  const top=c.mesh(new THREE.CylinderGeometry(0.03,0.03,3.8,14),steel);top.rotation.z=Math.PI/2;top.position.set(0,1.62,0.78);g.add(top);
-  const bot=c.mesh(new THREE.CylinderGeometry(0.03,0.03,3.8,14),steel);bot.rotation.z=Math.PI/2;bot.position.set(0,0.2,0.78);g.add(bot);
-  for(const x of [-1.9,1.9]){const p=c.mesh(new THREE.CylinderGeometry(0.035,0.035,1.5,14),steel);p.position.set(x,0.9,0.78);g.add(p);
-    const sp=c.mesh(new THREE.CylinderGeometry(0.03,0.03,1.5,14),steel);sp.position.set(x,0.9,-0.6);g.add(sp);
-    const sd=c.mesh(new THREE.CylinderGeometry(0.03,0.03,1.4,14),steel);sd.rotation.x=Math.PI/2;sd.position.set(x,1.62,0.1);g.add(sd);}
-  // skleněné panely
-  const gm=new THREE.MeshPhysicalMaterial({color:0x9fb6ff,transparent:true,opacity:0.3,roughness:0.04,metalness:0,clearcoat:1,envMapIntensity:1.4});
-  const N=6,pw=0.64,panels=[];
-  for(let i=0;i<N;i++){const p=c.mesh(c.RBox(pw,1.34,0.02,0.006),gm,false);p.position.set(0,0.9,0.78+(i%2)*0.05);g.add(p);panels.push(p);}
-  const lamp=new THREE.PointLight(0xffc56b,10,8,1.6);lamp.position.set(0,1.3,0.1);g.add(lamp);
-  // hvězdy
-  const sg=new THREE.BufferGeometry();const arr=[];for(let i=0;i<220;i++){arr.push((Math.random()-0.5)*18,Math.random()*9-1,-3-Math.random()*6);}
-  sg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
-  const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:0.05,transparent:true,opacity:0.8}));root.add(stars);
-  const moon=new THREE.Mesh(new THREE.SphereGeometry(0.45,32,24),new THREE.MeshBasicMaterial({color:0xfff3d0}));moon.position.set(2.7,3.3,-3);root.add(moon);
-  g.position.y=-1.1;
-  c.floor(-1.1-0.02,0.25);
+  const P=(col,r=0.8,m=0,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:col,roughness:r,metalness:m},x));
+  const rb=(w,h,d,r,m,x,y,z,par=g)=>{const o=c.mesh(c.RBox(w,h,d,r),m);o.position.set(x,y,z);par.add(o);return o;};
+  const plasterT=c.ctex(256,256,(x,w,h)=>{x.fillStyle='#b9b2c6';x.fillRect(0,0,w,h);for(let i=0;i<5000;i++){x.fillStyle=i%2?'#aea7bb':'#c4bdd0';x.fillRect(Math.random()*w,Math.random()*h,2,2);}});plasterT.repeat.set(2,2);
+  const wall=P(0xffffff,0.95,0,{map:plasterT}),frame=P(0xf4f1ec,0.4,0.1),alu=P(0xd8dce4,0.28,0.9),slab=P(0x8d87a0,0.8),wood=P(0x8a5d3b,0.6),green=P(0x3f7a55,0.7),pot=P(0xb8643f,0.7),dark=P(0x2a2540,0.5);
+  const winT=c.ctex(256,384,(x,w,h)=>{const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#ffd995');gr.addColorStop(1,'#f0a24e');x.fillStyle=gr;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,246,225,.55)';for(const s of[0,1]){x.beginPath();const o=s?w:0,d=s?-1:1;x.moveTo(o,0);x.lineTo(o+d*w*0.3,0);x.quadraticCurveTo(o+d*w*0.1,h*0.55,o+d*w*0.22,h);x.lineTo(o,h);x.fill();}
+    x.fillStyle='rgba(120,60,20,.35)';x.fillRect(w*0.46,0,2,h*0.3);x.beginPath();x.arc(w*0.47,h*0.34,w*0.09,Math.PI,0);x.fill();});
+  const lit=new THREE.MeshBasicMaterial({map:winT});
+  rb(4.6,3.9,0.3,0.03,wall,0,1.55,-0.55);
+  rb(4.75,0.16,0.42,0.04,P(0xd6d0e0,0.6),0,3.56,-0.55);
+  function win(x,y,w,h){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),lit);p.position.set(x,y,-0.39);g.add(p);
+    for(const [a,b,px,py] of [[w+0.12,0.09,0,h/2+0.02],[w+0.12,0.09,0,-h/2-0.02],[0.09,h,-w/2-0.02,0],[0.09,h,w/2+0.02,0],[0.05,h,0,0],[w,0.045,0,h*0.2]])rb(a,b,0.09,0.015,frame,x+px,y+py,-0.37);
+    rb(w+0.26,0.06,0.2,0.02,P(0xe9e5ee,0.5),x,y-h/2-0.1,-0.34);}
+  win(-0.65,0.98,0.95,1.75);win(1.05,1.33,1.1,1.05);win(-1.2,2.82,0.85,0.75);win(0.9,2.82,0.85,0.75);
+  rb(3.9,0.2,1.45,0.03,slab,0,-0.02,0.3);
+  rb(3.82,0.03,1.38,0.01,P(0x9a6b47,0.7),0,0.095,0.3);
+  for(let i=1;i<14;i++)rb(0.008,0.004,1.36,0.002,dark,-1.9+i*0.272,0.112,0.3);
+  /* nábytek */
+  const tx=0.95,tz=0.45;
+  const top=c.mesh(new THREE.CylinderGeometry(0.3,0.3,0.04,40),wood);top.position.set(tx,0.68,tz);g.add(top);
+  const leg=c.mesh(new THREE.CylinderGeometry(0.025,0.025,0.57,16),dark);leg.position.set(tx,0.39,tz);g.add(leg);
+  const cup=c.lathe([[0,0],[0.04,0],[0.052,0.1],[0.045,0.1],[0.035,0.02],[0,0.02]],frame,32);cup.position.set(tx+0.08,0.7,tz);g.add(cup);
+  for(const [x,ry] of [[0.35,0.5],[1.55,-0.6]]){const ch=new THREE.Group();ch.position.set(x,0.11,0.3);ch.rotation.y=ry;g.add(ch);
+    rb(0.4,0.07,0.38,0.03,P(0xe9dcc4,0.9),0,0.36,0,ch);rb(0.4,0.42,0.05,0.025,wood,0,0.64,-0.18,ch).rotation.x=-0.12;
+    for(const a of[-0.16,0.16])for(const b of[-0.15,0.15])rb(0.035,0.34,0.035,0.012,wood,a,0.17,b,ch);}
+  const leafG=new THREE.SphereGeometry(0.09,16,10);
+  for(const [x,z,s] of [[-1.6,0.55,1.25],[-1.25,0.1,0.85],[1.68,-0.1,1]]){const pl=new THREE.Group();pl.position.set(x,0.11,z);pl.scale.setScalar(s);g.add(pl);
+    pl.add(c.lathe([[0,0],[0.11,0],[0.16,0.28],[0.175,0.29],[0.175,0.32],[0.14,0.32],[0,0.29]],pot,32));
+    for(let i=0;i<26;i++){const a=i*2.4,h=0.34+i*0.017,r=0.13*(1-i/34);const l=c.mesh(leafG,green);l.scale.set(0.55,0.22,1);l.position.set(Math.cos(a)*r,h,Math.sin(a)*r);l.rotation.set(-0.5,-a+Math.PI/2,0);pl.add(l);}}
+  /* zasklení: zábradlí + posuvné tabule */
+  const glassM=new THREE.MeshPhysicalMaterial({color:0xbfe0ff,transparent:true,opacity:0.16,roughness:0.02,metalness:0.1,envMapIntensity:3,side:THREE.DoubleSide,depthWrite:false});
+  const fr=1.0;
+  rb(3.84,0.07,0.07,0.025,alu,0,1.02,fr);rb(3.84,0.06,0.12,0.015,alu,0,0.14,fr);rb(3.9,0.09,0.14,0.02,alu,0,2.14,fr);
+  for(const x of[-1.9,1.9]){rb(0.08,2.0,0.1,0.02,alu,x,1.14,fr);rb(0.07,0.06,1.4,0.02,alu,x,1.02,0.3);rb(0.07,0.09,1.4,0.02,alu,x,2.14,0.3);
+    const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.36,1.98),glassM);sg.rotation.y=Math.PI/2;sg.position.set(x,1.14,0.3);g.add(sg);}
+  for(let i=0;i<9;i++)rb(0.025,0.84,0.025,0.008,alu,-1.6+i*0.4,0.58,fr);
+  const panes=[];const pw=0.952;
+  for(let i=0;i<4;i++){const p=new THREE.Group();g.add(p);
+    const gl=new THREE.Mesh(new THREE.PlaneGeometry(pw-0.02,1.94),glassM);p.add(gl);
+    for(const x of[-pw/2+0.012,pw/2-0.012])rb(0.014,1.95,0.02,0.005,alu,x,0,0,p);
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(0.06,2.1),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.07,depthWrite:false}));sh.rotation.z=-0.42;sh.position.set(-0.1,0,0.004);p.add(sh);
+    rb(0.03,0.16,0.03,0.012,dark,pw/2-0.08,-0.1,0.02,p);panes.push(p);}
+  const lamp=new THREE.PointLight(0xffc877,7,5,1.6);lamp.position.set(0.1,1.7,0.3);g.add(lamp);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.07,20,14),new THREE.MeshBasicMaterial({color:0xffe6b0}));bulb.position.set(0.1,1.86,0.25);g.add(bulb);
+  rb(0.008,0.25,0.008,0.003,dark,0.1,2.02,0.25);
+  /* sníh */
+  const snow=P(0xf3f6ff,0.95);
+  for(const [x,y,z,w,d] of [[0,3.67,-0.55,4.7,0.4],[0,2.21,1.0,3.86,0.13]]){const s=c.mesh(new THREE.CapsuleGeometry(0.06,w-0.14,8,16),snow);s.rotation.z=Math.PI/2;s.scale.z=d/0.13;s.scale.x=0.7;s.position.set(x,y,z);g.add(s);}
+  const N=420,pp=new Float32Array(N*3),sd=[];for(let i=0;i<N;i++)sd.push([Math.random()*8-4,Math.random()*5,Math.random()*3-0.6,Math.random()*6.28]);
+  const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+  const dot=c.ctex(32,32,(x)=>{const gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);});
+  const fl=new THREE.Points(fg,new THREE.PointsMaterial({map:dot,color:0xffffff,size:0.055,transparent:true,opacity:0.9,depthWrite:false}));fl.frustumCulled=false;g.add(fl);
+  g.position.y=-1.05;
+  c.scene.environmentIntensity=0.55;c.key.color.set(0xbcc6ff);c.key.intensity=1.5;c.key.position.set(-3,5,4);
+  CFG.cam=[0,1.5,9.4];CFG.look=[0,0.65,0];CFG.fov=32;CFG.fitW=1.05;
   return (t,m)=>{
-    const k=0.5+0.5*Math.sin(t*0.7);const e=k*k*(3-2*k);
-    panels.forEach((p,i)=>{p.position.x=-1.6+i*0.08+(i*pw*1.06-i*0.08)*e*0.97;});
-    g.rotation.y=-0.42+Math.sin(t*0.25)*0.18+m.sx*0.2;g.rotation.x=m.sy*0.04;
+    g.rotation.y=-0.36+Math.sin(t*0.2)*0.1+m.sx*0.22;g.rotation.x=m.sy*0.03;
+    const o=Math.pow((Math.sin(t*0.45-0.7)+1)/2,1.5);
+    panes.forEach((p,i)=>{const base=-1.43+i*0.953;const target=-1.43+i*0.07;p.position.set(base+(i>1?0:(target-base)*o),1.14,fr+0.035-i*0.022);});
+    for(let i=0;i<N;i++){const s=sd[i];let y=(s[1]-t*0.35)%5;if(y<0)y+=5;let z=s[2];const x=s[0]+Math.sin(t*0.7+s[3])*0.12;if(Math.abs(x)<2.1&&z<1.15)z+=1.9;pp[i*3]=x;pp[i*3+1]=y-0.3;pp[i*3+2]=z;}
+    fg.attributes.position.needsUpdate=true;
   };
 }
 
@@ -144,7 +175,7 @@ try {
   camera.position.set(...CFG.cam); const look = new THREE.Vector3(...(CFG.look||[0,0,0])); camera.lookAt(look);
   const base = camera.position.clone();
   function size(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w,h,false); camera.aspect = w/h; if (CFG.fitW) { const k = Math.min(1, w/h/CFG.fitW); camera.position.copy(base).sub(look).multiplyScalar(1/k).add(look); } camera.updateProjectionMatrix(); }
-  size(); new ResizeObserver(size).observe(stage);
+  size(); new ResizeObserver(() => { size(); if (reduce) renderer.render(scene, camera); }).observe(stage);
   let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(stage);
   const clock = new THREE.Clock();
   function frame(){

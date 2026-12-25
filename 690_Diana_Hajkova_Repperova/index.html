@@ -30,7 +30,7 @@ nav a.t{min-height:44px;display:inline-flex;align-items:center;padding:0 22px;bo
 .sec{max-width:1100px;margin:0 auto;padding:80px 22px 0}
 .sec h2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,46px);line-height:1.1;margin-bottom:26px}
 .row{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
-.row img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block;box-shadow:0 0 60px rgba(185,166,255,.25)}
+.row>*{min-width:0}.row img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block;box-shadow:0 0 60px rgba(185,166,255,.25)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .chips span{padding:10px 20px;border-radius:30px;background:rgba(185,166,255,.12);border:1px solid rgba(185,166,255,.35);font-weight:400}
 .kon{margin:80px auto 0;max-width:1100px;padding:0 22px 100px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
@@ -45,13 +45,14 @@ textarea{min-height:110px}
 footer{background:#0d0b22;color:#9b94cc;text-align:center;font-size:14px;padding:18px 16px 90px}
 .call{position:fixed;right:14px;bottom:14px;z-index:9;display:none;min-height:52px;padding:0 26px;border-radius:30px;background:var(--rose);color:#2a0f1c;align-items:center;text-decoration:none;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media(max-width:860px){.row,.kon{grid-template-columns:1fr}.call{display:inline-flex}.top{min-height:0;padding-bottom:300px}#scene{top:auto;height:360px;bottom:0}.glass{padding:24px;margin-top:20px}.kon .box{padding:24px}}
-@media(max-width:400px){.tel{font-size:27px}}
+.kon>*{min-width:0}
+@media(max-width:400px){.tel{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="bar">Ukázka nového webu: Kosmetika, permanentní make-up Bc. Diana Hájková Repperová – návrh k nezávaznému posouzení</div>
 <section class="top" id="top">
-  <div id="scene" aria-label="Trojrozměrné obočí a rty se třpytkami"></div>
+  <div id="scene" aria-label="Trojrozměrné zátiší: kulaté zrcadlo, přístroj na permanentní make-up, krémy a lahvičky"></div>
   <svg class="fb" viewBox="0 0 400 300" aria-hidden="true"><path d="M60 90q70-50 130-10M210 80q60-40 130 10" stroke="#ff8fb6" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M130 210q70-40 140 0q-70 50-140 0z" fill="#ff8fb6"/></svg>
   <nav><a class="brand" href="#">Bc. Diana Hájková Repperová</a><a class="t" href="tel:+420604963883">604 963 883</a></nav>
   <div class="glass">
@@ -96,45 +97,87 @@ location.href='mailto:Dianar@seznam.cz?subject='+encodeURIComponent('Dotaz z web
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const host=document.getElementById('scene'),top_=document.getElementById('top');
-function gl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
-if(!gl()){top_.classList.add('nogl')}else{
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
-host.appendChild(r.domElement);
-const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
-const cam=new THREE.PerspectiveCamera(30,1,.1,80);
-const l1=new THREE.PointLight(0xff8fb6,120,30);l1.position.set(-4,3,5);scene.add(l1);
-const l2=new THREE.PointLight(0x9a86ff,140,30);l2.position.set(5,-2,4);scene.add(l2);
-const rose=new THREE.MeshPhysicalMaterial({color:0xff7aa8,roughness:.18,clearcoat:1,clearcoatRoughness:.1,sheen:1,sheenColor:new THREE.Color(0xffc0d6)});
-const brown=new THREE.MeshPhysicalMaterial({color:0xc58a6a,roughness:.3,clearcoat:.8,metalness:.1});
-const g=new THREE.Group();
-// obočí
-function brow(s){const sh=new THREE.Shape();sh.moveTo(0,0);sh.bezierCurveTo(.6,.7,1.8,1.1,3,.55);sh.bezierCurveTo(1.9,.95,.7,.5,0,-.35);sh.bezierCurveTo(-.1,-.2,-.1,-.05,0,0);
- const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.2,bevelEnabled:true,bevelSize:.07,bevelThickness:.1,bevelSegments:6,curveSegments:32}),brown);m.scale.x=s;m.position.set(s>0?.4:-.4,2.4,0);return m}
-g.add(brow(1),brow(-1));
-// rty
-const lp=new THREE.Shape();lp.moveTo(-2,0);lp.bezierCurveTo(-1.4,.55,-.7,.9,-.3,.95);lp.bezierCurveTo(-.1,.8,.1,.8,.3,.95);lp.bezierCurveTo(.7,.9,1.4,.55,2,0);lp.bezierCurveTo(1.3,-.9,-1.3,-.9,-2,0);
-const lips=new THREE.Mesh(new THREE.ExtrudeGeometry(lp,{depth:.3,bevelEnabled:true,bevelSize:.15,bevelThickness:.25,bevelSegments:10,curveSegments:40}),rose);lips.position.set(0,-.4,.2);g.add(lips);
-const lc=new THREE.CatmullRomCurve3([[-2,0,.3],[-1.2,-.12,.5],[-.4,.05,.57],[0,-.06,.58],[.4,.05,.57],[1.2,-.12,.5],[2,0,.3]].map(a=>new THREE.Vector3(...a)));
-lips.add(new THREE.Mesh(new THREE.TubeGeometry(lc,60,.04,8),new THREE.MeshPhysicalMaterial({color:0x7a1a3e,roughness:.4})));
-
-scene.add(g);
-// třpytky
-const N=90,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos.set([(Math.random()-.5)*12,(Math.random()-.5)*8,(Math.random()-.5)*5-1],i*3)}
+function init(cv,fov){
+ const r=new THREE.WebGLRenderer(cv?{canvas:cv,antialias:true,alpha:true}:{antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
+ const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(fov,1,.1,200);
+ const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+ Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});scene.add(sun);
+ return {r,scene,cam,sun}}
+const M=(c,ro=.5,m=0,x={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:ro,metalness:m},x));
+function add(par,geo,mat,x=0,y=0,z=0){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o}
+const rb=(par,w,h,d,r,mat,x,y,z)=>add(par,new RoundedBoxGeometry(w,h,d,4,r),mat,x,y,z);
+const cyl=(par,a,b,h,mat,x,y,z,s=48)=>add(par,new THREE.CylinderGeometry(a,b,h,s),mat,x,y,z);
+const lathe=(par,pts,mat,x=0,y=0,z=0,s=64)=>add(par,new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),s),mat,x,y,z);
+const tube=(par,pts,r,mat,seg=80)=>add(par,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal'),seg,r,16),mat);
+function extr(par,fn,depth,mat,bt=.04,bs=.03){const s=new THREE.Shape();fn(s);const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bt,bevelSize:bs,bevelSegments:6,curveSegments:32});g.translate(0,0,-depth/2);return add(par,g,mat)}
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
+const speck=(base,cols,n=4000,s=2)=>(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<n;i++){x.fillStyle=cols[i%cols.length];const k=1+Math.random()*s;x.fillRect(Math.random()*w,Math.random()*h,k,k)}};
+/* fit(): rámování objektu do části plátna; reg = () => [posun středu (podíl šířky), podíl šířky, podíl výšky] */
+function run(o,host,opt,update){
+ const {r,scene,cam}=o;let mx=0,my=0,sx=0,sy=0,dist=10;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ function size(){const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);cam.aspect=w/h;
+  const [ox,wf,hf,oy=0]=opt.reg(w,h);cam.clearViewOffset();if(ox||oy)cam.setViewOffset(w,h,-w*ox,-h*oy,w,h);
+  const k=2*Math.tan(cam.fov*Math.PI/360);dist=Math.max(opt.h/(k*hf),opt.w/(k*cam.aspect*wf));cam.updateProjectionMatrix()}
+ let again=null;new ResizeObserver(()=>{size();if(again)again()}).observe(host);size();
+ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+ const look=new THREE.Vector3(...opt.look),t0=performance.now();
+ function frame(){const t=reduce?0:(performance.now()-t0)/1000;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+  update(t,sx,sy);const a=opt.az||0,el=(opt.el||.2)+sy*.08;
+  cam.position.set(look.x+Math.sin(a)*Math.cos(el)*dist,look.y+Math.sin(el)*dist,look.z+Math.cos(a)*Math.cos(el)*dist);cam.lookAt(look);
+  if(vis||reduce)r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+ frame();if(reduce)again=frame;}
+const host=document.getElementById('scene'),top_=document.getElementById('top');
+try{
+const o=init(null,28);const {r,scene,sun}=o;host.appendChild(r.domElement);r.toneMappingExposure=1.05;
+sun.color.set(0xfff0f4);sun.position.set(-3,8,6);sun.intensity=2;scene.environmentIntensity=.75;
+const l1=new THREE.PointLight(0xff8fb6,30,14);l1.position.set(-4,2,3);scene.add(l1);const l2=new THREE.PointLight(0x9a86ff,40,14);l2.position.set(4,3,-2);scene.add(l2);
+const g=new THREE.Group();scene.add(g);
+const gold=M(0xe7b39a,.18,1),white=M(0xf8eef0,.22,0,{clearcoat:1}),black=M(0x221b2e,.3,.4,{clearcoat:1}),rose=M(0xf0789f,.15,0,{clearcoat:1,clearcoatRoughness:.05}),
+ marble=M(0xffffff,.12,0,{clearcoat:1,map:tex(512,512,(x,w,h)=>{x.fillStyle='#efe4e6';x.fillRect(0,0,w,h);for(let i=0;i<26;i++){x.strokeStyle='rgba(150,110,140,'+(Math.random()*.3)+')';x.lineWidth=Math.random()*3;let a=Math.random()*w,b=Math.random()*h;x.beginPath();x.moveTo(a,b);for(let k=0;k<6;k++){a+=Math.random()*90-30;b+=Math.random()*70-35;x.lineTo(a,b)}x.stroke()}})});
+lathe(g,[[0,-.5],[3.0,-.5],[3.06,-.44],[3.06,-.04],[3.0,0],[0,0]],marble,0,0,0,128);
+add(g,new THREE.TorusGeometry(3.07,.035,12,160),gold,0,-.26,0).rotation.x=Math.PI/2;
+/* kulaté zrcadlo se světelným prstencem */
+const mir=new THREE.Group();mir.position.set(.1,2.15,-1.35);g.add(mir);
+const disc=cyl(mir,1.45,1.45,.1,M(0xd9cdec,.12,.45,{emissive:0x5e4a86,emissiveIntensity:.45}),0,0,0,96);disc.rotation.x=Math.PI/2;
+add(mir,new THREE.TorusGeometry(1.52,.1,20,120),gold,0,0,.02);
+add(mir,new THREE.TorusGeometry(1.34,.045,16,120),new THREE.MeshBasicMaterial({color:0xfff3f8}),0,0,.07);
+tube(g,[[.1,.05,-1.5],[.1,.4,-1.52],[.1,.65,-1.4]],.07,gold,20);lathe(g,[[0,0],[.55,0],[.5,.07],[.12,.12],[0,.12]],gold,.1,0,-1.5);
+/* kelímek krému s otevřeným víčkem */
+lathe(g,[[0,0],[.56,0],[.64,.08],[.64,.5],[.56,.56],[0,.56]],white,-1.45,0,.35);
+cyl(g,.6,.6,.14,gold,-1.45,.6,.35,64);
+const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*7,rr=.5*(1-i/135);pts.push([-1.45+Math.cos(a)*rr,.68+i/120*.2,.35+Math.sin(a)*rr])}tube(g,pts,.085,M(0xffe3ea,.35,0,{sheen:1}),300);
+const lid=cyl(g,.62,.62,.22,gold,-2.15,.17,1.25,64);lid.rotation.set(.0,0,.14);
+/* sérum s kapátkem */
+lathe(g,[[0,0],[.34,0],[.38,.06],[.38,1.05],[.3,1.22],[.15,1.28],[.15,1.4],[0,1.4]],M(0xf2a0bd,.04,0,{transparent:true,opacity:.8,clearcoat:1,envMapIntensity:2}),1.55,0,-.35);
+cyl(g,.2,.2,.24,gold,1.55,1.5,-.35);lathe(g,[[0,0],[.13,0],[.15,.2],[.12,.36],[0,.42]],black,1.55,1.62,-.35);
+cyl(g,.035,.02,.9,M(0xffffff,.05,0,{transparent:true,opacity:.5}),1.55,.9,-.35,16);
+/* přístroj na permanentní make-up ve stojánku */
+lathe(g,[[0,0],[.42,0],[.4,.12],[.22,.2],[.17,.34],[0,.34]],black,.55,0,.7);
+const pen=new THREE.Group();pen.position.set(.55,.3,.7);pen.rotation.set(-.12,0,-.3);g.add(pen);
+lathe(pen,[[0,0],[.1,0],[.14,.1],[.15,.55],[.165,.6],[.165,1.45],[.14,1.52],[.12,1.55],[0,1.55]],gold);
+for(let i=0;i<7;i++)add(pen,new THREE.TorusGeometry(.152,.012,8,48),black,0,.2+i*.055,0).rotation.x=Math.PI/2;
+lathe(pen,[[0,0],[.12,0],[.09,.18],[.045,.3],[.012,.34],[0,.34]],white,0,1.55,0);cyl(pen,.006,.002,.16,M(0xdddddd,.2,1),0,1.96,0,10);
+tube(g,[[.55-.0,.33,.7],[.75,.04,1.1],[1.4,.04,1.3],[2.0,.04,.85],[2.6,.04,.2]],.028,black,80);
+/* pigmenty */
+[[0xb0504a,1.35,1.55],[0x6b3a2e,1.85,1.25],[0xd4627f,2.25,.8]].forEach(([col,x,z])=>{
+ lathe(g,[[0,0],[.19,0],[.21,.04],[.21,.42],[.14,.52],[0,.52]],M(col,.15,0,{clearcoat:1}),x,0,z,40);cyl(g,.13,.14,.16,black,x,.6,z,32);cyl(g,.213,.213,.18,white,x,.24,z,40)});
+/* štětec a rtěnka */
+const br=new THREE.Group();br.position.set(-.35,.09,1.75);br.rotation.set(0,.35,Math.PI/2);g.add(br);
+lathe(br,[[0,-.9],[.05,-.88],[.085,0],[.07,.05],[0,.05]],black);cyl(br,.09,.075,.3,gold,0,.2,0,32);lathe(br,[[0,0],[.09,0],[.14,.18],[.11,.34],[.03,.48],[0,.5]],M(0xc98a72,.8,0,{sheen:1}),0,.35,0,40);
+cyl(g,.2,.2,.55,black,-2.3,.28,-.55,48);cyl(g,.17,.17,.3,gold,-2.3,.68,-.55,48);
+lathe(g,[[0,0],[.14,0],[.14,.28],[.1,.4],[0,.46]],rose,-2.3,.82,-.55,40);
+/* třpyt */
+const N=80,pos=new Float32Array(N*3);for(let i=0;i<N;i++)pos.set([(Math.random()-.5)*9,Math.random()*5,(Math.random()-.5)*4-1],i*3);
 const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xfff0f8,size:.07,transparent:true,opacity:.8,sizeAttenuation:true}));scene.add(pts);
-let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
- if(w>860){cam.setViewOffset(w,h,-w*.2,0,w,h);cam.position.set(0,.8,23)}else{cam.clearViewOffset();cam.position.set(0,.8,19)}
- cam.lookAt(0,.8,0);cam.updateProjectionMatrix()}
-size();addEventListener('resize',size);
-const clock=new THREE.Clock();
-function set(t){g.rotation.y=Math.sin(t*.5)*.4+mx*.6;g.rotation.x=my*.3+Math.sin(t*.6)*.04;g.position.y=Math.sin(t*.8)*.1;pts.rotation.y=t*.03}
-function frame(){const t=clock.getElapsedTime();if(!reduce)set(t);r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
-set(.4);frame();
-}
+const spk=new THREE.Points(pg,new THREE.PointsMaterial({color:0xfff0f8,size:.035,transparent:true,opacity:.75}));scene.add(spk);
+run(o,host,{w:6.6,h:4.7,look:[0,1.35,0],el:.27,reg:(w,h)=>w>860?[.24,.48,.8]:[0,.98,.97]},(t,sx)=>{
+ g.rotation.y=Math.sin(t*.22)*.2+sx*.45;spk.position.y=Math.sin(t*.4)*.15;spk.rotation.y=Math.sin(t*.1)*.1});
+}catch(e){console.warn(e);top_.classList.add('nogl')}
 </script>
 </body>
 </html>

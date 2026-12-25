@@ -28,6 +28,7 @@ textarea{min-height:110px;resize:vertical}
 .bigcall{white-space:normal;text-align:center;padding:12px 20px;line-height:1.25;max-width:100%}
 .fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
 @media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+html,body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 :root{--bg:#0e0b1f;--bg2:#171233;--ink:#ece9ff;--mute:#a49fc9;--glow:#8f7bff;--cy:#5ee6ff;--amber:#ffc15e;--focus:#5ee6ff;--strip-bg:#251d55;--strip-fg:#d9d3ff;--fab-bg:#8f7bff;--fab-fg:#0e0b1f}
@@ -76,6 +77,7 @@ footer{padding:22px clamp(16px,4vw,60px);font-size:14px;color:var(--mute);border
 @media(max-width:900px){.cards{grid-template-columns:1fr}.two,.cg{grid-template-columns:1fr}.panel{position:relative;right:auto;bottom:auto;margin:20px 16px 20px;max-width:none}.hero{min-height:0;display:flex;flex-direction:column}.nav{order:1}.hero .stage{order:2;height:300px;position:relative;inset:auto}.txt{order:3}.panel{order:4}.txt{margin:10px 16px 0;padding-bottom:20px}.nav{padding-bottom:8px}.cap3{display:none}}
 @media(max-width:480px){.logo{font-size:19px}.tel{padding:0 14px;font-size:14px}.bigtel{font-size:6.6vw}}
 
+@media(min-width:901px){.hero .stage canvas{-webkit-mask-image:linear-gradient(90deg,transparent 24%,#000 46%);mask-image:linear-gradient(90deg,transparent 24%,#000 46%)}}
 </style>
 </head>
 <body>
@@ -87,7 +89,7 @@ footer{padding:22px clamp(16px,4vw,60px);font-size:14px;color:var(--mute);border
  <p class="lead">Odtahová služba a autodoprava. Převážíme zboží, materiál, vozidla i další techniku po celé ČR a v rámci EU.</p>
  <div class="btns"><a class="btn" href="tel:+420775722843">Zavolat nonstop</a><a class="btn o" href="#sluzby">Co nabízíme</a></div></div>
  <div class="panel"><b>Nonstop služba</b><span>Rychlost, spolehlivost a profesionální přístup.</span></div>
- <div class="cap3">3D souprava · pohněte myší</div>
+ <div class="cap3">3D odtahový vůz · pohněte myší</div>
 </div>
 <main>
 <section id="sluzby"><div class="wrap"><h2>Na čem nám záleží</h2><p class="sub">Naší prioritou je rychlost, spolehlivost a profesionální přístup.</p>
@@ -109,97 +111,104 @@ footer{padding:22px clamp(16px,4vw,60px);font-size:14px;color:var(--mute);border
 <a class="fab" href="tel:+420775722843" aria-label="Zavolat">Zavolat</a>
 
 <script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+function fitCam(cam,obj,w,h,dir,rx,ry,rw,rh){
+  cam.clearViewOffset();cam.aspect=w/h;cam.updateProjectionMatrix();
+  const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),dv=new THREE.Vector3(...dir).normalize();
+  let d=25,x0,x1,y0,y1;
+  for(let k=0;k<6;k++){cam.position.copy(c).addScaledVector(dv,d);cam.lookAt(c);cam.updateMatrixWorld();
+    x0=y0=1e9;x1=y1=-1e9;
+    for(let i=0;i<8;i++){const v=new THREE.Vector3(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).project(cam);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}
+    d*=Math.max((x1-x0)/2/rw,(y1-y0)/2/rh);}
+  cam.setViewOffset(w,h,((x0+x1)/4+.5)*w-rx*w,(.5-(y0+y1)/4)*h-ry*h,w,h);
+  return {c,d,dv};
+}
 const stage=document.getElementById('stage'),canvas=document.getElementById('c');
-try{
-const THREE=await import('three');
-const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
-const scene=new THREE.Scene();
-scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
-const camera=new THREE.PerspectiveCamera(34,1,.1,300);
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
-const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
-const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
-function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
- s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
- const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
- return sh(new THREE.Mesh(g,mat))}
-function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
-function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
-function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
-function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
-const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
-const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
-let pose=function(t){};
-// ===SITE===
-
-const wide=innerWidth>900;CFG.cam=wide?[-2.6,3.8,21.5]:[-1,3,18];CFG.camN=CFG.cam;CFG.look=wide?[-7.4,2.2,0]:[-3.4,.9,0];CFG.fov=34;CFG.fovN=34;CFG.rot=0;CFG.sway=.12;CFG.nAsp=0;CFG.tilt=.3;
-sun.color.set(0x8f9bff);sun.intensity=1.1;sun.position.set(-4,8,6);
-const white=M(0xf2f2f6,{roughness:.35,clearcoat:.8}),yel=M(0xffd21f,{roughness:.3,clearcoat:1}),glass=M(0x0f1626,{roughness:.05,metalness:.4,clearcoat:1}),blk=M(0x15151a,{roughness:.6}),tire=M(0x0d0d10,{roughness:.8,clearcoat:0}),rimm=M(0xb9bcc6,{metalness:.9,roughness:.3});
-const road=sh(new THREE.Mesh(new THREE.BoxGeometry(80,.2,7),M(0x1c1b2a,{roughness:.9,clearcoat:0})));road.position.set(0,-.1,0);world.add(road);
-const curb=rbox(80,.16,.5,.03,M(0x3a3860,{roughness:.8}),.02);curb.position.set(0,.0,-3.7);world.add(curb);const curb2=curb.clone();curb2.position.z=3.7;world.add(curb2);
-const ground=sh(new THREE.Mesh(new THREE.BoxGeometry(80,.1,30),M(0x0d0a22,{roughness:1,clearcoat:0})));ground.position.set(0,-.15,-14);world.add(ground);const g2=ground.clone();g2.position.set(0,-.15,18);world.add(g2);
-const dashes=[];for(let i=0;i<16;i++){const d=rbox(1.6,.02,.16,.02,M(0xe8e6ff,{roughness:.6,emissive:0x555577}),.005);d.position.set(0,.02,0);world.add(d);dashes.push(d)}
-// lamps
-const lamps=[];for(let i=0;i<7;i++){const g=new THREE.Group();const p=cyl(.06,.08,4.2,blk,12);p.position.y=2.1;g.add(p);const a=rbox(1.0,.06,.06,.02,blk,.01);a.position.set(.5,4.15,0);g.add(a);
- const hd=rbox(.5,.12,.3,.05,M(0xffe7b0,{emissive:0xffc15e,emissiveIntensity:3}),.02);hd.position.set(.95,4.05,0);g.add(hd);const gl=new THREE.Mesh(new THREE.ConeGeometry(1.4,4,24,1,true),new THREE.MeshBasicMaterial({color:0xffc15e,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending}));gl.position.set(.95,2.1,0);g.add(gl);
- g.position.set(0,0,-4.4);world.add(g);lamps.push(g)}
-// van
-const van=new THREE.Group();van.position.set(-1.6,0,0);world.add(van);
-const body=rbox(3.0,1.7,1.55,.22,white,.05);body.position.set(-.4,1.15,0);van.add(body);
-const nose=rbox(1.2,1.1,1.5,.2,white,.05);nose.position.set(1.4,.85,0);van.add(nose);
-const ws=rbox(.05,.75,1.2,.1,glass,.02);ws.position.set(1.55,1.45,0);ws.rotation.z=-.4;van.add(ws);
-for(const z of[-.78,.78]){const w=rbox(.9,.5,.04,.08,glass,.01);w.position.set(1.05,1.5,z);van.add(w)}
-const bump=rbox(.2,.25,1.55,.08,blk,.03);bump.position.set(2.05,.42,0);van.add(bump);
-const hl=[];for(const z of[-.55,.55]){const h=rbox(.1,.18,.3,.05,M(0xffffff,{emissive:0xfff2c8,emissiveIntensity:3}),.02);h.position.set(2.0,.78,z);van.add(h)}
-const beam=new THREE.Mesh(new THREE.ConeGeometry(1.2,5,24,1,true),new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:.1,depthWrite:false,blending:THREE.AdditiveBlending}));beam.rotation.z=-Math.PI/2;beam.position.set(4.6,.7,0);van.add(beam);
-const slight=new THREE.SpotLight(0xfff0c8,60,12,.5,.6,1.4);slight.position.set(2,.8,0);slight.target.position.set(7,0,0);van.add(slight,slight.target);
-for(const z of[-.8,.8]){const dd=new THREE.Mesh(new THREE.CircleGeometry(.17,24),M(0xff4fa0,{emissive:0xff4fa0,emissiveIntensity:.6}));dd.position.set(-.1,1.5,z*1.0);if(z<0)dd.rotation.y=Math.PI;van.add(dd)}
-const wheels=[];for(const [x,z] of[[1.2,-.8],[1.2,.8],[-1.2,-.8],[-1.2,.8]]){const w=wheel(.42,.28,tire,rimm);w.position.set(x,.42,z);van.add(w);wheels.push(w)}
-// trailer
-const tr=new THREE.Group();tr.position.set(-6.1,0,0);world.add(tr);
-const deck=rbox(4.7,.14,1.9,.04,M(0x2b2b33,{roughness:.5,metalness:.5}),.03);deck.position.set(0,.62,0);tr.add(deck);
-const hitch=rbox(1.5,.1,.14,.03,blk,.02);hitch.position.set(2.8,.5,0);tr.add(hitch);
-for(const z of[-.95,.95]){const r=rbox(4.7,.08,.08,.02,rimm,.01);r.position.set(0,.76,z);tr.add(r)}
-const tw=[];for(const z of[-1.0,1.0]){const w=wheel(.38,.24,tire,rimm);w.position.set(-.3,.4,z);tr.add(w);tw.push(w)}
-const ramp=rbox(1.4,.06,1.5,.02,M(0x3a3a44,{metalness:.6,roughness:.4}),.01);ramp.position.set(-3.0,.45,0);ramp.rotation.z=.22;tr.add(ramp);
-// car
-const car=new THREE.Group();car.position.set(.1,.72,0);tr.add(car);
-const cb=rbox(3.3,.62,1.4,.25,yel,.05);cb.position.y=.55;car.add(cb);
-const cc=rbox(1.7,.5,1.25,.22,yel,.05);cc.position.set(-.1,1.05,0);car.add(cc);
-const cw=rbox(1.5,.34,1.28,.12,glass,.02);cw.position.set(-.1,1.07,0);car.add(cw);
-for(const x of[-1.0,1.0])for(const z of[-.72,.72]){const w=wheel(.3,.2,tire,rimm);w.position.set(x,.3,z);car.add(w)}
-const bq=new THREE.Mesh(new THREE.CircleGeometry(.12,20),M(0xff4fa0,{emissive:0xff4fa0,emissiveIntensity:.4}));bq.position.set(0,.72,.72);car.add(bq);
-// hitch link
-const link=rbox(.7,.08,.1,.02,blk,.01);link.position.set(-3.55,.5,0);world.add(link);
-// stars & moon
-const sp=[];for(let i=0;i<260;i++){sp.push((Math.random()-.5)*90,6+Math.random()*24,-18-Math.random()*20)}
-const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));world.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfd0ff,size:.12,sizeAttenuation:true})));
-const moon=new THREE.Mesh(new THREE.SphereGeometry(1.5,32,24),new THREE.MeshBasicMaterial({color:0xfff2d6}));moon.position.set(-14,12,-22);world.add(moon);
-scene.traverse(o=>{if(o.material&&o.material.envMapIntensity!==undefined)o.material.envMapIntensity=.22});
-pose=function(t){const v=7;
- dashes.forEach((d,i)=>{d.position.x=((i*5-t*v)%40+60)%40-20});
- lamps.forEach((g,i)=>{g.position.x=((i*8-t*v*.9)%56+84)%56-28});
- wheels.forEach(w=>w.rotation.z=-t*v/.42);tw.forEach(w=>w.rotation.z=-t*v/.38);
- van.position.y=Math.sin(t*9)*.012;tr.position.y=Math.sin(t*9+1)*.014;car.rotation.z=Math.sin(t*3)*.004;
-};
-
-// ===END===
-function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
- camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
-function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
-layout();addEventListener('resize',layout);
-let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
-function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
-const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
-step(1.4);stage.classList.add('ready');
-if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
-}catch(err){console.warn('3D se nepodařilo spustit',err)}
+try{
+const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(24,1,.5,300);
+const key=new THREE.DirectionalLight(0xe8ecff,2.6);key.position.set(5,9,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
+Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8});
+const rim=new THREE.DirectionalLight(0x9a6bff,2.4);rim.position.set(-7,5,-6);
+const warm=new THREE.PointLight(0xffb45a,35,14,1.6);warm.position.set(-3,4.5,-2.4);
+scene.add(key,rim,warm,new THREE.HemisphereLight(0x8f95ff,0x1a1433,.8));
+const world=new THREE.Group();scene.add(world);const rig=new THREE.Group();world.add(rig);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.35,metalness:.2,envMapIntensity:.55},o));
+function add(g,m,x,y,z,p=rig){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;}
+const rb=(w,h,d,rr=.04)=>new RoundedBoxGeometry(w,h,d,4,Math.min(rr,w/2.1,h/2.1,d/2.1));
+const white=M(0xeef0f7,{clearcoat:1,clearcoatRoughness:.07}),violet=M(0x7b5cff,{clearcoat:1}),cyan=M(0x58d6ff,{emissive:0x1f7fae,emissiveIntensity:.5}),
+ yellow=M(0xffbf1f,{clearcoat:1,clearcoatRoughness:.08}),glass=M(0x16223c,{roughness:.04,metalness:.75,envMapIntensity:1.3}),black=M(0x17171f,{roughness:.6}),
+ steel=M(0x9aa0b4,{metalness:.95,roughness:.28,envMapIntensity:.9}),deckM=M(0x4a4c60,{metalness:.7,roughness:.4}),
+ lw=M(0xffffff,{emissive:0xfff0c4,emissiveIntensity:2}),lr=M(0xff3b30,{emissive:0xff1e14,emissiveIntensity:1.4}),amber=M(0xffa21a,{emissive:0xff8a00,emissiveIntensity:1.6}),amber2=amber.clone();
+function ext(pts,depth,bev,mat,p){const s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);
+ for(const q of pts.slice(1)){if(q[0]==='a')s.absarc(q[1],q[2],q[3],Math.PI,0,true);else if(q.length===4)s.quadraticCurveTo(...q);else s.lineTo(...q);}
+ const g=new THREE.ExtrudeGeometry(s,{depth:depth-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.6,bevelOffset:-bev*.6,bevelSegments:6,curveSegments:32});g.translate(0,0,-(depth-2*bev)/2);return add(g,mat,0,0,0,p);}
+const wheels=[];
+function wheel(x,y,z,R,p=rig){const g=new THREE.Group();g.position.set(x,y,z);p.add(g);const s=Math.sign(z),spin=new THREE.Group();g.add(spin);wheels.push({spin,R});
+ const t=add(new THREE.LatheGeometry([[R*.6,-.15],[R*.87,-.16],[R*.97,-.12],[R,-.04],[R*.96,-.02],[R*.96,.02],[R,.04],[R*.97,.12],[R*.87,.16],[R*.6,.15]].map(q=>new THREE.Vector2(...q)),56),black,0,0,0,g);t.rotation.x=Math.PI/2;
+ const d=add(new THREE.CylinderGeometry(R*.62,R*.62,.22,40),M(0x2a2b38,{metalness:.8}),0,0,0,g);d.rotation.x=Math.PI/2;
+ add(new THREE.TorusGeometry(R*.59,R*.06,12,48),steel,0,0,s*.13,g);
+ for(let k=0;k<6;k++){const h=new THREE.Group();h.rotation.z=k*Math.PI/3;spin.add(h);add(rb(R*.14,R*.54,.04,.015),steel,0,R*.3,s*.12,h);}
+ const c=add(new THREE.SphereGeometry(R*.19,24,16),steel,0,0,s*.12,g);c.scale.z=.6;}
+function fender(x,y,z,R){add(new THREE.TorusGeometry(R,.06,12,40,Math.PI),black,x,y,z);}
+// kabina odtahového vozu (míří doprava)
+ext([[1.5,.6],['a',2.75,.5,.66],[3.72,.6],[3.88,.62,3.88,.9],[3.86,1.45],[3.82,1.65,3.55,1.72],[3.25,1.8],[2.75,2.55],[2.62,2.72,2.4,2.72],[1.75,2.72],[1.5,2.72,1.5,2.45]],2.1,.2,white);
+ext([[2.3,1.82],[2.3,2.5],[2.66,2.5],[3.08,1.82]],2.14,.02,glass);
+ext([[3.3,1.8],[2.82,2.54],[2.72,2.52],[3.18,1.78]],1.84,.015,glass);
+for(const s of[-1,1]){const z=s*1.065;
+ add(rb(.012,1.75,.012,.004),black,2.2,1.6,z);add(rb(.2,.055,.04,.015),black,2.4,1.55,z);
+ add(rb(2.1,.14,.02,.008),violet,2.55,1.2,z);add(rb(1.3,.045,.022,.008),cyan,2.15,1.04,z);
+ add(rb(.07,.06,.3,.02),black,3.2,1.85,s*1.18);add(rb(.14,.46,.14,.05),black,3.22,1.98,s*1.34);
+ add(rb(.14,.2,.42,.06),lw,3.86,1.12,s*.66);add(rb(.1,.09,.2,.03),amber,3.88,.93,s*.78);
+ wheel(2.75,.52,s*.94,.54);fender(2.75,.5,s*1.02,.66);}
+add(rb(.3,.34,2.14,.1),black,3.8,.68,0);add(rb(.06,.34,1.0,.02),black,3.9,1.22,0);
+for(let i=0;i<3;i++)add(rb(.03,.03,.9,.01),steel,3.93,1.12+i*.1,0);
+add(rb(1.1,.1,1.5,.04),black,2.15,2.78,0);const b1=add(rb(.34,.18,.5,.08),amber,2.15,2.9,-.45),b2=add(rb(.34,.18,.5,.08),amber2,2.15,2.9,.45);
+// rám a kola vzadu
+add(rb(6.2,.24,1.0,.05),black,-.9,.72,0);
+for(const x of[-1.75,-2.95])for(const s of[-1,1]){wheel(x,.5,s*.96,.5);fender(x,.5,s*1.05,.61);}
+add(rb(.9,.45,.45,.12),steel,.45,.62,.82);
+// sklopná plošina s autem
+const bed=new THREE.Group();bed.position.set(-1.3,1.22,0);bed.rotation.z=.045;rig.add(bed);
+add(rb(5.5,.18,2.25,.05),deckM,0,0,0,bed);
+for(const s of[-1,1]){add(rb(5.5,.16,.1,.03),violet,0,.1,s*1.12,bed);add(rb(5.4,.04,.02,.008),cyan,0,-.03,s*1.135,bed);
+ for(let i=0;i<8;i++)add(rb(.12,.06,.03,.01),amber,-2.4+i*.69,-.06,s*1.14,bed);
+ add(rb(.08,.12,.34,.02),lr,-2.78,-.06,s*.82,bed);}
+add(rb(.12,.9,2.2,.04),white,2.7,.52,0,bed);
+for(let i=0;i<22;i++)add(rb(.08,.02,1.9,.008),steel,-2.55+i*.24,.1,0,bed);
+const drum=add(new THREE.CylinderGeometry(.14,.14,.6,24),steel,2.45,.25,0,bed);drum.rotation.x=Math.PI/2;
+// naložené auto (hatchback)
+const car=new THREE.Group();car.position.set(-.35,.1,0);bed.add(car);
+ext([[-1.85,.3],['a',-1.2,.32,.42],[.78,.3],['a',1.2,.32,.42],[1.78,.3],[1.98,.32,1.96,.55],[1.92,.74],[1.84,.86,1.6,.9],[.85,1.0],[-1.7,1.04],[-1.95,1.0,-1.92,.72],[-1.9,.3,-1.85,.3]],1.62,.18,yellow,car);
+ext([[-1.82,1.0],[-1.55,1.55],[-1.45,1.66,-1.2,1.66],[-.05,1.66],[.28,1.66,.45,1.52],[1.05,.96]],1.42,.15,yellow,car);
+ext([[-1.6,1.08],[-1.38,1.52],[-.62,1.53],[-.62,1.08]],1.46,.02,glass,car);
+ext([[-.5,1.08],[-.5,1.53],[-.05,1.53],[.18,1.53,.3,1.42],[.72,1.07]],1.46,.02,glass,car);
+ext([[.42,1.56],[.5,1.55],[1.05,1.02],[.95,1.02]],1.22,.015,glass,car);
+for(const s of[-1,1]){const z=s*.815;add(rb(.012,.6,.008,.003),black,-.56,.72,z,car);add(rb(.16,.04,.03,.012),black,-.3,.88,z,car);
+ add(rb(.09,.13,.36,.04),lw,1.92,.72,s*.5,car);add(rb(.08,.24,.2,.03),lr,-1.9,.86,s*.66,car);
+ wheel(-1.2,.32,s*.74,.33,car);wheel(1.2,.32,s*.74,.33,car);}
+const cable=add(new THREE.CylinderGeometry(.015,.015,1,8),steel,0,0,0,bed);{const a=new THREE.Vector3(2.45,.34,0),b=new THREE.Vector3(1.6,.55,0),d=b.clone().sub(a);cable.scale.y=d.length();cable.position.copy(a).addScaledVector(d,.5);cable.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());}
+// silnice a lampy
+const road=add(new THREE.BoxGeometry(60,.16,5.2),M(0x25233a,{roughness:.85,envMapIntensity:.2}),0,-.09,0,world);road.castShadow=false;
+for(const z of[-2.62,2.62])add(rb(60,.05,.12,.01),M(0x8c7dff,{emissive:0x5a48d8,emissiveIntensity:.9}),0,.0,z,world);
+const dashes=[];for(let i=0;i<16;i++)dashes.push(add(rb(1.2,.012,.12,.004),M(0xdcd8ff,{emissive:0x55517a}),0,.0,2.0,world));
+for(const x of[-7,-1,5,11]){add(new THREE.CylinderGeometry(.05,.07,4,12),deckM,x,2,-3.1,world);add(rb(.1,.07,.8,.02),deckM,x,4,-2.75,world);add(rb(.4,.1,.3,.04),M(0xffe9b8,{emissive:0xffc15e,emissiveIntensity:2.4}),x,3.93,-2.4,world);}
+let mx=0,sx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+function pose(t){const v=5;dashes.forEach((d,i)=>d.position.x=((i*3-t*v)%48+72)%48-24);
+ wheels.forEach(w=>{if(w.R>.4)w.spin.rotation.z=-t*v/w.R;});
+ const on=Math.sin(t*7)>0;amber.emissiveIntensity=on?2.6:.3;amber2.emissiveIntensity=on?.3:2.6;warm.intensity=35;
+ rig.position.y=Math.sin(t*9)*.008;}
+pose(.2);world.rotation.y=-.42;
+function size(){const w=stage.clientWidth||1,h=stage.clientHeight||1;r.setSize(w,h,false);const wide=innerWidth>900;const keep=world.rotation.y;world.rotation.y=-.42;world.updateMatrixWorld(true);
+ fitCam(cam,rig,w,h,[.08,.2,1],wide?.69:.5,wide?.53:.52,wide?.56:.94,wide?.52:.84);world.rotation.y=keep;r.render(scene,cam);}
+size();new ResizeObserver(size).observe(stage);stage.classList.add('ready');
+if(!reduce){const c=new THREE.Clock();r.setAnimationLoop(()=>{const t=c.getElapsedTime();sx+=(mx-sx)*.05;world.rotation.y=-.42+sx*.35+Math.sin(t*.2)*.06;pose(t+.2);r.render(scene,cam);});}
+}catch(e){console.warn('3D se nepodařilo spustit',e)}
 </script>
 </body>
 </html>

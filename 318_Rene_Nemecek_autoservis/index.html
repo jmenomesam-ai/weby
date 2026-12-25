@@ -34,7 +34,7 @@ nav a:hover{color:var(--blue)}
 .hero{padding:56px 0 40px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.35;mask-image:radial-gradient(60% 60% at 50% 45%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(60% 60% at 50% 45%,#000 30%,transparent 75%);pointer-events:none}
 .tag{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 16px}
-.hero h1{font-size:clamp(36px,4.8vw,62px);line-height:1.08;font-weight:600;max-width:880px;margin:22px auto 0}
+.hero h1{text-wrap:balance;font-size:clamp(36px,4.8vw,62px);line-height:1.08;font-weight:600;max-width:1040px;margin:22px auto 0}
 .hero h1 span{color:var(--blue)}
 .orb{position:relative;width:min(620px,86vw);aspect-ratio:1;margin:34px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffffff 0%,#e6effb 55%,#cfe0f6 100%);border:1px solid var(--line);box-shadow:0 40px 80px rgba(15,42,74,.16),inset 0 0 0 14px rgba(255,255,255,.55);overflow:hidden}
 .orb canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
@@ -66,7 +66,8 @@ nav a:hover{color:var(--blue)}
 .t .no{position:absolute;right:22px;top:18px;font-family:"Sora";font-size:13px;color:var(--blue);font-weight:600}
 .t:first-child .no{color:#8fb4ea}
 
-.solo{max-width:640px;margin-top:40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.info b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;font-family:Sora;color:var(--blue);margin-bottom:16px}
 .info{background:var(--sky);border:1px solid var(--line);border-radius:22px;padding:30px}
 .info h3{font-size:22px;margin-bottom:8px}
 
@@ -102,7 +103,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .ring{inset:-10px}
   .lead{font-size:18px}
   .sec{padding:76px 0}
-  .trio{grid-template-columns:1fr}
+  .trio,.steps{grid-template-columns:1fr}
   .t{padding:28px 22px}
   .contact{margin:0 10px;border-radius:24px;padding:64px 0}
   .cbox{padding:24px 20px}.cbox p{font-size:21px}
@@ -186,7 +187,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="kick">Servis</div>
     <h2>Autoservis v Polešovicích</h2>
-    <div class="info solo"><h3>Než přijedete, zavolejte</h3><p>Domluvíme se, co je s vozem potřeba, a najdeme termín.</p></div>
+    <div class="steps">
+      <div class="info"><b>1</b><h3>Zavolejte</h3><p>Řekněte nám, jaký vůz máte a co se mu stalo.</p></div>
+      <div class="info"><b>2</b><h3>Domluvíme se</h3><p>Probereme, co je potřeba, a najdeme termín.</p></div>
+      <div class="info"><b>3</b><h3>Přivezte vůz</h3><p>Dílnu najdete na adrese Polešovice 786.</p></div>
+    </div>
   </div>
 </section>
 
@@ -217,12 +222,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const host=document.getElementById('stage');
 if(!document.documentElement.classList.contains('no3d')){
 try{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 host.prepend(renderer.domElement);
@@ -261,20 +267,52 @@ vg.translate(0,0,-.75);vg.computeVertexNormals();
 const paint=new THREE.MeshPhysicalMaterial({color:0xf3f6fa,metalness:.25,roughness:.3,clearcoat:1,clearcoatRoughness:.05});
 const van=new THREE.Group();van.position.y=.62;scene.add(van);
 const body=new THREE.Mesh(vg,paint);body.castShadow=true;body.receiveShadow=true;van.add(body);
-// skla
-const ws=new THREE.Shape();ws.moveTo(-1.6,1.0);ws.bezierCurveTo(-1.38,1.48,-1.18,1.66,-.88,1.68);ws.lineTo(-.25,1.69);ws.lineTo(-.25,1.0);ws.lineTo(-1.6,1.0);
-const wg=new THREE.ExtrudeGeometry(ws,{depth:1.5,bevelEnabled:true,bevelThickness:.175,bevelSize:.02,bevelSegments:4,curveSegments:32});wg.translate(0,0,-.75);
-const glass=new THREE.MeshPhysicalMaterial({color:0x0f2a4a,metalness:.3,roughness:.06,clearcoat:1});
-van.add(new THREE.Mesh(wg,glass));
+const glass=new THREE.MeshPhysicalMaterial({color:0x162c46,metalness:.6,roughness:.05,clearcoat:1,envMapIntensity:1.4});
+const black=new THREE.MeshStandardMaterial({color:0x1b222b,roughness:.6,metalness:.2});
+const chrome=new THREE.MeshStandardMaterial({color:0xe7edf4,metalness:1,roughness:.16});
+const lampW=new THREE.MeshPhysicalMaterial({color:0xfff6dc,emissive:0xffedb8,emissiveIntensity:.55,roughness:.08,clearcoat:1});
+const lampR=new THREE.MeshPhysicalMaterial({color:0xc62f2f,emissive:0x7a1010,emissiveIntensity:.5,roughness:.12,clearcoat:1});
+const amber=new THREE.MeshPhysicalMaterial({color:0xf0a12c,roughness:.15,clearcoat:1});
+function rbox(w,h,d,r,mat,x,y,z){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r),mat);m.position.set(x,y,z);m.castShadow=true;van.add(m);return m;}
+function pane(pts,depth,mat){const sh=new THREE.Shape();sh.moveTo(...pts[0]);for(let i=1;i<pts.length;i++){const p=pts[i];p.length===4?sh.quadraticCurveTo(...p):sh.lineTo(...p);}
+ const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2,curveSegments:24});g.translate(0,0,-depth/2);const m=new THREE.Mesh(g,mat);van.add(m);return m;}
+// celni a bocni skla (presahuji karoserii jen o vlas)
+pane([[-1.78,1.04],[-1.42,1.52,-1.14,1.7],[-.95,1.8,-.72,1.8],[-.72,1.74],[-1.08,1.68,-1.34,1.42],[-1.64,1.04]],1.86,glass);
+pane([[-1.55,1.08],[-1.24,1.56,-1.0,1.67],[-.92,1.7,-.8,1.7],[-.42,1.7],[-.34,1.7,-.34,1.62],[-.34,1.08]],1.85,glass);
+pane([[-.24,1.08],[-.24,1.62],[-.24,1.7,-.16,1.7],[.34,1.7],[.42,1.7,.42,1.62],[.42,1.08]],1.85,glass);
+for(const s of[-1,1]){const z=s*.915;
+ // spary dveri, listy, kliky
+ for(const [x,h,y] of[[-1.62,.66,.62],[-.29,1.55,1.02],[.52,1.55,1.02],[1.93,1.3,1.15]]) rbox(.016,h,.012,.005,black,x,y,z);
+ rbox(1.5,.016,.012,.005,black,1.22,1.42,z);
+ rbox(1.76,.13,.05,.02,black,0,.27,z);
+ rbox(4.3,.018,.014,.006,chrome,.02,.82,z);
+ rbox(.17,.05,.035,.012,chrome,-.5,.96,z+s*.01);rbox(.17,.05,.035,.012,chrome,.3,.96,z+s*.01);
+ rbox(.14,.07,.04,.015,amber,-2.12,.56,z);
+ // zrcatka
+ rbox(.05,.05,.2,.02,black,-1.55,1.05,z+s*.09);rbox(.13,.3,.13,.055,black,-1.56,1.12,z+s*.22);
+ // lemy blatniku
+ for(const x of[-1.35,1.35]){const a=new THREE.Mesh(new THREE.TorusGeometry(.45,.048,14,48,Math.PI),black);a.position.set(x,.15,z-s*.01);van.add(a);}
+ // svetla
+ rbox(.14,.2,.4,.06,lampW,-2.37,.68,s*.57);
+ rbox(.09,.6,.17,.04,lampR,2.33,.98,s*.7);
+}
+rbox(.16,.26,1.82,.07,black,-2.35,.3,0);rbox(.14,.2,1.82,.06,black,2.32,.27,0);
+for(let i=0;i<4;i++)rbox(.04,.028,.6,.012,chrome,-2.43,.58+i*.065,0);
+rbox(.012,1.3,.016,.004,black,2.355,1.05,0);rbox(.04,.05,.17,.012,chrome,2.36,.85,.1);
+rbox(2.5,.05,.05,.02,chrome,.55,1.98,.58);rbox(2.5,.05,.05,.02,chrome,.55,1.98,-.58);
 // opraveny panel – modry "merici" povrch ktery se skenuje
-const scan=new THREE.Mesh(new THREE.PlaneGeometry(.03,1.9),new THREE.MeshBasicMaterial({color:0x5b9bff,transparent:true,opacity:.75,depthWrite:false}));
-const scan2=scan.clone();scan.position.z=.92;scan2.position.z=-.92;van.add(scan,scan2);
-// kola
-const tire=new THREE.MeshStandardMaterial({color:0x14181d,roughness:.85});
-const rimG=new THREE.LatheGeometry([[0,.0],[.1,.02],[.22,.05],[.27,.03],[.29,-.03]].map(p=>new THREE.Vector2(p[0],p[1])),56);rimG.rotateX(Math.PI/2);
-for(const x of [-1.35,1.35])for(const z of [-.86,.86]){const w=new THREE.Group();w.position.set(x,.15,z);
- const t=new THREE.Mesh(new THREE.TorusGeometry(.32,.13,28,64),tire);t.castShadow=true;w.add(t);
- const r=new THREE.Mesh(rimG,steel);r.scale.z=z>0?1:-1;w.add(r);van.add(w);}
+const scan=new THREE.Mesh(new THREE.PlaneGeometry(.035,1.75),new THREE.MeshBasicMaterial({color:0x5b9bff,transparent:true,opacity:.75,depthWrite:false}));
+const scan2=scan.clone();scan.position.set(0,1.0,.945);scan2.position.set(0,1.0,-.945);van.add(scan,scan2);
+// kola: pneumatika se vzorkem, disk s paprsky
+const tire=new THREE.MeshStandardMaterial({color:0x1a1e24,roughness:.82});
+const tireG=new THREE.LatheGeometry([[.25,-.13],[.34,-.14],[.405,-.125],[.43,-.085],[.435,-.07],[.42,-.06],[.435,-.05],[.438,-.012],[.422,0],[.438,.012],[.435,.05],[.42,.06],[.435,.07],[.43,.085],[.405,.125],[.34,.14],[.25,.13]].map(p=>new THREE.Vector2(p[0],p[1])),72);tireG.rotateX(Math.PI/2);
+const lipG=new THREE.TorusGeometry(.262,.022,16,64);
+for(const x of [-1.35,1.35])for(const s of [-1,1]){const w=new THREE.Group();w.position.set(x,.15,s*.87);
+ const t=new THREE.Mesh(tireG,tire);t.castShadow=true;w.add(t);
+ const back=new THREE.Mesh(new THREE.CircleGeometry(.26,48),black);back.position.z=s*.07;if(s<0)back.rotation.y=Math.PI;w.add(back);
+ const lip=new THREE.Mesh(lipG,chrome);lip.position.z=s*.125;w.add(lip);
+ for(let k=0;k<5;k++){const h=new THREE.Group();h.rotation.z=k*Math.PI*.4;const sp=new THREE.Mesh(new RoundedBoxGeometry(.07,.23,.035,3,.015),chrome);sp.position.set(0,.14,s*.11);h.add(sp);w.add(h);}
+ const hub=new THREE.Mesh(new THREE.SphereGeometry(.082,32,20),chrome);hub.scale.z=.55;hub.position.z=s*.125;w.add(hub);van.add(w);}
 // merici body + linky pod vozem
 const dotM=new THREE.MeshBasicMaterial({color:0x2f6fd6});
 const pts=[[-1.9,-.7],[-1.9,.7],[0,-.7],[0,.7],[1.9,-.7],[1.9,.7]];
@@ -293,9 +331,9 @@ function frame(t){
   const sx=reduce?.4:Math.sin(t*.55)*2.15;
   scan.position.x=scan2.position.x=sx;
   dots.forEach((d,i)=>{const near=Math.max(0,1-Math.abs(d.position.x-sx)/.7);d.scale.setScalar(1+near*.9);});
-  const lift=reduce?0:(Math.sin(t*.4)*.5+.5)*.05;van.position.y=.62+lift;
+  const lift=reduce?0:(Math.sin(t*.4)*.5+.5)*.04;van.position.y=.62+lift;
   const ang=reduce?-.6:-.6+t*.12;
-  const R=10.2;
+  const R=10.6;
   cam.position.set(Math.sin(ang+mx*.4)*R,4.1-my*.8,Math.cos(ang+mx*.4)*R);cam.lookAt(0,1.0,0);
   renderer.render(scene,cam);
 }

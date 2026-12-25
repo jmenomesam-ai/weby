@@ -44,7 +44,7 @@ h1 em{font-style:italic;color:var(--sage-d);font-weight:300}
 .btn-main:hover{background:var(--sage-d)}
 .btn-soft{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn-soft:hover{border-color:var(--oak-d)}
-.stage{position:relative;aspect-ratio:1/1.02;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#f4f1ea,#e9e4d8);box-shadow:0 40px 80px -40px rgba(60,55,40,.35)}
+.stage{position:relative;aspect-ratio:1/1.02;border-radius:28px;overflow:hidden;background:radial-gradient(90% 80% at 55% 30%,#5b7866,#2a3f33 75%);box-shadow:0 40px 80px -40px rgba(60,55,40,.35)}
 .stage canvas{display:block;width:100%!important;height:100%!important}
 .stage .fallback{position:absolute;inset:0;display:none}
 .stage.nogl .fallback{display:block}
@@ -197,94 +197,78 @@ footer{padding:28px 0 100px;font-size:14px;color:var(--muted)}
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+function fitCam(cam,obj,w,h,dir,rx,ry,rw,rh){
+  cam.clearViewOffset();cam.aspect=w/h;cam.updateProjectionMatrix();
+  const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),dv=new THREE.Vector3(...dir).normalize();
+  let d=25,x0,x1,y0,y1;
+  for(let k=0;k<6;k++){cam.position.copy(c).addScaledVector(dv,d);cam.lookAt(c);cam.updateMatrixWorld();
+    x0=y0=1e9;x1=y1=-1e9;
+    for(let i=0;i<8;i++){const v=new THREE.Vector3(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).project(cam);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}
+    d*=Math.max((x1-x0)/2/rw,(y1-y0)/2/rh);}
+  cam.setViewOffset(w,h,((x0+x1)/4+.5)*w-rx*w,(.5-(y0+y1)/4)*h-ry*h,w,h);
+  return {c,d,dv};
+}
 const stage = document.getElementById('stage');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  if (!renderer.getContext()) throw new Error('no gl');
-} catch (e) { stage.classList.add('nogl'); throw e; }
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { stage.classList.add('nogl'); throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-const pm = new THREE.PMREMGenerator(renderer);
-scene.environment = pm.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-cam.position.set(4.4, 2.5, 6.2);
-
-const key = new THREE.DirectionalLight(0xfff3e0, 2.2);
-key.position.set(4, 7, 5); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004;
-Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
-scene.add(key, new THREE.HemisphereLight(0xffffff, 0xd9c2a0, 0.5));
-
-// light oak floor with subtle plank lines
-const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
-const g = cv.getContext('2d'); g.fillStyle = '#d8c09c'; g.fillRect(0, 0, 512, 512);
-for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? 'rgba(170,130,80,.10)' : 'rgba(255,240,215,.12)'; g.fillRect(0, i * 64, 512, 64); g.fillStyle = 'rgba(120,90,50,.22)'; g.fillRect(0, i * 64, 512, 1.5); }
-for (let i = 0; i < 400; i++) { g.fillStyle = 'rgba(140,100,60,.05)'; g.fillRect(Math.random() * 512, Math.random() * 512, 60 + Math.random() * 120, 1); }
-const ft = new THREE.CanvasTexture(cv); ft.colorSpace = THREE.SRGBColorSpace; ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(3, 3);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: .7 }));
-floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-
-const wall = new THREE.Group(); scene.add(wall);
-const steel = new THREE.MeshPhysicalMaterial({ color: 0xc8ccd1, metalness: .85, roughness: .32, clearcoat: .3 });
-function cProfile(w, d, t, len) {
-  const s = new THREE.Shape();
-  s.moveTo(0, 0); s.lineTo(w, 0); s.lineTo(w, d); s.lineTo(w - t, d); s.lineTo(w - t, t); s.lineTo(t, t); s.lineTo(t, d); s.lineTo(0, d); s.closePath();
-  const geo = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: true, bevelThickness: .004, bevelSize: .003, bevelSegments: 3, curveSegments: 4 });
-  geo.translate(-w / 2, -d / 2, -len / 2); return geo;
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(28, 1, 0.5, 100);
+const key = new THREE.DirectionalLight(0xfff0da, 1.7); key.position.set(3.5, 5, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004; key.shadow.normalBias=.02;
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 });
+scene.add(key, new THREE.HemisphereLight(0xdfeee4, 0x3b2f20, 0.35));
+const room = new THREE.Group(); scene.add(room);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.8,envMapIntensity:.45},o));
+function add(g,m,x,y,z,p=room){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;}
+const rb=(w,h,d,r=.012)=>new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2.1,h/2.1,d/2.1));
+const plaster=M(0xf1ece1), nicheM=M(0xd9c2a0), steel=M(0xc4ccd2,{metalness:.95,roughness:.28,envMapIntensity:1}), sage=M(0x8fa58e), terra=M(0xb8704e,{roughness:.6}),
+      cream=M(0xf6f0e2,{roughness:.35,clearcoat:.6}), ink=M(0x24302a,{roughness:.5}), led=M(0xffdca0,{emissive:0xffb45a,emissiveIntensity:2.4});
+// dubová podlaha z prken
+for(let i=0;i<14;i++){const c=new THREE.Color(0xb58a58).offsetHSL(0,0,(i*37%11-5)*.008);add(rb(5.4,.1,.21,.006),M(c,{roughness:.5,clearcoat:.3}),0,-.05,-.5+i*.215);}
+// stěna s obloukovými nikami
+const H=2.9;
+const s=new THREE.Shape();s.moveTo(-2.7,0);s.lineTo(1.05,0);s.lineTo(1.05,H);s.lineTo(-2.7,H);s.closePath();
+function arch(x,y,w,h){const p=new THREE.Path();p.moveTo(x-w/2,y);p.lineTo(x+w/2,y);p.lineTo(x+w/2,y+h-w/2);p.absarc(x,y+h-w/2,w/2,0,Math.PI,false);p.lineTo(x-w/2,y);return p;}
+const niches=[[-2.0,.75,.8,1.35],[-.85,.45,.95,2.05],[.35,1.15,.72,1.2]];
+for(const n of niches)s.holes.push(arch(...n));
+add(new THREE.ExtrudeGeometry(s,{depth:.34,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3,curveSegments:48}),plaster,0,0,-.62);
+add(rb(3.75,H,.06),nicheM,-.825,H/2,-.66);
+for(const [x,y,w,h] of niches){
+  add(rb(w-.03,.05,.36,.008),M(0xc59b68,{roughness:.45,clearcoat:.4}),x,y+.025,-.45);
+  const c=new THREE.CatmullRomCurve3(arch(x,y+.08,w-.07,h-.12).getPoints(40).slice(1,-1).map(p=>new THREE.Vector3(p.x,p.y,-.585)));
+  add(new THREE.TubeGeometry(c,100,.012,8),led,0,0,0);
+  const pl=new THREE.PointLight(0xffb766,1.1,2,1.6);pl.position.set(x,y+h*.6,-.3);room.add(pl);
 }
-const W = 2.4, H = 2.5;
-const studGeo = cProfile(.1, .05, .012, H);
-const xs = [-1.2, -.6, 0, .6, 1.2];
-xs.forEach(x => { const m = new THREE.Mesh(studGeo, steel); m.rotation.x = Math.PI / 2; m.rotation.z = Math.PI / 2; m.position.set(x, H / 2 + .03, 0); m.castShadow = m.receiveShadow = true; wall.add(m); });
-const trackGeo = cProfile(.1, .05, .012, W + .1);
-[[.025, 0], [H + .035, Math.PI]].forEach(([y, r]) => { const m = new THREE.Mesh(trackGeo, steel); m.rotation.set(0, Math.PI / 2, r); m.position.set(0, y, 0); m.castShadow = true; wall.add(m); });
-
-// mineral wool (sage, soft)
-const wool = new THREE.MeshStandardMaterial({ color: 0xa9b9a4, roughness: 1 });
-for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new RoundedBoxGeometry(.56, H - .12, .07, 4, .03), wool); m.position.set(.3 + i * .6, H / 2 + .03, 0); m.castShadow = true; wall.add(m); }
-
-// gypsum boards
-const boardMat = new THREE.MeshPhysicalMaterial({ color: 0xf5f3ee, roughness: .85, sheen: .3, sheenColor: new THREE.Color(0xffffff) });
-const boardGeo = new RoundedBoxGeometry(1.18, H - .04, .0125 * 2.2, 3, .008);
-const b1 = new THREE.Mesh(boardGeo, boardMat); b1.position.set(-.6, H / 2 + .03, .056); b1.castShadow = b1.receiveShadow = true; wall.add(b1);
-const b2 = new THREE.Mesh(boardGeo, boardMat); b2.castShadow = b2.receiveShadow = true; wall.add(b2);
-// screws on board 1
-const screwGeo = new THREE.CylinderGeometry(.009, .009, .004, 16); const screwMat = new THREE.MeshStandardMaterial({ color: 0x3a3a3a, metalness: .6, roughness: .4 });
-[-1.2, -.6, 0].forEach(x => { for (let y = .25; y < H; y += .38) { const s = new THREE.Mesh(screwGeo, screwMat); s.rotation.x = Math.PI / 2; s.position.set(x + (x === -1.2 ? .02 : x === 0 ? -.02 : 0), y, .07); wall.add(s); } });
-// a spare board leaning + a profile on the floor for context
-const lean = new THREE.Mesh(new RoundedBoxGeometry(1.0, 1.7, .03, 3, .008), boardMat); lean.position.set(2.15, .84, .7); lean.rotation.set(-.0, -.5, .12); lean.castShadow = lean.receiveShadow = true; scene.add(lean);
-const lyingProfile = new THREE.Mesh(cProfile(.1, .05, .012, 1.8), steel); lyingProfile.position.set(1.2, .03, 1.6); lyingProfile.rotation.set(0, 1.25, 0); lyingProfile.castShadow = true; scene.add(lyingProfile);
-// trowel-like tool: rounded handle (lathe)
-const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new THREE.Vector2(.03 + .012 * Math.sin(t * Math.PI), t * .24)); }
-const handle = new THREE.Mesh(new THREE.LatheGeometry(pts, 32), new THREE.MeshPhysicalMaterial({ color: 0xb8976b, roughness: .45, clearcoat: .6 }));
-const blade = new THREE.Mesh(new RoundedBoxGeometry(.36, .012, .14, 3, .005), new THREE.MeshPhysicalMaterial({ color: 0xdde1e5, metalness: 1, roughness: .2 }));
-const tool = new THREE.Group(); handle.position.y = .006; tool.add(handle, blade); tool.position.set(-1.6, .012, 1.4); tool.rotation.y = .6; handle.castShadow = blade.castShadow = true; scene.add(tool);
-
-wall.rotation.y = -.32; wall.position.x = -.2;
-const target = new THREE.Vector3(.1, 1.15, 0);
-let mx = 0, my = 0;
-addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; const narrow = cam.aspect < 1; cam.position.set(4.4, 2.5, narrow ? 7.4 : 6.2); cam.updateProjectionMatrix(); }
-addEventListener('resize', resize); resize();
-const clock = new THREE.Clock();
-function frame(t) {
-  // board 2 slides in from front-right, holds, repeats
-  const cyc = (t % 9) / 9; let k;
-  if (cyc < .35) k = 1 - Math.pow(1 - cyc / .35, 3); else if (cyc < .9) k = 1; else k = 1 - (cyc - .9) / .1;
-  k = reduce ? 1 : k;
-  b2.position.set(.6 + (1 - k) * 1.6, H / 2 + .03 + (1 - k) * .25, .056 + (1 - k) * 1.1);
-  b2.rotation.y = (1 - k) * -.55;
-  wall.rotation.y = -.32 + (reduce ? 0 : Math.sin(t * .25) * .06) + mx * .18;
-  cam.position.y = 2.5 - my * .5;
-  cam.lookAt(target);
-  renderer.render(scene, cam);
-}
-if (reduce) { frame(6); } else { renderer.setAnimationLoop(() => frame(clock.getElapsedTime() + 3.2)); }
+function vase(pts,m,x,y,z){return add(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),40),m,x,y,z);}
+vase([[0,0],[.1,0],[.16,.1],[.17,.22],[.07,.38],[.05,.46],[.07,.48]],terra,-2.12,.8,-.42);
+vase([[0,0],[.08,0],[.11,.08],[.08,.17],[.09,.19]],cream,-1.82,.8,-.4);
+vase([[0,0],[.13,0],[.2,.14],[.18,.34],[.08,.5],[.06,.6],[.09,.63]],cream,-.98,.5,-.42);
+for(let i=0;i<4;i++){const t=add(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.98,1.1,-.42),new THREE.Vector3(-.98+(i-1.5)*.05,1.55,-.42),new THREE.Vector3(-.98+(i-1.5)*.2,1.8+(i%2)*.18,-.4)),20,.006,6),ink,0,0,0);
+  for(let k=0;k<5;k++){const l=add(new THREE.SphereGeometry(.04,12,8),sage,-.98+(i-1.5)*(.09+k*.025),1.42+k*.09+(i%2)*.03,-.41+(k%2)*.03);l.scale.set(1,.5,.3);}}
+for(let i=0;i<4;i++)add(rb(.08,.3+(i%3)*.04,.2),[sage,ink,cream,terra][i],.15+i*.09,1.35+(i%3)*.02,-.43);
+vase([[0,0],[.07,0],[.09,.05],[.04,.14],[.05,.17]],terra,.55,1.2,-.4);
+add(rb(3.75,.1,.03),cream,-.825,.05,-.255);
+// vpravo ještě otevřená konstrukce, na kterou dosedá deska
+for(const x of [1.12,1.72,2.32])add(rb(.05,H-.06,.1),steel,x,H/2,-.46);
+add(rb(1.55,.05,.12),steel,1.82,.025,-.46);add(rb(1.55,.05,.12),steel,1.82,H-.025,-.46);
+for(const x of [1.42,2.02])add(rb(.54,H-.12,.07,.035),M(0xa9b9a4,{roughness:1}),x,H/2,-.5);
+const b2=new THREE.Group();room.add(b2);add(rb(1.2,H-.02,.05),M(0xdde6d8),0,0,0,b2);
+const sg=new THREE.CylinderGeometry(.014,.014,.006,12);
+for(let y=-1.3;y<=1.3;y+=.32)for(const x of [-.55,.05,.55]){const q=add(sg,ink,x,y,.03,b2);q.rotation.x=Math.PI/2;}
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.3}));sh.rotation.x=-Math.PI/2;sh.position.y=-.11;sh.receiveShadow=true;scene.add(sh);
+function pose(t){const k=Math.max(0,Math.cos(t*.5));b2.position.set(1.72+k*k*.35,H/2,-.37+k*k*1.0);b2.rotation.y=-k*k*.6;}
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+pose(2.4);
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);fitCam(cam,room,r.width,r.height,[.3,.2,1],.5,.46,.92,.8);renderer.render(scene,cam);}
+addEventListener('resize',resize);resize();
+function frame(ms){const t=ms/1000;pose(t+2.4);room.rotation.y+=((mx*.22+Math.sin(t*.25)*.05)-room.rotation.y)*.05;renderer.render(scene,cam);}
+if(!reduce)renderer.setAnimationLoop(frame);
 </script>
 </body>
 </html>

@@ -67,7 +67,7 @@ footer{background:#000;color:#8c857b;text-align:center;font-size:13px;padding:20
 <div class="topbar">Ukázka nového webu: René Kučera – autoklempíř – návrh k nezávaznému posouzení</div>
 <div class="wrap"><header class="nav"><a class="logo" href="#">René Kučera <b>·</b> autoklempíř</a><a class="tel" href="tel:+420773630635">+420 773 630 635</a></header>
 <section class="hero"><p class="kick">Uherský Ostroh</p><h1>Karoserie, která <em>zase</em> sedí</h1><p class="lead">Nabízím autoklempířské práce. Prodávám a vyměňuji autoskla.</p><div class="cta"><a class="btn" href="tel:+420773630635">Zavolat</a><a class="btn alt" href="#kontakt">Kontakt</a></div></section></div>
-<div class="arc stage" id="stage"><canvas role="img" aria-label="Trojrozměrný model auta, na jehož blatník klepe klempířské kladívko"></canvas><div class="fb"><svg viewBox="0 0 400 200"><path d="M40 140 Q50 95 130 92 Q170 50 230 52 Q290 56 310 92 Q360 100 362 140Z" fill="#2b2d33" stroke="#d08a55" stroke-width="3"/><circle cx="110" cy="144" r="26" fill="#111"/><circle cx="290" cy="144" r="26" fill="#111"/></svg></div></div>
+<div class="arc stage" id="stage"><canvas role="img" aria-label="Trojrozměrný model auta, na které se přísavkami nasazuje nové čelní sklo"></canvas><div class="fb"><svg viewBox="0 0 400 200"><path d="M40 140 Q50 95 130 92 Q170 50 230 52 Q290 56 310 92 Q360 100 362 140Z" fill="#2b2d33" stroke="#d08a55" stroke-width="3"/><circle cx="110" cy="144" r="26" fill="#111"/><circle cx="290" cy="144" r="26" fill="#111"/></svg></div></div>
 <div class="wrap"><section class="story"><div class="chap"><b>01</b><div><h2>Autoklempířské práce</h2><p>Nabízím autoklempířské práce na vašem voze.</p></div></div><div class="chap"><b>02</b><div><h2>Autoskla</h2><p>Autoskla prodáváme a vyměňujeme.</p></div></div></section></div>
 <section class="contact" id="kontakt"><div class="wrap grid"><div><h2>Zavolejte, auto se opraví</h2></div><div><a class="big-tel" href="tel:+420773630635">+420 773 630 635</a><address>Hradišťská 220, 687 24 Uherský Ostroh, Ostrožské Předměstí</address><a class="map" href="https://mapy.cz/zakladni?q=Hradi%C5%A1%C5%A5sk%C3%A1%20220%2C%20687%2024%20Uhersk%C3%BD%20Ostroh%2C%20Ostro%C5%BEsk%C3%A9%20P%C5%99edm%C4%9Bst%C3%AD" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a><div class="callwrap" style="margin-top:20px"><a class="btn callbig" href="tel:+420773630635">Zavolat +420 773 630 635</a></div></div></div></section>
 <footer>Ukázka nového webu – René Kučera – autoklempíř</footer>
@@ -79,42 +79,62 @@ if (CFG.sx && innerWidth < 900) { CFG.cam[0] -= CFG.sx; CFG.look[0] -= CFG.sx; }
 function build(c){
   const {THREE,root}=c;
   const g=new THREE.Group();root.add(g);
-  const paint=c.std(0xc7b49a,{metalness:0.55,roughness:0.3,clearcoat:1,clearcoatRoughness:0.04});
-  const D=1.7;
-  const b=new THREE.Shape();
-  b.moveTo(-2.05,0.3);b.lineTo(-2.12,0.8);b.bezierCurveTo(-2.1,0.95,-1.9,1.0,-1.6,1.0);b.lineTo(1.3,1.04);b.bezierCurveTo(1.8,1.02,2.05,0.95,2.12,0.7);b.lineTo(2.08,0.3);b.lineTo(-2.05,0.3);
-  const bgeo=new THREE.ExtrudeGeometry(b,{depth:D,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.1,bevelSegments:5,curveSegments:24});bgeo.translate(0,0,-D/2);
-  g.add(c.mesh(bgeo,paint));
-  // kabina (sklo)
-  const cb=new THREE.Shape();
-  cb.moveTo(-1.45,1.04);cb.bezierCurveTo(-1.15,1.08,-0.95,1.58,-0.45,1.6);cb.lineTo(0.35,1.6);cb.bezierCurveTo(0.8,1.58,1.0,1.18,1.3,1.06);cb.lineTo(-1.45,1.04);
-  const cd=1.5;const cgeo=new THREE.ExtrudeGeometry(cb,{depth:cd,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.05,bevelSegments:4,curveSegments:24});cgeo.translate(0,0,-cd/2);
-  const glass=new THREE.MeshPhysicalMaterial({color:0x0f1a24,metalness:0.2,roughness:0.04,clearcoat:1,envMapIntensity:2.2});
-  g.add(c.mesh(cgeo,glass));
-  const roof=c.mesh(c.RBox(0.95,0.05,1.56,0.025),paint);roof.position.set(-0.05,1.62,0);g.add(roof);
-  // měděný proužek
-  const strip=c.mesh(c.RBox(4.0,0.03,1.74,0.012),c.std(0xd08a55,{metalness:1,roughness:0.25}));strip.position.set(0,0.78,0);g.add(strip);
-  // kola
-  const tire=c.std(0x0c0c0e,{roughness:0.7}),rim=c.std(0xcfd3d8,{metalness:1,roughness:0.2});
-  for(const x of [-1.3,1.35])for(const z of [-0.98,0.98]){
-    const arch=c.mesh(new THREE.CylinderGeometry(0.52,0.52,0.02,40),c.std(0x050506,{roughness:0.9}),false);arch.rotation.x=Math.PI/2;arch.position.set(x,0.44,z*0.97);g.add(arch);
-    const t=c.mesh(new THREE.CylinderGeometry(0.42,0.42,0.3,40),tire);t.rotation.x=Math.PI/2;t.position.set(x,0.42,z);g.add(t);
-    const r=c.mesh(new THREE.CylinderGeometry(0.26,0.26,0.31,28),rim);r.rotation.x=Math.PI/2;r.position.set(x,0.42,z);g.add(r);
+  const paint=c.std(0xb9885c,{metalness:0.65,roughness:0.28,clearcoat:1,clearcoatRoughness:0.05});
+  const dark=c.std(0x0d0e11,{roughness:0.6}),chrome=c.std(0xdfe2e6,{metalness:1,roughness:0.18}),tire=c.std(0x141417,{roughness:0.72});
+  const glass=c.std(0x0b141d,{metalness:0.5,roughness:0.05,clearcoat:1,envMapIntensity:2});
+  function prof(fn,depth,m,bt,bs,taper){const s=new THREE.Shape();fn(s);const ge=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bt,bevelSize:bs,bevelSegments:8,curveSegments:36});ge.translate(0,0,-depth/2);
+    if(taper){const p=ge.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,p.getZ(i)*taper(x,y));}}
+    return c.mesh(ge,m);}
+  const tb=(x,y)=>(1-Math.max(0,y-0.8)*0.1)*(1-0.09*Math.pow(Math.abs(x)/2.2,4));
+  g.add(prof(s=>{s.moveTo(-2.12,0.4);s.lineTo(-1.9,0.4);s.absarc(-1.35,0.4,0.55,Math.PI,0,true);s.lineTo(0.8,0.4);s.absarc(1.35,0.4,0.55,Math.PI,0,true);s.lineTo(2.1,0.4);
+    s.quadraticCurveTo(2.24,0.5,2.2,0.72);s.quadraticCurveTo(2.16,0.92,1.75,0.98);s.lineTo(1.0,1.09);s.lineTo(-1.55,1.13);s.quadraticCurveTo(-2.16,1.14,-2.2,0.82);s.lineTo(-2.12,0.4);},1.56,paint,0.15,0.07,tb));
+  const gt=(x,y)=>1-Math.max(0,y-1.1)*0.26;
+  g.add(prof(s=>{s.moveTo(-1.5,1.1);s.bezierCurveTo(-1.05,1.62,-0.8,1.72,-0.3,1.73);s.lineTo(0.12,1.72);s.quadraticCurveTo(0.4,1.68,1.06,1.1);s.lineTo(-1.5,1.1);},1.36,glass,0.08,0.035,gt));
+  g.add(prof(s=>{s.moveTo(-1.05,1.62);s.quadraticCurveTo(-0.5,1.86,0.32,1.72);s.lineTo(0.25,1.68);s.quadraticCurveTo(-0.4,1.76,-0.95,1.6);s.lineTo(-1.05,1.62);},1.4,paint,0.08,0.035,gt));
+  for(const s of [-1,1]){
+    const z=y=>s*(0.775)*(1-Math.max(0,y-1.1)*0.26);
+    g.add(c.tube([[-0.32,1.12,z(1.12)],[-0.36,1.45,z(1.45)],[-0.38,1.74,z(1.74)]],0.045,paint,false,20));
+    g.add(c.tube([[1.07,1.11,z(1.11)],[0.72,1.45,z(1.45)],[0.32,1.73,z(1.73)]],0.035,paint,false,30));
+    g.add(c.tube([[-1.5,1.12,z(1.12)],[-0.2,1.11,z(1.11)],[1.07,1.11,z(1.11)]],0.018,chrome,false,30));
+    for(const x of [-0.32,0.72]) g.add(c.tube([[x,1.05,s*0.925],[x+0.03,0.75,s*0.93],[x,0.46,s*0.93]],0.007,dark,false,16));
+    for(const x of [-0.12,-1.05]){const h=c.mesh(c.RBox(0.22,0.05,0.04,0.018),chrome);h.position.set(x,0.93,s*0.93);g.add(h);}
+    const mir=c.mesh(c.RBox(0.2,0.14,0.22,0.06),paint);mir.position.set(0.98,1.17,s*0.98);g.add(mir);
   }
-  const hl=new THREE.MeshBasicMaterial({color:0xfff1d0});
-  for(const z of [-0.55,0.55]){const h=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,0.3),hl);h.position.set(2.2,0.8,z);g.add(h);
-    const tl=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.1,0.3),new THREE.MeshBasicMaterial({color:0xc2262d}));tl.position.set(-2.2,0.82,z);g.add(tl);}
-  // kladívko
-  const ham=new THREE.Group();
-  const hd=c.lathe([[0,0],[0.03,0],[0.045,0.1],[0.05,0.7],[0.035,0.78],[0,0.8]],c.std(0xa5693a,{roughness:0.5}));hd.position.y=0.0;ham.add(hd);
-  const head=c.mesh(c.RBox(0.34,0.14,0.14,0.03),c.std(0xdadee2,{metalness:1,roughness:0.2}));head.position.y=0.82;ham.add(head);
-  ham.position.set(1.0,2.0,1.15);g.add(ham);
-  g.position.y=-0.9;
-  c.floor(-0.9+0.0,0.45);
+  const hl=c.std(0xfff4d6,{emissive:0xffe9b0,emissiveIntensity:1.1}),tl=c.std(0xb01b22,{emissive:0x80000a,emissiveIntensity:0.9});
+  for(const z of [-0.55,0.55]){const h=c.mesh(c.RBox(0.07,0.11,0.36,0.035),hl);h.position.set(2.25,0.78,z);g.add(h);const t=c.mesh(c.RBox(0.07,0.13,0.36,0.035),tl);t.position.set(-2.24,0.9,z);g.add(t);}
+  const gr=c.mesh(c.RBox(0.05,0.16,0.6,0.025),dark);gr.position.set(2.285,0.57,0);g.add(gr);
+  for(const x of [-1.35,1.35])for(const s of [-1,1]){
+    const w=new THREE.Group();w.position.set(x,0.43,s*0.82);g.add(w);
+    const t=c.lathe([[0.28,-0.15],[0.38,-0.15],[0.42,-0.1],[0.43,-0.04],[0.43,0.04],[0.42,0.1],[0.38,0.15],[0.28,0.15],[0.28,-0.15]],tire,64);t.rotation.x=Math.PI/2;w.add(t);
+    const d=c.mesh(new THREE.CylinderGeometry(0.285,0.285,0.2,48),dark);d.rotation.x=Math.PI/2;w.add(d);
+    const lip=c.mesh(new THREE.TorusGeometry(0.265,0.022,12,56),chrome);lip.position.z=s*0.13;w.add(lip);
+    for(let i=0;i<5;i++){const p=new THREE.Group();p.rotation.z=i*Math.PI*0.4;const sp=c.mesh(c.RBox(0.065,0.24,0.035,0.016),chrome);sp.position.set(0,0.14,s*0.12);p.add(sp);w.add(p);}
+    const cap=c.mesh(new THREE.SphereGeometry(0.065,20,12),chrome);cap.scale.z=0.6;cap.position.z=s*0.13;w.add(cap);
+  }
+  /* nové čelní sklo na přísavkách */
+  const ws=new THREE.Group();g.add(ws);
+  const L=Math.hypot(0.78,0.6);
+  const pg=new THREE.PlaneGeometry(1.32,L,24,8);const p=pg.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);const k=1-((y+L/2)/L)*0.14;p.setX(i,x*k);p.setZ(i,-Math.pow(x/0.66,2)*0.07);}pg.computeVertexNormals();
+  const pane=c.mesh(pg,new THREE.MeshPhysicalMaterial({color:0x9fd4ee,transparent:true,opacity:0.34,roughness:0.03,metalness:0.1,clearcoat:1,side:THREE.DoubleSide,envMapIntensity:2.5,depthWrite:false}),false);ws.add(pane);
+  const e=[];for(let i=0;i<=12;i++){const u=i/12-0.5;e.push([u*1.32*0.86,L/2,-Math.pow(u*2,2)*0.07]);}for(let i=12;i>=0;i--){const u=i/12-0.5;e.push([u*1.32,-L/2,-Math.pow(u*2,2)*0.07]);}
+  ws.add(c.tube(e,0.016,chrome,true,160));
+  for(const x of [-0.34,0.34]){const cup=new THREE.Group();cup.position.set(x,0.02,0.0);
+    const d=c.lathe([[0,0.09],[0.05,0.085],[0.13,0.025],[0.14,0.0],[0,0.0]],c.std(0x17181b,{roughness:0.45}),40);d.rotation.x=Math.PI/2;cup.add(d);
+    const h=c.mesh(c.RBox(0.06,0.24,0.05,0.024),c.std(0xe8a04c,{roughness:0.35,clearcoat:1}));h.position.z=0.13;cup.add(h);ws.add(cup);}
+  const qa=new THREE.Quaternion(),mx=new THREE.Matrix4();
+  const yA=new THREE.Vector3(-0.8,0.62,0).normalize(),zA=new THREE.Vector3(0.62,0.8,0).normalize(),xA=new THREE.Vector3().crossVectors(yA,zA);
+  mx.makeBasis(xA,yA,zA);ws.quaternion.setFromRotationMatrix(mx);
+  const home=new THREE.Vector3(0.7,1.42,0).addScaledVector(zA,0.12);
+  const disc=c.mesh(new THREE.CylinderGeometry(2.9,3.0,0.12,96),c.std(0x17140f,{roughness:0.35,metalness:0.4}),false);disc.position.y=-0.065;g.add(disc);
+  const ring=c.mesh(new THREE.TorusGeometry(2.75,0.012,8,160),c.std(0xe0975a,{emissive:0xc47435,emissiveIntensity:1.4}),false);ring.rotation.x=Math.PI/2;ring.position.y=0.004;g.add(ring);
+  g.position.y=-0.85;
+  CFG.cam=[0,2.1,8.6];CFG.look=[0,0.0,0];CFG.fov=30;CFG.fitW=innerWidth<700?1.35:1.85;
+  const sm=x=>x*x*(3-2*x);
   return (t,m)=>{
-    const k=Math.pow(Math.max(0,Math.sin(t*3.2)),3);
-    ham.rotation.set(0,0,0.9-k*0.9);ham.position.set(1.0,1.25,1.15);
-    g.rotation.y=-0.65+Math.sin(t*0.2)*0.22+m.sx*0.25;g.rotation.x=m.sy*0.04;
+    const ph=(t*0.17+0.35)%1;const up=ph<0.55?1-sm(ph/0.55):(ph<0.8?0:sm((ph-0.8)/0.2));
+    ws.position.copy(home).addScaledVector(zA,up*0.75).y+=up*0.25;
+    g.rotation.y=-0.72+Math.sin(t*0.18)*0.28+m.sx*0.25;g.rotation.x=m.sy*0.03;
   };
 }
 
@@ -128,7 +148,7 @@ const mouse = {x:0,y:0,sx:0,sy:0};
 addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth*2-1; mouse.y = e.clientY/innerHeight*2-1; });
 try {
   const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = CFG.exposure || 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -155,7 +175,7 @@ try {
   camera.position.set(...CFG.cam); const look = new THREE.Vector3(...(CFG.look||[0,0,0])); camera.lookAt(look);
   const base = camera.position.clone();
   function size(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w,h,false); camera.aspect = w/h; if (CFG.fitW) { const k = Math.min(1, w/h/CFG.fitW); camera.position.copy(base).sub(look).multiplyScalar(1/k).add(look); } camera.updateProjectionMatrix(); }
-  size(); new ResizeObserver(size).observe(stage);
+  size(); new ResizeObserver(() => { size(); if (reduce) renderer.render(scene, camera); }).observe(stage);
   let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(stage);
   const clock = new THREE.Clock();
   function frame(){

@@ -266,44 +266,87 @@ for(const s of[-1,1])for(let k=0;k<=4;k++){const t=k/4;const z=s*D/2*(1-t);const
 for(const z of[-D/2,D/2]){const x0=-W/2,x1=-W/2+W/(N-1);
   G.add(tube(new THREE.Vector3(x0,.3,z),new THREE.Vector3(x1,H,z),.025));G.add(tube(new THREE.Vector3(x1,.3,z),new THREE.Vector3(x0,H,z),.025))}
 
-// cladding panels (trapezoid profile) - animated rising on the back wall and right part of roof
-function cladShape(w,h){const s=new THREE.Shape();s.moveTo(0,0);const n=Math.round(w/.3);for(let i=0;i<n;i++){const x=i*.3;s.lineTo(x+.06,0);s.lineTo(x+.1,.05);s.lineTo(x+.2,.05);s.lineTo(x+.24,0)}s.lineTo(w,0);s.lineTo(w,-.06);s.lineTo(0,-.06);s.closePath();return s}
-const wallPanels=[];
-const pw=W/(N-1);
-for(let i=2;i<N-1;i++){ // back wall bays
-  const g=new THREE.ExtrudeGeometry(cladShape(pw-.04,0),{depth:H-.1,bevelEnabled:false});
-  const m=new THREE.Mesh(g,panel);m.rotation.x=-Math.PI/2;m.position.set(-W/2+i*pw+.02,.2,-D/2-.2);m.castShadow=m.receiveShadow=true;G.add(m);wallPanels.push({m,i})}
-const roofPanels=[];
-const ang=Math.atan2(RISE,D/2),half=Math.hypot(D/2,RISE);
-for(let i=3;i<N-1;i++){const g=new THREE.ExtrudeGeometry(cladShape(pw-.04,0),{depth:half,bevelEnabled:false});
-  const m=new THREE.Mesh(g,panel);m.castShadow=m.receiveShadow=true;
-  const holder=new THREE.Group();holder.position.set(-W/2+i*pw+.02,H+.12+.27,-D/2);holder.rotation.x=-ang;m.rotation.x=0;m.position.set(0,0,0);
-  holder.add(m);m.rotation.x=0;
-  // extrude goes along +z; tilt so it rises toward the ridge
-  holder.rotation.x=-ang;G.add(holder);roofPanels.push(m)}
-// crane hook with hanging panel
+// opláštění: trapézové panely se žebry
+const roofM=new THREE.MeshPhysicalMaterial({color:'#31465f',metalness:.45,roughness:.38,clearcoat:.5,side:THREE.DoubleSide});
+const wallM=new THREE.MeshPhysicalMaterial({color:'#f4f6f9',metalness:.2,roughness:.42,clearcoat:.4,side:THREE.DoubleSide});
+const trim=new THREE.MeshPhysicalMaterial({color:'#c4473a',metalness:.4,roughness:.35,clearcoat:.6});
+const dark=new THREE.MeshStandardMaterial({color:'#1d2836',roughness:.55,metalness:.4});
+const glassM=new THREE.MeshPhysicalMaterial({color:'#27496e',metalness:.6,roughness:.06,clearcoat:1});
+const pw=W/(N-1), ang=Math.atan2(RISE,D/2), half=Math.hypot(D/2,RISE);
+function trap(w,len){const s=new THREE.Shape();s.moveTo(0,0);const n=Math.round(w/.25),st=w/n;
+  for(let i=0;i<n;i++){const x=i*st;s.lineTo(x+st*.3,0);s.lineTo(x+st*.42,.075);s.lineTo(x+st*.7,.075);s.lineTo(x+st*.82,0)}
+  s.lineTo(w,0);s.lineTo(w,-.05);s.lineTo(0,-.05);s.closePath();return new THREE.ExtrudeGeometry(s,{depth:len,bevelEnabled:false})}
+function mesh(g,m,p=G){const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function box(w,h,d,m,x,y,z,p=G,r=.02){const o=mesh(new RoundedBoxGeometry(w,h,d,3,r),m,p);o.position.set(x,y,z);return o}
+function wall(x,z,w,h,dirZ,y=.14){const o=mesh(trap(w,h),wallM);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);if(dirZ>0){o.rotation.x=Math.PI/2;o.position.y=y+h}return o}
+// zadní stěna a pravé dvě pole čelní stěny
+for(let i=0;i<N-1;i++)wall(-W/2+i*pw,-D/2-.2,pw-.02,H-.05,-1);
+for(let i=3;i<N-1;i++){wall(-W/2+i*pw,D/2+.2,pw-.02,H-.05,1);
+  box(pw*.72,.62,.14,dark,-W/2+(i+.5)*pw,2.35,D/2+.27);box(pw*.66,.5,.16,glassM,-W/2+(i+.5)*pw,2.35,D/2+.28)}
+box(2*pw+.1,.34,.14,roofM,-W/2+4*pw,.3,D/2+.27);
+// štíty
+function gable(x){const s=new THREE.Shape();s.moveTo(-D/2-.2,0);s.lineTo(D/2+.2,0);s.lineTo(D/2+.2,H);s.lineTo(0,H+RISE+.2);s.lineTo(-D/2-.2,H);s.closePath();
+  const o=mesh(new THREE.ExtrudeGeometry(s,{depth:.07,bevelEnabled:false}),wallM);o.rotation.y=Math.PI/2;o.position.set(x,.14,0);
+  for(let z=-D/2+.3;z<D/2;z+=.42)box(.06,H-.1,.09,wallM,x+.09,H/2+.14,z)}
+gable(W/2+.12);
+// střecha: zadní spád celý, přední spád od třetího pole
+function roof(i,side){const h=new THREE.Group();h.position.set(-W/2+i*pw+.01,H+.12+.3,side*(D/2+.3));h.rotation.set(-ang,side>0?Math.PI:0,0,'YXZ');
+  if(side>0)h.position.x+=pw-.02;mesh(trap(pw-.02,half+.33),roofM,h);G.add(h);return h}
+for(let i=0;i<N-1;i++)roof(i,-1);
+for(let i=3;i<N-1;i++)roof(i,1);
+box(W+.3,.1,.34,trim,0,H+.12+RISE+.44,0);
+box(2*pw+.2,.14,.14,trim,-W/2+4*pw,H+.34,D/2+.36);
+// vrata na štítu vlevo vzadu a paleta s panely
+for(let k=0;k<4;k++){const o=mesh(trap(pw-.02,2.9),k%2?wallM:roofM);o.rotation.set(0,Math.PI/2,0);o.position.set(-6.3,.2+k*.13,4.0)}
+for(const x of[-6,-4.2])box(.18,.14,1.9,dark,x,.07,3.55);
+// autojeřáb
+const crane=new THREE.Group();crane.position.set(-3.2,0,6.1);G.add(crane);
+box(3.4,.34,1.15,trim,0,.62,0,crane,.1);
+box(.95,.95,1.15,trim,-1.45,1.18,0,crane,.2);box(.6,.45,1.17,glassM,-1.55,1.35,0,crane,.1);
+for(const x of[-1.35,.35,1.2])for(const s of[-1,1]){const t=mesh(new THREE.TorusGeometry(.27,.14,18,36),dark,crane);t.position.set(x,.41,s*.62);
+  const h=mesh(new THREE.CylinderGeometry(.17,.17,.2,24),steelL,crane);h.rotation.x=Math.PI/2;h.position.set(x,.41,s*.66)}
+for(const x of[-.75,1.75])for(const s of[-1,1]){box(.14,.14,.7,dark,x,.62,s*.85,crane);box(.12,.55,.12,steelL,x,.3,s*1.17,crane);box(.42,.09,.42,dark,x,.05,s*1.17,crane)}
+box(1.0,.5,.9,wallM,.85,1.05,0,crane,.18);
+const A=new THREE.Vector3(1.0,1.35,0).add(crane.position), B=new THREE.Vector3(.1,7.3,2.0);
+function seg(a,b,w,m){const d=new THREE.Vector3().subVectors(b,a),L=d.length();const o=box(w,L,w,m,0,0,0,G,w*.2);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}
+const M1=A.clone().lerp(B,.55);seg(A,M1,.34,wallM);seg(M1,B,.22,trim);seg(new THREE.Vector3(-2.4,.9,6.1),A.clone().lerp(B,.3),.13,steelL);
 const hookG=new THREE.Group();G.add(hookG);
-const rope=tube(new THREE.Vector3(0,7.2,0),new THREE.Vector3(0,5.8,0),.015,new THREE.MeshStandardMaterial({color:'#3a4a5e',roughness:.6}));hookG.add(rope);
-const hook=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,16,40,Math.PI*1.4),new THREE.MeshPhysicalMaterial({color:'#d64a3a',metalness:.5,roughness:.35}));hook.position.y=5.7;hookG.add(hook);
-const hp=new THREE.Mesh(new THREE.ExtrudeGeometry(cladShape(pw-.04,0),{depth:2.4,bevelEnabled:false}),panel);hp.rotation.x=-Math.PI/2;hp.position.set(-(pw-.04)/2,4.2,0);hp.castShadow=true;hookG.add(hp);
-hookG.add(tube(new THREE.Vector3(0,5.6,0),new THREE.Vector3(-.8,4.25+2.4*0,0),.01));
-hookG.position.set(-W/2+1.5*pw,0,D/2+1.2);
+const lift=new THREE.Group();hookG.add(lift);
+const rope=tube(new THREE.Vector3(0,0,0),new THREE.Vector3(0,-1,0),.016,dark);rope.position.set(0,0,0);G.add(rope);
+const held=new THREE.Group();lift.add(held);
+const hp=mesh(trap(pw-.02,half),roofM,held);hp.position.set(-(pw-.02)/2,-.34,-half/2);
+for(const x of[-.7,.7])for(const z of[-1.2,1.2])held.add(tube(new THREE.Vector3(x,-.3,z),new THREE.Vector3(0,.75,0),.012,dark));
+const hook=new THREE.Mesh(new THREE.TorusGeometry(.13,.04,16,40,Math.PI*1.5),trim);hook.position.y=.85;held.add(hook);
+function craneStep(t){const y=5.55+Math.sin(t*.45)*.45;held.position.set(.1,y,2.0);held.rotation.x=ang*.9;held.rotation.y=Math.sin(t*.3)*.08;
+  const top=7.3,bot=y+.9;rope.scale.y=Math.max(.05,top-bot);rope.position.set(.1,top-(top-bot)/2,2.0)}
+craneStep(0);
 
 S.add(new THREE.HemisphereLight('#f4f8ff','#8aa0bb',.6));
 const sun=new THREE.DirectionalLight('#ffffff',2.6);sun.position.set(-6,12,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10});sun.shadow.radius=5;sun.shadow.bias=-.0005;S.add(sun);
 
-function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
-  const wide=w>960;cam.position.set(wide?-3:0,wide?7.5:8,wide?22:24);cam.updateProjectionMatrix();
-  G.position.x=wide?5.6:0;G.position.y=wide?-.6:-.2}
+function fitCam(cam,obj,w,h,dir,rx,ry,rw,rh){
+  cam.clearViewOffset();cam.aspect=w/h;cam.updateProjectionMatrix();
+  const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),dv=new THREE.Vector3(...dir).normalize();
+  let d=25,x0,x1,y0,y1;
+  for(let k=0;k<6;k++){cam.position.copy(c).addScaledVector(dv,d);cam.lookAt(c);cam.updateMatrixWorld();
+    x0=y0=1e9;x1=y1=-1e9;
+    for(let i=0;i<8;i++){const v=new THREE.Vector3(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).project(cam);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}
+    d*=Math.max((x1-x0)/2/rw,(y1-y0)/2/rh);}
+  cam.setViewOffset(w,h,((x0+x1)/4+.5)*w-rx*w,(.5-(y0+y1)/4)*h-ry*h,w,h);
+  return {c,d,dv};
+}
+let look=null;
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);const wide=innerWidth>960;
+  G.rotation.y=.5;G.updateMatrixWorld(true);
+  look=fitCam(cam,G,w,h,[-.22,.3,1],wide?.71:.5,wide?.55:.55,wide?.53:.94,wide?.74:.86).c}
 size();addEventListener('resize',()=>{size();if(reduce)R.render(S,cam)});
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const clk=new THREE.Clock();G.rotation.y=.5;
 function loop(){const t=reduce?6:clk.getElapsedTime();
   G.rotation.y+=((.5+Math.sin(t*.15)*.18+mx*.25)-G.rotation.y)*.05;
-  hookG.position.y=Math.sin(t*.6)*.25;hookG.rotation.y=Math.sin(t*.4)*.15;
-  cam.lookAt((host.clientWidth>960?4.6:0)+mx*.5,2.2-my*.6,0);
-  R.render(S,cam);if(!reduce)requestAnimationFrame(loop)}
+  craneStep(t);
+    R.render(S,cam);if(!reduce)requestAnimationFrame(loop)}
 loop();
 </script>
 </body>

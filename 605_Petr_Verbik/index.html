@@ -143,56 +143,74 @@ const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add
 const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
 let pose=function(t){};
 // ===SITE===
-
-CFG.cam=[0,4.4,17];CFG.camN=CFG.cam;CFG.look=[1.2,1.1,0];CFG.fov=36;CFG.fovN=36;CFG.rot=-.85;CFG.sway=.3;CFG.nAsp=0;CFG.tilt=.5;
-if(innerWidth>900){CFG.cam=[0,6.4,31];CFG.look=[1.0,1.9,0];CFG.camN=CFG.cam}
-sun.position.set(-4,9,6);
-const red=M(0x9c2a1d,{roughness:.35,clearcoat:.9}),dark=M(0x1b1a1a,{roughness:.6}),glass=M(0x1c2a36,{roughness:.05,metalness:.3,clearcoat:1}),steel=M(0xaeb2b8,{metalness:.9,roughness:.3}),tire=M(0x0e0e10,{roughness:.8,clearcoat:0}),blu=M(0x3d5a73,{roughness:.35,clearcoat:.9}),amber=M(0xffb02e,{emissive:0xffa000,emissiveIntensity:1.5});
-const ground=sh(new THREE.Mesh(new THREE.CylinderGeometry(9,9.3,.3,72),M(0x6d6a63,{roughness:.95,clearcoat:0})));ground.position.y=-.15;world.add(ground);
-const ln=[];for(let i=0;i<6;i++){const d=rbox(1.2,.02,.2,.02,M(0xefe8d3,{roughness:.7,clearcoat:0}),.005);d.position.set(-5+i*2,.01,2.6);world.add(d)}
-// truck (faces -x)
-const T=new THREE.Group();T.position.set(-3.6,0,0);world.add(T);
-const ch=rbox(4.6,.34,1.5,.06,dark,.03);ch.position.set(.6,.82,0);T.add(ch);
-const cab=rbox(1.5,1.35,1.55,.3,red,.06);cab.position.set(-1.35,1.65,0);T.add(cab);
-const hood=rbox(.9,.7,1.5,.22,red,.05);hood.position.set(-2.35,1.2,0);T.add(hood);
-const ws=rbox(.06,.7,1.25,.1,glass,.02);ws.position.set(-2.02,1.9,0);ws.rotation.z=.25;T.add(ws);
-for(const z of[-.8,.8]){const w=rbox(.9,.6,.04,.08,glass,.01);w.position.set(-1.3,1.95,z);T.add(w)}
-const bar=rbox(.12,.2,1.5,.05,steel,.02);bar.position.set(-3.05,.85,0);T.add(bar);
-for(const z of[-.5,.5]){const h=rbox(.08,.18,.3,.04,M(0xfff5d0,{emissive:0xfff0b0,emissiveIntensity:1.2}),.02);h.position.set(-2.82,1.05,z);T.add(h)}
-const bed=rbox(2.8,.3,1.55,.06,M(0x2b2a2a,{roughness:.5,metalness:.4}),.03);bed.position.set(1.2,1.1,0);T.add(bed);
-const bea=rbox(.5,.16,.3,.06,amber,.02);bea.position.set(-1.35,2.4,0);T.add(bea);
-const wh=[];for(const [x,z] of[[-1.9,-.8],[-1.9,.8],[.8,-.8],[.8,.8],[2.0,-.8],[2.0,.8]]){const w=wheel(.46,.3,tire,steel);w.position.set(x,.46,z);T.add(w);wh.push(w)}
-// mast + boom
-const mast=rbox(.35,.9,1.0,.08,dark,.03);mast.position.set(2.4,1.7,0);T.add(mast);
-const pivot=new THREE.Group();pivot.position.set(2.4,2.15,0);T.add(pivot);
-const boom=rbox(3.0,.22,.22,.08,M(0xd9d4c4,{roughness:.4,clearcoat:.8}),.03);boom.position.set(1.5,0,0);pivot.add(boom);
-pivot.rotation.z=.62;
-const tip=new THREE.Object3D();tip.position.set(3.0,0,0);pivot.add(tip);
-// car (behind, faces truck)
-const car=new THREE.Group();car.position.set(6.3,0,0);world.add(car);
-const body=new THREE.Group();car.add(body);
-const cb=rbox(3.4,.7,1.45,.3,blu,.06);cb.position.set(-1.7,.78,0);body.add(cb);
-const cc=rbox(1.7,.62,1.3,.26,blu,.05);cc.position.set(-1.55,1.35,0);body.add(cc);
-const cg=rbox(1.5,.4,1.33,.14,glass,.02);cg.position.set(-1.55,1.36,0);body.add(cg);
-for(const z of[-.55,.55]){const h=rbox(.06,.16,.3,.04,M(0xfff5d0,{emissive:0xfff0b0,emissiveIntensity:1}),.02);h.position.set(-3.45,.9,z);body.add(h)}
-const cwF=[];for(const z of[-.75,.75]){const w=wheel(.33,.22,tire,steel);w.position.set(-2.7,.33,z);body.add(w);cwF.push(w)}
-const cwR=[];for(const z of[-.75,.75]){const w=wheel(.33,.22,tire,steel);w.position.set(-.4,.33,z);car.add(w);cwR.push(w)}
-const hook=new THREE.Mesh(new THREE.TorusGeometry(.14,.04,10,24,Math.PI*1.5),steel);hook.castShadow=true;world.add(hook);
-const cable=cyl(.02,.02,1,steel,8);world.add(cable);
-const cable2=cyl(.02,.02,1,steel,8);world.add(cable2);
-const link=(m,a,b)=>{const d=b.clone().sub(a),L=d.length();m.scale.y=L;m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())};
-const _a=new THREE.Vector3(),_b=new THREE.Vector3();
-pose=function(t){const lift=(Math.sin(t*.6)+1)/2;const ang=.02+lift*.2;
- car.rotation.z=0;body.rotation.z=-ang;body.position.set(-.4,.33,0);body.position.set(-.4+0,.33,0);body.children.forEach(()=>{});
- // body pivot at rear axle: body children are offset from -?; translate so rear axle stays
- body.position.set(-.4,.33,0);body.children.forEach(c=>{});
- pivot.rotation.z=.5+lift*.2;
- tip.getWorldPosition(_a);world.worldToLocal(_a);
- const fb=new THREE.Vector3(-3.4,.55,0);body.localToWorld(fb);world.worldToLocal(fb);
- _b.copy(fb);link(cable,_a,_b);hook.position.copy(_b);hook.rotation.set(0,0,0);
- const f2=new THREE.Vector3(-3.3,.55,.4);body.localToWorld(f2);world.worldToLocal(f2);link(cable2,_a.clone().add(new THREE.Vector3(0,0,.01)),f2);
- car.position.x=6.3-lift*.15;
- bea.material.emissiveIntensity=1+Math.sin(t*8)*.9;
+CFG.look=[0,1.25,0];CFG.fov=28;CFG.fovN=28;CFG.nAsp=0;CFG.rot=0;CFG.sway=.12;CFG.tilt=.6;CFG.cam=[0,6,20];CFG.camN=CFG.cam;
+sun.position.set(5,9,6);sun.intensity=2.4;
+const red=M(0xa5291b,{roughness:.28,clearcoat:1,clearcoatRoughness:.06,metalness:.25}),dark=M(0x1d1c1c,{roughness:.55,metalness:.3}),
+ glass=M(0x16242f,{roughness:.04,metalness:.4,clearcoat:1,envMapIntensity:2}),steel=M(0xc9cdd3,{metalness:1,roughness:.24}),
+ tire=M(0x121214,{roughness:.75,clearcoat:0}),blu=M(0x2f5578,{roughness:.25,clearcoat:1,metalness:.45}),
+ amber=M(0xffb02e,{emissive:0xff9d00,emissiveIntensity:1.4}),lamp=M(0xfff6dc,{emissive:0xfff0bb,emissiveIntensity:.9}),tail=M(0xc11d1d,{emissive:0x8a0000,emissiveIntensity:.8}),
+ deckM=M(0x8f949a,{metalness:.85,roughness:.42});
+function prof(pts,depth,mat,bt,bs){const s=new THREE.Shape();pts(s);const g=new THREE.ExtrudeGeometry(s,{depth:depth,bevelEnabled:true,bevelThickness:bt,bevelSize:bs,bevelSegments:7,curveSegments:28});g.translate(0,0,-depth/2);return sh(new THREE.Mesh(g,mat))}
+function wh(r,w){const g=new THREE.Group(),k=w/2;
+ const t=lathe([[r*.62,-k],[r*.86,-k],[r*.97,-k*.72],[r,-k*.35],[r,k*.35],[r*.97,k*.72],[r*.86,k],[r*.62,k],[r*.62,-k]],tire,56);t.rotation.x=Math.PI/2;g.add(t);
+ const hubD=cyl(r*.62,r*.62,w*.7,dark,40);hubD.rotation.x=Math.PI/2;g.add(hubD);
+ for(const s of[-1,1]){const lip=sh(new THREE.Mesh(new THREE.TorusGeometry(r*.58,r*.05,12,48),steel));lip.position.z=s*k*.82;g.add(lip);
+  for(let i=0;i<5;i++){const p=new THREE.Group();p.rotation.z=i*Math.PI*.4;const sp=rbox(r*.15,r*.52,.04,r*.06,steel,.012);sp.position.set(0,r*.3,s*k*.78);p.add(sp);g.add(p)}
+  const cap=ball(r*.14,steel,20);cap.scale.z=.6;cap.position.z=s*k*.82;g.add(cap)}
+ return g}
+const ground=sh(new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.75,.22,96),M(0x55524c,{roughness:.92,clearcoat:0})));ground.position.y=-.11;world.add(ground);
+for(let i=0;i<5;i++){const d=rbox(.9,.02,.12,.02,M(0xf1e9d2,{roughness:.7,clearcoat:0}),.004);d.position.set(-3.6+i*1.8,.012,2.1);world.add(d)}
+/* truck faces +x */
+const T=new THREE.Group();world.add(T);
+for(const z of[-.45,.45]){const r=rbox(5.6,.22,.16,.05,dark,.02);r.position.set(-.1,.78,z);T.add(r)}
+const cab=prof(s=>{s.moveTo(1.55,.72);s.lineTo(1.55,2.3);s.quadraticCurveTo(1.55,2.52,1.8,2.52);s.lineTo(2.4,2.5);s.quadraticCurveTo(2.72,2.46,2.86,2.12);s.lineTo(3.12,1.52);s.quadraticCurveTo(3.3,1.42,3.3,1.2);s.lineTo(3.3,.72);s.lineTo(3.1,.72);s.absarc(2.55,.55,.56,0,Math.PI,false);s.lineTo(1.55,.72)},1.46,red,.14,.06);T.add(cab);
+for(const z of[-.875,.875]){
+ const w=prof(s=>{s.moveTo(1.74,1.62);s.lineTo(1.74,2.22);s.quadraticCurveTo(1.74,2.32,1.86,2.32);s.lineTo(2.36,2.3);s.quadraticCurveTo(2.56,2.26,2.66,2.04);s.lineTo(2.85,1.62);s.lineTo(1.74,1.62)},.02,glass,.008,.008);w.position.z=z;T.add(w);
+ const hd=rbox(.2,.045,.03,.02,steel,.008);hd.position.set(1.92,1.45,z*1.01);T.add(hd);
+ const mr=rbox(.09,.34,.13,.04,dark,.02);mr.position.set(2.92,1.85,z*1.2);T.add(mr);
+ const arm=cyl(.018,.018,.24,dark,10);arm.rotation.x=Math.PI/2;arm.position.set(2.88,1.72,z*1.07);T.add(arm);
+ const stp=rbox(.6,.1,.16,.04,steel,.02);stp.position.set(1.85,.6,z*.95);T.add(stp);
+}
+const ws=rbox(.03,.66,1.34,.012,glass,.008);ws.position.set(3.02,1.86,0);ws.rotation.z=.41;T.add(ws);
+const grill=rbox(.05,.36,.95,.02,dark,.01);grill.position.set(3.37,1.1,0);T.add(grill);
+for(let i=0;i<3;i++){const g=rbox(.03,.03,.86,.012,steel,.006);g.position.set(3.4,1.0+i*.1,0);T.add(g)}
+const bump=rbox(.24,.24,1.72,.09,steel,.03);bump.position.set(3.36,.72,0);T.add(bump);
+for(const z of[-.66,.66]){const h=rbox(.06,.16,.26,.05,lamp,.015);h.position.set(3.38,1.1,z);T.add(h)}
+const lbar=rbox(.24,.12,1.0,.05,dark,.02);lbar.position.set(2.05,2.62,0);T.add(lbar);
+const beacons=[];for(const z of[-.34,.34]){const b=rbox(.2,.13,.26,.06,amber.clone(),.02);b.position.set(2.05,2.73,z);T.add(b);beacons.push(b)}
+/* wheels */
+for(const x of[2.55,-1.35,-2.3]){for(const z of[-.84,.84]){const w=wh(.48,.34);w.position.set(x,.48,z);T.add(w)}
+ const ax=cyl(.07,.07,1.6,dark,14);ax.rotation.x=Math.PI/2;ax.position.set(x,.48,0);T.add(ax)}
+for(const z of[-.9,.9]){const f=sh(new THREE.Mesh(new THREE.TorusGeometry(.57,.055,10,40,Math.PI),dark));f.position.set(-1.35,.5,z);T.add(f);const f2=f.clone();f2.position.x=-2.3;T.add(f2)}
+/* tilting deck */
+const pivot=new THREE.Group();pivot.position.set(-1.55,1.15,0);T.add(pivot);
+const deck=rbox(4.5,.14,1.9,.05,deckM,.025);deck.position.set(.45,0,0);pivot.add(deck);
+for(const z of[-.95,.95]){const rl=rbox(4.5,.2,.09,.04,red,.015);rl.position.set(.45,.04,z);pivot.add(rl);
+ for(let i=0;i<4;i++){const m=ball(.035,amber,12);m.position.set(-1.3+i*1.15,.04,z*1.055);pivot.add(m)}}
+const head=rbox(.12,.55,1.9,.05,dark,.02);head.position.set(2.68,.3,0);pivot.add(head);
+for(const z of[-.55,.55]){const tl=rbox(.06,.12,.3,.04,tail,.012);tl.position.set(-1.86,-.04,z*1.3);pivot.add(tl);
+ const rmp=rbox(1.1,.05,.42,.02,deckM,.01);rmp.position.set(-2.2,-.34,z*1.1);rmp.rotation.z=.5;pivot.add(rmp)}
+/* loaded car */
+const car=new THREE.Group();pivot.add(car);
+const cb=prof(s=>{s.moveTo(-1.6,.3);s.lineTo(-1.38,.3);s.absarc(-.95,.3,.43,Math.PI,0,true);s.lineTo(.6,.3);s.absarc(1.03,.3,.43,Math.PI,0,true);s.lineTo(1.6,.3);s.quadraticCurveTo(1.74,.36,1.7,.6);s.quadraticCurveTo(1.68,.74,1.3,.8);s.lineTo(.72,.88);s.lineTo(-1.2,.92);s.quadraticCurveTo(-1.68,.9,-1.7,.64);s.lineTo(-1.6,.3)},1.18,blu,.12,.06);car.add(cb);
+const gh=prof(s=>{s.moveTo(-1.12,.9);s.bezierCurveTo(-.82,1.38,-.62,1.42,-.2,1.42);s.lineTo(.08,1.42);s.quadraticCurveTo(.34,1.4,.76,.9);s.lineTo(-1.12,.9)},1.06,glass,.07,.03);car.add(gh);
+const rf=prof(s=>{s.moveTo(-.66,1.4);s.quadraticCurveTo(-.3,1.52,.22,1.42);s.lineTo(.18,1.38);s.lineTo(-.62,1.37);s.lineTo(-.66,1.4)},1.08,blu,.07,.03);car.add(rf);
+for(const z of[-.66,.66]){const p=rbox(.07,.5,.03,.02,blu,.008);p.position.set(-.22,1.16,z*.9);car.add(p);
+ const belt=rbox(2.0,.035,.03,.012,steel,.006);belt.position.set(-.2,.92,z*1.08);car.add(belt)}
+for(const z of[-.45,.45]){const h=rbox(.05,.11,.24,.04,lamp,.012);h.position.set(1.75,.62,z);car.add(h);const t=rbox(.05,.12,.24,.04,tail,.012);t.position.set(-1.74,.7,z);car.add(t)}
+for(const x of[-.95,1.03])for(const z of[-.66,.66]){const w=wh(.34,.24);w.position.set(x,.3,z);car.add(w)}
+const cable=cyl(.018,.018,1,steel,8);pivot.add(cable);
+const fit=new THREE.Vector3();
+pose=function(t){
+ const k=(Math.sin(t*.45)+1)/2,e=k*k*(3-2*k);
+ pivot.rotation.z=(1-e)*.13;
+ const cx=-.35+e*.95;car.position.set(cx,.1,0);
+ const a=cx+1.72,b=2.62;cable.rotation.z=Math.PI/2;cable.scale.y=Math.max(.01,b-a);cable.position.set((a+b)/2,.5,0);
+ beacons.forEach((m,i)=>m.material.emissiveIntensity=.6+Math.max(0,Math.sin(t*6+i*Math.PI))*2.2);
+ T.rotation.y=-.82+Math.sin(t*.2)*.1;T.position.set(.1,0,0);
+ const asp=(stage.clientWidth||1)/(stage.clientHeight||1);
+ const d=Math.max(14,7.5/(2*Math.tan(14*Math.PI/180)*asp));
+ CFG.cam=[0,1.25+d*.27,d];CFG.camN=CFG.cam;
 };
 
 // ===END===

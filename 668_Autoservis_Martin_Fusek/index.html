@@ -71,7 +71,7 @@ footer{background:#06182b;color:#8ba6c4;text-align:center;font-size:14px;padding
 <div class="topbar">Ukázka nového webu: Autoservis Martin Fusek – návrh k nezávaznému posouzení</div>
 <div class="wrap"><header class="nav"><a class="logo" href="#"><i></i>Autoservis Fusek</a><a class="tel" href="tel:+420604203256">+420 604 203 256</a></header>
 <section class="hero"><div><h1>Servis, karosárna a lakovna pod jednou střechou</h1><p class="lead">Provozujeme autoservis, autokarosárnu a autolakovnu. Nabízíme také služby autoelektrikáře a prodáváme náhradní díly.</p><div class="cta"><a class="btn" href="tel:+420604203256">Zavolat</a><a class="btn alt" href="#kontakt">Napsat zprávu</a></div><div class="rate"><b>100 %</b><span>spokojenosti · 2 hodnocení na Firmy.cz</span></div></div>
-<div class="stage" id="stage"><canvas role="img" aria-label="Trojrozměrná lakovací pistole nanáší lak na panel karoserie"></canvas><div class="fb"><svg viewBox="0 0 400 260"><rect x="90" y="50" width="220" height="150" rx="10" fill="#1f6fe0"/><rect x="250" y="120" width="90" height="30" rx="8" fill="#0a2540"/></svg></div><span class="dim">Karosárna a lakovna · Zlín Salaš</span></div></section>
+<div class="stage" id="stage"><canvas role="img" aria-label="Trojrozměrné dveře auta na stojanu a lakovací pistole, která na ně nanáší lak"></canvas><div class="fb"><svg viewBox="0 0 400 260"><rect x="90" y="50" width="220" height="150" rx="10" fill="#1f6fe0"/><rect x="250" y="120" width="90" height="30" rx="8" fill="#0a2540"/></svg></div><span class="dim">Karosárna a lakovna · Zlín Salaš</span></div></section>
 <section class="srv"><h2>Co všechno u nás vyřešíte</h2><ul><li data-n="01"><h3>Autoservis</h3><p>Provoz autoservisu.</p></li><li data-n="02"><h3>Karosárna</h3><p>Autokarosárna.</p></li><li data-n="03"><h3>Lakovna</h3><p>Autolakovna.</p></li><li data-n="04"><h3>Autoelektrikář</h3><p>Služby autoelektrikáře.</p></li><li data-n="05"><h3>Náhradní díly</h3><p>Prodej náhradních dílů.</p></li></ul></section></div>
 <section class="contact" id="kontakt"><div class="wrap grid"><div><h2>Objednejte se</h2><a class="big-tel" href="tel:+420604203256">+420 604 203 256</a><a class="mail" href="mailto:autoservis.salas@seznam.cz">autoservis.salas@seznam.cz</a><address>Zlín, Salaš 96, 763 51</address><a class="map" href="https://mapy.cz/zakladni?q=Zl%C3%ADn%2C%20Sala%C5%A1%2096%2C%20763%2051" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div><div><form id="f" class="form" data-mail="autoservis.salas@seznam.cz" autocomplete="on"><label>Jméno<input name="jmeno" required autocomplete="name"></label><label>Telefon<input name="tel" type="tel" required autocomplete="tel"></label><label>S čím potřebujete pomoci?<textarea name="zprava" rows="4" required></textarea></label><button class="btn" type="submit">Odeslat poptávku</button></form></div></div></section>
 <footer>Ukázka nového webu – Autoservis Martin Fusek</footer>
@@ -83,46 +83,66 @@ if (CFG.sx && innerWidth < 900) { CFG.cam[0] -= CFG.sx; CFG.look[0] -= CFG.sx; }
 function build(c){
   const {THREE,root}=c;
   const g=new THREE.Group();root.add(g);
-  const steel=c.std(0xdde3ea,{metalness:1,roughness:0.22});
-  const W=2.6,H=1.7;
-  const panel=c.mesh(c.RBox(W,H,0.08,0.03),c.std(0xcfd8e6,{metalness:0.5,roughness:0.2,clearcoat:1}));panel.position.y=H/2+0.2;g.add(panel);
-  const gA=new THREE.PlaneGeometry(W-0.1,H-0.1);gA.translate((W-0.1)/2,0,0);
-  const gB=new THREE.PlaneGeometry(W-0.1,H-0.1);gB.translate(-(W-0.1)/2,0,0);
-  const A=c.mesh(gA,c.std(0x1a56d6,{metalness:0.5,roughness:0.15,clearcoat:1,clearcoatRoughness:0.03}),false);A.position.set(-(W-0.1)/2,H/2+0.2,0.042);g.add(A);
-  const B=c.mesh(gB,c.std(0xdfe6f2,{metalness:0.6,roughness:0.16,clearcoat:1,clearcoatRoughness:0.03}),false);B.position.set((W-0.1)/2,H/2+0.2,0.043);g.add(B);
-  for(const x of [-0.9,0.9]){const f=c.mesh(c.RBox(0.14,0.2,0.7,0.03),c.std(0x2b3540,{roughness:0.5}));f.position.set(x,0.1,0);g.add(f);}
-  // pistole
-  const gun=new THREE.Group();const inner=new THREE.Group();gun.add(inner);
-  inner.add(c.lathe([[0,0],[0.14,0],[0.17,0.2],[0.17,0.7],[0.1,0.9],[0.05,1.0],[0,1.02]],c.std(0x1f6fe0,{roughness:0.3,clearcoat:0.7}),40));
-  const nz=c.mesh(new THREE.CylinderGeometry(0.05,0.07,0.18,20),steel);nz.position.y=1.1;inner.add(nz);
-  const hand=c.mesh(c.RBox(0.14,0.55,0.16,0.04),c.std(0x0a2540,{roughness:0.45}));hand.position.set(0,0.2,-0.3);hand.rotation.x=0.25;inner.add(hand);
-  const trig=c.mesh(c.RBox(0.04,0.2,0.05,0.015),steel);trig.position.set(0,0.52,-0.15);trig.rotation.x=-0.5;inner.add(trig);
-  const cup=c.lathe([[0,0],[0.17,0],[0.21,0.05],[0.22,0.4],[0.2,0.42],[0,0.42]],c.std(0xf1f5fa,{roughness:0.2,clearcoat:1,transparent:true,opacity:0.92}),32);cup.position.set(0,0.6,0.25);cup.scale.setScalar(0.62);inner.add(cup);
-  inner.rotation.x=-Math.PI/2;
-  gun.scale.setScalar(0.95);g.add(gun);
-  // mlha
-  const NP=140;const pg=new THREE.BufferGeometry();const pp=new Float32Array(NP*3);pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
-  const seeds=[];for(let i=0;i<NP;i++)seeds.push([Math.random(),Math.random()*6.28,Math.random()]);
-  const mist=new THREE.Points(pg,new THREE.PointsMaterial({color:0x6aa4ff,size:0.07,transparent:true,opacity:0.55,depthWrite:false}));mist.frustumCulled=false;g.add(mist);
-  g.position.y=-1.15;
-  c.floor(-1.15,0.3);
-  const ease=x=>x*x*(3-2*x);
+  const chrome=c.std(0xdfe4ea,{metalness:1,roughness:0.16}),black=c.std(0x121821,{roughness:0.45}),blue=c.std(0x1455d0,{metalness:0.55,roughness:0.18,clearcoat:1,clearcoatRoughness:0.03}),
+        primer=c.std(0x9aa3ae,{roughness:0.75}),glass=c.std(0x1b3147,{metalness:0.6,roughness:0.04,clearcoat:1,envMapIntensity:2});
+  /* dveře auta: obrys s oknem */
+  const out=s=>{s.moveTo(-1.3,0.12);s.quadraticCurveTo(-1.42,0.12,-1.42,0.3);s.lineTo(-1.42,1.45);s.lineTo(-1.36,1.55);s.quadraticCurveTo(-0.95,2.38,-0.35,2.42);s.lineTo(0.35,2.42);s.quadraticCurveTo(0.6,2.4,1.28,1.6);s.quadraticCurveTo(1.45,1.45,1.44,1.2);s.lineTo(1.38,0.34);s.quadraticCurveTo(1.36,0.12,1.15,0.12);s.lineTo(-1.3,0.12);};
+  const win=s=>{s.moveTo(-1.25,1.56);s.quadraticCurveTo(-0.88,2.27,-0.35,2.3);s.lineTo(0.32,2.3);s.quadraticCurveTo(0.55,2.28,1.12,1.6);s.quadraticCurveTo(1.16,1.54,1.06,1.53);s.lineTo(-1.2,1.5);s.quadraticCurveTo(-1.28,1.5,-1.25,1.56);};
+  const sh=new THREE.Shape();out(sh);const hole=new THREE.Path();win(hole);sh.holes.push(hole);
+  const skin=new THREE.ExtrudeGeometry(sh,{depth:0.1,bevelEnabled:true,bevelThickness:0.07,bevelSize:0.035,bevelSegments:8,curveSegments:40});skin.translate(0,0,-0.05);
+  const door=new THREE.Group();g.add(door);
+  /* lak se nanáší zleva doprava: dvě ořezané kopie téhož dílu */
+  const cutA=new THREE.Plane(new THREE.Vector3(-1,0,0),0),cutB=new THREE.Plane(new THREE.Vector3(1,0,0),0);
+  c.renderer.localClippingEnabled=true;
+  const mPaint=blue.clone();mPaint.clippingPlanes=[cutA];const mPrim=primer.clone();mPrim.clippingPlanes=[cutB];
+  door.add(c.mesh(skin,mPaint),c.mesh(skin,mPrim));
+  const gs=new THREE.Shape();win(gs);const gg=new THREE.ShapeGeometry(gs,40);const gm=c.mesh(gg,glass,false);gm.position.z=0.0;door.add(gm);
+  door.add(c.tube([[-1.24,1.52,0.11],[0,1.52,0.125],[1.1,1.55,0.11]],0.022,black,false,40));
+  door.add(c.tube([[-1.34,0.98,0.125],[-0.2,1.03,0.135],[1.36,1.1,0.12]],0.01,black,false,60));
+  door.add(c.tube([[-1.34,0.45,0.122],[0,0.43,0.128],[1.31,0.47,0.12]],0.014,black,false,60));
+  const handle=c.mesh(c.RBox(0.42,0.1,0.08,0.038),chrome);handle.position.set(-0.85,1.3,0.16);door.add(handle);
+  const mir=c.mesh(c.RBox(0.34,0.24,0.26,0.1),black);mir.position.set(1.28,1.66,0.2);door.add(mir);
+  /* stojan */
+  for(const x of [-0.95,0.95]){const post=c.mesh(new THREE.CylinderGeometry(0.035,0.035,0.55,20),chrome);post.position.set(x,-0.1,-0.02);g.add(post);
+    const pad=c.mesh(c.RBox(0.22,0.09,0.24,0.04),black);pad.position.set(x,0.12,0);g.add(pad);
+    const foot=c.mesh(c.RBox(0.13,0.09,1.1,0.04),black);foot.position.set(x,-0.4,0);g.add(foot);}
+  const bar=c.mesh(new THREE.CylinderGeometry(0.03,0.03,1.9,16),chrome);bar.rotation.z=Math.PI/2;bar.position.set(0,-0.2,-0.02);g.add(bar);
+  /* stříkací pistole: tryska míří v -z */
+  const gun=new THREE.Group();g.add(gun);
+  const body=c.lathe([[0,-0.34],[0.07,-0.34],[0.1,-0.3],[0.105,-0.08],[0.13,0.02],[0.135,0.2],[0.11,0.24],[0.09,0.25],[0,0.25]],chrome,56);body.rotation.x=-Math.PI/2;gun.add(body);
+  const capm=c.lathe([[0,0.25],[0.115,0.25],[0.12,0.31],[0.08,0.34],[0.03,0.35],[0,0.35]],blue,56);capm.rotation.x=-Math.PI/2;gun.add(capm);
+  const gs2=new THREE.Shape();gs2.moveTo(-0.02,-0.05);gs2.lineTo(0.17,-0.08);gs2.quadraticCurveTo(0.24,-0.4,0.38,-0.68);gs2.quadraticCurveTo(0.4,-0.75,0.32,-0.75);gs2.lineTo(0.2,-0.73);gs2.quadraticCurveTo(0.08,-0.42,-0.02,-0.05);
+  const gge=new THREE.ExtrudeGeometry(gs2,{depth:0.06,bevelEnabled:true,bevelThickness:0.035,bevelSize:0.03,bevelSegments:6,curveSegments:24});gge.translate(0,0,-0.03);
+  const grip=c.mesh(gge,black);grip.rotation.y=Math.PI/2;grip.position.y=-0.04;gun.add(grip);
+  gun.add(c.tube([[0,-0.12,-0.02],[0,-0.3,-0.0],[0,-0.42,0.05]],0.018,chrome,false,24));
+  const cup=c.lathe([[0,0],[0.06,0],[0.07,0.06],[0.17,0.13],[0.19,0.4],[0.18,0.43],[0,0.43]],c.std(0xf4f7fb,{roughness:0.15,clearcoat:1,transparent:true,opacity:0.6}),48);cup.position.set(0,0.11,0.0);gun.add(cup);
+  const fill=c.lathe([[0,0.03],[0.05,0.04],[0.15,0.15],[0.17,0.3],[0,0.3]],blue,48);fill.position.copy(cup.position);gun.add(fill);
+  const lid=c.mesh(new THREE.CylinderGeometry(0.195,0.195,0.05,48),black);lid.position.set(0,0.56,0);gun.add(lid);
+  gun.add(c.tube([[0,-0.78,-0.3],[0.02,-1.0,-0.24],[0.3,-1.35,0.0],[0.9,-1.7,0.1],[1.9,-2.2,0.0]],0.035,black,false,80));
+  gun.rotation.y=0.32;
+  /* mlha */
+  const N=700;const pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3);pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+  const sd=[];for(let i=0;i<N;i++)sd.push([Math.random(),Math.random()*6.283,Math.sqrt(Math.random())]);
+  const tex=c.ctex(64,64,(x)=>{const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);});
+  const mist=new THREE.Points(pg,new THREE.PointsMaterial({color:0x2f74f0,map:tex,size:0.07,transparent:true,opacity:0.55,depthWrite:false}));mist.frustumCulled=false;g.add(mist);
+  g.position.y=-0.85;
+  c.floor(-0.85-0.45,0.22);
+  CFG.cam=[0,1.1,9.2];CFG.look=[0,0.05,0];CFG.fov=30;CFG.fitW=1.12;
+  const n=new THREE.Vector3(),wp=new THREE.Vector3();
+  const sm=x=>x*x*(3-2*x);
   return (t,m)=>{
-    const cyc=(t*0.16+0.5)%2;
-    const ph=cyc%1,top=cyc<1?A:B;
-    const prog=ease(Math.min(1,ph/0.85));
-    if(cyc<1){A.scale.x=Math.max(0.0001,prog);B.scale.x=1;A.position.z=0.046;B.position.z=0.043;}
-    else{B.scale.x=Math.max(0.0001,prog);A.scale.x=1;B.position.z=0.046;A.position.z=0.043;}
-    const dir=cyc<1?1:-1;const gx=(cyc<1?-1:1)*((W-0.1)/2)+dir*prog*(W-0.1)-0*dir;
-    const gy=H/2+0.2+Math.sin(t*2.2)*0.12;
-    gun.position.set(gx-0.0,gy,1.35);
-    gun.rotation.y=dir*0.0;
-    const pa=pg.attributes.position.array;
-    for(let i=0;i<NP;i++){const s=seeds[i];const u=(s[0]+t*0.9)%1;const r=u*0.32*s[2];
-      pa[i*3]=gx+Math.cos(s[1]+t)*r;pa[i*3+1]=gy+Math.sin(s[1]+t)*r;pa[i*3+2]=1.35-0.2-u*1.25;}
-    pg.attributes.position.needsUpdate=true;
-    mist.material.color.set(cyc<1?0x4f8bff:0xdfe6f2);
-    g.rotation.y=-0.12+Math.sin(t*0.25)*0.1+m.sx*0.2;g.rotation.x=m.sy*0.04;
+    g.rotation.y=-0.28+Math.sin(t*0.22)*0.14+m.sx*0.18;g.rotation.x=m.sy*0.03;
+    const ph=(t*0.11+0.5)%1;const k=sm(Math.min(1,ph/0.85));
+    const cx=-1.55+k*3.1;
+    g.updateMatrixWorld(true);
+    n.set(1,0,0).applyQuaternion(g.quaternion);wp.set(cx,0,0).applyMatrix4(g.matrixWorld);
+    cutA.setFromNormalAndCoplanarPoint(n.clone().negate(),wp);cutB.setFromNormalAndCoplanarPoint(n,wp);
+    const gx=cx+0.05+0.28,gy=1.05+Math.sin(t*3.4)*0.55;
+    gun.position.set(gx,gy,1.05);
+    const nx=gx-Math.sin(0.32)*0.36,nz=1.05-Math.cos(0.32)*0.36;
+    for(let i=0;i<N;i++){const s=sd[i];const u=(s[0]+t*1.1)%1;const r=u*0.34*s[2];
+      pp[i*3]=nx-u*0.3+Math.cos(s[1])*r*0.6;pp[i*3+1]=gy+Math.sin(s[1])*r*1.25;pp[i*3+2]=nz-u*(nz-0.15);}
+    pg.attributes.position.needsUpdate=true;mist.visible=ph<0.86;
   };
 }
 
@@ -136,7 +156,7 @@ const mouse = {x:0,y:0,sx:0,sy:0};
 addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth*2-1; mouse.y = e.clientY/innerHeight*2-1; });
 try {
   const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = CFG.exposure || 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -163,7 +183,7 @@ try {
   camera.position.set(...CFG.cam); const look = new THREE.Vector3(...(CFG.look||[0,0,0])); camera.lookAt(look);
   const base = camera.position.clone();
   function size(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w,h,false); camera.aspect = w/h; if (CFG.fitW) { const k = Math.min(1, w/h/CFG.fitW); camera.position.copy(base).sub(look).multiplyScalar(1/k).add(look); } camera.updateProjectionMatrix(); }
-  size(); new ResizeObserver(size).observe(stage);
+  size(); new ResizeObserver(() => { size(); if (reduce) renderer.render(scene, camera); }).observe(stage);
   let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(stage);
   const clock = new THREE.Clock();
   function frame(){

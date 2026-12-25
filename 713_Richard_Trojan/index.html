@@ -57,7 +57,7 @@ footer{text-align:center;font-size:14px;color:var(--mute);padding:22px 16px 92px
 <div class="strip">Ukázka nového webu: Richard Trojan – návrh k nezávaznému posouzení</div>
 <div class="split">
  <div class="stick">
-  <div id="stage" role="img" aria-label="Trojrozměrná noční scéna: osvětlené okno se žaluziemi a sítí proti hmyzu, před kterou létají můry">
+  <div id="stage" role="img" aria-label="Trojrozměrné okno se žaluziemi a sítí proti hmyzu, za kterou létají včely">
    <svg id="fallback" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="600" fill="#1b1743"/><rect x="90" y="150" width="220" height="300" rx="10" fill="#ffd48a"/><g stroke="#2a2468" stroke-width="6"><path d="M95 190h210M95 230h210M95 270h210M95 310h210"/></g></svg>
   </div>
  </div>
@@ -109,73 +109,85 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-const host=document.getElementById('stage');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.5:2));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
- host.appendChild(renderer.domElement)}catch(e){host.classList.add('nogl');renderer=null}
-if(renderer){
-const scene=new THREE.Scene();
-scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.12;
-const cam=new THREE.PerspectiveCamera(32,1,.1,100);
-const lamp=new THREE.PointLight(0xffc878,90,18,1.6);lamp.position.set(0,.4,2.4);lamp.castShadow=true;lamp.shadow.mapSize.set(1024,1024);
-const moon=new THREE.DirectionalLight(0x8fb2ff,1.4);moon.position.set(-6,6,5);
-scene.add(lamp,moon,new THREE.AmbientLight(0x3a3680,.9));
-const M=(c,r=.6,m=0,x={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,...x});
-const rb=(w,h,d,r,mat)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r),mat);m.castShadow=m.receiveShadow=true;return m};
-const W=2.2,H=3.0; // půlrozměry okna
-const ws=new THREE.Shape();ws.moveTo(-16,-12);ws.lineTo(16,-12);ws.lineTo(16,12);ws.lineTo(-16,12);ws.closePath();
-const hole=new THREE.Path();hole.moveTo(-W,-H);hole.lineTo(-W,H);hole.lineTo(W,H);hole.lineTo(W,-H);hole.closePath();ws.holes.push(hole);
-const wall=new THREE.Mesh(new THREE.ExtrudeGeometry(ws,{depth:.6,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),M(0x38326f,.9));
-wall.position.z=-.5;wall.castShadow=wall.receiveShadow=true;scene.add(wall);
-// rám okna
-const fs=new THREE.Shape();fs.moveTo(-W-.04,-H-.04);fs.lineTo(W+.04,-H-.04);fs.lineTo(W+.04,H+.04);fs.lineTo(-W-.04,H+.04);fs.closePath();
-const fh=new THREE.Path();fh.moveTo(-W+.16,-H+.16);fh.lineTo(-W+.16,H-.16);fh.lineTo(W-.16,H-.16);fh.lineTo(W-.16,-H+.16);fh.closePath();fs.holes.push(fh);
-const fr=new THREE.Mesh(new THREE.ExtrudeGeometry(fs,{depth:.3,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),M(0xe9e6f7,.4));fr.position.z=-.2;fr.castShadow=true;scene.add(fr);
-const sill=rb(W*2+.7,.16,.8,.06,M(0xcfcbe8,.5));sill.position.set(0,-H-.12,.25);scene.add(sill);
-// vnitřek
-const room=new THREE.Mesh(new THREE.PlaneGeometry(W*2,H*2),new THREE.MeshBasicMaterial({color:0xffd9a0}));room.position.z=-.55;scene.add(room);
-const glow=new THREE.Mesh(new THREE.PlaneGeometry(W*2,H*2),new THREE.MeshBasicMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,110,10,128,128,150);gr.addColorStop(0,'rgba(255,255,230,.9)');gr.addColorStop(1,'rgba(255,170,80,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})(),transparent:true,depthWrite:false}));glow.position.z=-.5;scene.add(glow);
-const shade=rb(.7,.7,.02,.3,M(0xfff1d0,.3,0,{emissive:0xffcf80,emissiveIntensity:1}));shade.position.set(0,.6,-.4);scene.add(shade);
-// žaluzie
-const slats=[];const NS=26;
-for(let i=0;i<NS;i++){const s=new THREE.Mesh(new RoundedBoxGeometry(W*2-.4,.02,.18,2,.01),M(0xd9d6f0,.45));s.castShadow=s.receiveShadow=true;s.position.set(0,H-.35-i*((H*2-.7)/NS),-.05);scene.add(s);slats.push(s)}
-const hr=rb(W*2-.4,.14,.16,.05,M(0xd9d6f0,.4));hr.position.set(0,H-.22,-.05);scene.add(hr);
-// síť proti hmyzu
-const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.clearRect(0,0,128,128);g.strokeStyle='rgba(205,215,255,.75)';g.lineWidth=2;g.beginPath();g.moveTo(0,1);g.lineTo(128,1);g.moveTo(1,0);g.lineTo(1,128);g.stroke();
-const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(W*2*4,H*2*4);tex.anisotropy=8;
-const mesh=new THREE.Mesh(new THREE.PlaneGeometry(W*2-.3,H*2-.3),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,opacity:.8}));mesh.position.z=.16;scene.add(mesh);
-const mf=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W*2-.3,H*2-.3,.04)),new THREE.LineBasicMaterial({color:0xcfd6ff}));mf.position.z=.16;scene.add(mf);
-// hvězdy
-const sp=[];for(let i=0;i<260;i++){const a=Math.random()*6.28,r=14+Math.random()*10;sp.push(Math.cos(a)*r*1.1,(Math.random()-.4)*20,-10-Math.random()*6)}
-const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
-scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfd9ff,size:.07,transparent:true,opacity:.8})));
-const moonM=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,32),new THREE.MeshBasicMaterial({color:0xeaf0ff}));moonM.position.set(-6.5,6.5,-9);scene.add(moonM);
-// můry
-const wingG=new THREE.ShapeGeometry((()=>{const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(.1,.28,.5,.3,.46,.02);s.bezierCurveTo(.4,-.2,.1,-.14,0,0);return s})(),16);
-const moths=[];
-for(let i=0;i<7;i++){const gp=new THREE.Group();const mat=new THREE.MeshBasicMaterial({color:i%2?0xfff0d0:0xe4dcff,side:THREE.DoubleSide});
- const l=new THREE.Mesh(wingG,mat),r=new THREE.Mesh(wingG,mat);l.scale.x=-1;gp.add(l,r);gp.scale.setScalar(.75);scene.add(gp);
- const b=new THREE.Mesh(new THREE.CapsuleGeometry(.03,.14,4,6),new THREE.MeshBasicMaterial({color:0x3a3260}));b.rotation.z=Math.PI/2;b.rotation.y=0;b.scale.setScalar(2.2);gp.add(b);
- moths.push({gp,l,r,o:Math.random()*20,sx:.6+Math.random()*.6,sy:.5+Math.random()*.5})}
-let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?(w/h<.8?66:52):32;cam.updateProjectionMatrix()}
-new ResizeObserver(size).observe(host);size();
-function frame(t){t=t/1000;const T=reduce?2:t;
- slats.forEach(s=>s.rotation.x=.9*Math.sin(T*.4));
- moths.forEach((m,i)=>{const u=T*m.sx+m.o,v=T*m.sy+m.o*1.7;
-  const approach=.5+.5*Math.sin(u*1.3);
-  m.gp.position.set(Math.sin(u)*W*.85+Math.sin(v*2)*.15,Math.sin(v)*H*.7+Math.sin(u*3)*.1,.36+(1-approach)*1.5);
-  const flap=Math.sin(T*24+m.o*5);m.l.rotation.y=.9*flap;m.r.rotation.y=-.9*flap;
-  m.gp.rotation.z=Math.cos(u)*.5;m.gp.rotation.x=-.3});
- lamp.intensity=90+Math.sin(T*2)*3;
- const a=(reduce?0:Math.sin(T*.2)*.1)+mx*.3;
- cam.position.set(Math.sin(a)*12.5,.4-my*1.2,Math.cos(a)*12.5);cam.lookAt(0,0,0);
- renderer.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-}
+function init(cv,fov){
+ const r=new THREE.WebGLRenderer(cv?{canvas:cv,antialias:true,alpha:true}:{antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
+ const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(fov,1,.1,200);
+ const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+ Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});scene.add(sun);
+ return {r,scene,cam,sun}}
+const M=(c,ro=.5,m=0,x={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:ro,metalness:m},x));
+function add(par,geo,mat,x=0,y=0,z=0){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o}
+const rb=(par,w,h,d,r,mat,x,y,z)=>add(par,new RoundedBoxGeometry(w,h,d,4,r),mat,x,y,z);
+const cyl=(par,a,b,h,mat,x,y,z,s=48)=>add(par,new THREE.CylinderGeometry(a,b,h,s),mat,x,y,z);
+const lathe=(par,pts,mat,x=0,y=0,z=0,s=64)=>add(par,new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),s),mat,x,y,z);
+const tube=(par,pts,r,mat,seg=80)=>add(par,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal'),seg,r,16),mat);
+function extr(par,fn,depth,mat,bt=.04,bs=.03){const s=new THREE.Shape();fn(s);const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bt,bevelSize:bs,bevelSegments:6,curveSegments:32});g.translate(0,0,-depth/2);return add(par,g,mat)}
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
+const speck=(base,cols,n=4000,s=2)=>(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<n;i++){x.fillStyle=cols[i%cols.length];const k=1+Math.random()*s;x.fillRect(Math.random()*w,Math.random()*h,k,k)}};
+/* fit(): rámování objektu do části plátna; reg = () => [posun středu (podíl šířky), podíl šířky, podíl výšky] */
+function run(o,host,opt,update){
+ const {r,scene,cam}=o;let mx=0,my=0,sx=0,sy=0,dist=10;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ function size(){const w=host.clientWidth||1,h=host.clientHeight||1;r.setSize(w,h,false);cam.aspect=w/h;
+  const [ox,wf,hf,oy=0]=opt.reg(w,h);cam.clearViewOffset();if(ox||oy)cam.setViewOffset(w,h,-w*ox,-h*oy,w,h);
+  const k=2*Math.tan(cam.fov*Math.PI/360);dist=Math.max(opt.h/(k*hf),opt.w/(k*cam.aspect*wf));cam.updateProjectionMatrix()}
+ let again=null;new ResizeObserver(()=>{size();if(again)again()}).observe(host);size();
+ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+ const look=new THREE.Vector3(...opt.look),t0=performance.now();
+ function frame(){const t=reduce?0:(performance.now()-t0)/1000;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+  update(t,sx,sy);const a=opt.az||0,el=(opt.el||.2)+sy*.08;
+  cam.position.set(look.x+Math.sin(a)*Math.cos(el)*dist,look.y+Math.sin(el)*dist,look.z+Math.cos(a)*Math.cos(el)*dist);cam.lookAt(look);
+  if(vis||reduce)r.render(scene,cam);if(!reduce)requestAnimationFrame(frame)}
+ frame();if(reduce)again=frame;}
+const host=document.getElementById('stage');
+try{
+const o=init(null,30);const {r,scene,sun}=o;host.appendChild(r.domElement);r.toneMappingExposure=1.02;
+sun.color.set(0xffdfae);sun.position.set(-3.5,6,-7);sun.intensity=3.2;scene.environmentIntensity=.4;
+const fill=new THREE.DirectionalLight(0xc3c9ff,1.0);fill.position.set(3,3,8);scene.add(fill);
+const g=new THREE.Group();scene.add(g);
+const plaster=M(0xffffff,.95,0,{map:tex(256,256,speck('#8e86c4',['#867ebd','#968ecb'],3000),3,3)}),frame=M(0xf6f2ea,.32,0,{clearcoat:.6}),oak=M(0xffffff,.45,0,{map:tex(512,128,(x,w,h)=>{x.fillStyle='#b98a58';x.fillRect(0,0,w,h);for(let i=0;i<160;i++){x.fillStyle=i%2?'rgba(90,55,25,.2)':'rgba(230,190,140,.16)';x.fillRect(Math.random()*w,Math.random()*h,40+Math.random()*150,1)}})}),
+ slatM=M(0xf1dfbc,.3,.35,{side:THREE.DoubleSide,clearcoat:.5}),alu=M(0xd9dbe2,.25,.9),cord=M(0x8d7a5c,.8),brass=M(0xd8a95a,.25,1),dark=M(0x1b1a2c,.5);
+const W=1.75,H=2.3;
+/* stěna s otvorem */
+const ws=new THREE.Shape();ws.moveTo(-14,-9);ws.lineTo(14,-9);ws.lineTo(14,11);ws.lineTo(-14,11);ws.lineTo(-14,-9);
+const hole=new THREE.Path();hole.moveTo(-W,-H);hole.lineTo(-W,H);hole.lineTo(W,H);hole.lineTo(W,-H);hole.lineTo(-W,-H);ws.holes.push(hole);
+add(g,new THREE.ExtrudeGeometry(ws,{depth:.55,bevelEnabled:false}),plaster,0,0,-.55);
+/* výhled: večerní nebe a kopce */
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({toneMapped:false,map:tex(512,512,(x,w,h)=>{const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3d4f9e');gr.addColorStop(.45,'#c98aa8');gr.addColorStop(.62,'#ffc983');gr.addColorStop(1,'#ffb066');x.fillStyle=gr;x.fillRect(0,0,w,h);x.fillStyle='#fff0c8';x.beginPath();x.arc(w*.37,h*.5,22,0,7);x.fill();
+ for(const [y0,col,a] of[[.6,'#6a5a8e',20],[.67,'#46446e',26],[.74,'#2c3550',18]]){x.fillStyle=col;x.beginPath();x.moveTo(0,h);for(let i=0;i<=w;i+=8)x.lineTo(i,h*y0+Math.sin(i*.018+a)*a);x.lineTo(w,h);x.fill()}})}));sky.position.z=-2.6;g.add(sky);
+/* rám okna a sloupek */
+for(const [w,h,x,y] of[[W*2,.16,0,H-.08],[W*2,.16,0,-H+.08],[.16,H*2,-W+.08,0],[.16,H*2,W-.08,0],[.12,H*2,0,0]])rb(g,w,h,.18,.035,frame,x,y,-.34);
+for(const x of[-.14,.14]){rb(g,.06,.34,.07,.025,brass,x,-.15,-.22)}
+/* síť proti hmyzu v pravém křídle */
+const net=tex(64,64,x=>{x.clearRect(0,0,64,64);x.strokeStyle='rgba(35,35,55,.85)';x.lineWidth=5;x.beginPath();x.moveTo(0,0);x.lineTo(64,0);x.moveTo(0,0);x.lineTo(0,64);x.stroke()},26,66);
+const mesh=new THREE.Mesh(new THREE.PlaneGeometry(W-.2,H*2-.3),new THREE.MeshBasicMaterial({map:net,transparent:true,opacity:.55,depthWrite:false}));mesh.position.set(W/2,0,-.46);g.add(mesh);
+for(const [w,h,x,y] of[[W-.14,.09,W/2,H-.2],[W-.14,.09,W/2,-H+.2],[.09,H*2-.3,.13,0],[.09,H*2-.3,W-.19,0]])rb(g,w,h,.05,.015,alu,x,y,-.45);
+/* žaluzie přes horní dvě třetiny */
+rb(g,W*2-.06,.2,.3,.05,frame,0,H-.12,-.06);
+const N=26,slats=[];const sg=new THREE.PlaneGeometry(W*2-.14,.15,1,4);{const p=sg.attributes.position;for(let i=0;i<p.count;i++){const v=p.getY(i)/.075;p.setZ(i,(1-v*v)*.025)}sg.computeVertexNormals()}sg.rotateX(-Math.PI/2);
+for(let i=0;i<N;i++){const s=add(g,sg,slatM,0,H-.32-i*.122,-.06);slats.push(s)}
+const bot=rb(g,W*2-.12,.09,.16,.035,frame,0,H-.32-N*.122,-.06);
+for(const x of[-1.35,0,1.35])for(const z of[-.145,.025])cyl(g,.008,.008,N*.122+.2,cord,x,H-.2-(N*.122+.2)/2,z,6);
+tube(g,[[W-.3,H-.2,.12],[W-.24,.6,.16],[W-.28,-.7,.14]],.012,cord,30);lathe(g,[[0,0],[.05,.02],[.035,.14],[0,.16]],brass,W-.28,-.86,.14,24);
+/* parapet se zátiším */
+rb(g,W*2+.5,.16,.9,.045,oak,0,-H-.08,-.02);
+lathe(g,[[0,0],[.22,0],[.3,.42],[.33,.44],[.33,.48],[.27,.48],[0,.42]],M(0xc86b45,.55),-1.25,-H,.12);
+const lm=M(0x5c8f55,.5),lg=new THREE.SphereGeometry(.13,20,12);for(let i=0;i<22;i++){const a=i*2.4,hh=.5+i*.034,rr=.36*(1-i/40);const l=add(g,lg,lm,-1.25+Math.cos(a)*rr,-H+hh,.12+Math.sin(a)*rr*.8);l.scale.set(1.05,.22,1.35);l.rotation.set(-.35,-a+Math.PI/2,0)}
+lathe(g,[[0,0],[.13,0],[.16,.28],[.145,.29],[.12,.03],[0,.03]],frame,1.0,-H,.2);add(g,new THREE.TorusGeometry(.09,.022,10,32),frame,1.18,-H+.15,.2);
+rb(g,.62,.07,.44,.015,M(0x35407a,.6),.4,-H+.035,.15);rb(g,.56,.06,.4,.015,M(0xd9a441,.6),.42,-H+.1,.13).rotation.y=.14;
+/* včely venku za sítí */
+const bees=[];const bm=M(0xf2b51d,.5),wm=M(0xffffff,.2,0,{transparent:true,opacity:.65,side:THREE.DoubleSide});
+for(let i=0;i<3;i++){const b=new THREE.Group();g.add(b);b.scale.setScalar(1.15);add(b,new THREE.SphereGeometry(.09,24,16),bm).scale.set(1.45,1,1);for(const x of[-.04,.04])add(b,new THREE.TorusGeometry(.086,.018,8,32),dark,x,0,0).rotation.y=Math.PI/2;
+ add(b,new THREE.SphereGeometry(.058,20,14),dark,.15,.01,0);const wg=new THREE.CircleGeometry(.075,24);wg.translate(0,.075,0);const w=[-1,1].map(s=>{const m=add(b,wg,wm,0,.06,0);m.userData.s=s;return m});bees.push({b,w,o:i*2.3})}
+g.position.y=.1;
+run(o,host,{w:4.7,h:5.9,look:[0,0,0],el:.08,az:-.22,reg:()=>[0,.96,.96]},(t,sx)=>{
+ const a=.15+((Math.sin(t*.45)+1)/2)*.75;slats.forEach(s=>s.rotation.x=a);
+ g.rotation.y=sx*.22;
+ bees.forEach((x,i)=>{const u=t*.9+x.o;x.b.position.set(.9+Math.sin(u)*.5,-.9+i*.8+Math.sin(u*1.7)*.35,-.75+Math.cos(u*1.3)*.08);x.b.rotation.y=Math.cos(u)>0?0:Math.PI;x.w.forEach(m=>m.rotation.x=m.userData.s*(.6+Math.sin(t*30+i)*.5))})});
+}catch(e){console.warn(e);host.classList.add('nogl')}
 </script>
 </body>
 </html>
