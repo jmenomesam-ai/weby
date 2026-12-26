@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zdeněk Prečan – koupelny, kotle, ohřívače a radiátory, Velký Týnec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0d2247;--blue:#1d4f9c;--ice:#dcebfa;--paper:#f5f9fe;--line:#9dbfe6;--hot:#c4481f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17.5px;line-height:1.6;background:var(--paper);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.ukazka{background:var(--ice);text-align:center;font-size:13px;padding:6px 12px}
+.plan{background-color:var(--ink);color:#fff;background-image:linear-gradient(#9dbfe61c 1px,#0000 1px),linear-gradient(90deg,#9dbfe61c 1px,#0000 1px);background-size:32px 32px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:76px;border-bottom:1px solid #9dbfe655}
+.logo{font:700 22px 'Space Grotesk';line-height:1.15}
+.logo span{display:block;font:400 13px 'IBM Plex Sans';color:var(--line)}
+header a{min-height:46px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);text-decoration:none;font-weight:600;white-space:nowrap}
+.titul{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding-top:36px;padding-bottom:6px}
+h1{font-size:clamp(36px,4.6vw,62px)}
+h1 b{color:#86bdff}
+.titul p{color:#cfe1f7;margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font:600 16px 'IBM Plex Sans';text-decoration:none;border:1.5px solid #fff;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.o{background:none;color:#fff;border-color:var(--line)}
+.stage{position:relative;height:clamp(360px,calc(100svh - 365px),520px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage>svg{position:absolute;inset:8% 15%;width:70%;height:84%}
+.stage.ok>svg{display:none}
+h2{font-size:clamp(30px,3.5vw,46px);margin-bottom:12px}
+.okruhy{padding-top:88px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border:1.5px solid var(--blue)}
+.tri article{padding:30px 28px;background:#fff}
+.tri article+article{border-left:1.5px solid var(--blue)}
+.tri svg{width:64px;height:64px;margin-bottom:18px}
+.tri h3{font-size:25px;margin-bottom:10px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{padding:9px 0;border-top:1px dashed var(--line)}
+.kotle{margin-top:80px;background:var(--blue);color:#fff;padding:64px 0}
+.kotle .wrap{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.znacky{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff66;border:1px solid #ffffff66}
+.znacky div{background:var(--blue);padding:30px 10px;text-align:center;font:700 clamp(22px,2.6vw,34px) 'Space Grotesk'}
+.postup{padding-top:88px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.postup div{border-top:3px solid var(--blue);padding-top:16px}
+.postup h3{font-size:23px;margin-bottom:6px}
+.kont{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:88px;padding-bottom:44px}
+.num{display:block;font:700 clamp(34px,4.8vw,58px) 'Space Grotesk';white-space:nowrap;text-decoration:none;color:var(--blue);margin:6px 0 18px}
+address{font-style:normal;overflow-wrap:anywhere}
+address a{display:inline-block;min-height:32px}
+form{background:var(--ice);padding:30px;display:grid;gap:14px;border-left:6px solid var(--blue)}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,textarea{width:100%;font:400 16px 'IBM Plex Sans';padding:12px;border:1px solid var(--line);background:#fff}
+textarea{min-height:110px}
+form .btn{background:var(--blue);border-color:var(--blue);color:#fff}
+footer{background:var(--ink);color:var(--line);text-align:center;padding:30px 20px 110px;font-size:14px}
+.fab{position:fixed;right:14px;bottom:14px;display:none;z-index:20;background:var(--hot);border-color:#fff;color:#fff;box-shadow:0 8px 24px #0005}
+.fab.off{visibility:hidden}
+@media(max-width:880px){
+ .wrap{padding-inline:18px}
+ .titul,.tri,.kotle .wrap,.postup,.kont{grid-template-columns:1fr}
+ .titul{gap:14px;padding-top:26px}.stage{height:min(78vw,430px)}
+ .tri article+article{border-left:0;border-top:1.5px solid var(--blue)}
+ .okruhy,.postup,.kont{padding-top:58px}.kotle{margin-top:58px;padding:46px 0}.kotle .wrap{gap:26px}.kont{gap:30px}form{padding:22px 18px}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.btns .btn{width:100%}.logo{font-size:19px}header a{padding:0 10px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="ukazka">Ukázka nového webu: Zdeněk Prečan – návrh k nezávaznému posouzení</div>
+<main>
+<div class="plan">
+ <header class="wrap"><div class="logo">Zdeněk Prečan<span>koupelny a topení · Velký Týnec</span></div><a data-call href="tel:+420739338403">739 338 403</a></header>
+ <div class="wrap titul">
+  <h1>Teplá voda, topení a&nbsp;koupelna <b>i&nbsp;s&nbsp;instalací</b></h1>
+  <div><p>Dodám zařízení, po domluvě ho přivezu na místo a nainstaluji.</p><div class="btns"><a class="btn" data-call href="tel:+420739338403">Zavolat</a><a class="btn o" href="#kontakt">Poslat poptávku</a></div></div>
+ </div>
+ <div class="stage" id="stage">
+  <svg viewBox="0 0 400 260" aria-hidden="true" fill="none" stroke="#9dbfe6" stroke-width="5"><rect x="30" y="30" width="90" height="120" rx="12"/><path d="M75 150v70h140v-30M105 150v45h100"/><g stroke="#fff"><path d="M200 90v100M225 90v100M250 90v100M275 90v100M195 105h90M195 175h90"/></g><path d="M300 150h80c0 30-20 45-40 45s-40-15-40-45zM340 150v-35h20"/></svg>
+  <canvas id="c" role="img" aria-label="3D schéma: plynový kotel propojený trubkami s radiátorem a umyvadlem s tekoucí vodou"></canvas>
+ </div>
+</div>
+<section class="wrap okruhy">
+ <h2>S čím vám pomůžu</h2>
+ <p>Dodám zařízení od různých výrobců a u vás doma ho nainstaluji.</p>
+ <div class="tri">
+  <article><svg viewBox="0 0 64 64" fill="none" stroke="#1d4f9c" stroke-width="3" aria-hidden="true"><rect x="16" y="5" width="32" height="44" rx="15"/><path d="M26 49v10M38 49v10"/><path d="M32 19c-5 7-7 10-7 13a7 7 0 0 0 14 0c0-3-2-6-7-13z"/></svg><h3>Ohřev vody</h3><p>Aby tekla teplá, když ji potřebujete.</p><ul><li>Bojlery</li><li>Průtokové ohřívače</li></ul></article>
+  <article><svg viewBox="0 0 64 64" fill="none" stroke="#c4481f" stroke-width="3" aria-hidden="true"><path d="M12 14a5 5 0 0 1 10 0v36a5 5 0 0 1-10 0zM27 14a5 5 0 0 1 10 0v36a5 5 0 0 1-10 0zM42 14a5 5 0 0 1 10 0v36a5 5 0 0 1-10 0zM5 20h54M5 44h54"/></svg><h3>Topení</h3><p>Zdroj tepla i to, co ho rozvede po domě.</p><ul><li>Plynové kotle</li><li>Radiátory</li></ul></article>
+  <article><svg viewBox="0 0 64 64" fill="none" stroke="#1d4f9c" stroke-width="3" aria-hidden="true"><path d="M6 34h52c0 13-11 20-26 20S6 47 6 34zM32 34V16c0-9 15-9 15 0v3M26 25h12"/></svg><h3>Koupelna a WC</h3><p>Sanita a baterie pro novou i opravovanou koupelnu.</p><ul><li>WC a umyvadla</li><li>Sprchové kouty</li><li>Vodovodní baterie</li></ul></article>
+ </div>
+</section>
+<section class="kotle"><div class="wrap">
+ <div><h2>Plynové kotle</h2><p>Nabízím kotle těchto značek. Který se hodí právě k vám, probereme po telefonu.</p></div>
+ <div class="znacky"><div>Dakon</div><div>Viadrus</div><div>Protherm</div><div>Vailant</div></div>
+</div></section>
+<section class="wrap postup">
+ <div><h3>Domluva</h3><p>Zavoláte a popíšete, co chcete vyměnit nebo nově pořídit.</p></div>
+ <div><h3>Dovoz</h3><p>Po domluvě vše přivezu přímo na místo.</p></div>
+ <div><h3>Instalace</h3><p>Zařízení nainstaluji, takže nemusíte shánět dalšího řemeslníka.</p></div>
+</section>
+<section class="wrap kont" id="kontakt">
+ <div>
+  <h2>Kontakt</h2>
+  <a class="num" data-call href="tel:+420739338403">739 338 403</a>
+  <address><strong>Zdeněk Prečan</strong><br>Masarykova 98<br>783 72 Velký Týnec<br><a href="mailto:zdenek.precan@seznam.cz">zdenek.precan@seznam.cz</a><br><a href="https://mapy.cz/zakladni?q=Masarykova%2098%2C%20783%2072%20Velk%C3%BD%20T%C3%BDnec" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></address>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" required autocomplete="name"></label>
+  <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+  <label>Co potřebujete dodat nebo nainstalovat?<textarea name="z" required placeholder="Např. výměna bojleru v rodinném domě"></textarea></label>
+  <button class="btn" type="submit">Odeslat poptávku</button>
+  <small>Otevře se váš poštovní program s předvyplněnou zprávou.</small>
+ </form>
+</section>
+</main>
+<footer>Zdeněk Prečan · Masarykova 98, 783 72 Velký Týnec</footer>
+<a class="btn fab off" id="fab" href="tel:+420739338403">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:zdenek.precan@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+(()=>{const fab=document.getElementById('fab'),vis=new Set();const upd=()=>fab.classList.toggle('off',scrollY<200||vis.size>0);
+const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});
+document.querySelectorAll('[data-call],form,footer').forEach(n=>o.observe(n));addEventListener('scroll',upd,{passive:true})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage'),cv=document.getElementById('c');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(26,1,.1,100);
+const sun=new THREE.DirectionalLight(0xf2f7ff,1.7);sun.position.set(-2,4,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;sun.shadow.radius=6;Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6});S.add(sun);
+const M=o=>new THREE.MeshPhysicalMaterial({roughness:.3,...o});
+function add(g,m,p=S,x=0,y=0,z=0){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e}
+const V=a=>new THREE.Vector3(...a);
+const box=(w,h,d,r)=>new RoundedBoxGeometry(w,h,d,5,r);
+const cyl=(a,b,h,n=48)=>new THREE.CylinderGeometry(a,b,h,n);
+const lathe=pts=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),96);
+const white=M({color:0xf4f7fb,roughness:.18,clearcoat:1}),chrome=M({color:0xdfe6ee,metalness:1,roughness:.12}),copper=M({color:0xd08a5e,metalness:1,roughness:.26}),dark=M({color:0x14305f,roughness:.3});
+const boiler=new THREE.Group();boiler.position.set(-3.5,1.1,0);S.add(boiler);
+add(box(1.4,2.15,.75,.16),white,boiler);
+add(box(1.14,.5,.04,.02),dark,boiler,0,-.62,.375);
+const led=document.createElement('canvas');led.width=256;led.height=128;const lx=led.getContext('2d');lx.fillStyle='#8fd0ff';lx.font='bold 74px monospace';lx.textAlign='center';lx.fillText('55 °C',128,90);
+const lt=new THREE.CanvasTexture(led);lt.colorSpace=THREE.SRGBColorSpace;
+add(new THREE.PlaneGeometry(.46,.23),new THREE.MeshBasicMaterial({map:lt,transparent:true}),boiler,-.24,-.62,.4).castShadow=false;
+for(const x of[.18,.42])add(cyl(.08,.08,.07,32),chrome,boiler,x,-.62,.41).rotation.x=Math.PI/2;
+add(cyl(.22,.22,.6),white,boiler,.3,1.3,0);add(new THREE.TorusGeometry(.22,.035,12,48),chrome,boiler,.3,1.45,0).rotation.x=Math.PI/2;
+// radiator
+const rad=new THREE.Group();rad.position.set(-.75,.35,0);S.add(rad);
+for(let i=0;i<9;i++){const x=i*.25-1;add(new THREE.CapsuleGeometry(.105,1.5,12,32),white,rad,x,0,0).scale.z=1.7}
+for(const y of[-.62,.62]){const c=add(cyl(.075,.075,2.2),white,rad,0,y,0);c.rotation.z=Math.PI/2}
+add(cyl(.11,.11,.18),chrome,rad,1.18,.62,0).rotation.z=Math.PI/2;add(cyl(.13,.13,.2),dark,rad,1.34,.62,0).rotation.z=Math.PI/2;
+// umyvadlo a baterie
+const sink=new THREE.Group();sink.position.set(2.85,.35,.1);S.add(sink);
+add(lathe([[0,0],[.45,.02],[.85,.18],[1.08,.45],[1.14,.62],[1.09,.66],[1.02,.62],[.9,.4],[.6,.22],[.1,.16],[0,.16]]),white,sink);
+add(cyl(.11,.11,.03),chrome,sink,0,.175,0);
+add(box(2.55,.12,1.6,.05),M({color:0x9dbfe6,roughness:.25,clearcoat:.6}),sink,0,-.07,-.05);
+add(box(2.35,1,1.4,.09),M({color:0x2a62b0,roughness:.3,clearcoat:.7}),sink,0,-.65,-.05);
+for(const x of[-.55,.55])add(cyl(.02,.02,.5),chrome,sink,x,-.38,.68).rotation.z=Math.PI/2;
+add(cyl(.13,.16,.12),chrome,sink,-.0,.04,-1.0).position.set(0,.05,-.72);
+const tap=new THREE.CatmullRomCurve3([[0,0,-.72],[0,1.05,-.72],[0,1.38,-.55],[0,1.4,-.2],[0,1.2,-.02]].map(V));
+add(new THREE.TubeGeometry(tap,80,.075,24),chrome,sink);
+add(cyl(.095,.095,.1),chrome,sink,0,1.17,0);
+const lever=add(new THREE.CapsuleGeometry(.045,.36,8,20),chrome,sink,.24,.72,-.72);lever.rotation.z=-1.2;
+const water=M({color:0x7cc4ff,roughness:.02,transparent:true,opacity:.7,clearcoat:1,emissive:0x1d5fa8,emissiveIntensity:.3});
+const stream=add(cyl(.045,.065,.96,24),water,sink,0,.65,0);stream.castShadow=false;
+const pool=add(new THREE.CircleGeometry(.66,64),water,sink,0,.25,0);pool.rotation.x=-Math.PI/2;pool.castShadow=false;
+const waves=[0,1,2].map(()=>{const w=add(new THREE.TorusGeometry(1,.012,8,80),water,sink,0,.262,0);w.rotation.x=Math.PI/2;w.castShadow=false;return w});
+// trubky s proudenim
+const runs=[];
+function pipe(pts,color,speed){const path=new THREE.CurvePath();const v=pts.map(V),r=.18;let prev=v[0];
+ for(let i=1;i<v.length-1;i++){const a=v[i].clone().add(v[i-1].clone().sub(v[i]).setLength(r)),b=v[i].clone().add(v[i+1].clone().sub(v[i]).setLength(r));
+  path.add(new THREE.LineCurve3(prev,a));path.add(new THREE.QuadraticBezierCurve3(a,v[i],b));prev=b}
+ path.add(new THREE.LineCurve3(prev,v.at(-1)));
+ add(new THREE.TubeGeometry(path,260,.06,16),copper);
+ for(const p of[v[0],v.at(-1)])add(cyl(.09,.09,.09,24),chrome,S,p.x,p.y,p.z);
+ const m=new THREE.MeshBasicMaterial({color});
+ for(let i=0;i<9;i++){const d=add(new THREE.TorusGeometry(.066,.024,8,24),m);d.castShadow=false;runs.push({d,path,o:i/9,speed})}}
+pipe([[-3.9,.05,0],[-3.9,-1.2,0],[.45,-1.2,0],[.45,-.27,0],[.2,-.27,0]],0xff7a45,.07);
+pipe([[-1.82,-.27,0],[-2.25,-.27,0],[-2.25,-.82,0],[-3.45,-.82,0],[-3.45,.05,0]],0x6fb6ff,.11);
+pipe([[-3.05,.05,0],[-3.05,-.5,-.35],[-2.7,-.5,-.65],[-2.7,-1.45,-.65],[2.85,-1.45,-.65],[2.85,-.9,-.65]],0xff7a45,.06);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.ShadowMaterial({opacity:.2}));wall.position.z=-.92;wall.receiveShadow=true;S.add(wall);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let dist=20,tall=false;
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const t=Math.tan(cam.fov*Math.PI/360);tall=cam.aspect<1.25;
+ dist=Math.max((tall?2.2:2.15)/t,(tall?4.55:4.7)/(t*cam.aspect))+.5}
+function draw(ms){const s=still?1:ms/1000;const az=.13+mx*.3+Math.sin(s*.25)*.06;
+ cam.position.set(Math.sin(az)*dist,.5+dist*(.13-my*.08),Math.cos(az)*dist);cam.lookAt(-.05,.45,0);
+ runs.forEach(r=>{const u=(r.o+s*r.speed)%1;r.path.getPointAt(u,r.d.position);r.d.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),r.path.getTangentAt(u))});
+ stream.scale.x=1+Math.sin(s*14)*.07;stream.scale.z=1-Math.sin(s*11)*.07;
+ waves.forEach((w,i)=>{const k=(s*.5+i/3)%1;w.scale.setScalar(.08+k*.55)});
+ R.render(S,cam)}
+new ResizeObserver(()=>{fit();draw(performance.now())}).observe(stage);fit();draw(0);stage.classList.add('ok');
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(stage);
+if(!still)R.setAnimationLoop(t=>{if(on)draw(t)});
+</script>
+</body>
+</html>

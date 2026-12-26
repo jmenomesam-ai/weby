@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richard Aleš Maléř – zateplení fasád, střechy a rekonstrukce, Vidče</title>
+<meta name="description" content="Richard Aleš Maléř, Vidče: zateplení fasád, klempířské, pokrývačské, zámečnické, zednické a sádrokartonářské práce, podlahy, střešní okna a rekonstrukce interiérů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --paper:#f4f0e9; --ink:#15171c; --mute:#5b5f68; --line:#d8d2c6;
+  --c:#d93a22; --c-deep:#b72d18; --c-soft:#f6ddd6;
+  --g:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.on-c :focus-visible{outline-color:#fff}
+.strip{background:var(--ink);color:#e9e5dc;font-size:13px;text-align:center;padding:8px var(--g);letter-spacing:.01em}
+.strip b{color:#fff;font-weight:600}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--g);border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.mark i{width:22px;height:22px;background:var(--c);display:block;flex:none;border-radius:2px 11px 2px 2px}
+.mark span{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.mark small{display:block;font-weight:400;font-size:12px;color:var(--mute);letter-spacing:.02em;margin-top:-2px}
+.tel-top{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+.tel-top:hover{background:var(--ink);color:var(--paper)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(780px,calc(100vh - 110px));border-bottom:1px solid var(--line)}
+.hero-copy{padding:clamp(28px,5vw,72px) var(--g) clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c-deep);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:36px;height:2px;background:var(--c)}
+h1{font-weight:600;font-size:clamp(2.1rem,4.3vw,4.1rem);line-height:1.04;letter-spacing:-.035em;margin:22px 0 24px;text-wrap:balance}
+h1 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--c);letter-spacing:-.02em}
+.lead{max-width:34em;color:#363a43;font-size:clamp(16px,1.35vw,18.5px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--c);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,background .2s;border:2px solid var(--c)}
+.btn:hover{background:var(--c-deep);border-color:var(--c-deep);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.addr-mini{font-size:14px;color:var(--mute);margin-top:4px}
+
+.stage{position:relative;background:var(--c);overflow:hidden;min-height:520px}
+.stage::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/ 12.5% 100%,
+  linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px) 0 0/ 12.5% 100%;pointer-events:none}
+.stage #scene{position:absolute;inset:0}
+.stage canvas{display:block;width:100%;height:100%}
+.stage svg.fallback{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,26px);right:14px;display:flex;flex-wrap:wrap;gap:8px 18px;color:#fff;font-size:12.5px;font-weight:500;letter-spacing:.02em;z-index:2;pointer-events:none;background:rgba(21,23,28,.78);padding:10px 14px;border-radius:14px;right:auto;max-width:calc(100% - 28px)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;display:block}
+.stage .fig{position:absolute;top:clamp(14px,2vw,26px);right:clamp(14px,2vw,28px);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;z-index:2;text-align:right;pointer-events:none}
+
+/* SLUŽBY */
+.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);border-bottom:1px solid var(--line)}
+.work-head{padding:clamp(36px,6vw,88px) var(--g);position:relative}
+.work-head h2{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font-weight:600;position:sticky;top:28px;text-wrap:balance}
+.work-head h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--c)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line)}
+.col{padding:clamp(28px,4vw,56px) clamp(18px,2.6vw,36px);border-right:1px solid var(--line)}
+.col:last-child{border-right:0}
+.col .n{font-family:"Newsreader",serif;font-style:italic;font-size:clamp(3.4rem,6vw,5.6rem);line-height:.9;color:var(--c);display:block;margin-bottom:26px}
+.col h3{font-size:1.2rem;letter-spacing:-.015em;font-weight:700;margin-bottom:14px;line-height:1.2}
+.col ul{list-style:none;border-top:1px solid var(--ink)}
+.col li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;line-height:1.35}
+.col li small{display:block;font-weight:400;color:var(--mute);font-size:13.5px;margin-top:2px}
+
+/* PROHLÁŠENÍ */
+.say{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);border-bottom:1px solid var(--line)}
+.say .lab{padding:clamp(36px,6vw,80px) var(--g);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.say .txt{padding:clamp(36px,6vw,88px) var(--g) clamp(36px,6vw,88px) 0}
+.say p.big{font-size:clamp(1.5rem,2.9vw,2.6rem);line-height:1.18;letter-spacing:-.025em;font-weight:500;max-width:21em;text-wrap:balance}
+.say p.big em{font-family:"Newsreader",serif;font-style:italic;color:var(--c)}
+.say p.small{margin-top:26px;max-width:40em;color:#363a43}
+
+/* KONTAKT */
+.contact{background:var(--c);color:#fff;padding:clamp(40px,7vw,100px) var(--g);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.contact .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.9}
+.contact h2{font-size:clamp(1.8rem,3.4vw,3.2rem);letter-spacing:-.03em;line-height:1.08;font-weight:600;margin:14px 0 28px;text-wrap:balance}
+.phone{display:block;font-weight:700;font-size:clamp(1.6rem,6.9vw,4.8rem);letter-spacing:-.035em;line-height:1.05;text-decoration:none;color:#fff;white-space:nowrap;border-bottom:3px solid rgba(255,255,255,.55);padding-bottom:10px;width:max-content;max-width:100%}
+.phone:hover{border-bottom-color:#fff}
+.call-big{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px;min-height:68px;padding:0 34px;background:#fff;color:var(--c-deep);font-weight:700;font-size:1.25rem;border-radius:999px;text-decoration:none;max-width:100%;width:max-content;transition:transform .2s}
+.call-big:hover{transform:translateY(-3px)}
+.facts{border-top:1.5px solid #fff}
+.facts div{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.facts dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.85;margin-bottom:2px}
+.facts dd{font-size:1.15rem;font-weight:500;overflow-wrap:anywhere}
+.facts a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;display:inline-block;min-height:44px;line-height:44px}
+footer{padding:22px var(--g);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.float-call{display:none;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 24px;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid #fff}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .stage{min-height:0;height:min(125vw,600px);order:-0}
+  .work,.say{grid-template-columns:1fr}
+  .work-head h2{position:static}
+  .work-head{padding-bottom:12px}
+  .cols{border-left:0;grid-template-columns:1fr}
+  .col{border-right:0;border-top:1px solid var(--line)}
+  .say .lab{padding-bottom:0}
+  .say .txt{padding:20px var(--g) 44px}
+  .contact{grid-template-columns:1fr;align-items:start}
+  .float-call{display:inline-flex}
+  body{padding-bottom:84px}
+}
+@media (max-width:520px){
+  .mark small{display:none}
+  header.top{gap:10px}
+  .mark{gap:8px}
+  .mark span{font-size:15px}
+  .tel-top{padding:0 12px;font-size:13.5px}
+  .btn{width:100%}
+  .legend{font-size:11.5px;gap:6px 14px}
+  .call-big{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>Richard Aleš Maléř</b> – návrh k nezávaznému posouzení</div>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Richard Aleš Maléř, úvod"><i></i><span>Richard Aleš Maléř<small>Vidče · fasády a zateplení</small></span></a>
+  <a class="tel-top" href="tel:+420731912705">+420 731 912 705</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <div>
+      <div class="kicker">Vidče · zateplení fasád</div>
+      <h1>Zateplíme fasádu, opravíme střechu, <em>dokončíme interiér.</em></h1>
+      <p class="lead">Klempířské, pokrývačské, zámečnické, zednické a sádrokartonářské práce, pokládání podlah, montáž střešních oken a zateplení fasád.</p>
+    </div>
+    <div>
+      <div class="cta-row">
+        <a class="btn" href="tel:+420731912705">Zavolat +420 731 912 705</a>
+        <a class="btn ghost" href="#prace">Co všechno děláme</a>
+      </div>
+      <p class="addr-mini">Vidče 620, 756 53</p>
+    </div>
+  </div>
+  <div class="stage on-c" aria-label="Trojrozměrný řez střechou a fasádou domu se střešním oknem a okapovým žlabem">
+    <div id="scene">
+      <svg class="fallback" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <polygon points="120,330 560,330 560,470 120,470" fill="#f4f0e9"/>
+        <polygon points="560,330 620,300 620,440 560,470" fill="#e6d49a"/>
+        <polygon points="90,330 600,330 470,150 220,150" fill="#2b2f36"/>
+        <rect x="330" y="200" width="90" height="70" fill="#8fb4d8" stroke="#e8e8e8" stroke-width="8"/>
+        <rect x="90" y="334" width="520" height="10" rx="5" fill="#b9bec4"/>
+        <rect x="560" y="344" width="12" height="130" fill="#b9bec4"/>
+      </svg>
+    </div>
+    <div class="fig">Řez · fasáda a střecha</div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:#c8553d"></i>Zdivo</span>
+      <span><i style="background:#ecd88e"></i>Izolace</span>
+      <span><i style="background:#f4f0e9"></i>Omítka</span>
+      <span><i style="background:#b9bec4"></i>Okapový žlab</span>
+      <span><i style="background:#8fb4d8"></i>Střešní okno</span>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="prace">
+  <div class="work-head">
+    <h2>Od základů po okap, <em>od fasády po podlahu.</em></h2>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <span class="n">01</span>
+      <h3>Fasáda a zdivo</h3>
+      <ul>
+        <li>Zateplení fasád</li>
+        <li>Zednické práce</li>
+      </ul>
+    </div>
+    <div class="col">
+      <span class="n">02</span>
+      <h3>Střecha a kov</h3>
+      <ul>
+        <li>Pokrývačské práce</li>
+        <li>Klempířské práce</li>
+        <li>Montáž střešních oken</li>
+        <li>Zámečnické práce</li>
+      </ul>
+    </div>
+    <div class="col">
+      <span class="n">03</span>
+      <h3>Interiér</h3>
+      <ul>
+        <li>Rekonstrukce interiérů</li>
+        <li>Sádrokartonářské práce</li>
+        <li>Pokládání podlah</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="say">
+  <div class="lab">Jedna parta, <br>více řemesel</div>
+  <div class="txt">
+    <p class="big">Od okapového žlabu po podlahu v obýváku: <em>řemesla, která na sebe navazují.</em></p>
+    <p class="small">Nabídka klempířských, pokrývačských, zámečnických, zednických a sádrokartonářských prací. Pokládání podlah, montáž střešních oken a zateplení fasád. Provádění rekonstrukcí interiérů.</p>
+  </div>
+</section>
+
+<section class="contact on-c" id="kontakt">
+  <div>
+    <div class="k">Kontakt</div>
+    <h2>Potřebujete poradit s fasádou nebo střechou? Zavolejte.</h2>
+    <a class="phone" href="tel:+420731912705">+420 731 912 705</a>
+    <a class="call-big" href="tel:+420731912705">Zavolat panu Maléřovi</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Firma</dt><dd>Richard Aleš Maléř</dd></div>
+    <div><dt>Adresa</dt><dd>Vidče 620, 756 53</dd></div>
+    <div><dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Vid%C4%8De%20620%2C%20756%2053" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+  </dl>
+</section>
+</main>
+
+<footer><span>© Richard Aleš Maléř, Vidče 620, 756 53</span><span>Ukázka webu – návrh k nezávaznému posouzení</span></footer>
+
+<a class="float-call" href="tel:+420731912705" aria-label="Zavolat +420 731 912 705">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function canvasTex(w,h,draw,repeat){
+  const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(repeat)t.repeat.set(repeat[0],repeat[1]);
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function noiseTex(base,amp,repeat){
+  return canvasTex(256,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);
+    for(let i=0;i<5200;i++){const v=Math.random();g.fillStyle=`rgba(${v>.5?255:60},${v>.5?250:50},${v>.5?240:40},${amp*Math.random()})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2);}},repeat);
+}
+function tileTex(){
+  return canvasTex(256,256,(g,w,h)=>{
+    const rows=8,cols=6,rh=h/rows,cw=w/cols;
+    g.fillStyle='#262a31';g.fillRect(0,0,w,h);
+    for(let r=0;r<rows;r++)for(let c=-1;c<=cols;c++){
+      const x=c*cw+(r%2?cw/2:0),y=r*rh;const l=34+Math.random()*10;
+      const gr=g.createLinearGradient(0,y,0,y+rh);gr.addColorStop(0,`hsl(215,8%,${l-6}%)`);gr.addColorStop(1,`hsl(215,9%,${l+4}%)`);
+      g.fillStyle=gr;g.beginPath();g.moveTo(x+1,y);g.lineTo(x+cw-1,y);g.lineTo(x+cw-1,y+rh*.7);g.quadraticCurveTo(x+cw/2,y+rh*1.12,x+1,y+rh*.7);g.fill();
+      g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=1.4;g.stroke();
+    }},[2.2,2.0]);
+}
+function fibreTex(){
+  return canvasTex(256,256,(g,w,h)=>{g.fillStyle='#ecd88e';g.fillRect(0,0,w,h);
+    for(let i=0;i<1400;i++){g.strokeStyle=`rgba(${190+Math.random()*50|0},${160+Math.random()*50|0},70,.35)`;g.lineWidth=1;g.beginPath();const x=Math.random()*w,y=Math.random()*h;g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*26,y+(Math.random()-.5)*8);g.stroke();}},[3,1]);
+}
+function brickTex(){
+  return canvasTex(256,256,(g,w,h)=>{g.fillStyle='#b8523b';g.fillRect(0,0,w,h);
+    const rh=h/8,bw=w/4;for(let r=0;r<8;r++)for(let c=-1;c<5;c++){const x=c*bw+(r%2?bw/2:0);g.fillStyle=`hsl(${10+Math.random()*6},${48+Math.random()*10}%,${40+Math.random()*8}%)`;g.fillRect(x+2,r*rh+2,bw-4,rh-4);}},[2,1.6]);
+}
+
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+}catch(e){renderer=null}
+if(renderer){
+  const mobile=matchMedia('(max-width:820px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,60);
+  const sun=new THREE.DirectionalLight(0xfff1e0,2.2);
+  sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-4,near:1,far:24});sun.shadow.radius=6;sun.shadow.bias=-0.0004;
+  scene.add(sun);
+
+  const house=new THREE.Group();scene.add(house);
+  const add=(geo,mat,x=0,y=0,z=0,parent=house)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;};
+  const RB=(w,h,d,r=0.02,s=4)=>new RoundedBoxGeometry(w,h,d,s,r);
+
+  const plasterBump=noiseTex('#888',0.5,[2,2]);
+  const M={
+    ground:new THREE.MeshStandardMaterial({color:0xf4f0e9,roughness:.9}),
+    brick:new THREE.MeshStandardMaterial({map:brickTex(),roughness:.85,bumpMap:brickTex(),bumpScale:.8}),
+    fibre:new THREE.MeshStandardMaterial({map:fibreTex(),roughness:1}),
+    plaster:new THREE.MeshStandardMaterial({color:0xf6efe2,roughness:.92,bumpMap:plasterBump,bumpScale:.6}),
+    roof:new THREE.MeshStandardMaterial({map:tileTex(),roughness:.6,metalness:.1,bumpMap:tileTex(),bumpScale:1.2}),
+    wood:new THREE.MeshStandardMaterial({color:0xc9985f,roughness:.7}),
+    zinc:new THREE.MeshStandardMaterial({color:0xc4c9cf,roughness:.3,metalness:.95,side:THREE.DoubleSide}),
+    white:new THREE.MeshStandardMaterial({color:0xfbfbf8,roughness:.4}),
+    glass:new THREE.MeshPhysicalMaterial({color:0x6d8fb0,roughness:.04,metalness:.1,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.8}),
+    dark:new THREE.MeshStandardMaterial({color:0x2b2f36,roughness:.5,metalness:.4})
+  };
+
+  // podstavec (zemina/podlaha řezu)
+  add(RB(5.4,.3,3.4,.06),M.ground,0,-.15,.25);
+
+  // stěna: zdivo, izolace, omítka (odstupňovaný řez vpravo)
+  const H=2.5;
+  add(RB(4.4,H,.5,.015),M.brick,0,H/2,-.3);
+  add(RB(4.1,H,.32,.015),M.fibre,-.15,H/2,.11);
+  add(RB(3.9,H,.08,.012),M.plaster,-.25,H/2,.31);
+  // cokl
+  add(RB(3.92,.22,.1,.03),M.dark,-.25,.11,.33);
+  // okno ve fasádě
+  add(RB(1.0,1.2,.1,.03),M.white,-1.0,1.35,.38);
+  add(RB(.8,1.0,.05,.02),M.glass,-1.0,1.35,.43);
+  add(RB(.04,1.0,.06,.01),M.white,-1.0,1.35,.45);
+  add(RB(.8,.04,.06,.01),M.white,-1.0,1.35,.45);
+  add(RB(1.25,.07,.22,.03),M.zinc,-1.0,.7,.45);
+  // věnec / pozednice
+  add(RB(4.4,.14,.5,.03),M.wood,0,H+.07,-.3);
+
+  // střecha
+  const roof=new THREE.Group();roof.position.set(0,2.2,.95);roof.rotation.x=THREE.MathUtils.degToRad(30);house.add(roof);
+  const LEN=3.4;
+  add(RB(4.6,.1,LEN,.03),M.roof,0,.05,-LEN/2,roof);
+  for(const x of [-2.15,-1.1,0,1.1,2.15]) add(RB(.09,.2,LEN-.05,.02),M.wood,x,-.12,-LEN/2,roof);
+  // střešní okno
+  const wx=.75,wz=-1.75;
+  add(RB(1.22,.05,1.46,.02),M.zinc,wx,.11,wz,roof);
+  add(RB(1.0,.09,1.24,.03),M.white,wx,.15,wz,roof);
+  add(RB(.82,.04,1.06,.015),M.glass,wx,.2,wz,roof);
+  add(RB(.03,.05,1.06,.01),M.white,wx,.215,wz,roof);
+
+  // čelní prkno
+  add(RB(4.62,.2,.05,.015),M.wood,0,2.1,.99);
+  // okapový žlab
+  const r=.12,t=.014,L=4.7;
+  const sh=new THREE.Shape();
+  sh.moveTo(-r,.035);sh.lineTo(-r,0);sh.absarc(0,0,r,Math.PI,2*Math.PI,false);sh.lineTo(r,.035);sh.lineTo(r-t,.035);sh.lineTo(r-t,0);
+  sh.absarc(0,0,r-t,2*Math.PI,Math.PI,true);sh.lineTo(-r+t,.035);sh.closePath();
+  const gg=new THREE.ExtrudeGeometry(sh,{depth:L,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2,curveSegments:28});
+  gg.translate(0,0,-L/2);
+  const gutter=add(gg,M.zinc,0,1.95,1.08);gutter.rotation.y=Math.PI/2;
+  const cap=new THREE.Shape();cap.absarc(0,0,r,Math.PI,2*Math.PI,false);cap.lineTo(-r,0);
+  const cg=new THREE.ExtrudeGeometry(cap,{depth:.012,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2,curveSegments:24});
+  for(const sx of [-1,1]){const c=add(cg,M.zinc,sx*L/2,1.95,1.08);c.rotation.y=Math.PI/2;}
+  // háky žlabu
+  for(const x of [-1.8,-.6,.6,1.8]){
+    const w=new THREE.Group();w.position.set(x,1.95,1.08);house.add(w);
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(r+.006,.011,10,32,Math.PI),M.zinc);arc.rotation.z=Math.PI;arc.castShadow=true;
+    const holder=new THREE.Group();holder.add(arc);holder.rotation.y=Math.PI/2;w.add(holder);
+  }
+  // svod
+  const px=1.75,pz=.58;
+  const path=new THREE.CurvePath();
+  path.add(new THREE.LineCurve3(new THREE.Vector3(px,1.9,1.08),new THREE.Vector3(px,1.78,1.08)));
+  path.add(new THREE.CubicBezierCurve3(new THREE.Vector3(px,1.78,1.08),new THREE.Vector3(px,1.52,1.08),new THREE.Vector3(px,1.62,pz),new THREE.Vector3(px,1.36,pz)));
+  path.add(new THREE.LineCurve3(new THREE.Vector3(px,1.36,pz),new THREE.Vector3(px,.14,pz)));
+  add(new THREE.TubeGeometry(path,120,.05,28,false),M.zinc);
+  for(const y of [.55,1.1]){
+    add(new THREE.TorusGeometry(.056,.009,10,28),M.zinc,px,y,pz).rotation.x=Math.PI/2;
+    add(new THREE.CylinderGeometry(.012,.012,.2,12),M.zinc,px,y,pz-.1).rotation.x=Math.PI/2;
+  }
+  add(new THREE.TorusGeometry(.056,.012,10,28),M.zinc,px,.2,pz).rotation.x=Math.PI/2;
+
+  house.position.set(-.2,-.5,0);
+  house.rotation.y=-.5;
+
+  const look=new THREE.Vector3(0,1.55,0);
+  function fit(){
+    const w=host.clientWidth||600,h=host.clientHeight||600;
+    renderer.setSize(w,h,false);camera.aspect=w/h;
+    const dist=w/h<.85?15.5:(w/h<1.2?13:11.6);
+    camera.position.set(dist*.46,dist*.34,dist*.82);
+    camera.lookAt(look);camera.updateProjectionMatrix();
+  }
+  host.appendChild(renderer.domElement);
+  const fb=host.querySelector('svg.fallback');
+  fit();
+  let mx=0,my=0,tx=0,ty=0;
+  function draw(time){
+    const s=time*0.001;
+    const base=-.5;
+    house.rotation.y=base+(reduce?0:Math.sin(s*.35)*.07+tx*.22);
+    house.rotation.x=reduce?0:ty*.05;
+    renderer.render(scene,camera);
+    if(fb&&fb.parentNode){fb.remove();}
+  }
+  addEventListener('resize',()=>{fit();draw(performance.now());});
+  if(reduce){draw(0);}
+  else{
+    addEventListener('pointermove',e=>{const b=host.getBoundingClientRect();mx=((e.clientX-b.left)/b.width-.5)*2;my=((e.clientY-b.top)/b.height-.5)*2;});
+    const loop=t=>{tx+=(mx-tx)*.04;ty+=(my-ty)*.04;draw(t);requestAnimationFrame(loop);};
+    requestAnimationFrame(loop);
+  }
+}
+</script>
+</body>
+</html>

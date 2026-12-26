@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zámečnictví Jaroslav Souček – svařence a repasování strojů, Vikýřovice</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#100f24;--plum:#1a1838;--tx:#ecebff;--mut:#aaa7cf;--arc:#7fd8ff;--spark:#ffb457}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.7 Mulish,system-ui,sans-serif;background:var(--night);color:var(--tx);overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.08}
+a{color:var(--arc)}
+:focus-visible{outline:3px solid var(--arc);outline-offset:3px}
+.bar{font-size:13px;text-align:center;background:#231f4a;color:var(--mut);padding:7px 12px}
+header,.hero,section,footer{max-width:1320px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(16px,4vw,48px)}
+header b{font:700 20px 'Space Grotesk'}
+header a{font:700 20px 'Space Grotesk';color:var(--tx);text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.hero{display:grid;grid-template-columns:7fr 5fr;align-items:center;gap:24px;padding:0 clamp(16px,4vw,48px) 40px;min-height:680px}
+.stage{position:relative;height:640px;border-radius:28px;background:radial-gradient(90% 70% at 50% 75%,#35307a,#1a1838 60%,#151330);overflow:hidden;box-shadow:inset 0 0 0 1px #383278}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fall{position:absolute;inset:15%;width:70%;height:70%}
+h1{font-size:clamp(40px,4.8vw,70px);letter-spacing:-.02em;margin-bottom:18px}
+h1 span{color:var(--spark)}
+.hero p{color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;background:var(--arc);color:#06121c;border:2px solid var(--arc);font:700 17px 'Space Grotesk',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.o{background:transparent;color:var(--tx);border-color:#57519c}
+section{padding:70px clamp(16px,4vw,48px)}
+h2{font-size:clamp(30px,3.8vw,48px);margin-bottom:26px}
+.ton{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;border-top:1px solid #35307a;border-bottom:1px solid #35307a}
+.ton strong{font:700 clamp(90px,15vw,200px)/1 'Space Grotesk';color:transparent;background:linear-gradient(160deg,#fff,var(--arc) 45%,#6a5cff);-webkit-background-clip:text;background-clip:text;white-space:nowrap}
+.ton p{color:var(--mut);max-width:32em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.three article{background:var(--plum);border-radius:20px;padding:30px;border:1px solid #302b66;transition:transform .25s,border-color .25s}
+.three article:hover{transform:translateY(-6px);border-color:var(--arc)}
+.three h3{font-size:25px;margin-bottom:10px}
+.three p{color:var(--mut)}
+.kon{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.tel{display:inline-block;font:700 clamp(36px,5vw,64px) 'Space Grotesk';color:var(--spark);text-decoration:none;white-space:nowrap}
+.kon p{margin-bottom:10px;overflow-wrap:anywhere}
+form{display:grid;gap:14px;background:var(--plum);padding:28px;border-radius:22px}
+label{display:grid;gap:5px;font-weight:700;font-size:14px}
+input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:1px solid #4d478f;background:#0f0e22;color:var(--tx)}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:28px 16px 92px}
+.fab{display:none}
+@media(max-width:880px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+ .stage{height:400px;order:2}
+ header a{display:none}
+ .ton,.three,.kon{grid-template-columns:minmax(0,1fr)}
+ .ton{gap:10px}
+ .fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+}
+a.tel{display:inline-block;min-height:48px}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Zámečnictví - Jaroslav Souček – návrh k nezávaznému posouzení</div>
+<header><b>Zámečnictví Souček</b><a href="tel:+420736237321">736 237 321</a></header>
+<main>
+<div class="hero">
+ <div class="stage" id="stage">
+  <svg class="fall" id="fall" viewBox="0 0 300 240" aria-hidden="true" fill="none" stroke="#aeb6d0" stroke-width="16"><circle cx="110" cy="120" r="70" stroke-dasharray="22 14"/><circle cx="110" cy="120" r="52"/><circle cx="220" cy="80" r="40" stroke-dasharray="18 12"/><path d="M20 215h260" stroke="#57519c"/></svg>
+ </div>
+ <div>
+  <h1>Svaříme, smontujeme, <span>opravíme</span></h1>
+  <p>Zámečnické i montážní práce, výroba svařenců do 2&nbsp;tun, opravy a&nbsp;repasování strojů. Vikýřovice.</p>
+  <div class="act"><a class="btn" href="tel:+420736237321">Zavolat 736 237 321</a><a class="btn o" href="#kontakt">Poslat poptávku</a></div>
+ </div>
+</div>
+<section class="ton">
+ <strong>2 t</strong>
+ <div><h2>Svařence do dvou tun</h2><p>Pošlete nám výkres nebo popište, co má díl umět a kolik zhruba váží.</p></div>
+</section>
+<section>
+ <h2>Co v dílně děláme</h2>
+ <div class="three">
+  <article><h3>Zámečnické a montážní práce</h3><p>Od jednotlivých dílů po montáž hotového celku.</p></article>
+  <article><h3>Výroba svařenců</h3><p>Svařované díly a konstrukce do hmotnosti 2 tun.</p></article>
+  <article><h3>Opravy a repase strojů</h3><p>Stroj, který přestal sloužit, opravíme nebo repasujeme.</p></article>
+ </div>
+</section>
+<section class="kon" id="kontakt">
+ <div>
+  <h2>Ozvěte se</h2>
+  <p><a class="tel" href="tel:+420736237321">736 237 321</a></p>
+  <p><a href="mailto:soucek270@seznam.cz">soucek270@seznam.cz</a></p>
+  <p>Šumperská 270, 788 13 Vikýřovice</p>
+  <p style="margin-top:20px"><a class="btn o" href="https://mapy.cz/zakladni?q=%C5%A0umpersk%C3%A1%20270%2C%20788%2013%20Vik%C3%BD%C5%99ovice" target="_blank" rel="noopener">Otevřít v Mapy.cz</a></p>
+ </div>
+ <form id="f">
+  <label>Jméno nebo firma<input name="j" required></label>
+  <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+  <label>Co potřebujete svařit nebo opravit<textarea name="z" rows="4" required></textarea></label>
+  <button class="btn">Připravit e-mail</button>
+ </form>
+</section>
+</main>
+<footer>Zámečnictví - Jaroslav Souček · Vikýřovice</footer>
+<a class="btn fab" href="tel:+420736237321">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=this;location.href='mailto:soucek270@seznam.cz?subject='+encodeURIComponent('Poptávka – zámečnictví')+'&body='+encodeURIComponent(f.z.value+'\n\n'+f.j.value+', '+f.t.value)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){R=null}
+if(R){
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+stage.appendChild(R.domElement);document.getElementById('fall').remove();
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,80);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xdfe4ff,1.6);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});S.add(sun);
+const vio=new THREE.PointLight(0x7a5cff,30,20);vio.position.set(4,2,-2);S.add(vio);
+const M=o=>new THREE.MeshStandardMaterial(o);
+const steel=M({color:0xc3c9d6,metalness:1,roughness:.28}),dark=M({color:0x6b7286,metalness:1,roughness:.42}),brass=M({color:0xf2c46e,metalness:1,roughness:.32,envMapIntensity:1.8}),paint=M({color:0x3d3a86,metalness:.6,roughness:.4}),bead=M({color:0x9a8f86,metalness:1,roughness:.5});
+const G=new THREE.Group();S.add(G);
+const add=(g,m,x,y,z,p=G)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(w,h,d,m,x,y,z,p,r=.04)=>add(new RoundedBoxGeometry(w,h,d,3,r),m,x,y,z,p);
+function gear(n,r,th,mat){const s=new THREE.Shape(),h=.17,st=Math.PI*2/n;
+ for(let i=0;i<n;i++){const a=i*st;[[0,r-h],[.18,r-h],[.32,r+h*.6],[.6,r+h*.6],[.74,r-h],[1,r-h]].forEach(([u,q],k)=>{const x=Math.cos(a+u*st)*q,y=Math.sin(a+u*st)*q;(i||k)?s.lineTo(x,y):s.moveTo(x,y)})}
+ for(let i=0;i<5;i++){const a=i*Math.PI*.4,hole=new THREE.Path();hole.absarc(Math.cos(a)*r*.52,Math.sin(a)*r*.52,r*.19,0,Math.PI*2,true);s.holes.push(hole)}
+ const c=new THREE.Path();c.absarc(0,0,r*.16,0,Math.PI*2,true);s.holes.push(c);
+ const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelSize:.035,bevelThickness:.04,bevelSegments:4,curveSegments:32});g.translate(0,0,-th/2);
+ const q=new THREE.Group();G.add(q);add(g,mat,0,0,0,q);
+ add(new THREE.TorusGeometry(r*.24,.07,16,48),steel,0,0,th/2+.05,q);
+ add(new THREE.CylinderGeometry(r*.15,r*.15,th+.5,32),dark,0,0,0,q).rotation.x=Math.PI/2;
+ add(new THREE.CylinderGeometry(r*.09,r*.09,.14,6),brass,0,0,th/2+.3,q).rotation.x=Math.PI/2;
+ return q}
+const n1=24,n2=14,r1=1.3,r2=r1*n2/n1,a=.5,dist=r1+r2+.03;
+const g1=gear(n1,r1,.36,steel),g2=gear(n2,r2,.36,brass);
+g1.position.set(-.55,1.95,-.3);g2.position.set(-.55+Math.cos(a)*dist,1.95+Math.sin(a)*dist,-.3);
+/* svarenec: stojan z jaklu */
+for(const g of[g1,g2]){const p=g.position;box(.34,p.y,.26,paint,p.x,p.y/2,-.82,G,.06);const h=add(new THREE.CylinderGeometry(.25,.25,.34,32),paint,p.x,p.y,-.78);h.rotation.x=Math.PI/2}
+box(4.4,.3,.3,paint,0,.3,-.82,G,.07);box(4.4,.3,.3,paint,0,.3,.9,G,.07);
+for(const x of[-2.05,2.05])box(.3,.3,1.42,paint,x,.3,.04,G,.07);
+for(const x of[-2.05,2.05])for(const z of[-.82,.9])add(new THREE.CylinderGeometry(.24,.28,.12,32),dark,x,.06,z);
+/* pracovni plech se svem */
+box(3.7,.12,1.1,dark,0,.52,.45,G,.03);box(3.7,.7,.12,dark,0,.9,.02,G,.03);
+const SN=60,seam=[];for(let i=0;i<SN;i++){const b=add(new THREE.SphereGeometry(.05,14,10),bead,-1.75+i*3.5/(SN-1),.6,.11);b.scale.set(.9,.7,1);seam.push(b)}
+const hot=add(new THREE.SphereGeometry(.085,20,14),new THREE.MeshBasicMaterial({color:0xdff6ff}),0,.63,.12);hot.castShadow=false;
+const arc=new THREE.PointLight(0x7fd8ff,9,6);G.add(arc);
+/* horak */
+const torch=new THREE.Group();G.add(torch);
+const cyl=(r0,r1_,h,m,y)=>add(new THREE.CylinderGeometry(r0,r1_,h,32),m,0,y,0,torch);
+cyl(.028,.015,.14,steel,.09);cyl(.095,.065,.3,brass,.3);cyl(.07,.07,.2,steel,.54);add(new THREE.CapsuleGeometry(.11,.6,8,24),M({color:0x17162e,roughness:.45}),0,1.02,0,torch);box(.07,.3,.1,M({color:0xffb457,roughness:.4}),-.13,.86,0,torch);
+torch.rotation.set(.75,0,-.45);
+const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,1.4,0),new THREE.Vector3(.1,1.85,0),new THREE.Vector3(.7,2,0),new THREE.Vector3(1.4,1.4,.2)]),40,.05,12),M({color:0x17162e,roughness:.5}));torch.add(tube);
+/* jiskry */
+const N=140,P=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.008,.07,2,6),new THREE.MeshBasicMaterial({color:0xffc774}),N);G.add(P);P.frustumCulled=false;
+const floor=add(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.45}),0,0,0,S);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+const o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),v=new THREE.Vector3(),rnd=i=>{const q=Math.sin(i*127.1)*43758.5;return q-Math.floor(q)};
+let mx=0,d=16,last=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+function draw(t){last=t;const s=t/1000;
+ g1.rotation.z=s*.35;g2.rotation.z=-s*.35*n1/n2+a*(1+n1/n2)+Math.PI/n2;
+ const u=still?.62:(s*.07+.62)%1,x=-1.75+u*3.5;hot.position.x=x;torch.position.set(x,.63,.14);arc.position.set(x,.85,.35);
+ arc.intensity=still?8:7+Math.sin(s*47)*3;seam.forEach((b,i)=>b.visible=i/(SN-1)<=u);
+ for(let i=0;i<N;i++){const k=(rnd(i)+s*(1.1+rnd(i+2)))%1,an=rnd(i+7)*6.283,sp=.3+rnd(i+3)*.9,vy=1+rnd(i+4)*1.6,T=k*.75;
+  o.position.set(x+Math.cos(an)*sp*T,Math.max(.6,.63+vy*T-4*T*T),.14+Math.abs(Math.sin(an))*sp*T);v.set(Math.cos(an)*sp,vy-8*T,Math.abs(Math.sin(an))*sp).normalize();o.quaternion.setFromUnitVectors(up,v);o.scale.setScalar(1-k*.8);o.updateMatrix();P.setMatrixAt(i,o.matrix)}P.instanceMatrix.needsUpdate=true;
+ const c=.36+Math.sin(s*.2)*.12+mx*.35;C.position.set(Math.sin(c)*d,1.7+d*.2,Math.cos(c)*d);C.lookAt(.1,1.65,0);R.render(S,C)}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const tn=Math.tan(C.fov*Math.PI/360);d=Math.max(2.55/tn,2.8/(tn*C.aspect));draw(last)}
+new ResizeObserver(size).observe(stage);size();
+if(!still)R.setAnimationLoop(draw);
+}
+</script>
+</body>
+</html>

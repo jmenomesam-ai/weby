@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dušan Indrák – pneuservis, Drahlov (Charváty)</title>
+<meta name="description" content="Pneuservis Dušana Indráka v Drahlově u čísla 174. Telefon 608 853 832.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#100e2a;--night2:#1a1740;--vio:#8f7bff;--cyan:#6fe3ff;--text:#d9d6f5;--line:rgba(143,123,255,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--text);font:400 17px/1.65 Mulish,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+h1,h2,h3{font-family:Lexend,sans-serif;color:#fff;line-height:1.12;font-weight:500}
+.pruh{font-size:13px;text-align:center;padding:6px 12px;background:var(--vio);color:#0d0a26;font-weight:800}
+.rozvrh{display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:34px 28px;display:flex;flex-direction:column;gap:30px}
+.znak{font:700 24px/1.2 Lexend,sans-serif;color:#fff;text-decoration:none}
+.znak small{display:block;font:600 14px Mulish,sans-serif;color:var(--cyan)}
+aside nav a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+aside nav a:hover{color:var(--cyan)}
+.spodek{margin-top:auto}
+.cislo{display:block;font:500 29px Lexend,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;margin-bottom:12px}
+.tl{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:linear-gradient(100deg,var(--vio),var(--cyan));color:#0d0a26;font:800 16px Mulish,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.tl:hover{filter:brightness(1.1)}
+main{min-width:0}
+.hero{position:relative;height:calc(100vh - 34px);min-height:700px;max-height:920px;background:radial-gradient(50% 45% at 64% 52%,#34297a,var(--night) 75%)}
+#stage{position:absolute;top:0;right:0;bottom:0;left:31%}
+#stage canvas{width:100%!important;height:100%!important;display:block}
+#stage svg{width:100%;height:100%}
+#stage.gl svg{display:none}
+.nadpis{position:absolute;left:44px;top:44px;right:44px;pointer-events:none}
+.nadpis h1{font-size:clamp(38px,5.4vw,76px);font-weight:300;max-width:12ch}
+.nadpis h1 b{font-weight:700;color:var(--cyan)}
+.pod{position:absolute;left:44px;bottom:38px;max-width:272px;text-shadow:0 1px 8px #100d2b,0 0 2px #100d2b}
+.pod p{margin-bottom:14px}.pod a{text-shadow:none}
+.hodn{font-size:14px;border:1px solid var(--line);border-radius:30px;display:inline-block;padding:6px 16px}
+section{padding:84px 44px;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:26px}
+.rozmer{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 26px}
+.rozmer button{font:500 clamp(30px,6vw,68px) Lexend,sans-serif;background:none;border:0;border-bottom:4px solid var(--line);color:#8d88bd;cursor:pointer;padding:0 6px;min-height:52px;min-width:44px}
+.rozmer button[aria-pressed=true]{color:#fff;border-color:var(--cyan)}
+#vysvetleni{background:var(--night2);border-radius:16px;padding:22px 26px;min-height:120px;max-width:640px}
+#vysvetleni b{color:var(--cyan);display:block;font:500 20px Lexend,sans-serif}
+.dum{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+.dum img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px var(--vio)}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.kg p{margin-bottom:12px;overflow-wrap:anywhere}
+.kg .velke{display:block;font:700 clamp(34px,5vw,58px) Lexend,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;margin-bottom:18px}
+.kg p a{display:inline-block;padding:4px 0}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--night2);color:#fff;font:400 16px Mulish,sans-serif}
+footer{padding:26px 44px 100px;font-size:14px;border-top:1px solid var(--line)}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;display:none}
+@media(max-width:900px){
+ .rozvrh{display:block}
+ aside{position:static;height:auto;flex-direction:row;justify-content:space-between;align-items:center;padding:14px 18px;border-right:0;border-bottom:1px solid var(--line)}
+ aside nav,.spodek{display:none}
+ .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+ .nadpis{position:static;padding:30px 18px 0}
+ #stage{position:relative;left:0;height:420px}
+ .pod{position:static;max-width:none;padding:0 18px 36px}
+ section{padding:52px 18px}
+ .dum,.kg{grid-template-columns:minmax(0,1fr)}
+ footer{padding:24px 18px 100px}
+ .fab.on{display:flex}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Dušan Indrák – návrh k nezávaznému posouzení</div>
+<div class="rozvrh">
+<aside>
+ <a class="znak" href="#">Dušan Indrák<small>pneuservis · Drahlov</small></a>
+ <nav aria-label="Obsah stránky"><a href="#rozmer">Rozměr pneumatiky</a><a href="#kde">Kde nás najdete</a><a href="#kontakt">Kontakt</a></nav>
+ <div class="spodek"><a class="cislo" data-tel href="tel:+420608853832">608 853 832</a><a class="tl" data-tel href="tel:+420608853832">Zavolat do pneuservisu</a></div>
+</aside>
+<main>
+ <div class="hero">
+  <div class="nadpis"><h1>Pneuservis <b>v&nbsp;Drahlově</b></h1></div>
+  <div id="stage" role="img" aria-label="3D model pneumatik s dezénem a litým diskem">
+   <svg viewBox="0 0 600 500" aria-hidden="true"><g fill="none" stroke="#8f7bff"><circle cx="340" cy="260" r="140" stroke-width="70" stroke="#2a2752"/><circle cx="340" cy="260" r="104" stroke-width="8"/><circle cx="340" cy="260" r="36" stroke-width="10"/><ellipse cx="340" cy="445" rx="220" ry="28" stroke="#6fe3ff" stroke-width="3"/></g></svg>
+  </div>
+  <div class="pod">
+   <p>Provozuji pneuservis v&nbsp;Drahlově u&nbsp;Charvát. Zavolejte a&nbsp;domluvte si, kdy s&nbsp;koly přijet.</p>
+   <p><a class="tl" data-tel href="tel:+420608853832" style="display:inline-flex">Zavolat 608&nbsp;853&nbsp;832</a></p>
+   <span class="hodn">100&nbsp;% spokojenosti · 1&nbsp;hodnocení na Firmy.cz</span>
+  </div>
+ </div>
+
+ <section id="rozmer">
+  <h2>Jaký máte rozměr pneumatik?</h2>
+  <p>Po telefonu se hodí znát údaj z&nbsp;bočnice. Ťukněte na část čísla a&nbsp;uvidíte, co znamená (příklad).</p>
+  <div class="rozmer">
+   <button type="button" aria-pressed="true" data-t="Šířka 205" data-v="Šířka pneumatiky v milimetrech, měřená od boku k boku.">205</button>
+   <button type="button" aria-pressed="false" data-t="Profil 55" data-v="Výška bočnice jako procento šířky. Tady tedy 55 % z 205 mm.">/55</button>
+   <button type="button" aria-pressed="false" data-t="Konstrukce R" data-v="Radiální konstrukce, dnes běžná u osobních aut.">R</button>
+   <button type="button" aria-pressed="false" data-t="Průměr 16" data-v="Průměr disku v palcích, na který pneumatika patří.">16</button>
+  </div>
+  <div id="vysvetleni" aria-live="polite"><b>Šířka 205</b>Šířka pneumatiky v milimetrech, měřená od boku k boku.</div>
+ </section>
+
+ <section id="kde">
+  <div class="dum">
+   <img src="foto1.jpg" width="980" height="380" loading="lazy" alt="Dům s vraty označenými nápisem pneuservis v Drahlově">
+   <div><h2>Kde nás najdete</h2><p>Drahlov 174, hned u&nbsp;silnice. Poznáte nás podle nápisu na vratech.</p></div>
+  </div>
+ </section>
+
+ <section id="kontakt">
+  <h2>Domluvte se</h2>
+  <div class="kg">
+   <div>
+    <a class="velke" data-tel href="tel:+420608853832">608 853 832</a>
+    <p><a href="mailto:dusan.indrak@seznam.cz">dusan.indrak@seznam.cz</a></p>
+    <p>Charváty, Drahlov 174, 783 75</p>
+    <p><a href="https://mapy.cz/zakladni?q=Drahlov%20174%2C%20783%2075%20Charv%C3%A1ty" target="_blank" rel="noopener">Ukázat na Mapy.cz →</a></p>
+   </div>
+   <form id="f">
+    <label>Jméno<input name="j" required autocomplete="name"></label>
+    <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+    <label>Rozměr pneumatik (nepovinné)<input name="r" placeholder="např. 205/55 R16"></label>
+    <label>Zpráva<textarea name="z" rows="3" required></textarea></label>
+    <button class="tl" type="submit">Připravit e-mail</button>
+   </form>
+  </div>
+ </section>
+ <footer>Dušan Indrák · pneuservis · Drahlov 174, Charváty</footer>
+</main>
+</div>
+<a class="tl fab" id="fab" href="tel:+420608853832">Zavolat 608 853 832</a>
+<script>
+document.querySelectorAll('.rozmer button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.rozmer button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const v=document.getElementById('vysvetleni'),h=document.createElement('b');h.textContent=b.dataset.t;v.replaceChildren(h,b.dataset.v);}));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:dusan.indrak@seznam.cz?subject='+encodeURIComponent('Termín v pneuservisu')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\nRozměr: '+d.get('r')+'\n\n'+d.get('z'));});
+(()=>{const fab=document.getElementById('fab'),vid=new Set();const up=()=>fab.classList.toggle('on',vid.size===0&&scrollY>200);
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vid.add(x.target):vid.delete(x.target));up()});
+document.querySelectorAll('[data-tel]').forEach(a=>io.observe(a));addEventListener('scroll',up,{passive:true});})();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(renderer){
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.appendChild(renderer.domElement);stage.classList.add('gl');
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(22,1,.1,200);
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6});key.shadow.bias=-.0005;key.shadow.normalBias=.03;scene.add(key);
+const v1=new THREE.DirectionalLight(0x8f7bff,3);v1.position.set(-6,3,-3);scene.add(v1);
+const c1=new THREE.DirectionalLight(0x6fe3ff,2.4);c1.position.set(6,2,-4);scene.add(c1);
+const root=new THREE.Group();scene.add(root);
+const phys=o=>new THREE.MeshPhysicalMaterial(o);
+const add=(geo,mat,x=0,y=0,z=0,p=root)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;};
+const rubber=phys({color:0x26252e,roughness:.62,clearcoat:.15,clearcoatRoughness:.6});
+const alloy=phys({color:0xdcdfec,metalness:1,roughness:.2});
+const dark=phys({color:0x34324a,metalness:1,roughness:.32});
+/* pneumatika: rotační tělo s vyfrézovaným dezénem, osa z */
+function tyreGeo(){const R=1.5,prof=[[1.02,-.34],[1.09,-.42],[1.25,-.455],[1.38,-.445],[1.45,-.4]];
+ for(let i=0;i<=56;i++){const z=-.37+i/56*.74;prof.push([R-Math.pow(Math.abs(z)/.37,4)*.025,z]);}
+ prof.push([1.45,.4],[1.38,.445],[1.25,.455],[1.09,.42],[1.02,.34],[1.02,-.34]);
+ const g=new THREE.LatheGeometry(prof.map(a=>new THREE.Vector2(a[0],a[1])),480);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const r=Math.hypot(x,z),th=Math.atan2(x,z);if(r<1.465)continue;
+  let groove=false;for(const gz of[-.17,0,.17])if(Math.abs(y-gz-Math.sin(th*36)*.008)<.026)groove=true;
+  const u=(th/(Math.PI*2)*52+Math.abs(y)*3.2+(y>0?.5:0));if(Math.abs(y)>.19&&u-Math.floor(u)<.2)groove=true;
+  const s=(th/(Math.PI*2)*52-Math.abs(y)*2);if(Math.abs(y)>.04&&Math.abs(y)<.13&&s-Math.floor(s)<.09)groove=true;
+  if(groove){const k=(r-.065)/r;p.setXYZ(i,x*k,y,z*k);}}
+ g.computeVertexNormals();g.rotateX(Math.PI/2);return g;}
+const tg=tyreGeo();
+const rev=(pts,m,p,s=96)=>{const g=new THREE.LatheGeometry(pts.map(a=>new THREE.Vector2(a[0],a[1])),s);g.rotateX(Math.PI/2);return add(g,m,0,0,0,p);};
+function wheel(p){add(tg,rubber,0,0,0,p);
+ for(const z of[-.457,.457])for(const r of[1.15,1.31])add(new THREE.TorusGeometry(r,.01,8,160),rubber,0,0,z,p);
+ rev([[1.0,-.34],[1.06,-.36],[1.06,-.3],[.93,-.24],[.93,.22],[1.02,.31],[1.07,.33],[1.07,.38],[.97,.38],[.87,.25],[.87,-.22],[1.0,-.34]],alloy,p);
+ rev([[0,-.2],[.9,-.18],[.9,-.12],[0,-.12]],dark,p);
+ const sp=new THREE.Shape();sp.moveTo(-.11,.22);sp.quadraticCurveTo(-.05,.6,-.09,.92);sp.lineTo(.09,.92);sp.quadraticCurveTo(.05,.6,.11,.22);
+ const sg=new THREE.ExtrudeGeometry(sp,{depth:.08,bevelEnabled:true,bevelThickness:.045,bevelSize:.03,bevelSegments:4,curveSegments:16});
+ for(let i=0;i<7;i++){const s=add(sg,alloy,0,0,.16,p);s.rotation.z=i/7*Math.PI*2;}
+ rev([[0,.36],[.15,.35],[.21,.29],[.31,.25],[.32,.14],[0,.14]],alloy,p,56);
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2;add(new THREE.CylinderGeometry(.035,.04,.08,6),dark,Math.sin(a)*.23,Math.cos(a)*.23,.31,p).rotation.x=Math.PI/2;}}
+const stand=new THREE.Group();stand.position.set(.75,1.53,.55);stand.rotation.y=-.42;root.add(stand);const spin=new THREE.Group();stand.add(spin);wheel(spin);
+/* sloupec uskladněných pneumatik */
+[0,1,2,3].forEach(i=>{const t=add(tg,rubber,-1.55+(i%2)*.06,.46+i*.9,-.9);t.rotation.x=Math.PI/2;t.rotation.z=i*.4;});
+const floor=add(new THREE.CylinderGeometry(3.4,3.5,.12,128),phys({color:0x231f52,roughness:.35,metalness:.4}),-.2,-.08,-.1);
+const neon=(r,col,y)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,.022,10,160),new THREE.MeshBasicMaterial({color:col,toneMapped:false}));m.rotation.x=Math.PI/2;m.position.set(-.2,y,-.1);root.add(m);return m;};
+neon(3.42,0x6fe3ff,.0);neon(3.68,0x8f7bff,-.1);
+const target=new THREE.Vector3(-.2,1.7,0);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const t=Math.tan(THREE.MathUtils.degToRad(11));const dist=Math.max(2.8/t,3.95/(t*camera.aspect));
+ camera.position.set(target.x+dist*.14,target.y+dist*.28,dist*.95);camera.lookAt(target);
+ camera.updateProjectionMatrix();if(still)renderer.render(scene,camera);}
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
+spin.rotation.z=.2;new ResizeObserver(resize).observe(stage);resize();
+const clock=new THREE.Clock();
+if(still)renderer.render(scene,camera);
+else renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();spin.rotation.z=.2-t*.35;stand.rotation.y=-.42+Math.sin(t*.4)*.16;
+ root.rotation.y+=(mx*.22-root.rotation.y)*.04;renderer.render(scene,camera);});
+}
+</script>
+</body>
+</html>

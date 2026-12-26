@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zpracovna zvěřiny Horseplain, s.r.o. – Laškov-Krakovec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--forest:#22382a;--moss:#57703f;--fern:#a9bd86;--cream:#f4f1e4;--rust:#9a4a26;--ink:#1d2a20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;font-size:18px;line-height:1.65;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.14}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.ukazka{background:var(--cream);text-align:center;font-size:13px;padding:6px 12px;border-bottom:1px solid #22382a22}
+.les{background:var(--forest);color:var(--cream);position:relative;border-radius:0 0 50% 50%/0 0 70px 70px;padding-bottom:56px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header.wrap{padding-top:16px}
+.logo{font:400 26px 'Young Serif';line-height:1.1}
+.logo span{display:block;font:600 13px 'Nunito Sans';color:var(--fern)}
+header a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:30px 6px 30px 6px;background:var(--cream);color:var(--forest);font-weight:800;text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding-top:20px}
+h1{font-size:clamp(38px,4.5vw,60px);margin-bottom:20px}
+.hero p{color:#dfe5cf;max-width:44ch}
+.objed{display:inline-block;margin-top:18px;padding:8px 18px;border:1.5px dashed var(--fern);border-radius:20px 4px 20px 4px;font-weight:800;color:var(--fern)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:32px 8px 32px 8px;border:2px solid var(--rust);background:var(--rust);color:#fff;font:800 17px 'Nunito Sans';text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.o{background:none;border-color:var(--fern);color:inherit}
+.stage{position:relative;height:clamp(440px,calc(100svh - 190px),600px)}
+.blob{position:absolute;inset:3% 4%;background:radial-gradient(circle at 45% 40%,#7c9560,#48613a 60%,#33492f);border-radius:58% 42% 47% 53%/45% 52% 48% 55%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage>svg{position:absolute;inset:14%;width:72%;height:72%}
+.stage.ok>svg{display:none}
+.cesta{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:96px}
+.cesta article{padding:44px 40px;background:#e6e8d2;border-radius:80px 14px 80px 14px}
+.cesta article+article{background:#eeddc8;border-radius:14px 80px 14px 80px;margin-top:56px}
+.cesta h2{font-size:clamp(28px,3vw,40px);margin-bottom:14px}
+.cesta ul{list-style:none;margin-top:18px}
+.cesta li{padding:11px 0 11px 32px;position:relative;border-top:1px solid #22382a22}
+.cesta li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:14px;background:var(--moss);border-radius:0 80% 0 80%}
+.foto{display:grid;grid-template-columns:7fr 4fr;gap:56px;align-items:center;padding-top:96px}
+.foto img{display:block;width:100%;height:auto;border-radius:14px 90px 14px 90px}
+.foto h2,.kont h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:14px}
+.kont{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:96px;padding-bottom:50px}
+.num{display:block;font:400 clamp(36px,5vw,58px) 'Young Serif';white-space:nowrap;text-decoration:none;color:var(--rust);margin:6px 0 18px}
+address{font-style:normal;overflow-wrap:anywhere}
+address a{display:inline-block;min-height:32px}
+form{background:var(--forest);color:var(--cream);padding:34px;border-radius:14px 60px 14px 60px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,textarea{width:100%;border:0;border-radius:12px;background:var(--cream);padding:12px 14px;font:400 16px 'Nunito Sans';color:var(--ink)}
+textarea{min-height:100px}
+footer{background:var(--forest);color:var(--fern);text-align:center;padding:28px 20px 110px;font-size:15px}
+.fab{position:fixed;right:14px;bottom:14px;display:none;z-index:20;box-shadow:0 8px 24px #0005;border-color:var(--cream)}
+.fab.off{visibility:hidden}
+@media(max-width:880px){
+ .wrap{padding-inline:18px}.les{border-radius:0 0 36px 36px;padding-bottom:24px}
+ .hero,.cesta,.foto,.kont{grid-template-columns:1fr}
+ .hero{gap:10px;padding-top:30px}.stage{height:min(108vw,500px)}.blob{inset:2% 0}
+ .cesta{padding-top:56px;gap:20px}.cesta article{padding:34px 24px;border-radius:44px 10px 44px 10px}.cesta article+article{margin-top:0;border-radius:10px 44px 10px 44px}
+ .foto{padding-top:64px;gap:24px}.foto img{border-radius:10px 44px 10px 44px}
+ .kont{padding-top:64px;gap:32px}form{padding:26px 18px;border-radius:12px 40px 12px 40px}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.btns .btn{width:100%}.logo{font-size:22px}header a{padding:0 12px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="ukazka">Ukázka nového webu: Zpracovna zvěřiny Horseplain, s.r.o. – návrh k nezávaznému posouzení</div>
+<main>
+<div class="les">
+ <header class="wrap"><div class="logo">Horseplain<span>zpracovna zvěřiny</span></div><a data-call href="tel:+420728720131">728 720 131</a></header>
+ <div class="wrap hero">
+  <div>
+   <h1>Zvěřina z&nbsp;lesa rovnou do vaší kuchyně</h1>
+   <p>Vykupujeme ulovenou volně žijící zvěř a prodáváme kuchyňsky zpracovanou zvěřinu i výrobky z ní. Najdete nás v Laškově, v místní části Krakovec.</p>
+   <span class="objed">Zboží je nutné objednat předem</span>
+   <div class="btns"><a class="btn" data-call href="tel:+420728720131">Zavolat a domluvit</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="stage" id="stage">
+   <div class="blob"></div>
+   <svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="150" cy="240" rx="110" ry="30" fill="#c89c68"/><g fill="none" stroke="#e8d9bd" stroke-width="11" stroke-linecap="round"><path d="M135 170C90 150 70 110 85 50M100 122C80 118 66 100 62 84M88 90L115 62M165 170c45-20 65-60 50-120M200 122c20-4 34-22 38-38M212 90l-27-28"/></g><path d="M125 165h50l-10 45h-30z" fill="#7a4d2b"/></svg>
+   <canvas id="c" role="img" aria-label="3D scéna: paroží na dřevěném štítu, sklenice se zvěřinovými výrobky, jalovec a rozmarýn na špalku"></canvas>
+  </div>
+ </div>
+</div>
+<section class="wrap cesta">
+ <article><h2>Pro myslivce: výkup zvěře</h2><p>Ulovenou volně žijící zvěř od vás vykoupíme.</p><ul><li>Ozvěte se nám telefonem</li><li>Domluvíme se na předání</li><li>Výkup probíhá na základě telefonické dohody</li></ul></article>
+ <article><h2>Pro kuchaře: prodej zvěřiny</h2><p>Kuchyňsky zpracovaná zvěřina a výrobky z ní.</p><ul><li>Řekněte nám, o co máte zájem</li><li>Objednávejte s předstihem</li><li>Předání si domluvíme po telefonu</li></ul></article>
+</section>
+<section class="wrap foto">
+ <img src="foto1.jpg" alt="Balení porcí zvěřiny do vakuových sáčků v rukavicích na nerezovém stroji" width="820" height="367">
+ <div><h2>Čistě zpracované a zabalené</h2><p>Maso zpracováváme kuchyňsky, takže ho doma můžete rovnou připravit. Na fotce balíme porce do vakuových sáčků.</p></div>
+</section>
+<section class="wrap kont" id="kontakt">
+ <div>
+  <h2>Objednávky a výkup</h2>
+  <p>Vše domlouváme po telefonu.</p>
+  <a class="num" data-call href="tel:+420728720131">728 720 131</a>
+  <address><strong>Zpracovna zvěřiny Horseplain, s.r.o.</strong><br>Laškov, Krakovec 4<br>798 57<br><a href="mailto:horseplain@email.cz">horseplain@email.cz</a><br><a href="https://mapy.cz/zakladni?q=La%C5%A1kov%2C%20Krakovec%204%2C%20798%2057" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></address>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" required autocomplete="name"></label>
+  <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+  <label>Chcete prodat zvěř, nebo si objednat?<textarea name="z" required></textarea></label>
+  <button class="btn" type="submit">Odeslat zprávu</button>
+  <small>Otevře se váš poštovní program s předvyplněnou zprávou. Objednávku prosím potvrďte po telefonu.</small>
+ </form>
+</section>
+</main>
+<footer>Zpracovna zvěřiny Horseplain, s.r.o. · Laškov, Krakovec 4, 798 57</footer>
+<a class="btn fab off" id="fab" href="tel:+420728720131">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:horseplain@email.cz?subject='+encodeURIComponent('Zvěřina – zpráva z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+(()=>{const fab=document.getElementById('fab'),vis=new Set();const upd=()=>fab.classList.toggle('off',scrollY<200||vis.size>0);
+const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});
+document.querySelectorAll('[data-call],form,footer').forEach(n=>o.observe(n));addEventListener('scroll',upd,{passive:true})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage'),cv=document.getElementById('c');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(27,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff0d2,2.2);sun.position.set(-4,7,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-5});S.add(sun);
+const W=new THREE.Group();S.add(W);
+const M=o=>new THREE.MeshPhysicalMaterial({roughness:.5,...o});
+function add(g,m,p=W,x=0,y=0,z=0){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e}
+const lathe=(pts,n=80)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),n);
+const V=a=>new THREE.Vector3(...a);
+function tex(f,s=512){const c=document.createElement('canvas');c.width=c.height=s;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const speck=(base,cols,n,w,h)=>tex(x=>{x.fillStyle=base;x.fillRect(0,0,512,512);for(let i=0;i<n;i++){x.fillStyle=cols[i%cols.length];x.globalAlpha=Math.random()*.5+.15;x.beginPath();x.ellipse(Math.random()*512,Math.random()*512,Math.random()*w+1,Math.random()*h+1,0,0,7);x.fill()}});
+// spalek
+const bark=M({map:speck('#5a4030',['#2f1f14','#8a6a4c','#3d2a1c'],1400,3,28),roughness:.95});
+const bg=new THREE.CylinderGeometry(2.3,2.45,.62,160,6,true),bp=bg.attributes.position;
+for(let i=0;i<bp.count;i++){const x=bp.getX(i),z=bp.getZ(i),a=Math.atan2(z,x),k=1+Math.sin(a*23)*.012+Math.sin(a*9+1)*.016;bp.setX(i,x*k);bp.setZ(i,z*k)}bg.computeVertexNormals();
+add(bg,bark,W,0,-.31,0);
+const rings=tex(x=>{x.fillStyle='#d3ab78';x.fillRect(0,0,512,512);for(let r=5;r<256;r+=6+Math.random()*8){x.beginPath();for(let a=0;a<=6.3;a+=.08){const rr=r+Math.sin(a*4+r*.07)*3;const X=246+Math.cos(a)*rr,Y=262+Math.sin(a)*rr;a?x.lineTo(X,Y):x.moveTo(X,Y)}x.strokeStyle='#8d6136';x.globalAlpha=.3+Math.random()*.35;x.lineWidth=1+Math.random()*3;x.stroke()}x.globalAlpha=1;x.strokeStyle='#5a4030';x.lineWidth=12;x.beginPath();x.arc(256,256,252,0,7);x.stroke()});
+const cap=add(new THREE.CircleGeometry(2.33,160),M({map:rings,roughness:.7}),W,0,0,0);cap.rotation.x=-Math.PI/2;
+// stit a parozi
+const shield=new THREE.Shape();shield.moveTo(-.58,.55);shield.quadraticCurveTo(0,.9,.58,.55);shield.quadraticCurveTo(.66,-.25,0,-.95);shield.quadraticCurveTo(-.66,-.25,-.58,.55);
+const sg=new THREE.ExtrudeGeometry(shield,{depth:.12,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:5,curveSegments:48});
+const trofej=new THREE.Group();trofej.position.set(0,1.35,-1.25);trofej.rotation.x=-.08;W.add(trofej);
+add(sg,M({map:speck('#6b3f22',['#3f2210','#9a6a40'],500,40,3),roughness:.4,clearcoat:.5}),trofej);
+add(new THREE.CylinderGeometry(.09,.12,1.2,32),bark,W,0,.45,-1.38);
+const bone=M({map:speck('#d9c5a0',['#8a6c47','#f3e8d0','#a5855c'],1500,3,14),roughness:.55,clearcoat:.2});
+const skull=add(new THREE.SphereGeometry(.26,48,32),M({color:0xeee4cd,roughness:.6}),trofej,0,.14,.24);skull.scale.set(1,1.25,.7);
+const nose=add(lathe([[0,-.6],[.07,-.57],[.11,-.3],[.19,0],[0,.02]]),skull.material,trofej,0,0,.26);nose.scale.z=.6;
+function horn(points,r0,r1){const c=new THREE.CatmullRomCurve3(points.map(V)),N=80,S_=20;
+ const g=new THREE.TubeGeometry(c,N,1,S_,false),p=g.attributes.position;
+ for(let i=0;i<=N;i++){const t=i/N,cen=c.getPointAt(t),r=r0+(r1-r0)*t;for(let j=0;j<=S_;j++){const k=i*(S_+1)+j;const v=new THREE.Vector3().fromBufferAttribute(p,k).sub(cen).multiplyScalar(r).add(cen);p.setXYZ(k,v.x,v.y,v.z)}}
+ g.computeVertexNormals();add(g,bone,trofej).castShadow=false;add(new THREE.SphereGeometry(r1,16,12),bone,trofej,...points.at(-1)).castShadow=false}
+for(const s of[-1,1]){
+ horn([[s*.14,.3,.26],[s*.5,.75,.28],[s*1.02,1.15,.18],[s*1.28,1.75,.1],[s*1.12,2.35,.18]],.13,.028);
+ horn([[s*.3,.52,.28],[s*.42,.62,.62],[s*.62,.82,.82],[s*.72,1.12,.84]],.075,.014);
+ horn([[s*.92,1.06,.2],[s*.82,1.34,.46],[s*.68,1.66,.56]],.072,.014);
+ horn([[s*1.24,1.62,.12],[s*1.54,1.92,.2],[s*1.7,2.3,.26]],.065,.012);
+ add(new THREE.TorusGeometry(.14,.05,16,32),bone,trofej,s*.17,.33,.26).rotation.set(-1,s*.5,0)}
+// sklenice
+const glass=M({color:0xffffff,transparent:true,opacity:.2,roughness:.02,clearcoat:1,depthWrite:false});
+const cloth=M({map:tex(x=>{x.fillStyle='#f2e6cf';x.fillRect(0,0,512,512);x.fillStyle='#9a2e24';x.globalAlpha=.55;for(let i=0;i<512;i+=64){x.fillRect(i,0,32,512);x.fillRect(0,i,512,32)}}),roughness:.95,side:THREE.DoubleSide});
+function jar(x,z,s,base,cols,label){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);W.add(g);
+ add(lathe([[0,.05],[.45,.05],[.5,.1],[.5,.86],[.46,.92],[0,.93]]),M({map:speck(base,cols,800,22,14),roughness:.3,clearcoat:.6}),g);
+ add(lathe([[0,0],[.5,0],[.55,.06],[.55,.92],[.5,1],[.42,1.05],[.42,1.14],[0,1.14]]),glass,g).castShadow=false;
+ const lc=document.createElement('canvas');lc.width=512;lc.height=200;const q=lc.getContext('2d');q.fillStyle='#f4ecd8';q.fillRect(0,0,512,200);q.strokeStyle='#22382a';q.lineWidth=6;q.strokeRect(14,14,484,172);q.fillStyle='#22382a';q.textAlign='center';q.font='bold 64px Georgia';q.fillText(label,256,112);q.font='30px Georgia';q.fillText('Horseplain',256,162);
+ const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;
+ add(new THREE.CylinderGeometry(.556,.556,.4,64,1,true,-.95,1.9),M({map:lt,roughness:.8}),g,0,.5,0);
+ const cg=lathe([[0,1.29],[.3,1.28],[.45,1.24],[.49,1.16],[.56,1.02],[.63,.96]],96),p=cg.attributes.position;
+ for(let i=0;i<p.count;i++){const px=p.getX(i),pz=p.getZ(i),r=Math.hypot(px,pz);if(r>.5){const a=Math.atan2(pz,px),k=1+Math.sin(a*11)*.09*(r-.5)*6;p.setX(i,px*k);p.setZ(i,pz*k)}}cg.computeVertexNormals();
+ add(cg,cloth,g);add(new THREE.TorusGeometry(.485,.022,10,64),M({color:0xb58a54,roughness:.9}),g,0,1.17,0).rotation.x=Math.PI/2}
+jar(-1.3,.35,1,'#7a3b1e',['#4d1f0e','#b86a3a','#e0a45c'],'Guláš');
+jar(1.35,.25,.9,'#8a5a3a',['#5c3822','#c89a70','#e9d0b0'],'Paštika');
+// klobasy
+const sk=M({map:speck('#7e2f1a',['#3e1208','#c7764f','#e8bfa0'],700,9,7),roughness:.32,clearcoat:.6});
+for(const[z,x,r]of[[1.15,-.15,.1],[1.42,.05,-.05],[1.69,-.05,.08]]){const k=add(new THREE.CapsuleGeometry(.13,1.25,12,32),sk,W,x,.14,z);k.rotation.z=Math.PI/2;k.rotation.y=r}
+// jalovec a rozmaryn
+const berry=M({color:0x39406b,roughness:.35,clearcoat:.4,sheen:1,sheenColor:0x9aa6d6}),leafM=M({color:0x4f6b3c,roughness:.6});
+const needle=new THREE.CapsuleGeometry(.016,.17,4,8);
+function sprig(pts){const c=new THREE.CatmullRomCurve3(pts.map(V));add(new THREE.TubeGeometry(c,40,.022,8),M({color:0x6b5436}));
+ for(let i=0;i<46;i++){const t=i/46,p=c.getPoint(t),d=c.getTangent(t),n=add(needle,leafM,W,p.x,p.y+.02,p.z),side=i%2?1:-1;
+  const dir=new THREE.Vector3(-d.z*side+d.x*.8,.35+(i%3)*.12,d.x*side+d.z*.8).normalize();n.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);n.position.addScaledVector(dir,.09)}}
+sprig([[-.6,.06,1.95],[-1.3,.1,1.45],[-1.9,.08,.75]]);sprig([[.8,.06,1.85],[1.45,.12,1.2],[2,.1,.45]]);
+for(const[x,z]of[[-1.55,1.05],[-1.42,1.18],[-1.68,1.2],[-1.33,1.04],[1.15,1.3],[1.32,1.42],[1.05,1.47],[.95,1.2]])add(new THREE.SphereGeometry(.085,24,18),berry,W,x,.085,z);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.28}));fl.rotation.x=-Math.PI/2;fl.position.y=-.63;fl.receiveShadow=true;S.add(fl);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let dist=14;
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const t=Math.tan(cam.fov*Math.PI/360);dist=Math.max(2.8/t,2.75/(t*cam.aspect))}
+function draw(ms){const s=still?0:ms/1000;W.rotation.y=Math.sin(s*.25)*.2+mx*.4;
+ cam.position.set(0,1.25+dist*(.34-my*.06),dist*.94);cam.lookAt(0,1.2,0);R.render(S,cam)}
+new ResizeObserver(()=>{fit();draw(performance.now())}).observe(stage);fit();draw(0);stage.classList.add('ok');
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(stage);
+if(!still)R.setAnimationLoop(t=>{if(on)draw(t)});
+</script>
+</body>
+</html>

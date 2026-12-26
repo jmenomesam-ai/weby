@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myčka Golem – bezkontaktní samoobslužná myčka v Přerově</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2350;--blue:#3d63e8;--lil:#e9e4ff;--sky:#ddf1ff;--pink:#ffe3ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(170deg,var(--sky),#f8f6ff 30%,var(--pink) 65%,var(--sky));overflow-x:hidden}
+h1,h2,h3{font-family:Fredoka,sans-serif;line-height:1.1}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bar{font-size:13px;text-align:center;background:var(--ink);color:#fff;padding:7px 12px}
+nav{margin:14px clamp(12px,4vw,48px);background:rgba(255,255,255,.8);border-radius:40px;padding:10px 12px 10px 26px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px -16px rgba(29,35,80,.4)}
+nav b{font:700 22px Fredoka}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:40px;background:var(--blue);color:#fff;font:500 18px Fredoka,sans-serif;text-decoration:none;border:2px solid var(--blue);cursor:pointer;white-space:nowrap}
+.btn.o{background:#fff;color:var(--ink);border-color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px clamp(16px,6vw,88px) 20px}
+h1{font-size:clamp(38px,5vw,68px);margin-bottom:18px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}.act .btn{padding:0 16px;font-size:17px}
+.chip{display:inline-block;background:#fff;border-radius:30px;padding:6px 16px;font-weight:700;font-size:15px}
+.orb{position:relative;width:100%;max-width:600px;aspect-ratio:1;justify-self:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#d6e6ff 45%,#cfc3ff);box-shadow:0 40px 80px -36px rgba(61,99,232,.6),inset 0 0 0 10px rgba(255,255,255,.7);overflow:hidden}
+.orb canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.fall{position:absolute;inset:12%;width:76%;height:76%}
+.prog{padding:30px clamp(16px,6vw,88px) 70px}
+h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:24px}
+.steps button{font:inherit;text-align:left;color:var(--ink);background:rgba(255,255,255,.75);border:3px solid transparent;border-radius:26px;padding:16px;cursor:pointer;min-height:130px;transition:transform .25s,background .25s}
+.steps button:hover{transform:translateY(-5px);background:#fff}
+.steps button[aria-pressed=true]{background:#fff;border-color:var(--blue)}
+.steps i{display:flex;width:36px;height:36px;border-radius:50%;background:var(--lil);align-items:center;justify-content:center;font:700 18px Fredoka;margin-bottom:10px}
+.steps b{display:block;font:500 17px/1.25 Fredoka;hyphens:auto}
+.steps small{display:block;margin-top:6px;color:#545a86}
+.pics{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;padding:0 clamp(16px,6vw,88px) 80px}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:30px;aspect-ratio:3/4;display:block}
+.pics img:first-child{aspect-ratio:3/2}
+.kon{margin:0 clamp(12px,4vw,48px);background:#fff;border-radius:44px;padding:clamp(24px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.tel{display:inline-block;font:700 clamp(32px,5vw,56px) Fredoka;text-decoration:none;color:var(--blue);white-space:nowrap}
+.kon p{margin-bottom:10px;overflow-wrap:anywhere}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input,textarea{font:inherit;width:100%;border:2px solid #dcd6fa;border-radius:18px;padding:11px 16px;background:#fbfaff}
+footer{text-align:center;font-size:14px;padding:30px 16px 92px}
+.fab{display:none}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){
+ .hero,.kon,.pics{grid-template-columns:minmax(0,1fr)}
+ .pics img{aspect-ratio:4/5}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav .btn{display:none} nav{padding:14px 22px}
+ .fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 10px 26px rgba(29,35,80,.4)}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Myčka Golem – návrh k nezávaznému posouzení</div>
+<nav><b>Myčka Golem</b><a class="btn" href="tel:+420608727376">608 727 376</a></nav>
+<main>
+<div class="hero">
+ <div>
+  <p class="chip">100 % spokojenosti · 3 hodnocení na Firmy.cz</p>
+  <h1 style="margin-top:18px">Bezkontaktní mytí, které si řídíte sami</h1>
+  <p>Bezkontaktní samoobslužná myčka v Přerově na Gen. Štefánika. Vyberete program, vezmete pistoli a je to.</p>
+  <div class="act"><a class="btn" href="tel:+420608727376">Zavolat 608 727 376</a><a class="btn o" href="#programy">Programy myčky</a><a class="btn o" href="https://mapy.cz/zakladni?q=Gen.%20%C5%A0tef%C3%A1nika%203189%2F50%2C%20750%2002%20P%C5%99erov" target="_blank" rel="noopener">Jak k nám</a></div>
+ </div>
+ <div class="orb" id="orb">
+  <svg class="fall" id="fall" viewBox="0 0 300 300" aria-hidden="true"><path d="M30 190q0-30 30-35l40-50q12-12 30-12h55q22 0 38 22l24 30q30 6 30 35v22H30z" fill="#3d63e8"/><g fill="#1d2350"><circle cx="85" cy="215" r="28"/><circle cx="225" cy="215" r="28"/></g><g fill="#fff" opacity=".9"><circle cx="70" cy="100" r="18"/><circle cx="108" cy="70" r="11"/><circle cx="240" cy="90" r="22"/></g></svg>
+ </div>
+</div>
+<section class="prog" id="programy">
+ <h2>Šest programů, jedno po druhém</h2>
+ <p>Podle panelu na myčce. Klepněte na program a podívejte se, co s autem udělá.</p>
+ <div class="steps" id="steps">
+  <button aria-pressed="true"><i>1</i><b>Mouchy a hmyz, předmytí</b><small>tryska 30 cm od vozu</small></button>
+  <button aria-pressed="false"><i>2</i><b>Aktivní pěna</b><small>30 cm, nechte 30 s působit</small></button>
+  <button aria-pressed="false"><i>3</i><b>Mytí mikropráškem</b><small>horká voda, 25 cm</small></button>
+  <button aria-pressed="false"><i>4</i><b>Oplach</b><small>čistá voda, 50 cm</small></button>
+  <button aria-pressed="false"><i>5</i><b>Nanesení vosku</b><small>50 cm, poté program 6</small></button>
+  <button aria-pressed="false"><i>6</i><b>Leštění a závěrečný oplach</b><small>demineralizovaná voda, 50 cm</small></button>
+ </div>
+</section>
+<div class="pics">
+ <img src="https://d48-a.sdn.cz/d_48/c_img_gQ_o/MxSJJP.jpeg?fl=res,1200,,3" alt="Mycí boxy pod střechou s nápisem Nonstop myčka Golem 0–24 h" width="1200" height="798" loading="lazy">
+ <img src="https://d48-a.sdn.cz/d_48/c_img_gZ_p/mmSGip.jpeg?fl=res,1200,,3" alt="Ovládací panel se šesti mycími programy" width="750" height="1000" loading="lazy">
+ <img src="https://d48-a.sdn.cz/d_48/c_img_gZ_p/f8kGiq.jpeg?fl=res,1200,,3" alt="Sloupek s panelem a mycí pistolí v boxu" width="750" height="1000" loading="lazy">
+</div>
+<section class="kon" id="kontakt">
+ <div>
+  <h2>Kde nás najdete</h2>
+  <p>Gen. Štefánika 3189/50, 750 02 Přerov I-Město</p>
+  <p><a class="tel" href="tel:+420608727376">608 727 376</a></p>
+  <p><a href="mailto:myckagolem@email.cz">myckagolem@email.cz</a></p>
+  <p><a class="btn" href="https://mapy.cz/zakladni?q=Gen.%20%C5%A0tef%C3%A1nika%203189%2F50%2C%20750%2002%20P%C5%99erov" target="_blank" rel="noopener">Otevřít v Mapy.cz</a></p>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" required autocomplete="name"></label>
+  <label>Telefon nebo e-mail<input name="t" required></label>
+  <label>Dotaz k myčce<textarea name="z" rows="4" required></textarea></label>
+  <button class="btn">Připravit e-mail</button>
+ </form>
+</section>
+</main>
+<footer>Myčka Golem · Přerov</footer>
+<a class="btn fab" href="tel:+420608727376">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=this;location.href='mailto:myckagolem@email.cz?subject='+encodeURIComponent('Dotaz k myčce')+'&body='+encodeURIComponent(f.z.value+'\n\n'+f.j.value+', '+f.t.value)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const orb=document.getElementById('orb'),btns=[...document.querySelectorAll('#steps button')];
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){R=null}
+if(R){
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+orb.appendChild(R.domElement);document.getElementById('fall').remove();
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,.1,80);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xffffff,1.3);sun.position.set(3,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;S.add(sun);
+const M=(color,o={})=>new THREE.MeshPhysicalMaterial({color,roughness:.25,metalness:.3,clearcoat:1,clearcoatRoughness:.1,...o});
+const paint=M(0x3d63e8),glass=M(0xcfe4ff,{metalness:.55,roughness:.04,emissive:0x2c4a8f,emissiveIntensity:.7}),tyre=M(0x1c1e30,{roughness:.6,clearcoat:0,metalness:0}),chrome=M(0xe6e9f5,{metalness:1,roughness:.18});
+const add=(g,m,x,y,z,p=S)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const car=new THREE.Group();S.add(car);
+function prof(fn,depth,mat,bev){const s=new THREE.Shape();fn(s);const g=new THREE.ExtrudeGeometry(s,{depth:depth-bev*2,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.75,bevelSegments:8,curveSegments:32});g.translate(0,0,-(depth-bev*2)/2);return add(g,mat,0,0,0,car)}
+prof(s=>{s.moveTo(-2.05,.45);s.quadraticCurveTo(-2.15,1.05,-1.75,1.12);s.quadraticCurveTo(-1.45,1.82,-.55,1.85);s.lineTo(.15,1.83);s.quadraticCurveTo(.75,1.75,1.15,1.18);s.quadraticCurveTo(2.05,1.05,2.12,.75);s.lineTo(2.1,.45);s.lineTo(1.87,.45);s.absarc(1.35,.42,.52,0,Math.PI,false);s.lineTo(-.78,.45);s.absarc(-1.3,.42,.52,0,Math.PI,false);s.closePath()},1.8,paint,.22);
+prof(s=>{s.moveTo(-1.38,1.17);s.quadraticCurveTo(-1.15,1.66,-.55,1.68);s.lineTo(.12,1.67);s.quadraticCurveTo(.55,1.62,.9,1.17);s.closePath()},1.86,glass,.04);
+add(new RoundedBoxGeometry(.08,.6,1.88,3,.03),paint,-.2,1.42,0,car);
+for(const z of[-.82,.82])for(const x of[-1.3,1.35]){const g=new THREE.Group();g.position.set(x,.42,z);car.add(g);
+ add(new THREE.TorusGeometry(.3,.13,24,56),tyre,0,0,0,g);const r=add(new THREE.CylinderGeometry(.24,.24,.14,40),chrome,0,0,0,g);r.rotation.x=Math.PI/2;
+ for(let i=0;i<5;i++){const a=i*Math.PI*.4;add(new THREE.SphereGeometry(.055,16,12),tyre,Math.cos(a)*.14,Math.sin(a)*.14,Math.sign(z)*.075,g).scale.z=.3}
+ add(new THREE.SphereGeometry(.06,16,12),chrome,0,0,Math.sign(z)*.09,g)}
+for(const z of[-.55,.55]){add(new THREE.SphereGeometry(.14,24,16),M(0xfff6d8,{emissive:0xfff0c0,emissiveIntensity:.5}),2.05,.82,z,car).scale.set(.5,.7,1.2);add(new THREE.SphereGeometry(.12,20,14),M(0xff5470),-2.07,.82,z,car).scale.set(.4,.8,1.2)}
+const floor=add(new THREE.CylinderGeometry(3.1,3.2,.14,80),M(0xf1efff,{metalness:0,roughness:.35}),0,-.07,0);floor.castShadow=false;
+add(new THREE.TorusGeometry(3.1,.05,12,100),chrome,0,.01,0).rotation.x=Math.PI/2;
+/* pistole */
+const gun=new THREE.Group();S.add(gun);
+const lance=add(new THREE.CylinderGeometry(.045,.045,1.5,20),chrome,0,-.75,0,gun);
+add(new THREE.CylinderGeometry(.08,.05,.18,24),M(0xff7a3d),0,.05,0,gun);
+add(new THREE.CapsuleGeometry(.11,.34,8,20),tyre,0,-1.62,0,gun);
+const trig=add(new THREE.CapsuleGeometry(.07,.28,8,16),M(0xff7a3d),.14,-1.66,0,gun);trig.rotation.z=.55;
+/* castice */
+/* hadice k pistoli */
+const hose=add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,-1.85,0],[0,-2.4,0],[.35,-3,-.1],[1.2,-3.5,-.3],[2.6,-3.6,-.6],[4.6,-3.2,-1]].map(p=>new THREE.Vector3(...p))),80,.045,12),tyre,0,0,0,gun);hose.castShadow=false;
+const N=260,P=new THREE.InstancedMesh(new THREE.SphereGeometry(.035,10,8),M(0xffffff,{metalness:0,transparent:true,opacity:.9}),N);S.add(P);P.frustumCulled=false;
+const F=480,foam=new THREE.InstancedMesh(new THREE.SphereGeometry(.068,14,10),M(0xffffff,{metalness:0,roughness:.45,clearcoat:.4}),F);S.add(foam);
+const rnd=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
+const d=new THREE.Object3D(),ray=new THREE.Raycaster(),spots=[];car.updateMatrixWorld(true);
+const solid=car.children.filter(o=>o.isMesh);
+for(let i=0,k=0;spots.length<F&&k<2000;k++){const x=rnd(k)*4-2,z=rnd(k+5000)*1.7-.85;ray.set(new THREE.Vector3(x,4,z),new THREE.Vector3(0,-1,0));const h=ray.intersectObjects(solid,false)[0];if(h)spots.push(h.point)}
+const col=[0x9fe0ff,0xffffff,0xffc7de,0x8fd4ff,0xffe39a,0xcfe9ff],amt=[.3,1,.55,.08,.35,0];
+let step=1,foamAmt=1;
+btns.forEach((b,i)=>b.onclick=()=>{step=i;btns.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));P.material.color.set(col[i]);paint.roughness=i>=4?.06:.25;if(still){foamAmt=amt[i];draw(0)}});
+const shine=[];for(let i=0;i<9;i++){const m=add(new THREE.OctahedronGeometry(.09),new THREE.MeshBasicMaterial({color:0xffffff}),0,0,0);m.scale.set(.35,1.4,.35);const p=spots[i*23%spots.length];m.position.copy(p).y+=.18;m.castShadow=false;shine.push(m)}
+P.material.color.set(col[1]);
+let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+const up=new THREE.Vector3(0,1,0),noz=new THREE.Vector3(),tgt=new THREE.Vector3(),dir=new THREE.Vector3(),side=new THREE.Vector3(),sd2=new THREE.Vector3();
+function draw(t){const s=t/1000;
+ noz.set(1.6+Math.sin(s*.7)*.25,2.05+Math.sin(s*1.1)*.15,1.9);tgt.set(.2+Math.sin(s*.9)*1.1,1.15,.5);
+ dir.subVectors(tgt,noz);const len=dir.length();dir.normalize();gun.position.copy(noz);gun.quaternion.setFromUnitVectors(up,dir);
+ side.crossVectors(dir,up).normalize();sd2.crossVectors(dir,side);
+ for(let i=0;i<N;i++){const u=(rnd(i)+s*1.3)%1,a=rnd(i+9)*6.283,r=u*.55*Math.sqrt(rnd(i+3));
+  d.position.copy(noz).addScaledVector(dir,u*len).addScaledVector(side,Math.cos(a)*r).addScaledVector(sd2,Math.sin(a)*r);
+  d.scale.setScalar(.5+u*.9);d.updateMatrix();P.setMatrixAt(i,d.matrix)}P.instanceMatrix.needsUpdate=true;
+ foamAmt+=(amt[step]-foamAmt)*.05;
+ for(let i=0;i<F;i++){const on=rnd(i+77)<foamAmt;d.position.copy(spots[i%spots.length]);d.scale.setScalar(on?.6+rnd(i+11)*.9:.0001);d.scale.y*=.65;d.updateMatrix();foam.setMatrixAt(i,d.matrix)}foam.instanceMatrix.needsUpdate=true;
+ shine.forEach((m,i)=>{m.visible=step>=4;const k=Math.max(0,Math.sin(s*3+i*1.7));m.scale.set(.35*k,1.6*k,.35*k)});
+ const a=.62+Math.sin(s*.25)*.18+mx*.3;C.position.set(Math.sin(a)*12.4,4.7,Math.cos(a)*12.4);C.lookAt(0,.85,0);R.render(S,C)}
+function size(){const w=orb.clientWidth;R.setSize(w,w,false);draw(0)}
+new ResizeObserver(size).observe(orb);size();
+if(!still)R.setAnimationLoop(draw);
+}
+</script>
+</body>
+</html>

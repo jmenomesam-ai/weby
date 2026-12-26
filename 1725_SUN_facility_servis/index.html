@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUN facility servis, s.r.o. – správa a údržba budov, Olomouc</title>
+<meta name="description" content="SUN facility servis, s.r.o., Olomouc – Chomoutov: technická správa a údržba budov, stálá údržba nemovitostí, ostraha, přeprava osob a údržba zeleně.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#fbfaf6;--wood:#e3cda7;--sage:#7f9a82;--deep:#2b3a2f;--mist:#eef1e8;--mute:#5d6b60}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.65 'Bricolage Grotesque',system-ui,sans-serif;color:var(--deep);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:6px}
+.strip{background:var(--deep);color:#dfe8d9;text-align:center;font-size:13px;padding:8px 12px;line-height:1.3}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(18px,4vw,56px)}
+.brand{font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.brand i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f0b94b);box-shadow:0 0 0 5px #f6e7bf}
+.hp{font-weight:600;font-size:18px;text-decoration:none;border:1.5px solid var(--deep);padding:0 22px;min-height:46px;display:inline-flex;align-items:center;border-radius:99px;white-space:nowrap}
+.hero{position:relative;margin:0 clamp(12px,3vw,40px);border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#eef3e6 0%,#f7f1e2 100%);min-height:min(78vh,660px)}
+#scene{position:absolute;inset:0 0 0 36%}
+#scene canvas,#scene .fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{display:none}#scene:not(.gl) .fb{display:block}
+.card{position:absolute;left:clamp(14px,3vw,44px);top:50%;transform:translateY(-50%);width:min(490px,40%);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:clamp(22px,3vw,38px);border-radius:26px;box-shadow:0 30px 60px -30px rgba(43,58,47,.5)}
+.kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--sage)}
+h1{font-weight:800;font-size:clamp(34px,3.8vw,50px);line-height:1.04;letter-spacing:-.04em;margin:.25em 0 .4em}
+h1 em{font:italic 400 1em 'Lora',serif;color:var(--sage);letter-spacing:-.01em}
+.card p{margin:0;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:600 17px 'Bricolage Grotesque',sans-serif;text-decoration:none;border-radius:99px;border:1.5px solid var(--deep);color:var(--deep);background:transparent;cursor:pointer}
+.btn.p{background:var(--deep);color:#fff}
+.chip{position:absolute;right:clamp(14px,3vw,32px);top:clamp(14px,3vw,28px);background:rgba(255,255,255,.85);border-radius:99px;padding:6px 16px;font-size:14px;font-weight:600}
+.svc{padding:clamp(56px,8vw,100px) 0 20px}
+.svc h2{font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.04em;margin:0 clamp(18px,4vw,56px) 8px}
+.svc h2 em{font:italic 400 1em 'Lora',serif;color:var(--sage)}
+.svc .sub{margin:0 clamp(18px,4vw,56px) 28px;color:var(--mute)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(18px,4vw,56px) 30px;scrollbar-width:thin}
+.it{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:var(--mist);border-radius:26px;padding:28px 26px 30px;min-height:290px;display:flex;flex-direction:column}
+.it:nth-child(even){background:#f3ead7}
+.it svg{width:56px;height:56px;margin-bottom:auto}
+.it b{font:italic 400 15px 'Lora',serif;color:var(--sage);margin-top:36px}
+.it h3{margin:2px 0 6px;font-size:25px;line-height:1.1;letter-spacing:-.03em}
+.it p{margin:0;color:var(--mute);font-size:16px}
+@media(min-width:1150px){.rail{overflow:visible}.it{flex:1 1 0;padding:26px 22px}.hint{display:none}}
+.hint{margin:0 clamp(18px,4vw,56px);font-size:14px;color:var(--mute)}
+.contact{margin:clamp(40px,6vw,80px) clamp(12px,3vw,40px) 0;background:var(--deep);color:#e9f0e3;border-radius:32px;padding:clamp(40px,6vw,84px) clamp(20px,5vw,72px) 80px;text-align:center}
+.contact h2{font-weight:800;font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;margin:0 0 10px}
+.big{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(32px,6vw,84px);letter-spacing:-.04em;line-height:1;background:#f6e7bf;color:var(--deep);text-decoration:none;white-space:nowrap;padding:.28em .65em;border-radius:99px;margin:14px 0 26px}
+.big:hover{background:#fff}
+address{font-style:normal;line-height:1.9}
+address a{color:#f6e7bf;font-weight:600}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:22px 16px 90px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--deep);color:#fff;font:600 17px 'Bricolage Grotesque',sans-serif;text-decoration:none;min-height:54px;padding:0 26px;border-radius:99px;display:none;align-items:center;box-shadow:0 12px 28px -8px rgba(43,58,47,.7)}
+@media(max-width:820px){.hero{min-height:0;display:flex;flex-direction:column}#scene{position:relative;inset:auto;height:min(86vw,420px)}.card{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-40px 14px 14px;order:2}.chip{top:12px}.fab{display:inline-flex}}
+@media(max-width:430px){.big{font-size:8.4vw;padding:.3em .55em}.hp{font-size:15px;padding:0 13px}.brand{font-size:17px;white-space:nowrap;gap:9px}header{padding-inline:14px}.brand i{width:24px;height:24px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: SUN facility servis, s.r.o. – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="brand" href="#"><i aria-hidden="true"></i>SUN facility servis</a>
+ <a class="hp" href="tel:+420732223566">732 223 566</a>
+</header>
+<main>
+<section class="hero">
+ <div id="scene" role="img" aria-label="Trojrozměrná scéna: budova s oknem, strom a živý plot, závora a dodávka jedoucí kolem, nad nimi slunce">
+  <svg class="fb" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="420" height="300" fill="#eef3e6"/><circle cx="320" cy="60" r="26" fill="#f0b94b"/><rect x="190" y="110" width="110" height="100" rx="14" fill="#fff" stroke="#d9d3c0" stroke-width="3"/><circle cx="350" cy="170" r="32" fill="#8ea88f"/><rect x="60" y="215" width="300" height="24" rx="12" fill="#e3cda7"/></svg>
+ </div>
+ <div class="chip">Olomouc · Chomoutov</div>
+ <div class="card">
+  <div class="kick">Facility služby</div>
+  <h1>Budovy<br>v&nbsp;<em>dobrých</em> rukou</h1>
+  <p>Technická správa a údržba budov, ostraha, přeprava osob i údržba zeleně.</p>
+  <div class="btns"><a class="btn p" href="tel:+420732223566">Zavolat 732 223 566</a><a class="btn" href="#kontakt">Kontakt</a></div>
+ </div>
+</section>
+
+<section class="svc" aria-labelledby="sl">
+ <h2 id="sl">Naše <em>služby</em></h2>
+ <p class="sub">Kompletní služby v oblasti facility na jednom místě.</p>
+ <div class="rail" tabindex="0" aria-label="Seznam služeb, lze posouvat do stran">
+  <article class="it"><svg viewBox="0 0 56 56" fill="none" stroke="#7f9a82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="12" width="36" height="38" rx="6"/><path d="M18 22h6M32 22h6M18 31h6M32 31h6M24 50V40h8v10"/></svg><b>01</b><h3>Technická správa budov</h3><p>Technická správa a údržba objektu.</p></article>
+  <article class="it"><svg viewBox="0 0 56 56" fill="none" stroke="#7f9a82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 8a12 12 0 0 0-9 16L8 40a5 5 0 0 0 8 8l16-16A12 12 0 0 0 48 23l-7 7-7-2-2-7z"/></svg><b>02</b><h3>Stálá údržba nemovitostí</h3><p>Průběžná péče o nemovitost.</p></article>
+  <article class="it"><svg viewBox="0 0 56 56" fill="none" stroke="#7f9a82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 6l18 7v14c0 12-8 19-18 23-10-4-18-11-18-23V13z"/><path d="M20 28l6 6 11-13"/></svg><b>03</b><h3>Ostraha</h3><p>Ostraha jako součást facility služeb.</p></article>
+  <article class="it"><svg viewBox="0 0 56 56" fill="none" stroke="#7f9a82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36V24l6-10h24l8 10h6v12z"/><circle cx="16" cy="38" r="5" fill="#fbfaf6"/><circle cx="40" cy="38" r="5" fill="#fbfaf6"/><path d="M22 24V14"/></svg><b>04</b><h3>Přeprava osob</h3><p>Zajišťujeme také přepravu osob.</p></article>
+  <article class="it"><svg viewBox="0 0 56 56" fill="none" stroke="#7f9a82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 50V28"/><path d="M28 30C14 30 8 20 10 8c14 0 20 8 18 22z"/><path d="M28 38c10 0 16-6 16-16-10 0-16 6-16 16z"/></svg><b>05</b><h3>Údržba zeleně</h3><p>Zaměřujeme se i na údržbu zeleně.</p></article>
+ </div>
+ <p class="hint">Karty můžete posouvat do stran →</p>
+</section>
+
+<section class="contact" id="kontakt">
+ <h2>Zavolejte nám</h2>
+ <a class="big" href="tel:+420732223566" aria-label="Zavolat 732 223 566">732 223 566</a>
+ <address>
+  SUN facility servis, s.r.o.<br>
+  Vrbová 338/2, 783 35 Olomouc, Chomoutov<br>
+  <a href="https://mapy.cz/zakladni?q=Vrbov%C3%A1%20338%2F2%2C%20783%2035%20Olomouc%2C%20Chomoutov" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+ </address>
+</section>
+</main>
+<footer>© SUN facility servis, s.r.o. · Olomouc · ukázkový návrh</footer>
+<a class="fab" href="tel:+420732223566" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(renderer){
+ host.classList.add('gl');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+ const sun=new THREE.DirectionalLight(0xfff0d0,2.2);sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.bias=-.0005;
+ Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,far:40});scene.add(sun);
+ const root=new THREE.Group();scene.add(root);
+ const std=(c,r=.7)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+ const plinth=new THREE.Mesh(new RoundedBoxGeometry(8.4,.36,5.6,5,.12),std(0xe3cda7,.6));plinth.position.y=-.18;plinth.receiveShadow=true;root.add(plinth);
+ const grass=new THREE.Mesh(new RoundedBoxGeometry(8.0,.1,5.2,4,.05),std(0x87ab72,.95));grass.position.y=.02;grass.receiveShadow=true;root.add(grass);
+ const gnd=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.ShadowMaterial({opacity:.08,color:0x2b3a2f}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.37;gnd.receiveShadow=true;root.add(gnd);
+ /* silnice */
+ const CX=.5,CZ=.9,RA=3.2,RB=1.2;
+ const ring=new THREE.Shape();ring.absellipse(CX,CZ,RA+.3,RB+.28,0,Math.PI*2,false,0);
+ const hole=new THREE.Path();hole.absellipse(CX,CZ,RA-.3,RB-.28,0,Math.PI*2,true,0);ring.holes.push(hole);
+ const road=new THREE.Mesh(new THREE.ShapeGeometry(ring,64),std(0xb9b7ae,.9));road.rotation.x=Math.PI/2;road.position.y=.1;road.receiveShadow=true;root.add(road);
+ /* budova */
+ const bld=new THREE.Group();bld.position.set(-1.6,0,-1.3);root.add(bld);
+ const wall=new THREE.Mesh(new RoundedBoxGeometry(2.9,2.3,1.9,6,.1),new THREE.MeshPhysicalMaterial({color:0xfaf7ef,roughness:.6}));wall.position.y=1.2;wall.castShadow=wall.receiveShadow=true;bld.add(wall);
+ const roof=new THREE.Mesh(new RoundedBoxGeometry(3.2,.2,2.2,4,.08),std(0x7f9a82,.5));roof.position.y=2.45;roof.castShadow=true;bld.add(roof);
+ const glassM=new THREE.MeshPhysicalMaterial({color:0x5f93ad,roughness:.08,metalness:.1,clearcoat:1});
+ const winL=[];
+ for(let r=0;r<2;r++)for(let c=0;c<3;c++){
+  const x=-.85+c*.85,y=1.15+r*.85;
+  const fr=new THREE.Mesh(new RoundedBoxGeometry(.68,.68,.08,3,.03),std(0x2b3a2f,.5));fr.position.set(x,y,.93);bld.add(fr);
+  const w=new THREE.Mesh(new RoundedBoxGeometry(.56,.56,.06,3,.02),glassM.clone());w.position.set(x,y,.96);bld.add(w);winL.push(w);
+  const mu=new THREE.Mesh(new RoundedBoxGeometry(.035,.56,.04,2,.01),std(0xfaf7ef,.5));mu.position.set(x,y,.995);bld.add(mu);
+  const si=new THREE.Mesh(new RoundedBoxGeometry(.74,.07,.18,3,.025),std(0xe3cda7,.6));si.position.set(x,y-.37,.99);si.castShadow=true;bld.add(si);
+  const sw=new THREE.Mesh(new RoundedBoxGeometry(.06,.56,.56,3,.02),glassM);sw.position.set(1.45,y,-.55+c*.55);sw.visible=c<3;bld.add(sw);
+ }
+ const door=new THREE.Mesh(new RoundedBoxGeometry(.66,.66,.08,3,.03),std(0xb98a55,.45));door.position.set(0,.38,.96);bld.add(door);
+ const can=new THREE.Mesh(new RoundedBoxGeometry(1,.07,.42,3,.03),std(0xd96b3c,.5));can.position.set(0,.76,1.1);can.castShadow=true;bld.add(can);
+ const knob=new THREE.Mesh(new THREE.SphereGeometry(.035,16,12),std(0xfaf7ef,.3));knob.position.set(.2,.4,1.02);bld.add(knob);
+ const unit=new THREE.Mesh(new RoundedBoxGeometry(.75,.34,.6,4,.08),std(0xd5d2c8,.4));unit.position.set(.75,2.72,-.2);unit.castShadow=true;bld.add(unit);
+ const fan=new THREE.Mesh(new THREE.TorusGeometry(.18,.035,10,32),std(0x2b3a2f,.5));fan.position.set(.75,2.9,-.2);fan.rotation.x=Math.PI/2;bld.add(fan);
+ for(let i=0;i<3;i++){const pv=new THREE.Mesh(new RoundedBoxGeometry(.42,.04,.9,2,.015),new THREE.MeshPhysicalMaterial({color:0x2c4a63,roughness:.2,metalness:.4,clearcoat:1}));pv.position.set(-1.1+i*.5,2.68,0);pv.rotation.x=.3;pv.castShadow=true;bld.add(pv);}
+ /* záhony, lampy, ostraha a zahradník se sekačkou */
+ const pill=(col,r,h,x,y,z,par)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,h,8,20),std(col,.65));m.position.set(x,y,z);m.castShadow=true;par.add(m);return m;};
+ const person=(x,z,col,ry)=>{const p=new THREE.Group();p.position.set(x,.07,z);p.rotation.y=ry;root.add(p);
+  pill(0x2f3a45,.055,.2,-.07,.16,0,p);pill(0x2f3a45,.055,.2,.07,.16,0,p);pill(col,.14,.2,0,.52,0,p);
+  pill(col,.042,.22,-.19,.5,0,p).rotation.z=-.22;pill(col,.042,.22,.19,.5,0,p).rotation.z=.22;
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(.12,24,18),std(0xe7b893,.7));hd.position.y=.86;hd.castShadow=true;p.add(hd);
+  const cp=new THREE.Mesh(new THREE.SphereGeometry(.128,24,12,0,Math.PI*2,0,Math.PI/2),std(col,.6));cp.position.y=.89;p.add(cp);return p;};
+ person(2.65,2.35,0x33495f,.3);person(1.75,-.75,0x4f7a4a,-.9);
+ const mow=new THREE.Group();mow.position.set(1.35,.07,-.95);mow.rotation.y=-.9;root.add(mow);
+ const md=new THREE.Mesh(new RoundedBoxGeometry(.4,.16,.34,4,.07),std(0xd96b3c,.4));md.position.y=.14;md.castShadow=true;mow.add(md);
+ for(const [x,z] of [[-.17,.18],[.17,.18],[-.17,-.18],[.17,-.18]]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,20),std(0x23262b,.8));w.rotation.x=Math.PI/2;w.position.set(x,.08,z);mow.add(w);}
+ pill(0x2b3a2f,.018,.5,.34,.34,0,mow).rotation.z=-.85;
+ [[-3.4,.1],[-.1,-2.35]].forEach(([x,z])=>{pill(0x2b3a2f,.03,1.25,x,.7,z,root);const l=new THREE.Mesh(new THREE.SphereGeometry(.13,24,18),new THREE.MeshStandardMaterial({color:0xfff2c4,emissive:0xffd873,emissiveIntensity:.7}));l.position.set(x,1.45,z);root.add(l);});
+ const fl=[0xd96b3c,0xf2b84b,0xffffff];
+ for(let i=0;i<36;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),std(fl[i%3],.6));f.position.set(-2.9+(i%12)*.11+(i>23?1.75:0),.13,-.08+Math.floor((i%24)/12)*.14+Math.sin(i*5)*.03);root.add(f);}
+ /* strom a plot */
+ const tree=new THREE.Group();tree.position.set(3.0,0,-1.4);root.add(tree);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,1.1,16),std(0x8a6a45,.8));trunk.position.y=.55;trunk.castShadow=true;tree.add(trunk);
+ const leaf=std(0x7fa072,.75);
+ [[0,1.6,0,.8],[.35,1.25,.15,.55],[-.35,1.35,-.1,.55],[0,2.2,0,.55]].forEach(([x,y,z,r])=>{const b=new THREE.Mesh(new THREE.IcosahedronGeometry(r,3),leaf);b.position.set(x,y,z);b.castShadow=true;tree.add(b);});
+ const hedges=[];
+ for(let i=0;i<5;i++){const h=new THREE.Mesh(new RoundedBoxGeometry(.8,.5,.55,5,.2),std(0x6f9566,.85));h.position.set(-3.3+i*.85+.4,.3,-2.3);h.castShadow=true;root.add(h);hedges.push(h);}
+ /* závora a budka */
+ const gate=new THREE.Group();gate.position.set(3.45,0,1.6);root.add(gate);
+ const post=new THREE.Mesh(new RoundedBoxGeometry(.28,.8,.28,4,.06),std(0x2b3a2f,.5));post.position.y=.4;post.castShadow=true;gate.add(post);
+ const arm=new THREE.Group();arm.position.set(0,.72,0);gate.add(arm);
+ const bar=new THREE.Mesh(new THREE.CapsuleGeometry(.055,1.5,6,12),std(0xffffff,.4));bar.rotation.z=Math.PI/2;bar.position.x=-.85;bar.castShadow=true;arm.add(bar);
+ for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.062,.062,.14,14),std(0xd96b3c,.5));s.rotation.z=Math.PI/2;s.position.x=-.35-i*.38;arm.add(s);}
+ const booth=new THREE.Mesh(new RoundedBoxGeometry(.7,.8,.7,5,.1),std(0xfaf7ef,.6));booth.position.set(3.45,.42,2.3);booth.castShadow=true;root.add(booth);
+ const bw=new THREE.Mesh(new RoundedBoxGeometry(.5,.28,.04,3,.02),glassM);bw.position.set(3.45,.55,2.66);root.add(bw);
+ /* dodávka */
+ const van=new THREE.Group();root.add(van);
+ const vb=new THREE.Mesh(new RoundedBoxGeometry(1.25,.5,.62,5,.12),new THREE.MeshPhysicalMaterial({color:0xf2b84b,roughness:.35,clearcoat:.8}));vb.position.y=.45;vb.castShadow=true;van.add(vb);
+ const vc=new THREE.Mesh(new RoundedBoxGeometry(.6,.55,.6,5,.12),new THREE.MeshPhysicalMaterial({color:0xf2b84b,roughness:.35,clearcoat:.8}));vc.position.set(.5,.66,0);vc.castShadow=true;van.add(vc);
+ const vg=new THREE.Mesh(new RoundedBoxGeometry(.3,.26,.6,3,.05),glassM);vg.position.set(.69,.73,0);van.add(vg);
+ for(const [x,z] of [[-.4,.3],[.42,.3],[-.4,-.3],[.42,-.3]]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.12,20),std(0x23262b,.8));w.rotation.x=Math.PI/2;w.position.set(x,.2,z);van.add(w);}
+ van.scale.setScalar(1.05);
+ const stripe=new THREE.Mesh(new RoundedBoxGeometry(1.27,.07,.64,2,.02),std(0x2b3a2f,.5));stripe.position.y=.42;van.add(stripe);
+ for(const x of [-.32,.08]){const sw=new THREE.Mesh(new RoundedBoxGeometry(.3,.17,.64,3,.04),glassM);sw.position.set(x,.58,0);van.add(sw);}
+ /* slunce */
+ const sunBall=new THREE.Mesh(new THREE.SphereGeometry(.5,32,24),new THREE.MeshBasicMaterial({color:0xffc94a,toneMapped:false}));root.add(sunBall);
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(.8,32,24),new THREE.MeshBasicMaterial({color:0xffd873,transparent:true,opacity:.28,depthWrite:false,toneMapped:false}));sunBall.add(halo);
+ let mx=0,my=0;
+ addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;});
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(5.0/(t*cam.aspect),3.5/t);cam.userData.mob=w<820;cam.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(host);resize();
+ function draw(time){
+  const t=still?2.2:time/1000,d=cam.userData.d;
+  const th=t*.5;
+  van.position.set(CX+RA*Math.cos(th),.075,CZ+RB*Math.sin(th));
+  van.rotation.y=Math.atan2(-RB*Math.cos(th),-RA*Math.sin(th))*1;
+  van.rotation.y=-Math.atan2(RB*Math.cos(th),-RA*Math.sin(th));
+  const ang=still?.9:.55+Math.sin(t*.18)*.35;
+  sunBall.position.set(Math.cos(ang*1.4+1.1)*5.2,3.05+Math.sin(ang*2)*.35,-2.6);
+  sun.position.copy(sunBall.position).multiplyScalar(1.1);sun.target.position.set(0,0,0);scene.add(sun.target);
+  arm.rotation.z=still?0:Math.max(0,Math.sin(t*.9))*1.15;
+  hedges.forEach((h,i)=>{h.scale.y=1+(still?0:Math.sin(t*2-i*.7)*.05);});
+  tree.rotation.z=still?0:Math.sin(t*.8)*.012;
+  const ax=still?0:mx*.4,ay=still?0:my*.12;
+  cam.position.set(Math.sin(ax+.45)*d*.9,d*.55+ay*2,Math.cos(ax+.45)*d*.95);cam.lookAt(0,.7,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(draw);
+ }
+ requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>

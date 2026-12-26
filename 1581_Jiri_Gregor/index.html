@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiří Gregor – natěrač, Vícov</title>
+<meta name="description" content="Jiří Gregor, Vícov: malířské i natěračské práce a interiérové nástřiky. Telefon +420 732 116 734.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#1f3326;--mute:#546a5b;--bg:#f4f7ee;--leaf:#4f8a56;--leaf2:#8dbb7a;--moss:#2f5a3b;--sun:#e9efd2;--clay:#d9c9a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.7 Lora,Georgia,serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:12px}
+.strip{background:var(--moss);color:#eaf3e2;text-align:center;font:500 14px "Bricolage Grotesque",sans-serif;padding:7px 14px;line-height:1.4}
+.hero{position:relative;min-height:min(94vh,880px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(60% 55% at 70% 40%,#dcebc9,transparent 70%),radial-gradient(50% 50% at 10% 90%,#e8e2c6,transparent 70%),var(--bg)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(18px,5vw,64px)}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:70% 0 70% 0;background:var(--leaf);transform:rotate(-8deg)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:30px;background:var(--moss);color:#fff;font:700 17px "Bricolage Grotesque",sans-serif;text-decoration:none;cursor:pointer;border:0}
+.pill:hover{background:var(--leaf)}
+.pill.o{background:#ffffffb0;color:var(--moss);box-shadow:inset 0 0 0 2px var(--moss)}
+.pill.o:hover{background:var(--moss);color:#fff}
+.copy{position:relative;z-index:2;margin-top:auto;padding:0 clamp(18px,5vw,64px) clamp(36px,6vw,80px);max-width:700px}
+.eyebrow{font:600 14px "Bricolage Grotesque",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf)}
+h1{font:800 clamp(42px,6.2vw,92px)/.98 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:12px 0 16px}
+h1 i{font:italic 500 1em Lora,serif;color:var(--leaf);letter-spacing:-.02em}
+.lead{max-width:28em;color:var(--mute);margin:0 0 26px;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.story{position:relative;max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(18px,5vw,64px) 30px}
+.story:before{content:"";position:absolute;left:clamp(30px,6vw,76px);top:40px;bottom:0;width:3px;background:repeating-linear-gradient(180deg,var(--leaf2) 0 12px,#0000 12px 22px);border-radius:3px}
+.ch{position:relative;padding:0 0 clamp(40px,7vw,90px) clamp(44px,8vw,110px);display:grid;grid-template-columns:1fr .8fr;gap:clamp(20px,5vw,60px);align-items:center}
+.ch:before{content:"";position:absolute;left:calc(clamp(30px,6vw,76px) - clamp(18px,5vw,64px) - 9px + 0px);top:8px;width:22px;height:22px;border-radius:70% 0 70% 0;background:var(--leaf);transform:rotate(-8deg);display:none}
+.ch .dot{position:absolute;left:-4px;top:6px;width:24px;height:24px;border-radius:70% 0 70% 0;background:var(--leaf);transform:rotate(-8deg);box-shadow:0 0 0 6px var(--bg)}
+.ch .num{font:800 14px "Bricolage Grotesque",sans-serif;letter-spacing:.16em;color:var(--leaf);text-transform:uppercase}
+h2{font:800 clamp(32px,4.4vw,56px)/1.04 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin:6px 0 12px}
+.ch p{margin:0;color:var(--mute);max-width:30em}
+.blob{aspect-ratio:1.1;display:flex;align-items:center;justify-content:center}
+.blob svg{width:70%;height:70%}
+.b1{background:#cfe3bb;border-radius:58% 42% 55% 45%/48% 58% 42% 52%}
+.b2{background:#e6dcc0;border-radius:42% 58% 38% 62%/58% 40% 60% 42%}
+.b3{background:#bcd9c5;border-radius:50% 50% 60% 40%/42% 58% 42% 58%}
+.contact{margin:0 clamp(10px,3vw,40px) clamp(30px,5vw,60px);border-radius:clamp(30px,6vw,80px) clamp(60px,10vw,160px) clamp(30px,6vw,80px) clamp(60px,10vw,160px);background:linear-gradient(135deg,#2f5a3b,#1f3a28);color:#eaf3e2;padding:clamp(40px,7vw,100px) clamp(22px,6vw,90px);text-align:center}
+.contact h2{color:#fff;margin-bottom:6px}
+.contact p{margin:0 auto 22px;color:#bcd2bf;max-width:30em}
+.phone{display:inline-block;font:800 clamp(38px,8vw,92px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:#fff;text-decoration:none;margin:6px 0 22px;border-bottom:4px solid var(--leaf2);white-space:nowrap}
+.phone:hover{color:var(--leaf2)}
+.addr{font-size:18px;color:#d8e8d6}
+.addr a{text-underline-offset:4px}
+.contact .pill{background:var(--leaf2);color:#14301c;min-height:60px;padding:0 38px;font-size:19px;margin-top:20px}
+.contact .pill:hover{background:#fff}
+footer{padding:10px clamp(18px,5vw,64px) 96px;text-align:center;color:var(--mute);font-size:14px}
+.call{display:none}
+@media(max-width:860px){
+ .hero{min-height:0}
+ #scene{position:relative;order:1;height:360px;inset:auto}
+ .top{order:0}.copy{order:2;padding-top:6px;margin-top:0}
+ .ch{grid-template-columns:1fr}.blob{max-width:320px}
+ .call{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;align-items:center;background:var(--moss);color:#fff;font:700 17px "Bricolage Grotesque",sans-serif;border-radius:30px;text-decoration:none;box-shadow:0 12px 28px #0005}
+}
+@media(max-width:480px){.pill{width:100%}.top .pill{width:auto;padding:0 16px;font-size:15px;white-space:nowrap}.logo{font-size:18px}.phone{font-size:clamp(30px,9.4vw,44px)}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Jiří Gregor – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div id="scene" role="img" aria-label="Stříkací pistole nanáší zelený nástřik na stěnu">
+  <div class="fb"><svg viewBox="0 0 260 200" width="60%" aria-hidden="true"><path d="M150 40c40-10 70 30 60 70s-60 60-100 40-30-90 40-110z" fill="#cfe3bb"/><rect x="30" y="90" width="70" height="28" rx="12" fill="#2f5a3b"/><path d="M100 104l60-20v40z" fill="#8dbb7a" opacity=".7"/></svg></div>
+ </div>
+ <div class="top"><a class="logo" href="#"><i></i>Jiří Gregor</a><a class="pill" href="tel:+420732116734">732 116 734</a></div>
+ <div class="copy">
+  <div class="eyebrow">Natěrač · Vícov</div>
+  <h1>Natřeno, <i>nastříkáno</i>, hotovo.</h1>
+  <p class="lead">Provádím malířské i natěračské práce či interiérové nástřiky.</p>
+  <div class="row"><a class="pill" href="tel:+420732116734">Zavolat 732 116 734</a><a class="pill o" href="#kontakt">Kde mě najdete</a></div>
+ </div>
+</div>
+
+<main>
+<section class="story">
+ <div class="ch"><span class="dot"></span><div><span class="num">Kapitola 1</span><h2>Malování</h2><p>Malířské práce v bytech i domech, čistě a pečlivě.</p></div><div class="blob b1"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="20" width="56" height="26" rx="10" fill="#4f8a56"/><rect x="44" y="46" width="12" height="34" rx="5" fill="#2f5a3b"/></svg></div></div>
+ <div class="ch"><span class="dot"></span><div><span class="num">Kapitola 2</span><h2>Natěračské práce</h2><p>Nátěry, které chrání i dobře vypadají.</p></div><div class="blob b2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 70L62 18l18 14-42 52z" fill="#c9a96b"/><path d="M62 18l18 14" stroke="#2f5a3b" stroke-width="8" stroke-linecap="round"/><circle cx="26" cy="78" r="9" fill="#4f8a56"/></svg></div></div>
+ <div class="ch"><span class="dot"></span><div><span class="num">Kapitola 3</span><h2>Interiérové nástřiky</h2><p>Rovnoměrný povrch stěn a stropů bez pruhů a stop po válečku.</p></div><div class="blob b3"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="30" cy="50" r="12" fill="#2f5a3b"/><g fill="#4f8a56"><circle cx="58" cy="38" r="5"/><circle cx="68" cy="52" r="7"/><circle cx="58" cy="66" r="5"/><circle cx="80" cy="44" r="4"/><circle cx="82" cy="62" r="4"/></g></svg></div></div>
+</section>
+
+<section class="contact" id="kontakt">
+ <h2>Zavolejte mi</h2>
+ <p>Domluvíme se, co je potřeba udělat.</p>
+ <a class="phone" href="tel:+420732116734">+420 732 116 734</a>
+ <div class="addr">Vícov 62, 798 03<br><a href="https://mapy.cz/zakladni?q=V%C3%ADcov%2062%2C%20798%2003" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>
+ <a class="pill" href="tel:+420732116734">Zavolat</a>
+</section>
+</main>
+<footer>Jiří Gregor · Vícov 62, 798 03 · Návrh webu je nezávazná ukázka.</footer>
+<a class="call" href="tel:+420732116734">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}
+else{
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const rig=new THREE.Group();scene.add(rig);
+ // organický panel se stříkanou texturou
+ const cv=document.createElement('canvas');cv.width=cv.height=768;const cx=cv.getContext('2d');
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ tex.repeat.set(1/3.2,1/3.2);tex.offset.set(.5,.5);
+ const bs=new THREE.Shape();
+ bs.moveTo(-1.5,.2);bs.bezierCurveTo(-1.6,1.3,-.6,1.6,.4,1.5);bs.bezierCurveTo(1.4,1.5,1.7,.7,1.55,-.2);bs.bezierCurveTo(1.45,-1.2,.8,-1.55,-.2,-1.5);bs.bezierCurveTo(-1.2,-1.45,-1.45,-.7,-1.5,.2);
+ const panel=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{depth:.14,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:5,curveSegments:40}),new THREE.MeshStandardMaterial({map:tex,roughness:.9}));
+ panel.castShadow=panel.receiveShadow=true;rig.add(panel);
+ function clearC(){cx.fillStyle='#f2eddc';cx.fillRect(0,0,768,768);}
+ clearC();
+ function dab(x,y,a){const px=(x/3.2+.5)*768,py=(.5-y/3.2)*768;const g=cx.createRadialGradient(px,py,0,px,py,66);
+  g.addColorStop(0,'rgba(79,138,86,'+a+')');g.addColorStop(1,'rgba(79,138,86,0)');cx.fillStyle=g;cx.beginPath();cx.arc(px,py,66,0,7);cx.fill();}
+ // listy
+ const leafShape=()=>{const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(.5,.25,.55,.9,0,1.4);s.bezierCurveTo(-.55,.9,-.5,.25,0,0);return s;};
+ const leaves=[];
+ const lc=[0x4f8a56,0x6aa266,0x2f5a3b,0x8dbb7a,0x5b9a5f,0x3d7348];
+ for(let i=0;i<6;i++){
+  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(leafShape(),{depth:.03,bevelEnabled:true,bevelSize:.03,bevelThickness:.02,bevelSegments:3}),new THREE.MeshStandardMaterial({color:lc[i],roughness:.55,side:THREE.DoubleSide}));
+  const a=i/6*Math.PI*2+.4;const sc=.7+(i%3)*.25;m.scale.setScalar(sc);
+  m.userData={a,r:2.0+(i%2)*.35,ph:i*1.3};m.castShadow=true;rig.add(m);leaves.push(m);}
+ // stříkací pistole
+ const gun=new THREE.Group();
+ const body=new THREE.Shape();body.moveTo(-.5,-.12);body.lineTo(.5,-.12);body.bezierCurveTo(.62,-.12,.62,.16,.5,.16);body.lineTo(-.3,.16);body.bezierCurveTo(-.55,.16,-.6,-.12,-.5,-.12);
+ const gbody=new THREE.Mesh(new THREE.ExtrudeGeometry(body,{depth:.14,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:5}),new THREE.MeshPhysicalMaterial({color:0x2f6b3f,roughness:.3,clearcoat:.8}));
+ gbody.position.z=-.07;gbody.rotation.y=-Math.PI/2;gbody.rotation.set(0,0,0);
+ // model leží v ose X; otočíme celou skupinu tak, aby tryska mířila do +Z
+ const inner=new THREE.Group();inner.add(gbody);inner.rotation.y=-Math.PI/2;gun.add(inner);
+ const grip=new THREE.Shape();grip.moveTo(0,0);grip.lineTo(.2,0);grip.lineTo(.24,-.55);grip.bezierCurveTo(.2,-.64,.0,-.64,-.04,-.55);grip.closePath();
+ const gg=new THREE.Mesh(new THREE.ExtrudeGeometry(grip,{depth:.12,bevelEnabled:true,bevelSize:.035,bevelThickness:.03,bevelSegments:4}),new THREE.MeshPhysicalMaterial({color:0x1c2b20,roughness:.5}));
+ gg.position.set(-.22,-.1,-.06);const gi=new THREE.Group();gi.add(gg);gi.rotation.y=-Math.PI/2;gun.add(gi);
+ const cup=new THREE.Mesh(new THREE.CylinderGeometry(.17,.14,.3,32),new THREE.MeshPhysicalMaterial({color:0xe9f2e0,roughness:.1,transmission:.0,clearcoat:1}));cup.position.set(0,.34,-.08);gun.add(cup);
+ const lid=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.04,32),new THREE.MeshStandardMaterial({color:0x1c2b20}));lid.position.set(0,.51,-.08);gun.add(lid);
+ const paintIn=new THREE.Mesh(new THREE.CylinderGeometry(.15,.13,.2,32),new THREE.MeshStandardMaterial({color:0x4f8a56,roughness:.3}));paintIn.position.set(0,.3,-.08);gun.add(paintIn);
+ const chrome=new THREE.MeshStandardMaterial({color:0xdde2e6,metalness:1,roughness:.15});
+ const noz=new THREE.Mesh(new THREE.CylinderGeometry(.05,.09,.22,24),chrome);noz.rotation.x=Math.PI/2;noz.position.set(0,.02,.68);gun.add(noz);
+ const tip=new THREE.Mesh(new THREE.TorusGeometry(.055,.012,12,24),chrome);tip.position.set(0,.02,.8);gun.add(tip);
+ const trig=new THREE.Mesh(new THREE.CapsuleGeometry(.018,.16,6,12),chrome);trig.position.set(.05,-.2,.18);trig.rotation.x=.5;gun.add(trig);
+ gun.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+ rig.add(gun);
+ // mlha
+ const NP=700;
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NP*3),3));
+ const rnd=Array.from({length:NP},()=>({p:Math.random(),x:Math.random()-.5,y:Math.random()-.5,s:.6+Math.random()*.8}));
+ const sc=document.createElement('canvas');sc.width=sc.height=64;const sx=sc.getContext('2d');const gr=sx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(0,0,64,64);
+ const mist=new THREE.Points(pg,new THREE.PointsMaterial({color:0x6fae6a,size:.14,map:new THREE.CanvasTexture(sc),transparent:true,opacity:.55,depthWrite:false,sizeAttenuation:true}));
+ mist.frustumCulled=false;rig.add(mist);
+ const key=new THREE.DirectionalLight(0xfff4dc,2.4);key.position.set(-3,5,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
+ Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-5});scene.add(key);scene.add(new THREE.AmbientLight(0xe4f3dc,.45));
+ const A=new THREE.Vector3(),B=new THREE.Vector3(),D=new THREE.Vector3(),U=new THREE.Vector3(),V=new THREE.Vector3();
+ let prev=null,lastClear=0;
+ function update(time){
+  const tx=Math.sin(time*.55)*1.0,ty=Math.sin(time*1.7)*.75+Math.sin(time*.3)*.2;
+  const target=new THREE.Vector3(tx,ty,.2);
+  gun.position.set(-2.1+tx*.35,.35+ty*.25,1.9);gun.lookAt(target);
+  gun.updateMatrixWorld();
+  const nozzle=gun.localToWorld(new THREE.Vector3(0,.02,.82));
+  // nástřik na plátno
+  const cyc=time%18;
+  if(cyc<.05||time-lastClear>18){clearC();lastClear=time;prev=null;}
+  if(cyc>16.5){cx.globalAlpha=.1;cx.fillStyle='#f2eddc';cx.fillRect(0,0,768,768);cx.globalAlpha=1;}
+  else{
+   const n=prev?Math.max(1,Math.ceil(Math.hypot(tx-prev[0],ty-prev[1])/.05)):1;
+   for(let i=1;i<=n;i++){const k=i/n;dab(prev?prev[0]+(tx-prev[0])*k:tx,prev?prev[1]+(ty-prev[1])*k:ty,.2);}
+   prev=[tx,ty];}
+  tex.needsUpdate=true;
+  // částice
+  const pos=pg.attributes.position;
+  A.copy(nozzle);B.copy(target);D.subVectors(B,A);
+  U.set(0,1,0).cross(D).normalize();V.crossVectors(D,U).normalize();
+  for(let i=0;i<NP;i++){const r=rnd[i];const s=(r.p+time*.9*r.s)%1;const sp=s*.55;
+   pos.setXYZ(i,A.x+D.x*s+U.x*r.x*sp+V.x*r.y*sp,A.y+D.y*s+U.y*r.x*sp+V.y*r.y*sp,A.z+D.z*s+U.z*r.x*sp+V.z*r.y*sp);}
+  pos.needsUpdate=true;
+  leaves.forEach(l=>{const u=l.userData;const a=u.a+time*.05;l.position.set(Math.cos(a)*u.r*1.15,Math.sin(a)*u.r*.8,-.3);l.rotation.z=a-Math.PI/2+Math.sin(time*.8+u.ph)*.2;});
+ }
+ let base={d:10,x:0};
+ function fit(){
+  const w=host.clientWidth||600,h=host.clientHeight||600;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const a=cam.aspect,k=Math.tan(cam.fov*Math.PI/360);
+  const d=Math.max(3.4/k*.78,(5.4*.5)/(a*k));
+  base={d:d*(a>1.4?1.3:1.16),x:a>1.4?-Math.min(4.4,(a-1.0)*6):0};cam.updateProjectionMatrix();
+ }
+ new ResizeObserver(fit).observe(host);fit();
+ let mx=0,my=0,cx2=0,cy2=0;
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+ const clock=new THREE.Clock();
+ function render(time){
+  update(time);
+  cx2+=(mx-cx2)*.05;cy2+=(my-cy2)*.05;
+  rig.rotation.y=-.18+Math.sin(time*.2)*.1+cx2*.4;rig.rotation.x=-cy2*.2;
+  rig.position.x=-base.x;
+  cam.position.set(0,.2,base.d);cam.lookAt(0,0,0);
+  renderer.render(scene,cam);
+ }
+ function loop(){render(clock.getElapsedTime());requestAnimationFrame(loop);}
+ if(reduce){render(6.5);}else{requestAnimationFrame(loop);}
+}
+</script>
+</body>
+</html>

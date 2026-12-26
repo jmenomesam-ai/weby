@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Barfus, Zábřeh – autoservis, pneuservis, vozy Audi a VW</title>
+<meta name="description" content="Autoservis a pneuservis v Zábřehu. Prodej ojetých vozů Audi a VW, náhradní díly, odtahová služba, dovoz automobilů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g0:#0f1113;--g1:#171a1e;--g2:#22272d;--silver:#cfd6de;--mute:#97a0aa;--red:#d0343c;--line:rgba(207,214,222,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--g0);color:var(--silver);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;color:#fff;line-height:1.15}
+.pruh{font-size:13px;text-align:center;padding:6px 12px;background:var(--silver);color:#111;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.znak{font:400 26px Marcellus,serif;color:#fff;text-decoration:none;letter-spacing:.04em}
+.znak::after{content:"";display:block;height:2px;width:44px;background:var(--red)}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:50px;border:1px solid var(--silver);background:transparent;color:#fff;font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.tl:hover{background:var(--silver);color:#111}
+.tl.r{background:var(--red);border-color:var(--red)}
+.tl.r:hover{background:#fff;border-color:#fff;color:#111}
+.hero{text-align:center;background:radial-gradient(70% 55% at 50% 72%,#2c323a,var(--g0) 70%)}
+.hero h1{font-size:clamp(38px,6vw,78px);padding-top:38px}
+.hero .sub{max-width:56ch;margin:10px auto 0;padding:0 18px;color:#c6cdd5;font-weight:400}
+#stage{position:relative;height:430px;max-width:1280px;margin:0 auto}
+#stage canvas{width:100%!important;height:100%!important;display:block}
+#stage svg{width:100%;height:100%}
+#stage.gl svg{display:none}
+.akce{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 18px 44px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:34px}
+.obory{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.obor{grid-column:span 2;background:var(--g1);padding:32px 28px;transition:background .25s}
+.obor:hover{background:var(--g2)}
+.obor.s{grid-column:span 3}
+.obor h3{font-size:24px;margin-bottom:10px}
+.obor p{color:var(--mute)}
+.obor h3::before{content:"";display:block;width:28px;height:2px;background:var(--red);margin-bottom:18px}
+.zaruka{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;background:linear-gradient(100deg,var(--g2),var(--g1));padding:40px 48px;border-left:4px solid var(--red)}
+.zaruka b{font:400 clamp(48px,8vw,96px)/1 Marcellus,serif;color:#fff;white-space:nowrap}
+.foto{display:grid;gap:20px}
+.foto img{display:block;width:100%;height:auto}
+.foto p{color:var(--mute);font-size:15px}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.velke{display:block;font:400 clamp(36px,5vw,60px) Marcellus,serif;color:#fff;text-decoration:none;white-space:nowrap;margin-bottom:22px}
+.udaje p{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+.udaje a{display:inline-block;padding:3px 0}
+form{display:grid;gap:14px;background:var(--g1);padding:30px;border-radius:4px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select,textarea{width:100%;min-height:48px;background:var(--g0);color:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:300 16px Jost,sans-serif}
+footer{padding:28px 0 100px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;display:none}
+@media(max-width:860px){
+ .wrap{padding:0 18px}
+ header .tl{display:none}
+ header{justify-content:center;text-align:center}
+ .znak::after{margin:0 auto}
+ #stage{height:290px}
+ .obor,.obor.s{grid-column:span 6}
+ .zaruka{grid-template-columns:minmax(0,1fr);gap:14px;padding:28px 22px}
+ .kg{grid-template-columns:minmax(0,1fr);gap:30px}
+ section{padding:56px 0}
+ .fab.on{display:flex}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Auto Barfus – návrh k nezávaznému posouzení</div>
+<div class="wrap"><header><a class="znak" href="#">Auto Barfus</a><a class="tl" data-tel href="tel:+420775044441">+420 775 044 441</a></header></div>
+<main>
+<div class="hero">
+ <h1>Servis, pneu i&nbsp;vaše další auto</h1>
+ <p class="sub">Autoservis a&nbsp;pneuservis v&nbsp;Zábřehu. Prodáváme ojeté vozy Audi a&nbsp;VW, dovážíme automobily a&nbsp;nabízíme odtahovou službu.</p>
+ <div id="stage" role="img" aria-label="3D model stříbrného sedanu na otočné plošině">
+  <svg viewBox="0 0 800 380" aria-hidden="true"><ellipse cx="400" cy="300" rx="330" ry="44" fill="#22272d"/><path d="M160 260q-10-60 50-66l90-10q60-70 130-70t120 72l80 14q40 10 30 60z" fill="#b8bec6"/><circle cx="260" cy="262" r="42" fill="#0f1113" stroke="#cfd6de" stroke-width="8"/><circle cx="540" cy="262" r="42" fill="#0f1113" stroke="#cfd6de" stroke-width="8"/></svg>
+ </div>
+ <div class="akce"><a class="tl r" data-tel href="tel:+420775044441">Zavolat 775&nbsp;044&nbsp;441</a><a class="tl" href="#kontakt">Napsat poptávku</a></div>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>Co pro vás zařídíme</h2>
+  <div class="obory">
+   <article class="obor s"><h3>Autoservis</h3><p>Potřebuje vaše auto opravu nebo údržbu? Ozvěte se a&nbsp;domluvíme termín.</p></article>
+   <article class="obor s"><h3>Pneuservis</h3><p>Pneuservis na stejné adrese, takže kola vyřešíte spolu s&nbsp;autem.</p></article>
+   <article class="obor"><h3>Ojeté vozy Audi a&nbsp;VW</h3><p>Prodej použitých automobilů značek Audi a&nbsp;Volkswagen. Také prodej a&nbsp;dovoz automobilů.</p></article>
+   <article class="obor"><h3>Díly a doplňky</h3><p>Prodej náhradních dílů a&nbsp;doplňků.</p></article>
+   <article class="obor"><h3>Odtahová služba</h3><p>Když auto nejede, zavolejte a&nbsp;domluvíme odtah.</p></article>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="zaruka"><b>Až 2 roky</b><div><h3 style="font-size:28px">Záruka na vozy VW a&nbsp;Audi</h3><p>Na vozy VW a&nbsp;Audi poskytujeme záruku až 2 roky. Podmínky u&nbsp;konkrétního auta vám řekneme po telefonu.</p></div></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Najdete nás v&nbsp;Zábřehu</h2>
+  <div class="foto">
+   <img src="foto2.jpg" width="980" height="205" loading="lazy" alt="Areál Auto Barfus: bílá budova autoservisu s vraty a zaparkovanými auty">
+   <img src="foto1.jpg" width="920" height="360" loading="lazy" alt="Vstup do autoservisu s nápisem Auto Barfus">
+   <p>Areál na Olomoucké 1637/1.</p>
+  </div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wrap kg">
+  <div class="udaje">
+   <h2>Kontakt</h2>
+   <a class="velke" data-tel href="tel:+420775044441">775 044 441</a>
+   <p><a href="mailto:autobarfus@seznam.cz">autobarfus@seznam.cz</a></p>
+   <p>Olomoucká 1637/1, 789 01 Zábřeh</p>
+   <p><a href="https://mapy.cz/zakladni?q=Olomouck%C3%A1%201637%2F1%2C%20789%2001%20Z%C3%A1b%C5%99eh" target="_blank" rel="noopener">Ukázat na Mapy.cz →</a></p>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="j" required autocomplete="name"></label>
+   <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+   <label>O co jde<select name="s"><option>Autoservis</option><option>Pneuservis</option><option>Ojetý vůz Audi / VW</option><option>Dovoz automobilu</option><option>Náhradní díly a doplňky</option><option>Odtahová služba</option></select></label>
+   <label>Zpráva<textarea name="z" rows="3" required></textarea></label>
+   <button class="tl r" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Auto Barfus · Olomoucká 1637/1, Zábřeh</div></footer>
+<a class="tl r fab" id="fab" href="tel:+420775044441">Zavolat 775 044 441</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:autobarfus@seznam.cz?subject='+encodeURIComponent('Poptávka: '+d.get('s'))+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'));});
+(()=>{const fab=document.getElementById('fab'),vid=new Set();const up=()=>fab.classList.toggle('on',vid.size===0&&scrollY>200);
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vid.add(x.target):vid.delete(x.target));up()});
+document.querySelectorAll('[data-tel]').forEach(a=>io.observe(a));addEventListener('scroll',up,{passive:true});})();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(renderer){
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.appendChild(renderer.domElement);stage.classList.add('gl');
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(20,1,.1,200);
+const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(3,9,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4});key.shadow.bias=-.0005;key.shadow.normalBias=.03;scene.add(key);
+const red=new THREE.DirectionalLight(0xd0343c,2.2);red.position.set(-6,2,-4);scene.add(red);
+const root=new THREE.Group();scene.add(root);
+const phys=o=>new THREE.MeshPhysicalMaterial(o);
+const add=(geo,mat,x=0,y=0,z=0,p=root)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;};
+const paint=phys({color:0xaeb6c0,metalness:.75,roughness:.3,clearcoat:1,clearcoatRoughness:.06,side:THREE.DoubleSide});
+const glass=phys({color:0x04060a,metalness:0,roughness:.06,clearcoat:.6,envMapIntensity:.35,side:THREE.DoubleSide});
+const black=phys({color:0x0b0c0e,roughness:.7});
+const rubber=phys({color:0x141416,roughness:.75});
+const chrome=phys({color:0xe9edf2,metalness:1,roughness:.15});
+const ex=(shape,width,bev,mat)=>{const g=new THREE.ExtrudeGeometry(shape,{depth:width-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.7,bevelOffset:-bev*.7,bevelSegments:10,curveSegments:40});g.translate(0,0,-(width-2*bev)/2);return add(g,mat);};
+/* karoserie: hladké plochy tažené po řezech podél vozu */
+const interp=pts=>x=>{let i=0;while(i<pts.length-2&&x>pts[i+1][0])i++;const p0=pts[Math.max(i-1,0)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(i+2,pts.length-1)];
+ const d=p2[0]-p1[0],t=Math.min(Math.max((x-p1[0])/d,0),1),m1=(p2[1]-p0[1])/(p2[0]-p0[0])*d,m2=(p3[1]-p1[1])/(p3[0]-p1[0])*d,t2=t*t,t3=t2*t;
+ return (2*t3-3*t2+1)*p1[1]+(t3-2*t2+t)*m1+(-2*t3+3*t2)*p2[1]+(t3-t2)*m2;};
+const loft=(x0,x1,sec,mats,pick)=>{const N=360,M=200,pos=[],idx=[[]];for(let k=1;k<mats.length;k++)idx.push([]);
+ for(let i=0;i<=N;i++){const u=-Math.cos(Math.PI*i/N),x=(x0+x1)/2+u*(x1-x0)/2;for(let j=0;j<M;j++){const [y,zz]=sec(x,u,j/M*Math.PI*2);pos.push(x,y,zz);}}
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*M+j,c=i*M+(j+1)%M,d=a+M,e=c+M;let X=0,Y=0,Z=0;for(const v of[a,c,d,e]){X+=pos[v*3]/4;Y+=pos[v*3+1]/4;Z+=pos[v*3+2]/4;}
+  idx[pick(X,Y,Z,(j+.5)/M*Math.PI*2)].push(a,c,d,c,e,d);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const all=[];let s=0;idx.forEach((l,k)=>{g.addGroup(s,l.length,k);for(const v of l)all.push(v);s+=l.length;});
+ g.setIndex(all);g.computeVertexNormals();const m=add(g,mats[0]);m.material=mats;return m;};
+const sp=(v,n)=>Math.sign(v)*Math.pow(Math.abs(v),2/n);
+const lamp=phys({color:0xffffff,emissive:0xcfe2ff,emissiveIntensity:1.1,roughness:.1});
+const tail=phys({color:0xd0343c,emissive:0xd0343c,emissiveIntensity:.8,roughness:.15});
+const top=interp([[-2.32,.98],[-2.12,1.2],[-1.5,1.23],[-.6,1.2],[.95,1.15],[1.6,1.05],[2.1,.93],[2.36,.74]]);
+const arch=(x,c)=>Math.abs(x-c)<.53?.44+Math.sqrt(.2809-(x-c)*(x-c)):0;
+loft(-2.34,2.37,(x,u,a)=>{const e=Math.pow(Math.max(1-Math.pow(Math.abs(u),14),0),.3),yb=Math.max(.3,arch(x,-1.4),arch(x,1.42)),yt=top(x),mid=(yt+yb)/2,hh=(yt-yb)/2*(.35+.65*e),s=Math.sin(a),c=Math.cos(a);
+ return [mid+hh*sp(s,s>0?3.2:7),.955*e*(1-.05*u*u)*sp(c,s>0?3.6:6)];},[paint,lamp,tail,black],(x,y,z)=>{
+ if(x>2.08&&y>.66&&y<.82&&Math.abs(z)>.38)return 1;
+ if(x<-2.16&&y>.9&&y<1.04&&Math.abs(z)>.3)return 2;
+ if(x>2.2&&y>.46&&y<.68&&Math.abs(z)<.34)return 3;
+ if(Math.abs(z)>.86&&y>.5&&y<1.14&&(Math.abs(x-.9)<.008||Math.abs(x+.31)<.008||Math.abs(x+.92)<.008&&y>.95))return 3;
+ return 0;});
+const roof=interp([[-1.86,1.14],[-1.45,1.5],[-.95,1.72],[-.3,1.8],[.25,1.71],[.7,1.47],[1.18,1.11]]);
+loft(-1.86,1.18,(x,u,a)=>{const yb=1.02,yt=roof(x),s=Math.sin(a),c=Math.cos(a),f=s>0?sp(s,3.4):sp(s,8),y=yb+(s>0?(yt-yb)*f:.06*f),t=Math.max((y-1.12)/.68,0),e=Math.pow(Math.max(1-Math.pow(Math.abs(u),10),0),.35);
+ return [y,(.84-.2*t)*e*sp(c,4)];},[paint,glass,black],(x,y,z,a)=>{const s=Math.sin(a),f=s>0?sp(s,3.4):0;
+ if(f<.3)return 0;
+ if(Math.abs(z)<=.54)return(x>.42||x<-1.12)&&x<1.1&&x>-1.76?1:0;
+ if(f>.9||x>.9||x<-1.42)return 0;
+ return Math.abs(x+.31)<.05?2:1;});
+for(const s of[-1,1]){add(new THREE.CapsuleGeometry(.014,1.5,4,8),chrome,0,.56,s*.948).rotation.z=Math.PI/2;
+ for(const x of[-.72,.3])add(new THREE.CapsuleGeometry(.024,.17,4,10),chrome,x,.99,s*.945).rotation.z=Math.PI/2;
+ const m=add(new THREE.SphereGeometry(.13,32,20),paint,.92,1.24,s*.98);m.scale.set(.75,.6,1.1);}
+/* podběhy a spodek */
+add(new THREE.BoxGeometry(3.5,.3,1.2),black,0,.55,0);
+/* kola */
+const rev=(pts,m,p,s=72)=>{const g=new THREE.LatheGeometry(pts.map(a=>new THREE.Vector2(a[0],a[1])),s);g.rotateX(Math.PI/2);return add(g,m,0,0,0,p);};
+const wheels=[];
+for(const x of[-1.4,1.42])for(const s of[-1,1]){const g=new THREE.Group();g.position.set(x,.44,s*.84);if(s<0)g.rotation.y=Math.PI;root.add(g);const w=new THREE.Group();g.add(w);wheels.push({w,s});
+ rev([[.3,-.14],[.4,-.16],[.44,-.1],[.445,0],[.44,.1],[.4,.16],[.3,.14],[.3,-.14]],rubber,w);
+ rev([[.3,.08],[.325,.13],[.3,.155],[.27,.13],[.27,.08]],chrome,w);
+ rev([[0,.02],[.29,.02],[.29,.06],[0,.06]],black,w);
+ for(let i=0;i<5;i++)for(const o of[-.16,.16]){const a=i/5*Math.PI*2+o;const sp=add(new THREE.CapsuleGeometry(.022,.2,4,10),chrome,-Math.sin(a)*.17,Math.cos(a)*.17,.11,w);sp.rotation.z=a;}
+ rev([[0,.16],[.06,.155],[.08,.12],[.08,.08],[0,.08]],chrome,w,32);}
+/* plošina */
+add(new THREE.CylinderGeometry(3.05,3.15,.18,128),phys({color:0x1b1f24,metalness:.7,roughness:.32}),0,-.09,0);
+const ring=(r,c,y)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,.018,8,160),new THREE.MeshBasicMaterial({color:c,toneMapped:false}));m.rotation.x=Math.PI/2;m.position.y=y;root.add(m);};
+ring(2.75,0xd0343c,.005);ring(3.14,0x8892a0,-.05);
+const target=new THREE.Vector3(0,.5,0);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const t=Math.tan(THREE.MathUtils.degToRad(10));const dist=Math.max(1.95/t,3.35/(t*camera.aspect));
+ camera.position.set(0,target.y+dist*.25,dist*.97);camera.lookAt(target);camera.updateProjectionMatrix();if(still)renderer.render(scene,camera);}
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
+root.rotation.y=-.55;new ResizeObserver(resize).observe(stage);resize();
+const clock=new THREE.Clock();
+if(still)renderer.render(scene,camera);
+else renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();root.rotation.y=-.55+Math.sin(t*.22)*.4+mx*.6;renderer.render(scene,camera);});
+}
+</script>
+</body>
+</html>

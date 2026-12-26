@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miroslav Ulrich – masné a uzenářské výrobky, Mladějovice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f1e5cd;--paper2:#e8d8b9;--ink:#2d1c12;--smoke:#6d2e17;--leaf:#4f5c33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya Sans',system-ui,sans-serif;font-size:19px;line-height:1.6;color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");overflow-x:hidden}
+h1,h2,h3{font-family:Alegreya,serif;font-weight:800;line-height:1.08}
+.ruka{font-family:Caveat,cursive;font-size:29px;color:var(--smoke);line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.ukazka{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:5px 12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;border-bottom:3px double var(--smoke)}
+header.wrap{padding-top:14px;padding-bottom:10px}
+.logo{font:800 25px Alegreya;line-height:1.1}
+.logo span{display:block;font:600 21px Caveat;color:var(--smoke)}
+header a{display:inline-flex;align-items:center;min-height:46px;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:20px;min-height:clamp(540px,calc(100svh - 120px),660px);padding-top:20px;padding-bottom:30px}
+h1{font-size:clamp(38px,4.4vw,58px);margin:4px 0 18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--smoke);color:#fbf1dc;border:2px solid var(--smoke);border-radius:6px;font:700 19px 'Alegreya Sans';text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.o{background:none;color:var(--smoke)}
+.stars{margin-top:24px;font-weight:700;color:var(--leaf)}
+.stage{position:relative;align-self:stretch;min-height:440px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage>svg{position:absolute;inset:8%;width:84%;height:84%}
+.stage.ok>svg{display:none}
+.pribeh{background:var(--ink);color:var(--paper);padding:84px 0}
+.pribeh .wrap{display:grid;grid-template-columns:1fr 70px 1fr;gap:28px}
+.pribeh h2{font-size:clamp(30px,3.4vw,44px);margin:6px 0 14px}
+.pribeh .ruka{color:#e2a56c}
+.lano{width:2px;background:repeating-linear-gradient(#e2a56c 0 10px,#0000 10px 18px);justify-self:center}
+.cedule{margin-top:90px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.stitek{background:var(--paper2);border:2px solid var(--smoke);outline:1px solid var(--smoke);outline-offset:6px;padding:40px 34px;text-align:center}
+.stitek b{display:block;font:800 74px/1 Alegreya;color:var(--smoke)}
+h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:14px}
+.kont{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:96px;padding-bottom:40px}
+.num{display:block;font:800 clamp(38px,5.4vw,64px) Alegreya;white-space:nowrap;text-decoration:none;color:var(--smoke);margin:6px 0 18px}
+address{font-style:normal;overflow-wrap:anywhere}
+address a{display:inline-block;min-height:34px}
+form{background:#fbf4e4;padding:30px;box-shadow:0 2px 0 #c7ad83,0 18px 40px #4a2a1022;transform:rotate(.6deg);display:grid;gap:14px}
+label{display:grid;gap:3px;font-weight:700}
+input,textarea{width:100%;border:0;border-bottom:2px dotted #8a6a45;background:none;font:500 19px 'Alegreya Sans';padding:9px 2px;color:var(--ink)}
+textarea{min-height:100px}
+footer{border-top:3px double var(--smoke);text-align:center;padding:24px 20px 110px;font-size:16px}
+.fab{position:fixed;right:14px;bottom:14px;display:none;z-index:20;box-shadow:0 8px 22px #0005;border-color:#fbf1dc}
+.fab.off{visibility:hidden}
+@media(max-width:880px){
+ .wrap{padding-inline:18px}
+ .hero,.cedule,.kont,.pribeh .wrap{grid-template-columns:1fr}
+ .hero{min-height:0}.stage{min-height:0;height:min(100vw,480px)}
+ .lano{width:100%;height:2px;background:repeating-linear-gradient(90deg,#e2a56c 0 10px,#0000 10px 18px)}
+ .pribeh{padding:52px 0}.cedule{margin-top:56px;gap:36px}.kont{padding-top:64px;gap:34px}form{transform:none;padding:22px}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.btns .btn{width:100%}.logo{font-size:21px}header a{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="ukazka">Ukázka nového webu: Miroslav Ulrich – návrh k nezávaznému posouzení</div>
+<header class="wrap"><div class="logo">Miroslav Ulrich<span>jatka a uzeniny, Mladějovice</span></div><a data-call href="tel:+420585034095">585 034 095</a></header>
+<main>
+<div class="wrap hero">
+ <div>
+  <p class="ruka">z Mladějovic na váš stůl</p>
+  <h1>Maso a&nbsp;uzeniny poctivě po&nbsp;řeznicku</h1>
+  <p>Vyrábím masné a uzenářské výrobky. Zaměřuji se také na výkup a porážku jatečných a hospodářských zvířat.</p>
+  <div class="btns"><a class="btn" data-call href="tel:+420585034095">Zavolat</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="stage" id="stage">
+  <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="130" fill="#c79a63"/><circle cx="112" cy="160" r="46" fill="#8e2f22"/><g fill="#f2d9c4"><circle cx="100" cy="145" r="6"/><circle cx="128" cy="164" r="8"/><circle cx="104" cy="180" r="5"/></g><path d="M150 90a62 62 0 1 1 30 118" fill="none" stroke="#8a3b1c" stroke-width="26" stroke-linecap="round"/></svg>
+  <canvas id="c" role="img" aria-label="3D scéna: dřevěné prkénko se salámem, nakrájenými kolečky, klobásou, nožem a kořením"></canvas>
+ </div>
+</div>
+<section class="pribeh"><div class="wrap">
+ <div><p class="ruka">pro chovatele</p><h2>Výkup a porážka zvířat</h2><p>Vykupuji a porážím jatečná a hospodářská zvířata. Zavolejte a domluvíme se, co máte, kolik kusů a kdy.</p></div>
+ <div class="lano" aria-hidden="true"></div>
+ <div><p class="ruka">pro všechny mlsné</p><h2>Masné a uzenářské výrobky</h2><p>Zpracování masa na výrobky, které doma chutnají. Na aktuální nabídku se nejlépe zeptáte po telefonu.</p></div>
+</div></section>
+<div class="wrap cedule">
+ <div><p class="ruka">jak na to</p><h2>Stačí zvednout telefon</h2><p>Ať chcete nabídnout zvíře k výkupu, nebo se zeptat na výrobky, řekneme si všechno napřímo. Tak je to nejrychlejší a nic se nezamotá.</p></div>
+ <div class="stitek"><b>96,6 %</b><p>spokojenosti<br>16 hodnocení na Firmy.cz</p></div>
+</div>
+<section class="wrap kont" id="kontakt">
+ <div>
+  <h2>Kde mě najdete</h2>
+  <a class="num" data-call href="tel:+420585034095">585 034 095</a>
+  <address><strong>Miroslav Ulrich</strong><br>Mladějovice 182<br>785 01<br><a href="mailto:jatkaulrich@seznam.cz">jatkaulrich@seznam.cz</a><br><a href="https://mapy.cz/zakladni?q=Mlad%C4%9Bjovice%20182%2C%20785%2001" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></address>
+ </div>
+ <form id="f">
+  <p class="ruka">vzkaz pro řezníka</p>
+  <label>Jméno<input name="j" required autocomplete="name"></label>
+  <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+  <label>S čím mohu pomoct?<textarea name="z" required></textarea></label>
+  <button class="btn" type="submit">Odeslat zprávu</button>
+  <small>Otevře se váš poštovní program s předvyplněnou zprávou.</small>
+ </form>
+</section>
+</main>
+<footer>Miroslav Ulrich · Mladějovice 182, 785 01 · masné a uzenářské výrobky</footer>
+<a class="btn fab off" id="fab" href="tel:+420585034095">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:jatkaulrich@seznam.cz?subject='+encodeURIComponent('Zpráva z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+(()=>{const fab=document.getElementById('fab'),vis=new Set();const upd=()=>fab.classList.toggle('off',scrollY<200||vis.size>0);
+const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});
+document.querySelectorAll('[data-call],form,footer').forEach(n=>o.observe(n));addEventListener('scroll',upd,{passive:true})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage'),cv=document.getElementById('c');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(28,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffdfb5,2.1);sun.position.set(-5,8,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});S.add(sun);
+const W=new THREE.Group();S.add(W);
+const M=o=>new THREE.MeshPhysicalMaterial({roughness:.5,...o});
+function add(g,m,p=W,x=0,y=0,z=0){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e}
+const lathe=(pts,n=96)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),n);
+function tex(f,s=512){const c=document.createElement('canvas');c.width=c.height=s;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const blob=(x,X,Y,rx,ry,c,a=1)=>{x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.ellipse(X,Y,rx,ry,Math.random()*3,0,7);x.fill();x.globalAlpha=1};
+// prkenko s letokruhy
+const rings=tex(x=>{x.fillStyle='#c4955c';x.fillRect(0,0,512,512);for(let r=6;r<380;r+=7+Math.random()*9){x.beginPath();for(let a=0;a<=6.3;a+=.1){const rr=r+Math.sin(a*3+r*.1)*3;const X=236+Math.cos(a)*rr,Y=270+Math.sin(a)*rr*.93;a?x.lineTo(X,Y):x.moveTo(X,Y)}x.strokeStyle='#8a5c31';x.globalAlpha=.25+Math.random()*.3;x.lineWidth=1+Math.random()*2.5;x.stroke()}x.globalAlpha=1});
+const bark=M({color:0x8a5a34,roughness:.7});
+add(new THREE.CylinderGeometry(2.55,2.55,.28,128,1,true),bark,W,0,-.14,0);
+const top=add(new THREE.CircleGeometry(2.55,128),M({map:rings,roughness:.55,clearcoat:.2}),W,0,0,0);top.rotation.x=-Math.PI/2;
+add(new THREE.TorusGeometry(2.53,.035,12,160),bark,W,0,-.02,0).rotation.x=Math.PI/2;
+add(new THREE.CircleGeometry(2.55,64),bark,W,0,-.28,0).rotation.x=Math.PI/2;
+// rez salamem
+const cut=tex(x=>{x.fillStyle='#9d3328';x.beginPath();x.arc(256,256,256,0,7);x.fill();
+ for(let i=0;i<700;i++){const a=Math.random()*7,r=Math.sqrt(Math.random())*236;blob(x,256+Math.cos(a)*r,256+Math.sin(a)*r,3+Math.random()*13,2+Math.random()*9,i%3?'#f0ded0':'#6e1d17',i%3?.85:.6)}
+ x.strokeStyle='#5d2013';x.lineWidth=20;x.beginPath();x.arc(256,256,246,0,7);x.stroke()});
+const cutM=M({map:cut,roughness:.42,clearcoat:.35});
+const skin=M({map:tex(x=>{x.fillStyle='#7e2c18';x.fillRect(0,0,512,512);for(let i=0;i<900;i++)blob(x,Math.random()*512,Math.random()*512,2+Math.random()*7,1+Math.random()*4,['#c7764f','#3e1208','#e3b394'][i%3],.4)}),roughness:.33,clearcoat:.6});
+// salam: tyc s rezem
+const sal=new THREE.Group();sal.position.set(-1.35,.44,-.75);sal.rotation.y=.5;W.add(sal);
+const body=add(lathe([[0,-1.05],[.2,-1.02],[.35,-.9],[.43,-.68],[.44,0],[.44,.85]]),skin,sal);body.rotation.z=-Math.PI/2;
+const face=add(new THREE.CircleGeometry(.44,96),cutM,sal,.85,0,0);face.rotation.y=Math.PI/2;
+const str=M({color:0xe9dcc0,roughness:.9});
+add(new THREE.TorusGeometry(.07,.022,10,24),str,sal,-1.1,0,0);
+for(const x of[-.5,.1])add(new THREE.TorusGeometry(.448,.012,8,96),str,sal,x,0,0).rotation.y=Math.PI/2;
+// kolecka
+const slice=new THREE.CylinderGeometry(.44,.44,.07,80);
+[[-.15,.05,-.25],[.22,.1,-.05],[.6,.15,.1],[.98,.2,.22],[1.34,.25,.28]].forEach(([x,y,z],i)=>{const s=add(slice,[skin,cutM,cutM],W,x-.2,.06+i*.022,z-.1);s.rotation.z=.1;s.rotation.y=i*1.3});
+// klobasa do kruhu
+const pts=[];for(let i=0;i<=40;i++){const a=-.4+i/40*5.2;pts.push(new THREE.Vector3(Math.cos(a)*.82,.2,Math.sin(a)*.62))}
+const kc=new THREE.CatmullRomCurve3(pts),kl=new THREE.Group();kl.position.set(.35,0,1.05);kl.rotation.y=.25;W.add(kl);
+add(new THREE.TubeGeometry(kc,160,.2,32),skin,kl);
+for(const t of[0,1]){const p=kc.getPoint(t);add(new THREE.SphereGeometry(.2,32,24),skin,kl,p.x,p.y,p.z);add(new THREE.SphereGeometry(.05,16,12),str,kl,p.x+kc.getTangent(t).x*(t?.2:-.2),p.y,p.z+kc.getTangent(t).z*(t?.2:-.2))}
+// nuz
+const kn=new THREE.Group();kn.position.set(1.45,.05,-.85);kn.rotation.y=-1.05;W.add(kn);
+const bs=new THREE.Shape();bs.moveTo(0,-.16);bs.lineTo(1.1,-.16);bs.quadraticCurveTo(1.6,-.1,1.85,.17);bs.quadraticCurveTo(1,.22,0,.18);bs.closePath();
+const bg=new THREE.ExtrudeGeometry(bs,{depth:.012,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:32});bg.rotateX(Math.PI/2);
+add(bg,M({color:0xdadde0,metalness:1,roughness:.22}),kn);
+const hs=new THREE.Shape();hs.absarc(-.14,0,.15,Math.PI/2,Math.PI*1.5);hs.absarc(-.92,0,.15,-Math.PI/2,Math.PI/2);
+const hg=new THREE.ExtrudeGeometry(hs,{depth:.08,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:6,curveSegments:32});hg.rotateX(Math.PI/2);
+add(hg,M({color:0x4a2a17,roughness:.35,clearcoat:.5}),kn,0,.045,0);
+for(const x of[-.28,-.78])add(new THREE.CylinderGeometry(.04,.04,.025,24),M({color:0xd8b26a,metalness:1,roughness:.3}),kn,x,.1,0);
+// cesnek, bobkovy list, pepr
+const garlic=M({color:0xf2e6d6,roughness:.55,sheen:.5});
+const gg=new THREE.SphereGeometry(.3,96,48),gp=gg.attributes.position;
+for(let i=0;i<gp.count;i++){let x=gp.getX(i),y=gp.getY(i),z=gp.getZ(i);const a=Math.atan2(z,x),k=1+.035*Math.cos(a*7),t=Math.max(0,y/.3);gp.setXYZ(i,x*k*(1-.6*t*t*t),y*.82+Math.pow(t,6)*.16,z*k*(1-.6*t*t*t))}gg.computeVertexNormals();
+add(gg,garlic,W,-1.75,.24,.55);add(gg,garlic,W,-1.25,.19,.95).scale.setScalar(.75);
+const ls=new THREE.Shape();ls.moveTo(-.4,0);ls.quadraticCurveTo(0,.3,.42,0);ls.quadraticCurveTo(0,-.3,-.4,0);
+const lg=new THREE.ShapeGeometry(ls,24),lm=M({color:0x66703a,side:THREE.DoubleSide,roughness:.45});
+for(const[x,z,r]of[[-1.85,1.05,.6],[-1.55,1.4,-.2],[1.95,.55,1.9]]){const l=add(lg,lm,W,x,.03,z);l.rotation.set(-Math.PI/2,0,r)}
+const pm=[0x2a1c14,0x4b3120,0x8d3a2a].map(c=>M({color:c,roughness:.6}));
+for(let i=0;i<34;i++){const a=Math.random()*7,r=Math.random()*.34,[cx,cz]=i<20?[1.85,.05]:[-.75,.65];add(new THREE.SphereGeometry(.045,14,10),pm[i%3],W,cx+Math.cos(a)*r,.045,cz+Math.sin(a)*r)}
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.24}));fl.rotation.x=-Math.PI/2;fl.position.y=-.29;fl.receiveShadow=true;S.add(fl);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let dist=14;
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const t=Math.tan(cam.fov*Math.PI/360);dist=Math.max(2.45/t,2.8/(t*cam.aspect))}
+function draw(ms){const s=still?0:ms/1000;W.rotation.y=Math.sin(s*.18)*.22+mx*.35;
+ cam.position.set(0,dist*(.8-my*.08),dist*.6);cam.lookAt(0,0,.08);R.render(S,cam)}
+new ResizeObserver(()=>{fit();draw(performance.now())}).observe(stage);fit();draw(0);stage.classList.add('ok');
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(stage);
+if(!still)R.setAnimationLoop(t=>{if(on)draw(t)});
+</script>
+</body>
+</html>

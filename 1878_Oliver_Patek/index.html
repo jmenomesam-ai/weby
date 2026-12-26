@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oliver Pátek – stavební a zemní práce | Klenovice na Hané</title>
+<meta name="description" content="Stavební a zemní práce, kanalizace, terénní úpravy, dlažby, demolice a základové desky. Oliver Pátek, Klenovice na Hané.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--ink:#0d2247;--modra:#1b54c4;--sv:#e3eefc;--linka:#a9c3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid #2f8cff;outline-offset:3px}
+.pruh{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:6px 14px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:absolute;left:0;right:0;z-index:3}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px}
+header b{font-family:Sora;font-size:19px}
+header a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;border:1px solid var(--linka);border-radius:6px;text-decoration:none;font-weight:600;white-space:nowrap}
+.uvod{position:relative;min-height:min(780px,90vh);background:linear-gradient(var(--sv),#f6f9ff);background-image:linear-gradient(rgba(27,84,196,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(27,84,196,.09) 1px,transparent 1px),linear-gradient(#dbe9fc,#f7faff);background-size:40px 40px,40px 40px,100% 100%;display:flex;align-items:center}
+#scena{position:absolute;inset:0}
+#scena canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.nahrada{position:absolute;right:2%;top:20%;width:52%;height:60%}
+.ma3d .nahrada{display:none}
+.uvod .w{position:relative;z-index:2;width:100%;pointer-events:none}
+.karta{pointer-events:auto;max-width:450px;background:rgba(255,255,255,.95);border:1px solid var(--linka);border-radius:10px;padding:34px;box-shadow:0 24px 60px -30px rgba(13,34,71,.45);margin-top:60px}
+.karta h1{font-size:clamp(30px,3.4vw,42px)}
+.karta p{margin:16px 0 24px}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--modra);color:#fff;border:0;border-radius:6px;text-decoration:none;font:600 17px "IBM Plex Sans";cursor:pointer;white-space:nowrap}
+.tl2{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rada{display:flex;flex-wrap:wrap;gap:10px}
+section.blok{padding:84px 0}
+h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:12px}
+.tab{margin-top:34px;border-top:2px solid var(--ink)}
+.tab div{display:grid;grid-template-columns:70px 1fr 1.4fr;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--linka)}
+.tab svg{width:52px;height:52px;fill:none;stroke:var(--modra);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.tab h3{font-size:20px}
+.foto{background:var(--ink);color:#fff}
+.gal{display:grid;grid-template-columns:3fr 3fr 6fr;gap:18px;margin-top:32px}
+.gal figure img{display:block;width:100%;height:440px;object-fit:cover;border-radius:6px}
+.gal figcaption{font-size:15px;color:#bcd2f5;padding-top:10px}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.kontakt{background:var(--sv)}
+.velky{display:inline-block;font:700 clamp(32px,4.6vw,56px)/1.3 Sora;text-decoration:none;color:var(--modra);white-space:nowrap;margin:12px 0 18px;letter-spacing:-.02em;min-height:44px}
+.udaj{border-top:1px solid var(--linka);padding:12px 0}
+.udaj a{display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere}
+form{background:#fff;border:1px solid var(--linka);border-radius:10px;padding:30px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px}
+input,textarea,select{width:100%;margin-top:4px;font:inherit;padding:11px 13px;border:1px solid var(--linka);border-radius:6px;background:#fbfdff;color:var(--ink)}
+footer{padding:24px;text-align:center;font-size:14px;background:var(--ink);color:#fff}
+.plov{position:fixed;left:14px;right:14px;bottom:14px;z-index:9;display:none}
+.plov.on{display:flex}
+@media(min-width:800px){.plov{display:none!important}}
+@media(max-width:860px){
+ header{position:static;background:var(--sv)}header .w{padding:12px 18px}
+ .uvod{display:block;min-height:0}
+ .uvod .w{padding:20px 18px 0}
+ .karta{margin:0;padding:24px;max-width:none}
+ #scena{position:relative;height:390px}
+ .nahrada{left:0;top:0;width:100%;height:100%}
+ .tab div{grid-template-columns:56px 1fr;gap:4px 14px}.tab p{grid-column:2}
+ .gal{grid-template-columns:1fr}.gal figure img{height:auto;aspect-ratio:4/3}
+ .kg{grid-template-columns:1fr;gap:34px}
+}
+@media(max-width:420px){.w{padding:0 18px}header b{font-size:16px}header a{font-size:14px;padding:0 10px}.velky{font-size:30px}form{padding:20px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Oliver Pátek – návrh k nezávaznému posouzení</div>
+<header><div class="w"><b>Oliver Pátek</b><a href="tel:+420604951109">604 951 109</a></div></header>
+<main>
+<section class="uvod">
+  <div class="w"><div class="karta">
+    <h1>Od výkopu po hotovou dlažbu</h1>
+    <p>Stavební a zemní práce, kanalizace, terénní úpravy, dlažby, demolice a základové desky. Oliver Pátek, Klenovice na Hané.</p>
+    <div class="rada" id="uvodTl"><a class="tl" href="tel:+420604951109">Zavolat 604 951 109</a><a class="tl tl2" href="#kontakt">Napsat</a></div>
+  </div></div>
+  <div id="scena" role="img" aria-label="Prostorový řez terénem s výkopem pro kanalizaci, rypadlem a zámkovou dlažbou">
+    <svg class="nahrada" viewBox="0 0 500 320"><path d="M20 130h170v60h90v-60h200v170H20z" fill="#8a5c3f"/><path d="M20 115h170v18H20z" fill="#5d8a3c"/><path d="M280 115h200v18H280z" fill="#9aa3ae"/><circle cx="235" cy="220" r="28" fill="#e07432"/><circle cx="235" cy="220" r="19" fill="#4a2a18"/><g fill="#1b54c4"><rect x="60" y="70" width="90" height="40" rx="8"/><rect x="80" y="35" width="45" height="40" rx="6"/><path d="M140 75 215 40l40 90-14 6-32-70-62 32z"/></g><rect x="50" y="102" width="115" height="18" rx="9" fill="#0d2247"/></svg>
+  </div>
+</section>
+
+<section class="blok"><div class="w">
+  <h2>Co na stavbě zajistíme</h2>
+  <p>Nabídka podle toho, co na pozemku zrovna řešíte.</p>
+  <div class="tab">
+    <div><svg viewBox="0 0 52 52"><path d="M4 40h44M8 32h18v8H8zM13 22h12v10M25 24l12-12 8 14-7 6-6-7"/></svg><h3>Stavební a zemní práce</h3><p>Výkopy a stavební práce kolem domu.</p></div>
+    <div><svg viewBox="0 0 52 52"><circle cx="16" cy="26" r="11"/><circle cx="16" cy="26" r="6"/><path d="M16 15h28v22H16M38 15v22"/></svg><h3>Pokládka kanalizace</h3><p>Uložení potrubí do výkopu.</p></div>
+    <div><svg viewBox="0 0 52 52"><path d="M4 38c10 0 10-12 22-12s10-8 22-8M4 46h44M14 20v-8M10 14l4-6 4 6"/></svg><h3>Terénní úpravy</h3><p>Srovnání a tvarování pozemku.</p></div>
+    <div><svg viewBox="0 0 52 52"><path d="M6 8h20v10H6zM26 8h20v10H26zM6 18h10v12H6zM16 18h20v12H16zM36 18h10v12H36zM6 30h20v12H6zM26 30h20v12H26z"/></svg><h3>Zámková a jiná dlažba</h3><p>Příjezdy, chodníky a zpevněné plochy.</p></div>
+    <div><svg viewBox="0 0 52 52"><path d="M8 44V20l12-8 6 10-6 8 8 6-4 8zM36 18l8 26H32l4-10-4-6M34 8l2 5M44 12l-4 3"/></svg><h3>Demolice</h3><p>Bourání a příprava místa pro nové.</p></div>
+    <div><svg viewBox="0 0 52 52"><path d="M4 28 26 18l22 10-22 10zM4 28v8l22 10 22-10v-8M26 38v8"/></svg><h3>Základové desky</h3><p>Pevný začátek pro stavbu domu.</p></div>
+  </div>
+</div></section>
+
+<section class="blok foto"><div class="w">
+  <h2>Z našich staveb</h2>
+  <div class="gal">
+    <figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_G_C/jP3BjGo.jpeg?fl=res,1200,,3" alt="Pažený výkop s potrubím a rypadlem v pozadí"><figcaption>Pažený výkop pro potrubí</figcaption></figure>
+    <figure><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_H_D/EAIBius.jpeg?fl=res,1200,,3" alt="Pohled shora do paženého výkopu se štěrkovým ložem a oranžovým potrubím"><figcaption>Potrubí na štěrkovém loži</figcaption></figure>
+    <figure><img loading="lazy" src="foto3.jpg" style="object-position:18% 50%" alt="Hutnění štěrkového podkladu před pokládkou kostek"><figcaption>Hutnění podkladu před dlažbou</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="blok kontakt" id="kontakt"><div class="w kg">
+  <div>
+    <h2>Zavolejte, nebo napište</h2>
+    <p>Stačí pár vět o tom, co a kde potřebujete.</p>
+    <a class="velky" id="velky" href="tel:+420604951109">604 951 109</a>
+    <div class="udaj"><a href="mailto:oliver.patek@email.cz">oliver.patek@email.cz</a></div>
+    <div class="udaj">Oliver Pátek, Klenovice na Hané 189, 798 23</div>
+    <div class="udaj"><a href="https://mapy.cz/zakladni?q=Klenovice%20na%20Han%C3%A9%20189%2C%20798%2023" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></div>
+  </div>
+  <form id="f">
+    <label>Druh práce<select name="d"><option>Zemní a stavební práce</option><option>Kanalizace</option><option>Terénní úpravy</option><option>Dlažba</option><option>Demolice</option><option>Základová deska</option></select></label>
+    <label>Jméno<input name="j" required autocomplete="name"></label>
+    <label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+    <label>Popis zakázky<textarea name="z" rows="4" required></textarea></label>
+    <button class="tl" type="submit">Připravit e-mail</button>
+  </form>
+</div></section>
+</main>
+<footer>Oliver Pátek · stavební firma · Klenovice na Hané</footer>
+<a class="tl plov" id="plov" href="tel:+420604951109">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:oliver.patek@email.cz?subject='+encodeURIComponent('Poptávka: '+f.d.value)+'&body='+encodeURIComponent(f.z.value+'\n\n'+f.j.value+'\n'+f.t.value)});
+if('IntersectionObserver'in window){const v=new Set(),p=document.getElementById('plov'),u=()=>p.classList.toggle('on',!v.size&&scrollY>200);const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));u()});['uvodTl','velky','f'].forEach(i=>o.observe(document.getElementById(i)));addEventListener('scroll',u,{passive:true})}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scena');
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,200);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xfff4e6,2.3);sun.position.set(-3,10,7);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});sun.shadow.radius=4;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;S.add(sun);
+const G=new THREE.Group();S.add(G);
+const M=(c,r=.5,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,...o});
+function add(g,m,x=0,y=0,z=0,p=G){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e}
+const rb=(w,h,d,r=.05)=>new RoundedBoxGeometry(w,h,d,3,r);
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function zrno(zakl,tecky,n=2200,s=2.4){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=zakl;x.fillRect(0,0,256,256);for(let i=0;i<n;i++){x.fillStyle=tecky[i%tecky.length];x.beginPath();x.arc(rnd()*256,rnd()*256,.5+rnd()*s,0,7);x.fill()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const tHl=zrno('#9a6a47',['#7d5336','#b07e58','#8c5d3d','#c39a74']),tOr=zrno('#5b3d2a',['#432c1e','#6e4a31','#86603f']),tSt=zrno('#a7a39b',['#77736c','#cbc7be','#8f8b83','#e0ddd4'],1400,5);
+const hlina=M(0xffffff,.98,{map:tHl,bumpMap:tHl,bumpScale:2}),ornice=M(0xffffff,.98,{map:tOr,bumpMap:tOr,bumpScale:2}),sterk=M(0xffffff,.95,{map:tSt,bumpMap:tSt,bumpScale:3});
+// blok terénu: levý břeh, pravý břeh, dno
+const D=4.2;
+for(const [cx,w] of [[-2.5,3.4],[2.55,3.3]]){add(rb(w,1.5,D,.08),hlina,cx,-1.0,0);add(rb(w,.34,D,.08),ornice,cx,-.09,0)}
+add(rb(1.8,.45,D,.06),hlina,.06,-1.53,0);
+add(rb(1.7,.2,D-.02,.08),sterk,.06,-1.2,0);
+// potrubí
+const oranz=M(0xd8641f,.35,{clearcoat:.6}),tma=M(0x2a1508,.9);
+const trub=new THREE.Group();G.add(trub);
+const tube=new THREE.LatheGeometry([[.3,-1],[.36,-1],[.36,1],[.3,1],[.3,-1]].map(p=>new THREE.Vector2(...p)),48);
+for(let i=0;i<2;i++){const t=add(tube,oranz,0,0,-1.05+i*2.02,trub);t.rotation.x=Math.PI/2;add(new THREE.TorusGeometry(.385,.055,16,48),oranz,0,0,-.08+i*2.02,trub)}
+add(new THREE.CircleGeometry(.3,40),tma,0,0,1.6,trub);trub.position.set(.06,-.74,.22);
+// pažení
+const ocel=M(0x8592a6,.4,{metalness:.75}),mod=M(0x1b54c4,.3,{clearcoat:1});
+for(const x of[-.78,.9]){add(rb(.09,1.55,2.3,.03),ocel,x,-.42,-.8);for(const z of[-1.75,.15])add(rb(.14,1.7,.14,.04),ocel,x,-.4,z)}
+for(const z of[-1.75,.15]){add(new THREE.CylinderGeometry(.045,.045,1.62,16),mod,.06,.22,z).rotation.z=Math.PI/2;add(new THREE.CylinderGeometry(.075,.075,.5,16),ocel,.06,.22,z).rotation.z=Math.PI/2}
+// hromada vytěžené zeminy
+const hg=new THREE.LatheGeometry([[1,0],[.82,.16],[.45,.52],[.14,.72],[0,.75]].map(p=>new THREE.Vector2(...p)),36);
+const hp=hg.attributes.position;for(let i=0;i<hp.count;i++){const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i);const k=1+.09*Math.sin(x*9+z*5)*Math.sin(z*11+y*7);hp.setXYZ(i,x*k,y*k,z*k)}hg.computeVertexNormals();
+add(hg,M(0xffffff,.98,{map:tHl,bumpMap:tHl,bumpScale:3,side:THREE.DoubleSide}),-3.25,.07,1.05).scale.set(.85,1,.8);
+// zámková dlažba na štěrku
+add(rb(2.6,.08,2.9,.03),sterk,2.7,.12,.55);
+const barvy=[M(0xaab3c0,.8),M(0x98a2b0,.8),M(0xbcc3ce,.8),M(0x8d97a6,.8)];
+const dl=rb(.47,.13,.23,.025);const kladene=[];
+for(let r=0;r<11;r++)for(let c=0;c<5;c++){const off=r%2?.25:0;const x=1.6+c*.5+off,z=-.66+r*.245;if(x>3.85)continue;if(r>8&&c>1)continue;
+ const b=add(dl,barvy[Math.floor(rnd()*4)],x,.225,z);if(r>=7)kladene.push({o:b,y:.225,d:.3+kladene.length*.09})}
+for(let i=0;i<9;i++){const k=add(dl,barvy[i%4],3.05+(i%3)*.04,.22+Math.floor(i/3)*.14,1.55+(i%3)*.25-.02);k.rotation.y=(rnd()-.5)*.15}
+// rypadlo
+const E=new THREE.Group();G.add(E);E.position.set(-2.55,.08,-.75);E.rotation.y=-.12;
+const guma=M(0x1d2028,.8),bila=M(0xeef2f8,.35,{clearcoat:.8}),sklo=M(0x8fc0ff,.04,{transparent:true,opacity:.45,clearcoat:1});
+function ovalPas(){const s=new THREE.Shape();s.moveTo(-.75,0);s.lineTo(.75,0);s.absarc(.75,.23,.23,-Math.PI/2,Math.PI/2,false);s.lineTo(-.75,.46);s.absarc(-.75,.23,.23,Math.PI/2,Math.PI*1.5,false);return s}
+for(const z of[-.56,.3]){add(new THREE.ExtrudeGeometry(ovalPas(),{depth:.24,bevelEnabled:true,bevelSize:.035,bevelThickness:.035,curveSegments:24}),guma,0,.03,z,E);
+ for(const x of[-.72,-.24,.24,.72]){add(new THREE.CylinderGeometry(.15,.15,.03,32),ocel,x,.26,z+(z>0?.29:-.05),E).rotation.x=Math.PI/2;add(new THREE.CylinderGeometry(.055,.055,.06,20),guma,x,.26,z+(z>0?.31:-.07),E).rotation.x=Math.PI/2}}
+add(new THREE.CylinderGeometry(.42,.46,.18,40),guma,0,.55,-.01,E);
+add(rb(1.55,.46,1.1,.18),mod,-.14,.86,-.01,E);
+add(rb(.45,.52,1.14,.2),M(0x0d2247,.4,{clearcoat:.7}),-.86,.88,-.01,E);
+add(rb(.72,.82,.54,.1),sklo,.2,1.5,.25,E);
+for(const [x,z] of [[-.13,.51],[.53,.51],[-.13,-.0],[.53,-.0]])add(rb(.06,.86,.06,.025),mod,x,1.5,z,E);
+add(rb(.84,.1,.66,.045),bila,.2,1.95,.25,E);
+add(rb(.22,.14,.28,.06),guma,.18,1.2,.25,E);add(rb(.08,.34,.28,.04),guma,.04,1.38,.25,E);
+add(new THREE.CylinderGeometry(.045,.045,.35,16),guma,-.62,1.24,-.28,E);
+const rameno=new THREE.Group();rameno.position.set(.55,.95,-.27);E.add(rameno);
+function profil(pts,sir,m,p,z=0){const s=new THREE.Shape();pts.forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));return add(new THREE.ExtrudeGeometry(s,{depth:sir,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3}),m,0,0,z-sir/2,p)}
+profil([[-.08,-.12],[.55,.78],[.82,1.02],[1.68,.82],[1.66,.66],[.9,.74],[.72,.6],[.18,-.14]],.16,mod,rameno);
+const nasada=new THREE.Group();nasada.position.set(1.64,.75,0);rameno.add(nasada);
+profil([[-.14,.12],[.1,.08],[.52,-1.02],[.38,-1.08],[-.1,-.08]],.12,mod,nasada);
+const lzice=new THREE.Group();lzice.position.set(.45,-1.05,0);nasada.add(lzice);
+const ls=new THREE.Shape();ls.moveTo(-.04,.08);ls.quadraticCurveTo(-.42,.02,-.4,-.3);ls.quadraticCurveTo(-.34,-.52,-.04,-.48);ls.lineTo(.28,-.3);ls.lineTo(.12,.06);ls.closePath();
+add(new THREE.ExtrudeGeometry(ls,{depth:.36,bevelEnabled:true,bevelSize:.025,bevelThickness:.025,curveSegments:20}),M(0x39455c,.45,{metalness:.7}),0,0,-.18,lzice);
+for(const z of[-.13,0,.13])add(new THREE.ConeGeometry(.035,.16,10),ocel,.31,-.34,z,lzice).rotation.z=-1.05;
+for(const [p,x,y] of [[rameno,0,0],[nasada,0,0],[lzice,0,0]])add(new THREE.CylinderGeometry(.07,.07,.26,20),ocel,x,y,0,p).rotation.x=Math.PI/2;
+function pist(p,a,b,r){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const e=add(new THREE.CylinderGeometry(r,r,d.length(),14),ocel,0,0,0,p);e.position.copy(A).addScaledVector(d,.5);e.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}
+pist(rameno,[.3,-.05,0],[.62,.58,0],.05);pist(rameno,[.95,1.12,0],[1.6,1.02,0],.042);pist(nasada,[-.12,.12,0],[.34,-.72,0],.035);
+const bb=new THREE.Box3().setFromObject(G),stred=bb.getCenter(new THREE.Vector3());
+const rohy=[0,1,2,3,4,5,6,7].map(i=>new THREE.Vector3(i&1?bb.max.x:bb.min.x,i&2?bb.max.y:bb.min.y,i&4?bb.max.z:bb.min.z));
+const smer=new THREE.Vector3(.2,.42,1).normalize();let dal=20;
+function umisti(d,az=0,el=0){const v=smer.clone().applyAxisAngle(new THREE.Vector3(0,1,0),az);v.y+=el;C.position.copy(stred).addScaledVector(v.normalize(),d);C.lookAt(stred);C.updateMatrixWorld()}
+function fit(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;
+ const siroky=innerWidth>860;const vlevo=siroky?Math.max(0,(w-1180)/2)+24+450:0;const volno=w-vlevo;
+ if(siroky)C.setViewOffset(w,h,-vlevo/2,-20,w,h);else C.clearViewOffset();C.updateProjectionMatrix();
+ const mezX=volno/w*.94,cx=vlevo/w;
+ let a=6,b=90;for(let i=0;i<30;i++){dal=(a+b)/2;umisti(dal);const ok=rohy.every(p=>{const q=p.clone().project(C);return Math.abs(q.x-cx)<mezX&&Math.abs(q.y)<.84});ok?b=dal:a=dal}}
+host.appendChild(R.domElement);host.classList.add('ma3d');fit();
+let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=null;
+function kresli(ms){t0??=ms;const t=klid?99:(ms-t0)/1000;
+ for(const k of kladene){const q=Math.min(1,Math.max(0,(t-k.d)/.5));k.o.position.y=k.y+(1-q)*(1-q)*.9;k.o.visible=klid||t>k.d}
+ const s=klid?0:Math.sin(t*.7);rameno.rotation.z=s*.07;nasada.rotation.z=klid?0:Math.sin(t*.7+1)*.14;lzice.rotation.z=klid?0:Math.sin(t*.7+2)*.3;
+ sx+=(mx-sx)*.04;sy+=(my-sy)*.04;umisti(dal,klid?0:sx*.3+Math.sin(t*.2)*.05,klid?0:sy*.12);R.render(S,C)}
+if(klid){kresli(0);addEventListener('resize',()=>{fit();kresli(0)})}else{addEventListener('resize',fit);R.setAnimationLoop(kresli)}
+}catch(e){console.warn(e)}
+</script>
+</body>
+</html>

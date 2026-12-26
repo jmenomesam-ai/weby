@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nápravné masáže – Martin Orálek, Uhřičice</title>
+<meta name="description" content="Nápravné, relaxační a sportovní masáže, autotrakční lehátko, nápravné cviky a Colour terapie lampou Bioptron. Uhřičice u Přerova.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Public+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0e2a5c;--ink2:#143a7d;--sky:#e6f0fb;--sky2:#cfe2f6;--cy:#3aa3ff;--txt:#10233f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--txt);font-family:'Public Sans',system-ui,sans-serif;font-weight:400;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.strip{background:var(--ink);color:#dbe8fa;font-size:13px;text-align:center;padding:8px 14px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,64px);border-bottom:1px solid var(--sky2)}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo small{display:block;font-weight:400;font-size:12px;color:#5b78a5;letter-spacing:.04em}
+header.top nav{display:flex;gap:24px;align-items:center}
+header.top nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+header.top nav a:hover{color:var(--cy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--ink);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;border-radius:10px;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--ink2);transform:translateY(-2px)}
+.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.o:hover{background:var(--sky)}
+.hero{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:clamp(20px,5vw,80px);align-items:center;padding:36px clamp(18px,5vw,64px) 70px;background:linear-gradient(180deg,#fff 0%,var(--sky) 100%)}
+.xray{position:relative;height:min(76vh,640px);min-height:480px;border-radius:24px;background:radial-gradient(ellipse at 50% 40%,#1d4f9c 0%,#0e2a5c 60%,#081a3d 100%);overflow:hidden;box-shadow:0 30px 60px -30px rgba(14,42,92,.8)}
+.xray::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(120,180,255,.06) 0 1px,transparent 1px 28px)}
+.xray .lbl{position:absolute;z-index:3;left:16px;top:14px;font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.2em;color:#9fc6ff}
+.xray .lbl.r{left:auto;right:16px}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{position:absolute;left:38%;top:8%;width:24%;height:84%}
+#scene.gl .fb{display:none}
+.kick{font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--cy);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(38px,5.4vw,74px);line-height:1.02;margin:12px 0 18px;color:var(--ink);letter-spacing:-.02em}
+h1 span{color:var(--cy)}
+.lead{font-size:19px;max-width:30em;margin:0 0 26px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+main section{padding:90px clamp(18px,5vw,64px) 0;max-width:1240px;margin:0 auto}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4vw,50px);line-height:1.06;margin:8px 0 26px;color:var(--ink);letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:var(--sky);border-radius:20px;padding:28px;position:relative;overflow:hidden;min-height:210px}
+.tile:nth-child(1){grid-column:span 2;background:var(--ink);color:#e6f0fb}
+.tile:nth-child(1) h3{color:#fff}
+.tile b{font-family:'Space Grotesk',sans-serif;color:var(--cy);font-size:14px;letter-spacing:.14em}
+.tile h3{font-family:'Space Grotesk',sans-serif;font-size:24px;margin:8px 0 6px;color:var(--ink);line-height:1.15}
+.tile p{margin:0}
+.tile::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(58,163,255,.35);box-shadow:0 0 0 18px rgba(58,163,255,.08)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:20px}
+.tel{display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,6.6vw,58px);color:var(--ink);text-decoration:none;line-height:1.1;white-space:nowrap}
+.tel:hover{color:var(--cy)}
+.mail{font-size:19px;word-break:break-all}
+address{font-style:normal;font-size:19px;margin:14px 0 18px}
+form{background:var(--sky);border-radius:22px;padding:30px}
+label{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+input,textarea{width:100%;min-height:48px;margin-bottom:14px;padding:12px 14px;border:1.5px solid var(--sky2);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+footer{text-align:center;font-size:13px;color:#5b78a5;padding:90px 14px 110px}
+.float{position:fixed;right:14px;bottom:14px;z-index:30;display:none;min-height:56px;font-size:18px;box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:20px}.xray{height:430px;min-height:0}header.top nav a:not(.btn){display:none}
+.grid{grid-template-columns:1fr}.tile:nth-child(1){grid-column:auto}.contact{grid-template-columns:1fr;gap:34px}.float{display:inline-flex}main section{padding-top:60px}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Nápravné masáže – Martin Orálek – návrh k nezávaznému posouzení</div>
+<header class="top"><a class="logo" href="#">Nápravné masáže<small>Martin Orálek</small></a><nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="btn" style="min-height:44px;padding:0 22px" href="tel:+420605752021">Zavolat</a></nav></header>
+<main>
+<div class="hero" style="max-width:none">
+  <div class="xray"><span class="lbl">PÁTEŘ · 3D</span><span class="lbl r">UHŘIČICE</span><div id="scene"><svg class="fb" viewBox="0 0 40 200" aria-hidden="true"><g fill="#cfe2f6"><rect x="6" y="8" width="28" height="20" rx="8"/><rect x="6" y="40" width="28" height="20" rx="8"/><rect x="6" y="72" width="28" height="20" rx="8"/><rect x="6" y="104" width="28" height="20" rx="8"/><rect x="6" y="136" width="28" height="20" rx="8"/><rect x="6" y="168" width="28" height="20" rx="8"/></g></svg></div></div>
+  <div>
+    <div class="kick">Uhřičice · pohybový aparát</div>
+    <h1>Záda, které <span>zase drží.</span></h1>
+    <p class="lead">Řešení bolestivých stavů pohybového aparátu a jejich nápravy. Nápravné, relaxační i sportovní masáže a nápravné cviky pro každodenní využití.</p>
+    <div class="row"><a class="btn" href="tel:+420605752021">Zavolat +420 605 752 021</a><a class="btn o" href="#nabidka">Co nabízím</a></div>
+  </div>
+</div>
+
+<section id="nabidka">
+  <div class="kick">Nabídka</div>
+  <h2>Od bolesti k pohybu</h2>
+  <div class="grid">
+    <div class="tile"><b>01</b><h3>Řešení bolestivých stavů pohybového aparátu</h3><p>Věnuji se nápravě bolestivých stavů a pomáhám s jejich řešením.</p></div>
+    <div class="tile"><b>02</b><h3>Relaxační a sportovní masáž</h3><p>Uvolnění po zátěži i na odpočinek.</p></div>
+    <div class="tile"><b>03</b><h3>Autotrakční lehátko</h3><p>Využití autotrakčního lehátka a nápravných cviků pro denní využití.</p></div>
+    <div class="tile"><b>04</b><h3>Energy.cz</h3><p>Aplikace produktů tradiční čínské medicíny Energy.cz.</p></div>
+    <div class="tile"><b>05</b><h3>Colour terapie</h3><p>Colour terapie lampou Bioptron.</p></div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="kick">Kontakt</div><h2>Domluvte si termín</h2>
+  <div class="contact">
+    <div>
+      <a class="tel" href="tel:+420605752021">+420 605 752 021</a>
+      <a class="mail" href="mailto:martinoralek@seznam.cz">martinoralek@seznam.cz</a>
+      <address>Uhřičice 189<br>752 01 Uhřičice</address>
+      <a class="btn o" href="https://mapy.cz/zakladni?q=Uh%C5%99i%C4%8Dice%20189%2C%20752%2001" target="_blank" rel="noopener">Mapy.cz</a>
+    </div>
+    <form id="frm" aria-label="Napsat masérovi">
+      <label for="n">Jméno</label><input id="n" autocomplete="name" required>
+      <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+      <label for="m">Zpráva</label><textarea id="m" placeholder="S čím vám mohu pomoci?"></textarea>
+      <button class="btn" type="submit">Připravit e-mail</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Nápravné masáže – Martin Orálek · Uhřičice 189</footer>
+<a class="btn float" href="tel:+420605752021" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('frm').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+ var b='Jméno: '+f.n.value+'\nTelefon: '+f.t.value+'\n\n'+f.m.value;
+ location.href='mailto:martinoralek@seznam.cz?subject='+encodeURIComponent('Dotaz z webu – nápravné masáže')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.8;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,17);
+  const key=new THREE.DirectionalLight(0xbcd8ff,1.8);key.position.set(5,6,8);scene.add(key);
+  const rim=new THREE.PointLight(0x3aa3ff,120,30);rim.position.set(-5,2,-3);scene.add(rim);
+  const bone=new THREE.MeshPhysicalMaterial({color:0xe4eefb,roughness:.28,clearcoat:.8,clearcoatRoughness:.2,emissive:0x1c4a94,emissiveIntensity:.35});
+  const disc=new THREE.MeshPhysicalMaterial({color:0x4aa8ff,roughness:.1,transmission:.7,thickness:.6,ior:1.4,clearcoat:1,emissive:0x1a5fc0,emissiveIntensity:.3});
+  const prof=[[0,-.5],[.62,-.5],[.7,-.38],[.58,-.1],[.54,0],[.58,.1],[.7,.38],[.62,.5],[0,.5]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const bodyG=new THREE.LatheGeometry(prof,40);
+  const archShape=new THREE.Shape();archShape.absarc(0,0,.62,0,Math.PI*2,false);const hole=new THREE.Path();hole.absarc(0,0,.34,0,Math.PI*2,true);archShape.holes.push(hole);
+  const arcG=new THREE.ExtrudeGeometry(archShape,{depth:.25,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:4,curveSegments:32});
+  const spine=new THREE.Group();const N=15,verts=[];
+  for(let i=0;i<N;i++){
+    const t=i/(N-1),sc=1.05-t*.45,v=new THREE.Group();
+    const b=new THREE.Mesh(bodyG,bone);b.scale.set(sc*1.1,sc*.55,sc*1.1);v.add(b);
+    const a=new THREE.Mesh(arcG,bone);a.rotation.x=Math.PI/2;a.scale.set(sc*.7,sc*.7,sc*.7);a.position.set(0,0,-.95*sc);a.scale.set(sc*.62,sc*.5,sc*.62);v.add(a);
+    const sp=new THREE.Mesh(new THREE.CapsuleGeometry(.1*sc,.95*sc,6,16),bone);sp.rotation.x=Math.PI/2+.35;sp.position.set(0,-.1*sc,-1.55*sc);v.add(sp);
+    const tp=new THREE.Mesh(new THREE.CapsuleGeometry(.08*sc,1.5*sc,6,16),bone);tp.rotation.z=Math.PI/2;tp.position.set(0,0,-1.0*sc);v.add(tp);
+    const y=(t-.5)*8.6,z=Math.sin(t*Math.PI*2)*.55,dz=Math.cos(t*Math.PI*2)*Math.PI*2*.55/8.6;
+    v.position.set(0,y,z);v.rotation.x=Math.atan(dz);v.rotation.y=Math.PI;
+    spine.add(v);verts.push(v);
+    if(i<N-1){const dsc=new THREE.Mesh(new THREE.CylinderGeometry(.62*sc,.62*sc,.13,36),disc);const y2=((i+.5)/(N-1)-.5)*8.6,z2=Math.sin((i+.5)/(N-1)*Math.PI*2)*.55;dsc.position.set(0,y2,z2);dsc.scale.set(1.05,1,1.05);dsc.rotation.x=Math.atan(Math.cos((i+.5)/(N-1)*Math.PI*2)*Math.PI*2*.55/8.6);spine.add(dsc);}
+  }
+  scene.add(spine);
+  // skenovací rovina
+  const scan=new THREE.Mesh(new THREE.PlaneGeometry(7,.05),new THREE.MeshBasicMaterial({color:0x7cc4ff,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));scan.position.z=1;scene.add(scan);
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(7,1.2),new THREE.MeshBasicMaterial({color:0x3aa3ff,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.z=1;scene.add(glow);
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.8?22:20.5;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  function tick(ts){const t=reduce?1.5:ts/1000;
+    spine.rotation.y=-1.25+Math.sin(t*.4)*.45+mx*.7;spine.rotation.x=my*.15;
+    const sy=((t*.12)%1-.5)*9.4;scan.position.y=sy;glow.position.y=sy;
+    renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  size();host.classList.add('gl');requestAnimationFrame(tick);
+}catch(err){console.warn('3D se nespustilo',err);}
+</script>
+</body>
+</html>

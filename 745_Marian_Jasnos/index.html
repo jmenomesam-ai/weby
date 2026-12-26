@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marián Jasnos – velkoobchod s masem, Kunovice</title>
+<meta name="description" content="Marián Jasnos, Kunovice: velkoobchodní prodej a distribuce masa. Zavolejte na +420 777 700 455.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0c2547;--blue:#1f5fbf;--sky:#dcebfb;--sky2:#eef5fd;--line:#9db9de;--txt:#17294a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Spectral',Georgia,serif;font-size:19px;line-height:1.6;color:var(--txt);background:var(--sky2);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.bar{background:var(--ink);color:#cfe1fa;text-align:center;font-family:'Sora',sans-serif;font-size:13px;padding:7px 12px}
+.hero{position:relative;min-height:min(88vh,760px);background:radial-gradient(ellipse at 30% 55%,#fff 0%,var(--sky) 55%,#bcd6f3 100%);overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;left:0;top:0;bottom:0;width:62%;align-items:center;justify-content:center}
+.hero.fail .fb{display:flex}
+nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,4vw,56px)}
+.brand{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);letter-spacing:.01em}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:8px;background:var(--ink);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.panel{position:absolute;z-index:3;right:clamp(16px,5vw,80px);top:50%;transform:translateY(-46%);width:min(480px,42vw);background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:18px;padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -30px rgba(12,37,71,.5)}
+.dim{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:14px}
+.dim::before,.dim::after{content:"";height:1px;background:var(--blue);flex:1;opacity:.5}
+.dim::before{max-width:22px}
+h1{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.1;margin:0 0 14px;color:var(--ink)}
+.panel p{margin:0 0 20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.rate{margin-top:18px;font-size:16px;color:#3b5584;font-style:italic}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:56px clamp(16px,5vw,80px) 20px;scrollbar-width:thin}
+.item{flex:0 0 min(440px,82vw);scroll-snap-align:start;background:#fff;border-radius:16px;padding:32px;border:1px solid var(--line);position:relative}
+.item .n{font-family:'Sora',sans-serif;font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.14em}
+.item h3{font-family:'Sora',sans-serif;font-size:24px;line-height:1.2;margin:10px 0 8px;color:var(--ink)}
+.item p{margin:0}
+.item svg{position:absolute;right:22px;top:22px;width:60px;height:60px}
+.head{padding:60px clamp(16px,5vw,80px) 0;max-width:1100px}
+h2{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0 0 6px;color:var(--ink)}
+.hint{font-size:15px;color:#4c668f;margin:0}
+.mid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto;padding:70px clamp(16px,5vw,80px) 30px;align-items:center}
+.mid blockquote{margin:0;font-family:'Sora',sans-serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.25;color:var(--ink);border-top:2px solid var(--blue);padding-top:18px}
+.contact{background:var(--ink);color:#d6e6fb;margin-top:50px;padding:70px clamp(16px,5vw,80px) 50px}
+.contact>div{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact h2{color:#fff}
+.big{display:block;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4vw,48px);color:#fff;text-decoration:none;margin:10px 0 16px;line-height:1.1;word-break:break-word}
+.contact a:not(.big):not(.btn){color:#9fc7ff}
+.contact p{margin:0 0 8px}
+form{display:grid;gap:12px}
+label{font-family:'Sora',sans-serif;font-size:13px;display:grid;gap:5px}
+input,textarea{font:inherit;font-size:17px;padding:12px 14px;border-radius:8px;border:1.5px solid #3b5a8c;background:#102f58;color:#fff;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{background:#fff;border-color:#fff;color:var(--ink)}
+footer{background:#081a33;color:#7f98bd;text-align:center;font-family:'Sora',sans-serif;font-size:13px;padding:16px 16px 100px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--blue);color:#fff;font-family:'Sora',sans-serif;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(12,37,71,.5)}
+@media(max-width:860px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ #stage{position:relative;height:50vh;min-height:300px;order:1}
+ nav{order:0}
+ .panel{position:relative;order:2;right:auto;top:auto;transform:none;width:auto;margin:-30px 14px 24px}
+ .mid,.contact>div{grid-template-columns:1fr;gap:28px}
+ .fab{display:inline-flex}
+ .tel{padding:0 14px;font-size:15px}
+ .brand{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Marián Jasnos – návrh k nezávaznému posouzení</div>
+<div class="hero" id="hero">
+ <nav><a class="brand" href="#top">Marián Jasnos</a><a class="tel" href="tel:+420777700455">777 700 455</a></nav>
+ <div id="stage" aria-label="Trojrozměrná scéna: chladírenský nákladní vůz na otočné plošině mezi padajícími vločkami">
+  <div class="fb" aria-hidden="true"><svg viewBox="0 0 300 160" width="360"><rect x="20" y="30" width="170" height="80" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="3"/><path d="M190 60h50l20 30v20h-70z" fill="#1f5fbf"/><circle cx="70" cy="116" r="16" fill="#0c2547"/><circle cx="220" cy="116" r="16" fill="#0c2547"/></svg></div>
+ </div>
+ <div class="panel" id="top">
+  <div class="dim">Kunovice</div>
+  <h1>Maso ve velkém, dodané včas</h1>
+  <p>Zabýváme se velkoobchodním prodejem a distribucí masa.</p>
+  <div class="btns"><a class="btn fill" href="tel:+420777700455">Zavolat</a><a class="btn" href="#kontakt">Kontakt</a></div>
+  <div class="rate">100 % spokojenosti · 2 hodnocení na Firmy.cz</div>
+ </div>
+</div>
+<main>
+ <div class="head"><h2>Čím se zabýváme</h2><p class="hint">Přejeďte do strany a posuňte karty.</p></div>
+ <div class="strip" tabindex="0" aria-label="Činnosti firmy">
+  <article class="item"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 24c10-14 34-14 44 0 0 16-10 28-22 28S8 40 8 24z" fill="none" stroke="#1f5fbf" stroke-width="2.5"/><path d="M20 22v26M30 20v30M40 22v26" stroke="#9db9de" stroke-width="2"/></svg><span class="n">01</span><h3>Velkoobchodní prodej masa</h3><p>Maso pro ty, kdo ho odebírají ve větším množství.</p></article>
+  <article class="item"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="18" width="32" height="22" rx="3" fill="none" stroke="#1f5fbf" stroke-width="2.5"/><path d="M36 26h12l8 8v6H36z" fill="none" stroke="#1f5fbf" stroke-width="2.5"/><circle cx="16" cy="44" r="5" fill="#fff" stroke="#0c2547" stroke-width="2.5"/><circle cx="46" cy="44" r="5" fill="#fff" stroke="#0c2547" stroke-width="2.5"/></svg><span class="n">02</span><h3>Distribuce masa</h3><p>Zboží se k odběrateli dostane tam, kde ho potřebuje.</p></article>
+  <article class="item"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="none" stroke="#1f5fbf" stroke-width="2.5"/><path d="M30 14v16l10 6" fill="none" stroke="#0c2547" stroke-width="2.5" stroke-linecap="round"/></svg><span class="n">03</span><h3>Domluva po telefonu</h3><p>Podmínky odběru vám rád řekne přímo pan Jasnos.</p></article>
+ </div>
+ <div class="mid">
+  <blockquote>Velkoobchod s masem v Kunovicích.</blockquote>
+  <div><h2>Kde nás najdete</h2><p>Sídlíme na adrese Na Záhonech 1467 v Kunovicích u Uherského Hradiště. Domluvte se telefonem nebo e-mailem.</p><a class="btn" href="https://mapy.cz/zakladni?q=Na%20Z%C3%A1honech%201467%2C%20686%2004%20Kunovice" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div>
+ </div>
+ <section class="contact" id="kontakt">
+  <div>
+   <div><h2>Kontakt</h2><a class="big" href="tel:+420777700455">+420 777 700 455</a><p><a href="mailto:masokurtin@masokurtin.cz">masokurtin@masokurtin.cz</a></p><p>Na Záhonech 1467, 686 04 Kunovice</p><p><a href="https://mapy.cz/zakladni?q=Na%20Z%C3%A1honech%201467%2C%20686%2004%20Kunovice" target="_blank" rel="noopener">Otevřít v Mapy.cz</a></p></div>
+   <form id="f">
+    <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+    <label>Telefon nebo e-mail<input name="kontakt" required></label>
+    <label>Zpráva<textarea name="zprava" required></textarea></label>
+    <button class="btn" type="submit">Odeslat e-mailem</button>
+   </form>
+  </div>
+ </section>
+</main>
+<footer>Marián Jasnos · Na Záhonech 1467, 686 04 Kunovice</footer>
+<a class="fab" href="tel:+420777700455">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);
+ var body='Jméno: '+d.get('jmeno')+'\nKontakt: '+d.get('kontakt')+'\n\n'+d.get('zprava');
+ location.href='mailto:masokurtin@masokurtin.cz?subject='+encodeURIComponent('Dotaz z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const hero=document.getElementById('hero'),host=document.getElementById('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){hero.classList.add('fail');}
+if(renderer){try{
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.8;
+const cam=new THREE.PerspectiveCamera(32,1,.1,80);
+const rnd=(()=>{let s=3;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+const rr=(w,h,r)=>{const s=new THREE.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.absarc(w/2-r,-h/2+r,r,-Math.PI/2,0);s.lineTo(w/2,h/2-r);s.absarc(w/2-r,h/2-r,r,0,Math.PI/2);s.lineTo(-w/2+r,h/2);s.absarc(-w/2+r,h/2-r,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-h/2+r);s.absarc(-w/2+r,-h/2+r,r,Math.PI,Math.PI*1.5);return s;};
+const ext=(sh,d,b=.05)=>new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:20});
+
+const world=new THREE.Group();scene.add(world);
+// plošina
+const pad=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.7,.2,96),new THREE.MeshStandardMaterial({color:0xf4f8fd,roughness:.35,metalness:.1}));pad.position.y=-.1;pad.receiveShadow=true;scene.add(pad);
+[4.2,3.4,2.6].forEach((r,i)=>{const rg=new THREE.Mesh(new THREE.RingGeometry(r,r+.025,128),new THREE.MeshBasicMaterial({color:0x1f5fbf,transparent:true,opacity:.35-i*.07}));rg.rotation.x=-Math.PI/2;rg.position.y=.005;scene.add(rg);});
+// ticky
+for(let i=0;i<72;i++){const a=i/72*Math.PI*2;const tk=new THREE.Mesh(new THREE.BoxGeometry(.02,.01,i%6?.12:.28),new THREE.MeshBasicMaterial({color:0x1f5fbf,transparent:true,opacity:.6}));tk.position.set(Math.cos(a)*4.4,.006,Math.sin(a)*4.4);tk.rotation.y=-a+Math.PI/2;scene.add(tk);}
+
+const white=new THREE.MeshPhysicalMaterial({color:0xf8fafc,roughness:.25,clearcoat:1,clearcoatRoughness:.12});
+const blue=new THREE.MeshPhysicalMaterial({color:0x1f5fbf,roughness:.3,clearcoat:1,clearcoatRoughness:.15});
+const dark=new THREE.MeshStandardMaterial({color:0x1a1f27,roughness:.6,metalness:.3});
+const glass=new THREE.MeshPhysicalMaterial({color:0x10243f,roughness:.05,metalness:.2,clearcoat:1});
+const truck=new THREE.Group();world.add(truck);
+// podvozek
+const ch=new THREE.Mesh(new THREE.BoxGeometry(5.6,.22,1.35),dark);ch.position.set(-.3,.62,0);truck.add(ch);
+// skříň
+const box=new THREE.Mesh(ext(rr(3.7,2.3,.16),1.5,.05),white);box.position.set(-1.6,1.9,-.75);truck.add(box);
+// pruh a vločka
+const band=new THREE.Mesh(new THREE.BoxGeometry(3.7,.3,1.64),blue);band.position.set(-1.6,1.05,0);truck.add(band);
+const flake=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.translate(128,128);g.strokeStyle='#1f5fbf';g.lineWidth=9;g.lineCap='round';for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,100);g.moveTo(0,60);g.lineTo(26,82);g.moveTo(0,60);g.lineTo(-26,82);g.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+[-1,1].forEach(d=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:flake,transparent:true}));p.position.set(-1.6,2.0,d*.82);if(d<0)p.rotation.y=Math.PI;truck.add(p);});
+// chladicí jednotka
+const unit=new THREE.Mesh(ext(rr(.8,.9,.12),.9,.04),new THREE.MeshStandardMaterial({color:0xd6dde7,roughness:.4,metalness:.5}));unit.position.set(.12,3.0,-.45);truck.add(unit);
+for(let i=0;i<4;i++){const v=new THREE.Mesh(new THREE.BoxGeometry(.03,.6,.8),dark);v.position.set(.55+0,3.0,0);v.position.x=.12+.1*(i-1.5)+.0;truck.add(v);v.position.x=.1+.14*(i-1.5);v.scale.set(1,1,1);v.position.z=0;v.position.x+=.06;v.visible=false;}
+// kabina
+const cs=new THREE.Shape();cs.moveTo(0,0);cs.lineTo(2.0,0);cs.lineTo(2.0,.9);cs.quadraticCurveTo(2.0,1.15,1.78,1.22);cs.lineTo(1.35,1.5);cs.lineTo(1.0,2.35);cs.quadraticCurveTo(.95,2.55,.75,2.55);cs.lineTo(.1,2.55);cs.quadraticCurveTo(0,2.55,0,2.45);cs.closePath();
+const cab=new THREE.Mesh(ext(cs,1.38,.07),blue);cab.position.set(.6,.72,-.69);truck.add(cab);
+// okna
+const ws=new THREE.Shape();ws.moveTo(0,0);ws.lineTo(.72,0);ws.lineTo(.42,.8);ws.quadraticCurveTo(.4,.86,.34,.86);ws.lineTo(.12,.86);ws.quadraticCurveTo(0,.86,0,.76);ws.closePath();
+[-1,1].forEach(d=>{const w=new THREE.Mesh(new THREE.ExtrudeGeometry(ws,{depth:.02,bevelEnabled:false}),glass);w.position.set(.86,1.82,d>0?.71:-.73);truck.add(w);});
+// čelní sklo
+const wsf=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.7),glass);wsf.position.set(1.98,2.27,0);wsf.rotation.set(0,Math.PI/2,0);wsf.rotation.z=0;wsf.rotation.y=Math.PI/2;wsf.rotateX(-.35);truck.add(wsf);
+// maska a světla
+const grille=new THREE.Mesh(new THREE.BoxGeometry(.06,.45,1.0),dark);grille.position.set(2.66,1.2,0);truck.add(grille);
+const bump=new THREE.Mesh(ext(rr(1.5,.28,.12),.2,.03),dark);bump.rotation.y=Math.PI/2;bump.position.set(2.62,.82,0);bump.position.set(2.62,.82,0);truck.add(bump);
+[-1,1].forEach(d=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),new THREE.MeshStandardMaterial({color:0xfff4c4,emissive:0xffe9a0,emissiveIntensity:1.2}));l.scale.set(.5,1,1.3);l.position.set(2.63,1.15,d*.5);truck.add(l);
+ const m=new THREE.Mesh(new THREE.CapsuleGeometry(.05,.28,4,8),dark);m.position.set(1.65,2.0,d*.96);truck.add(m);});
+// kola
+const wheel=()=>{const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.46,.46,.32,40),new THREE.MeshStandardMaterial({color:0x14171c,roughness:.85}));const r=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.34,32),new THREE.MeshStandardMaterial({color:0xcfd5de,metalness:1,roughness:.25}));const h=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.36,12),dark);g.add(t,r,h);g.rotation.x=Math.PI/2;g.traverse(m=>m.castShadow=true);return g;};
+const wheels=[];[-2.35,-1.45,1.9].forEach(x=>[-1,1].forEach(d=>{const w=wheel();w.position.set(x,.46,d*.78);truck.add(w);wheels.push(w);}));
+truck.traverse(m=>{if(m.isMesh){m.castShadow=true;}});
+truck.position.set(.38,0,0);truck.scale.setScalar(.95);
+
+// sníh
+const N=160,pos=new Float32Array(N*3),sp=[];for(let i=0;i<N;i++){pos.set([(rnd()-.5)*11,rnd()*6,(rnd()-.5)*8],i*3);sp.push(.4+rnd()*.5);}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const snow=new THREE.Points(pg,new THREE.PointsMaterial({color:0x6aa7ee,size:.09,transparent:true,opacity:.85,depthWrite:false}));scene.add(snow);
+
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-7});key.shadow.radius=6;key.shadow.bias=-.0004;scene.add(key);
+scene.add(new THREE.HemisphereLight(0xdcebff,0x8fb0da,.7));
+
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+const clock=new THREE.Clock();
+function frame(){const t=clock.getElapsedTime();
+ world.rotation.y=still?-.45:-.45+Math.sin(t*.35)*.75+mx*.4;
+ wheels.forEach(w=>w.rotation.y=-t*0);
+ const nar=innerWidth<860;
+ const d=nar?16:14.5;
+ const cx=nar?0:2.6;cam.position.set(cx,4.6-my*.5,d);cam.lookAt(cx,1.1,0);
+ const p=pg.attributes.position;for(let i=0;i<N;i++){let y=p.getY(i)-sp[i]*.012;if(y<0)y=6;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(t+i)*.0015);}p.needsUpdate=true;
+ renderer.render(scene,cam);if(!still)requestAnimationFrame(frame);}
+frame();
+}catch(err){hero.classList.add('fail');console.error(err);}}
+</script>
+</body>
+</html>

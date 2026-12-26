@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autoservis Jiří Bartoněk – autoservis a pneuservis, Daskabát</title>
+<meta name="description" content="Autoservis a pneuservis v Daskabátu: geometrie, diagnostika, klimatizace, pneumatiky a disky, tažná zařízení, karosářské práce, příprava na STK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2a4a;--ink2:#0f355c;--sky:#8fd0ff;--pale:#eef6fc;--text:#1d3550;--line:#c4dcef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--pale);color:var(--text);font:400 17px/1.65 "Inter Tight",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:3px}
+h1,h2,h3{font-family:"Exo 2",sans-serif;color:var(--ink);line-height:1.12}
+.pruh{font-size:13px;text-align:center;padding:6px 12px;background:var(--sky);color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:min(calc(100vh - 34px),900px)}
+.vykres{position:relative;background:var(--ink);background-image:linear-gradient(rgba(143,208,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(143,208,255,.1) 1px,transparent 1px);background-size:36px 36px;min-height:520px}
+#stage{position:absolute;inset:14px}
+#stage canvas{width:100%!important;height:100%!important;display:block}
+#stage svg{width:100%;height:100%}
+#stage.gl svg{display:none}
+.roh{position:absolute;width:26px;height:26px;border:2px solid var(--sky)}
+.r1{top:16px;left:16px;border-width:2px 0 0 2px}.r2{right:16px;bottom:16px;border-width:0 2px 2px 0}
+.vykres figcaption{position:absolute;left:50px;bottom:20px;color:var(--sky);font:500 13px "Exo 2",sans-serif}
+.info{display:flex;flex-direction:column;justify-content:center;padding:44px clamp(22px,4vw,64px)}
+.firma{font:700 18px "Exo 2",sans-serif;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:28px}
+h1{font-size:clamp(34px,3.9vw,54px);margin-bottom:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:6px;background:var(--ink);color:#fff;border:2px solid var(--ink);font:600 16px "Inter Tight",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tl:hover{background:var(--ink2)}
+.tl.o{background:transparent;color:var(--ink)}
+.tl.o:hover{color:#fff}
+.hodn{display:flex;gap:14px;align-items:center;font-size:15px}
+.hodn b{font:700 34px "Exo 2",sans-serif;color:var(--ink)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 26px}
+section{padding:78px 0}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:30px}
+.kusovnik{background:#fff;border:2px solid var(--ink)}
+.pol{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.6fr);border-bottom:1px solid var(--line)}
+.pol:last-child{border:0}
+.pol>*{padding:17px 18px}
+.pol span{font:500 15px "Exo 2",sans-serif;color:#4a7fb0;border-right:1px solid var(--line)}
+.pol h3{font-size:19px}
+.pol:hover{background:#e2f0fc}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.karta{background:#fff;border-top:6px solid var(--sky);padding:30px}
+.karta h3{font-size:24px;margin-bottom:10px}
+.kontakt{background:var(--ink);color:#d6e9fa}
+.kontakt h2{color:#fff}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px}
+.velke{display:block;font:700 clamp(36px,5vw,58px) "Exo 2",sans-serif;color:var(--sky);text-decoration:none;white-space:nowrap;margin-bottom:22px}
+.kg p{padding:12px 0;border-top:1px solid rgba(143,208,255,.25);overflow-wrap:anywhere}
+.kg p a{display:inline-block;padding:3px 0}
+form{display:grid;gap:14px;background:#fff;color:var(--text);padding:28px;border-radius:6px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:4px;padding:10px;font:400 16px "Inter Tight",sans-serif;background:#fff}
+footer{background:var(--ink);color:#8fb3d3;font-size:14px;padding:22px 0 100px;border-top:1px solid rgba(143,208,255,.25)}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;display:none;box-shadow:0 0 0 2px var(--sky)}
+@media(max-width:900px){
+ .hero{display:flex;flex-direction:column;min-height:0}
+ .info{padding:30px 18px}
+ .vykres{min-height:440px}
+ .wrap{padding:0 18px}
+ .pol{grid-template-columns:44px minmax(0,1fr)}
+ .pol>*{padding:12px}
+ .pol h3{padding-bottom:0}
+ .pol p{grid-column:2;padding-top:4px}
+ .pol span{grid-row:span 2}
+ .duo,.kg{grid-template-columns:minmax(0,1fr)}
+ section{padding:52px 0}
+ form{padding:20px}
+ .fab.on{display:flex}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Autoservis Jiří Bartoněk – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero">
+ <figure class="vykres">
+  <div id="stage" role="img" aria-label="3D model předního kola s brzdovým kotoučem, pružinou, tlumičem a laserovým měřením geometrie">
+   <svg viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="#8fd0ff" stroke-width="3"><circle cx="300" cy="320" r="190"/><circle cx="300" cy="320" r="135"/><circle cx="300" cy="320" r="40"/><path d="M300 40v90M270 70h60M270 90h60M270 110h60M60 320h480" stroke-dasharray="8 6"/></g></svg>
+  </div>
+  <i class="roh r1"></i><i class="roh r2"></i>
+  <figcaption>Kolo pod drobnohledem</figcaption>
+ </figure>
+ <div class="info">
+  <p class="firma">Autoservis Jiří Bartoněk</p>
+  <h1>Od pneumatik po geometrii na jedné adrese</h1>
+  <p>Provozujeme autoservis a&nbsp;pneuservis v&nbsp;Daskabátu. Postaráme se o&nbsp;diagnostiku, klimatizaci, karoserii i&nbsp;přípravu na STK.</p>
+  <div class="btns"><a class="tl" data-tel href="tel:+420731774984">Zavolat 731&nbsp;774&nbsp;984</a><a class="tl o" href="#kontakt">Poptat opravu</a></div>
+  <div class="hodn"><b>84&nbsp;%</b><span>spokojenosti<br>5 hodnocení na Firmy.cz</span></div>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>Co u&nbsp;nás uděláme</h2>
+  <div class="kusovnik">
+   <div class="pol"><span>1</span><h3>Pneumatiky a disky</h3><p>Prodej pneumatik a&nbsp;disků.</p></div>
+   <div class="pol"><span>2</span><h3>Geometrie</h3><p>Seřízení geometrie, aby auto drželo směr a&nbsp;pneumatiky se sjížděly rovnoměrně.</p></div>
+   <div class="pol"><span>3</span><h3>Diagnostika</h3><p>Diagnostika vozu, když svítí kontrolka nebo se auto chová jinak než dřív.</p></div>
+   <div class="pol"><span>4</span><h3>Klimatizace</h3><p>Opravy a&nbsp;plnění klimatizací.</p></div>
+   <div class="pol"><span>5</span><h3>Tažná zařízení</h3><p>Montáže tažných zařízení.</p></div>
+   <div class="pol"><span>6</span><h3>Karosářské práce</h3><p>Práce na karoserii vozidla.</p></div>
+   <div class="pol"><span>7</span><h3>Náhradní díly</h3><p>Prodej náhradních dílů.</p></div>
+   <div class="pol"><span>8</span><h3>Příprava na STK</h3><p>Auto před technickou kontrolou projdeme a&nbsp;připravíme.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap duo">
+  <div class="karta"><h3>Doslouženému autu pomůžeme do důchodu</h3><p>Zajišťujeme ekologickou likvidaci vozidel. Zavolejte a&nbsp;domluvíme, co bude potřeba.</p></div>
+  <div class="karta"><h3>Než zavoláte</h3><p>Připravte si značku, model a&nbsp;rok výroby. U&nbsp;pneumatik se hodí rozměr z&nbsp;bočnice, u&nbsp;tažného zařízení údaje z&nbsp;technického průkazu.</p></div>
+ </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+ <div class="wrap kg">
+  <div>
+   <h2>Kde nás najdete</h2>
+   <a class="velke" data-tel href="tel:+420731774984">731 774 984</a>
+   <p><a href="mailto:autocentrumpraslavice@seznam.cz">autocentrumpraslavice@seznam.cz</a></p>
+   <p>Daskabát 220, 779 00</p>
+   <p><a href="https://mapy.cz/zakladni?q=Daskab%C3%A1t%20220%2C%20779%2000" target="_blank" rel="noopener">Ukázat na Mapy.cz →</a></p>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="j" required autocomplete="name"></label>
+   <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+   <label>Služba<select name="s"><option>Oprava v autoservisu</option><option>Pneuservis</option><option>Geometrie</option><option>Diagnostika</option><option>Klimatizace</option><option>Tažné zařízení</option><option>Karosářské práce</option><option>Ekologická likvidace</option><option>Příprava na STK</option></select></label>
+   <label>Vůz a popis<textarea name="z" rows="3" required></textarea></label>
+   <button class="tl" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Autoservis Jiří Bartoněk · Daskabát 220</div></footer>
+<a class="tl fab" id="fab" href="tel:+420731774984">Zavolat 731 774 984</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:autocentrumpraslavice@seznam.cz?subject='+encodeURIComponent('Poptávka: '+d.get('s'))+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'));});
+(()=>{const fab=document.getElementById('fab'),vid=new Set();const up=()=>fab.classList.toggle('on',vid.size===0&&scrollY>200);
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vid.add(x.target):vid.delete(x.target));up()});
+document.querySelectorAll('[data-tel]').forEach(a=>io.observe(a));addEventListener('scroll',up,{passive:true});})();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(renderer){
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.appendChild(renderer.domElement);stage.classList.add('gl');
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(22,1,.1,200);
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(5,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4});key.shadow.bias=-.0005;key.shadow.normalBias=.03;scene.add(key);
+const rim=new THREE.DirectionalLight(0x8fd0ff,2.2);rim.position.set(-6,2,-3);scene.add(rim);
+const root=new THREE.Group();scene.add(root);
+const phys=o=>new THREE.MeshPhysicalMaterial(o);
+const add=(geo,mat,x=0,y=0,z=0,p=root)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;};
+const rubber=phys({color:0x1c1f24,roughness:.7});
+const alloy=phys({color:0xdde3ea,metalness:1,roughness:.2});
+const iron=phys({color:0x8b9098,metalness:1,roughness:.38});
+const black=phys({color:0x20242a,metalness:.6,roughness:.4});
+const orange=phys({color:0xf06a24,roughness:.3,clearcoat:.8});
+const blue=phys({color:0x2f8fe0,metalness:.5,roughness:.3,clearcoat:.8});
+const rev=(pts,m,p,s=96)=>{const g=new THREE.LatheGeometry(pts.map(a=>new THREE.Vector2(a[0],a[1])),s);g.rotateX(Math.PI/2);return add(g,m,0,0,0,p);};
+/* kolo – odsunuté od náboje, aby byla vidět brzda */
+const wheel=new THREE.Group();wheel.position.z=1.05;root.add(wheel);
+rev([[1.05,-.32],[1.14,-.4],[1.36,-.43],[1.47,-.38],[1.51,-.3],[1.515,-.2],[1.48,-.18],[1.48,-.15],[1.52,-.13],[1.52,-.03],[1.48,-.01],[1.48,.02],[1.52,.04],[1.52,.14],[1.48,.16],[1.48,.19],[1.515,.21],[1.51,.3],[1.47,.38],[1.36,.43],[1.14,.4],[1.05,.32],[1.05,-.32]],rubber,wheel,128);
+rev([[1.03,-.32],[1.09,-.34],[1.09,-.28],[.96,-.22],[.96,.22],[1.05,.3],[1.1,.32],[1.1,.37],[1.0,.37],[.9,.24],[.9,-.22],[1.03,-.32]],alloy,wheel);
+const sp=new THREE.Shape();sp.moveTo(-.07,.22);sp.lineTo(-.05,.93);sp.lineTo(.05,.93);sp.lineTo(.07,.22);
+const sg=new THREE.ExtrudeGeometry(sp,{depth:.07,bevelEnabled:true,bevelThickness:.035,bevelSize:.025,bevelSegments:4});
+for(let i=0;i<5;i++)for(const o of[-.14,.14]){const s=add(sg,alloy,0,0,.18,wheel);s.rotation.z=i/5*Math.PI*2+o;}
+rev([[.14,.2],[.34,.2],[.33,.27],[.22,.31],[.14,.33],[0,.34]],alloy,wheel,48);
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2+Math.PI/5;add(new THREE.CylinderGeometry(.038,.045,.1,6),black,Math.sin(a)*.24,Math.cos(a)*.24,.32,wheel).rotation.x=Math.PI/2;}
+/* brzdový kotouč s otvory */
+const disc=new THREE.Group();disc.position.z=-.1;root.add(disc);
+const ds=new THREE.Shape();ds.absarc(0,0,.9,0,Math.PI*2,false);
+for(let i=0;i<36;i++){const a=i/36*Math.PI*2,r=i%2?.76:.63;const h=new THREE.Path();h.absarc(Math.cos(a)*r,Math.sin(a)*r,.033,0,Math.PI*2,true);ds.holes.push(h);}
+const dh=new THREE.Path();dh.absarc(0,0,.4,0,Math.PI*2,true);ds.holes.push(dh);
+for(const z of[-.09,.04])add(new THREE.ExtrudeGeometry(ds,{depth:.05,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2,curveSegments:48}),iron,0,0,z,disc);
+rev([[.18,-.06],[.42,-.06],[.42,.2],[.36,.26],[0,.26]],black,disc,64);
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2;add(new THREE.CylinderGeometry(.03,.03,.34,12),alloy,Math.sin(a)*.24,Math.cos(a)*.24,.4,disc).rotation.x=Math.PI/2;}
+/* třmen */
+const cs=new THREE.Shape();cs.absarc(0,0,1.0,-.55,.55,false);cs.absarc(0,0,.62,.45,-.45,true);
+add(new THREE.ExtrudeGeometry(cs,{depth:.24,bevelEnabled:true,bevelThickness:.07,bevelSize:.05,bevelSegments:5,curveSegments:32}),orange,0,0,-.22);
+/* těhlice, rameno, tlumič a pružina */
+add(new THREE.CylinderGeometry(.24,.3,.5,32),black,0,0,-.42).rotation.x=Math.PI/2;
+const tube=(pts,r,m)=>add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),60,r,16),m);
+tube([[0,-.2,-.55],[-.35,-.62,-.8],[-1.35,-.72,-1.0]],.1,black);tube([[0,-.2,-.55],[-.3,-.6,-1.1],[-1.0,-.68,-1.75]],.1,black);
+add(new THREE.SphereGeometry(.14,24,18),iron,0,-.2,-.55);
+for(const p of[[-1.4,-.72,-1.0],[-1.04,-.68,-1.8]])add(new THREE.CylinderGeometry(.14,.14,.24,32),iron,...p).rotation.x=Math.PI/2;
+const sx=-.05,sz=-.7;
+add(new THREE.CylinderGeometry(.13,.13,1.1,32),black,sx,.62,sz);add(new THREE.CylinderGeometry(.065,.065,1.2,24),alloy,sx,1.65,sz);
+const coil=[];for(let i=0;i<=360;i++){const u=i/360,a=u*Math.PI*13;coil.push(new THREE.Vector3(sx+Math.cos(a)*.27,.78+u*1.35,sz+Math.sin(a)*.27));}
+add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coil),520,.048,12),blue);
+for(const y of[.72,2.18])add(new THREE.CylinderGeometry(.34,.34,.09,48),iron,sx,y,sz);
+add(new RoundedBoxGeometry(.34,.34,.42,4,.08),black,sx,.14,-.55);
+add(new THREE.CylinderGeometry(.2,.28,.16,32),black,sx,2.32,sz);
+tube([[-.1,.1,-.5],[-.8,.05,-.8],[-1.6,.1,-.9]],.055,alloy);
+add(new THREE.SphereGeometry(.09,20,14),black,-.8,.05,-.8);
+/* laserové linky geometrie */
+const lm=new THREE.MeshBasicMaterial({color:0x8fd0ff,toneMapped:false,transparent:true,opacity:.85});
+const ln=(len,x,y,z,axis)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.007,.007,len,6),lm);m.position.set(x,y,z);if(axis==='x')m.rotation.z=Math.PI/2;if(axis==='z')m.rotation.x=Math.PI/2;root.add(m);return m;};
+const lx=ln(4.2,0,0,1.56,'x'),ly=ln(3.9,0,0,1.56,'y');
+const gauge=new THREE.Mesh(new THREE.TorusGeometry(1.75,.008,6,200),lm);gauge.position.z=1.05;root.add(gauge);
+for(let i=0;i<72;i++){const a=i/72*Math.PI*2,m=new THREE.Mesh(new THREE.BoxGeometry(.012,i%6?.07:.15,.012),lm);m.position.set(Math.cos(a)*1.75,Math.sin(a)*1.75,1.05);m.rotation.z=a-Math.PI/2;root.add(m);}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.8;floor.receiveShadow=true;scene.add(floor);
+const target=new THREE.Vector3(0,.15,0);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const t=Math.tan(THREE.MathUtils.degToRad(11));const dist=Math.max(2.4/t,2.35/(t*camera.aspect));
+ camera.position.set(dist*.72,target.y+dist*.2,dist*.67);camera.lookAt(target);camera.updateProjectionMatrix();if(still)renderer.render(scene,camera);}
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
+new ResizeObserver(resize).observe(stage);resize();
+const clock=new THREE.Clock();
+if(still)renderer.render(scene,camera);
+else renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();wheel.rotation.z=-t*.4;disc.rotation.z=-t*.4;gauge.rotation.z=t*.08;
+ wheel.position.z=1.05+Math.sin(t*.6)*.1;root.rotation.y+=(mx*.35+Math.sin(t*.25)*.08-root.rotation.y)*.04;renderer.render(scene,camera);});
+}
+</script>
+</body>
+</html>

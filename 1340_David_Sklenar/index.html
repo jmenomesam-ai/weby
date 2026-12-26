@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Sklenář – nábytek na zakázku, Štarnov</title>
+<meta name="description" content="David Sklenář, Štarnov: výroba a montáž nábytku na zakázku – vestavěné skříně, kuchyně, dětské pokoje, ložnice, postele, schodiště a posuvné dveře. Tel. +420 605 501 037.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --bg:#f7f5f0; --white:#fff; --ink:#27302b; --mute:#66706a; --sage:#9fb5a2; --sage-l:#dfe8e0; --sage-d:#4d6b57; --wood:#d9bc93; --line:#e3ded3;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'Young Serif',Georgia,serif;
+  --pad:clamp(18px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
+.demo{background:var(--sage-d);color:#fff;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px}
+.wrap{padding-inline:var(--pad);max-width:1360px;margin-inline:auto}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:20px;min-width:0}
+.brand svg{flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.main{display:flex;gap:28px}
+nav.main a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute);padding:12px 2px}
+nav.main a:hover{color:var(--sage-d)}
+.call-sm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;flex:none}
+.call-sm:hover{background:var(--sage-d)}
+.call-sm svg{width:17px;height:17px}
+
+.hero{padding-block:clamp(16px,3vw,40px) clamp(48px,7vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,64px);align-items:center}
+.tagline{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--sage-l);color:var(--sage-d);font-weight:600;font-size:13.5px;letter-spacing:.02em}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.06;letter-spacing:-.01em;margin:18px 0 20px}
+h1 span{color:var(--sage-d)}
+.lead{color:var(--mute);font-size:clamp(1.05rem,1.5vw,1.22rem);max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font-family:inherit;font-weight:600;font-size:17px;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--ink);color:#fff}
+.btn.fill:hover{background:var(--sage-d);border-color:var(--sage-d)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn svg{width:19px;height:19px}
+.scene{position:relative;aspect-ratio:1/.92;border-radius:44px;overflow:hidden;background:linear-gradient(160deg,#e6eee7,#cfdcd1 60%,#c3d3c6);isolation:isolate}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+.scene.ready canvas{opacity:1}
+.scene .fallback{position:absolute;inset:0;display:grid;place-items:center}
+.scene.ready .fallback{display:none}
+.scene .fallback svg{width:70%}
+.pill{position:absolute;left:18px;bottom:18px;z-index:3;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(39,48,43,.12)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--sage-d)}
+.pill b{display:inline-block;min-width:8.5em;font-weight:600}
+
+section{scroll-margin-top:12px}
+.sec{padding-block:clamp(52px,7vw,100px)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.8vw,3.1rem);line-height:1.1;letter-spacing:-.01em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.head p{color:var(--mute);max-width:26em}
+
+/* horizontální pás */
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 22px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+.rail article{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:#fff;border-radius:28px;padding:26px 26px 30px;border:1px solid var(--line);min-height:280px;display:flex;flex-direction:column;gap:10px}
+.rail article:nth-child(3n+2){background:var(--sage-l);border-color:transparent}
+.rail article:nth-child(3n){background:#f1e6d6;border-color:transparent}
+.rail .ic{width:60px;height:60px;border-radius:18px;background:var(--bg);display:grid;place-items:center;margin-bottom:8px}
+.rail .ic svg{width:34px;height:34px}
+.rail h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1.2}
+.rail p{color:var(--mute);font-size:15.5px}
+.rail-hint{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px;margin-top:6px}
+
+.note{background:var(--sage-d);color:#fff;border-radius:36px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.note h2{color:#fff}
+.note p{color:#d4e2d7}
+.note .btn{border-color:#fff;color:#fff;justify-self:end}
+.note .btn:hover{background:#fff;color:var(--sage-d)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+.tel{display:block;font-family:var(--serif);font-size:clamp(2rem,6.4vw,4.2rem);line-height:1.05;text-decoration:none;margin:10px 0 24px;letter-spacing:-.01em}
+.tel:hover{color:var(--sage-d)}
+dl.facts{display:grid;gap:0}
+dl.facts div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+dl.facts dt{font-size:13px;font-weight:600;color:var(--sage-d);padding-top:3px}
+dl.facts dd{min-width:0;overflow-wrap:anywhere}
+dl.facts a{text-underline-offset:4px}
+.form{background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3vw,40px)}
+.form h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field{margin-bottom:14px}
+input,textarea{width:100%;font:inherit;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--sage-d);outline-offset:1px}
+.form .hint{font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:26px 100px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.fab{display:none}
+@media (max-width:960px){
+  .hero .wrap,.contact,.note{grid-template-columns:1fr}
+  .scene{aspect-ratio:1/.85;border-radius:32px}
+  .note .btn{justify-self:start}
+}
+@media (max-width:700px){
+  nav.main{display:none}
+  dl.facts div{grid-template-columns:1fr;gap:2px}
+  .btn{flex:1 1 100%}
+  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:40;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 10px 26px rgba(39,48,43,.4)}
+  .fab svg{width:21px;height:21px}
+}
+@media (max-width:430px){.brand{font-size:17px}.call-sm span{display:none}.call-sm{padding:0;width:46px;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene canvas{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: David Sklenář – návrh k nezávaznému posouzení</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" aria-label="David Sklenář – nahoru"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#4d6b57"/><path d="M7 20h16M9 20v-6h12v6M7 14V9" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>David Sklenář</span></a>
+  <nav class="main" aria-label="Hlavní menu"><a href="#nabidka">Co vyrábíme</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="call-sm" href="tel:+420605501037" aria-label="Zavolat +420 605 501 037"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>605 501 037</span></a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tagline">Nábytek na zakázku · Štarnov</span>
+    <h1>Nábytek, který <span>sedí</span> přesně do vašeho bydlení.</h1>
+    <p class="lead">Výroba a montáž nábytku na zakázku: od vestavěných skříní a kuchyní po dětské pokoje, ložnice a schodiště.</p>
+    <div class="cta">
+      <a class="btn fill" href="tel:+420605501037"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+      <a class="btn line" href="#nabidka">Co vyrábíme</a>
+    </div>
+  </div>
+  <div class="scene" id="stage">
+    <div class="fallback" aria-hidden="true"><svg viewBox="0 0 300 200" fill="none" stroke="#4d6b57" stroke-width="4" stroke-linejoin="round"><rect x="40" y="80" width="220" height="60" rx="14" fill="#fff"/><path d="M40 60v110M260 100v70M60 140v30M240 140v30"/></svg></div>
+    <div class="pill"><i></i><b id="phase">Rošt a matrace</b></div>
+  </div>
+</div></section>
+
+<section class="sec" id="nabidka" style="padding-top:0">
+  <div class="wrap head"><h2>Co pro vás <br>vyrobíme</h2><p>Postel včetně matrací a lamelových roštů je jen jedna z věcí. Pásem můžete posouvat do strany.</p></div>
+  <div class="rail" tabindex="0" aria-label="Nabídka výrobků">
+    <article><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#4d6b57" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="24" height="26" rx="2"/><path d="M17 4v26M13 16v3M21 16v3"/></svg></div><h3>Vestavěné skříně</h3><p>Skříně vestavěné do prostoru, který máte k dispozici.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#4d6b57" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="26" height="22" rx="2"/><path d="M4 16h26M11 6v10M23 6v10"/></svg></div><h3>Kuchyně</h3><p>Kuchyně včetně spotřebičů a 3D návrhů.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#4d6b57" stroke-width="2" stroke-linejoin="round"><path d="M4 26V10M30 26v-8H4M4 18h26M8 18v-4h8v4"/></svg></div><h3>Postele a ložnice</h3><p>Postele včetně matrací a lamelových roštů, ložnice a dětské pokoje.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#4d6b57" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="26" height="22" rx="2"/><path d="M4 12h26M10 18h6M10 23h6"/></svg></div><h3>Předsíňové stěny</h3><p>Předsíňové stěny na míru vaší chodbě.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#4d6b57" stroke-width="2" stroke-linejoin="round"><rect x="5" y="9" width="24" height="6" rx="1"/><path d="M9 15v13M25 15v13M5 28h24"/></svg></div><h3>Kancelářský nábytek</h3><p>Nábytek do kanceláří vyrobený na zakázku.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#4d6b57" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="24" height="26"/><path d="M5 17h24M12 12h-4M22 22h4"/></svg></div><h3>Posuvné dveře</h3><p>Posuvné interiérové dveře.</p></article>
+    <article><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="#4d6b57" stroke-width="2" stroke-linejoin="round"><path d="M4 28h6v-6h6v-6h6v-6h8"/></svg></div><h3>Schodiště</h3><p>Schodiště vyrobené podle vašeho domu.</p></article>
+  </div>
+  <div class="wrap"><div class="rail-hint">← táhněte nebo posuňte →</div></div>
+</section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="note">
+    <div><h2>Kuchyň si nejdřív prohlédnete ve 3D.</h2><p style="margin-top:12px">Ke kuchyním nabízíme 3D návrhy, spotřebiče jsou součástí nabídky.</p></div>
+    <a class="btn" href="tel:+420605501037">Zavolat +420 605 501 037</a>
+  </div>
+</div></section>
+
+<section class="sec" id="kontakt" style="padding-top:0"><div class="wrap">
+  <h2>Kontakt</h2>
+  <div class="contact" style="margin-top:20px">
+    <div>
+      <a class="tel" href="tel:+420605501037">+420&nbsp;605&nbsp;501&nbsp;037</a>
+      <dl class="facts">
+        <div><dt>E-mail</dt><dd><a href="mailto:truhlarstvisklenar@seznam.cz">truhlarstvisklenar@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Štarnov 73, 783 14<br><a href="https://mapy.cz/zakladni?q=%C5%A0tarnov%2073%2C%20783%2014" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" novalidate>
+      <h3>Napište nám</h3>
+      <div class="field"><label for="f-jm">Jméno</label><input id="f-jm" autocomplete="name"></div>
+      <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-msg">Co potřebujete vyrobit?</label><textarea id="f-msg" placeholder="Například vestavěnou skříň nebo kuchyň"></textarea></div>
+      <button class="btn fill" type="submit" style="width:100%">Odeslat e-mailem</button>
+      <p class="hint">Otevře se váš e-mailový program s předvyplněnou zprávou.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© David Sklenář · Štarnov 73, 783 14</span><span>Ukázka nového webu – návrh k nezávaznému posouzení</span></div></footer>
+<a class="fab" href="tel:+420605501037" aria-label="Zavolat +420 605 501 037"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var jm=document.getElementById('f-jm').value.trim(),tel=document.getElementById('f-tel').value.trim(),msg=document.getElementById('f-msg').value.trim();
+  var body='Dobrý den,\n\n'+(msg||'mám zájem o nábytek na zakázku.')+'\n\nJméno: '+jm+'\nTelefon: '+tel;
+  location.href='mailto:truhlarstvisklenar@seznam.cz?subject='+encodeURIComponent('Poptávka')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const phaseEl = document.getElementById('phase');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function startScene() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.setClearColor(0, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.insertBefore(renderer.domElement, stage.firstChild);
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
+  const sun = new THREE.DirectionalLight(0xfff6ea, 2.3); sun.position.set(-6, 10, 7); sun.castShadow = true;
+  const sm = innerWidth < 700 ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -6, near: 1, far: 30 });
+  sun.shadow.radius = 6; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xa9b9a9, .5));
+
+  const M = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m || 0 });
+  const birch = M(0xe2c79c, .6), birchD = M(0xcfae7d, .6), white = M(0xf8f7f3, .92), sage = M(0x8fa994, .9), linen = M(0xefe9dc, .95), clay = M(0xc9876a, .9);
+  const box = (w, h, d, r, mat, x, y, z) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+
+  const world = new THREE.Group(); scene.add(world);
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, .06, 64), M(0xf0ebe0, 1)); rug.position.y = .03; rug.receiveShadow = true; world.add(rug);
+
+  const BX = 3.0, BZ = 4.2, FY = .75;
+  const bed = new THREE.Group(); bed.position.set(0, .06, 0); world.add(bed);
+  // nohy (kuželovité)
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(p => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(.09, .06, FY - .2, 16), birchD); leg.position.set(p[0] * (BX / 2 - .12), (FY - .2) / 2, p[1] * (BZ / 2 - .12)); leg.castShadow = true; bed.add(leg);
+  });
+  // rám
+  bed.add(box(BX, .24, .12, .04, birch, 0, FY - .1, BZ / 2 - .06));
+  bed.add(box(BX, .24, .12, .04, birch, 0, FY - .1, -BZ / 2 + .06));
+  bed.add(box(.12, .24, BZ, .04, birch, -BX / 2 + .06, FY - .1, 0));
+  bed.add(box(.12, .24, BZ, .04, birch, BX / 2 - .06, FY - .1, 0));
+  // čelo
+  bed.add(box(BX + .1, 1.7, .16, .06, birch, 0, FY + .7, -BZ / 2 - .02));
+  bed.add(box(BX - .5, 1.1, .08, .12, sage, 0, FY + .85, -BZ / 2 + .1));
+  // lamely
+  const slats = [], N = 15;
+  for (let i = 0; i < N; i++) {
+    const z = -BZ / 2 + .3 + i * ((BZ - .6) / (N - 1));
+    const s = box(BX - .26, .05, .22, .02, birchD, 0, FY - .15, z);
+    bed.add(s); slats.push({ m: s, z, y: FY - .15, i });
+  }
+  // matrace a polštáře
+  const mat = new THREE.Group(); bed.add(mat);
+  mat.add(box(BX - .2, .55, BZ - .35, .22, white, 0, 0, .1));
+  mat.add(box(BX - .26, .06, BZ - .45, .03, linen, 0, .27, .1));
+  const sheet = box(BX - .2, .1, 1.9, .06, sage, 0, .3, 1.0); mat.add(sheet);
+  [-.7, .7].forEach(x => { const p = box(1.15, .26, .7, .12, linen, x, .42, -1.45); p.rotation.x = -.18; mat.add(p); });
+  // noční stolek
+  const ns = new THREE.Group(); ns.position.set(-2.25, 0, -1.5); world.add(ns);
+  ns.add(box(1.0, .12, .9, .04, birch, 0, .8, 0));
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(p => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.05, .035, .8, 12), birchD); l.position.set(p[0] * .4, .4, p[1] * .35); l.castShadow = true; ns.add(l); });
+  ns.add(box(.9, .3, .8, .04, birch, 0, .6, 0)); ns.add(box(.7, .22, .02, .01, white, 0, .6, .41));
+  const vase = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.17, 0], [.2, .15], [.12, .35], [.08, .5], [.1, .54]].map(p => new THREE.Vector2(p[0], p[1])), 28), clay); vase.position.set(.1, .86, 0); vase.castShadow = true; ns.add(vase);
+  [0, .5, -.4].forEach((a, i) => { const st = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .7, 6), M(0x6b7d5c, .8)); st.position.set(.1 + Math.sin(a) * .06, 1.28, 0); st.rotation.z = a * .3; ns.add(st); const lf = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), M(0xe9e2d0, .9)); lf.scale.set(1, 1.4, 1); lf.position.set(.1 + Math.sin(a) * .2, 1.62 + i * .02, 0); ns.add(lf); });
+
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .18 })); sg.rotation.x = -Math.PI / 2; sg.position.y = .065; sg.receiveShadow = true; scene.add(sg);
+
+  let camDist = 20;
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    camDist = Math.max(15, 9.6 / (.536 * camera.aspect));
+  }
+  resize(); new ResizeObserver(() => { resize(); if (reduce) draw(0); }).observe(stage);
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); m.tx = ((e.clientX - r.left) / r.width - .5) * 2; m.ty = ((e.clientY - r.top) / r.height - .5) * 2; });
+  stage.addEventListener('pointerleave', () => { m.tx = 0; m.ty = 0; });
+
+  const cl = v => Math.min(1, Math.max(0, v)), eo = t => 1 - Math.pow(1 - t, 3);
+  const CYC = 11;
+  function applyTime(u) {
+    slats.forEach(s => {
+      const inT = cl((u - .04 - s.i * .022) / .09), outT = cl((u - .86 - s.i * .006) / .08);
+      const vis = inT > 0 && outT < 1; s.m.visible = vis;
+      s.m.position.y = s.y + (1 - eo(inT)) * 2.6 + outT * outT * 2.6;
+      s.m.rotation.z = (1 - eo(inT)) * .5;
+    });
+    const mi = cl((u - .5) / .16), mo = cl((u - .84) / .1);
+    mat.visible = mi > 0 && mo < 1;
+    mat.position.y = FY - .12 + .28 + (1 - eo(mi)) * 3 + mo * mo * 3;
+    const label = u < .5 ? 'Lamelový rošt' : (u < .84 ? 'Matrace a lůžko' : 'Znovu od začátku');
+    if (phaseEl.textContent !== label) phaseEl.textContent = label;
+  }
+  function draw(t) {
+    m.x += (m.tx - m.x) * .05; m.y += (m.ty - m.y) * .05;
+    const ang = .75 + Math.sin(t * .00022) * .15 + m.x * .35;
+    camera.position.set(Math.sin(ang) * camDist, 7.6 - m.y * 1.4, Math.cos(ang) * camDist);
+    camera.lookAt(0, 1.2, 0);
+    renderer.render(scene, camera);
+  }
+  if (reduce) { applyTime(.7); draw(0); stage.classList.add('ready'); return; }
+  const t0 = performance.now(); let first = true;
+  (function loop(now) { applyTime((((now - t0) / 1000) % CYC) / CYC); draw(now); if (first) { first = false; stage.classList.add('ready'); } requestAnimationFrame(loop); })(t0);
+}
+try { startScene(); } catch (e) { console.warn('3D scéna se nespustila', e); }
+</script>
+</body>
+</html>

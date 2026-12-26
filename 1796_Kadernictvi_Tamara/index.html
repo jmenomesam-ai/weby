@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadeřnictví Tamara – Hvozd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#efe3cc;--card:#fbf4e4;--brown:#4a2f1d;--rust:#a4492a}
+html{scroll-behavior:smooth}
+body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .12 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--brown);font:400 17px/1.7 Bitter,Georgia,serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:3px}
+h1,h2,h3{line-height:1.15}
+.demo{background:var(--brown);color:var(--card);font-size:13px;text-align:center;padding:6px 14px}
+.hand{font:600 30px/1.2 Caveat,cursive;color:var(--rust)}
+#table{position:relative;height:500px;margin:18px 18px 0;border-radius:18px;overflow:hidden;background:#d9c5a0;box-shadow:inset 0 0 70px #7a552c55}
+#table canvas,#table>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#table.gl>svg{display:none}
+.tag{position:relative;z-index:2;background:var(--card);max-width:780px;margin:-86px auto 0;padding:34px 40px 36px;text-align:center;box-shadow:0 16px 36px #4a2f1d33;transform:rotate(-.6deg)}
+.tag::before{content:"";position:absolute;width:110px;height:30px;top:-14px;left:50%;margin-left:-55px;background:#d9b98acc;transform:rotate(2deg)}
+h1{font-size:clamp(34px,5.4vw,62px);font-weight:700}
+.tag p{max-width:46ch;margin:10px auto 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--rust);color:#fff8ea;border:2px solid var(--rust);border-radius:8px 14px 9px 13px;text-decoration:none;font:600 17px Bitter,serif;white-space:nowrap;cursor:pointer}
+.btn.o{background:none;color:var(--brown);border-color:var(--brown)}
+.acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;max-width:1060px;margin:auto;padding:96px 24px 70px}
+.who article{background:var(--card);padding:30px 26px 36px;box-shadow:0 8px 22px #4a2f1d26;border-top:8px solid var(--rust)}
+.who article:nth-child(1){transform:rotate(-1.6deg)}.who article:nth-child(2){transform:rotate(1deg) translateY(16px);border-color:#5d7152}.who article:nth-child(3){transform:rotate(-.7deg);border-color:#c08a2e}
+.who h2{font-size:30px;margin:4px 0 10px}
+.visit{max-width:1000px;margin:auto;padding:40px 24px 90px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.visit h2{font-size:clamp(28px,4vw,40px)}
+.num{display:inline-block;font-weight:700;font-size:clamp(28px,4.4vw,42px);white-space:nowrap;text-decoration:none;margin:14px 0 4px;min-height:52px}
+.visit p{margin-bottom:10px;overflow-wrap:anywhere}
+form{background:var(--card);padding:28px;display:grid;gap:12px;border:2px dashed #4a2f1d66;border-radius:12px}
+label{font-weight:600;font-size:15px;display:grid;gap:4px}
+input,textarea,select{font:inherit;width:100%;padding:11px;border:0;border-bottom:2px solid var(--brown);background:#fff9;min-height:46px}
+footer{background:var(--brown);color:var(--card);text-align:center;padding:26px 16px 100px;font-size:14px}
+.float{display:none}
+@media(max-width:820px){
+#table{height:350px;margin:10px 10px 0}
+.tag{margin:-40px 16px 0;padding:28px 18px}
+.who{grid-template-columns:1fr;padding:60px 22px 40px;gap:22px}.who article:nth-child(n){transform:rotate(-.6deg)}
+.visit{grid-template-columns:1fr}
+.float{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 8px 22px #0005}
+}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Kadeřnictví Tamara – návrh k nezávaznému posouzení</div>
+<main>
+<div id="table" role="img" aria-label="Dřevěný kartáč, hřeben, holicí štětka a mašle na lněném plátně">
+<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="360" fill="#d9c5a0"/><ellipse cx="300" cy="140" rx="80" ry="105" fill="#9a6535"/><rect x="278" y="230" width="44" height="100" rx="22" fill="#9a6535"/><rect x="430" y="90" width="230" height="40" rx="12" fill="#7c4a26"/><path d="M440 130v60m20-60v60m20-60v60m20-60v60m20-60v60m20-60v60m20-60v60m20-60v60m20-60v60m20-60v60m20-60v60" stroke="#7c4a26" stroke-width="8"/></svg>
+</div>
+<div class="tag"><div class="hand">Hvozd 78</div><h1>Kadeřnictví Tamara</h1><p>Dámské, pánské i dětské kadeřnictví ve Hvozdě. Celá rodina může ke stejnému zrcadlu.</p><div class="acts"><a class="btn" href="tel:+420775309799">Zavolat 775 309 799</a><a class="btn o" href="#objednani">Napsat e-mail</a></div></div>
+<section class="who">
+<article><div class="hand">pro ni</div><h2>Dámské</h2><p>Střih a úprava vlasů podle toho, jak je nosíte v běžném dni. O své představě si promluvíte přímo v křesle.</p></article>
+<article><div class="hand">pro něj</div><h2>Pánské</h2><p>Pánský střih blízko domova. Stačí zavolat a domluvit si, kdy přijít.</p></article>
+<article><div class="hand">pro děti</div><h2>Dětské</h2><p>I ti nejmenší mají u Tamary své místo. Při objednání řekněte, kolik dítěti je.</p></article>
+</section>
+<section class="visit" id="objednani">
+<div><div class="hand">ozvěte se</div><h2>Objednání a cesta</h2><a class="num" href="tel:+420775309799">+420&nbsp;775&nbsp;309&nbsp;799</a>
+<p><a href="mailto:tamara.lex@seznam.cz">tamara.lex@seznam.cz</a></p><p>Hvozd 78, 798 55</p>
+<a class="btn o" href="https://mapy.cz/zakladni?q=Hvozd%2078%2C%20798%2055" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></div>
+<form id="f"><label>Pro koho<select name="p"><option>Dámské</option><option>Pánské</option><option>Dětské</option></select></label><label>Vaše jméno<input name="j" required autocomplete="name"></label><label>Vzkaz a vhodný termín<textarea name="z" rows="3" required></textarea></label><button class="btn" type="submit">Připravit e-mail</button></form>
+</section>
+</main>
+<footer>Kadeřnictví Tamara · Hvozd 78</footer>
+<a class="btn float" href="tel:+420775309799">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:tamara.lex@seznam.cz?subject='+encodeURIComponent('Objednání – '+d.get('p')+' kadeřnictví')+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const box=document.getElementById('table'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;box.append(R.domElement);box.classList.add('gl');
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,.1,100);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xffe9c8,2);sun.position.set(-5,7,-2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=4;sun.shadow.bias=-.001;Object.assign(sun.shadow.camera,{left:-8,right:8,top:6,bottom:-6});S.add(sun);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const add=(g,m,p=S)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const tex=(w,h,fn,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t};
+const woodT=(base,line,rx,ry)=>tex(512,512,g=>{g.fillStyle=base;g.fillRect(0,0,512,512);for(let i=0;i<190;i++){const x=rnd()*512;g.strokeStyle=line;g.globalAlpha=.1+rnd()*.35;g.lineWidth=.5+rnd()*3;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+rnd()*26-13,170,x+rnd()*26-13,340,x+rnd()*10-5,512);g.stroke()}},rx,ry);
+const linen=tex(512,512,g=>{g.fillStyle='#d8c39c';g.fillRect(0,0,512,512);for(let i=0;i<512;i+=3){g.fillStyle=`rgba(110,82,45,${rnd()*.2})`;g.fillRect(i,0,1.5,512);g.fillStyle=`rgba(255,248,230,${rnd()*.3})`;g.fillRect(0,i,512,1.5)}},5,4);
+const cloth=add(new THREE.PlaneGeometry(40,28),new THREE.MeshStandardMaterial({map:linen,roughness:1}));cloth.rotation.x=-Math.PI/2;
+const beech=new THREE.MeshPhysicalMaterial({map:woodT('#a96b36','#5a2f12',.35,.35),roughness:.34,clearcoat:.6});
+const walnut=new THREE.MeshPhysicalMaterial({map:woodT('#6b3d20','#2a1408',.3,.3),roughness:.3,clearcoat:.7});
+const flat=(shape,depth,bev,m,p)=>{const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSize:bev,bevelThickness:bev,bevelSegments:6,curveSegments:48});g.rotateX(-Math.PI/2);return add(g,m,p)};
+const G=new THREE.Group();S.add(G);
+// kartáč s polštářkem a kolíčky
+const brush=new THREE.Group();brush.position.set(-1.9,.12,-.1);brush.rotation.y=.42;G.add(brush);
+const b=new THREE.Shape();b.moveTo(-.18,-2.15);b.quadraticCurveTo(0,-2.34,.18,-2.15);b.bezierCurveTo(.22,-1.4,.14,-.9,.34,-.6);b.bezierCurveTo(.8,-.35,1.02,.2,.98,.75);b.bezierCurveTo(.92,1.55,.48,1.9,0,1.9);b.bezierCurveTo(-.48,1.9,-.92,1.55,-.98,.75);b.bezierCurveTo(-1.02,.2,-.8,-.35,-.34,-.6);b.bezierCurveTo(-.14,-.9,-.22,-1.4,-.18,-2.15);
+flat(b,.16,.11,beech,brush);
+const pad=add(new THREE.SphereGeometry(1,64,32,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x9c3f28,roughness:.55}),brush);pad.scale.set(.76,.2,1);pad.position.set(0,.25,-.6);
+const pin=new THREE.MeshPhysicalMaterial({color:0xd8a870,roughness:.35});
+for(let i=-6;i<=6;i++)for(let j=-8;j<=8;j++){const x=i*.115+(j%2)*.055,z=j*.11,r=(x/.66)**2+(z/.9)**2;if(r>1)continue;const y=.25+.2*Math.sqrt(1-(x/.76)**2-(z/1)**2);const p=add(new THREE.CapsuleGeometry(.024,.16,4,10),pin,brush);p.position.set(x,y+.08,z-.6);p.rotation.set(z*.3,0,-x*.35)}
+// hřeben
+const c=new THREE.Shape();c.moveTo(-1.55,.22);c.quadraticCurveTo(0,.62,1.55,.22);c.quadraticCurveTo(1.66,.1,1.56,-.08);
+for(let x=1.52,i=0;x>-1.5;x-=.17,i++){const w=x>0?.085:.06;c.lineTo(x,-.66);c.quadraticCurveTo(x-w/2,-.75,x-w,-.66);c.lineTo(x-w,-.04);c.quadraticCurveTo(x-w-(.17-w)/2,.03,x-.17,-.04)}
+c.lineTo(-1.56,-.62);c.quadraticCurveTo(-1.68,-.1,-1.55,.22);
+const comb=flat(c,.07,.03,walnut,G);comb.position.set(1.15,.1,-1.05);comb.rotation.y=-.16;
+// holicí štětka
+const sb=new THREE.Group();sb.position.set(2.75,0,.75);G.add(sb);
+add(new THREE.LatheGeometry([[0,0],[.5,0],[.55,.08],[.5,.22],[.3,.45],[.28,.62],[.45,.86],[.47,1],[.4,1.04],[0,1.04]].map(p=>new THREE.Vector2(...p)),64),walnut,sb);
+const rg=add(new THREE.TorusGeometry(.43,.04,12,60),new THREE.MeshPhysicalMaterial({color:0xc9a15f,metalness:1,roughness:.3}),sb);rg.rotation.x=Math.PI/2;rg.position.y=1.03;
+const br=[new THREE.MeshStandardMaterial({color:0xe9d9b5,roughness:.8}),new THREE.MeshStandardMaterial({color:0x4b3626,roughness:.8})];
+for(let i=0;i<420;i++){const a=i*2.3999,r=Math.sqrt(i/420),x=Math.cos(a)*r,z=Math.sin(a)*r,top=1.95-r*r*.28+rnd()*.06;add(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(x*.34,1,z*.34),V(x*.46,1.45,z*.46),V(x*.66,top,z*.66)),6,.014,4),br[(top>1.65&&r>.45&&r<.8)?1:0],sb)}
+// mašle pro holčičky
+const rib=new THREE.MeshPhysicalMaterial({color:0x9a3524,roughness:.72,sheen:.6,sheenRoughness:.5,sheenColor:0xe8795c,envMapIntensity:.45,side:2});
+const ribbon=pts=>{const cu=new THREE.CatmullRomCurve3(pts.map(p=>V(...p))),g=new THREE.PlaneGeometry(1,1,80,6),p=g.attributes.position;
+for(let i=0;i<p.count;i++){const u=p.getX(i)+.5,v=p.getY(i),q=cu.getPoint(u),t=cu.getTangent(u),n=V(0,1,0).cross(t).normalize();q.addScaledVector(n,v*.34);q.y+=Math.cos(v*Math.PI)*.05;p.setXYZ(i,q.x,q.y,q.z)}g.computeVertexNormals();return add(g,rib,bow)};
+const bow=new THREE.Group();bow.position.set(.85,.08,.9);G.add(bow);
+for(const s of[1,-1]){ribbon([[0,.18,0],[s*.45,.34,-.34],[s*.95,.2,-.2],[s*.92,.1,.24],[s*.42,.14,.2],[0,.14,0]]);ribbon([[0,.1,.05],[s*.25,.1,.42],[s*.62,.05,.6],[s*.72,.04,1.0]])}
+const knot=add(new THREE.SphereGeometry(.17,32,24),rib,bow);knot.position.y=.18;knot.scale.set(1,.8,1.15);
+let mx=0,my=0,cx=0,cy=0,d=10;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();d=Math.max(9.4,15.2/C.aspect)};
+const draw=ms=>{const t=still?0:ms/1000;cx+=(mx-cx)*.04;cy+=(my-cy)*.04;const a=cx*.3+Math.sin(t*.25)*.07;
+sun.position.x=-5+Math.sin(t*.3)*1.5+cx*4;C.position.set(Math.sin(a)*d*.55,d*(.84-cy*.06),Math.cos(a)*d*.55);C.lookAt(.2,0,.65);R.render(S,C)};
+new ResizeObserver(()=>{size();draw(0)}).observe(box);size();if(!still)R.setAnimationLoop(draw);
+}
+</script>
+</body>
+</html>

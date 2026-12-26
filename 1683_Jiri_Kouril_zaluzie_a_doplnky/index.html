@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiří Kouřil – žaluzie a doplňky, Zábřeh</title>
+<meta name="description" content="Žaluzie, rolety, sítě proti hmyzu, skládací plastové a shrnovací dveře. Jiří Kouřil, Zábřeh.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--t:#0a6b68;--t2:#0f8f8a;--ink:#10201f;--mu:#5a6b69;--l:#eef3f2}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;font-size:18px;color:var(--ink);background:#fff;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.bar{background:var(--ink);color:#dfeceb;font-size:13px;padding:8px clamp(16px,5vw,72px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,5vw,72px);border-bottom:1px solid #cfdad8}
+.logo{font-family:Epilogue,sans-serif;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--t)}
+.tel{min-height:46px;padding:0 22px;background:var(--t);color:#fff;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);min-height:680px}
+.blk{grid-column:1/8;position:relative;background:var(--t);min-height:560px;overflow:hidden}
+.blk:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.2),transparent 60%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+.txt{grid-column:8/13;padding:50px clamp(16px,4vw,64px) 50px clamp(24px,4vw,56px);align-self:center}
+.lab{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
+h1{font-family:Epilogue,sans-serif;font-weight:800;font-size:clamp(34px,3.8vw,56px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 18px}
+.lead{color:var(--mu);margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;background:var(--t);color:#fff;font-weight:600;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stat{display:flex;align-items:baseline;gap:14px;margin-top:30px;padding-top:18px;border-top:2px solid var(--ink)}
+.stat b{font-family:Epilogue,sans-serif;font-weight:800;font-size:56px;color:var(--t);line-height:1}
+.stat span{color:var(--mu);font-size:15px}
+.list{padding:100px clamp(16px,5vw,72px) 0;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:4fr 8fr;gap:30px 60px}
+h2{font-family:Epilogue,sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1.08;letter-spacing:-.025em}
+.it{display:grid;grid-template-columns:50px 1fr;gap:16px;padding:20px 0;border-top:1px solid #cfdad8;align-items:baseline}
+.it:first-child{border-top:2px solid var(--ink)}
+.it b{font-family:Epilogue,sans-serif;color:var(--t)}
+.it h3{font-family:Epilogue,sans-serif;font-weight:600;font-size:22px}
+.it p{color:var(--mu);font-size:16px}
+.contact{margin-top:110px;background:var(--t);color:#fff;padding:80px clamp(16px,5vw,72px)}
+.cin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px)}
+.contact h2{margin-bottom:10px}
+.bigtel{display:block;font-family:Epilogue,sans-serif;font-weight:800;font-size:clamp(34px,5.6vw,76px);letter-spacing:-.03em;color:#fff;text-decoration:none;line-height:1.05;margin:8px 0 20px;white-space:nowrap}
+.contact p{margin:4px 0;color:#cfe9e7}.contact a.l{color:#fff;font-weight:600}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:14px}
+input,textarea{width:100%;min-height:46px;border:0;padding:10px 14px;font:inherit;background:#fff;color:var(--ink);border-radius:0}
+textarea{min-height:100px;resize:vertical}
+form .btn{width:100%;background:var(--ink)}
+footer{background:var(--ink);color:#9fb7b4;font-size:14px;padding:26px clamp(16px,5vw,72px) 110px}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}.blk{grid-column:auto;min-height:420px}.txt{grid-column:auto;padding:30px 16px 40px}
+ .list,.cin{grid-template-columns:1fr}.list{padding-top:70px}
+ .logo{font-size:17px}.tel{padding:0 14px;font-size:15px}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 28px;background:var(--t);color:#fff;font-weight:600;align-items:center;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+}
+@media(max-width:400px){.logo{font-size:15px}.tel{padding:0 10px;font-size:14px}.bigtel{font-size:30px}.stat b{font-size:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Jiří Kouřil – žaluzie a doplňky – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Jiří Kouřil <span>žaluzie a doplňky</span></a><a class="tel" href="tel:+420605441580">605 441 580</a></header>
+<div class="hero">
+ <div class="blk"><div id="scene" aria-label="Trojrozměrné skládací plastové dveře, které se otevírají a zavírají jako harmonika">
+  <div class="fb"><svg viewBox="0 0 200 200" width="50%" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4"><path d="M30 20v160M50 20l20 160M90 20l-20 160M90 20l20 160M130 20l-20 160M130 20l20 160M170 20v160"/></svg></div>
+ </div></div>
+ <div class="txt">
+  <div class="lab">Zábřeh · žaluzie a doplňky</div>
+  <h1>Žaluzie, rolety a skládací dveře</h1>
+  <p class="lead">Prodáváme různé druhy žaluzií, skládacích plastových dveří, okenních a dveřních sítí a různé druhy rolet.</p>
+  <div class="row"><a class="btn" href="tel:+420605441580">Zavolat 605 441 580</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div>
+  <div class="stat"><b>90 %</b><span>spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+ </div>
+</div>
+<div class="list">
+ <h2>Co nabízíme</h2>
+ <div>
+  <div class="it"><b>01</b><div><h3>Žaluzie</h3><p>Různé druhy žaluzií.</p></div></div>
+  <div class="it"><b>02</b><div><h3>Rolety</h3><p>Venkovní a interiérové rolety.</p></div></div>
+  <div class="it"><b>03</b><div><h3>Skládací a shrnovací plastové dveře</h3><p>Skládací plastové dveře a plastové shrnovací dveře.</p></div></div>
+  <div class="it"><b>04</b><div><h3>Sítě proti hmyzu</h3><p>Okenní a dveřní sítě.</p></div></div>
+ </div>
+</div>
+<div class="contact" id="kontakt"><div class="cin">
+ <div>
+  <h2>Domluvte se s námi</h2>
+  <a class="bigtel" href="tel:+420605441580">+420 605 441 580</a>
+  <p><a class="l" href="mailto:jiri.kourilzabreh@seznam.cz">jiri.kourilzabreh@seznam.cz</a></p>
+  <p style="margin-top:14px">Na Výsluní 1101/2, 789 01 Zábřeh</p>
+  <p><a class="l" href="https://mapy.cz/zakladni?q=Na%20V%C3%BDslun%C3%AD%201101%2F2%2C%20789%2001%20Z%C3%A1b%C5%99eh" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <form id="f">
+  <div><label for="n">Jméno</label><input id="n" autocomplete="name" required></div>
+  <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel" required></div>
+  <div><label for="m">Co vás zajímá?</label><textarea id="m"></textarea></div>
+  <button class="btn" type="submit">Odeslat poptávku</button>
+ </form>
+</div></div>
+<footer>Jiří Kouřil – žaluzie a doplňky · Na Výsluní 1101/2, 789 01 Zábřeh</footer>
+<a class="fab" href="tel:+420605441580">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var b='Jméno: '+n.value+'\nTelefon: '+t.value+'\n\n'+m.value;
+ location.href='mailto:jiri.kourilzabreh@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ scene.environmentIntensity=.9;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+ const sun=new THREE.DirectionalLight(0xffffff,3);sun.position.set(-4,6,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=4;sun.shadow.bias=-.0004;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-4,near:1,far:30});scene.add(sun);
+ const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.5},o));
+ const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+ const plastic=M(0xf8faf9,{roughness:.35,clearcoat:.6,clearcoatRoughness:.2}),groove=M(0xcfd8d6,{roughness:.6}),alu=M(0xcfd6d8,{metalness:.9,roughness:.3}),wallM=M(0x1a8f8a,{roughness:.95});
+ const world=new THREE.Group();scene.add(world);
+ const OW=4.0,OH=3.6,Y0=0;
+ // zeď s otvorem
+ {const s=new THREE.Shape();s.moveTo(-9,-1);s.lineTo(9,-1);s.lineTo(9,7);s.lineTo(-9,7);s.closePath();const h=new THREE.Path();h.moveTo(-OW/2,Y0);h.lineTo(-OW/2,Y0+OH);h.lineTo(OW/2,Y0+OH);h.lineTo(OW/2,Y0);h.closePath();s.holes.push(h);
+  const w=sh(new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.5,bevelEnabled:false}),wallM));w.position.z=-.5;world.add(w)}
+ // zahrada za dveřmi
+ const gc=document.createElement('canvas');gc.width=4;gc.height=256;const gx=gc.getContext('2d');const gg=gx.createLinearGradient(0,0,0,256);gg.addColorStop(0,'#cfe7f5');gg.addColorStop(.55,'#e8f4f0');gg.addColorStop(.56,'#9fcf8a');gg.addColorStop(1,'#6fae5f');gx.fillStyle=gg;gx.fillRect(0,0,4,256);
+ const back=new THREE.Mesh(new THREE.PlaneGeometry(OW+3,OH+3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),toneMapped:false}));back.position.set(0,OH/2-.3,-3);world.add(back);
+ [[-1.9,-.1,.6],[-.9,.0,.8],[.2,-.05,.55],[1.0,.05,.9],[2.0,-.1,.65],[-.2,.5,.5],[1.5,.55,.45]].forEach(([x,y,r],i)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),new THREE.MeshStandardMaterial({color:i?0x5da24f:0x7cbd62,roughness:1}));b.position.set(x,y,-2.6);b.scale.y=.9;world.add(b)});
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.MeshStandardMaterial({color:0x0d5f5c,roughness:.55}));floor.rotation.x=-Math.PI/2;floor.position.set(0,Y0-.001,1.5);floor.receiveShadow=true;world.add(floor);
+ // rám a kolejnice
+ const top=sh(new THREE.Mesh(new RoundedBoxGeometry(OW+.2,.2,.3,3,.05),alu));top.position.set(0,Y0+OH+.0,.0);world.add(top);
+ const bot=sh(new THREE.Mesh(new RoundedBoxGeometry(OW+.2,.08,.3,3,.03),alu));bot.position.set(0,Y0+.04,0);world.add(bot);
+ [-1,1].forEach(s=>{const j=sh(new THREE.Mesh(new RoundedBoxGeometry(.12,OH,.3,3,.03),plastic));j.position.set(s*(OW/2+.0),Y0+OH/2,0);world.add(j)});
+ // harmonika
+ const N=16,PW=OW/N,PH=OH-.25;
+ const pg=new RoundedBoxGeometry(PW*.985,PH,.04,3,.012);
+ const grooveG=new THREE.BoxGeometry(PW*.7,PH*.86,.05);
+ let parent=new THREE.Group();parent.position.set(-OW/2+.06,Y0+PH/2+.12,0);world.add(parent);
+ const chain=[];
+ for(let i=0;i<N;i++){
+  const g=new THREE.Group();parent.add(g);
+  const panel=sh(new THREE.Mesh(pg,plastic));panel.position.x=PW/2;g.add(panel);
+  const gr=new THREE.Mesh(grooveG,groove);gr.scale.z=.3;gr.position.set(PW/2,0,.0);g.add(gr);
+  const rb=sh(new THREE.Mesh(new RoundedBoxGeometry(PW*.5,PH*.8,.045,2,.01),plastic));rb.position.set(PW/2,0,0);g.add(rb);
+  const nxt=new THREE.Group();nxt.position.x=PW;g.add(nxt);
+  chain.push(g);parent=nxt;
+ }
+ // madlo na posledním panelu
+ const hd=sh(new THREE.Mesh(new RoundedBoxGeometry(.05,.5,.07,3,.02),alu));hd.position.set(PW*.9,0,.06);chain[N-1].add(hd);
+ const mouse={x:0,y:0};
+ addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.userData.R=w/h<1.1?13:9.5;cam.updateProjectionMatrix()}
+ size();addEventListener('resize',size);
+ function tick(t){t*=.001;
+  const k=Math.sin(t*.5)*.5+.5;           // 0 zavřeno, 1 složeno
+  const th=.02+k*1.25;
+  chain.forEach((g,i)=>{g.rotation.y=i===0?th:(i%2?-2*th:2*th)});
+  const az=-.35+Math.sin(t*.25)*.15+mouse.x*.3,R=cam.userData.R;
+  cam.position.set(Math.sin(az)*R,2.4-mouse.y*.8,Math.cos(az)*R);cam.lookAt(0,1.6,0);
+  renderer.render(scene,cam)}
+ if(reduce){tick(1900)}else{renderer.setAnimationLoop(tick)}
+}catch(err){host.classList.add('nogl')}
+</script>
+</body>
+</html>

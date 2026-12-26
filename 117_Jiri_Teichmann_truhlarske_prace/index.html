@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiří Teichmann – truhlářské práce | Valašské Meziříčí</title>
+<meta name="description" content="Jiří Teichmann – truhlářské práce na zakázku, Valašské Meziříčí. Zavolejte na +420 603 581 177.">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk:#f3f1ec;
+  --birch:#e8e1d4;
+  --ash:#d9d2c4;
+  --ink:#1e2326;
+  --slate:#5b666b;
+  --fjord:#2f4a52;
+  --fjord2:#3d5f69;
+  --lingon:#b0503b;
+  --line:rgba(30,35,38,.14);
+  --radius:22px;
+  --head:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--chalk);color:var(--ink);font-size:17px;line-height:1.65;overflow-x:hidden}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lingon);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+
+/* demo pruh */
+.demo{background:var(--fjord);color:#e9efef;font-size:13px;text-align:center;padding:7px 16px;letter-spacing:.01em}
+
+/* hlavička */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark svg{width:40px;height:40px}
+.mark b{font-family:var(--head);font-weight:600;font-size:18px;line-height:1.1;display:block}
+.mark small{font-size:13px;color:var(--slate);display:block}
+nav.links{display:flex;gap:30px;align-items:center}
+nav.links a{text-decoration:none;font-size:15px;color:var(--slate);padding:10px 0}
+nav.links a:hover{color:var(--ink)}
+nav.links a.btn{padding:0 22px;color:var(--ink)}
+nav.links a.btn:hover{color:var(--chalk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-family:var(--head);font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--chalk);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--fjord);border-color:var(--fjord)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--chalk)}
+.btn svg{width:18px;height:18px}
+
+/* úvod – scéna v oblouku */
+.hero{padding:10px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:end}
+.hero-copy{padding-bottom:30px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--slate);margin-bottom:26px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--lingon);display:block}
+h1{font-family:var(--head);font-weight:500;font-size:clamp(42px,5.6vw,76px);line-height:1.02;letter-spacing:-.025em;margin-bottom:28px}
+h1 em{font-style:normal;color:var(--fjord2)}
+.lead{font-size:19px;color:var(--slate);max-width:30em;margin-bottom:34px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.arch{position:relative;aspect-ratio:4/4.6;border-radius:999px 999px 28px 28px;background:radial-gradient(120% 80% at 50% 20%,#fbfaf7 0%,var(--birch) 70%,var(--ash) 100%);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.arch canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.arch .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14%}
+.arch.ready .fallback{display:none}
+.arch-note{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--slate);pointer-events:none}
+.arch-note span{background:rgba(243,241,236,.82);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px}
+
+/* hodnoty – vodorovný pás */
+.ribbon{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
+.ribbon .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.ribbon p{display:flex;align-items:center;gap:14px;font-family:var(--head);font-size:19px;font-weight:500}
+.ribbon svg{width:34px;height:34px;flex:none;color:var(--fjord)}
+
+/* sekce */
+section{padding:110px 0}
+.kicker{font-size:14px;color:var(--lingon);font-weight:600;letter-spacing:.04em;margin-bottom:16px;display:block}
+h2{font-family:var(--head);font-weight:500;font-size:clamp(32px,3.8vw,50px);line-height:1.08;letter-spacing:-.02em;margin-bottom:22px}
+.muted{color:var(--slate)}
+
+/* o řemesle – asymetrie */
+.craft{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+.craft .text p{margin-bottom:18px;max-width:34em}
+.joints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.joint figure{margin:0}
+.joint .pic{aspect-ratio:1;border-radius:50%;background:var(--birch);display:flex;align-items:center;justify-content:center;padding:18%;margin-bottom:18px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.joint:hover .pic{transform:translateY(-6px)}
+.joint:nth-child(2){margin-top:60px}
+.joint:nth-child(3){margin-top:120px}
+.joint h3{font-family:var(--head);font-weight:600;font-size:19px;margin-bottom:6px}
+.joint p{font-size:15px;color:var(--slate)}
+
+/* postup – vertikální příběh */
+.story{background:var(--fjord);color:#eef2f1}
+.story .muted{color:#b9c8c8}
+.story .kicker{color:#e6b9a8}
+.story-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px}
+.story-head{position:sticky;top:40px;align-self:start}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:90px 1fr;gap:24px;padding:34px 0;border-top:1px solid rgba(255,255,255,.16)}
+.steps li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--head);font-size:44px;font-weight:400;line-height:1;color:#8fb0b4}
+.steps h3{font-family:var(--head);font-weight:600;font-size:23px;margin-bottom:8px}
+.steps p{color:#c9d5d4;max-width:36em}
+
+/* citát */
+.quote{padding:120px 0;text-align:center}
+.quote blockquote{font-family:var(--head);font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.2;letter-spacing:-.015em;max-width:20em;margin:0 auto 22px}
+.quote blockquote b{font-weight:500;color:var(--fjord2)}
+.quote svg{width:120px;margin:0 auto 34px;color:var(--lingon)}
+
+/* kontakt */
+.contact{padding-top:0}
+.contact-card{background:#fbfaf7;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;box-shadow:0 30px 60px -40px rgba(30,35,38,.35)}
+.phone{display:inline-block;font-family:var(--head);font-weight:600;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.02em;line-height:1.05;text-decoration:none;color:var(--fjord);margin:8px 0 26px;padding:4px 0;border-bottom:2px solid var(--lingon)}
+.phone:hover{color:var(--lingon)}
+.cinfo{list-style:none;display:grid;gap:18px;margin-bottom:28px}
+.cinfo li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start}
+.cinfo svg{width:22px;height:22px;margin-top:3px;color:var(--slate)}
+.cinfo a{text-decoration-color:var(--ash);text-underline-offset:4px}
+.cinfo small{display:block;color:var(--slate);font-size:14px}
+form{display:grid;gap:16px}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--chalk);border:1.5px solid transparent;border-radius:14px;padding:13px 16px;min-height:50px;transition:border-color .2s,background .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--fjord);background:#fff}
+textarea{min-height:130px;resize:vertical}
+.form-note{font-size:13px;color:var(--slate)}
+
+footer{padding:50px 0 110px;font-size:14px;color:var(--slate)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+
+/* plovoucí zavolat */
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;background:var(--lingon);color:#fff;font-family:var(--head);font-weight:600;text-decoration:none;box-shadow:0 14px 30px -10px rgba(176,80,59,.7)}
+.fab svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid,.craft,.story-grid,.contact-card{grid-template-columns:1fr}
+  .hero-grid{gap:30px}
+  .arch{aspect-ratio:1/1.05;max-width:560px;width:100%;margin-inline:auto}
+  .story-head{position:static}
+  .craft{gap:46px}
+}
+@media (max-width:720px){
+  nav.links a:not(.btn){display:none}
+  .fab{display:inline-flex}
+  section{padding:76px 0}
+  .joints{grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .joint:nth-child(2){margin-top:30px}
+  .joint:nth-child(3){margin-top:60px}
+  .joint p{display:none}
+  .joint h3{font-size:15px;text-align:center}
+  .steps li{grid-template-columns:56px 1fr;gap:14px}
+  .steps li::before{font-size:30px}
+  .ribbon .wrap{flex-direction:column;gap:16px}
+  .ribbon p{font-size:17px}
+}
+@media (max-width:440px){
+  .wrap{width:calc(100% - 32px)}
+  .mark small{display:none}
+  nav.links .btn{padding:0 16px}
+  .hero-actions .btn{flex:1 1 100%}
+  .arch-note{left:12px;right:12px;bottom:12px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .joint .pic{transition:none}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<div class="demo">Ukázka nového webu: Jiří Teichmann – truhlářské práce – návrh k nezávaznému posouzení</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#" aria-label="Jiří Teichmann – truhlářské práce, úvod">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2f4a52"/><path d="M11 13h8v5l-3 9h-5zM29 13h-8v5l3 9h5z" fill="#e8e1d4"/></svg>
+      <span><b>Jiří Teichmann</b><small>truhlářské práce</small></span>
+    </a>
+    <nav class="links" aria-label="Hlavní navigace">
+      <a href="#remeslo">Řemeslo</a>
+      <a href="#postup">Jak to probíhá</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn ghost" href="tel:+420603581177">Zavolat</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+<section class="hero" style="padding-top:10px">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i>Truhlář · Valašské Meziříčí</span>
+      <h1>Dřevo, které do sebe <em>přesně zapadne.</em></h1>
+      <p class="lead">Jiří Teichmann – provádění truhlářských prací. Máte nápad, rozměr nebo jen představu? Zavolejte a domluvíme se, co pro vás může vzniknout.</p>
+      <div class="hero-actions">
+        <a class="btn" href="tel:+420603581177"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>603 581 177</a>
+        <a class="btn ghost" href="#kontakt">Napsat poptávku</a>
+      </div>
+    </div>
+    <div class="arch" id="arch" role="img" aria-label="Trojrozměrný model rybinového spoje: dva dřevěné díly, které se do sebe zasouvají">
+      <div class="fallback" aria-hidden="true">
+        <svg viewBox="0 0 300 240" width="100%">
+          <defs><linearGradient id="fa" x1="0" x2="1"><stop offset="0" stop-color="#d9b98c"/><stop offset="1" stop-color="#c79f6c"/></linearGradient><linearGradient id="fb" x1="0" x2="1"><stop offset="0" stop-color="#8a5a3b"/><stop offset="1" stop-color="#6e4630"/></linearGradient></defs>
+          <path d="M20 70h110l-12-18h28l12 18v0l-12 30h28l12-30h-0l-12 48h28l12-48h0l-12 0" fill="none"/>
+          <path d="M10 90 H120 L140 70 H160 L150 110 H170 L190 90 H200 L190 130 H120 L10 130Z" fill="url(#fa)"/>
+          <path d="M120 90 L140 70 L150 110 L170 90 L190 130 H200 L200 90 L290 90 L290 130" fill="none"/>
+          <path d="M140 60 L160 60 L150 100 L170 100 L180 60 L290 60 L290 100 L195 100 L205 140 H180 L170 100" fill="url(#fb)" opacity=".92"/>
+          <ellipse cx="150" cy="200" rx="120" ry="14" fill="#1e2326" opacity=".08"/>
+        </svg>
+      </div>
+      <div class="arch-note"><span>Rybinový spoj</span><span>Pohněte myší</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon">
+  <div class="wrap">
+    <p><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 22h26M7 22l3-10h14l3 10"/><path d="M13 12V8h8v4"/></svg>Truhlářské práce na zakázku</p>
+    <p><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="17" cy="14" r="6"/><path d="M17 20v10M11 30h12"/></svg>Valašské Meziříčí a okolí</p>
+    <p><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 6h6l3 7-3 2a14 14 0 0 0 6 6l2-3 7 3v6a2 2 0 0 1-2 2A22 22 0 0 1 6 8a2 2 0 0 1 2-2z"/></svg>Domluva po telefonu i e-mailem</p>
+  </div>
+</div>
+
+<section id="remeslo">
+  <div class="wrap craft">
+    <div class="text reveal">
+      <span class="kicker">Řemeslo</span>
+      <h2>Poctivá práce se dřevem, bez zbytečných okolků.</h2>
+      <p class="muted">Truhlařina stojí na přesnosti. Na tom, aby díly do sebe zapadly, vydržely a dobře se na ně dívalo i po letech.</p>
+      <p class="muted">Jiří Teichmann provádí truhlářské práce. Napište nebo zavolejte, co potřebujete – společně probereme, jestli a jak se to dá udělat.</p>
+      <a class="btn ghost" href="#kontakt" style="margin-top:12px">Ozvat se</a>
+    </div>
+    <div class="joints" aria-label="Ilustrace tradičních truhlářských spojů">
+      <div class="joint reveal">
+        <figure>
+          <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="58" y="36" width="52" height="48" rx="3" fill="#7e5539"/><path d="M10 36h48v6l26-6v48l-26-6v6H10z" fill="#c9a679"/><path d="M58 42l26-6v48l-26-6z" fill="#b38d60"/></svg></div>
+          <figcaption><h3>Rybina</h3><p>Spoj, který drží tvarem – lidově „vlaštovčí ocas“.</p></figcaption>
+        </figure>
+      </div>
+      <div class="joint reveal">
+        <figure>
+          <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="44" width="54" height="32" rx="3" fill="#c9a679"/><rect x="66" y="52" width="22" height="16" rx="2" fill="#b38d60"/><rect x="72" y="18" width="34" height="84" rx="3" fill="#7e5539"/><rect x="72" y="52" width="6" height="16" fill="#5f3f2a"/></svg></div>
+          <figcaption><h3>Čep a dlab</h3><p>Klasika rámů, stolů a židlí.</p></figcaption>
+        </figure>
+      </div>
+      <div class="joint reveal">
+        <figure>
+          <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 40h70v16H58v24H14z" fill="#c9a679"/><path d="M58 56h48v24H58z" fill="#7e5539"/><path d="M84 40h22v16H84z" fill="#7e5539" opacity=".55"/></svg></div>
+          <figcaption><h3>Polodrážka</h3><p>Jednoduchý a čistý přeplátovaný spoj.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="postup">
+  <div class="wrap story-grid">
+    <div class="story-head reveal">
+      <span class="kicker">Jak to probíhá</span>
+      <h2>Od první otázky k hotové práci.</h2>
+      <p class="muted">Žádná složitá pravidla. Stačí se ozvat.</p>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><div><h3>Ozvete se</h3><p>Zavolejte na 603 581 177 nebo pošlete e-mail. Popište, co potřebujete, klidně jen pár větami.</p></div></li>
+      <li class="reveal"><div><h3>Domluvíme podrobnosti</h3><p>Probereme rozměry, materiál a představu o vzhledu. Pokud se to hodí, pomůže fotka nebo náčrt.</p></div></li>
+      <li class="reveal"><div><h3>Práce v dílně i u vás</h3><p>Truhlářské práce provedeme podle domluvy – pečlivě a s ohledem na to, k čemu má výsledek sloužit.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="quote">
+  <div class="wrap reveal">
+    <svg viewBox="0 0 120 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h40M78 10h40"/><path d="M50 3h20l-4 14h-12z" fill="currentColor" stroke="none"/></svg>
+    <blockquote>Dobrý spoj nepotřebuje <b>hřebík navíc.</b><br>Stačí přesná ruka a čas.</blockquote>
+    <p class="muted">Jiří Teichmann · truhlářské práce</p>
+  </div>
+</div>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <span class="kicker">Kontakt</span>
+        <h2>Zavolejte, domluvíme se.</h2>
+        <a class="phone" href="tel:+420603581177">603 581 177</a>
+        <ul class="cinfo">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>E-mail</small><a href="mailto:dvc.team@seznam.cz">dvc.team@seznam.cz</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>Adresa</small>Kpt. Matějovského 1362<br>757 01 Valašské Meziříčí<br><a href="https://mapy.cz/zakladni?q=Kpt.%20Mat%C4%9Bjovsk%C3%A9ho%201362%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></div></li>
+        </ul>
+      </div>
+      <form id="poptavka" novalidate>
+        <div><label for="jmeno">Jméno</label><input id="jmeno" name="jmeno" autocomplete="name" required></div>
+        <div><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div><label for="zprava">Co potřebujete</label><textarea id="zprava" name="zprava" required placeholder="Popište stručně, o jakou truhlářskou práci jde…"></textarea></div>
+        <button class="btn" type="submit">Odeslat poptávku</button>
+        <p class="form-note">Po odeslání se otevře váš e-mailový program s předvyplněnou zprávou.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Jiří Teichmann – truhlářské práce · Valašské Meziříčí</span>
+    <span><a href="tel:+420603581177">+420 603 581 177</a> · <a href="mailto:dvc.team@seznam.cz">dvc.team@seznam.cz</a></span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+420603581177"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,j=f.jmeno.value.trim(),t=f.tel.value.trim(),z=f.zprava.value.trim();
+  if(!j||!z){(j?f.zprava:f.jmeno).focus();return;}
+  var body='Dobrý den,\n\n'+z+'\n\n'+j+(t?'\nTelefon: '+t:'');
+  location.href='mailto:dvc.team@seznam.cz?subject='+encodeURIComponent('Poptávka truhlářských prací – '+j)+'&body='+encodeURIComponent(body);
+});
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},2500);
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('arch');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function woodTexture(base, dark, light, seed){
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0,0,c.width,c.height);
+  let s = seed;
+  const rnd = () => (s = (s*16807) % 2147483647) / 2147483647;
+  for(let i=0;i<140;i++){
+    const y0 = rnd()*c.height, amp = 4+rnd()*16, f = 0.002+rnd()*0.006, ph = rnd()*6.28;
+    g.strokeStyle = rnd()<.55 ? dark : light;
+    g.globalAlpha = 0.08 + rnd()*0.22;
+    g.lineWidth = 0.6 + rnd()*2.6;
+    g.beginPath();
+    for(let x=0;x<=c.width;x+=8){
+      const y = y0 + Math.sin(x*f+ph)*amp + Math.sin(x*f*3.1+ph*2)*amp*.25;
+      x===0 ? g.moveTo(x,y) : g.lineTo(x,y);
+    }
+    g.stroke();
+  }
+  g.globalAlpha = 0.12;
+  for(let i=0;i<5;i++){ // suky / pásy
+    g.fillStyle = dark;
+    g.beginPath(); g.ellipse(rnd()*c.width, rnd()*c.height, 30+rnd()*50, 5+rnd()*6, 0, 0, Math.PI*2); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
+}
+
+function start(){
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
+  const mobile = matchMedia('(max-width: 720px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+  const key = new THREE.DirectionalLight(0xfff4e6, 1.6);
+  key.position.set(3.5, 6.5, 3.2);
+  key.castShadow = true;
+  key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+  key.shadow.radius = 6;
+  key.shadow.bias = -0.0004;
+  Object.assign(key.shadow.camera, { left:-3, right:3, top:3, bottom:-3, near:1, far:16 });
+  scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xf6f2ea, 0xb9ab95, 0.35));
+
+  // podstavec – soustružený kotouč
+  const plinthProfile = [];
+  const R = 2.35, H = 0.22, r = 0.07;
+  plinthProfile.push(new THREE.Vector2(0, -H), new THREE.Vector2(R, -H), new THREE.Vector2(R, -r));
+  for(let i=1;i<=8;i++){ const a2 = i/8*Math.PI/2; plinthProfile.push(new THREE.Vector2(R - r + Math.cos(a2)*r, -r + Math.sin(a2)*r)); }
+  plinthProfile.push(new THREE.Vector2(0, 0));
+  const plinth = new THREE.Mesh(
+    new THREE.LatheGeometry(plinthProfile, 96),
+    new THREE.MeshPhysicalMaterial({ color:0xeae4d9, roughness:0.85, metalness:0, clearcoat:0.05 })
+  );
+  plinth.receiveShadow = true;
+  scene.add(plinth);
+
+  // rybinový spoj
+  const W = 1.5, L = 1.45, a = 0.22, T = 0.32;
+  const tails = [-0.5, 0, 0.5], ww = 0.34, wn = 0.18;
+  const boundary = [];
+  for(const c of tails){
+    boundary.push([-a, c - wn/2], [ a, c - ww/2], [ a, c + ww/2], [-a, c + wn/2]);
+  }
+  function shapeFrom(pts){
+    const s = new THREE.Shape();
+    s.moveTo(pts[0][0], pts[0][1]);
+    for(let i=1;i<pts.length;i++) s.lineTo(pts[i][0], pts[i][1]);
+    s.closePath();
+    return s;
+  }
+  const A = [[-L, -W/2], [-a, -W/2], ...boundary, [-a, W/2], [-L, W/2]];
+  const Bfixed = [[-a, -W/2], ...boundary, [-a, W/2], [L, W/2], [L, -W/2]];
+
+  const bev = 0.018;
+  const extr = { depth:T - bev*2, bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelOffset:-bev, bevelSegments:4, curveSegments:4 };
+  function board(pts, tex){
+    const g = new THREE.ExtrudeGeometry(shapeFrom(pts), extr);
+    g.rotateX(Math.PI/2);            // tvar v rovině XZ, tloušťka v -Y
+    g.translate(0, T - bev, 0);      // spodní plocha na y≈0
+    g.computeVertexNormals();
+    tex.repeat.set(0.55, 0.9);
+    const m = new THREE.MeshPhysicalMaterial({ map:tex, roughness:0.58, metalness:0, clearcoat:0.25, clearcoatRoughness:0.55, sheen:0.2, sheenColor:new THREE.Color(0xfff1dc) });
+    const mesh = new THREE.Mesh(g, m);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    return mesh;
+  }
+  const oak = woodTexture('#d8b98e', '#9c7247', '#ead3ae', 11);
+  const walnut = woodTexture('#7a5236', '#3f2717', '#9b7050', 29);
+  const pieceA = board(A, oak);
+  const pieceB = board(Bfixed, walnut);
+
+  const joint = new THREE.Group();
+  joint.add(pieceA, pieceB);
+  joint.rotation.y = -0.55;
+  scene.add(joint);
+
+  // tužka truhláře – soustružená
+  const pencil = new THREE.Group();
+  const pr = 0.045;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr, 1.05, 6, 1), new THREE.MeshPhysicalMaterial({ color:0xb0503b, roughness:0.45, clearcoat:0.6 }));
+  body.rotation.z = Math.PI/2;
+  const tipProf = [new THREE.Vector2(0,0), new THREE.Vector2(pr*0.95,0.16), new THREE.Vector2(pr*0.95,0.161)];
+  const tip = new THREE.Mesh(new THREE.LatheGeometry(tipProf, 6), new THREE.MeshStandardMaterial({ color:0xe2c9a4, roughness:0.8 }));
+  tip.rotation.z = -Math.PI/2; tip.position.x = -0.525 - 0.16;
+  const lead = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.045, 12), new THREE.MeshStandardMaterial({ color:0x2a2a2a, roughness:0.5 }));
+  lead.rotation.z = Math.PI/2; lead.position.x = -0.525 - 0.16 - 0.012;
+  pencil.add(body, tip, lead);
+  pencil.traverse(o=>{ if(o.isMesh){ o.castShadow = true; } });
+  pencil.position.set(0.55, pr, 1.45);
+  pencil.rotation.y = 0.35;
+  scene.add(pencil);
+
+  // hobliny
+  const curlMat = new THREE.MeshPhysicalMaterial({ color:0xe9cfa6, roughness:0.7, side:THREE.DoubleSide, sheen:0.4, sheenColor:new THREE.Color(0xfff6e6) });
+  function shaving(x, z, rot, s){
+    const pts = [];
+    for(let i=0;i<=80;i++){ const t = i/80, ang = t*Math.PI*3.2, rr = 0.16*(1-t*0.55)*s; pts.push(new THREE.Vector3(Math.cos(ang)*rr, Math.sin(ang)*rr + 0.17*s, t*0.12*s)); }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const g = new THREE.TubeGeometry(curve, 120, 0.012, 6, false);
+    const m = new THREE.Mesh(g, curlMat);
+    m.position.set(x, 0, z); m.rotation.y = rot; m.castShadow = true;
+    scene.add(m);
+    return m;
+  }
+  shaving(-1.05, 1.05, 0.6, 1.5);
+  shaving(-1.6, 0.35, -0.4, 1.1);
+  shaving(1.45, -0.9, 1.2, 1.2);
+
+  const target = new THREE.Vector3(0, 0.45, 0.1);
+  const mouse = { x:0, y:0, sx:0, sy:0 };
+  host.addEventListener('pointermove', e => {
+    const rct = host.getBoundingClientRect();
+    mouse.x = (e.clientX - rct.left)/rct.width*2 - 1;
+    mouse.y = (e.clientY - rct.top)/rct.height*2 - 1;
+  });
+  host.addEventListener('pointerleave', () => { mouse.x = 0; mouse.y = 0; });
+
+  function resize(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h;
+    const narrow = camera.aspect < 0.95;
+    camera.fov = narrow ? 38 : 32;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host);
+  resize();
+
+  const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  const CYCLE = 9;
+  function lift(t){
+    // 0–2.2 nahoře, 2.2–4.4 sjíždí, 4.4–7 sedí, 7–9 zvedá se
+    const p = t % CYCLE;
+    if(p < 2.2) return 1;
+    if(p < 4.4) return 1 - ease((p-2.2)/2.2);
+    if(p < 7) return 0;
+    return ease((p-7)/2);
+  }
+
+  const clock = new THREE.Clock();
+  let visible = true;
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; }).observe(host);
+
+  function frame(){
+    const t = reduce ? 1.4 : clock.getElapsedTime();
+    const up = reduce ? 0.45 : lift(t);
+    pieceB.position.y = up * 0.95;
+    pieceB.rotation.z = up * 0.04;
+    mouse.sx += (mouse.x - mouse.sx) * 0.05;
+    mouse.sy += (mouse.y - mouse.sy) * 0.05;
+    joint.rotation.y = -0.55 + Math.sin(t*0.25)*0.12 + mouse.sx*0.25;
+    const rad = 7.4;
+    const az = 0.62 + mouse.sx*0.12, el = 0.62 - mouse.sy*0.08;
+    camera.position.set(Math.sin(az)*Math.cos(el)*rad, Math.sin(el)*rad, Math.cos(az)*Math.cos(el)*rad);
+    camera.lookAt(target);
+    renderer.render(scene, camera);
+  }
+  function loop(){ if(visible) frame(); requestAnimationFrame(loop); }
+  frame();
+  host.classList.add('ready');
+  if(!reduce) requestAnimationFrame(loop);
+}
+
+try {
+  const test = document.createElement('canvas');
+  if(test.getContext('webgl2') || test.getContext('webgl')) start();
+} catch(err){
+  console.warn('3D scéna není dostupná, zobrazuji náhradní obrázek.', err);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Ševčík – výškové práce, Sobotín</title>
+<meta name="description" content="Výškové práce a rizikové kácení dřevin pomocí horolezecké techniky. Klempířské, pokrývačské a tesařské práce, střešní okna, shazování sněhu, topné kabely Cord.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--ink:#0b2447;--blue:#1f5fbf;--sky:#cfe3f7;--ice:#eef5fd;--line:rgba(11,36,71,.16);--hot:#ff7a3d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--ice);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.demo{background:var(--ink);color:#dbe9fb;text-align:center;font-size:13.5px;line-height:1.3;padding:7px 12px}
+.hd{position:absolute;z-index:5;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,4vw,56px)}
+.logo{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.logo i svg{width:18px;height:18px}
+.hdcall{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.hdcall:hover{background:var(--blue)}
+.stage{position:relative;height:min(92vh,780px);min-height:560px;overflow:hidden;background:linear-gradient(180deg,#9fc4ec 0%,#cfe3f7 46%,#eaf3fc 78%,#f6faff 100%)}
+.stage::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(238,245,253,0),var(--ice));pointer-events:none;z-index:1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.stage .fb{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:flex-end}
+.nogl .stage .fb{display:flex}
+.fb svg{width:min(70%,760px);height:auto;margin:0 4% 4% 0}
+.panel{position:absolute;z-index:4;left:clamp(16px,4vw,56px);bottom:clamp(20px,6vh,56px);width:min(540px,46vw);padding:clamp(22px,2.6vw,36px);border-radius:26px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 70px rgba(11,36,71,.18)}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+h1{font-family:'Sora',sans-serif;font-size:clamp(38px,4.8vw,66px);line-height:1.02;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
+.sub{font-family:'Sora',sans-serif;font-weight:300;font-size:clamp(22px,2.4vw,32px);margin:0 0 14px;color:var(--blue)}
+.panel p{margin:0 0 18px}
+.tel{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:6px 26px;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(24px,2.8vw,34px);box-shadow:0 14px 30px rgba(11,36,71,.3);transition:background .2s,transform .2s;max-width:100%;white-space:nowrap}
+.tel:hover{background:var(--blue);transform:translateY(-2px)}
+.tel svg{width:26px;height:26px;flex:none}
+.rate{margin-top:14px;font-size:15px;color:#35507a;display:flex;gap:8px;align-items:center}
+.rate b{color:var(--ink)}
+.star{color:#f4a300;font-size:18px;letter-spacing:2px}
+section{padding:clamp(52px,7vw,100px) 0}
+.pad{padding-inline:clamp(16px,4vw,56px)}
+.sech{max-width:1240px;margin:0 auto 28px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+h2{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(30px,4vw,52px);line-height:1.06;margin:0;letter-spacing:-.015em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:8px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{background:var(--ink);color:#fff}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(16px,4vw,56px) 28px max(clamp(16px,4vw,56px),calc((100vw - 1240px)/2));scroll-padding-left:max(clamp(16px,4vw,56px),calc((100vw - 1240px)/2));scrollbar-width:thin}
+.job{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:#fff;border-radius:22px;padding:26px 24px 28px;box-shadow:0 2px 0 var(--line),0 20px 40px rgba(11,36,71,.08);display:flex;flex-direction:column;gap:12px;min-height:240px;position:relative;overflow:hidden}
+.job::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(31,95,191,.16),transparent 70%)}
+.job .ic{width:52px;height:52px;border-radius:16px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.job .ic svg{width:28px;height:28px}
+.job h3{font-family:'Sora',sans-serif;font-size:21px;line-height:1.2;margin:4px 0 0;font-weight:700}
+.job p{margin:0;color:#35507a;font-size:16.5px}
+.job.hot .ic{background:var(--hot)}
+.contact{background:linear-gradient(180deg,var(--ice),#dbe8f7)}
+.cwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:stretch}
+.cbox{background:var(--ink);color:#e7f0fc;border-radius:30px;padding:clamp(26px,3.6vw,52px);position:relative;overflow:hidden}
+.cbox::before{content:"";position:absolute;right:-90px;bottom:-110px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 80px rgba(255,255,255,.025)}
+.cbox h2{color:#fff;margin-bottom:20px}
+.cbox .tel{background:#fff;color:var(--ink);box-shadow:none}
+.cbox .tel:hover{background:var(--hot);color:#fff}
+.rows{display:grid;gap:16px;margin:26px 0 22px;position:relative}
+.rows small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8fb2e3;margin-bottom:2px}
+.rows span,.rows a{font-size:20px;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid currentColor;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;background:transparent;color:inherit;position:relative}
+.cbox .btn:hover{background:#fff;color:var(--ink)}
+.fbox{background:#fff;border-radius:30px;padding:clamp(24px,3.2vw,44px);box-shadow:0 24px 50px rgba(11,36,71,.1)}
+form{display:grid;gap:14px;margin-top:18px}
+label{display:grid;gap:5px;font-size:14px;font-weight:600;color:#35507a}
+input,textarea{font:inherit;font-size:17px;color:var(--ink);padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--ice);width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:1px;border-color:var(--blue)}
+.send{background:var(--blue);color:#fff;border-color:var(--blue);min-height:54px;font-size:18px}
+.send:hover{background:var(--ink);border-color:var(--ink)}
+footer{padding:26px clamp(16px,4vw,56px) 96px;text-align:center;font-size:14px;color:#35507a;background:#dbe8f7}
+.fcall{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;background:var(--hot);color:#2b0f00;text-decoration:none;font-weight:700;font-size:18px;box-shadow:0 12px 26px rgba(11,36,71,.35)}
+.fcall svg{width:22px;height:22px}
+@media(max-width:900px){
+  .stage{height:auto;min-height:0;display:flex;flex-direction:column}
+  .stage canvas{position:relative;height:min(70vw,420px);min-height:300px;order:0}
+  .stage .fb{position:relative;height:300px}
+  .panel{position:relative;left:auto;bottom:auto;width:auto;margin:-60px 16px 0;order:1}
+  .hd{position:relative;background:linear-gradient(180deg,#9fc4ec,#9fc4ec)}
+  .cwrap{grid-template-columns:minmax(0,1fr)}
+  .fcall{display:inline-flex}
+  .arrows{display:none}
+  .stage{background:linear-gradient(180deg,#9fc4ec 0,#cfe3f7 40%,#eef5fd 100%)}
+}
+@media(max-width:520px){
+  body{font-size:17px}
+  .hdcall{display:none}
+  .tel{padding:6px 14px;gap:8px;font-size:23px;width:100%;justify-content:center}
+  .tel svg{width:22px;height:22px}
+  .logo{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: David Ševčík – výškové práce – návrh k nezávaznému posouzení</div>
+
+<div style="position:relative">
+<header class="hd">
+  <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 9l6-6 6 6M5 21h14"/></svg></i>David Ševčík</a>
+  <a class="hdcall" href="tel:+420605135244">Zavolat 605 135 244</a>
+</header>
+<div class="stage" id="stage" role="img" aria-label="Trojrozměrná scéna: zasněžená střecha se střešním oknem a topným kabelem, vedle smrk s lanem a karabinou">
+  <canvas id="c"></canvas>
+  <div class="fb" aria-hidden="true">
+    <svg viewBox="0 0 520 330"><ellipse cx="260" cy="300" rx="240" ry="22" fill="#fff"/><path d="M150 140 L300 60 L450 140 Z" fill="#2b3a52"/><path d="M150 140 L300 60 L450 140 L430 128 L300 74 L170 128Z" fill="#fff"/><rect x="170" y="140" width="260" height="130" rx="6" fill="#e7ecf3"/><path d="M70 280 L110 150 L150 280Z M80 220 L110 120 L140 220Z M88 170 L110 70 L132 170Z" fill="#2f5d44"/><path d="M110 70 L116 40" stroke="#f26b3a" stroke-width="4"/><path d="M180 90 q-30 70 -4 120" stroke="#f26b3a" stroke-width="5" fill="none"/></svg>
+  </div>
+  <div class="panel">
+    <span class="tag">Výškové práce · rizikové kácení</span>
+    <h1>David Ševčík</h1>
+    <div class="sub">výškové práce</div>
+    <p>Provádíme výškové práce i rizikové kácení dřevin pomocí horolezecké techniky.</p>
+    <a class="tel" href="tel:+420605135244"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>+420 605 135 244</a>
+    <div class="rate"><span class="star" aria-hidden="true">★★★★★</span><span><b>100 % spokojenosti</b> · 1 hodnocení na Firmy.cz</span></div>
+  </div>
+</div>
+</div>
+
+<main>
+<section id="sluzby">
+  <div class="sech pad" style="padding-inline:clamp(16px,4vw,56px)">
+    <div><span class="eyebrow">Čemu se věnujeme</span><h2>Práce ve výšce i na střeše</h2></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Předchozí">←</button><button type="button" id="next" aria-label="Další">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Nabídka služeb – posouvejte do stran">
+    <article class="job"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.4"/><path d="M12 8.5V20M8 12h8M12 20l-3 2M12 20l3 2"/></svg></div><h3>Výškové práce</h3><p>Tam, kam se běžně nedostanete, se dostaneme po laně.</p></article>
+    <article class="job"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6h-5v5h-2v-5H6l4-6H7z"/></svg></div><h3>Rizikové kácení dřevin</h3><p>Pomocí horolezecké techniky, i tam, kam se strom nedá pokácet obvyklým způsobem.</p></article>
+    <article class="job"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M12 4v8"/></svg></div><h3>Klempířské práce</h3><p>Klempířské práce na střechách a jejich okolí.</p></article>
+    <article class="job"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13L12 4l10 9M5 11v9h14v-9M9 20v-5h6v5"/></svg></div><h3>Pokrývačské práce</h3><p>Pokrývačské práce, které navazují na práci ve výšce.</p></article>
+    <article class="job"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L21 8M3 8l18 12M4 4h16"/></svg></div><h3>Tesařské práce</h3><p>Tesařské práce včetně konstrukcí střech.</p></article>
+    <article class="job"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M5 12h14M12 4v16"/></svg></div><h3>Střešní okna</h3><p>Montujeme střešní okna.</p></article>
+    <article class="job"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M9 3l3 2 3-2M9 21l3-2 3 2"/></svg></div><h3>Shazování sněhu</h3><p>Sníh ze střechy sundáme bezpečně, bez žebříků a lešení.</p></article>
+    <article class="job hot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2 8 3-8 3 8 2-8h4M3 18h18"/></svg></div><h3>Topné kabely Cord</h3><p>Nabízíme distribuci a montáž topných kabelů značky Cord.</p></article>
+  </div>
+</section>
+
+<section class="contact pad" id="kontakt">
+  <div class="cwrap">
+    <div class="cbox">
+      <span class="eyebrow" style="color:#8fb2e3">Kontakt</span>
+      <h2>Zavolejte nebo napište</h2>
+      <a class="tel" href="tel:+420605135244"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>+420 605 135 244</a>
+      <div class="rows">
+        <div><small>E-mail</small><a href="mailto:bvkrouzku@seznam.cz">bvkrouzku@seznam.cz</a></div>
+        <div><small>Adresa</small><span>Sobotín 164, 788 16</span></div>
+        <div><small>Hodnocení</small><span>100 % spokojenosti · 1 hodnocení na Firmy.cz</span></div>
+      </div>
+      <a class="btn" href="https://mapy.cz/zakladni?q=Sobot%C3%ADn%20164%2C%20788%2016" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>
+    </div>
+    <div class="fbox">
+      <span class="eyebrow">Poptávka</span>
+      <h2 style="font-size:clamp(26px,3vw,38px)">Napište, o co jde</h2>
+      <form id="f">
+        <label>Jméno<input name="jm" required autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>Zpráva<textarea name="msg" required placeholder="Např. kácení stromu, střešní okno, sníh na střeše…"></textarea></label>
+        <button class="btn send" type="submit">Otevřít e-mail s poptávkou</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>David Ševčík – výškové práce · Sobotín 164, 788 16</footer>
+<a class="fcall" href="tel:+420605135244" aria-label="Zavolat +420 605 135 244"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+(function(){
+  var f=document.getElementById('f'),rail=document.getElementById('rail');
+  document.getElementById('next').addEventListener('click',function(){rail.scrollBy({left:324,behavior:'smooth'});});
+  document.getElementById('prev').addEventListener('click',function(){rail.scrollBy({left:-324,behavior:'smooth'});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    var body='Jméno: '+d.get('jm')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('msg');
+    location.href='mailto:bvkrouzku@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('c');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'low-power'}); }
+catch(err){ document.documentElement.classList.add('nogl'); }
+
+if(renderer){
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.9;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
+
+  scene.add(new THREE.HemisphereLight(0xe3f0ff,0xffffff,.9));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.6);
+  sun.position.set(-5, 9, 7); sun.castShadow = true;
+  sun.shadow.mapSize.set(1536,1536); sun.shadow.radius = 6; sun.shadow.bias = -0.0003;
+  Object.assign(sun.shadow.camera,{left:-8,right:8,top:7,bottom:-7,near:1,far:30});
+  scene.add(sun);
+
+  const cast = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+  const rbox = (w,h,d,mat,r=0.04) => cast(new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r), mat));
+
+  const snowMat = new THREE.MeshStandardMaterial({color:0xf7fbff, roughness:.92});
+  const slateMat = new THREE.MeshStandardMaterial({color:0x2a3b55, roughness:.6, metalness:.1});
+  const wallMat = new THREE.MeshStandardMaterial({color:0xe9eef5, roughness:.85});
+  const brickMat = new THREE.MeshStandardMaterial({color:0x9a5a44, roughness:.9});
+  const metalMat = new THREE.MeshStandardMaterial({color:0xdfe5ec, roughness:.25, metalness:1});
+  const glassMat = new THREE.MeshPhysicalMaterial({color:0x8fc0f2, roughness:.04, metalness:.1, clearcoat:1, clearcoatRoughness:.04, envMapIntensity:1.6});
+  const frameMat = new THREE.MeshStandardMaterial({color:0x1b2a40, roughness:.5, metalness:.4});
+  const cableMat = new THREE.MeshStandardMaterial({color:0xff7a3d, roughness:.4, emissive:0xff5a1f, emissiveIntensity:.35});
+  const ropeMat = new THREE.MeshStandardMaterial({color:0xf26b3a, roughness:.7});
+  const spruceMat = new THREE.MeshStandardMaterial({color:0x2d5a45, roughness:.9});
+  const trunkMat = new THREE.MeshStandardMaterial({color:0x5a3d2b, roughness:.9});
+
+  scene.fog = new THREE.Fog(0xd9e8f7, 16, 46);
+  const root = new THREE.Group(); scene.add(root);
+
+  // ground
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(60,64), new THREE.MeshStandardMaterial({color:0xffffff, roughness:1, emissive:0xbcd3ec, emissiveIntensity:.45}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -1.2; ground.receiveShadow = true; root.add(ground);
+
+  // house
+  const house = new THREE.Group(); root.add(house);
+  const walls = rbox(4.9,1.2,4.0,wallMat,.05); walls.position.y = -.6; house.add(walls);
+  const H = 1.7, halfD = 2.1, L = Math.hypot(H, halfD), alpha = Math.atan2(H, halfD);
+  const gShape = new THREE.Shape(); gShape.moveTo(-2.0,0); gShape.lineTo(2.0,0); gShape.lineTo(0,H-.08); gShape.closePath();
+  [-2.4,2.4].forEach(x=>{
+    const g = cast(new THREE.Mesh(new THREE.ExtrudeGeometry(gShape,{depth:.14,bevelEnabled:false}), wallMat));
+    g.rotation.y = Math.PI/2; g.position.set(x+.07,0,0); house.add(g);
+  });
+  const slopes = [];
+  [1,-1].forEach(sgn=>{
+    const s = new THREE.Group();
+    s.position.set(0,H/2,sgn*halfD/2); s.rotation.x = sgn*alpha;
+    const slab = rbox(5.3,.14,L,slateMat,.05); s.add(slab);
+    // sníh (u okapu zůstane volný pruh)
+    const snow = rbox(5.4,.26,L-.62,snowMat,.12); snow.position.set(0,.17,-.31); s.add(snow);
+    house.add(s); slopes.push(s);
+  });
+  // topný kabel v pruhu u okapu (přední střecha)
+  const front = slopes[0];
+  const zig = []; const zs = L/2 - .46, ze = L/2 - .1;
+  for(let i=0;i<=24;i++){ const x = -2.4 + i*(4.8/24); zig.push(new THREE.Vector3(x,.1, i%2?ze:zs)); }
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(zig,false,'catmullrom',.15),240,.024,8,false), cableMat);
+  cable.castShadow = true; front.add(cable);
+  // okap
+  const gutter = cast(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,5.4,16,1,true,0,Math.PI), metalMat));
+  gutter.material.side = THREE.DoubleSide; gutter.rotation.z = Math.PI/2; gutter.rotation.x = Math.PI/2*0; gutter.position.set(0,.02,L/2+.02); front.add(gutter);
+  // střešní okno
+  const win = new THREE.Group(); win.position.set(.9,.32,-.18);
+  const wf = rbox(1.0,.1,1.25,frameMat,.04); win.add(wf);
+  const gl = new THREE.Mesh(new THREE.BoxGeometry(.8,.03,1.05), glassMat); gl.position.y = .06; win.add(gl);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(.8,.04,.04), frameMat); bar.position.y = .08; win.add(bar);
+  front.add(win);
+  // komín na zadní střeše
+  const back = slopes[1];
+  const chim = rbox(.55,1.0,.55,brickMat,.04); chim.position.set(-1.2,.55,-.3); back.add(chim);
+  const chimSnow = rbox(.66,.12,.66,snowMat,.05); chimSnow.position.set(-1.2,1.1,-.3); back.add(chimSnow);
+
+  // smrk
+  const tree = new THREE.Group(); tree.position.set(3.7,-1.2,-1.9); tree.scale.setScalar(1.1); root.add(tree);
+  const trunk = cast(new THREE.Mesh(new THREE.CylinderGeometry(.14,.22,1.2,14), trunkMat)); trunk.position.y = .6; tree.add(trunk);
+  const tiers = 6;
+  for(let i=0;i<tiers;i++){
+    const r = 1.45 - i*.2, h = 1.25, y = .9 + i*.62;
+    const geo = new THREE.ConeGeometry(r,h,32,1,false);
+    const pos = geo.attributes.position;
+    for(let k=0;k<pos.count;k++){
+      const x = pos.getX(k), z = pos.getZ(k), yy = pos.getY(k);
+      if(yy < 0){ const a = Math.atan2(z,x); const f = 1 + .09*Math.sin(a*9+i) ; pos.setX(k,x*f); pos.setZ(k,z*f); pos.setY(k, yy - .12*Math.abs(Math.sin(a*4.5+i))); }
+    }
+    geo.computeVertexNormals();
+    const cone = cast(new THREE.Mesh(geo, spruceMat)); cone.position.y = y + h/2; tree.add(cone);
+    const sn = cast(new THREE.Mesh(new THREE.ConeGeometry(r*.82,h*.5,32), snowMat)); sn.position.y = y + h*.76; tree.add(sn);
+  }
+
+  // lano a karabina
+  const rope = new THREE.Group(); rope.position.set(3.65,3.0,-.45); root.add(rope);
+  const bough = cast(new THREE.Mesh(new THREE.CylinderGeometry(.045,.08,1.6,10), trunkMat)); bough.rotation.x = Math.PI/2; bough.position.set(3.65,3.05,-1.25); root.add(bough);
+  const sling = cast(new THREE.Mesh(new THREE.TorusGeometry(.08,.025,10,24), metalMat)); sling.position.set(0,.18,.02); rope.add(sling);
+  const rp = [];
+  for(let i=0;i<=12;i++){ const t=i/12; rp.push(new THREE.Vector3(Math.sin(t*5)*.07 - .08*t, .18 - t*2.9, Math.cos(t*4)*.05 - t*.1)); }
+  const ropeMesh = cast(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp),64,.04,10,false), ropeMat)); rope.add(ropeMesh);
+  const carab = new THREE.Group(); carab.position.set(-.08,-2.82,-.1); rope.add(carab);
+  const ring = cast(new THREE.Mesh(new THREE.TorusGeometry(.2,.032,14,48), metalMat)); ring.scale.set(.62,1,1); carab.add(ring);
+  const gate = cast(new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.34,8), metalMat)); gate.position.set(.12,0,0); carab.add(gate);
+  const lock = cast(new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.1,12), new THREE.MeshStandardMaterial({color:0xff7a3d,roughness:.4,metalness:.5}))); lock.position.set(.12,.06,0); carab.add(lock);
+  carab.rotation.y = .5;
+
+  // sněžení
+  const sc = document.createElement('canvas'); sc.width = sc.height = 32;
+  const sg = sc.getContext('2d'); const gr = sg.createRadialGradient(16,16,0,16,16,16);
+  gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(1,'rgba(255,255,255,0)'); sg.fillStyle = gr; sg.fillRect(0,0,32,32);
+  const COUNT = 320, sp = new Float32Array(COUNT*3), sv = new Float32Array(COUNT);
+  for(let i=0;i<COUNT;i++){ sp[i*3]=(Math.random()-.5)*16; sp[i*3+1]=Math.random()*9-1.2; sp[i*3+2]=(Math.random()-.5)*10; sv[i]=.25+Math.random()*.35; }
+  const sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.BufferAttribute(sp,3));
+  const flakes = new THREE.Points(sgeo, new THREE.PointsMaterial({map:new THREE.CanvasTexture(sc),size:.16,transparent:true,depthWrite:false,opacity:.9}));
+  scene.add(flakes);
+
+  const wide = () => innerWidth > 900;
+  function resize(){
+    const w = stage.clientWidth, h = wide() ? stage.clientHeight : canvas.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h;
+    const k = Math.max(1.4, 2.0/camera.aspect) * (wide()?1.12:1);
+    camera.position.set(7.2*k, 3.3*k, 9.6*k);
+    camera.lookAt(.4,1.1,0);
+    camera.clearViewOffset();
+    if(wide()) camera.setViewOffset(w,h,-w*.165,0,w,h);
+    camera.updateProjectionMatrix();
+    root.scale.setScalar(wide()?1:1.0);
+  }
+  new ResizeObserver(resize).observe(stage); addEventListener('resize',resize); resize();
+
+  const m = {x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{ m.tx = e.clientX/innerWidth*2-1; m.ty = e.clientY/innerHeight*2-1; },{passive:true});
+  let visible = true;
+  new IntersectionObserver(es=>{ visible = es[0].isIntersecting; }).observe(stage);
+  const clock = new THREE.Clock();
+  const dt0 = {t:0};
+
+  function draw(){
+    const t = reduce ? 1.2 : clock.getElapsedTime();
+    const dt = Math.min(.05, t - dt0.t); dt0.t = t;
+    m.x += (m.tx-m.x)*.05; m.y += (m.ty-m.y)*.05;
+    root.rotation.y = -.35 + m.x*.22 + (reduce?0:Math.sin(t*.15)*.06);
+    root.position.y = -m.y*.1;
+    rope.rotation.z = Math.sin(t*.9)*.05; rope.rotation.x = Math.sin(t*.7+1)*.03;
+    carab.rotation.y = .5 + Math.sin(t*.6)*.5;
+    if(!reduce){
+      const p = sgeo.attributes.position;
+      for(let i=0;i<COUNT;i++){
+        let y = p.getY(i) - sv[i]*dt; if(y < -1.2) y = 7.8;
+        p.setY(i,y); p.setX(i, p.getX(i) + Math.sin(t+i)*.002);
+      }
+      p.needsUpdate = true;
+    }
+    renderer.render(scene,camera);
+  }
+  if(reduce) draw(); else renderer.setAnimationLoop(()=>{ if(visible) draw(); });
+}
+</script>
+</body>
+</html>

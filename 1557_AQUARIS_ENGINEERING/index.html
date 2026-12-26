@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AQUARIS ENGINEERING, s.r.o. – zámečnické práce | Olomouc</title>
+<meta name="description" content="Zámečnické práce v Olomouci. AQUARIS ENGINEERING, s.r.o., Barákova 283/4, Olomouc-Hodolany. Tel. +420 602 784 769.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#e2401c;--red2:#c93113;--ink:#101010;--grey:#eeeeea;--mid:#6d6d68}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1.05rem;line-height:1.65;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1;letter-spacing:-.03em;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.strip{background:var(--ink);color:#fff;text-align:center;font-size:.78rem;padding:.55rem 1rem}
+.hero{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;min-height:calc(100svh - 34px)}
+.left{background:var(--red);color:#fff;padding:clamp(1.2rem,3vw,2.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:700;font-size:.95rem}
+.top a.call{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;background:#fff;color:var(--red2);text-decoration:none;font-weight:700;border-radius:2px}
+.left h1{font-size:clamp(2.4rem,4.6vw,4.4rem);margin:2rem 0 1.4rem}
+.left p{font-size:1.15rem;max-width:25rem;margin:0 0 1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 1.6rem;font:700 1.05rem 'Schibsted Grotesk',sans-serif;text-decoration:none;border:2px solid #fff;background:#fff;color:var(--red2);cursor:pointer;transition:background .2s,color .2s;border-radius:2px}
+.btn:hover{background:transparent;color:#fff}
+.btn.b{background:var(--ink);border-color:var(--ink);color:#fff}.btn.b:hover{background:transparent;color:var(--ink)}
+.btn.ol{background:transparent;color:#fff}.btn.ol:hover{background:#fff;color:var(--red2)}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.meta{font-size:.85rem;opacity:.9}
+.right{position:relative;background:linear-gradient(160deg,#f6f6f3,#e4e4df);min-height:520px}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{display:none;position:absolute;inset:16%;width:68%;height:68%}
+#scene.nogl .fallback{display:block}
+.tag{position:absolute;left:1.4rem;bottom:1.2rem;font-size:.8rem;color:var(--mid);z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.row{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.num{font:800 clamp(4rem,10vw,8rem)/.85 'Bricolage Grotesque';color:var(--red);letter-spacing:-.05em}
+h2{font-size:clamp(1.9rem,4vw,3.2rem);margin-bottom:1.2rem}
+.rule{height:6px;width:72px;background:var(--red);margin:0 0 1.4rem}
+.ppl{columns:2;column-gap:2.5rem;color:#2a2a28}
+.ppl p{margin:0 0 1rem;break-inside:avoid}
+.contact{background:var(--grey)}
+.cgrid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,6rem)}
+.tel{display:block;font:800 clamp(1.9rem,4.6vw,3.4rem)/1.05 'Bricolage Grotesque';letter-spacing:-.03em;text-decoration:none;color:var(--red);margin:.4rem 0 1.2rem;white-space:nowrap}
+address{font-style:normal}
+a.l{font-weight:700;text-decoration-thickness:2px;text-decoration-color:var(--red);text-underline-offset:3px;word-break:break-word}
+form{display:grid;gap:.9rem}
+label{font-size:.85rem;font-weight:700}
+input,textarea{display:block;width:100%;margin-top:.3rem;padding:.8rem .9rem;min-height:48px;border:2px solid var(--ink);background:#fff;border-radius:2px;font:1rem 'Schibsted Grotesk',sans-serif;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
+footer{padding:1.6rem clamp(1rem,4vw,2.5rem) 6rem;font-size:.85rem;color:var(--mid)}
+.fab{display:none}
+@media(max-width:880px){
+ .hero{grid-template-columns:1fr}
+ .right{order:-1;min-height:0;height:60svh;min-height:360px}
+ .left h1{margin-top:1rem}
+ .row,.cgrid{grid-template-columns:1fr}
+ .ppl{columns:1}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 1.5rem;background:var(--ink);color:#fff;font:700 1rem 'Schibsted Grotesk',sans-serif;text-decoration:none;align-items:center;border-radius:2px;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
+}
+@media(max-width:420px){.tel{font-size:clamp(1.5rem,8.6vw,2rem)}.top{font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: AQUARIS ENGINEERING, s.r.o. – návrh k nezávaznému posouzení</div>
+<div class="hero">
+ <div class="left">
+  <div>
+   <div class="top"><span>AQUARIS ENGINEERING, s.r.o.</span><a class="call" href="tel:+420602784769">Zavolat</a></div>
+   <h1>Zámečnické práce v Olomouci</h1>
+   <p>Řekněte nám, co potřebujete vyrobit nebo opravit, a ozveme se s řešením.</p>
+   <div class="cta"><a class="btn" href="tel:+420602784769">Zavolat +420 602 784 769</a><a class="btn ol" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="meta">Barákova 283/4 · 779 00 Olomouc, Hodolany</div>
+ </div>
+ <div class="right">
+  <div id="scene" role="img" aria-label="Trojrozměrný model ocelové příhradové konstrukce na dvou sloupech">
+   <svg class="fallback" viewBox="0 0 200 200" fill="none" stroke="#101010" stroke-width="3" aria-hidden="true"><path d="M40 150l60-90 60 90zM40 150l60 30 60-30M100 60v120"/><circle cx="100" cy="60" r="9" fill="#e2401c" stroke="none"/></svg>
+  </div>
+  <span class="tag">Model ocelové příhradové konstrukce</span>
+ </div>
+</div>
+
+<main>
+<section>
+ <div class="wrap row">
+  <div><div class="num">01</div></div>
+  <div>
+   <div class="rule"></div>
+   <h2>Zámečnické práce</h2>
+   <div class="ppl">
+    <p>Společnost AQUARIS ENGINEERING nabízí zámečnické práce. Sídlí v Olomouci v Hodolanech.</p>
+    <p>Rozsah zakázky, termín i cenu probereme po telefonu nebo e-mailem. Stačí stručně popsat, co potřebujete.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="wrap cgrid">
+  <div>
+   <div class="rule"></div>
+   <h2>Kontakt</h2>
+   <a class="tel" href="tel:+420602784769">+420 602 784 769</a>
+   <address>
+    <a class="l" href="mailto:aquaris@telecom.cz">aquaris@telecom.cz</a><br>
+    Barákova 283/4, 779 00 Olomouc, Hodolany<br>
+    <a class="l" href="https://mapy.cz/zakladni?q=Bar%C3%A1kova%20283%2F4%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+   </address>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Zpráva<textarea name="zprava" required></textarea></label>
+   <button class="btn b" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>AQUARIS ENGINEERING, s.r.o. · Barákova 283/4, 779 00 Olomouc</footer>
+<a class="fab" href="tel:+420602784769" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:aquaris@telecom.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ start(); }catch(err){ host.classList.add('nogl'); }
+function start(){
+ const test=document.createElement('canvas');
+ if(!(test.getContext('webgl2')||test.getContext('webgl'))) throw new Error('no webgl');
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=1.2;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+ const sun=new THREE.DirectionalLight(0xffffff,2); sun.position.set(5,9,6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6; sun.shadow.bias=-.0004;
+ Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30}); scene.add(sun);
+ const root=new THREE.Group(); scene.add(root);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.17})); floor.rotation.x=-Math.PI/2; floor.position.y=-2.9; floor.receiveShadow=true; scene.add(floor);
+ const steel=new THREE.MeshPhysicalMaterial({color:0xd7dde3,metalness:1,roughness:.26});
+ const tube=new THREE.MeshPhysicalMaterial({color:0xf4f4f1,metalness:.15,roughness:.4,clearcoat:.3});
+ const red=new THREE.MeshPhysicalMaterial({color:0xe2401c,metalness:.2,roughness:.28,clearcoat:.8,clearcoatRoughness:.15});
+ function sh(m){m.castShadow=m.receiveShadow=true;return m}
+ // ocelová příhradová konstrukce: pásnice, svislice, diagonály, sloupy s patními plechy
+ const items=[],Y=new THREE.Vector3(0,1,0);
+ function beam(p1,p2,w,mat,delay){
+  const d=p1.distanceTo(p2);
+  const m=sh(new THREE.Mesh(new RoundedBoxGeometry(w,d,w,3,w*.28),mat));
+  m.position.copy(p1).add(p2).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(Y,p2.clone().sub(p1).normalize());
+  root.add(m); items.push({o:m,delay});
+ }
+ function plate(x,z,y,w,h,mat,delay){
+  const m=sh(new THREE.Mesh(new RoundedBoxGeometry(w,h,w,3,.04),mat)); m.position.set(x,y,z); root.add(m); items.push({o:m,delay});
+ }
+ const L=6.4,Hh=1.3,Dd=1.3,yb=-.3,yt=yb+Hh,n=6,V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const dark=new THREE.MeshPhysicalMaterial({color:0x2b2e33,metalness:.9,roughness:.38});
+ for(const z of [-Dd/2,Dd/2]) for(const y of [yb,yt]){
+  beam(V(-L/2,y,z),V(L/2,y,z),.17,red,.15);
+ }
+ for(let i=0;i<=n;i++){
+  const x=-L/2+i*L/n, dl=.35+Math.abs(x)*.12;
+  for(const z of [-Dd/2,Dd/2]) beam(V(x,yb,z),V(x,yt,z),.1,tube,dl);
+  beam(V(x,yb,-Dd/2),V(x,yb,Dd/2),.09,tube,dl+.05);
+  beam(V(x,yt,-Dd/2),V(x,yt,Dd/2),.09,tube,dl+.05);
+  if(i<n){
+   const x2=x+L/n, up=i%2===0;
+   for(const z of [-Dd/2,Dd/2]) beam(V(x,up?yb:yt,z),V(x2,up?yt:yb,z),.075,tube,dl+.2);
+  }
+ }
+ for(const sx of [-1,1]){
+  const cx=sx*(L/2-.25);
+  for(const z of [-Dd/2+.15,Dd/2-.15]){
+   beam(V(cx,-2.75,z),V(cx,yb-.09,z),.26,steel,.05);
+   plate(cx,z,-2.8,.62,.1,dark,0);
+  }
+ }
+ root.rotation.x=.12;
+ let tx=0,ty=0,mx=0,my=0;
+ addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;});
+ function layout(){const w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; const d=w/h<1?14:12; cam.position.set(0,2.2,d); cam.updateProjectionMatrix();}
+ addEventListener('resize',layout); layout();
+ const ease=x=>1-Math.pow(1-x,3);
+ function apply(t){items.forEach(it=>{const s=ease(Math.min(1,Math.max(0,(t-it.delay)/1.1))); it.o.scale.setScalar(Math.max(s,.0001));});}
+ const clock=new THREE.Clock();
+ function draw(){
+  const t=clock.getElapsedTime(); apply(t);
+  mx+=(tx-mx)*.04; my+=(ty-my)*.04;
+  root.rotation.y=t*.18+mx*.4; root.rotation.x=.12+my*.1;
+  cam.lookAt(0,-.8,0); renderer.render(scene,cam);
+ }
+ if(reduce){ apply(99); root.rotation.y=.6; cam.lookAt(0,-.8,0); renderer.render(scene,cam); }
+ else{ renderer.setAnimationLoop(draw); }
+}
+</script>
+</body>
+</html>

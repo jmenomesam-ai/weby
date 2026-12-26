@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karel Kysela – stavební práce, Prostějov</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--blue:#1f3fd1;--ink:#111319;--line:#d9dbe1;--bg:#fbfbfa}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 "Source Serif 4",serif}
+a{color:inherit}:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+.g,h1,h2,h3,.btn,header,.strip,.num{min-height:44px;font-family:"Schibsted Grotesk",sans-serif}
+.strip{background:var(--blue);color:#fff;font-size:13px;padding:6px 24px;text-align:center}
+header{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:center;padding:14px 40px;border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:20px;letter-spacing:-.02em}header span{color:#666;font-size:15px}header a{font-weight:700;text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:680px;border-bottom:1px solid var(--line)}
+.txt{padding:56px 40px 40px;display:flex;flex-direction:column;justify-content:center;gap:36px}
+h1{font-weight:900;font-size:clamp(42px,5.6vw,80px);line-height:.98;letter-spacing:-.045em}
+h1 em{font-style:normal;color:var(--blue)}
+.txt p{margin-top:24px;max-width:28em}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 24px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border:2px solid var(--blue);white-space:nowrap}
+.btn.line{background:none;color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.stage{position:relative;background:var(--blue);min-height:460px;overflow:hidden}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:4px 20px;padding:14px 24px;color:#fff;font:500 13px "Schibsted Grotesk",sans-serif;border-top:1px solid #fff4;z-index:2}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--c);border:1px solid #fff8}
+section.s{display:grid;grid-template-columns:5fr 7fr;border-bottom:1px solid var(--line)}
+section.s>h2{padding:48px 40px;font-size:clamp(28px,3vw,42px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.list{list-style:none;border-left:1px solid var(--line);counter-reset:n}
+.list li{counter-increment:n;display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.2fr);align-items:baseline;gap:14px;padding:20px 32px;border-bottom:1px solid var(--line);transition:background .2s,color .2s}
+.list li:last-child{border:0}.list li:hover{background:var(--blue);color:#fff}
+.list li::before{content:counter(n,decimal-leading-zero);font:500 15px "Schibsted Grotesk",sans-serif;color:var(--blue)}.list li:hover::before{color:#fff}
+.list h3{font-size:20px;letter-spacing:-.01em}
+.c{background:var(--ink);color:#fff}
+.c .box{padding:48px 40px;border-left:1px solid #fff2}
+.num{display:inline-block;font-weight:900;font-size:clamp(30px,5.6vw,76px);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;line-height:1.2}
+.c .btn.line{color:#fff;border-color:#fff}
+footer{padding:22px 40px;font:500 14px "Schibsted Grotesk",sans-serif;color:#555}
+.float{display:none}
+@media(max-width:900px){.hero,section.s{grid-template-columns:1fr}.txt{padding:34px 20px}.stage{min-height:500px}header{padding:12px 20px;grid-template-columns:1fr}header span,header a{display:none}
+section.s>h2{padding:34px 20px 20px}.list,.c .box{border-left:0}.list li{grid-template-columns:36px 1fr;padding:16px 20px}.list li p{grid-column:2}.c .box{padding:20px 20px 40px}footer{padding:22px 20px}
+.float{display:flex;justify-content:center;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;box-shadow:0 6px 20px #0005;border-color:#fff}body{padding-bottom:84px}}
+@media(max-width:560px){.row .btn{width:100%;justify-content:center}.stage{min-height:440px}}
+.list{display:grid;grid-template-columns:1fr 1fr;align-content:start}.list li:nth-child(-n+3),.list li:last-child{grid-column:1/-1}.list li:nth-child(n+4){grid-template-columns:36px 1fr}.list li:nth-child(4),.list li:nth-child(6){border-right:1px solid var(--line)}
+@media(max-width:700px){.list{grid-template-columns:1fr}.list li:nth-child(n){grid-column:1;border-right:0}}
+</style></head><body>
+<div class="strip">Ukázka nového webu: Karel Kysela - stavební práce – návrh k nezávaznému posouzení</div>
+<header><b>Karel Kysela</b><span>Stavební práce · Prostějov</span><a href="tel:+420773166200">+420 773 166 200</a></header>
+<main>
+<div class="hero"><div class="txt"><div><h1>Od bourání po <em>poslední spáru.</em></h1><p>Zednické, obkladačské, sádrokartonové a podlahářské práce, omítky, malby a nátěry, zateplení fasád i kompletní rekonstrukce bytového jádra.</p></div>
+<div class="row"><a class="btn" href="tel:+420773166200">Zavolat +420 773 166 200</a><a class="btn line" href="#prace">Přehled prací</a></div></div>
+<div class="stage" id="stage"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><path d="M90 90h60v150H90z" fill="#b8573a"/><path d="M90 120h60M90 150h60M90 180h60M90 210h60M120 90v30M120 150v30M120 210v30"/><path d="M165 70h60v150h-60z" fill="#e0a23a"/><path d="M165 120h60M165 170h60"/><path d="M240 50h60v150h-60z" fill="#2f8f83"/><path d="M270 50v150M240 80h60M240 110h60M240 140h60M240 170h60"/><path d="M60 250h280"/></g></svg>
+<div class="legend"><span><i style="--c:#b8573a"></i>zdivo</span><span><i style="--c:#c9c4bb"></i>omítka</span><span><i style="--c:#e0a23a"></i>zateplení</span><span><i style="--c:#eee"></i>sádrokarton</span><span><i style="--c:#2f8f83"></i>obklad a dlažba</span></div></div></div>
+<section class="s" id="prace"><h2>Jedno číslo na celou stavbu</h2><ol class="list">
+<li><h3>Bytové jádro</h3><p>Kompletní rekonstrukce bytového jádra.</p></li>
+<li><h3>Zednické práce a omítky</h3><p>Zdění, opravy a ruční omítky.</p></li>
+<li><h3>Obklady a dlažby</h3><p>Obkladačské práce, dlažby uvnitř i venku.</p></li>
+<li><h3>Sádrokarton</h3></li>
+<li><h3>Podlahy</h3></li>
+<li><h3>Zateplení fasád</h3></li>
+<li><h3>Malby a nátěry</h3></li>
+<li><h3>Bourání a výkopy</h3></li></ol></section>
+<section class="s c" id="kontakt"><h2>Zavolejte a popište, co potřebujete</h2><div class="box"><a class="num" href="tel:+420773166200">+420 773 166 200</a>
+<p style="margin:14px 0 26px">Karel Kysela<br>Jana Zrzavého 4030/13, 796 04 Prostějov</p>
+<div class="row"><a class="btn" href="tel:+420773166200">Zavolat</a><a class="btn line" href="https://mapy.cz/zakladni?q=Jana%20Zrzav%C3%A9ho%204030%2F13%2C%20796%2004%20Prost%C4%9Bjov" target="_blank" rel="noopener">Adresa na Mapy.cz</a></div></div></section>
+</main>
+<footer>Karel Kysela - stavební práce · Prostějov</footer>
+<a class="btn float" href="tel:+420773166200">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+try{
+const el=document.getElementById('stage');
+const gl=new THREE.WebGLRenderer({antialias:true,alpha:true});gl.setPixelRatio(Math.min(devicePixelRatio,1.5));gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;gl.toneMapping=THREE.ACESFilmicToneMapping;
+const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(26,1,.1,100);
+const L=new THREE.DirectionalLight(0xffffff,2);L.position.set(6,9,7);L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=6;L.shadow.bias=-.0005;Object.assign(L.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sc.add(L);
+const M=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,envMapIntensity:.55});
+const root=new THREE.Group();sc.add(root);
+const rb=(w,h,d,r=.02)=>new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2,h/2,d/2));
+function add(g,m,x,y,z,p){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+const layers=[0,1,2,3,4].map(()=>{const g=new THREE.Group();root.add(g);return g});
+const W=3,H=2.8;
+// 0 zdivo
+const br=['#b8573a','#a94c32','#c4654a','#b25036'].map(c=>M(c,.9));
+add(rb(W,H,.26,.02),M('#d8d0c2',1),0,H/2,-.02,layers[0]);
+for(let r=0;r<10;r++)for(let i=-1;i<5;i++){const w=.73,x0=-W/2+i*.75+(r%2?.375:0),a=Math.max(-W/2,x0),b=Math.min(W/2,x0+w);if(b-a>.08)add(rb(b-a,.25,.34,.035),br[(r*7+i*3+20)%4],(a+b)/2,.14+r*.28,0,layers[0])}
+// vrstvy se schodovite odhaluji
+function slab(g,w,d,m,r=.025){return add(rb(w,H,d,r),m,-W/2+w/2,H/2,0,g)}
+slab(layers[1],2.55,.09,M('#c9c4bb',1));
+// 2 polystyren s hmozdinkami
+const eps=M('#e0a23a',.95);
+for(let r=0;r<4;r++)for(let c=0;c<3;c++){const w=.68,x=-W/2+c*w+w/2;if(x>-W/2+2.05)continue;add(rb(w-.015,H/4-.015,.2,.025),eps,x,r*H/4+H/8,0,layers[2]);const d=add(new THREE.CylinderGeometry(.06,.06,.03,28),M('#f3efe6',.5),x,r*H/4+H/8,.11,layers[2]);d.rotation.x=Math.PI/2}
+// 3 sadrokarton
+const pl=M('#eeece6',.85);slab(layers[3],1.5,.08,pl);
+for(let y=.3;y<H;y+=.45)for(const x of[-1.37,-.78,-.12]){const s=add(new THREE.CylinderGeometry(.025,.025,.012,16),M('#4a4d55',.4,.8),x,y,.046,layers[3]);s.rotation.x=Math.PI/2}
+// 4 obklad
+const tm=['#2f8f83','#2a8378','#359b8e'].map(c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.12,clearcoat:1,envMapIntensity:.9}));
+slab(layers[4],1,.05,M('#e8e4da',1),.01);
+for(let r=0;r<9;r++)for(let c=0;c<3;c++)add(rb(.315,.295,.07,.028),tm[(r*2+c)%3],-W/2+.17+c*.33,.156+r*.311,.04,layers[4]);
+// dlazba a podklad
+const floor=new THREE.Group();root.add(floor);
+add(rb(4.4,.22,3.6,.05),M('#c9c4bb',1),0,-.16,.6,floor);
+const f1=M('#f2efe8',.3),f2=M('#22252e',.35);
+for(let i=0;i<7;i++)for(let j=0;j<5;j++)if(i+j<9)add(rb(.59,.05,.59,.012),(i+j)%2?f1:f2,-1.83+i*.61,-.02,-.6+j*.61,floor);
+// zednicka lzice
+const tr=new THREE.Group();root.add(tr);
+const s=new THREE.Shape();s.moveTo(-.42,0);s.lineTo(.18,.22);s.quadraticCurveTo(.28,.24,.28,.14);s.lineTo(.28,-.14);s.quadraticCurveTo(.28,-.24,.18,-.22);s.closePath();
+const blade=add(new THREE.ExtrudeGeometry(s,{depth:.02,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3}),M('#e8ebf0',.4,.55),0,0,0,tr);blade.rotation.x=-Math.PI/2;
+const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(.1,.02,0),new THREE.Vector3(.2,.18,0),new THREE.Vector3(.34,.2,0)]);
+add(new THREE.TubeGeometry(curve,20,.025,12),M('#8d939d',.3,1),0,0,0,tr);
+add(new THREE.CapsuleGeometry(.065,.34,8,24),M('#e8742c',.45),.56,.2,0,tr).rotation.z=Math.PI/2;
+tr.position.set(.95,.1,1.25);tr.rotation.y=-.35;tr.scale.setScalar(1.5);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const gap=[0,.34,.7,1.08,1.46];
+function draw(t){
+ const o=.86+.14*Math.cos(t*.55);
+ layers.forEach((g,i)=>{g.position.z=-.75+gap[i]*o*.85+(i?0:0);g.position.x=-i*.05*o});
+ const a=.46+Math.sin(t*.2)*.07+mx*.3,d=Math.max(14,13/cam.aspect);
+ cam.position.set(Math.sin(a)*d*.93,1.4+d*.3-my,Math.cos(a)*d*.93);cam.lookAt(.1,1.05,.1);
+ gl.render(sc,cam)}
+function fit(){const w=el.clientWidth,h=el.clientHeight;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw(0)}
+el.prepend(gl.domElement);el.querySelector('svg').style.display='none';new ResizeObserver(fit).observe(el);fit();
+if(!still){let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(el);gl.setAnimationLoop(t=>on&&draw(t/1000))}
+}catch(e){console.warn(e)}
+</script></body></html>

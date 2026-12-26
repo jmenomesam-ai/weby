@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ing. Petr Palát – malířské a lakýrnické práce | Přáslavice</title>
+<meta name="description" content="Malířské a lakýrnické práce. Přáslavice. Tel. +420 776 248 168.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cream:#f8eedb;--sand:#efdcb8;--terra:#c4623a;--terra2:#a24a28;--olive:#6b7a3a;--olive2:#4d5a28;--brown:#3b2a20;--sea:#2f6f86;--mute:#7a6652}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,sans-serif;font-size:1.08rem;line-height:1.65;color:var(--brown);background:var(--cream);overflow-x:hidden;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:8px}
+.ribbon{background:var(--olive2);color:#eef0d8;font-size:.78rem;text-align:center;padding:.42rem 1rem}
+.ribbon b{color:#fff;font-weight:700}
+.hero{position:relative;min-height:calc(100svh - 30px);min-height:max(660px,calc(100svh - 30px));display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(180deg,#f9d9a8 0%,#f6e6c6 38%,#efdcb8 100%)}
+#scene{position:absolute;inset:0;z-index:1}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s}
+#scene.ok .fb{opacity:0;pointer-events:none}
+header{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem clamp(1rem,4vw,3.5rem)}
+.logo{font-family:'Fraunces',serif;font-weight:800;font-size:1.4rem;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--terra)}
+.tel{display:inline-flex;align-items:center;gap:.4rem;min-height:46px;padding:.4rem 1.2rem;border-radius:99px;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:700;white-space:nowrap;transition:.2s}
+.tel:hover{background:var(--terra)}
+.card{position:relative;z-index:3;margin:0 0 clamp(1.5rem,5vh,3.5rem) clamp(1rem,4vw,3.5rem);max-width:520px;background:rgba(248,238,219,.93);backdrop-filter:blur(10px);border-radius:200px 200px 28px 28px;padding:clamp(3rem,7vw,5rem) clamp(1.6rem,3vw,2.6rem) clamp(1.8rem,3vw,2.4rem);box-shadow:0 30px 60px -20px rgba(80,40,10,.4);border:2px solid #fff6}
+.eb{display:block;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);font-weight:700;margin-bottom:.8rem}
+h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(2.2rem,4.8vw,3.5rem);line-height:1.04;letter-spacing:-.025em;text-align:center;margin-bottom:1rem}
+h1 em{font-weight:500;color:var(--terra)}
+.lead{text-align:center;font-size:1.15rem;color:#5a4636;margin-bottom:1.5rem}
+.btns{display:flex;flex-direction:column;gap:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.8rem 1.6rem;border-radius:99px;font-weight:700;font-size:1.08rem;text-decoration:none;font-family:inherit;border:2px solid var(--brown);transition:.2s;cursor:pointer}
+.btn.fill{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.fill:hover{background:var(--terra2);border-color:var(--terra2)}
+.btn.out:hover{background:var(--sand)}
+section{padding:clamp(3.5rem,8vw,6.5rem) clamp(1rem,4vw,3.5rem)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:.8rem}
+.tilebar{height:16px;background:repeating-linear-gradient(90deg,var(--terra) 0 26px,var(--sand) 26px 34px,var(--olive) 34px 60px,var(--sand) 60px 68px)}
+.arches{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2.5rem);margin-top:2.5rem}
+.arc{border-radius:999px 999px 24px 24px;padding:clamp(3.5rem,8vw,6rem) clamp(1.5rem,3vw,2.5rem) 2.2rem;text-align:center;position:relative}
+.arc.a{background:linear-gradient(180deg,#e4a77f,#f2cfa8);}
+.arc.b{background:linear-gradient(180deg,#b9c27d,#dfe3b3)}
+.arc h3{font-family:'Fraunces',serif;font-size:1.8rem;line-height:1.1;margin-bottom:.5rem}
+.arc p{max-width:20rem;margin:0 auto}
+.arc .sun{position:absolute;left:50%;top:1.8rem;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7e0,#e9b25a)}
+.arc.b .sun{background:radial-gradient(circle at 35% 30%,#f4f6d8,#7a8a3a)}
+.contact{background:var(--olive2);color:#f5f0dc;position:relative}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.contact h2{color:#fff}
+.call{display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:84px;padding:1rem 2rem;border-radius:99px;background:var(--cream);color:var(--brown);font-family:'Fraunces',serif;font-weight:800;font-size:clamp(1.5rem,5.8vw,2.5rem);text-decoration:none;white-space:nowrap;box-shadow:0 20px 40px rgba(0,0,0,.3);transition:.2s;margin:1rem 0}
+.call:hover{transform:scale(1.03);background:#fff}
+.info{display:grid;gap:1.2rem;border:2px solid #fff4;border-radius:28px;padding:1.8rem}
+.info small{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#d7dbab}
+.info a{text-underline-offset:4px}
+footer{background:var(--brown);color:#cfbfa8;text-align:center;font-size:.85rem;padding:1.5rem 1rem 6rem}
+.fab{display:none}
+@media(max-width:860px){
+ .hero{display:block;min-height:0}
+ #scene{position:relative;height:58svh;min-height:360px}
+ .card{margin:-3.5rem 1rem 2rem;max-width:none;padding-top:3.2rem}
+ header{position:absolute}
+ .arches,.contact .wrap{grid-template-columns:1fr}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 1.5rem;align-items:center;gap:.5rem;border-radius:99px;background:var(--terra);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+}
+@media(max-width:400px){.logo{font-size:1.1rem}.tel{padding:.3rem .8rem;font-size:.9rem}.call{padding:1rem .8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Ukázka nového webu: <b>Ing. Petr Palát</b> – návrh k nezávaznému posouzení</div>
+<main>
+<div class="hero">
+ <header>
+  <a class="logo" href="#">Petr <span>Palát</span></a>
+  <a class="tel" href="tel:+420776248168">☎ 776 248 168</a>
+ </header>
+ <div id="scene" role="img" aria-label="Trojrozměrný model středomořské vily, jejíž fasáda mění barvy">
+  <div class="fb"><svg viewBox="0 0 400 300" width="60%" aria-hidden="true"><path d="M70 140 200 60 330 140z" fill="#c4623a"/><rect x="90" y="140" width="220" height="110" fill="#f3e4c6" stroke="#3b2a20" stroke-width="3"/><path d="M130 250v-50a22 22 0 0 1 44 0v50zM230 250v-50a22 22 0 0 1 44 0v50z" fill="#2f6f86"/></svg></div>
+ </div>
+ <div class="card">
+  <span class="eb">Přáslavice</span>
+  <h1>Barvy, které <em>hřejí</em> domov</h1>
+  <p class="lead">Nabídka malířských a lakýrnických prací.</p>
+  <div class="btns">
+   <a class="btn fill" href="tel:+420776248168">Zavolat 776 248 168</a>
+   <a class="btn out" href="#nabidka">Co nabízím</a>
+  </div>
+ </div>
+</div>
+<div class="tilebar" aria-hidden="true"></div>
+
+<section id="nabidka">
+ <div class="wrap">
+  <h2>Dvě řemesla pod jednou střechou</h2>
+  <p>Malíř a lakýrník v jedné osobě – zavolejte a domluvíme, co potřebujete.</p>
+  <div class="arches">
+   <div class="arc a"><span class="sun"></span><h3>Malířské práce</h3><p>Stěny, stropy a fasády v barvách, které si vyberete.</p></div>
+   <div class="arc b"><span class="sun"></span><h3>Lakýrnické práce</h3><p>Hladký, pevný povrch tam, kde ho potřebujete.</p></div>
+  </div>
+ </div>
+</section>
+<div class="tilebar" aria-hidden="true"></div>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div>
+   <h2>Ing. Petr Palát</h2>
+   <p>Nejrychleji se mnou domluvíte zakázku telefonicky.</p>
+   <a class="call" href="tel:+420776248168">☎ Zavolat 776 248 168</a>
+  </div>
+  <div class="info">
+   <div><small>Telefon</small><a href="tel:+420776248168">+420 776 248 168</a></div>
+   <div><small>Adresa</small>Přáslavice 243, 783 54<br><a href="https://mapy.cz/zakladni?q=P%C5%99%C3%A1slavice%20243%2C%20783%2054" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© Ing. Petr Palát · Přáslavice · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420776248168" aria-label="Zavolat +420 776 248 168">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+function rrect(w,h,r){const s=new THREE.Shape();const x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function ebox(w,h,d,r,bev){const g=new THREE.ExtrudeGeometry(rrect(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:10});g.translate(0,0,-d/2);return g}
+function archShape(w,h){const s=new THREE.Shape();const r=w/2;s.moveTo(-r,0);s.lineTo(-r,h-r);s.absarc(0,h-r,r,Math.PI,0,true);s.lineTo(r,0);s.closePath();return s}
+function archGeo(w,h,d,bev){const g=new THREE.ExtrudeGeometry(archShape(w,h),{depth:d,bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:2,curveSegments:20});return g}
+function roofTex(){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.fillStyle='#b9552f';x.fillRect(0,0,256,256);
+  for(let r=0;r<8;r++)for(let i=0;i<9;i++){const px=i*32+(r%2?16:0),py=r*32;const g=x.createLinearGradient(0,py,0,py+32);g.addColorStop(0,'#d0703f');g.addColorStop(1,'#9d4526');x.fillStyle=g;x.beginPath();x.moveTo(px,py);x.lineTo(px+30,py);x.lineTo(px+30,py+22);x.quadraticCurveTo(px+15,py+40,px,py+22);x.fill()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+function build(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  renderer.setClearColor(0,0);
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,80);
+  const key=new THREE.DirectionalLight(0xffe2b8,2.6);key.position.set(-5,8,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-.0004;
+  Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-5,near:1,far:30});scene.add(key);
+  const mark=(m,c=true,r=true)=>{m.castShadow=c;m.receiveShadow=r;return m};
+  const root=new THREE.Group();scene.add(root);
+  const ground=mark(new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.4,.3,80),new THREE.MeshStandardMaterial({color:0xe9cf9f,roughness:.95})),false,true);ground.position.y=-.15;root.add(ground);
+  const grass=mark(new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.7,.06,80),new THREE.MeshStandardMaterial({color:0x9aa65a,roughness:1})),false,true);grass.position.y=.02;root.add(grass);
+  const facade=new THREE.MeshStandardMaterial({color:0xf3e4c6,roughness:.9});
+  const house=new THREE.Group();root.add(house);
+  const body=mark(new THREE.Mesh(ebox(4.2,2.3,3,.04,.05),facade));body.position.set(0,1.2,0);house.add(body);
+  const annex=mark(new THREE.Mesh(ebox(2.0,1.5,2.2,.04,.05),facade));annex.position.set(-2.9,.78,.3);house.add(annex);
+  const plinth=mark(new THREE.Mesh(ebox(4.3,.22,3.1,.02,.02),new THREE.MeshStandardMaterial({color:0xcdb590,roughness:.9})));plinth.position.set(0,.14,0);house.add(plinth);
+  // střecha
+  const rt=roofTex();rt.repeat.set(3,2);
+  const roofMat=new THREE.MeshStandardMaterial({map:rt,roughness:.6});
+  const roof=mark(new THREE.Mesh(new THREE.ConeGeometry(1,1,4,1,false),roofMat));roof.rotation.y=Math.PI/4;roof.scale.set(3.55,1.25,2.55);roof.position.set(0,2.35+.62,0);house.add(roof);
+  const roof2=mark(new THREE.Mesh(new THREE.ConeGeometry(1,1,4,1,false),roofMat));roof2.rotation.y=Math.PI/4;roof2.scale.set(1.75,.8,1.95);roof2.position.set(-2.9,1.53+.4,.3);house.add(roof2);
+  const chim=mark(new THREE.Mesh(ebox(.4,.9,.4,.03,.02),new THREE.MeshStandardMaterial({color:0xd9a37a,roughness:.9})));chim.position.set(.9,3.3,-.3);house.add(chim);
+  const cap=mark(new THREE.Mesh(ebox(.52,.08,.52,.02,.01),new THREE.MeshStandardMaterial({color:0x8c4a2c})));cap.position.set(.9,3.8,-.3);house.add(cap);
+  // okna a dveře
+  const glass=new THREE.MeshPhysicalMaterial({color:0x2f6f86,roughness:.1,metalness:.2,clearcoat:1});
+  const trim=new THREE.MeshStandardMaterial({color:0xfaf3e2,roughness:.7});
+  const shut=new THREE.MeshStandardMaterial({color:0x5c6b2f,roughness:.6});
+  function win(x,y,z,w,h){
+    const fr=mark(new THREE.Mesh(archGeo(w+.18,h+.09,.07,.01),trim));fr.position.set(x,y,z);house.add(fr);
+    const gl=mark(new THREE.Mesh(archGeo(w,h,.06,0),glass));gl.position.set(x,y+.045,z+.05);house.add(gl);
+    const bar=new THREE.Mesh(new THREE.BoxGeometry(.04,h,.03),trim);bar.position.set(x,y+h/2+.045,z+.12);house.add(bar);
+    const bar2=new THREE.Mesh(new THREE.BoxGeometry(w,.04,.03),trim);bar2.position.set(x,y+h*.45,z+.12);house.add(bar2);
+    [-1,1].forEach(s=>{const sh=mark(new THREE.Mesh(ebox(.34,h*.95,.05,.02,.01),shut));sh.position.set(x+s*(w/2+.3),y+h/2+.03,z+.04);house.add(sh);
+      for(let i=0;i<5;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(.26,.025,.02),new THREE.MeshStandardMaterial({color:0x48561f}));sl.position.set(x+s*(w/2+.3),y+.2+i*(h*.9/5),z+.08);house.add(sl)}});
+  }
+  win(-1.35,1.35,1.52,.55,1.0);win(1.35,1.35,1.52,.55,1.0);win(-2.9,.55,1.42,.45,.75);
+  const door=mark(new THREE.Mesh(archGeo(.8,1.35,.08,.01),new THREE.MeshStandardMaterial({color:0x7b4a2a,roughness:.5})));door.position.set(0,.27,1.53);house.add(door);
+  const dfr=mark(new THREE.Mesh(archGeo(1.0,1.45,.06,.01),trim));dfr.position.set(0,.27,1.51);house.add(dfr);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(.04,16,12),new THREE.MeshStandardMaterial({color:0xd9b25a,metalness:1,roughness:.3}));knob.position.set(.22,.9,1.62);house.add(knob);
+  const step=mark(new THREE.Mesh(ebox(1.3,.12,.5,.03,.02),new THREE.MeshStandardMaterial({color:0xd8c2a0,roughness:.9})));step.position.set(0,.2,1.82);step.rotation.x=Math.PI/2;step.position.y=.12;house.add(step);
+  // oliva
+  const tree=new THREE.Group();tree.position.set(3.1,0,1.7);root.add(tree);
+  const trunk=mark(new THREE.Mesh(new THREE.CylinderGeometry(.1,.17,1.1,12),new THREE.MeshStandardMaterial({color:0x6c5240,roughness:.9})));trunk.position.y=.55;trunk.rotation.z=.12;tree.add(trunk);
+  const lm=new THREE.MeshStandardMaterial({color:0x8d9c6a,roughness:.8,flatShading:true});
+  [[0,1.5,0,.6],[.4,1.3,.2,.45],[-.4,1.35,-.1,.5],[.1,1.9,-.1,.42],[-.15,1.2,.4,.38]].forEach(p=>{const l=mark(new THREE.Mesh(new THREE.IcosahedronGeometry(p[3],1),lm));l.position.set(p[0],p[1],p[2]);tree.add(l)});
+  // květináče
+  [[-1.8,2.1],[1.8,2.2]].forEach(p=>{const pot=mark(new THREE.Mesh(new THREE.CylinderGeometry(.18,.13,.3,20),new THREE.MeshStandardMaterial({color:0xc4623a,roughness:.7})));pot.position.set(p[0],.2,p[1]);root.add(pot);
+    const pl=mark(new THREE.Mesh(new THREE.IcosahedronGeometry(.2,1),new THREE.MeshStandardMaterial({color:0x6f8a3a,roughness:.8})));pl.position.set(p[0],.5,p[1]);root.add(pl)});
+  // štafle opřená o fasádu (malíř)
+  const ladder=new THREE.Group();ladder.position.set(2.7,0,1.45);root.add(ladder);
+  const wood=new THREE.MeshStandardMaterial({color:0xd8b27a,roughness:.6});
+  [-.22,.22].forEach(x=>{const r=mark(new THREE.Mesh(ebox(.06,2.3,.05,.015,.008),wood));r.position.set(x,1.1,0);r.rotation.x=-.14;ladder.add(r)});
+  for(let i=0;i<6;i++){const s=mark(new THREE.Mesh(new THREE.BoxGeometry(.44,.04,.05),wood));s.position.set(0,.3+i*.35,-.04*(i*.35+.3)*.14*7);ladder.add(s)}
+  ladder.position.z=1.62;ladder.position.x=2.45;
+  const pal=['#f3e4c6','#e0976a','#ecc67c','#c7d09a','#f3e4c6'];
+  const cols=pal.map(c=>new THREE.Color(c));
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
+  let asp=1;
+  function size(){const w=host.clientWidth||900,h=host.clientHeight||700;renderer.setSize(w,h,false);asp=w/h;cam.aspect=asp;cam.updateProjectionMatrix();root.position.x=asp>1.3?3.6:0;root.scale.setScalar(1)}
+  size();new ResizeObserver(size).observe(host);
+  let vis=true;new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tick)}).observe(host);
+  function draw(t,still){
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    if(!still){const k=(t/1000)/4;const i=Math.floor(k)%4,f=k%1,e=f<.6?0:(f-.6)/.4;facade.color.copy(cols[i]).lerp(cols[i+1],e*e*(3-2*e))}
+    const a=-.5+Math.sin(t*.00018)*.28+mx*.7;
+    const d=asp<.9?22:asp<1.3?20:18.5;
+    cam.position.set(Math.sin(a)*d+(asp>1.3?1.2:0),6.2-my*2.5,Math.cos(a)*d);
+    cam.lookAt(asp>1.3?1.9:0,2.1,0);
+    renderer.render(scene,cam);
+  }
+  function tick(t){if(!vis)return;draw(t);requestAnimationFrame(tick)}
+  draw(100,true);host.classList.add('ok');
+  if(!reduce)requestAnimationFrame(tick);
+}
+if(glOK()){try{build()}catch(e){console.error(e)}}
+</script>
+</body>
+</html>

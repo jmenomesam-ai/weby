@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autoslužby LIB-MAR – nákladní doprava a odtahová služba, Tovačov</title>
+<meta name="description" content="Nákladní automobilová doprava a odtahová služba. Autoslužby LIB-MAR, Tovačov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f5efe2;--paper2:#ebe3d0;--ink:#1c1a17;--mute:#625c51;--red:#a8281f;--rule:#1c1a17}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',system-ui,sans-serif;font-size:1.1rem;background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,.pf{font-family:'Playfair Display',Georgia,serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#efe7d4;text-align:center;font-size:.82rem;padding:.45rem 1rem;line-height:1.35}
+.page{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+.meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 0;font:600 .78rem 'Source Sans 3',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule)}
+.mast{text-align:center;padding:1.4rem 0 1rem;border-bottom:4px double var(--rule)}
+.mast h1{font-size:clamp(2.2rem,7vw,5.6rem);font-weight:900;letter-spacing:-.02em;line-height:1}
+.mast p{font:italic 500 1.15rem 'Playfair Display',serif;color:var(--mute);margin-top:.5rem}
+.nav{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px solid var(--rule);font:600 .85rem 'Source Sans 3',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--red)}
+.nav .tel{color:var(--red)}
+.cover{display:grid;grid-template-columns:5fr 7fr;gap:0;border-bottom:1px solid var(--rule)}
+.cover .head{padding:2.4rem 2.4rem 2.4rem 0;border-right:1px solid var(--rule)}
+.kick{font:700 .8rem 'Source Sans 3',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem}
+.cover h2{font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.08;font-weight:700;letter-spacing:-.015em;margin-bottom:1.2rem}
+.stand{font:italic 500 1.25rem/1.5 'Playfair Display',serif;color:var(--mute);margin-bottom:1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;font:700 1rem 'Source Sans 3',sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.fill{background:var(--red);border-color:var(--red);color:#fff}
+.fig{padding:2.4rem 0 1.6rem 2.4rem}
+.fig .frame{position:relative;aspect-ratio:16/11;background:linear-gradient(180deg,#f9f3e5,#e9dfc8);border:1px solid var(--rule)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;inset:0;place-items:center}
+#scene.nogl .fb{display:grid}
+.fb svg{width:80%}
+.fig figcaption{font:italic .92rem 'Playfair Display',serif;color:var(--mute);padding-top:.6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--rule)}
+.col{padding:2.2rem 2rem;border-right:1px solid var(--rule)}
+.col:first-child{padding-left:0}.col:last-child{border-right:0;padding-right:0}
+.col h3{font-size:1.7rem;line-height:1.15;margin-bottom:.8rem}
+.col p{color:#3b372f}
+.col p.drop:first-letter{font:900 4rem/.8 'Playfair Display',serif;float:left;padding:.35rem .5rem 0 0;color:var(--red)}
+.quote{padding:3rem 0;text-align:center;border-bottom:1px solid var(--rule)}
+.quote p{font:italic 500 clamp(1.5rem,3vw,2.4rem)/1.3 'Playfair Display',serif;max-width:46rem;margin:0 auto}
+.quote span{display:block;margin-top:.8rem;font:600 .8rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.contact{display:grid;grid-template-columns:5fr 7fr;gap:3rem;padding:3rem 0 2.5rem;align-items:start}
+.contact h2{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.1;margin-bottom:.8rem}
+.bigtel{display:block;font:900 clamp(1.5rem,3.4vw,2.8rem)/1.1 'Playfair Display',serif;color:var(--red);text-decoration:none;margin:.5rem 0 1.2rem;white-space:nowrap}
+dl{display:grid;grid-template-columns:5rem 1fr;gap:.5rem 1rem}
+dt{font:700 .75rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:.3rem}
+dd{word-break:break-word}
+dd a{text-underline-offset:3px}
+form{border:1px solid var(--rule);padding:1.6rem;display:grid;gap:.85rem;background:var(--paper2)}
+label{display:grid;gap:.25rem;font:700 .78rem 'Source Sans 3',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+input,textarea{font:inherit;font-size:1.05rem;text-transform:none;letter-spacing:0;padding:.75rem 1rem;border:1.5px solid var(--ink);border-radius:0;background:#fffdf7;min-height:46px;width:100%;color:var(--ink)}
+textarea{min-height:104px;resize:vertical}
+footer{border-top:4px double var(--rule);padding:1.2rem 0 6rem;text-align:center;font:italic .95rem 'Playfair Display',serif;color:var(--mute)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;min-height:54px;padding:0 1.4rem;background:var(--red);color:#fff;font:700 1rem 'Source Sans 3',sans-serif;letter-spacing:.06em;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+@media (max-width:900px){
+ .cover{grid-template-columns:1fr}.cover .head{border-right:0;padding:1.6rem 0 .5rem}.fig{padding:1rem 0 1.4rem}
+ .cols{grid-template-columns:1fr}.col,.col:first-child,.col:last-child{padding:1.6rem 0;border-right:0;border-bottom:1px solid var(--rule)}.col:last-child{border-bottom:0}
+ .contact{grid-template-columns:1fr;gap:1.6rem}.fab{display:inline-flex}.nav{gap:1rem}
+}
+@media (max-width:480px){.bigtel{font-size:clamp(1.3rem,6.4vw,2rem)}.mast h1{font-size:clamp(2rem,9.4vw,3rem)}.meta{font-size:.7rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Autoslužby LIB-MAR – návrh k nezávaznému posouzení</div>
+<div class="page">
+  <div class="meta"><span>Tovačov I-Město</span><span>Doprava · Odtah</span><span>Tel. 776 750 712</span></div>
+  <header class="mast">
+    <h1>Autoslužby LIB-MAR</h1>
+    <p>Nákladní automobilová doprava a odtahová služba</p>
+  </header>
+  <nav class="nav" aria-label="Navigace"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+420776750712">Zavolat 776 750 712</a></nav>
+
+<main>
+  <section class="cover">
+    <div class="head">
+      <div class="kick">Hlavní téma</div>
+      <h2>Přepravíme náklad. Odtáhneme vůz.</h2>
+      <p class="stand">Dvě služby pro každého, kdo potřebuje něco přemístit: nákladní doprava a odtah vozidel.</p>
+      <div class="btns"><a class="btn fill" href="tel:+420776750712">Zavolat 776 750 712</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+    </div>
+    <figure class="fig">
+      <div class="frame"><div id="scene" aria-label="Trojrozměrná scéna: nákladní automobil jedoucí po silnici">
+        <div class="fb"><svg viewBox="0 0 420 200" role="img" aria-label="Nákladní automobil"><rect x="20" y="150" width="380" height="4" fill="#1c1a17"/><rect x="40" y="60" width="230" height="85" rx="8" fill="#fff" stroke="#1c1a17" stroke-width="3"/><path d="M275 145V80l50-12 40 40v37z" fill="#a8281f"/><circle cx="90" cy="150" r="22" fill="#1c1a17"/><circle cx="330" cy="150" r="22" fill="#1c1a17"/></svg></div>
+      </div></div>
+      <figcaption>Obr. 1: Nákladní automobil – ilustrace.</figcaption>
+    </figure>
+  </section>
+
+  <section class="cols" id="sluzby">
+    <article class="col"><div class="kick">Doprava</div><h3>Nákladní automobilová doprava</h3><p class="drop">Přepravu nákladu zajišťujeme nákladními automobily. Co přesně a kam potřebujete odvézt, nejlépe popište při telefonátu, rádi se domluvíme.</p></article>
+    <article class="col"><div class="kick">Odtah</div><h3>Odtahová služba</h3><p>Když vozidlo nejede, zajistíme jeho odtah. Stačí zavolat a říct, kde stojí.</p></article>
+    <article class="col"><div class="kick">Kontakt</div><h3>Jednoduchá domluva</h3><p>Nejrychlejší je telefon. Pokud máte raději e-mail, odpovíme i na něj, adresu najdete níže.</p></article>
+  </section>
+
+  <section class="quote"><p>„Zavolejte a řekněte, co je potřeba odvézt nebo odtáhnout.“</p><span>Autoslužby LIB-MAR</span></section>
+
+  <section class="contact" id="kontakt">
+    <div>
+      <div class="kick">Dispečink</div>
+      <h2>Ozvěte se nám</h2>
+      <a class="bigtel" href="tel:+420776750712">+420 776 750 712</a>
+      <dl>
+        <dt>E-mail</dt><dd><a href="mailto:lib-mar.sro@seznam.cz">lib-mar.sro@seznam.cz</a></dd>
+        <dt>Adresa</dt><dd>Dvořákova 477, 751 01 Tovačov I-Město</dd>
+        <dt>Mapa</dt><dd><a href="https://mapy.cz/zakladni?q=Dvo%C5%99%C3%A1kova%20477%2C%20751%2001%20Tova%C4%8Dov" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Zpráva<textarea name="zprava" placeholder="Co potřebujete odvézt nebo odtáhnout?"></textarea></label>
+      <button class="btn fill" type="submit">Odeslat e-mailem</button>
+    </form>
+  </section>
+</main>
+  <footer>Autoslužby LIB-MAR · Dvořákova 477, 751 01 Tovačov I-Město</footer>
+</div>
+<a class="fab" href="tel:+420776750712" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+location.href='mailto:lib-mar.sro@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+function rrect(w,h,r){const s=new THREE.Shape();const x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function poly(pts){const s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)s.lineTo(pts[i][0],pts[i][1]);s.closePath();return s}
+function build(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(28,1,.1,100);
+  const sun=new THREE.DirectionalLight(0xfff1dc,2.6);sun.position.set(-4,9,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0004;
+  Object.assign(sun.shadow.camera,{left:-9,right:9,top:6,bottom:-4,near:1,far:30});scene.add(sun);
+  const M=(c,r=.5,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const mark=(m,c=true,r=true)=>{m.castShadow=c;m.receiveShadow=r;return m};
+  const cabM=new THREE.MeshPhysicalMaterial({color:0xa8281f,roughness:.28,clearcoat:.9});
+  const boxM=new THREE.MeshPhysicalMaterial({color:0xf4f1e8,roughness:.45,clearcoat:.4});
+  const glassM=new THREE.MeshPhysicalMaterial({color:0x182235,roughness:.06,metalness:.8,clearcoat:1,envMapIntensity:2.2});
+  const black=M(0x1a1917,.85),steel=M(0xb4b8bf,.28,1),dark=M(0x3b3935,.6,.4);
+
+  // silnice
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(60,4.2),new THREE.MeshStandardMaterial({color:0x56524a,roughness:.9}));road.rotation.x=-Math.PI/2;road.position.y=-.02;road.receiveShadow=true;scene.add(road);
+  const verge=new THREE.Mesh(new THREE.PlaneGeometry(60,30),new THREE.MeshBasicMaterial({color:0xe6dcc4}));verge.rotation.x=-Math.PI/2;verge.position.y=-.05;scene.add(verge);
+  const dashes=new THREE.InstancedMesh(new THREE.BoxGeometry(1.3,.02,.12),new THREE.MeshBasicMaterial({color:0xf3eddc}),16);scene.add(dashes);
+  const dm=new THREE.Object3D();
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.ShadowMaterial({opacity:.3}));sh.rotation.x=-Math.PI/2;sh.receiveShadow=true;scene.add(sh);
+
+  function wheel(r,w){const g=new THREE.Group();
+    g.add(mark(new THREE.Mesh(new THREE.CylinderGeometry(r,r,w,40),black)));
+    g.add(mark(new THREE.Mesh(new THREE.CylinderGeometry(r*.6,r*.6,w*1.04,32),steel)));
+    g.add(mark(new THREE.Mesh(new THREE.CylinderGeometry(r*.22,r*.22,w*1.1,16),dark)));
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const b=mark(new THREE.Mesh(new THREE.CylinderGeometry(r*.035,r*.035,w*1.12,8),dark));b.position.set(Math.cos(a)*r*.4,0,Math.sin(a)*r*.4);g.add(b)}
+    g.rotation.x=Math.PI/2;const o=new THREE.Group();o.add(g);o.userData.spin=g;return o}
+  const wheels=[];
+  const truck=new THREE.Group();scene.add(truck);
+
+  // podvozek
+  const chassis=mark(new THREE.Mesh(new THREE.BoxGeometry(7.0,.26,1.3),dark));chassis.position.set(.3,.78,0);truck.add(chassis);
+  // kabina (čelo vlevo)
+  const cabP=poly([[-3.2,.7],[-3.2,1.55],[-3.0,1.85],[-2.55,1.95],[-2.3,3.0],[-1.3,3.05],[-1.25,.7]]);
+  const cab=mark(new THREE.Mesh(new THREE.ExtrudeGeometry(cabP,{depth:1.5,bevelEnabled:true,bevelThickness:.09,bevelSize:.08,bevelSegments:6,curveSegments:12}),cabM));cab.position.z=-.75;truck.add(cab);
+  const gP=poly([[-2.5,2.05],[-2.28,2.92],[-1.55,2.95],[-1.5,2.05]]);
+  const glass=mark(new THREE.Mesh(new THREE.ExtrudeGeometry(gP,{depth:1.7,bevelEnabled:false}),glassM),false,false);glass.position.z=-.85;truck.add(glass);
+  const grille=mark(new THREE.Mesh(new THREE.BoxGeometry(.1,.45,1.1),steel));grille.position.set(-3.3,1.3,0);truck.add(grille);
+  [-.55,.55].forEach(z=>{const hl=new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),new THREE.MeshStandardMaterial({color:0xfff6d8,emissive:0xffe9a0,emissiveIntensity:1.2}));hl.scale.set(.4,.8,1.5);hl.position.set(-3.28,1.7,z);truck.add(hl);
+    const mir=mark(new THREE.Mesh(new THREE.BoxGeometry(.1,.4,.2),black));mir.position.set(-2.35,2.4,z*1.55);truck.add(mir)});
+  // skříň
+  const box=mark(new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(4.6,2.5,.14),{depth:1.8,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:4,curveSegments:12}),boxM));box.position.set(1.15,2.15,-.9);truck.add(box);
+  const stripe=mark(new THREE.Mesh(new THREE.BoxGeometry(4.62,.22,1.9),cabM),false,false);stripe.position.set(1.15,1.2,0);truck.add(stripe);
+  // kola
+  [[-2.1],[1.6],[2.5]].forEach(([x])=>[.82,-.82].forEach(z=>{const w=wheel(.52,.42);w.position.set(x,.52,z);truck.add(w);wheels.push(w)}));
+
+  truck.position.set(-1,0,0);truck.rotation.y=.28;
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
+  function size(){const w=host.clientWidth||600,h=host.clientHeight||400;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();new ResizeObserver(size).observe(host);
+  let vis=true;new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tick)}).observe(host);
+  function draw(t){
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    const a=host.clientWidth/host.clientHeight,d=19.5/a;
+    cam.position.set(-.3+mx*2,4.2+my*.8,d);cam.lookAt(-.3,1.3,0);
+    wheels.forEach(w=>{w.userData.spin.rotation.y=-t*.0007});
+    for(let i=0;i<16;i++){dm.position.set(-24+((i*3+t*.0045)%48),0,0);dm.updateMatrix();dashes.setMatrixAt(i,dm.matrix)}
+    dashes.instanceMatrix.needsUpdate=true;
+    truck.position.y=Math.sin(t*.007)*.012;
+    renderer.render(scene,cam);
+  }
+  function tick(t){if(!vis)return;draw(t);requestAnimationFrame(tick)}
+  draw(1200);
+  if(!reduce)requestAnimationFrame(tick);
+}
+if(!glOK())host.classList.add('nogl');else{try{build()}catch(e){console.error(e);host.classList.add('nogl')}}
+</script>
+</body>
+</html>

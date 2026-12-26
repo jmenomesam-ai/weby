@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jindřich Janků – ocelové konstrukce, zámečnická a kovářská výroba</title>
+<meta name="description" content="Jindřich Janků: výroba ocelových konstrukcí průmyslových, zemědělských a bytových objektů. Zámečnická a kovářská výroba. Velká Kraš 163, 790 58.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--navy:#0d2342;--navy2:#16335c;--blue:#2c6fd1;--sky:#dbe9fb;--sky2:#eef5fd;--line:#b8cfee;--txt:#14253f;--mut:#51637f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--sky2);color:var(--txt);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;letter-spacing:-.02em;color:var(--navy)}
+.demo{background:var(--navy);color:#cfe1fb;font:500 13px/1.3 "IBM Plex Sans",sans-serif;text-align:center;padding:8px 14px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0}
+.brand{font:700 20px "Sora",sans-serif;text-decoration:none;color:var(--navy);display:flex;align-items:center;gap:10px;line-height:1.1}
+.brand svg{width:34px;height:34px;flex:none}
+.brand small{display:block;font:500 12px "IBM Plex Sans",sans-serif;color:var(--mut);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;font:600 16px/1.1 "Sora",sans-serif;text-decoration:none;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* úvod: scéna v kruhu */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:50px;align-items:center;padding:20px 0 80px}
+.orbit{position:relative;width:min(100%,590px);aspect-ratio:1;justify-self:center}
+.orbit .ring{position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed #8fb2e6;animation:spin 90s linear infinite}
+.orbit .ring2{position:absolute;inset:-34px;border-radius:50%;border:1px solid var(--line)}
+.orbit .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(100% 100% at 30% 20%,#ffffff 0%,#d5e5fa 60%,#b9d2f3 100%);box-shadow:0 30px 60px -20px rgba(13,35,66,.35),inset 0 0 0 1px #fff}
+.orbit canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.orbit .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16%}
+.orbit.nogl .fallback{display:flex}
+.orbit .tag{position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 13px "Sora",sans-serif;color:var(--navy2);box-shadow:0 6px 16px -6px rgba(13,35,66,.3)}
+.tag.a{top:8%;right:-2%}.tag.b{bottom:12%;left:-3%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .kick{font:600 13px "Sora",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.hero h1{font-size:clamp(36px,4.8vw,64px);line-height:1.06;margin:14px 0 20px;font-weight:700}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:19px;color:var(--mut);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+section{padding:84px 0}
+.s-h{font-size:clamp(28px,3.6vw,46px);line-height:1.1;max-width:15em;font-weight:600}
+.lab{font:600 13px "Sora",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:12px}
+
+/* vertikální příběh */
+.story{background:var(--navy);color:#dbe7f8;border-radius:34px 34px 0 0}
+.story h2,.story h3{color:#fff}
+.story .lab{color:#8fb8f5}
+.steps{margin-top:46px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:110px 1fr;gap:26px;padding:30px 0;border-top:1px solid rgba(143,184,245,.28);align-items:start}
+.step .no{font:300 64px/1 "Sora",sans-serif;color:#6ea3ee}
+.step h3{font-size:clamp(22px,2.6vw,32px);margin-bottom:6px;font-weight:600}
+.step p{color:#b7cae6;max-width:34em}
+.step.last{border-bottom:1px solid rgba(143,184,245,.28)}
+
+.photo{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.photo figure{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(13,35,66,.55);background:#cfe0f7;position:relative}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.photo figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:6px 16px;font:600 13px "Sora",sans-serif;color:var(--navy)}
+.photo p{color:var(--mut);margin-top:18px;font-size:18px}
+
+.contact{background:#fff;border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:34px;align-items:start}
+.panel{background:var(--sky2);border:1px solid var(--line);border-radius:24px;padding:34px;min-width:0}
+.tel{display:block;font:600 clamp(26px,4vw,48px)/1.1 "Sora",sans-serif;color:var(--blue);text-decoration:none;letter-spacing:-.03em;white-space:nowrap;margin:6px 0 20px}
+.tel:hover{text-decoration:underline}
+.it{padding:12px 0;border-top:1px solid var(--line)}
+.it b{display:block;font:600 12px "Sora",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.it a{word-break:break-word}
+form label{display:block;font:600 14px "Sora",sans-serif;margin:14px 0 6px;color:var(--navy2)}
+form input,form textarea{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:400 17px "IBM Plex Sans",sans-serif;background:#fff;color:var(--txt)}
+form textarea{min-height:130px;resize:vertical}
+form .btn{width:100%;margin-top:20px}
+.hint{font-size:13px;color:var(--mut);margin-top:10px}
+footer{background:var(--navy);color:#a9c0e3;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.float-call{display:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-bottom:50px}
+  .orbit{width:min(100%,460px);margin:14px auto 0}
+  .photo,.cgrid{grid-template-columns:1fr;gap:30px}
+  section{padding:60px 0}
+  .step{grid-template-columns:70px 1fr;gap:14px}.step .no{font-size:44px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .brand small{display:none}
+  .top .btn{padding:10px 18px;font-size:15px;min-height:44px}
+  .orbit .tag{display:none}
+  .orbit .ring{inset:-8px;animation:none}.orbit .ring2{inset:-14px}
+  .panel{padding:24px 18px}
+  .float-call{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;min-height:52px;padding:0 24px;align-items:center;gap:8px;background:var(--blue);color:#fff;font:600 16px "Sora",sans-serif;text-decoration:none;border-radius:999px;box-shadow:0 8px 22px rgba(13,35,66,.4)}
+  body{padding-bottom:74px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit .ring{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Jindřich Janků – návrh k nezávaznému posouzení</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Jindřich Janků">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#2c6fd1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 35V15L20 5l15 10v20M5 15h30M12 35V22M28 35V22"/></svg>
+      <span>Jindřich Janků<small>ocelové konstrukce · zámečnictví</small></span>
+    </a>
+    <a class="btn" href="tel:+420776670532">Zavolat</a>
+  </header>
+
+  <main id="top">
+  <div class="hero">
+    <div class="orbit" id="stage">
+      <div class="ring2"></div><div class="ring"></div>
+      <div class="disc">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 300 200" width="100%" fill="none" stroke="#16335c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 170V80L150 30l110 50v90M40 80h220M150 30v140M40 170h220"/></svg>
+        </div>
+        <canvas id="gl" aria-label="Trojrozměrný model ocelové konstrukce haly"></canvas>
+      </div>
+      <span class="tag a">Průmyslové objekty</span>
+      <span class="tag b">Zemědělské objekty</span>
+    </div>
+    <div>
+      <span class="kick">Ocelové konstrukce · zámečnictví · kovářství</span>
+      <h1>Ocel, která <span>nese</span> vaši stavbu.</h1>
+      <p>Naší hlavní činností je výroba ocelových konstrukcí průmyslových, zemědělských a bytových objektů. Zámečnická a kovářská výroba.</p>
+      <div class="cta">
+        <a class="btn" href="tel:+420776670532">Zavolat +420 776 670 532</a>
+        <a class="btn ghost" href="#kontakt">Napsat e-mail</a>
+      </div>
+    </div>
+  </div>
+  </main>
+</div>
+
+<section class="story">
+  <div class="wrap">
+    <span class="lab">Čím se zabýváme</span>
+    <h2 class="s-h">Tři druhy staveb, jedno řemeslo.</h2>
+    <div class="steps">
+      <div class="step"><div class="no">01</div><div><h3>Průmyslové objekty</h3><p>Výroba ocelových konstrukcí pro průmyslové objekty.</p></div></div>
+      <div class="step"><div class="no">02</div><div><h3>Zemědělské objekty</h3><p>Výroba ocelových konstrukcí pro zemědělské objekty.</p></div></div>
+      <div class="step"><div class="no">03</div><div><h3>Bytové objekty</h3><p>Výroba ocelových konstrukcí pro bytové objekty.</p></div></div>
+      <div class="step last"><div class="no">04</div><div><h3>Zámečnická a kovářská výroba</h3><p>Zámečnické a kovářské práce navíc k ocelovým konstrukcím.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap photo">
+    <figure>
+      <img src="https://d48-a.sdn.cz/d_48/c_img_QM_U/9nmBL.jpeg?fl=res,1200,,3" width="1200" height="900" loading="lazy" alt="Ocelová nosná konstrukce haly pod širým nebem">
+      <figcaption>Ocelová konstrukce haly</figcaption>
+    </figure>
+    <div>
+      <span class="lab">Ukázka práce</span>
+      <h2 class="s-h">Nosná kostra, která stojí.</h2>
+      <p>Sloupy, příhradové vazníky a ztužení – ocelová konstrukce je kostra celé stavby.</p>
+      <div class="cta"><a class="btn" href="#kontakt">Poptat konstrukci</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <span class="lab">Kontakt</span>
+    <h2 class="s-h">Zavolejte nebo napište.</h2>
+    <div class="cgrid">
+      <div class="panel">
+        <div class="it" style="border:0;padding-top:0"><b>Telefon</b><a class="tel" href="tel:+420776670532">+420 776 670 532</a></div>
+        <div class="it"><b>E-mail</b><a href="mailto:zamecnictvi-janku@email.cz">zamecnictvi-janku@email.cz</a></div>
+        <div class="it"><b>Adresa</b>Jindřich Janků<br>Velká Kraš 163, 790 58</div>
+        <div class="it"><a class="btn ghost" href="https://mapy.cz/zakladni?q=Velk%C3%A1%20Kra%C5%A1%20163%2C%20790%2058" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+      </div>
+      <form class="panel" id="form" novalidate>
+        <label for="f-name">Jméno</label>
+        <input id="f-name" autocomplete="name">
+        <label for="f-tel">Telefon</label>
+        <input id="f-tel" type="tel" autocomplete="tel">
+        <label for="f-msg">Zpráva</label>
+        <textarea id="f-msg"></textarea>
+        <button class="btn" type="submit">Odeslat e-mailem</button>
+        <p class="hint">Otevře se váš e-mailový program s předvyplněnou zprávou.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© Jindřich Janků · Velká Kraš 163, 790 58</span><span>Ukázka nového webu – návrh k nezávaznému posouzení</span></div></footer>
+<a class="float-call" href="tel:+420776670532" aria-label="Zavolat +420 776 670 532">☎ Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('f-name').value.trim(),t=document.getElementById('f-tel').value.trim(),m=document.getElementById('f-msg').value.trim();
+  var body='Dobrý den,\n\n'+m+'\n\nJméno: '+n+(t?'\nTelefon: '+t:'');
+  location.href='mailto:zamecnictvi-janku@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const disc = stage.querySelector('.disc');
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function boot() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+  catch (err) { stage.classList.add('nogl'); return; }
+  const small = innerWidth < 700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.6;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  sun.position.set(-6, 11, 7);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 34 });
+  sun.shadow.bias = -0.0004; sun.shadow.radius = 5;
+  scene.add(sun);
+
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0x8fa6c6, metalness: 0.35, roughness: 0.4, clearcoat: 0.4, clearcoatRoughness: 0.35 });
+  const blueSteel = new THREE.MeshStandardMaterial({ color: 0x2c6fd1, metalness: 0.5, roughness: 0.4 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x45556e, metalness: 0.9, roughness: 0.35 });
+
+  /* průřez I – Extrude s bevelem; osa profilu: x = šířka pásnic (světový Z), y = výška stojiny */
+  function iShape(w, h, tf, tw) {
+    const s = new THREE.Shape(), hw = w / 2, hh = h / 2, hv = tw / 2;
+    s.moveTo(-hw, -hh); s.lineTo(hw, -hh); s.lineTo(hw, -hh + tf); s.lineTo(hv, -hh + tf);
+    s.lineTo(hv, hh - tf); s.lineTo(hw, hh - tf); s.lineTo(hw, hh); s.lineTo(-hw, hh);
+    s.lineTo(-hw, hh - tf); s.lineTo(-hv, hh - tf); s.lineTo(-hv, -hh + tf); s.lineTo(-hw, -hh + tf);
+    s.closePath(); return s;
+  }
+  const profCache = {};
+  function ibeam(a, b, z, depth, mat) {
+    const dir = new THREE.Vector3(b[0] - a[0], b[1] - a[1], 0);
+    const len = dir.length(); dir.normalize();
+    const key = depth.toFixed(2) + '_' + len.toFixed(3);
+    let geo = profCache[key];
+    if (!geo) {
+      geo = new THREE.ExtrudeGeometry(iShape(depth * 0.62, depth, depth * 0.1, depth * 0.07), { depth: len - 0.02, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2 });
+      geo.translate(0, 0, 0.01);
+      profCache[key] = geo;
+    }
+    const m = new THREE.Mesh(geo, mat);
+    const X = new THREE.Vector3(0, 0, 1), Z = dir.clone(), Y = new THREE.Vector3().crossVectors(Z, X);
+    m.setRotationFromMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
+    m.position.set(a[0], a[1], z);
+    m.castShadow = m.receiveShadow = true;
+    return m;
+  }
+  function tube(a, b, r, mat) {
+    const d = new THREE.Vector3().subVectors(b, a), len = d.length();
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), mat);
+    m.position.copy(a).addScaledVector(d, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    m.castShadow = true; return m;
+  }
+
+  const root = new THREE.Group(); scene.add(root);
+  const SPAN = 2.6, COL = 2.3, RISE = 0.75, FR = 6, SP = 1.25;
+  const frames = [];
+  for (let i = 0; i < FR; i++) {
+    const g = new THREE.Group(); const z = (i - (FR - 1) / 2) * SP;
+    g.position.z = z;
+    g.add(ibeam([-SPAN, 0], [-SPAN, COL], 0, 0.22, steel));
+    g.add(ibeam([SPAN, 0], [SPAN, COL], 0, 0.22, steel));
+    g.add(ibeam([-SPAN, COL], [0, COL + RISE], 0, 0.2, steel));
+    g.add(ibeam([SPAN, COL], [0, COL + RISE], 0, 0.2, steel));
+    // patní desky a šrouby
+    [-SPAN, SPAN].forEach(x => {
+      const pl = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.34), blueSteel);
+      pl.position.set(x, 0.02, 0); pl.castShadow = true; g.add(pl);
+      [[-.12, -.12], [.12, -.12], [-.12, .12], [.12, .12]].forEach(p => {
+        const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.07, 6), dark);
+        bt.position.set(x + p[0], 0.07, p[1]); g.add(bt);
+      });
+      // náběh (zesílení rámového rohu)
+      const hx = x > 0 ? 1 : -1;
+      g.add(tube(new THREE.Vector3(x, COL - 0.6, 0), new THREE.Vector3(x - hx * 0.6, COL + RISE * 0.2 - 0.02, 0), 0.025, blueSteel));
+    });
+    // hřebenový styk
+    const rp = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.3, 0.2), blueSteel);
+    rp.position.set(0, COL + RISE - 0.03, 0); g.add(rp);
+    root.add(g); frames.push(g);
+  }
+  // vaznice (podélné)
+  const purl = [];
+  const pg = new THREE.BoxGeometry(0.07, 0.1, SP * (FR - 1) + 0.6);
+  [0.18, 0.5, 0.82].forEach(t => {
+    [-1, 1].forEach(s => {
+      const px = s * SPAN * (1 - t), py = COL + RISE * t + 0.14;
+      const m = new THREE.Mesh(pg, blueSteel);
+      m.position.set(px, py, 0); m.rotation.z = -s * Math.atan2(RISE, SPAN) * -1;
+      m.castShadow = true; root.add(m); purl.push(m);
+    });
+  });
+  // ztužidla v krajních polích
+  const zA = -((FR - 1) / 2) * SP, zB = zA + SP;
+  [[zA, zB], [-zB, -zA]].forEach(([z0, z1]) => {
+    [-1, 1].forEach(s => {
+      root.add(tube(new THREE.Vector3(s * SPAN, 0.1, z0), new THREE.Vector3(s * SPAN, COL - 0.1, z1), 0.018, dark));
+      root.add(tube(new THREE.Vector3(s * SPAN, 0.1, z1), new THREE.Vector3(s * SPAN, COL - 0.1, z0), 0.018, dark));
+    });
+  });
+  // podlaha: betonový základ + soustředné kruhy
+  const slab = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.6, 0.1, 80), new THREE.MeshStandardMaterial({ color: 0xcddcf1, roughness: 0.8 }));
+  slab.position.y = -0.06; slab.receiveShadow = true; scene.add(slab);
+  for (let r = 1.5; r < 5.6; r += 1.3) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.012, 96), new THREE.MeshBasicMaterial({ color: 0x8fb2e6, transparent: true, opacity: 0.55 }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.0015; scene.add(ring);
+  }
+  root.position.y = 0.0;
+
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  function resize() {
+    const w = disc.clientWidth, h = disc.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(disc); resize();
+  stage.addEventListener('pointermove', ev => {
+    const r = stage.getBoundingClientRect();
+    tx = ((ev.clientX - r.left) / r.width - 0.5) * 2; ty = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+  });
+  stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function build(t) {
+    frames.forEach((g, i) => {
+      const k = ease(Math.min(Math.max((t - 0.2 - i * 0.28) / 0.9, 0), 1));
+      g.position.y = (1 - k) * 5; g.visible = k > 0;
+    });
+    const pk = ease(Math.min(Math.max((t - 2.1) / 1.2, 0), 1));
+    purl.forEach(m => { m.scale.z = Math.max(pk, 0.001); m.visible = pk > 0; });
+  }
+  build(reduce ? 99 : 0);
+
+  const clock = new THREE.Clock(); let running = true;
+  new IntersectionObserver(en => { running = en[0].isIntersecting; if (running && !reduce) loop(); }).observe(stage);
+
+  function draw(t) {
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    const a = reduce ? 0.9 : 0.9 + t * 0.12 + mx * 0.35;
+    const R = 21, el = 0.5 + my * 0.07;
+    camera.position.set(Math.sin(a) * R * Math.cos(el), R * Math.sin(el) + 1, Math.cos(a) * R * Math.cos(el));
+    camera.lookAt(0, 1.2, 0);
+    if (!reduce && t < 4) build(t);
+    renderer.render(scene, camera);
+  }
+  function loop() { if (!running) return; draw(clock.getElapsedTime()); requestAnimationFrame(loop); }
+  if (reduce) draw(0); else loop();
+}
+boot();
+</script>
+</body>
+</html>

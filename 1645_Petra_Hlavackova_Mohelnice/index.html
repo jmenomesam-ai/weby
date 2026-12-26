@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petra Hlaváčková – masérské služby, Mohelnice</title>
+<meta name="description" content="Masérské, rekondiční a regenerační služby v Mohelnici. Zavolejte nebo napište a domluvte si termín.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,500;1,300&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--forest:#1f3d2b;--moss:#58795a;--leaf:#a8c49a;--sand:#efe7d3;--amber:#c98a2e;--ink:#1d2a21}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.strip{background:var(--forest);color:#e5efd9;font-size:13px;text-align:center;padding:8px 14px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(320px,1.05fr) 1fr;min-height:min(86vh,760px);overflow:hidden;background:var(--forest);color:#eef3e2}
+.sc{position:relative;min-height:480px}
+#scene{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 45%,#5d8460 0%,#2d5238 55%,#1f3d2b 100%)}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{position:absolute;left:30%;top:14%;width:40%;height:72%}
+#scene.gl .fb{display:none}
+.txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:100px clamp(22px,5vw,80px) 70px 30px;border-radius:200px 0 0 200px;margin-left:-120px;background:var(--forest);z-index:2}
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,60px)}
+.logo{font-family:'Crimson Pro',serif;font-size:26px;text-decoration:none;color:#f0f5e6}
+.nav nav{display:flex;gap:24px;align-items:center}
+.nav nav a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;color:#f0f5e6}
+.nav nav a:hover{color:var(--leaf)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--amber);color:#1c1405;font:inherit;font-weight:800;text-decoration:none;border:0;border-radius:40px 40px 40px 8px;cursor:pointer;transition:.2s}
+.btn:hover{background:#e0a24a;transform:translateY(-2px)}
+.btn.o{background:transparent;color:#eef3e2;border:2px solid var(--leaf)}
+.btn.o:hover{background:rgba(168,196,154,.2)}
+.kick{font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf)}
+h1{font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(42px,5.8vw,86px);line-height:.98;margin:12px 0 18px}
+h1 em{color:#f0c273}
+.lead{font-size:19px;max-width:26em;margin:0 0 26px;color:#dce8cf}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+main section{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:100px 0 0}
+h2{font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(34px,4.8vw,62px);line-height:1.02;margin:8px 0 26px;color:var(--forest)}
+.kick.d{color:var(--moss)}
+.leaves{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.leaf{padding:44px 34px 38px;background:var(--leaf);border-radius:0 110px 0 110px;min-height:260px;position:relative}
+.leaf:nth-child(2){background:#7f9f78;color:#fff;border-radius:110px 0 110px 0;margin-top:34px}
+.leaf:nth-child(3){background:#dcc58a}
+.leaf h3{font-family:'Crimson Pro',serif;font-weight:500;font-size:32px;margin:0 0 6px;line-height:1.05}
+.leaf p{margin:0}
+.leaf b{display:block;font-family:'Crimson Pro',serif;font-style:italic;font-weight:300;font-size:54px;line-height:1;opacity:.5}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:var(--forest);color:#eef3e2;border-radius:120px 0 120px 0;padding:clamp(34px,6vw,80px)}
+.contact h2{color:#f4f7ea}
+.tel{display:block;font-family:'Crimson Pro',serif;font-weight:500;font-size:clamp(25px,7vw,64px);line-height:1.1;text-decoration:none;white-space:nowrap}
+.tel:hover{color:#f0c273}
+.mail{font-size:19px;word-break:break-all}
+address{font-style:normal;font-size:19px;margin:14px 0 18px}
+form{background:var(--sand);color:var(--ink);padding:28px;border-radius:50px 8px 50px 8px}
+label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+input,textarea{width:100%;min-height:48px;margin-bottom:14px;padding:12px 14px;border:2px solid #cfc7ac;border-radius:14px;font:inherit;background:#fffdf5}
+textarea{min-height:100px;resize:vertical}
+form .btn{background:var(--forest);color:#fff}
+footer{text-align:center;font-size:13px;color:#59705f;padding:70px 14px 110px}
+.float{position:fixed;right:14px;bottom:14px;z-index:30;display:none;min-height:56px;font-size:18px;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}.sc{min-height:400px;order:-1}.txt{margin:-60px 0 0;border-radius:60px 60px 0 0;padding:44px 22px 56px}.nav nav a:not(.btn){display:none}
+.leaves{grid-template-columns:1fr}.leaf:nth-child(2){margin-top:0}.contact{grid-template-columns:1fr;border-radius:60px 0 60px 0;gap:30px}.float{display:inline-flex}main section{padding-top:64px}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Petra Hlaváčková – návrh k nezávaznému posouzení</div>
+<header class="hero">
+  <div class="nav"><a class="logo" href="#">Petra Hlaváčková</a><nav><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a><a class="btn" style="min-height:44px;padding:0 22px" href="tel:+420775616659">Zavolat</a></nav></div>
+  <div class="sc"><div id="scene"><svg class="fb" viewBox="0 0 100 160" aria-hidden="true"><rect x="28" y="60" width="44" height="86" rx="14" fill="#c98a2e"/><rect x="40" y="20" width="20" height="40" rx="8" fill="#1c1405"/></svg></div></div>
+  <div class="txt">
+    <div class="kick">Masáže · Mohelnice</div>
+    <h1>Uvolněné tělo, <em>klidná hlava.</em></h1>
+    <p class="lead">Masérské, rekondiční a regenerační služby v Mohelnici. Dopřejte svým svalům chvíli péče.</p>
+    <div class="row"><a class="btn" href="tel:+420775616659">Zavolat a objednat se</a><a class="btn o" href="#sluzby">Služby</a></div>
+  </div>
+</header>
+<main>
+<section id="sluzby">
+  <div class="kick d">Služby</div>
+  <h2>Tři způsoby, jak se zase dobře cítit</h2>
+  <div class="leaves">
+    <div class="leaf"><b>1</b><h3>Masérské služby</h3><p>Masáž pro uvolnění svalů a odpočinek těla.</p></div>
+    <div class="leaf"><b>2</b><h3>Rekondiční služby</h3><p>Pomoc, aby tělo načerpalo novou sílu.</p></div>
+    <div class="leaf"><b>3</b><h3>Regenerační služby</h3><p>Obnova po zátěži, práci i sportu.</p></div>
+  </div>
+</section>
+<section id="kontakt">
+  <div class="contact">
+    <div>
+      <div class="kick">Kontakt</div><h2>Objednejte se</h2>
+      <a class="tel" href="tel:+420775616659">+420 775 616 659</a>
+      <a class="mail" href="mailto:petrahlav@seznam.cz">petrahlav@seznam.cz</a>
+      <address>Okružní 591/10<br>789 85 Mohelnice</address>
+      <a class="btn o" href="https://mapy.cz/zakladni?q=Okru%C5%BEn%C3%AD%20591/10%2C%20789%2085%20Mohelnice" target="_blank" rel="noopener">Mapy.cz</a>
+    </div>
+    <form id="frm" aria-label="Napsat masérce">
+      <label for="n">Jméno</label><input id="n" autocomplete="name" required>
+      <label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel">
+      <label for="m">Zpráva</label><textarea id="m" placeholder="Kdy by se vám hodilo přijít?"></textarea>
+      <button class="btn" type="submit">Připravit e-mail</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Petra Hlaváčková · Okružní 591/10, 789 85 Mohelnice</footer>
+<a class="btn float" href="tel:+420775616659" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('frm').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
+ var b='Jméno: '+f.n.value+'\nTelefon: '+f.t.value+'\n\n'+f.m.value;
+ location.href='mailto:petrahlav@seznam.cz?subject='+encodeURIComponent('Dotaz z webu – masáže')+'&body='+encodeURIComponent(b);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,1.2,17);cam.lookAt(0,.6,0);
+  const sun=new THREE.DirectionalLight(0xfff0d0,1.6);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.radius=8;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});scene.add(sun);
+  const root=new THREE.Group();scene.add(root);
+  const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
+  const bottle=new THREE.Group();
+  const amber=new THREE.MeshPhysicalMaterial({color:0xc57a1a,roughness:.1,transmission:.85,thickness:1.2,ior:1.5,clearcoat:1,attenuationColor:new THREE.Color(0xa85a0a),attenuationDistance:1.4});
+  const glass=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[1.35,0],[1.5,.15],[1.5,2.8],[1.35,3.3],[.8,3.6],[.62,3.8],[.62,4.1]]),72),amber);glass.castShadow=true;bottle.add(glass);
+  const oil=new THREE.Mesh(new THREE.LatheGeometry(V([[0,.12],[1.3,.12],[1.42,.25],[1.42,2.4],[1.3,2.5],[0,2.5]]),64),new THREE.MeshPhysicalMaterial({color:0xf0b648,roughness:.15,emissive:0xb86a10,emissiveIntensity:.35}));bottle.add(oil);
+  const collar=new THREE.Mesh(new THREE.LatheGeometry(V([[.5,4.0],[.74,4.0],[.78,4.2],[.78,4.55],[.7,4.62],[.5,4.62]]),48),new THREE.MeshPhysicalMaterial({color:0xd9b36a,metalness:1,roughness:.25}));collar.castShadow=true;bottle.add(collar);
+  const bulb=new THREE.Mesh(new THREE.LatheGeometry(V([[0,4.55],[.42,4.55],[.55,4.9],[.5,5.5],[.34,5.95],[.14,6.2],[0,6.25]]),48),new THREE.MeshPhysicalMaterial({color:0x1b1b18,roughness:.5,clearcoat:.3}));bulb.castShadow=true;bottle.add(bulb);
+  const tip=new THREE.Mesh(new THREE.CylinderGeometry(.08,.14,.9,16),new THREE.MeshPhysicalMaterial({color:0xe8f1ff,transmission:.9,roughness:.05,thickness:.2}));tip.position.y=3.3;bottle.add(tip);
+  bottle.position.set(0,-2.8,0);bottle.scale.setScalar(.8);root.add(bottle);
+  // pokles kapky
+  const dropGeo=new THREE.LatheGeometry(V([[0,0],[.12,.05],[.2,.2],[.2,.35],[.12,.55],[.04,.75],[0,.85]]),24);
+  const dropM=new THREE.MeshPhysicalMaterial({color:0xf6c35a,roughness:.05,clearcoat:1,emissive:0xb06a10,emissiveIntensity:.3,transparent:true,opacity:.95});
+  const drops=[[-1.9,1.4,.8],[2.0,2.2,.4],[1.6,-.2,1.3],[-2.2,-.6,1.2]].map((p,i)=>{const m=new THREE.Mesh(dropGeo,dropM.clone());m.userData={p,i};m.scale.setScalar(.8+i*.12);root.add(m);return m;});
+  // oblázky
+  function pebble(rx,ry,rz,s){const g=new THREE.SphereGeometry(1,64,48),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=1+.06*Math.sin(x*2+s)+.05*Math.sin(y*3+s)+.05*Math.sin(z*2.4+s*2);p.setXYZ(i,x*rx*n,y*ry*n,z*rz*n);}g.computeVertexNormals();return g;}
+  const pm=[0x8c8b82,0xb4b09f,0x6e7568].map(c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2}));
+  [[2.6,-2.5,.6,1.1,.5,.8,0],[-2.8,-2.55,1,1.3,.55,1,1],[1.5,-2.6,2,.8,.4,.6,2]].forEach(([x,y,z,rx,ry,rz,i])=>{const m=new THREE.Mesh(pebble(rx,ry,rz,i+1),pm[i]);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;root.add(m);});
+  // eukalyptová větvička
+  const stemCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-3.4,-2.5,0),new THREE.Vector3(-3.0,0,-.2),new THREE.Vector3(-3.4,2.2,.2),new THREE.Vector3(-2.8,4,0)]);
+  const branch=new THREE.Group();branch.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve,32,.04,8),new THREE.MeshStandardMaterial({color:0x6b5a3a,roughness:.6})));
+  const lg=new THREE.CircleGeometry(.42,32),lm=new THREE.MeshPhysicalMaterial({color:0xa9c2a2,roughness:.4,clearcoat:.3,side:THREE.DoubleSide});
+  for(let i=0;i<14;i++){const t=.08+i/14*.9,p=stemCurve.getPoint(t),l=new THREE.Mesh(lg,lm);l.position.set(p.x+(i%2?.35:-.35),p.y,p.z+.1);l.scale.set(1,1.15,1);l.rotation.set(.3,(i%2?.7:-.7),(i%2?-.5:.5));branch.add(l);}
+  root.add(branch);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.3}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.8;floor.receiveShadow=true;root.add(floor);
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const sm=innerWidth<860;cam.position.z=sm?23:17;root.position.x=sm?0:.1;root.scale.setScalar(sm?1:.88);root.position.y=sm?1.3:0;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  function tick(ts){const t=reduce?1.5:ts/1000;
+    bottle.rotation.y=t*.4+mx;bottle.position.y=-2.8+Math.sin(t*.8)*.05;
+    for(const d of drops){const u=d.userData;d.position.set(u.p[0],u.p[1]+Math.sin(t*.9+u.i*1.7)*.35,u.p[2]);d.rotation.y=t*.6+u.i;}
+    branch.rotation.z=Math.sin(t*.7)*.03;
+    cam.position.x=mx*1.2;cam.lookAt(0,.6,0);
+    renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  size();host.classList.add('gl');requestAnimationFrame(tick);
+}catch(err){console.warn('3D se nespustilo',err);}
+</script>
+</body>
+</html>

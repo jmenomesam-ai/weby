@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psí salón Deny – stříhání a trimování psů, Horka nad Moravou</title>
+<meta name="description" content="Psí salón Deny, Horka nad Moravou: stříhání a trimování psů všech ras a velikostí. Možnost úpravy u klienta doma.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--terra:#c4623a;--terra2:#e5a07f;--olive:#6b7a3a;--olive2:#a3b072;--cream:#faf1e1;--sand:#f1e2c8;--tx:#3a2b20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--tx);font:400 18px/1.65 'Cabin',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Marcellus',Georgia,serif;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-radius:6px}
+.strip{background:var(--olive);color:#fbf5e8;text-align:center;font:500 13px/1.3 'Cabin',sans-serif;padding:8px 12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,64px);gap:12px;flex-wrap:wrap}
+.logo{font:400 26px 'Marcellus',serif;text-decoration:none;color:var(--terra)}
+.hp{font:700 17px 'Cabin',sans-serif;text-decoration:none;background:var(--terra);color:#fff;border-radius:99px;padding:10px 22px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hero{max-width:1200px;margin:0 auto;padding:20px clamp(18px,5vw,64px) 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:center}
+.k{font:600 13px 'Cabin',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+h1{font-size:clamp(40px,5.6vw,78px);line-height:1.02;margin:.2em 0 .3em;color:var(--terra)}
+.lead{font-size:20px;max-width:30em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;font:700 17px 'Cabin',sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.t{background:var(--terra);color:#fff}
+.btn.o{border:2px solid var(--olive);color:var(--olive)}
+.archwrap{position:relative;width:min(440px,100%);margin:0 auto}
+.archwrap:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:2px solid var(--terra2);border-radius:999px 999px 20px 20px}
+#scene{position:relative;aspect-ratio:.8;border-radius:999px 999px 20px 20px;overflow:hidden;background:linear-gradient(180deg,#f7d9b4,#f1bf94 60%,#e9a97b)}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene .fb{position:absolute;inset:0;width:100%;height:100%;display:none}
+#scene:not(.gl) .fb{display:block}
+.cols{max-width:1100px;margin:50px auto 0;padding:0 clamp(18px,5vw,48px);display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.col{padding:10px 30px;border-left:2px solid var(--terra2)}
+.col:first-child{border-left:0;padding-left:0}
+.col b{font:400 46px 'Marcellus',serif;color:var(--olive)}
+.col h3{margin:4px 0 6px;font-size:26px;color:var(--terra)}.col p{margin:0}
+.home{max-width:1000px;margin:60px auto 0;padding:0 clamp(18px,5vw,48px)}
+.home div{background:var(--sand);border-radius:999px 999px 30px 30px;padding:clamp(50px,7vw,90px) clamp(24px,6vw,90px) 44px;text-align:center}
+.home h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 10px;color:var(--terra)}
+.home p{margin:0 auto;max-width:30em;font-size:20px}
+.contact{max-width:1050px;margin:70px auto 0;padding:0 clamp(18px,5vw,48px) 120px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.contact h2{font-size:clamp(30px,4vw,48px);margin:0 0 10px;color:var(--terra)}
+.big{display:block;font:400 clamp(32px,5.4vw,62px)/1.05 'Marcellus',serif;color:var(--olive);text-decoration:none;white-space:nowrap;margin:8px 0 16px}
+address{font-style:normal;line-height:1.9}
+address a{color:var(--terra);font-weight:600}
+form{display:grid;gap:14px;background:#fff8ea;border:2px solid var(--sand);border-radius:28px;padding:26px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--olive)}
+input,textarea{font:inherit;font-size:17px;border:2px solid var(--sand);border-radius:14px;padding:12px 14px;background:#fff;width:100%;min-height:46px;color:var(--tx)}
+textarea{min-height:110px;resize:vertical}
+footer{background:var(--terra);color:#fbe3d3;text-align:center;font-size:14px;padding:20px 16px 90px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--terra);color:#fff;font:700 17px 'Cabin',sans-serif;text-decoration:none;min-height:52px;padding:0 24px;border-radius:99px;display:none;align-items:center;box-shadow:0 12px 30px -6px rgba(80,30,10,.6)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.archwrap{width:min(360px,88%)}.cols{grid-template-columns:minmax(0,1fr)}.col{border-left:0;border-top:2px solid var(--terra2);padding:18px 0}.col:first-child{border-top:0}.contact{grid-template-columns:minmax(0,1fr)}.fab{display:inline-flex}}
+@media(max-width:420px){.big{font-size:8.4vw}.hp{font-size:16px;padding:9px 16px}header{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Psí salón Deny – návrh k nezávaznému posouzení</div>
+<header><a class="logo" href="#">Psí salón Deny</a><a class="hp" href="tel:+420777169767">777 169 767</a></header>
+<main>
+<section class="hero">
+ <div>
+  <div class="k">Horka nad Moravou</div>
+  <h1>Střih v klidu, třeba i u vás doma</h1>
+  <p class="lead">Provádíme stříhání a trimování psů všech ras i velikostí. Můžete být u toho po celou dobu úpravy.</p>
+  <div class="btns"><a class="btn t" href="tel:+420777169767">Zavolat 777 169 767</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="archwrap">
+  <div id="scene" role="img" aria-label="Trojrozměrný knírač sedící na koberci u dveří, vedle brašna s nůžkami a kartáčem">
+   <svg class="fb" viewBox="0 0 320 400" aria-hidden="true"><g fill="#fff6e6"><circle cx="160" cy="130" r="48"/><circle cx="160" cy="240" r="70"/><circle cx="160" cy="70" r="30"/></g><rect x="90" y="320" width="140" height="40" rx="14" fill="#c4623a"/></svg>
+  </div>
+ </div>
+</section>
+<section class="cols" aria-label="Služby">
+ <article class="col"><b>I</b><h3>Stříhání</h3><p>Psů všech ras i velikostí.</p></article>
+ <article class="col"><b>II</b><h3>Trimování</h3><p>Péče o srst podle potřeb vašeho psa.</p></article>
+ <article class="col"><b>III</b><h3>U vás doma</h3><p>Můžeme dorazit za vámi domů a mazlíčka upravit na místě.</p></article>
+</section>
+<section class="home"><div><h2>Můžete být u toho</h2><p>Nemusíte pejska nikde nechávat a čekat. Po celou dobu úpravy s ním můžete zůstat.</p></div></section>
+<section class="contact" id="kontakt">
+ <div>
+  <h2>Kontakt</h2>
+  <a class="big" href="tel:+420777169767">777 169 767</a>
+  <address>E-mail: <a href="mailto:luckakmentova@seznam.cz">luckakmentova@seznam.cz</a><br>Lidická 413/2, 783 35 Horka nad Moravou<br><a href="https://mapy.cz/zakladni?q=Lidick%C3%A1%20413/2%2C%20783%2035%20Horka%20nad%20Moravou" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></address>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="n" autocomplete="name" required></label>
+  <label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+  <label>Zpráva (plemeno psa, termín)<textarea name="z" required></textarea></label>
+  <button class="btn t" type="submit">Odeslat e-mailem</button>
+ </form>
+</section>
+</main>
+<footer>© Psí salón Deny · Horka nad Moravou · ukázkový návrh</footer>
+<a class="fab" href="tel:+420777169767" aria-label="Zavolat">☎ Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:luckakmentova@seznam.cz?subject='+encodeURIComponent('Objednání úpravy psa')+'&body='+encodeURIComponent('Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(renderer){
+ host.classList.add('gl');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(28,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xfff0d8,2.4);sun.position.set(-3,6,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+ Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-4});scene.add(sun);
+ const root=new THREE.Group();scene.add(root);
+ const ph=(c,r=.45,m=0)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,clearcoat:.35,clearcoatRoughness:.35});
+ const dark=ph(0x191412,.15),white=ph(0xfffaf0,.3),terra=ph(0xc4623a,.55),olive=ph(0x6b7a3a,.6),wood=ph(0x8a5230,.5),brass=ph(0xd6ac5c,.25,1),steel=ph(0xe6e9ea,.3,.8),cream=ph(0xf7ead2,.8),leather=ph(0x7a3f26,.45);
+ const fm=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.95,sheen:.6,sheenColor:new THREE.Color(0xdfe2e6)});
+ const grey=fm(0x77716d),silver=fm(0xe4ddd0),hair=fm(0xffffff);
+ const ball=new THREE.SphereGeometry(1,32,22),lo=new THREE.SphereGeometry(1,8,6),M=new THREE.Object3D(),C=new THREE.Color();
+ let seed=23;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const add=(o,par=root)=>{o.castShadow=o.receiveShadow=true;par.add(o);return o;};
+ const sm=(mat,x,y,z,sx,sy=sx,sz=sx,par=root)=>{const o=new THREE.Mesh(ball,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);return add(o,par);};
+ const rb=(w,hh,d,r,mat,x,y,z,par=root)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,hh,d,5,r),mat);o.position.set(x,y,z);return add(o,par);};
+ /* drsná srst knírače: protáhlé chlupy splývající dolů po elipsoidu */
+ function coat(cols,x,y,z,rx,ry,rz,n,len,par){
+  const base=new THREE.Color(cols[0]);sm(fm(base),x,y,z,rx*.94,ry*.94,rz*.94,par);
+  const im=new THREE.InstancedMesh(lo,hair,n);
+  for(let i=0;i<n;i++){const v=1-2*(i+.5)/n,q=Math.sqrt(1-v*v),a=i*2.39996;
+   M.position.set(x+Math.cos(a)*q*rx,y+v*ry,z+Math.sin(a)*q*rz);
+   M.rotation.set(Math.sin(a)*q*.45+(rnd()-.5)*.4,0,-Math.cos(a)*q*.45+(rnd()-.5)*.4);
+   M.scale.set(.028,len*(.7+rnd()*.6),.028);M.updateMatrix();im.setMatrixAt(i,M.matrix);
+   im.setColorAt(i,C.set(cols[Math.floor(rnd()*cols.length)]));}
+  add(im,par);}
+ const G=[0x77716d,0x8d8782,0x5f5a57,0xa39d96],S=[0xe4ddd0,0xf4efe4,0xcfc8bc];
+ /* dveře domova v pozadí */
+ const arch=(w,hh)=>{const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(-w/2,hh);s.absarc(0,hh,w/2,Math.PI,0,true);s.lineTo(w/2,0);s.lineTo(-w/2,0);return s;};
+ const ex=(shape,depth,mat,z)=>{const o=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3,curveSegments:40}),mat);o.position.set(0,-1.2,z);return add(o);};
+ ex(arch(2.9,2.6),.12,cream,-1.75);ex(arch(2.45,2.55),.12,olive,-1.62);
+ for(const x of [-.55,.55])for(const y of [-.45,.75])rb(.82,.9,.08,.04,ph(0x7d8d46,.6),x,y,-1.45);
+ sm(brass,.9,.15,-1.34,.09);
+ /* koberec */
+ [[1.95,terra],[1.62,cream],[1.3,olive],[.98,cream],[.66,terra]].forEach(([r,m],i)=>{const d=add(new THREE.Mesh(new THREE.CylinderGeometry(r,r,.06,80),m));d.position.y=-1.3+i*.012;});
+ /* sedící knírač */
+ const dog=new THREE.Group();dog.position.set(-.12,0,.1);root.add(dog);
+ coat(G,0,-.25,-.15,.6,.78,.55,1100,.11,dog);
+ coat(S,0,-.12,.22,.4,.55,.3,450,.12,dog);
+ for(const s of [-1,1]){
+  coat(G,s*.52,-.82,-.1,.34,.4,.5,380,.09,dog);sm(silver,s*.6,-1.14,.38,.19,.11,.3,dog);
+  const leg=add(new THREE.Mesh(new THREE.CylinderGeometry(.14,.13,.82,20),silver),dog);leg.position.set(s*.25,-.7,.42);
+  coat(S,s*.25,-.78,.42,.16,.38,.16,240,.08,dog);sm(silver,s*.25,-1.13,.52,.18,.11,.23,dog);
+  for(const k of [-.07,.07])rb(.012,.06,.04,.004,dark,s*.25+k,-1.15,.735,dog);}
+ sm(grey,0,.42,.08,.33,.45,.3,dog);
+ const col=add(new THREE.Mesh(new THREE.TorusGeometry(.34,.065,16,60),terra),dog);col.position.set(0,.45,.1);col.rotation.x=Math.PI/2+.18;
+ sm(brass,0,.34,.47,.09,.1,.035,dog);
+ const head=new THREE.Group();head.position.set(0,.95,.18);dog.add(head);
+ coat(G,0,.03,0,.45,.41,.39,650,.065,head);
+ rb(.4,.3,.5,.13,silver,0,-.12,.42,head);
+ coat(S,0,-.08,.52,.2,.11,.2,160,.05,head);
+ for(const s of [-1,1]){
+  coat(S,s*.15,-.3,.55,.16,.25,.16,230,.12,head);
+  coat(S,s*.2,.31,.33,.16,.06,.09,120,.055,head);
+  sm(dark,s*.18,.17,.45,.072,.078,.05,head);sm(white,s*.18+.024,.198,.497,.019,.019,.012,head);
+  const e=new THREE.Shape();e.moveTo(-.17,0);e.lineTo(.17,0);e.quadraticCurveTo(.1,-.3,s*.05,-.46);e.quadraticCurveTo(-.12,-.26,-.17,0);
+  const ear=add(new THREE.Mesh(new THREE.ExtrudeGeometry(e,{depth:.05,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3}),fm(0x4f4a47)),head);
+  ear.position.set(s*.38,.4,.05);ear.rotation.set(-.1,s*.55,s*.42);}
+ sm(dark,0,-.04,.7,.12,.085,.085,head);
+ sm(ph(0xe8837f,.45),0,-.3,.66,.07,.11,.035,head);
+ /* brašna s nářadím, s kterou se jezdí domů */
+ const bag=new THREE.Group();bag.position.set(1.18,-.9,.5);bag.rotation.y=-.45;root.add(bag);
+ rb(.85,.55,.5,.17,leather,0,0,0,bag);rb(.89,.09,.54,.04,wood,0,.27,0,bag);
+ const hd=add(new THREE.Mesh(new THREE.TorusGeometry(.2,.045,14,40,Math.PI),wood),bag);hd.position.set(0,.31,0);
+ for(const x of [-.24,.24])rb(.08,.12,.04,.015,brass,x,.13,.27,bag);
+ for(const s of [-1,1]){const r=add(new THREE.Mesh(new THREE.TorusGeometry(.085,.025,12,30),brass),bag);r.position.set(-.3+s*.08,.62,.05);
+  const bl=rb(.04,.34,.025,.012,steel,-.3+s*.03,.42,.05,bag);bl.rotation.z=-s*.2;}
+ rb(.1,.45,.07,.03,terra,.3,.48,0,bag).rotation.z=-.3;rb(.26,.12,.1,.04,cream,.37,.72,0,bag).rotation.z=-.3;
+ /* ustřižené chomáčky */
+ for(let i=0;i<9;i++){const x=(i%2?1:-1)*(.55+rnd()*.7),z=.75+rnd()*.7;coat(i%3?S:G,x,-1.22,z,.09,.035,.07,24,.04,root);}
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.25,color:0x6b2e12}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.34;floor.receiveShadow=true;root.add(floor);
+ let mx=0,my=0;
+ addEventListener('pointermove',e=>{const q=host.getBoundingClientRect();mx=((e.clientX-q.left)/q.width-.5)*2;my=((e.clientY-q.top)/q.height-.5)*2;});
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const t=Math.tan(cam.fov*Math.PI/360);cam.userData.d=Math.max(1.8/(t*cam.aspect),2.2/t)+.7;cam.updateProjectionMatrix();}
+ new ResizeObserver(()=>{resize();if(still)draw(0)}).observe(host);resize();
+ function draw(time){
+  const t=still?0:time/1000,d=cam.userData.d;
+  head.rotation.set(still?0:my*.08,still?.12:Math.sin(t*.8)*.18+mx*.3,still?.06:Math.sin(t*1.2)*.1);
+  dog.scale.y=1+(still?0:Math.sin(t*2)*.008);
+  const ry=still?.12:.1+Math.sin(t*.35)*.14+mx*.08;
+  cam.position.set(Math.sin(ry)*d,1.2+(still?0:my*.2),Math.cos(ry)*d);cam.lookAt(0,.28,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(draw);
+ }
+ requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>

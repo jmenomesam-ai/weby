@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ing. Miloš Obrtel – elektroservis, Vsetín</title>
+<meta name="description" content="Měření v energetice, elektroinženýring, uvádění do provozu, servis, elektrické stroje, vibrodiagnostika a termografie. Vsetín.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0a2a5c;--blue:#1f63d6;--sky:#dfeafa;--paper:#f3f7fd;--line:#b9cdea;--mute:#46628f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.12;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.demo{background:var(--ink);color:#cfe0fb;font-size:.78rem;text-align:center;padding:.4rem .8rem;line-height:1.35}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line);background:rgba(243,247,253,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.brand{font-family:'Sora';font-weight:700;font-size:1rem;text-decoration:none;display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand i{width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;flex:none}
+.brand i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.callh{font-family:'Sora';font-weight:600;text-decoration:none;background:var(--blue);color:#fff;padding:.7rem 1.1rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+nav.m{display:none;gap:1.6rem;font-size:.92rem}
+nav.m a{text-decoration:none;color:var(--mute)}
+nav.m a:hover{color:var(--ink)}
+@media(min-width:900px){nav.m{display:flex}}
+.hero{display:grid;grid-template-columns:1fr;gap:1rem;padding:clamp(1.2rem,4vw,3.5rem) clamp(1rem,4vw,3rem) 3rem;max-width:1280px;margin:auto;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1.15fr;min-height:640px}}
+.kick{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;display:flex;gap:.7rem;align-items:center}
+.kick::before{content:"";width:38px;height:2px;background:var(--blue)}
+.hero h1{font-size:clamp(2rem,5.2vw,3.7rem);margin:.9rem 0 1.1rem;font-weight:600}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:1.08rem;color:var(--mute);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;font-family:'Sora';font-weight:600;text-decoration:none;border:2px solid var(--blue)}
+.btn.p{background:var(--blue);color:#fff}
+.btn.s{color:var(--blue);background:transparent}
+.stage{position:relative;aspect-ratio:1/1;max-height:640px;width:100%;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:radial-gradient(circle at 40% 30%,#fff 0,var(--sky) 60%,#c9dcf5 100%);overflow:hidden}
+@media(max-width:899px){.stage{aspect-ratio:1/1.05}}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fb{position:absolute;inset:0;display:grid;place-items:center}
+.stage .fb svg{width:78%;height:auto}
+html.gl .stage .fb{display:none}
+.dim{position:absolute;font-size:.72rem;color:var(--blue);font-weight:600;letter-spacing:.06em;pointer-events:none}
+.dim.a{left:7%;bottom:12%}
+.dim.b{right:7%;top:14%;text-align:right}
+section{padding:clamp(3rem,7vw,6rem) clamp(1rem,4vw,3rem);max-width:1280px;margin:auto}
+.head{display:grid;gap:.6rem;margin-bottom:2.2rem}
+.head h2{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:600}
+.head p{color:var(--mute);max-width:40em}
+.srv{list-style:none;padding:0;counter-reset:s}
+.srv li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--line);align-items:baseline}
+.srv li:last-child{border-bottom:1px solid var(--line)}
+.srv li::before{content:counter(s,decimal-leading-zero);font-family:'Sora';color:var(--blue);font-weight:600}
+.srv b{font-family:'Sora';font-weight:600;font-size:1.18rem;display:block}
+.srv span{color:var(--mute);font-size:.95rem}
+@media(min-width:900px){.srv{columns:2;column-gap:4rem}.srv li{break-inside:avoid}.srv li:last-child{border-bottom:0}}
+.band{background:var(--ink);color:#e9f1fd;max-width:none}
+.band .in{max-width:1280px;margin:auto;display:grid;gap:2.5rem}
+@media(min-width:900px){.band .in{grid-template-columns:1fr 1fr}}
+.band h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+.tel{font-family:'Sora';font-weight:700;font-size:clamp(1.7rem,8.4vw,3.4rem);text-decoration:none;color:#fff;display:inline-block;margin:.6rem 0;white-space:nowrap;letter-spacing:-.01em}
+.tel:hover{color:#9fc3ff}
+.band dl{display:grid;gap:1.1rem;margin-top:1.2rem}
+.band dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8fb0e6}
+.band dd{font-size:1.05rem;word-break:break-word}
+.band dd a{text-underline-offset:4px}
+form{display:grid;gap:.9rem;background:#fff;color:var(--ink);padding:clamp(1.2rem,3vw,2rem);border-radius:24px}
+form h3{font-size:1.3rem}
+label{font-size:.85rem;font-weight:600;display:grid;gap:.3rem}
+input,textarea{font:inherit;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;min-height:48px;width:100%;background:var(--paper);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+form button{font:inherit;font-family:'Sora';font-weight:600;min-height:50px;border:0;border-radius:999px;background:var(--blue);color:#fff;cursor:pointer}
+form button:hover{background:#174ca8}
+footer{padding:1.6rem clamp(1rem,4vw,3rem) 5.5rem;text-align:center;font-size:.85rem;color:var(--mute)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 1.4rem;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-family:'Sora';font-weight:700;box-shadow:0 10px 26px rgba(10,42,92,.35)}
+@media(max-width:720px){.fab{display:inline-flex}.brand span{max-width:44vw}.callh{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Ing. Miloš Obrtel – elektroservis – návrh k nezávaznému posouzení</div>
+<header class="top">
+  <a class="brand" href="#top"><i></i><span>Ing. Miloš Obrtel</span></a>
+  <nav class="m"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="callh" href="tel:+420722655437">Zavolat</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <div class="kick">Elektroservis · Vsetín</div>
+    <h1>Měření, servis a <em>diagnostika</em> elektrických zařízení</h1>
+    <p class="lead">Nabízím měření v energetice, elektroinženýring, uvádění do provozu, servis, elektrické stroje, vibrodiagnostiku a termografii.</p>
+    <div class="cta">
+      <a class="btn p" href="tel:+420722655437">Zavolat 722 655 437</a>
+      <a class="btn s" href="#sluzby">Co nabízím</a>
+    </div>
+  </div>
+  <div class="stage" id="scene" aria-label="Trojrozměrný model elektrického motoru s teplotním prstencem a vibračním signálem" role="img">
+    <div class="fb">
+      <svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="250" rx="150" ry="18" fill="#a9c1e6" opacity=".6"/><rect x="95" y="90" width="190" height="130" rx="26" fill="#1f63d6"/><g fill="#174ca8"><rect x="115" y="90" width="8" height="130"/><rect x="140" y="90" width="8" height="130"/><rect x="165" y="90" width="8" height="130"/><rect x="190" y="90" width="8" height="130"/><rect x="215" y="90" width="8" height="130"/><rect x="240" y="90" width="8" height="130"/></g><rect x="285" y="140" width="70" height="30" rx="8" fill="#9aa9bd"/><rect x="160" y="64" width="80" height="30" rx="10" fill="#0a2a5c"/></svg>
+    </div>
+  </div>
+</div>
+
+<section id="sluzby">
+  <div class="head">
+    <h2>Co nabízím</h2>
+    <p>Od měření v energetice až po diagnostiku točivých strojů. Konkrétní rozsah práce rád probereme po telefonu.</p>
+  </div>
+  <ul class="srv">
+    <li><div><b>Měření v energetice</b><span>Odborná měření elektrických zařízení a rozvodů.</span></div></li>
+    <li><div><b>Elektroinženýring</b><span>Odborné posouzení a příprava elektro řešení.</span></div></li>
+    <li><div><b>Uvádění do provozu</b><span>Zařízení se po instalaci prověří a předá k používání.</span></div></li>
+    <li><div><b>Servis</b><span>Servis elektrických zařízení a spotřebičů.</span></div></li>
+    <li><div><b>Elektrické stroje</b><span>Práce na elektrických strojích.</span></div></li>
+    <li><div><b>Vibrodiagnostika</b><span>Zjišťování stavu strojů podle jejich vibrací.</span></div></li>
+    <li><div><b>Termografie</b><span>Měření teplot bezdotykovou kamerou.</span></div></li>
+  </ul>
+</section>
+
+<section id="kontakt" class="band">
+  <div class="in">
+    <div>
+      <h2>Zavolejte nebo napište</h2>
+      <a class="tel" href="tel:+420722655437">+420 722 655 437</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:mexen@email.cz">mexen@email.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Josefa Sousedíka 1584, 755 01 Vsetín<br><a href="https://mapy.cz/zakladni?q=Josefa%20Soused%C3%ADka%201584%2C%20755%2001%20Vset%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <h3>Napište mi</h3>
+      <label>Jméno<input name="jm" autocomplete="name" required></label>
+      <label>Telefon nebo e-mail<input name="ko" autocomplete="tel" required></label>
+      <label>Zpráva<textarea name="zp" required></textarea></label>
+      <button type="submit">Připravit e-mail</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>Ing. Miloš Obrtel – elektroservis · Josefa Sousedíka 1584, 755 01 Vsetín</footer>
+<a class="fab" href="tel:+420722655437" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jm')+'\nKontakt: '+d.get('ko')+'\n\n'+d.get('zp');
+location.href='mailto:mexen@email.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const wrap=document.getElementById('scene');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+wrap.insertBefore(R.domElement,wrap.firstChild);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(1.2,1.5,9);cam.lookAt(0,0,0);
+function size(){const w=wrap.clientWidth,h=wrap.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?13:10.8;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sun.shadow.radius=6;sun.shadow.bias=-0.0005;scene.add(sun);
+const blue=new THREE.MeshPhysicalMaterial({color:0x1f63d6,roughness:.32,metalness:.35,clearcoat:1,clearcoatRoughness:.15});
+const dark=new THREE.MeshPhysicalMaterial({color:0x0a2a5c,roughness:.4,metalness:.4,clearcoat:.6});
+const steel=new THREE.MeshPhysicalMaterial({color:0xcfd6e0,roughness:.18,metalness:1});
+const G=new THREE.Group();scene.add(G);
+const motor=new THREE.Group();G.add(motor);
+// tělo
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.95,.95,2.1,64),blue);body.rotation.z=Math.PI/2;body.castShadow=true;motor.add(body);
+const finG=new RoundedBoxGeometry(2.0,.2,.07,2,.025);
+for(let i=0;i<30;i++){const a=i/30*Math.PI*2;const f=new THREE.Mesh(finG,blue);f.position.set(0,Math.cos(a)*1.02,Math.sin(a)*1.02);f.rotation.x=a;f.castShadow=true;motor.add(f)}
+// štíty (Lathe)
+const cap=[[0,0],[.98,0],[1.07,.04],[1.1,.3],[.96,.42],[.4,.5],[.28,.62],[0,.62]].map(p=>new THREE.Vector2(p[0],p[1]));
+const front=new THREE.Mesh(new THREE.LatheGeometry(cap,64),blue);front.rotation.z=-Math.PI/2;front.position.x=1.05;front.castShadow=true;motor.add(front);
+const rear=new THREE.Mesh(new THREE.LatheGeometry(cap,64),dark);rear.rotation.z=Math.PI/2;rear.position.x=-1.05;rear.scale.set(1,1.15,1);rear.castShadow=true;motor.add(rear);
+// hřídel + spojka
+const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,1.5,40),steel);shaft.rotation.z=Math.PI/2;shaft.position.x=2.25;shaft.castShadow=true;motor.add(shaft);
+const coup=new THREE.Group();coup.position.x=2.45;motor.add(coup);
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.14,48),steel);disc.rotation.z=Math.PI/2;coup.add(disc);
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const b=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.2,16),dark);b.rotation.z=Math.PI/2;b.position.set(.02,Math.cos(a)*.34,Math.sin(a)*.34);coup.add(b)}
+const mark=new THREE.Mesh(new THREE.BoxGeometry(.18,.1,.3),new THREE.MeshStandardMaterial({color:0xff7a1a,emissive:0xff5500,emissiveIntensity:.5}));mark.position.set(.03,.5,0);coup.add(mark);
+// svorkovnice
+const tb=new THREE.Mesh(new RoundedBoxGeometry(.95,.45,.8,4,.1),dark);tb.position.set(-.1,1.28,0);tb.castShadow=true;motor.add(tb);
+const lid=new THREE.Mesh(new RoundedBoxGeometry(.8,.08,.66,3,.03),blue);lid.position.set(-.1,1.54,0);motor.add(lid);
+// patky
+const foot=new THREE.Mesh(new RoundedBoxGeometry(1.9,.2,1.9,4,.07),dark);foot.position.set(0,-1.02,0);foot.castShadow=true;motor.add(foot);
+// teplotní prstenec
+const ring=new THREE.Group();ring.position.x=.2;motor.add(ring);
+const cols=[0x2b6dff,0x23c4d9,0x37d67a,0xf5c542,0xff8a1f,0xff3d2e];
+for(let i=0;i<72;i++){const a=i/72*Math.PI*2;const t=(Math.sin(a*1.0)+1)/2;const c=new THREE.Color(cols[Math.min(5,Math.floor(t*6))]);
+ const s=new THREE.Mesh(new THREE.SphereGeometry(.045+.03*t,12,12),new THREE.MeshBasicMaterial({color:c}));s.position.set(0,Math.cos(a)*1.55,Math.sin(a)*1.55);ring.add(s)}
+// vibrační signál
+const pts=[];for(let i=0;i<120;i++)pts.push(new THREE.Vector3(-1.6+i*.027,0,0));
+const lg=new THREE.BufferGeometry().setFromPoints(pts);
+const wave=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0x1f63d6}));wave.position.set(0,-1.75,1.4);G.add(wave);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.13;floor.receiveShadow=true;G.add(floor);
+motor.position.x=-.75;motor.rotation.y=-.5;G.rotation.x=.08;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+function frame(t){t*=.001;
+ motor.rotation.y=-.5+Math.sin(t*.35)*.28+mx*.35;G.rotation.x=.08+my*.12;
+ coup.rotation.x=t*3.2;ring.rotation.x=-t*.6;
+ const p=lg.attributes.position;for(let i=0;i<120;i++){const x=i*.027;p.setY(i,Math.sin(x*14+t*8)*.12*Math.sin(x*3+t)*Math.cos(t*.6)+Math.sin(x*37-t*13)*.03)}p.needsUpdate=true;
+ R.render(scene,cam)}
+document.documentElement.classList.add('gl');
+if(reduce){frame(900)}else{R.setAnimationLoop(frame)}
+}catch(e){console.warn('WebGL náhradní obrázek',e)}
+</script>
+</body>
+</html>

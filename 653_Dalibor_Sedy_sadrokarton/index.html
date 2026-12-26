@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalibor Šedý – sádrokartonářské práce, Ratiboř</title>
+<meta name="description" content="Montáž SDK a zednické práce. Ratiboř u Valašského Meziříčí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus,#d33);outline-offset:3px}
+.strip{background:var(--strip-bg,#111);color:var(--strip-fg,#ddd);font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;font-family:system-ui,sans-serif}
+.stage{position:relative;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s;pointer-events:none}
+.fb svg{width:90%;height:90%}
+.stage.ready .fb{opacity:0}
+.btn{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+input,textarea{font:inherit;min-height:48px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.fab{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--fab-bg,#111);color:var(--fab-fg,#fff);font-weight:700;font-family:system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px -6px rgba(0,0,0,.5)}
+@media(max-width:760px){.fab{display:inline-flex}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--ink:#0c1f45;--ink2:#14305f;--sky:#9fd0ff;--line:#5b8fd0;--paper:#eaf3ff;--focus:#9fd0ff;--strip-bg:#06122b;--strip-fg:#bcd8ff;--fab-bg:#9fd0ff;--fab-fg:#0c1f45}
+body{font-family:'Public Sans',system-ui,sans-serif;font-size:18px;color:var(--paper);background:var(--ink)}
+h1,h2,h3{font-family:'Sora',sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.hero{position:relative;min-height:min(92vh,820px);background:linear-gradient(#0c1f45,#102a57);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#5b8fd01f 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#5b8fd01f 1px,transparent 1px) 0 0/48px 48px;mask-image:radial-gradient(ellipse at 60% 50%,#000,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000,transparent 75%)}
+.hero .stage{position:absolute;inset:0}
+.nav{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,4vw,56px)}
+.brand{font-family:'Sora';font-weight:700;text-decoration:none;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:20px;border:2px solid var(--sky);border-radius:3px;display:block;position:relative}
+.brand i::after{content:"";position:absolute;left:7px;right:7px;top:-2px;bottom:-2px;border-left:2px solid var(--sky);border-right:2px solid var(--sky)}
+.tel{border:1.5px solid var(--sky);color:var(--sky);text-decoration:none;font-weight:700;padding:0 20px;min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
+.tx{position:relative;z-index:5;padding:0 clamp(16px,4vw,56px) clamp(30px,7vh,70px);max-width:660px}
+.tx small{font-family:'Sora';font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky)}
+.tx h1{font-size:clamp(36px,5.2vw,74px);margin:12px 0 16px}
+.tx h1 em{font-style:normal;color:var(--sky);display:block}
+.tx p{font-size:20px;color:#c6dcf7;margin-bottom:24px;max-width:480px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--sky);color:var(--ink);font-size:18px}
+.btn.o{background:transparent;color:var(--sky);border-color:var(--sky)}
+.dim{position:absolute;right:clamp(16px,4vw,56px);bottom:22px;z-index:4;font-family:'Sora';font-size:12px;letter-spacing:.12em;color:var(--sky);opacity:.8}
+section{padding:clamp(54px,7vw,100px) clamp(16px,4vw,56px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(30px,4.2vw,52px);margin-bottom:12px}
+.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.rail div{padding:30px 28px 10px 0;position:relative}
+.rail div::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--sky);border-radius:50%}
+.rail b{font-family:'Sora';color:var(--sky);font-size:14px;letter-spacing:.14em}
+.rail h3{font-size:26px;margin:8px 0}
+.rail p{color:#bcd2ef}
+.light{background:var(--paper);color:var(--ink)}
+.light h2{color:var(--ink)}
+.contact{background:var(--ink2)}
+.cg{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;max-width:1180px;margin:0 auto}.cg>*{min-width:0}
+.bigtel{display:block;font-family:'Sora';font-weight:700;font-size:clamp(32px,6.6vw,84px);line-height:1;color:var(--sky);text-decoration:none;white-space:nowrap;margin:20px 0 24px}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:22px}.facts b{display:block;font-family:'Sora';font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7fa9dc}
+.facts a{overflow-wrap:anywhere}
+.form{display:grid;gap:14px;align-content:start;padding:28px;border:1px solid var(--line);background:#0c1f45}
+label{display:grid;gap:6px;font-size:15px;color:#bcd2ef}
+input,textarea{background:#06122b;border:1px solid var(--line);color:var(--paper);padding:10px 14px;font-size:18px}
+footer{background:#06122b;color:#7fa9dc;padding:18px clamp(16px,4vw,56px);font-size:15px}
+@media(max-width:860px){.rail,.cg{grid-template-columns:1fr}.hero{min-height:0}.hero .stage{position:relative;height:340px;order:2}.tx{padding-bottom:20px}.dim{display:none}.hero::before{mask-image:none;-webkit-mask-image:none}}
+@media(max-width:480px){.brand{font-size:16px}.tel{padding:0 12px;font-size:16px}.bigtel{font-size:8vw}}
+
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Dalibor Šedý – návrh k nezávaznému posouzení</div>
+<header class="hero" id="top"><div class="nav"><a class="brand" href="#top"><i></i>Dalibor Šedý</a><a class="tel" href="tel:+420604954398">+420 604 954 398</a></div>
+<div class="stage" id="stage"><div class="fb" aria-hidden="true"><svg viewBox="0 0 300 300"><g stroke="#9fd0ff" stroke-width="3" fill="none"><rect x="50" y="60" width="200" height="180"/><path d="M90 60v180M130 60v180M170 60v180M210 60v180"/></g></svg></div><canvas id="c" aria-hidden="true"></canvas></div>
+<div class="tx"><small>Sádrokartonářské práce · Ratiboř</small><h1>Rovné stěny. <em>Ve správném profilu.</em></h1><p>Provádím montáž SDK a zednické práce.</p><div class="btns"><a class="btn" href="tel:+420604954398">Zavolat</a><a class="btn o" href="#kontakt">Napsat e-mail</a></div></div></header>
+<main><section class="light"><div class="wrap"><h2>Od profilu po povrch</h2><p style="max-width:560px">Sádrokarton a zdivo dělá jeden člověk, takže se na stavbě nemusíte domlouvat s několika firmami.</p>
+<div class="rail"><div><b>01</b><h3>Konstrukce</h3><p>Kovové profily rovně a přesně.</p></div><div><b>02</b><h3>Opláštění</h3><p>Montáž sádrokartonových desek, jedna vedle druhé.</p></div><div><b>03</b><h3>Zednické práce</h3><p>Navazující zednické práce, abyste měli hotovo najednou.</p></div></div></div></section>
+<section class="contact" id="kontakt"><div class="cg"><div><h2>Pošlete rozměry, nebo zavolejte.</h2><a class="bigtel" href="tel:+420604954398">+420 604 954 398</a><ul class="facts"><li><b>E-mail</b><a href="mailto:sedakd@seznam.cz">sedakd@seznam.cz</a></li><li><b>Adresa</b>Ratiboř 373, 756 21</li></ul><a class="btn o" target="_blank" rel="noopener" href="https://mapy.cz/zakladni?q=Ratibo%C5%99%20373%2C%20756%2021">Otevřít na Mapy.cz</a></div><form class="form" id="f" novalidate><h3>Napište mi</h3><label>Jméno<input name="jm" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Co potřebujete<textarea name="msg" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form></div></section></main>
+<footer>Sádrokartonářské práce Dalibor Šedý · Ratiboř 373, 756 21</footer>
+<a class="fab" href="tel:+420604954398" aria-label="Zavolat">Zavolat</a>
+<script>
+document.getElementById('f')&&document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+(d.get('jm')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('msg')||'');
+location.href='mailto:sedakd@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,300);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.radius=5;sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.45,metalness:.05,clearcoat:.4,clearcoatRoughness:.3},o));
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+function rbox(w,h,d,r,mat,b=.03){const s=new THREE.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-2*b)/2);
+ return sh(new THREE.Mesh(g,mat))}
+function lathe(pts,mat,seg=64){return sh(new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat))}
+function cyl(rt,rb,h,mat,seg=40){return sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat))}
+function ball(r,mat,seg=32){return sh(new THREE.Mesh(new THREE.SphereGeometry(r,seg,seg/2|0),mat))}
+function wheel(r,w,tire,rim){const g=new THREE.Group();const t=cyl(r,r,w,tire,36);t.rotation.x=Math.PI/2;g.add(t);const c=cyl(r*.58,r*.58,w*1.04,rim,28);c.rotation.x=Math.PI/2;g.add(c);return g}
+const rig=new THREE.Group();scene.add(rig);const world=new THREE.Group();rig.add(world);
+const CFG={nAsp:1,cam:[0,6,14],camN:[0,7,17],look:[0,.8,0],fov:34,fovN:38,sway:.3,rot:0,tilt:.6};
+let pose=function(t){};
+// ===SITE===
+CFG.look=[0,1.35,0];CFG.fov=30;CFG.fovN=30;CFG.nAsp=0;CFG.rot=0;CFG.sway=.18;CFG.tilt=.5;CFG.cam=[0,3,14];CFG.camN=CFG.cam;
+renderer.toneMappingExposure=1.05;sun.color.set(0xfff1dd);sun.position.set(-5,8,7);sun.intensity=2.3;
+const P=(c,r=.8,m=0,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},x));
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
+const noise=(base,n,cols)=>(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<n;i++){x.fillStyle=cols[i%cols.length];x.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}};
+const steel=P(0xc4d0da,.32,.9),paper=P(0xffffff,.92,0,{map:tex(256,256,noise('#d9d5ca',2600,['#cfcabd','#e3e0d7']),2,3)}),
+ gyps=P(0xf3f1ea,.95),skim=P(0xeeeae0,.85),paint=P(0x8fbdf0,.7),wool=P(0xffffff,1,0,{map:tex(256,256,(x,w,h)=>{x.fillStyle='#d9a72e';x.fillRect(0,0,w,h);for(let i=0;i<2200;i++){x.strokeStyle=['#f0c65a','#b9871c','#e6b541'][i%3];x.beginPath();const a=Math.random()*w,b=Math.random()*h;x.moveTo(a,b);x.lineTo(a+Math.random()*14-7,b+Math.random()*6-3);x.stroke()}},1,3)}),
+ wood=P(0xffffff,.55,0,{map:tex(512,512,(x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=['#a77c52','#b4895d','#9d7249','#ad8357'][i%4];x.fillRect(0,i*64,w,64);x.fillStyle='rgba(60,35,15,.35)';x.fillRect(0,i*64,w,2);x.fillRect((i*137)%w,i*64,2,64);for(let k=0;k<26;k++){x.fillStyle='rgba(80,50,20,.12)';x.fillRect(Math.random()*w,i*64+Math.random()*62,30+Math.random()*90,1)}}},2,2)});
+const room=new THREE.Group();world.add(room);
+const floor=sh(new THREE.Mesh(new THREE.BoxGeometry(7.4,.22,3.6),[P(0x6d4f33),P(0x6d4f33),wood,P(0x4a3522),wood,P(0x6d4f33)]));floor.position.set(0,-.11,.5);room.add(floor);
+const H=2.9,W=6,X0=-3,SP=.75;
+for(const y of[.04,H]){const b=rbox(W,.07,.2,.012,steel,.006);b.position.set(0,y,-.1);room.add(b)}
+for(let i=0;i<=8;i++){const x=X0+i*SP;for(const [dx,w,d] of[[0,.025,.2],[.04,.1,.022],[.04,.1,.022]].map((a,k)=>[a[0],a[1],a[2]])){}
+ const web=rbox(.022,H-.1,.2,.008,steel,.004);web.position.set(x,H/2,-.1);room.add(web);
+ for(const z of[-.19,-.01]){const f=rbox(.1,H-.1,.018,.006,steel,.003);f.position.set(x+(i===8?-.045:.045),H/2,z);room.add(f)}}
+for(let i=0;i<3;i++){const m=sh(new THREE.Mesh(new THREE.BoxGeometry(SP-.1,H-.2,.13,6,20,2),wool));const p=m.geometry.attributes.position;for(let k=0;k<p.count;k++)p.setZ(k,p.getZ(k)*(1+.18*Math.sin(p.getY(k)*9)*Math.cos(p.getX(k)*14)));m.position.set(X0+SP*(i+4.5),H/2,-.11);if(i<2)room.add(m)}
+/* desky: 0–1 natřené, 2 zatmelená, 3 se přikládá */
+const bw=2*SP;
+function board(mat){const g=new THREE.Group();const core=rbox(bw-.012,H-.05,.085,.008,gyps,.003);g.add(core);const face=sh(new THREE.Mesh(new THREE.PlaneGeometry(bw-.03,H-.07),mat));face.position.z=.0445;g.add(face);return g}
+const b0=board(paint);b0.position.set(X0+bw*.5,H/2,.05);room.add(b0);
+const b1=board(skim);b1.position.set(X0+bw*1.5,H/2,.05);room.add(b1);
+const roll=sh(new THREE.Mesh(new THREE.PlaneGeometry(1,H-.07),paint));roll.position.set(0,H/2,.098);room.add(roll);
+const b2=board(paper);room.add(b2);
+const tape=P(0xfbfaf6,.9);
+for(const x of[X0+bw*2]){const t=rbox(.16,H-.1,.008,.003,tape,.002);t.position.set(x,H/2,.097);room.add(t)}
+const scrM=P(0x59616c,.4,.8);
+const screws=new THREE.InstancedMesh(new THREE.CylinderGeometry(.018,.018,.012,10),scrM,18);room.add(screws);const dm=new THREE.Object3D();
+/* váleček */
+const rl=new THREE.Group();room.add(rl);
+const sl=cyl(.085,.085,.42,P(0x6ea6e8,.95),32);rl.add(sl);
+for(const y of[-.23,.23]){const c=cyl(.05,.05,.04,P(0x1c2430,.5),20);c.position.y=y;rl.add(c)}
+const arm=sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,.25,0],[0,.31,.03],[.18,.25,.12],[.16,-.05,.22],[.12,-.35,.34]].map(a=>new THREE.Vector3(...a))),60,.016,10),steel));rl.add(arm);
+const grip=cyl(.04,.035,.36,P(0xd9542f,.5),20);grip.position.set(.09,-.5,.4);grip.rotation.set(-.33,0,-.16);rl.add(grip);
+/* kbelík, vodováha, desky na zemi */
+const pail=lathe([[0,0],[.26,0],[.3,.44],[.315,.45],[.315,.47],[.285,.47],[.27,.4],[0,.4]],P(0xe9edf2,.4),48);pail.position.set(-2.4,0,1.15);room.add(pail);
+const mud=ball(.26,skim,32);mud.scale.set(1,.16,1);mud.position.set(-2.4,.4,1.15);room.add(mud);
+const tr=rbox(.42,.012,.16,.02,steel,.004);tr.position.set(-2.3,.5,1.2);tr.rotation.set(0,.5,.12);room.add(tr);
+const th=rbox(.2,.07,.05,.025,P(0x2a2f38,.5),.012);th.position.set(-2.3,.55,1.2);th.rotation.copy(tr.rotation);room.add(th);
+const lvl=new THREE.Group();const lb=rbox(.09,1.5,.05,.012,P(0xf2b21d,.35,.3),.005);lvl.add(lb);for(const y of[-.5,0,.5]){const v=rbox(.05,.14,.058,.02,P(0x9fe870,.1,0,{emissive:0x3a7a20,emissiveIntensity:.5}),.004);v.position.y=y;lvl.add(v)}
+lvl.position.set(2.85,.76,.42);lvl.rotation.x=-.2;room.add(lvl);
+for(let i=0;i<3;i++){const s=rbox(1.5,.07,.85,.012,gyps,.005);s.position.set(1.75+i*.04,.04+i*.075,1.55);s.rotation.y=-.04*i;room.add(s)}
+pose=function(t){
+ const T=(t*.09+.45)%1,sm=x=>x*x*(3-2*x);
+ const k=sm(Math.min(1,T/.55));const xb=X0+bw*2.5;
+ b2.position.set(xb,H/2+(1-k)*.25,.05+(1-k)*1.15);b2.rotation.y=-(1-k)*.35;
+ let n=0;const s=Math.max(0,Math.min(1,(T-.56)/.2));
+ for(let r=0;r<9;r++)for(const dx of[-bw/2+.07,0]){dm.position.set(xb+dx,.2+r*.31,.098);dm.rotation.set(Math.PI/2,0,0);dm.scale.setScalar(r/9<s?1:.0001);dm.updateMatrix();screws.setMatrixAt(n++,dm.matrix)}
+ screws.instanceMatrix.needsUpdate=true;
+ const u=(Math.sin(t*.35-.4)+1)/2;const xr=X0+bw+.15+u*(bw-.3);
+ roll.scale.x=Math.max(.01,xr-(X0+bw));roll.position.x=(X0+bw+xr)/2;
+ rl.position.set(xr,1.55+Math.sin(t*2.4)*.55,.19);
+ room.rotation.y=-.34+Math.sin(t*.2)*.07;
+ const w=stage.clientWidth||1,h=stage.clientHeight||1,wide=w>860;
+ camera.clearViewOffset();let asp=w/h;
+ if(wide){camera.setViewOffset(w,h,-w*.23,0,w,h);asp*=.50}
+ const d=Math.max(wide?11:8,(wide?7.0:7.7)/(2*Math.tan(15*Math.PI/180)*asp));
+ CFG.cam=[0,1.35+d*.2,d];CFG.camN=CFG.cam;
+};
+
+// ===END===
+function layout(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=w/h<CFG.nAsp?CFG.fovN:CFG.fov;camera.updateProjectionMatrix()}
+function camset(my){const n=stage.clientWidth/stage.clientHeight<CFG.nAsp,c=n?CFG.camN:CFG.cam;camera.position.set(c[0],c[1]-my*CFG.tilt,c[2]);camera.lookAt(...CFG.look)}
+layout();addEventListener('resize',layout);
+let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function step(t){pose(t);mx+=(tx-mx)*.04;my+=(ty-my)*.04;rig.rotation.y=CFG.rot+mx*CFG.sway;camset(my);renderer.render(scene,camera)}
+const clock=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+step(1.4);stage.classList.add('ready');
+if(!reduce){(function loop(){if(vis)step(clock.getElapsedTime()+1.4);requestAnimationFrame(loop)})()}
+}catch(err){console.warn('3D se nepodařilo spustit',err)}
+</script>
+</body>
+</html>

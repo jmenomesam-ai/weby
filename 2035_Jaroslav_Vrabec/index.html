@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaroslav Vrabec – kominík, Velké Losiny</title>
+<meta name="description" content="Kominické služby ve Velkých Losinách: revize, opravy a vložkování zděných komínů, měření emisí a montáž vícevrstvých komínů.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10275c;--blue:#2552c9;--pale:#eaf1fc;--line:#b9ccef;--white:#fff;--text:#2c3b60}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text);font:400 16.5px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #e2572b;outline-offset:3px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;color:var(--ink);line-height:1.1;letter-spacing:-.02em}
+.pruh{background:var(--ink);color:#dbe6ff;font-size:13px;text-align:center;padding:6px 12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.firma{font:700 20px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.firma span{color:var(--blue);font-weight:500}
+.tlac{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--blue);color:#fff;border:1.5px solid var(--blue);font:600 16px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tlac:hover{background:var(--ink);border-color:var(--ink)}
+.tlac.obr{background:transparent;color:var(--blue)}
+.tlac.obr:hover{color:#fff}
+.hero{background:linear-gradient(var(--pale) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,var(--pale) 1px,transparent 1px) 0 0/40px 100%}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:20px;min-height:720px}
+h1{font-size:clamp(38px,4.6vw,62px);margin-bottom:20px}
+.uvod p{max-width:42ch;margin-bottom:26px}
+.radek{display:flex;gap:12px;flex-wrap:wrap}
+#stage{position:relative;height:700px}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#stage svg.nahrada{position:absolute;inset:0;width:100%;height:100%}
+#stage.gl svg.nahrada{display:none}
+.popisek{position:absolute;font:600 13px/1.25 "IBM Plex Sans",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--blue);padding:5px 9px;transform:translate(0,-50%);white-space:nowrap;display:none;z-index:2}
+.popisek::before{content:"";position:absolute;right:100%;top:50%;width:var(--l,30px);border-top:1px solid var(--blue)}
+.popisek::after{content:"";position:absolute;right:calc(100% + var(--l,30px) - 3px);top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--blue)}
+#stage.gl .popisek{display:block}
+section{padding:80px 0}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:36px}
+.tab{border-top:2px solid var(--ink)}
+.radka{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.radka:hover{background:var(--pale)}
+.radka svg{width:56px;height:56px;fill:none;stroke:var(--blue);stroke-width:1.6;margin-left:12px}
+.radka h3{font-size:24px}
+.modra{background:var(--ink);color:#c9d7fb}
+.modra h2{color:#fff}
+.postup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3a55a0}
+.postup div{background:var(--ink);padding:26px 24px}
+.postup h3{color:#fff;font-size:21px;margin-bottom:8px}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px}
+.tel{display:block;font:700 clamp(36px,5vw,60px) "Space Grotesk",sans-serif;color:var(--blue);text-decoration:none;white-space:nowrap}
+.udaje{margin-top:20px;border-top:1px solid var(--line)}
+.udaje p{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.udaje a{display:inline-block;padding:3px 0}
+form{background:var(--pale);padding:30px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px;color:var(--ink)}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);background:#fff;font:400 16px "IBM Plex Sans",sans-serif}
+footer{border-top:1px solid var(--line);padding:24px 0 100px;font-size:14px}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;display:none}
+@media(max-width:900px){
+ .wrap{padding:0 18px}
+ header .tlac{display:none}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:36px}
+ #stage{height:500px}
+ .radka{grid-template-columns:60px minmax(0,1fr);gap:8px 14px}
+ .radka p{grid-column:2}
+ .radka svg{width:44px;height:44px;margin:0}
+ .postup,.kg{grid-template-columns:minmax(0,1fr)}
+ section{padding:54px 0}
+}
+@media(max-width:600px){.fab.on{display:flex}form{padding:20px}}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Jaroslav Vrabec – návrh k nezávaznému posouzení</div>
+<div class="wrap"><header>
+ <a class="firma" href="#">Jaroslav Vrabec <span>/ kominík</span></a>
+ <a class="tlac" data-tel href="tel:+420776611112">+420 776 611 112</a>
+</header></div>
+<main>
+<div class="hero"><div class="wrap">
+ <div class="uvod">
+  <h1>Komíny z&nbsp;Velkých Losin, vrstvu po&nbsp;vrstvě</h1>
+  <p>Provádím revize, opravy a&nbsp;vložkování zděných komínů, měřím emise a&nbsp;montuji vícevrstvé komíny.</p>
+  <div class="radek"><a class="tlac" data-tel href="tel:+420776611112">Zavolat 776&nbsp;611&nbsp;112</a><a class="tlac obr" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div id="stage" role="img" aria-label="3D řez vícevrstvým komínem: vnitřní vložka, tepelná izolace, tvárnicový plášť a měřicí přístroj">
+  <svg class="nahrada" viewBox="0 0 400 560" aria-hidden="true"><g stroke="#10275c" stroke-width="2"><rect x="90" y="300" width="220" height="220" fill="#d8dde6"/><rect x="130" y="180" width="140" height="340" fill="#e9c979"/><rect x="160" y="70" width="80" height="450" fill="#b9603f"/><ellipse cx="200" cy="70" rx="40" ry="14" fill="#7c3a27"/></g></svg>
+  <span class="popisek" id="p0">vnitřní vložka</span><span class="popisek" id="p1">tepelná izolace</span><span class="popisek" id="p2">plášť komína</span><span class="popisek" id="p3">měření emisí</span>
+ </div>
+</div></div>
+
+<section>
+ <div class="wrap">
+  <h2>Kominické služby</h2>
+  <div class="tab">
+   <div class="radka"><svg viewBox="0 0 56 56"><path d="M12 8h26l8 8v32H12zM38 8v8h8M19 26l4 4 7-8M19 40h20"/></svg><h3>Revize komínů</h3><p>Prohlédnu komín a&nbsp;spalinovou cestu a&nbsp;provedu revizi.</p></div>
+   <div class="radka"><svg viewBox="0 0 56 56"><path d="M10 50V14h36v36M6 14h44M10 26h36M10 38h36M28 14v12M20 26v12M36 26v12M28 38v12"/></svg><h3>Opravy zděných komínů</h3><p>Opravím zděný komín, který už není v pořádku.</p></div>
+   <div class="radka"><svg viewBox="0 0 56 56"><path d="M16 50V8M40 50V8M23 50V12h10v38M23 20h10M23 28h10M23 36h10M23 44h10"/></svg><h3>Vložkování</h3><p>Vložkování zděných komínů.</p></div>
+   <div class="radka"><svg viewBox="0 0 56 56"><circle cx="28" cy="30" r="20"/><path d="M28 30l10-10M14 36h4M38 36h4M28 14v4M24 4h8"/></svg><h3>Měření emisí</h3><p>Měření emisí spotřebiče.</p></div>
+   <div class="radka"><svg viewBox="0 0 56 56"><path d="M8 50h40M12 50V22h32v28M18 22V14h20v8M24 14V5h8v9"/></svg><h3>Vícevrstvé komíny</h3><p>Montáž vícevrstvých komínů: vložka, izolace a&nbsp;plášť.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="modra">
+ <div class="wrap">
+  <h2>Jak se domluvíme</h2>
+  <div class="postup">
+   <div><h3>Zavoláte</h3><p>Řeknete, kde komín je, k&nbsp;čemu slouží a&nbsp;co potřebujete.</p></div>
+   <div><h3>Domluvíme termín</h3><p>Vybereme den, kdy bude komín i&nbsp;spotřebič přístupný.</p></div>
+   <div><h3>Podívám se na komín</h3><p>Na místě komín zkontroluji a&nbsp;řeknu vám, co bude potřeba.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="kontakt">
+ <div class="wrap kg">
+  <div>
+   <h2>Kontakt</h2>
+   <a class="tel" data-tel href="tel:+420776611112">776 611 112</a>
+   <div class="udaje">
+    <p>E-mail: <a href="mailto:v.katulka@seznam.cz">v.katulka@seznam.cz</a></p>
+    <p>Bukovická 295, 788 15 Velké Losiny</p>
+    <p><a href="https://mapy.cz/zakladni?q=Bukovick%C3%A1%20295%2C%20788%2015%20Velk%C3%A9%20Losiny" target="_blank" rel="noopener">Ukázat na Mapy.cz →</a></p>
+   </div>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="j" required autocomplete="name"></label>
+   <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+   <label>Služba<select name="s"><option>Revize komína</option><option>Oprava komína</option><option>Vložkování</option><option>Měření emisí</option><option>Montáž vícevrstvého komína</option></select></label>
+   <label>Poznámka<textarea name="z" rows="3"></textarea></label>
+   <button class="tlac" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Jaroslav Vrabec · Bukovická 295, Velké Losiny</div></footer>
+<a class="tlac fab" id="fab" href="tel:+420776611112">Zavolat 776 611 112</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:v.katulka@seznam.cz?subject='+encodeURIComponent('Poptávka: '+d.get('s'))+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'));});
+(()=>{const fab=document.getElementById('fab'),vid=new Set();const up=()=>fab.classList.toggle('on',vid.size===0&&scrollY>200);
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vid.add(x.target):vid.delete(x.target));up()});
+document.querySelectorAll('[data-tel]').forEach(a=>io.observe(a));addEventListener('scroll',up,{passive:true});})();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(renderer){
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+stage.appendChild(renderer.domElement);stage.classList.add('gl');
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(22,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffffff,1.8);sun.position.set(6,8,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:7,bottom:-4});sun.shadow.bias=-.0005;sun.shadow.normalBias=.025;scene.add(sun);
+const phys=o=>new THREE.MeshPhysicalMaterial(o);
+const add=(geo,mat,x=0,y=0,z=0,p=scene)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;};
+function noise(base,a,b,n,len){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const x=r()*256,y=r()*256,an=r()*6.28;g.strokeStyle=r()<.5?a:b;g.lineWidth=1+r();g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(an)*len,y+Math.sin(an)*len);g.stroke();}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;}
+const concrete=phys({map:noise('#b9bec6','#a4a9b2','#cdd1d8',2600,2),roughness:.92});
+const wool=phys({map:noise('#e0b95e','#c79c3f','#f3da93',3200,11),roughness:1});
+const clay=phys({color:0xb45634,roughness:.34,clearcoat:.4,clearcoatRoughness:.3});
+const ext=(shape,h)=>{const g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:true,bevelThickness:.02,bevelSize:.015,bevelSegments:2,curveSegments:40});g.rotateX(-Math.PI/2);return g;};
+const ring=(ro,ri)=>{const s=new THREE.Shape();s.moveTo(ro,0);s.absarc(0,0,ro,0,-Math.PI/2,false);s.lineTo(0,-ri);s.absarc(0,0,ri,-Math.PI/2,0,true);s.lineTo(ro,0);return s;};
+const block=()=>{const s=new THREE.Shape(),a=1,c=.1;s.moveTo(a,0);s.lineTo(a,a-c);s.quadraticCurveTo(a,a,a-c,a);s.lineTo(-a+c,a);s.quadraticCurveTo(-a,a,-a,a-c);s.lineTo(-a,-a+c);s.quadraticCurveTo(-a,-a,-a+c,-a);s.lineTo(0,-a);s.lineTo(0,-.74);s.absarc(0,0,.74,-Math.PI/2,0,true);s.lineTo(a,0);return s;};
+const chimney=new THREE.Group();scene.add(chimney);
+const outer=ext(block(),1.02);
+[0,1.09].forEach(y=>add(outer,concrete,0,y,0,chimney));
+const ig=ext(ring(.71,.5),.98);[0,1.02,2.04].forEach(y=>add(ig,wool,0,y,0,chimney));
+const lg=ext(ring(.47,.37),.78);const liners=[];
+for(let i=0;i<5;i++){const m=add(lg,clay,0,i*.82,0,chimney);liners.push(m);
+ if(i<4){const collar=add(ext(ring(.485,.46),.07),phys({color:0x8c3f27,roughness:.5}),0,i*.82+.74,0,chimney);}}
+const steel=phys({color:0xd9dee4,metalness:1,roughness:.22});
+/* hlava: krycí deska a stříška */
+const head=new THREE.Group();chimney.add(head);
+const plate=new THREE.Shape();plate.absarc(0,0,.86,0,Math.PI*2,false);const hole=new THREE.Path();hole.absarc(0,0,.45,0,Math.PI*2,true);plate.holes.push(hole);
+add(ext(plate,.1),steel,0,0,0,head);
+for(let i=0;i<3;i++){const a=i*2.09+.3;add(new THREE.CylinderGeometry(.025,.025,.42,12),steel,Math.cos(a)*.6,.33,Math.sin(a)*.6,head);}
+add(new THREE.LatheGeometry([[0,.24],[.25,.19],[.7,.04],[.74,0],[.7,-.01],[0,.14]].map(p=>new THREE.Vector2(...p)),64),steel,0,.54,0,head);
+head.position.y=4.55;
+/* kouřovod a měřicí přístroj */
+const black=phys({color:0x2a2f3b,metalness:.6,roughness:.4});
+add(new THREE.CylinderGeometry(.26,.26,1.1,40),black,-1.5,.72,0).rotation.z=Math.PI/2;
+for(const x of[-1.06,-1.96])add(new THREE.TorusGeometry(.265,.03,12,48),steel,x,.72,0).rotation.y=Math.PI/2;
+const dev=new THREE.Group();dev.position.set(-1.35,.1,1.7);dev.rotation.set(-.2,.45,0);scene.add(dev);
+add(new RoundedBoxGeometry(.66,1,.22,5,.09),phys({color:0x2552c9,roughness:.35,clearcoat:.6}),0,.5,0,dev);
+const sc=document.createElement('canvas');sc.width=256;sc.height=300;const g=sc.getContext('2d');g.fillStyle='#dff0ff';g.fillRect(0,0,256,300);
+g.fillStyle='#10275c';g.font='700 30px sans-serif';g.fillText('MĚŘENÍ',20,44);g.strokeStyle='#8fb0e8';g.lineWidth=2;for(let y=80;y<280;y+=40){g.beginPath();g.moveTo(16,y);g.lineTo(240,y);g.stroke();}
+g.strokeStyle='#e2572b';g.lineWidth=7;g.beginPath();g.moveTo(16,250);g.bezierCurveTo(70,240,70,110,130,130);g.bezierCurveTo(180,145,190,100,240,105);g.stroke();
+const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;
+add(new THREE.PlaneGeometry(.5,.54),new THREE.MeshBasicMaterial({map:st,toneMapped:false}),0,.66,.113,dev);
+for(let i=0;i<3;i++)add(new THREE.SphereGeometry(.05,20,14),steel,-.17+i*.17,.22,.11,dev).scale.z=.4;
+const tube=(pts,r,m)=>add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),80,r,12),m);
+tube([[-1.35,1.1,1.66],[-1.5,1.55,1.45],[-1.75,1.65,.9],[-1.6,1.35,.45],[-1.5,1.08,.2]],.035,phys({color:0x20242c,roughness:.6}));
+add(new THREE.CylinderGeometry(.045,.045,.34,16),steel,-1.49,1.0,.13).rotation.x=.5;
+add(new RoundedBoxGeometry(4.6,.14,3.6,3,.05),phys({color:0xe3ebf9,roughness:.8}),-.4,-.09,.2);
+const target=new THREE.Vector3(-.2,2.5,0);
+const anchors=[[.33,3.9,.3],[.62,2.75,.35],[1,1.55,.05],[-1.05,.55,1.8]].map(a=>new THREE.Vector3(...a));
+const tags=[0,1,2,3].map(i=>document.getElementById('p'+i));
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const t=Math.tan(THREE.MathUtils.degToRad(11));const dist=Math.max(3.45/t,2.85/(t*camera.aspect));
+ camera.position.set(target.x+dist*.5,target.y+dist*.34,dist*.8);camera.lookAt(target);camera.updateProjectionMatrix();if(still)frame(0);}
+function labels(){const w=stage.clientWidth,h=stage.clientHeight;const narrow=w<520;
+ anchors.forEach((a,i)=>{const v=a.clone().project(camera);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;const tag=tags[i];const tw=tag.offsetWidth;
+  let l=i<3?(narrow?16:[90,70,40][i]):18;let left=Math.min(x+l,w-tw-4);l=Math.max(10,left-x);tag.style.left=(x+l)+'px';tag.style.top=(i===3?Math.min(y+34,h-16):y)+'px';tag.style.setProperty('--l',l+'px');});}
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
+function frame(t){
+ head.position.y=4.55+Math.sin(t*.9)*.14;liners[4].position.y=3.28+(Math.sin(t*.9+1)+1)*.07;
+ scene.rotation.y+=(mx*.18-scene.rotation.y)*.04;
+ renderer.render(scene,camera);labels();}
+new ResizeObserver(()=>{resize();frame(0);}).observe(stage);resize();
+const clock=new THREE.Clock();
+if(still)frame(0);else renderer.setAnimationLoop(()=>frame(clock.getElapsedTime()));
+}
+</script>
+</body>
+</html>

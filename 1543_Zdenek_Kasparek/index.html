@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zdeněk Kašpárek – truhlář, Vlkoš</title>
+<meta name="description" content="Zdeněk Kašpárek, truhlář ve Vlkoši. Nabídka truhlářských prací. Tel. +420 602 970 430.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --paper:#f7f4ee; --cream:#efe9dd; --sage:#8fa08a; --sage-d:#5f7359; --sage-l:#dfe6da;
+  --wood:#d8b88a; --wood-d:#a97c4a; --ink:#2a2a26; --mute:#6b6a62;
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
+.topbar{background:var(--ink);color:#f3efe6;font-size:13px;text-align:center;padding:8px 16px;line-height:1.35;letter-spacing:.01em}
+header.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:22px 28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Fraunces",serif;font-weight:500;font-size:1.25rem;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sage);color:#fff;font-style:normal;font-size:1rem}
+.nav nav{display:flex;gap:30px;font-weight:500;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--mute);padding:10px 0}
+.nav nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--sage-d);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,background .2s}
+.pill:hover{background:#4d5f48;transform:translateY(-2px)}
+.pill.ghost{background:transparent;color:var(--ink);border:1.5px solid #c9c3b3}
+.pill.ghost:hover{background:var(--cream)}
+.hero{max-width:1240px;margin:0 auto;padding:30px 28px 70px;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d);font-weight:700}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--sage)}
+h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.06;margin:20px 0 22px;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--sage-d)}
+.lead{font-size:1.15rem;color:var(--mute);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1.02;background:radial-gradient(120% 90% at 30% 15%,#f6efe0 0%,#dfe6da 55%,#c8d3c2 100%);box-shadow:0 40px 80px -40px rgba(70,80,60,.45)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+.stage.live canvas{opacity:1}
+.stage .fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .6s}
+.stage.live .fb{opacity:0;pointer-events:none}
+.stage .cap{position:absolute;left:20px;bottom:18px;font-size:.78rem;color:var(--sage-d);background:rgba(255,255,255,.6);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px;z-index:2}
+.facts{max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fact{background:var(--cream);border-radius:22px;padding:26px 28px}
+.fact small{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);font-weight:700;margin-bottom:6px}
+.fact b{font-family:"Fraunces",serif;font-weight:500;font-size:1.5rem;line-height:1.2}
+.grain{max-width:1240px;margin:90px auto 0;padding:0 28px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.grain figure{border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#e6caa0,#d3ae7c);aspect-ratio:16/11}
+.grain figure svg{width:100%;height:100%;display:block}
+.grain h2,.contact h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.12;margin-bottom:18px;letter-spacing:-.01em}
+.grain p{color:var(--mute);font-size:1.08rem;margin-bottom:14px}
+.contact{max-width:1240px;margin:100px auto 0;padding:0 28px}
+.contact-in{background:var(--sage-l);border-radius:36px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.big-tel{display:block;font-family:"Fraunces",serif;font-weight:500;font-size:clamp(1.55rem,5.4vw,3.1rem);text-decoration:none;color:var(--ink);white-space:nowrap;margin:8px 0 22px;line-height:1.1}
+.big-tel:hover{color:var(--sage-d)}
+.row{margin-bottom:18px}
+.row small{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);font-weight:700}
+.row a,.row span{font-size:1.05rem;overflow-wrap:anywhere}
+form{display:grid;gap:14px}
+label{font-size:.85rem;font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 16px;min-height:48px;border:1.5px solid #c6cdbf;border-radius:16px;background:#fff;width:100%;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--sage-d);outline-offset:1px}
+footer{max-width:1240px;margin:70px auto 0;padding:26px 28px 40px;color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ddd6c6}
+.fab{display:none}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:10px}
+  .nav nav{display:none}
+  .facts{grid-template-columns:1fr}
+  .grain{grid-template-columns:1fr;gap:30px;margin-top:64px}
+  .contact-in{grid-template-columns:1fr;padding:32px 22px;gap:34px}
+  .stage{aspect-ratio:1/1}
+  .fab{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:50;min-height:56px;padding:0 24px;border-radius:999px;background:var(--sage-d);color:#fff;font-weight:700;text-decoration:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(40,50,35,.4)}
+  body{padding-bottom:80px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  header.nav{padding:14px 16px}
+  .brand{font-size:1.05rem}
+  .hero,.facts,.grain,.contact{padding-left:16px;padding-right:16px}
+  .pill{padding:0 20px}
+  .cta .pill{flex:1 1 100%}
+  .hdr-tel .num{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill{transition:none}}
+</style>
+</head>
+<body>
+<div class="topbar">Ukázka nového webu: Zdeněk Kašpárek – návrh k nezávaznému posouzení</div>
+
+<header class="nav">
+  <a class="brand" href="#top" id="top"><i aria-hidden="true">Z</i>Zdeněk Kašpárek</a>
+  <nav aria-label="Hlavní nabídka"><a href="#o-prace">Práce se dřevem</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="pill hdr-tel" href="tel:+420602970430"><span aria-hidden="true">☎</span><span class="num">+420 602 970 430</span><span class="num-m" style="display:none">Zavolat</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <span class="eyebrow">Truhlář · Vlkoš</span>
+    <h1>Truhlářské práce s citem pro <em>dřevo</em>.</h1>
+    <p class="lead">Nabídka truhlářských prací. Zavolejte nebo napište a domluvte se přímo s panem Kašpárkem na tom, co potřebujete.</p>
+    <div class="cta">
+      <a class="pill" href="tel:+420602970430">☎&nbsp; Zavolat +420 602 970 430</a>
+      <a class="pill ghost" href="#kontakt">Napsat zprávu</a>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-label="Trojrozměrná ukázka: soustružená stolička a hoblinová kudrlinka">
+    <div class="fb" aria-hidden="true">
+      <svg viewBox="0 0 300 300" width="78%" height="78%" fill="none">
+        <ellipse cx="150" cy="262" rx="90" ry="12" fill="#6b7a62" opacity=".18"/>
+        <rect x="70" y="118" width="160" height="22" rx="11" fill="#d8b88a"/>
+        <path d="M92 140 L74 258 M208 140 L226 258 M128 140 L120 258 M172 140 L180 258" stroke="#b98c58" stroke-width="12" stroke-linecap="round"/>
+        <path d="M232 200c24-30 52-10 40 14s-36 8-26-8" stroke="#c99f69" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <canvas id="c3d"></canvas>
+    <span class="cap">Soustružená stolička a hoblinová kudrlinka</span>
+  </div>
+</section>
+
+<section class="facts" aria-label="Základní údaje">
+  <div class="fact"><small>Obor</small><b>Truhlář</b></div>
+  <div class="fact"><small>Nabídka</small><b>Truhlářské práce</b></div>
+  <div class="fact"><small>Působiště</small><b>Vlkoš</b></div>
+</section>
+
+<section class="grain" id="o-prace">
+  <figure aria-hidden="true">
+    <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ecd2a8"/><stop offset="1" stop-color="#cfa771"/></linearGradient></defs>
+      <rect width="640" height="440" fill="url(#g)"/>
+      <g fill="none" stroke="#a97c4a" stroke-opacity=".55" stroke-linecap="round">
+        <path d="M-10 60C140 30 260 100 420 70S600 40 660 60" stroke-width="2"/>
+        <path d="M-10 110C150 80 270 150 430 120S610 90 660 110" stroke-width="1.4"/>
+        <path d="M-10 160C160 130 280 200 440 170S620 140 660 160" stroke-width="2.4"/>
+        <path d="M-10 215C150 185 290 255 450 225S610 195 660 215" stroke-width="1.4"/>
+        <path d="M-10 270C160 240 300 310 460 280S620 250 660 270" stroke-width="2"/>
+        <path d="M-10 330C150 300 290 370 450 340S620 310 660 330" stroke-width="1.6"/>
+        <path d="M-10 385C150 360 280 420 450 395S620 370 660 385" stroke-width="2"/>
+        <ellipse cx="430" cy="215" rx="70" ry="38" stroke-width="2.2"/><ellipse cx="430" cy="215" rx="44" ry="22" stroke-width="2"/><ellipse cx="430" cy="215" rx="20" ry="9" stroke-width="2"/>
+      </g>
+    </svg>
+  </figure>
+  <div>
+    <span class="eyebrow">Práce se dřevem</span>
+    <h2 style="margin-top:16px">Dřevo, řemeslo a klid při práci.</h2>
+    <p>Pan Zdeněk Kašpárek z Vlkoše nabízí truhlářské práce. Přesný rozsah, termín i cenu si nejlépe vyjasníte rovnou, jedním telefonátem.</p>
+    <p>Stačí popsat, co potřebujete, a domluvit se, jak dál.</p>
+    <div class="cta" style="margin-top:22px"><a class="pill" href="tel:+420602970430">☎&nbsp; Zavolat</a></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="contact-in">
+    <div>
+      <span class="eyebrow">Kontakt</span>
+      <a class="big-tel" href="tel:+420602970430">+420 602 970 430</a>
+      <div class="row"><small>E-mail</small><a href="mailto:stolarkasparek@seznam.cz">stolarkasparek@seznam.cz</a></div>
+      <div class="row"><small>Adresa</small><span>Za Mlýnem 236, 751 19 Vlkoš</span></div>
+      <a class="pill ghost" href="https://mapy.cz/zakladni?q=Za%20Ml%C3%BDnem%20236%2C%20751%2019%20Vlko%C5%A1" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+    </div>
+    <div>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Napište zprávu</h2>
+      <form id="poptavka">
+        <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+        <label>Zpráva<textarea name="zprava" required></textarea></label>
+        <button class="pill" type="submit">Odeslat e-mailem</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>© Zdeněk Kašpárek, Za Mlýnem 236, Vlkoš</span><span>Ukázka návrhu webu</span></footer>
+<a class="fab" href="tel:+420602970430" aria-label="Zavolat +420 602 970 430">☎ Zavolat</a>
+
+<script>
+(function(){
+  var f=document.getElementById('poptavka');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+(d.get('telefon')||'')+'\n\n'+d.get('zprava');
+    location.href='mailto:stolarkasparek@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+  });
+  function sw(){var m=window.innerWidth<=520;document.querySelectorAll('.hdr-tel .num-m').forEach(function(n){n.style.display=m?'inline':'none'})}
+  sw();addEventListener('resize',sw);
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('c3d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function woodTexture(base, dark, lines) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < lines; i++) {
+    const x = rnd() * 512, w = 0.6 + rnd() * 2.6;
+    g.strokeStyle = dark; g.globalAlpha = 0.05 + rnd() * 0.16; g.lineWidth = w;
+    g.beginPath(); g.moveTo(x, 0);
+    for (let y = 0; y <= 512; y += 64) g.lineTo(x + Math.sin(y * 0.021 + i) * 6 * rnd(), y);
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+
+function lathe(profile, seg) {
+  const path = new THREE.Path(); path.moveTo(profile[0][0], profile[0][1]);
+  for (let i = 1; i < profile.length; i++) path.lineTo(profile[i][0], profile[i][1]);
+  return new THREE.LatheGeometry(path.getPoints(), seg);
+}
+
+function curlGeometry(turns, radius, height, width, steps) {
+  const pos = [], uv = [], idx = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, a = t * turns * Math.PI * 2;
+    const r = radius * (1 - 0.45 * t) + 0.01 * Math.sin(t * 40);
+    const y = t * height, w = width * (1 - 0.25 * t);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    pos.push(x, y - w / 2, z, x, y + w / 2, z);
+    uv.push(t * 4, 0, t * 4, 1);
+    if (i < steps) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
+try {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  camera.position.set(2.7, 1.75, 3.6);
+  const look = new THREE.Vector3(0.25, 0.62, 0);
+
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.1);
+  sun.position.set(-2.5, 4.2, 2.4); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 7; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: 1, far: 12 });
+  scene.add(sun);
+
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.ShadowMaterial({ opacity: 0.2 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const woodTop = woodTexture('#e2c291', '#8a5d2c', 140);
+  const woodLeg = woodTexture('#d4ae78', '#7a4f22', 160); woodLeg.repeat.set(2, 1);
+  const matSeat = new THREE.MeshPhysicalMaterial({ map: woodTop, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.35 });
+  const matLeg = new THREE.MeshPhysicalMaterial({ map: woodLeg, roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+  const matCurl = new THREE.MeshPhysicalMaterial({ map: woodTexture('#f0d9ae', '#b58a52', 60), roughness: 0.6, side: THREE.DoubleSide, sheen: 0.4 });
+
+  const stool = new THREE.Group(); scene.add(stool);
+
+  const shape = new THREE.Shape(); shape.absarc(0, 0, 0.42, 0, Math.PI * 2);
+  const seatGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.035, bevelSegments: 8, curveSegments: 64 });
+  const seat = new THREE.Mesh(seatGeo, matSeat);
+  seat.rotation.x = -Math.PI / 2; seat.position.y = 0.86;
+  seat.castShadow = seat.receiveShadow = true; stool.add(seat);
+
+  const legGeo = lathe([[0.001, 0], [0.026, 0.004], [0.034, 0.05], [0.036, 0.16], [0.028, 0.3], [0.03, 0.42], [0.044, 0.52], [0.046, 0.58], [0.036, 0.66], [0.038, 0.72], [0.046, 0.78], [0.04, 0.84], [0.001, 0.845]], 28);
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < 4; i++) {
+    const a = Math.PI / 4 + i * Math.PI / 2;
+    const top = new THREE.Vector3(Math.cos(a) * 0.22, 0.9, Math.sin(a) * 0.22);
+    const bot = new THREE.Vector3(Math.cos(a) * 0.36, 0, Math.sin(a) * 0.36);
+    const dir = top.clone().sub(bot); const len = dir.length();
+    const leg = new THREE.Mesh(legGeo, matLeg);
+    leg.position.copy(bot); leg.quaternion.setFromUnitVectors(up, dir.normalize());
+    leg.scale.y = len / 0.85; leg.castShadow = true; leg.receiveShadow = true; stool.add(leg);
+  }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.02, 20, 72), matLeg);
+  ring.rotation.x = Math.PI / 2; ring.position.y = 0.34; ring.castShadow = true; stool.add(ring);
+
+  const curls = new THREE.Group(); curls.scale.setScalar(0.72); scene.add(curls);
+  const defs = [[1.15, 0.0, 0.3, 3.4, 0.26, 0.85, 0.2], [-1.0, 0.0, 0.7, 2.2, 0.16, 0.5, 0.14], [0.55, 0.0, -1.05, 2.6, 0.18, 0.4, 0.15]];
+  const curlMeshes = defs.map(([x, y, z, turns, r, h, w], i) => {
+    const m = new THREE.Mesh(curlGeometry(turns, r, h, w, 140), matCurl);
+    m.position.set(x, y + w / 2 + 0.01, z); m.rotation.y = i; m.castShadow = true; curls.add(m); return m;
+  });
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', (e) => { mouse.tx = (e.clientX / innerWidth - 0.5) * 2; mouse.ty = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.position.z = w < 420 ? 3.9 : 3.6; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  const clock = new THREE.Clock();
+  function draw() {
+    const t = reduce ? 0.8 : clock.getElapsedTime();
+    mouse.x += (mouse.tx - mouse.x) * 0.04; mouse.y += (mouse.ty - mouse.y) * 0.04;
+    stool.rotation.y = t * 0.22 + mouse.x * 0.35;
+    curls.rotation.y = -t * 0.08;
+    curlMeshes.forEach((m, i) => { m.rotation.y = i + t * (0.25 + i * 0.1); m.position.y = (defs[i][6] / 2 + 0.01) + Math.sin(t * 0.9 + i * 2) * 0.012; });
+    camera.position.y = 1.75 - mouse.y * 0.25;
+    camera.lookAt(look);
+    renderer.render(scene, camera);
+  }
+  draw(); stage.classList.add('live');
+  if (!reduce) {
+    const loop = () => { draw(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+} catch (err) {
+  console.warn('3D scéna se nespustila', err);
+}
+</script>
+</body>
+</html>

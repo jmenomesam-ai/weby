@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vít Hübner – obklady, zateplení a zednické práce</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--f:#1f3d2b;--m:#3f6b47;--leaf:#dfe8cf;--sand:#f5f2e7;--clay:#b9693f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sand);color:#223127;font:400 17px/1.65 'Figtree',sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.14;color:var(--f)}
+a{color:var(--m)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.top{background:var(--f);color:var(--leaf);font-size:13px;text-align:center;padding:6px 12px}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0}
+header b{font:400 22px 'Young Serif';color:var(--f)}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:30px;background:var(--leaf);color:var(--f);font-weight:600;text-decoration:none;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px;align-items:center;padding:8px 0 20px}
+.blob{position:relative;height:600px}
+.blob::before{content:"";position:absolute;inset:0;background:var(--leaf);border-radius:58% 42% 46% 54%/48% 52% 48% 52%}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+#fb{position:absolute;inset:10% 12%;width:76%;height:80%}
+h1{font-size:clamp(34px,4.3vw,54px);margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:30px 30px 30px 6px;font:600 16px 'Figtree';text-decoration:none;border:2px solid var(--f);cursor:pointer;white-space:nowrap}
+.pri{background:var(--f);color:#fff}.sec{color:var(--f);background:transparent}
+.lay{list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.lay li{display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;background:#fff}
+.lay i{width:12px;height:12px;border-radius:50%}
+section{padding:66px 0}
+h2{font-size:clamp(28px,3.5vw,42px);margin-bottom:28px}
+.leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.leaves article{background:#fff;padding:34px 30px;border-radius:6px 70px 6px 70px}
+.leaves article:nth-child(2){background:var(--f);color:var(--leaf);border-radius:70px 6px 70px 6px;transform:translateY(22px)}
+.leaves article:nth-child(2) h3{color:#fff}
+.leaves h3{font-size:24px;margin-bottom:10px}
+.ct{background:var(--f);color:var(--leaf);border-radius:80px 80px 0 0;padding:66px 0}
+.ct h2{color:#fff}.ct a{color:#e9f4d4}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.num{display:inline-flex;align-items:center;min-height:54px;font:400 clamp(28px,4vw,46px) 'Young Serif';text-decoration:none;white-space:nowrap}
+.cg p{margin:6px 0;overflow-wrap:anywhere}.lk{display:inline-flex;align-items:center;min-height:44px}
+label{display:block;font-size:14px;margin-bottom:12px}
+input,textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:12px 16px;border:0;border-radius:18px;background:var(--sand);font:inherit}
+.ct .btn{background:var(--leaf);border-color:var(--leaf);color:var(--f)}
+footer{background:var(--f);color:#b9cbaa;font-size:14px;padding:0 0 96px}
+.fab{display:none}
+@media(max-width:860px){.hero,.leaves,.cg{grid-template-columns:minmax(0,1fr)}.blob{height:440px;order:2}.leaves article:nth-child(2){transform:none}.ct{border-radius:44px 44px 0 0}
+.fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:20;background:var(--clay);border-color:var(--clay);color:#fff;box-shadow:0 8px 22px #0005}}
+@media(max-width:420px){.w{padding:0 16px}header b{font-size:18px}.pill{font-size:14px;padding:0 13px}.btns .btn{width:100%}.blob{height:370px}}
+</style></head><body>
+<div class="top">Ukázka nového webu: Vít Hübner – návrh k nezávaznému posouzení</div>
+<div class="w">
+<header><b>Vít Hübner</b><a class="pill" href="tel:+420606881565">+420 606 881 565</a></header>
+<div class="hero">
+<div class="blob"><div id="stage" role="img" aria-label="Trojrozměrný řez zateplenou fasádou: zdivo, lepidlo, izolace, výztužná síťka a omítka s obloženým soklem">
+<svg id="fb" viewBox="0 0 240 260"><path d="M20 60l60-25v180l-60 25z" fill="#b9693f"/><path d="M80 50l40-18v180l-40 18z" fill="#c9c5b8"/><path d="M122 45l45-20v180l-45 20z" fill="#f4f2ea" stroke="#999"/><path d="M170 40l45-20v180l-45 20z" fill="#d9b98a"/><path d="M170 180l45-20v40l-45 20z" fill="#5d6b60"/></svg></div></div>
+<div><h1>Teplý dům začíná u&nbsp;poctivé&nbsp;zdi</h1><p>Obkladačské práce, zateplování budov a fasád a zednické práce při výstavbě rodinných domů.</p>
+<div class="btns"><a class="btn pri" href="tel:+420606881565">Zavolat</a><a class="btn sec" href="#kontakt">Napsat poptávku</a></div>
+<ul class="lay" aria-label="Vrstvy v modelu"><li><i style="background:#b9593c"></i>zdivo</li><li><i style="background:#9a9b94"></i>lepidlo</li><li><i style="background:#f1efe6;border:1px solid #999"></i>izolace</li><li><i style="background:#4f9c74"></i>síťka</li><li><i style="background:#dcb577"></i>omítka a sokl</li></ul></div>
+</div>
+<section><h2>Od základu po fasádu</h2><div class="leaves">
+<article><h3>Obklady</h3><p>Obkladačské práce. Pošlete rozměry nebo fotku místa, které chcete obložit.</p></article>
+<article><h3>Zateplení a fasády</h3><p>Zateplování budov a fasád. Dům dostane teplejší kabát i nový vzhled.</p></article>
+<article><h3>Rodinné domy</h3><p>Zednické práce při výstavbě rodinných domů.</p></article></div></section>
+</div>
+<div class="ct" id="kontakt"><div class="w cg">
+<div><h2>Zavolejte nebo napište</h2><a class="num" href="tel:+420606881565">+420 606 881 565</a>
+<p><a class="lk" href="mailto:vithubner@seznam.cz">vithubner@seznam.cz</a></p><p>Nová Hradečná 216, 783 83</p>
+<p><a class="lk" href="https://mapy.cz/zakladni?q=Nov%C3%A1%20Hrade%C4%8Dn%C3%A1%20216%2C%20783%2083" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon<input name="t" type="tel" autocomplete="tel"></label><label>Co plánujete?<textarea name="z" rows="4" required></textarea></label><button class="btn" type="submit">Odeslat e-mailem</button></form>
+</div></div>
+<footer><div class="w">Vít Hübner · Nová Hradečná 216</div></footer>
+<a class="btn fab" href="tel:+420606881565">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:vithubner@seznam.cz?subject='+encodeURIComponent('Poptávka stavebních prací')+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j')+'\n'+d.get('t'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
+if(R){
+document.getElementById('fb').remove();
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,1,.1,100);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(R),.04).texture;
+const sun=new THREE.DirectionalLight(0xfff3df,2);sun.position.set(5,8,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});S.add(sun);
+const M=(c,r=.7,x={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,envMapIntensity:.5,...x});
+const add=(g,m,p=S,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const rb=(w,h,d,m,p,x,y,z,r=.03)=>add(new RoundedBoxGeometry(w,h,d,3,r),m,p,x,y,z);
+function noise(base,dots,n,s){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);for(let i=0;i<n;i++){g.fillStyle=dots[i%dots.length];g.beginPath();g.arc(Math.random()*256,Math.random()*256,Math.random()*s+.6,0,7);g.fill()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const G=new THREE.Group();S.add(G);
+/* vrstvy stojí za sebou v ose z, každá je o schod užší, aby byl vidět řez */
+const L=[0,1,2,3,4].map(()=>{const g=new THREE.Group();G.add(g);return g});
+const H=3.6,row=.3;
+/* 0 zdivo */
+for(let r=0;r<12;r++){let x=-1.7-(r%2)*.34;const col=M(new THREE.Color().setHSL(.035,.52,.42+(r%3)*.035),.85);while(x<1.7){const a=Math.max(x,-1.7),b=Math.min(x+.68,1.7);if(b-a>.1)rb(b-a-.03,row-.03,.5,col,L[0],(a+b)/2,r*row+row/2,0,.035);x+=.68}}
+/* 1 lepidlo se stopami zubového hladítka */
+const glue=M(0x9a9b94,.95);const x1=-1.7,wd=(i)=>3.4-i*.52,cx=i=>x1+wd(i)/2;
+rb(wd(1),H,.05,glue,L[1],cx(1),H/2,0,.02);
+for(let x=x1+.09;x<x1+wd(1)-.05;x+=.16){const t=add(new THREE.CapsuleGeometry(.038,H-.16,4,10),glue,L[1],x,H/2,.035)}
+/* 2 izolační desky na vazbu */
+const eps=M(0xffffff,.85,{map:noise('#f2f0e8',['#dedbd0','#fff'],2400,2.4)});
+for(let r=0;r<4;r++){let x=x1-(r%2)*.55;while(x<x1+wd(2)){const a=Math.max(x,x1),b=Math.min(x+1.1,x1+wd(2));if(b-a>.1)rb(b-a-.014,H/4-.014,.3,eps,L[2],(a+b)/2,r*H/4+H/8,0,.02);x+=1.1}}
+/* 3 výztužná síťka v tenké stěrce */
+const nc=document.createElement('canvas');nc.width=nc.height=128;const ng=nc.getContext('2d');ng.fillStyle='#4f9c74';for(let i=0;i<128;i+=16){ng.fillRect(i,0,3,128);ng.fillRect(0,i,128,3)}
+const nt=new THREE.CanvasTexture(nc);nt.colorSpace=THREE.SRGBColorSpace;nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.repeat.set(wd(3)*2,H*2);
+add(new THREE.PlaneGeometry(wd(3),H),M(0xffffff,.6,{map:nt,transparent:true,alphaTest:.4,side:2}),L[3],cx(3),H/2,0);
+rb(wd(3),.07,.07,M(0x4f9c74,.5),L[3],cx(3),H-.03,0);
+/* 4 omítka a obložený sokl */
+const om=noise('#dcb577',['#c9a064','#ecca90','#d2a96a'],5000,2);
+rb(wd(4),H-.8,.14,M(0xffffff,.95,{map:om,bumpMap:om,bumpScale:3}),L[4],cx(4),.8+(H-.8)/2,0,.04);
+for(let j=0;j<2;j++)for(let i=0;i<3;i++){const w=wd(4)/3;rb(w-.025,.375,.17,new THREE.MeshPhysicalMaterial({color:new THREE.Color().setHSL(.35,.11,.34+((i+j)%3)*.04),roughness:.25,clearcoat:.6}),L[4],x1+w*(i+.5),.2+j*.395,.01,.035)}
+/* podstavec a květiny */
+add(new THREE.CylinderGeometry(2.9,3.05,.22,96),M(0x6f8f55,.95),G,-.1,-.12,.7);
+for(let i=0;i<46;i++){const a=i*2.4,r=1.95+Math.random()*.8,x=-.1+Math.cos(a)*r,z=.7+Math.sin(a)*r;if(x<1.4&&x>-1.9&&z<1.9&&z>-.5)continue;const k=add(new THREE.SphereGeometry(.09+Math.random()*.08,16,12),M(i%3?0x5f8446:0x759a55,.95),G,x,.03,z);k.scale.y=.6;if(i%5===0)add(new THREE.SphereGeometry(.045,12,10),M(i%10?0xf4e7a0:0xffffff,.6),G,x,.12,z)}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;const d=Math.max(16,15.5/(w/h));C.userData.d=d;C.updateProjectionMatrix()}
+function draw(t){const s=t/1000,k=rm?1:.72+.28*Math.cos(s*.6);
+[0,.62,1.25,1.85,2.45].forEach((z,i)=>L[i].position.z=z*(.55+.45*k));
+const a=.82+(rm?0:Math.sin(s*.25)*.07+mx*.3),d=C.userData.d;C.position.set(Math.sin(a)*d,d*.33,Math.cos(a)*d);C.lookAt(0,1.55,.95);R.render(S,C)}
+addEventListener('resize',()=>{size();draw(0)});size();draw(0);
+if(!rm)R.setAnimationLoop(draw);
+}
+</script></body></html>

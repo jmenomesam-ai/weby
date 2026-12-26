@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nehtové studio Pavlína Minarčíková, Zábřeh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--coal:#161517;--coal2:#211f22;--brass:#c9a46a;--ivory:#f1ebe2;--mute:#ada59a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;font-size:17.5px;line-height:1.7;background:var(--coal);color:var(--ivory);overflow-x:hidden}
+h1,h2,h3{font-family:'Libre Caslon Display',serif;font-weight:400;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.ukazka{font-size:13px;text-align:center;padding:6px 12px;background:var(--brass);color:#17130c}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:74px;border-bottom:1px solid #c9a46a40}
+.logo{font:400 22px 'Libre Caslon Display';line-height:1.2}
+.logo span{display:block;font:400 13px Karla;color:var(--brass)}
+header a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--brass);padding:0 18px;white-space:nowrap}
+.stage{position:relative;height:clamp(340px,calc(100svh - 370px),560px);background:radial-gradient(ellipse at 50% 55%,#35302f 0%,#161517 68%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage>svg{position:absolute;inset:10% 30%;width:40%;height:80%}
+.stage.ok>svg{display:none}
+.barvy{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:-4px;position:relative;z-index:2;padding:0 10px}
+.barvy button{width:46px;height:46px;border-radius:50%;border:1px solid transparent;background:none;cursor:pointer;display:grid;place-items:center}
+.barvy button i{width:28px;height:28px;border-radius:50%;box-shadow:inset 4px 4px 8px #ffffff55,inset -3px -4px 8px #00000055}
+.barvy button[aria-pressed=true]{border-color:var(--brass)}
+.titul{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:26px;padding-bottom:70px;border-bottom:1px solid #c9a46a40}
+h1{font-size:clamp(38px,4.6vw,62px)}
+.titul p{color:var(--mute);margin-bottom:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;font:700 16px Karla;text-decoration:none;border:1px solid var(--brass);background:var(--brass);color:#17130c;cursor:pointer;white-space:nowrap}
+.btn.o{background:none;color:var(--ivory)}
+.prace{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center;padding-top:96px}
+.prace img{display:block;width:100%;height:auto}
+.ram{padding:12px;border:1px solid var(--brass)}
+h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:18px}
+.prace p{color:var(--mute)}
+.kroky{margin-top:96px;background:var(--coal2);padding:76px 0}
+.kroky ol{list-style:none;margin-top:28px}
+.kroky li{display:grid;grid-template-columns:120px 1fr 2fr;gap:24px;padding:26px 0;border-top:1px solid #c9a46a40;align-items:baseline}
+.kroky li span{font:400 40px 'Libre Caslon Display';color:var(--brass)}
+.kroky li h3{font-size:26px}.kroky li p{color:var(--mute)}
+.kont{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:96px;padding-bottom:40px}
+.num{display:block;font:400 clamp(38px,5.4vw,66px) 'Libre Caslon Display';white-space:nowrap;text-decoration:none;color:var(--brass);margin:6px 0 18px}
+address{font-style:normal;overflow-wrap:anywhere}
+address a{display:inline-block;min-height:32px}
+form{display:grid;gap:18px;border:1px solid #c9a46a60;padding:32px}
+label{display:grid;gap:4px;font-size:14px;color:var(--brass)}
+input,textarea{width:100%;background:none;border:0;border-bottom:1px solid #77705f;color:var(--ivory);font:400 16px Karla;padding:10px 0}
+textarea{min-height:90px}
+footer{text-align:center;padding:30px 20px 110px;color:var(--mute);font-size:14px}
+.fab{position:fixed;right:14px;bottom:14px;display:none;z-index:20;box-shadow:0 10px 30px #0009}
+.fab.off{visibility:hidden}
+@media(max-width:860px){
+ .wrap{padding-inline:18px}
+ .stage{height:min(100vw,460px)}
+ .titul,.prace,.kont{grid-template-columns:1fr;gap:30px}
+ .titul{padding-bottom:48px}.prace,.kont{padding-top:60px}
+ .kroky{margin-top:60px;padding:48px 0}.kroky li{grid-template-columns:52px 1fr;gap:4px 14px}.kroky li p{grid-column:2}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.logo{font-size:17px}header a{padding:0 10px;font-size:15px}.btns .btn{width:100%}form{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="ukazka">Ukázka nového webu: Nehtové studio Pavlína Minarčíková – návrh k nezávaznému posouzení</div>
+<header class="wrap"><div class="logo">Pavlína Minarčíková<span>nehtové studio v Zábřehu</span></div><a data-call href="tel:+420732270493">732 270 493</a></header>
+<main>
+<div class="stage" id="stage">
+ <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="110" fill="none" stroke="#c9a46a" stroke-width="5"/><g fill="#c7a0ae"><ellipse cx="150" cy="70" rx="17" ry="42"/><ellipse cx="220" cy="112" rx="17" ry="42" transform="rotate(60 220 112)"/><ellipse cx="220" cy="190" rx="17" ry="42" transform="rotate(120 220 190)"/><ellipse cx="150" cy="230" rx="17" ry="42"/><ellipse cx="80" cy="190" rx="17" ry="42" transform="rotate(60 80 190)"/><ellipse cx="80" cy="112" rx="17" ry="42" transform="rotate(120 80 112)"/></g></svg>
+ <canvas id="c" role="img" aria-label="3D scéna: kruhový vzorník barev nehtů na mosazném kroužku"></canvas>
+</div>
+<div class="barvy" id="barvy" role="group" aria-label="Vyberte si odstín ze vzorníku"></div>
+<div class="wrap titul">
+ <h1>Vyberte si odstín. O&nbsp;zbytek se postarám.</h1>
+ <div><p>Nehtové studio na Dvorské ulici v Zábřehu. Zavolejte a domluvte si chvíli jen pro sebe a své ruce.</p><div class="btns"><a class="btn" data-call href="tel:+420732270493">Zavolat a objednat se</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div></div>
+</div>
+<section class="wrap prace">
+ <div class="ram"><img src="foto1.jpg" alt="Ruce s pastelově fialovým lakem a zdobenými nehty položené na polštářku" width="1200" height="900"></div>
+ <div><h2>Z práce studia</h2><p>Jemný pastelový lak a na vybraných prstech zdobení s drobnými třpytivými lístky. Přesně tolik ozdoby, aby si jí někdo všiml, a tak málo, aby neomrzela.</p><p style="margin-top:16px">Chcete něco podobného, nebo úplně jiného? Přineste si obrázek pro inspiraci.</p></div>
+</section>
+<section class="kroky"><div class="wrap">
+ <h2>Jak probíhá objednání</h2>
+ <ol>
+  <li><span>1</span><h3>Ozvete se</h3><p>Zavoláte nebo napíšete, kdy se vám to hodí.</p></li>
+  <li><span>2</span><h3>Vyberete si</h3><p>Na místě spolu vybereme tvar, odstín a případné zdobení.</p></li>
+  <li><span>3</span><h3>Odpočinete si</h3><p>Usadíte se a necháte své ruce v klidu opečovat.</p></li>
+ </ol>
+</div></section>
+<section class="wrap kont" id="kontakt">
+ <div>
+  <h2>Kontakt</h2>
+  <a class="num" data-call href="tel:+420732270493">732 270 493</a>
+  <address>Nehtové studio Pavlína Minarčíková<br>Dvorská 2121/4a<br>789 01 Zábřeh<br><a href="mailto:minarcikovapavlina@email.cz">minarcikovapavlina@email.cz</a><br><a href="https://mapy.cz/zakladni?q=Dvorsk%C3%A1%202121%2F4a%2C%20789%2001%20Z%C3%A1b%C5%99eh" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></address>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" required autocomplete="name"></label>
+  <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+  <label>Kdy byste chtěla přijít?<textarea name="z" id="zprava" required></textarea></label>
+  <button class="btn" type="submit">Odeslat zprávu</button>
+  <small style="color:var(--mute)">Otevře se váš poštovní program s předvyplněnou zprávou.</small>
+ </form>
+</section>
+</main>
+<footer>Nehtové studio Pavlína Minarčíková · Dvorská 2121/4a, Zábřeh</footer>
+<a class="btn fab off" id="fab" href="tel:+420732270493">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:minarcikovapavlina@email.cz?subject='+encodeURIComponent('Objednání na nehty')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+(()=>{const fab=document.getElementById('fab'),vis=new Set();const upd=()=>fab.classList.toggle('off',scrollY<200||vis.size>0);
+const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});
+document.querySelectorAll('[data-call],form,footer,.barvy').forEach(n=>o.observe(n));addEventListener('scroll',upd,{passive:true})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage'),cv=document.getElementById('c'),bar=document.getElementById('barvy');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(28,1,.1,100);
+const sun=new THREE.DirectionalLight(0xffe2bd,2.2);sun.position.set(-4,9,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});S.add(sun);
+const back=new THREE.DirectionalLight(0xb9a7d8,1);back.position.set(5,3,-5);S.add(back);
+const M=o=>new THREE.MeshPhysicalMaterial({roughness:.3,...o});
+function add(g,m,p=S,x=0,y=0,z=0){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e}
+const lathe=pts=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),128);
+const brass=M({color:0xc9a46a,metalness:1,roughness:.24});
+// mramorovy tac
+const c=document.createElement('canvas');c.width=c.height=1024;const q=c.getContext('2d');q.fillStyle='#232124';q.fillRect(0,0,1024,1024);
+for(let i=0;i<38;i++){let x=Math.random()*1024,y=Math.random()*1024;q.beginPath();q.moveTo(x,y);for(let k=0;k<14;k++){x+=Math.random()*90-30;y+=Math.random()*70-35;q.lineTo(x,y)}q.strokeStyle=i%6?'#8f897f':'#c9a46a';q.globalAlpha=Math.random()*.4+.08;q.lineWidth=Math.random()*2.4+.4;q.stroke()}
+const mt=new THREE.CanvasTexture(c);mt.colorSpace=THREE.SRGBColorSpace;
+add(lathe([[0,-.3],[3.3,-.3],[3.4,-.24],[3.4,-.06],[3.34,0],[0,0]]),M({map:mt,roughness:.14,clearcoat:1}));
+add(new THREE.TorusGeometry(3.4,.04,16,200),brass,S,0,-.04,0).rotation.x=Math.PI/2;
+// tip
+function tipGeo(){const g=new THREE.SphereGeometry(1,48,48),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),u=(y+1)/2,w=u<.5?1:1-Math.pow((u-.5)/.5,2)*.55;
+  p.setXYZ(i,x*.21*w,y*.62,z*.07-Math.pow(x*w,2)*.08)}g.rotateX(-Math.PI/2);g.computeVertexNormals();return g}
+const tg=tipGeo();
+const colors=['#b79ac4','#d8b4c0','#efe0d6','#d79a8e','#b4596a','#7d1f38','#4c1f45','#57508c','#8aa0b8','#7f9a86','#c9a46a','#2a2629'];
+const ring=new THREE.Group();ring.position.y=.2;S.add(ring);
+const items=[],N=24;
+for(let i=0;i<N;i++){const col=colors[i%12],gl=i>=12;
+ const g=new THREE.Group();g.rotation.y=i/N*Math.PI*2;ring.add(g);
+ const t=add(tg,M({color:col,roughness:gl?.22:.07,metalness:gl?.55:(i%12===10?.8:0),clearcoat:1}),g,0,0,-2.35);
+ add(new THREE.CylinderGeometry(.035,.035,.34,12),brass,g,0,-.02,-1.62).rotation.x=Math.PI/2;
+ items.push({g,t,col,i})}
+add(new THREE.TorusGeometry(1.46,.07,24,200),brass,ring,0,-.02,0).rotation.x=Math.PI/2;
+// prostredek: velky vzorek ve stojanku
+add(lathe([[0,0],[.62,0],[.66,.06],[.6,.14],[.16,.2],[.09,.5],[0,.52]]),brass);
+const hero=add(tg,M({color:colors[0],roughness:.06,clearcoat:1}),S,0,1.35,0);hero.scale.set(1.55,1.55,1.55);
+// sel
+let sel=0;
+const names=['fialková','pudrová','mléčná','lososová','starorůžová','vínová','švestková','levandulově modrá','holubí modrá','šalvějová','zlatá','černá'];
+colors.forEach((col,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Odstín '+names[i]);b.setAttribute('aria-pressed',i===0);b.innerHTML='<i style="background:'+col+'"></i>';
+ b.onclick=()=>{sel=i;[...bar.children].forEach((o,k)=>o.setAttribute('aria-pressed',k===i));hero.material.color.set(col);hero.material.metalness=i===10?.8:0;
+  document.getElementById('zprava').placeholder='Líbí se mi odstín '+names[i]+'. Hodilo by se mi…';draw(performance.now())};bar.appendChild(b)});
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.45}));fl.rotation.x=-Math.PI/2;fl.position.y=-.31;fl.receiveShadow=true;S.add(fl);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let dist=14;
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const t=Math.tan(cam.fov*Math.PI/360);dist=Math.max(3.05/t,3.65/(t*cam.aspect))}
+function draw(ms){const s=still?.8:ms/1000;
+ ring.rotation.y=s*.09;
+ items.forEach(o=>{const on=o.i%12===sel;o.t.position.y+=((on?.34:0)-o.t.position.y)*(still||ms===0?1:.12)});
+ hero.rotation.set(1.2,Math.sin(s*.5)*.8,0,'YXZ');hero.position.y=1.32+Math.sin(s*.9)*.05;
+ const az=mx*.3;cam.position.set(Math.sin(az)*dist*.74,dist*(.67-my*.08),Math.cos(az)*dist*.74);cam.lookAt(0,-.12,0);R.render(S,cam)}
+new ResizeObserver(()=>{fit();draw(performance.now())}).observe(stage);fit();draw(0);stage.classList.add('ok');
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(stage);
+if(!still)R.setAnimationLoop(t=>{if(on)draw(t)});
+</script>
+</body>
+</html>

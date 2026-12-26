@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michal Hasalík – elektromontáže, hromosvody, plošiny | Zubří</title>
+<meta name="description" content="Elektromontáže rodinných domů, bytů a hal, hromosvody, revize, práce s vysokozdvižnými plošinami MP 13, 16 a 20 a údržba veřejného osvětlení. Zubří.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --night:#110f26; --night2:#1a1738; --violet:#2b2657; --haze:#8f88c9; --text:#ece9ff; --muted:#b4afd8;
+  --glow:#ffcf8f; --glow2:#ff9e6b; --line:rgba(236,233,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--night);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+.strip{position:relative;z-index:20;background:#0a0919;color:var(--muted);font-size:.8rem;text-align:center;padding:.45rem 1rem;letter-spacing:.01em}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.08;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+
+/* HERO – scéna přes celou šířku + plovoucí panel */
+.hero{position:relative;min-height:clamp(640px,calc(100svh - 34px),960px);display:flex;align-items:flex-end;overflow:hidden;
+  background:radial-gradient(120% 80% at 70% 20%,#2e2863 0%,#171433 55%,var(--night) 100%)}
+#scene{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(17,15,38,.85),rgba(17,15,38,0));z-index:1;pointer-events:none}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.fallback svg{width:min(90%,820px);height:auto;opacity:.9}
+.gl-on .fallback{display:none}
+.hero-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.5rem;max-width:1280px;margin:0 auto}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.15rem;text-decoration:none;display:flex;gap:.6rem;align-items:center}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 18px 4px rgba(255,207,143,.55)}
+.hero-nav nav{display:flex;gap:1.6rem;font-size:.95rem}
+.hero-nav nav a{text-decoration:none;color:var(--muted);padding:.6rem 0}
+.hero-nav nav a:hover{color:var(--text)}
+.hero-inner{position:relative;z-index:4;width:100%;max-width:1280px;margin:0 auto;padding:0 1.5rem 3.5rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:end;pointer-events:none}
+.hero-inner>*{pointer-events:auto}
+.kicker{display:inline-flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--glow);background:rgba(255,207,143,.08);border:1px solid rgba(255,207,143,.25);padding:.35rem .8rem;border-radius:99px;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.6rem);font-weight:600;max-width:12ch;text-shadow:0 4px 40px rgba(10,8,30,.6)}
+.hero h1 em{font-style:normal;color:var(--glow);text-shadow:0 0 30px rgba(255,190,120,.45)}
+.hero p.lead{margin-top:1.2rem;max-width:34rem;color:var(--muted);font-size:1.08rem}
+.panel{background:rgba(26,23,56,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:1.6rem 1.6rem 1.4rem;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.panel small{color:var(--muted);font-size:.85rem}
+.panel .tel{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.75rem;font-weight:600;text-decoration:none;margin:.2rem 0 1rem;color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn-glow{background:linear-gradient(135deg,var(--glow),var(--glow2));color:#24160a;box-shadow:0 10px 30px rgba(255,170,110,.3)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+.panel .row{display:flex;gap:.6rem;flex-wrap:wrap}
+.heights{display:flex;gap:.5rem;margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.heights span{flex:1;text-align:center;font-size:.8rem;color:var(--muted)}
+.heights b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;color:var(--text)}
+
+section{padding:6.5rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:600;max-width:16ch}
+.sec-head p{color:var(--muted);max-width:30rem}
+.eyebrow{color:var(--haze);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem;display:block}
+
+/* služby – svítící řádky */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc article{position:relative;padding:2rem 1.7rem 1.8rem;border-radius:20px;background:linear-gradient(180deg,rgba(43,38,87,.55),rgba(26,23,56,.35));border:1px solid var(--line);overflow:hidden}
+.svc article::before{content:"";position:absolute;top:-60px;right:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,207,143,.22),transparent 65%)}
+.svc svg{width:38px;height:38px;stroke:var(--glow);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.2rem}
+.svc h3{font-size:1.3rem;font-weight:600;margin-bottom:.5rem}
+.svc p{color:var(--muted);font-size:.98rem}
+
+/* plošiny */
+.lift{background:linear-gradient(180deg,var(--night) 0%,#16133a 100%)}
+.lift-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.bars{display:flex;align-items:flex-end;gap:1.4rem;height:340px;padding:0 1rem;border-bottom:1px solid var(--line)}
+.bar{flex:1;position:relative;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(255,207,143,.85),rgba(143,136,201,.25));box-shadow:0 0 40px rgba(255,190,120,.12)}
+.bar span{position:absolute;top:-2.6rem;left:0;right:0;text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.25rem}
+.bar em{position:absolute;bottom:.8rem;left:0;right:0;text-align:center;font-style:normal;font-size:.8rem;color:#2a1c0e;font-weight:600}
+.lift-text p{color:var(--muted);margin-bottom:1rem}
+.lift-text h2{font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:600;margin-bottom:1.2rem}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:1rem}
+.gal figure{position:relative;border-radius:18px;overflow:hidden;background:#211d46}
+.gal figure:first-child{grid-row:span 2}
+.gal figure:nth-child(4){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92)}
+.gal figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(17,15,38,.72);backdrop-filter:blur(6px);padding:.35rem .8rem;border-radius:99px;font-size:.82rem}
+
+/* kontakt */
+.contact{background:radial-gradient(90% 70% at 20% 0%,#2b2657 0%,var(--night) 70%)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.c-info a.big{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2rem,4.4vw,3.2rem);font-weight:600;text-decoration:none;color:var(--glow);margin:.4rem 0 1.4rem;text-shadow:0 0 30px rgba(255,190,120,.3)}
+.c-info dl{display:grid;gap:1rem}
+.c-info dt{color:var(--haze);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
+.c-info dd a{text-decoration-color:rgba(255,207,143,.5);text-underline-offset:4px}
+form{background:rgba(26,23,56,.6);border:1px solid var(--line);border-radius:22px;padding:2rem;display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.9rem;color:var(--muted)}
+input,textarea{font:inherit;color:var(--text);background:rgba(10,9,25,.55);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--glow);outline:none;box-shadow:0 0 0 3px rgba(255,207,143,.2)}
+footer{padding:2.5rem 0 6rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:30;display:none;min-height:56px;padding:0 1.4rem;border-radius:99px;align-items:center;gap:.5rem;font-weight:600;text-decoration:none;background:linear-gradient(135deg,var(--glow),var(--glow2));color:#24160a;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.fab svg{width:20px;height:20px}
+
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;padding-bottom:2rem}
+  .hero{display:block;min-height:auto}
+  #scene{position:relative;inset:auto;height:clamp(360px,62vh,560px)}
+  .hero-inner{margin-top:-3rem}
+  .svc{grid-template-columns:1fr}
+  .lift-grid,.c-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+  .gal figure:first-child{grid-column:span 2;grid-row:auto}
+  .gal figure:nth-child(4){grid-column:span 2}
+  .hero-nav nav{display:none}
+  .fab{display:inline-flex}
+  section{padding:4.5rem 0}
+}
+@media (max-width:480px){
+  .bars{gap:.8rem;height:260px}
+  .panel .tel{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Michal Hasalík – návrh k nezávaznému posouzení</div>
+
+<header class="hero" id="top">
+  <div id="scene" aria-hidden="true">
+    <div class="fallback">
+      <svg viewBox="0 0 800 420" fill="none"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf8f" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient></defs><circle cx="560" cy="110" r="110" fill="url(#g)"/><path d="M560 120 V400" stroke="#8f88c9" stroke-width="8" stroke-linecap="round"/><path d="M560 120 q-40 0 -60 -10" stroke="#8f88c9" stroke-width="8" stroke-linecap="round"/><rect x="120" y="300" width="260" height="70" rx="18" fill="#3b5fb8"/><rect x="300" y="262" width="90" height="70" rx="16" fill="#4a72d1"/><path d="M220 300 L470 150" stroke="#e8e2c9" stroke-width="16" stroke-linecap="round"/><rect x="455" y="125" width="60" height="44" rx="8" stroke="#e8e2c9" stroke-width="6"/><circle cx="170" cy="375" r="26" fill="#0a0919" stroke="#8f88c9" stroke-width="6"/><circle cx="340" cy="375" r="26" fill="#0a0919" stroke="#8f88c9" stroke-width="6"/></svg>
+    </div>
+  </div>
+  <div class="hero-nav">
+    <a class="brand" href="#top"><i></i>Michal Hasalík</a>
+    <nav aria-label="Hlavní navigace"><a href="#sluzby">Služby</a><a href="#plosiny">Plošiny</a><a href="#prace">Práce</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <span class="kicker">Elektromontáže · hromosvody · plošiny</span>
+      <h1>Světlo tam, kde ho <em>potřebujete</em></h1>
+      <p class="lead">Kompletní elektromontáže rodinných domů, bytů i hal, instalace hromosvodů a údržba veřejného osvětlení. Ze Zubří a s vlastními vysokozdvižnými plošinami.</p>
+    </div>
+    <aside class="panel" aria-label="Rychlý kontakt">
+      <small>Zavolejte, domluvíme se</small>
+      <a class="tel" href="tel:+420774999891">+420 774 999 891</a>
+      <div class="row">
+        <a class="btn btn-glow" href="tel:+420774999891">Zavolat</a>
+        <a class="btn btn-ghost" href="#kontakt">Napsat zprávu</a>
+      </div>
+      <div class="heights" aria-label="Pracovní výšky plošin">
+        <span><b>13 m</b>MP 13</span><span><b>16 m</b>MP 16</span><span><b>20 m</b>MP 20</span>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+<section id="sluzby">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Co zajistíme</span><h2>Od zásuvky v bytě po lampu nad ulicí</h2></div>
+      <p>Postaráme se o elektřinu v domě, v bytě i v hale a zajistíme také revize.</p>
+    </div>
+    <div class="svc">
+      <article>
+        <svg viewBox="0 0 40 40"><path d="M6 20 L20 8 L34 20"/><path d="M10 17 V33 H30 V17"/><path d="M21 19 l-4 7 h6 l-4 7"/></svg>
+        <h3>Elektromontáže</h3>
+        <p>Kompletní zajištění elektromontáží rodinných domů, bytů, hal a jiných nebytových prostor.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 40 40"><path d="M20 4 V14"/><path d="M8 34 L20 14 L32 34"/><path d="M22 18 l-4 6 h5 l-4 7"/></svg>
+        <h3>Hromosvody a revize</h3>
+        <p>Instalace hromosvodů a zajištění revizí, aby vše fungovalo bezpečně.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 40 40"><path d="M14 36 V10 q0 -4 6 -4 h8"/><circle cx="30" cy="8" r="3"/><path d="M26 14 q4 4 8 0"/><path d="M10 36 h10"/></svg>
+        <h3>Veřejné osvětlení</h3>
+        <p>Údržba veřejného osvětlení – práce ve výšce s vlastní technikou.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="lift" id="plosiny">
+  <div class="wrap lift-grid">
+    <div class="bars" role="img" aria-label="Plošiny MP 13, MP 16 a MP 20 s pracovní výškou 13, 16 a 20 metrů">
+      <div class="bar" style="height:58%"><span>13 m</span><em>MP 13</em></div>
+      <div class="bar" style="height:74%"><span>16 m</span><em>MP 16</em></div>
+      <div class="bar" style="height:92%"><span>20 m</span><em>MP 20</em></div>
+    </div>
+    <div class="lift-text">
+      <span class="eyebrow">Práce ve výšce</span>
+      <h2>Tři vysokozdvižné plošiny</h2>
+      <p>Pracujeme se třemi vysokozdvižnými plošinami MP 13, MP 16 a MP 20. Číslo udává pracovní výšku v metrech.</p>
+      <p>Plošiny se hodí pro údržbu veřejného osvětlení, montáž hromosvodů i další práce, na které žebřík nestačí.</p>
+      <a class="btn btn-glow" href="tel:+420774999891">Domluvit plošinu</a>
+    </div>
+  </div>
+</section>
+
+<section id="prace">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Z naší práce</span><h2>Plošiny v akci</h2></div>
+      <p>Skutečné fotografie z údržby veřejného osvětlení a práce ve výšce.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/v7KBncn.jpeg?fl=res,1200,,3" alt="Plošina s pracovníkem v koši u lampy veřejného osvětlení" loading="lazy"><figcaption>Údržba osvětlení</figcaption></figure>
+      <figure><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/ZYxBcCN.jpeg?fl=res,1200,,3" alt="Modrý nákladní vůz s vysokozdvižnou plošinou" loading="lazy"><figcaption>Vlastní technika</figcaption></figure>
+      <figure><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/G5tBbq6.jpeg?fl=res,1200,,3" alt="Plošina vysunutá ke sloupu veřejného osvětlení u silnice" loading="lazy"><figcaption>Práce ve výšce</figcaption></figure>
+      <figure><img src="https://d48-a.sdn.cz/d_48/c_img_G_C/fKqBcCO.jpeg?fl=res,1200,,3" alt="Vysokozdvižná plošina u haly" loading="lazy"><figcaption>U haly</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap c-grid">
+    <div class="c-info">
+      <span class="eyebrow">Kontakt</span>
+      <h2 style="font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:600">Ozvěte se</h2>
+      <a class="big" href="tel:+420774999891">+420 774 999 891</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:hasym@seznam.cz">hasym@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Sídliště 6. května 1106, 756 54 Zubří<br><a href="https://mapy.cz/zakladni?q=S%C3%ADdli%C5%A1t%C4%9B%206.%20kv%C4%9Btna%201106%2C%20756%2054%20Zub%C5%99%C3%AD" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete<textarea name="zprava" required placeholder="Např. elektroinstalace v rodinném domě, hromosvod, pronájem plošiny…"></textarea></label>
+      <button class="btn btn-glow" type="submit">Odeslat poptávku</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Michal Hasalík · elektromontáže, hromosvody, plošiny · Zubří</span><a href="#top">Nahoru</a></div></footer>
+<a class="fab" href="tel:+420774999891" aria-label="Zavolat +420 774 999 891"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(this);
+  var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('telefon')||'')+'\n\n'+(d.get('zprava')||'');
+  location.href='mailto:hasym@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(renderer&&renderer.getContext()){
+  const mobile=innerWidth<768;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x161334,18,46);
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),0.04).texture;
+  scene.environmentIntensity=0.35;
+  const cam=new THREE.PerspectiveCamera(34,1,0.1,100);
+
+  // světla – měsíční + teplá lampa
+  scene.add(new THREE.HemisphereLight(0x8f88c9,0x15122e,0.55));
+  const moon=new THREE.DirectionalLight(0xbfc4ff,1.1); moon.position.set(-8,14,8); moon.castShadow=true;
+  moon.shadow.mapSize.set(1024,1024); moon.shadow.radius=6; moon.shadow.camera.left=-14;moon.shadow.camera.right=14;moon.shadow.camera.top=14;moon.shadow.camera.bottom=-6;
+  scene.add(moon);
+
+  const M=(c,r=.45,m=0,extra={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:r,metalness:m,clearcoat:.4,clearcoatRoughness:.3},extra));
+  const blue=M(0x2f5fc4,.35,.1,{clearcoat:1,clearcoatRoughness:.15});
+  const cream=M(0xe9e2c8,.4,.05,{clearcoat:.8});
+  const dark=M(0x1b1a26,.8,0);
+  const steel=M(0xb9bfd0,.3,.85);
+  const glass=new THREE.MeshPhysicalMaterial({color:0x9fb4ff,roughness:.05,transmission:.6,thickness:.2,transparent:true,opacity:.55});
+
+  // zem
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(90,64),new THREE.MeshStandardMaterial({color:0x1d1a3e,roughness:.95}));
+  ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(60,3.2),new THREE.MeshStandardMaterial({color:0x14122a,roughness:.7}));
+  road.rotation.x=-Math.PI/2; road.position.set(0,.01,1.4); road.receiveShadow=true; scene.add(road);
+
+  const rig=new THREE.Group(); scene.add(rig); rig.position.x=1.2;
+  // vůz
+  const truck=new THREE.Group(); rig.add(truck); truck.position.set(-3.4,0,0);
+  const add=(geo,mat,x,y,z,p=truck)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m;};
+  add(new RoundedBoxGeometry(1.9,1.65,2.1,5,.28),blue,1.9,1.45,0);           // kabina
+  add(new RoundedBoxGeometry(1.0,.62,1.95,4,.16),glass,2.38,1.82,0);       // čelní sklo
+  add(new RoundedBoxGeometry(5.6,.38,2.15,4,.14),dark,0,.72,0);             // rám
+  add(new RoundedBoxGeometry(3.7,.32,2.05,4,.12),cream,-.9,1.04,0);         // korba
+  add(new RoundedBoxGeometry(.18,.14,2.12,3,.06),M(0xffc98a,.3,0,{emissive:0xffb066,emissiveIntensity:1.6}),2.85,1.0,0); // světla
+  const wheelGeo=new THREE.CylinderGeometry(.46,.46,.34,40); wheelGeo.rotateX(Math.PI/2);
+  const tireGeo=new THREE.TorusGeometry(.42,.13,18,48);
+  [[1.8,1.02],[1.8,-1.02],[-1.6,1.02],[-1.6,-1.02]].forEach(([x,z])=>{
+    const w=add(wheelGeo,steel,x,.5,z); const t=add(tireGeo,dark,x,.5,z);
+  });
+  // podpěry
+  [[-2.4,1.25],[-2.4,-1.25],[.9,1.25],[.9,-1.25]].forEach(([x,z])=>{add(new THREE.CylinderGeometry(.07,.07,.9,16),steel,x,.55,z);add(new THREE.CylinderGeometry(.22,.26,.08,24),dark,x,.06,z);});
+
+  // otočný věnec + rameno
+  const turret=new THREE.Group(); turret.position.set(-1.6,1.2,0); truck.add(turret);
+  add(new THREE.CylinderGeometry(.55,.62,.35,40),cream,0,.15,0,turret);
+  const arm1=new THREE.Group(); arm1.position.set(0,.4,0); turret.add(arm1);
+  const capsule=(len,r,mat,parent)=>{const g=new THREE.CapsuleGeometry(r,len,8,24); g.rotateZ(Math.PI/2); g.translate(len/2,0,0); const m=new THREE.Mesh(g,mat);m.castShadow=true;parent.add(m);return m;};
+  capsule(4.4,.2,cream,arm1);
+  const arm2=new THREE.Group(); arm2.position.set(4.4,0,0); arm1.add(arm2);
+  add(new THREE.SphereGeometry(.26,24,16),steel,0,0,0,arm2);
+  capsule(3.9,.15,cream,arm2);
+  const basketPivot=new THREE.Group(); basketPivot.position.set(3.9,0,0); arm2.add(basketPivot);
+  const basket=new THREE.Group(); basketPivot.add(basket);
+  add(new RoundedBoxGeometry(.95,.12,.95,3,.05),cream,0,-.15,0,basket);
+  const railMat=M(0xe9e2c8,.4,.1);
+  [[-.45,-.45],[.45,-.45],[-.45,.45],[.45,.45]].forEach(([x,z])=>add(new THREE.CylinderGeometry(.035,.035,.95,12),railMat,x,.33,z,basket));
+  const rail=new THREE.Mesh(new THREE.TorusGeometry(.64,.04,10,4),railMat); rail.rotation.x=Math.PI/2; rail.rotation.z=Math.PI/4; rail.position.y=.8; basket.add(rail);
+  // elektrikář (zjednodušená postava)
+  const vest=M(0xff8a4c,.6,0);
+  add(new THREE.CapsuleGeometry(.17,.5,6,16),vest,.05,.38,0,basket);
+  add(new THREE.SphereGeometry(.15,24,16),M(0xffffff,.35,0,{clearcoat:1}),.05,.95,0,basket);
+
+  // lampa veřejného osvětlení
+  const lamp=new THREE.Group(); lamp.position.set(5.2,0,-.6); rig.add(lamp);
+  const pts=[]; for(let i=0;i<=20;i++){const y=i/20*7.6; pts.push(new THREE.Vector2(.18-.08*(i/20)+(i<2?.08:0),y));}
+  const pole=new THREE.Mesh(new THREE.LatheGeometry(pts,32),M(0x6b6a8c,.4,.6)); pole.castShadow=true; lamp.add(pole);
+  const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,7.5,0),new THREE.Vector3(0,8.3,0),new THREE.Vector3(-1.4,8.25,0));
+  const armL=new THREE.Mesh(new THREE.TubeGeometry(curve,30,.08,14),M(0x6b6a8c,.4,.6)); armL.castShadow=true; lamp.add(armL);
+  const headPts=[new THREE.Vector2(0,0),new THREE.Vector2(.55,.05),new THREE.Vector2(.62,.16),new THREE.Vector2(.4,.3),new THREE.Vector2(0,.34)];
+  const head=new THREE.Mesh(new THREE.LatheGeometry(headPts,40),M(0x4d4b6b,.35,.6)); head.position.set(-1.5,7.95,0); head.castShadow=true; lamp.add(head);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.42,32,12,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshStandardMaterial({color:0xffe2b0,emissive:0xffc070,emissiveIntensity:3}));
+  bulb.position.set(-1.5,7.98,0); lamp.add(bulb);
+  const lampLight=new THREE.SpotLight(0xffc27a,90,22,Math.PI/4.2,.6,1.6); lampLight.position.set(-1.5,7.8,0); lampLight.target.position.set(-1.8,0,.8);
+  lampLight.castShadow=true; lampLight.shadow.mapSize.set(1024,1024); lampLight.shadow.radius=5; lamp.add(lampLight); lamp.add(lampLight.target);
+  // záře
+  const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,214,150,1)');r.addColorStop(.35,'rgba(255,190,120,.35)');r.addColorStop(1,'rgba(255,190,120,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  halo.scale.set(5,5,1); halo.position.set(-1.5,7.8,0); lamp.add(halo);
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(3.4,48),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));
+  pool.rotation.x=-Math.PI/2; pool.position.set(3.4,.03,.2); rig.add(pool);
+
+  // vzdálené lampy a hvězdy
+  for(let i=0;i<5;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.7}));s.position.set(-16+i*7,4.5,-14);s.scale.set(2.2,2.2,1);scene.add(s);}
+  const sg=new THREE.BufferGeometry(); const sp=[]; for(let i=0;i<260;i++){sp.push((Math.random()-.5)*80,8+Math.random()*25,-20-Math.random()*15);} sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xd9d5ff,size:.09,transparent:true,opacity:.8})));
+
+  const target=new THREE.Vector3(.6,3.6,0);
+  let mx=0,my=0,cx=0,cy=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function pose(t){
+    const k=(Math.sin(t*.35)+1)/2; // 0..1
+    turret.rotation.y=-.25+Math.sin(t*.2)*.12;
+    arm1.rotation.z=.55+k*.2;
+    arm2.rotation.z=-.6+k*.35;
+    basketPivot.rotation.z=-(arm1.rotation.z+arm2.rotation.z);
+  }
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+    const narrow=w/h<1; cam.fov=narrow?44:34; cam.updateProjectionMatrix();}
+  new ResizeObserver(resize).observe(host); resize();
+  let visible=true; new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(host);
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?2:clock.getElapsedTime();
+    pose(t);
+    cx+=(mx-cx)*.04; cy+=(my-cy)*.04;
+    const narrow=cam.aspect<1;
+    const base=narrow?new THREE.Vector3(1.4,3.6,21):new THREE.Vector3(3.4,3.4,23.5);
+    cam.position.set(base.x+cx*3,base.y-cy*1.5,base.z);
+    cam.lookAt(narrow?new THREE.Vector3(1.4,4.2,0):new THREE.Vector3(-2.2,2.6,0));
+    renderer.render(scene,cam);
+  }
+  try{await document.fonts.ready;}catch(e){}
+  frame(); document.documentElement.classList.add('gl-on');
+  if(!reduce){renderer.setAnimationLoop(()=>{if(visible)frame();});}
+}
+</script>
+</body>
+</html>

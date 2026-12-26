@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Čalounictví Mádr – Olomouc, Chválkovice</title>
+<meta name="description" content="Čalounictví Mádr v Olomouci-Chválkovicích: restaurování čalouněného nábytku klasickou i novodobou technologií a čalounické práce.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#f6f3ed;--wood:#d7bd98;--sage:#8ea58a;--sage-d:#4f6a4f;--ink:#232c27}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
+.bar{background:var(--sage-d);color:#f6f3ed;text-align:center;font-size:14px;padding:7px 12px}
+.stage{position:relative;min-height:min(92vh,860px);background:linear-gradient(180deg,#fbf9f4 0%,#ece6da 100%);overflow:hidden}
+#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:0;width:100%;height:100%}.nogl .fb{display:block}
+.nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,72px);gap:12px}
+.brand{font-family:Fraunces,serif;font-weight:500;font-size:24px;text-decoration:none;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer}
+.btn:hover{background:var(--sage-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.card{position:absolute;z-index:3;left:clamp(16px,5vw,72px);bottom:clamp(20px,5vh,56px);max-width:520px;background:rgba(251,249,244,.86);backdrop-filter:blur(14px);padding:clamp(22px,3vw,38px);border-radius:26px;box-shadow:0 20px 60px rgba(60,50,30,.15)}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-d);font-weight:700}
+h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(36px,4.6vw,62px);line-height:1.04;margin:.2em 0 .35em;letter-spacing:-.02em}
+h1 b{font-weight:700;color:var(--sage-d)}
+.card p{margin:0 0 20px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hint{position:absolute;z-index:3;right:clamp(16px,5vw,72px);bottom:28px;font-size:14px;color:#6b6a60;max-width:230px;text-align:right}
+.layers{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,6vw,90px);max-width:1250px;margin:auto;padding:110px clamp(16px,5vw,72px)}
+.layers h2,.cta h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(32px,3.8vw,52px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.layers .sticky{position:sticky;top:30px;align-self:start}
+.list{display:grid;gap:0;counter-reset:l}
+.item{padding:28px 0 28px 70px;border-top:1px solid #d9d2c3;position:relative;counter-increment:l}
+.item:last-child{border-bottom:1px solid #d9d2c3}
+.item:before{content:counter(l);position:absolute;left:0;top:26px;width:44px;height:44px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-size:22px}
+.item h3{margin:0 0 4px;font-family:Fraunces,serif;font-weight:500;font-size:26px}
+.item p{margin:0;color:#4b524d}
+.rate{background:var(--wood);text-align:center;padding:40px 16px}
+.rate p{margin:0;font-family:Fraunces,serif;font-size:clamp(24px,3vw,38px);font-weight:300}
+.cta{background:var(--sage-d);color:#f6f3ed;padding:100px clamp(16px,5vw,72px)}
+.cta .in{max-width:1250px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px)}
+.tel{display:block;font-family:Fraunces,serif;font-weight:500;font-size:clamp(34px,5.2vw,64px);text-decoration:none;white-space:nowrap;line-height:1.1;margin:10px 0 22px}
+.cta dl{margin:26px 0 0}.cta dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}.cta dd{margin:0 0 14px;font-size:20px;overflow-wrap:anywhere}
+.cta .btn{background:#f6f3ed;color:var(--ink)}.cta .btn:hover{background:var(--wood)}
+form{display:grid;gap:14px;background:#f6f3ed;color:var(--ink);padding:clamp(20px,3vw,34px);border-radius:24px}
+label{font-size:14px;font-weight:700}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #c8c2b3;border-radius:12px;background:#fff;min-height:48px;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.cta form .btn{background:var(--ink);color:#fff}
+footer{text-align:center;padding:24px 16px 90px;font-size:14px;color:#6b6a60}
+.float{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 26px;border-radius:18px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media (max-width:860px){.layers,.cta .in{grid-template-columns:1fr}.layers .sticky{position:static}.stage{min-height:auto;display:flex;flex-direction:column}#scene{position:relative;height:380px;order:2}.card{position:relative;left:auto;bottom:auto;margin:0 16px -30px;max-width:none;order:3}.nav{order:1}.hint{display:none}.float{display:inline-flex}.nav .btn{display:none}.layers{padding-top:80px}.stage{padding-bottom:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Čalounictví Mádr – návrh k nezávaznému posouzení</div>
+<section class="stage">
+  <div id="scene"></div>
+  <svg class="fb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#ece6da"/><rect x="120" y="190" width="160" height="14" rx="6" fill="#d7bd98"/><g stroke="#8a8a80" stroke-width="3" fill="none"><path d="M140 190q10-12 0-24t0-24"/><path d="M200 190q10-12 0-24t0-24"/><path d="M260 190q10-12 0-24t0-24"/></g><rect x="110" y="112" width="180" height="28" rx="14" fill="#8ea58a"/></svg>
+  <div class="nav">
+    <a class="brand" href="#top">Čalounictví Mádr</a>
+    <a class="btn" href="tel:+420731458775">Zavolat 731 458 775</a>
+  </div>
+  <div class="card" id="top">
+    <div class="eyebrow">Olomouc · Chválkovice</div>
+    <h1>Nový život <b>čalouněného</b> nábytku.</h1>
+    <p>Provádíme restaurování čalouněného nábytku klasickou i novodobou technologií. Nabízíme čalounické práce.</p>
+    <div class="row"><a class="btn" href="tel:+420731458775">Zavolat</a><a class="btn ghost" href="#kontakt">Napsat zprávu</a></div>
+  </div>
+  <div class="hint">Model se pomalu rozkládá na vrstvy. Pohněte myší a prohlédněte si ho.</div>
+</section>
+
+<section class="layers">
+  <div class="sticky">
+    <div class="eyebrow">Co je uvnitř</div>
+    <h2>Čalouněný kus je víc než potah.</h2>
+    <p>Model nahoře ukazuje, z čeho se sedák skládá. Při restaurování záleží na každé vrstvě.</p>
+  </div>
+  <div class="list">
+    <div class="item"><h3>Restaurování čalouněného nábytku</h3><p>Klasickou i novodobou technologií – podle toho, co kus potřebuje.</p></div>
+    <div class="item"><h3>Čalounické práce</h3><p>Nabízíme čalounické práce. Řekněte, co máte doma, a domluvíme postup.</p></div>
+    <div class="item"><h3>Domluva po telefonu</h3><p>Zavolejte nebo pošlete zprávu. Další kroky si dohodneme společně.</p></div>
+  </div>
+</section>
+
+<div class="rate"><p>100 % spokojenosti · 1 hodnocení na Firmy.cz</p></div>
+
+<section class="cta" id="kontakt">
+  <div class="in">
+    <div>
+      <div class="eyebrow" style="color:#cfe0cb">Kontakt</div>
+      <h2>Ozvěte se nám.</h2>
+      <a class="tel" href="tel:+420731458775">+420 731 458 775</a>
+      <a class="btn" href="tel:+420731458775">Zavolat teď</a>
+      <dl>
+        <dt>E-mail</dt><dd><a href="mailto:b.madr@seznam.cz">b.madr@seznam.cz</a></dd>
+        <dt>Adresa</dt><dd>Selské nám. 200/15, 779 00 Olomouc, Chválkovice<br><a href="https://mapy.cz/zakladni?q=Selsk%C3%A9%20n%C3%A1m.%20200%2F15%2C%20779%2000%20Olomouc%2C%20Chv%C3%A1lkovice" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd>
+      </dl>
+    </div>
+    <form id="f">
+      <div><label for="n">Jméno</label><input id="n" name="n" autocomplete="name" required></div>
+      <div><label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel"></div>
+      <div><label for="m">Co byste chtěli opravit nebo vyrobit?</label><textarea id="m" name="m" required></textarea></div>
+      <button class="btn" type="submit">Odeslat e-mailem</button>
+    </form>
+  </div>
+</section>
+<footer>Čalounictví Mádr · Selské nám. 200/15, 779 00 Olomouc, Chválkovice</footer>
+<a class="float" href="tel:+420731458775">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var b='Jméno: '+d.get('n')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('m');
+location.href='mailto:b.madr@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.1,60);
+  const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(-3,7,4);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=8;Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(sun);
+  const wood=new THREE.MeshPhysicalMaterial({color:0xd5b88e,roughness:.55,clearcoat:.25});
+  const metal=new THREE.MeshStandardMaterial({color:0x9ea3a0,metalness:1,roughness:.3});
+  const jute=new THREE.MeshStandardMaterial({color:0xb99a68,roughness:.95});
+  const pad=new THREE.MeshPhysicalMaterial({color:0xefe6d2,roughness:1,sheen:1,sheenColor:new THREE.Color(0xffffff)});
+  const cover=new THREE.MeshPhysicalMaterial({color:0x8ea58a,roughness:.8,sheen:1,sheenColor:new THREE.Color(0xdfeadb),sheenRoughness:.4});
+  const root=new THREE.Group();scene.add(root);
+  const mk=(geo,mat,parent)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;(parent||root).add(m);return m};
+  // rám
+  const frame=new THREE.Group();root.add(frame);
+  const rail=(w,h,d,x,y,z)=>{const m=mk(new RoundedBoxGeometry(w,h,d,4,.035),wood,frame);m.position.set(x,y,z)};
+  rail(3.2,.22,.22,0,0,1.5);rail(3.2,.22,.22,0,0,-1.5);rail(.22,.22,3.2,1.5,0,0);rail(.22,.22,3.2,-1.5,0,0);
+  for(const x of[-1.5,1.5])for(const z of[-1.5,1.5]){const l=mk(new THREE.CylinderGeometry(.12,.09,1.2,20),wood,frame);l.position.set(x,-.7,z)}
+  // popruhy z juty
+  const web=new THREE.Group();root.add(web);
+  for(let i=-1;i<=1;i++){const a=mk(new RoundedBoxGeometry(.2,.04,3,2,.015),jute,web);a.position.set(i*.9,.14,0);const b=mk(new RoundedBoxGeometry(3,.04,.2,2,.015),jute,web);b.position.set(0,.18,i*.9)}
+  // pružiny
+  const springs=new THREE.Group();root.add(springs);
+  const pts=[];for(let i=0;i<=120;i++){const t=i/120,a=t*Math.PI*2*4.5,r=.26+.1*Math.cos((t-.5)*Math.PI*2);pts.push(new THREE.Vector3(Math.cos(a)*r,t*.62,Math.sin(a)*r))}
+  const sg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),240,.022,8,false);
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const s=mk(sg,metal,springs);s.position.set(i*.9,.2,j*.9)}
+  // výplň a potah
+  const fill=mk(new RoundedBoxGeometry(3.15,.4,3.15,8,.17),pad);
+  const top=mk(new RoundedBoxGeometry(3.3,.36,3.3,10,.18),cover);
+  const piping=mk(new THREE.TorusGeometry(1.55,.035,10,64),cover,top);piping.rotation.x=Math.PI/2;piping.position.y=.0;piping.scale.set(1.06,1.06,1);piping.visible=false;
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.18}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.3;ground.receiveShadow=true;scene.add(ground);
+  let tx=0,ty=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+    const wide=w>900;cam.position.set(0,wide?5.2:6.2,wide?11.8:12);root.position.set(wide?2.6:0,wide?.2:0,0);cam.updateProjectionMatrix()}
+  let ready=false;new ResizeObserver(()=>{resize();if(still&&ready)tick()}).observe(host);resize();
+  const clock=new THREE.Clock();
+  function tick(){
+    const t=clock.getElapsedTime(),k=still?0.6:(Math.sin(t*.55)*.5+.5);
+    const e=k*k*(3-2*k);
+    springs.position.y=-.25+e*-.1;fill.position.y=.62+e*.6;top.position.y=.96+e*1.25;web.position.y=-.0+e*-.02;
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    root.rotation.y=t*.12*(still?0:1)-.5+mx*.6;
+    root.rotation.x=.0;
+    cam.position.y=5.2-my*1.5;
+    cam.lookAt(0,.2,0);
+    renderer.render(scene,cam);
+    if(!still)requestAnimationFrame(tick);
+  }
+  tick();ready=true;
+}catch(err){host.parentElement.classList.add('nogl')}
+</script>
+</body>
+</html>

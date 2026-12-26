@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban autoservis – autodiagnostika a autoelektrika | Valašské Meziříčí</title>
+<meta name="description" content="Servis osobních vozidel a dodávek, autodiagnostika, opravy elektroniky a elektroinstalace vozidel, mechanické opravy a příprava na STK. Podlesí, Valašské Meziříčí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#12122a;--night2:#1b1940;--violet:#2c2560;--glow:#ffcf8a;--cyan:#8fd3ff;--text:#e9e7f7;--mute:#a7a3c9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--night);color:var(--text);font:400 17px/1.6 "Figtree",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+.strip{position:relative;z-index:5;background:#0b0b1c;color:var(--mute);font-size:13px;text-align:center;padding:7px 14px;border-bottom:1px solid rgba(143,211,255,.15)}
+.hero{position:relative;height:clamp(660px,calc(100svh - 34px),880px);background:radial-gradient(70% 70% at 70% 45%,#3a2f7a 0%,#1d1a45 45%,var(--night) 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:160px;background:linear-gradient(transparent,var(--night));pointer-events:none}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(44vw,460px)}
+#scene.gl .fallback{display:none}
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px)}
+.brand{font:600 22px/1 "Outfit",sans-serif;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 18px 4px rgba(255,207,138,.7)}
+.top a.call{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid rgba(255,207,138,.5);border-radius:40px;text-decoration:none;font-weight:600;color:var(--glow)}
+.top a.call:hover{background:rgba(255,207,138,.12)}
+.panel{position:relative;z-index:3;margin:clamp(30px,8vh,90px) 0 0 clamp(18px,5vw,72px);max-width:520px;padding:38px 38px 34px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(5,4,20,.5)}
+.panel .tag{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+h1{font:300 clamp(38px,5vw,62px)/1.04 "Outfit",sans-serif;letter-spacing:-.02em}
+h1 b{font-weight:600;color:var(--glow);text-shadow:0 0 28px rgba(255,207,138,.45)}
+.panel p{margin-top:18px;color:var(--mute);font-size:17.5px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:40px;font:600 16px "Figtree",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.lit{background:var(--glow);color:#241a05;box-shadow:0 0 0 0 rgba(255,207,138,.6),0 10px 30px rgba(255,207,138,.28)}
+.btn.lit:hover{box-shadow:0 0 0 6px rgba(255,207,138,.18),0 10px 30px rgba(255,207,138,.4)}
+.btn.line{color:var(--text);border:1px solid rgba(255,255,255,.25);background:transparent}
+.btn.line:hover{border-color:var(--cyan);color:var(--cyan)}
+.rating{margin-top:22px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.rating span{color:var(--glow)}
+.sec{max-width:1180px;margin:0 auto;padding:110px clamp(18px,4vw,40px) 0}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}
+.split .side{position:sticky;top:40px;align-self:start}
+h2{font:300 clamp(34px,4vw,52px)/1.08 "Outfit",sans-serif;letter-spacing:-.015em}
+h2 b{font-weight:600;color:var(--cyan)}
+.side p{color:var(--mute);margin-top:16px}
+.svc{list-style:none;display:grid;gap:18px}
+.svc li{position:relative;padding:28px 30px 28px 92px;border-radius:22px;background:linear-gradient(120deg,rgba(44,37,96,.75),rgba(27,25,64,.6));border:1px solid rgba(143,211,255,.12);transition:transform .3s,border-color .3s}
+.svc li:hover{transform:translateX(6px);border-color:rgba(255,207,138,.45)}
+.svc li::before{content:"";position:absolute;left:30px;top:32px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0 22%,rgba(255,207,138,.25) 23% 48%,transparent 50%);box-shadow:0 0 26px rgba(255,207,138,.35)}
+.svc li:nth-child(even)::before{background:radial-gradient(circle,var(--cyan) 0 22%,rgba(143,211,255,.25) 23% 48%,transparent 50%);box-shadow:0 0 26px rgba(143,211,255,.35)}
+.svc h3{font:600 22px/1.25 "Outfit",sans-serif}
+.svc p{color:var(--mute);margin-top:6px}
+.dipt{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.dipt figure{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.45)}
+.dipt figure:nth-child(2){margin-top:70px}
+.dipt img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92) saturate(.95)}
+.dipt figcaption{position:absolute;left:16px;bottom:16px;right:16px;padding:12px 16px;border-radius:14px;background:rgba(18,18,42,.72);backdrop-filter:blur(8px);font-size:14.5px}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start;padding-bottom:110px}
+.card{border-radius:28px;padding:36px;background:linear-gradient(160deg,var(--violet),var(--night2));border:1px solid rgba(143,211,255,.15)}
+.tel{display:inline-block;font:600 clamp(34px,4.6vw,56px)/1.1 "Outfit",sans-serif;color:var(--glow);text-decoration:none;text-shadow:0 0 30px rgba(255,207,138,.35);padding:4px 0}
+.tel:hover{text-decoration:underline;text-underline-offset:6px}
+.rows{margin-top:24px;display:grid;gap:16px}
+.rows div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.rows dt{color:var(--mute);font-size:14px}
+.rows a{display:inline-block;min-height:44px;padding:4px 0;color:var(--cyan)}
+form label{display:block;font-size:14px;color:var(--mute);margin-top:14px}
+input,textarea{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(10,10,28,.55);color:var(--text);min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--cyan)}
+form .btn{width:100%;margin-top:20px}
+form h3{font:500 26px/1.2 "Outfit",sans-serif}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:26px clamp(18px,4vw,40px) 96px;text-align:center;color:var(--mute);font-size:14px}
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:20;min-height:56px;padding:0 24px;border-radius:40px;background:var(--glow);color:#241a05;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 0 30px rgba(255,207,138,.5)}
+@media (max-width:900px){.split,.contact{grid-template-columns:1fr;gap:30px}.split .side{position:static}}
+@media (max-width:760px){
+ .fab{display:inline-flex}
+ .top a.call{display:none}
+ .hero{height:auto;padding-bottom:60px}
+ #scene{position:relative;height:340px;inset:auto}
+ .hero{display:flex;flex-direction:column}
+ .top{order:0}#scene{order:1}.panel{order:2;margin:-60px 14px 0;padding:28px 22px}
+ .fallback{position:static;transform:none;width:70%;margin:20px auto}
+ .svc li{padding:24px 20px 24px 76px}.svc li::before{left:20px}
+ .dipt{gap:14px}.dipt figure:nth-child(2){margin-top:40px}
+ .card{padding:24px}
+ .rows div{grid-template-columns:1fr;gap:2px}
+ .sec{padding-top:80px}
+}
+.brand{min-height:44px}footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Urban autoservis – návrh k nezávaznému posouzení</div>
+<header class="hero">
+ <div class="top"><a class="brand" href="#"><i></i>Urban autoservis</a><a class="call" href="tel:+420607801637">+420 607 801 637</a></div>
+ <div id="scene" aria-label="3D model zapalovací svíčky a kabeláže, kterou prochází světelný impulz">
+  <svg class="fallback" viewBox="0 0 200 300" aria-hidden="true"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="268" r="30" fill="url(#g)"/><rect x="80" y="20" width="40" height="120" rx="18" fill="#f1efe9"/><polygon points="70,140 130,140 138,165 130,190 70,190 62,165" fill="#9aa0ad"/><rect x="82" y="190" width="36" height="62" rx="4" fill="#b8bcc6"/><rect x="97" y="252" width="6" height="14" fill="#b8bcc6"/></svg>
+ </div>
+ <div class="panel">
+  <span class="tag">Autoservis · autoelektrika</span>
+  <h1>Najdeme závadu, i když <b>není vidět.</b></h1>
+  <p>Servis osobních vozidel a dodávek. Autodiagnostika, opravy elektroniky a elektroinstalace vozidel, mechanické opravy i příprava na STK.</p>
+  <div class="actions"><a class="btn lit" href="tel:+420607801637">Zavolat do servisu</a><a class="btn line" href="#kontakt">Napsat poptávku</a></div>
+  <div class="rating"><span>●</span>100 % spokojenosti · 2 hodnocení na Firmy.cz</div>
+ </div>
+</header>
+
+<main>
+<section class="sec" id="sluzby">
+ <div class="split">
+  <div class="side"><h2>Co u nás <b>opravíme</b></h2><p>Osobní auta i dodávky. Elektrika, elektronika i mechanika pod jednou střechou v Podlesí u Valašského Meziříčí.</p></div>
+  <ul class="svc">
+   <li><h3>Autodiagnostika</h3><p>Připojíme diagnostiku, přečteme chyby a zjistíme, co vozu skutečně chybí.</p></li>
+   <li><h3>Elektronika a elektroinstalace</h3><p>Opravíme elektroniku i elektroinstalaci vozidla – od kabeláže po řídicí prvky.</p></li>
+   <li><h3>Mechanické opravy</h3><p>Běžné i náročnější mechanické opravy osobních vozidel a dodávek.</p></li>
+   <li><h3>Příprava na STK</h3><p>Vůz projdeme a připravíme, aby technickou kontrolou prošel bez starostí.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="sec" id="dilna">
+ <h2>Z naší <b>dílny</b></h2>
+ <div class="dipt">
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_QK_BC/ThjIvH.jpeg?fl=res,1200,,3" alt="Červené auto s otevřenou kapotou v dílně" loading="lazy"><figcaption>Práce pod kapotou</figcaption></figure>
+  <figure><img src="https://d48-a.sdn.cz/d_48/c_img_gW_5/hfzIRg.jpeg?fl=res,1200,,3" alt="Dílna se zvedákem a dodávkou" loading="lazy"><figcaption>Dílna pro osobní auta i dodávky</figcaption></figure>
+ </div>
+</section>
+
+<section class="sec" id="kontakt">
+ <div class="contact">
+  <div class="card">
+   <h2 style="margin-bottom:18px">Domluvte si <b>termín</b></h2>
+   <a class="tel" href="tel:+420607801637">+420 607 801 637</a>
+   <dl class="rows">
+    <div><dt>E-mail</dt><dd><a href="mailto:jurbanservis@gmail.com">jurbanservis@gmail.com</a></dd></div>
+    <div><dt>Adresa</dt><dd>Podlesí, 757 01 Valašské Meziříčí<br><a href="https://mapy.cz/zakladni?q=Podles%C3%AD%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></dd></div>
+   </dl>
+  </div>
+  <form id="poptavka" class="card">
+   <h3>Popište, co auto dělá</h3>
+   <label for="jm">Jméno</label><input id="jm" name="jmeno" autocomplete="name" required>
+   <label for="vz">Vůz (značka a model)</label><input id="vz" name="vuz">
+   <label for="zp">Zpráva</label><textarea id="zp" name="zprava" required placeholder="Např. svítí kontrolka motoru, nejde stahování oken…"></textarea>
+   <button class="btn lit" type="submit">Odeslat poptávku</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Urban autoservis · Podlesí, 757 01 Valašské Meziříčí · <a href="tel:+420607801637">+420 607 801 637</a></footer>
+<a class="fab" href="tel:+420607801637">Zavolat</a>
+
+<script>
+document.getElementById('poptavka').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target;
+ var body='Jméno: '+f.jmeno.value+'\nVůz: '+f.vuz.value+'\n\n'+f.zprava.value;
+ location.href='mailto:jurbanservis@gmail.com?subject='+encodeURIComponent('Poptávka servisu z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){}
+if(renderer){
+ host.classList.add('gl');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<768?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),.04).texture;
+ scene.environmentIntensity=.55;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+ const key=new THREE.DirectionalLight(0xb9b4ff,1.2);key.position.set(-3,6,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=8;scene.add(key);
+ const spark=new THREE.PointLight(0x9fdcff,6,6,1.6);scene.add(spark);
+ const warm=new THREE.PointLight(0xffc27a,8,10,1.5);warm.position.set(2,1,3);scene.add(warm);
+ const plug=new THREE.Group();scene.add(plug);
+ const V=(x,y)=>new THREE.Vector2(x,y);
+ // porcelain insulator with ribs
+ const ins=[V(0,3.1),V(.16,3.1),V(.2,3.0),V(.2,2.6)];
+ for(let i=0;i<5;i++){const y=2.55-i*.22;ins.push(V(.27,y),V(.29,y-.07),V(.27,y-.14),V(.24,y-.18));}
+ ins.push(V(.34,1.35),V(.36,1.2),V(0,1.2));
+ const porcelain=new THREE.MeshPhysicalMaterial({color:0xf6f3ec,roughness:.18,clearcoat:1,clearcoatRoughness:.1});
+ const steel=new THREE.MeshStandardMaterial({color:0xc9ccd3,metalness:1,roughness:.28});
+ const nickel=new THREE.MeshStandardMaterial({color:0x9da3ad,metalness:1,roughness:.35});
+ const m1=new THREE.Mesh(new THREE.LatheGeometry(ins,64),porcelain);m1.castShadow=true;plug.add(m1);
+ const cap=new THREE.Mesh(new THREE.LatheGeometry([V(0,3.45),V(.1,3.45),V(.13,3.4),V(.13,3.22),V(.09,3.18),V(.12,3.12),V(.12,3.05),V(0,3.05)],48),steel);plug.add(cap);
+ // hex nut via 6-segment lathe with chamfers
+ const hex=new THREE.Mesh(new THREE.LatheGeometry([V(0,1.2),V(.42,1.2),V(.5,1.12),V(.5,.82),V(.42,.74),V(0,.74)],6),nickel);hex.rotation.y=Math.PI/6;hex.castShadow=true;plug.add(hex);
+ const crimp=new THREE.Mesh(new THREE.LatheGeometry([V(0,1.36),V(.36,1.34),V(.4,1.28),V(.4,1.2),V(0,1.2)],64),nickel);plug.add(crimp);
+ const seat=new THREE.Mesh(new THREE.TorusGeometry(.34,.04,16,64),steel);seat.rotation.x=Math.PI/2;seat.position.y=.72;plug.add(seat);
+ // thread
+ const th=[V(0,.7),V(.27,.7)];for(let i=0;i<14;i++){const y=.68-i*.05;th.push(V(.29,y),V(.25,y-.025));}th.push(V(.25,-.02),V(0,-.02));
+ const thread=new THREE.Mesh(new THREE.LatheGeometry(th,64),steel);thread.castShadow=true;plug.add(thread);
+ const tip=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.16,16),steel);tip.position.y=-.1;plug.add(tip);
+ const hook=new THREE.Mesh(new THREE.TorusGeometry(.12,.028,12,32,Math.PI/2),steel);hook.position.set(-.12,-.04,0);hook.rotation.z=Math.PI;plug.add(hook);
+ // spark glow
+ const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(220,245,255,1)');r.addColorStop(.25,'rgba(143,211,255,.7)');r.addColorStop(1,'rgba(143,211,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+ const sparkS=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sparkS.scale.set(.7,.7,1);sparkS.position.y=-.2;plug.add(sparkS);
+ // cable with pulses
+ const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(.0,3.5,0),new THREE.Vector3(-.3,4.2,-.4),new THREE.Vector3(-1.6,4.3,-1.2),new THREE.Vector3(-3.2,3.0,-1.4),new THREE.Vector3(-4.2,1.2,-2.2),new THREE.Vector3(-5.5,.4,-3)]);
+ const cable=new THREE.Mesh(new THREE.TubeGeometry(curve,120,.07,16,false),new THREE.MeshPhysicalMaterial({color:0x1b1b2e,roughness:.35,clearcoat:.6}));cable.castShadow=true;scene.add(cable);
+ const boot=new THREE.Mesh(new THREE.LatheGeometry([V(0,3.9),V(.14,3.9),V(.2,3.75),V(.2,3.32),V(.16,3.28),V(0,3.28)],48),new THREE.MeshPhysicalMaterial({color:0x2a2357,roughness:.4,clearcoat:.5}));plug.add(boot);
+ const pulses=[];for(let i=0;i<4;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,color:i%2?0xffcf8a:0x9fdcff}));s.scale.set(.55,.55,1);scene.add(s);pulses.push(s);}
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-.9;floor.receiveShadow=true;scene.add(floor);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.6,.015,8,128),new THREE.MeshBasicMaterial({color:0x8fd3ff,transparent:true,opacity:.35}));ring.rotation.x=Math.PI/2;ring.position.y=-.88;scene.add(ring);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+ let base=new THREE.Vector3();
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const narrow=w<760;base.set(narrow?0:2.3,0,0);plug.position.copy(base);cable.position.copy(base);ring.position.x=base.x;
+  cam.position.set(base.x+(narrow?0:-.6),2.4,narrow?11.5:11.8);cam.lookAt(base.x-(narrow?0:1.1),1.75,0);}
+ new ResizeObserver(size).observe(host);size();
+ const tmp=new THREE.Vector3();
+ function pose(t){plug.rotation.y=t*.25+mx*.6;plug.rotation.z=Math.sin(t*.6)*.06+my*.08;plug.position.y=base.y+Math.sin(t*.9)*.08;
+  cable.position.y=plug.position.y;
+  const f=.6+Math.abs(Math.sin(t*13))*.5*(Math.sin(t*1.7)>.2?1:.2);sparkS.material.opacity=f;spark.intensity=6*f;
+  sparkS.getWorldPosition(tmp);spark.position.copy(tmp);
+  pulses.forEach((p,i)=>{const u=1-((t*.16+i/4)%1);curve.getPointAt(u,p.position);p.position.add(cable.position);p.material.opacity=Math.sin(u*Math.PI);});}
+ if(reduce){pose(1.3);renderer.render(scene,cam);}
+ else{const clk=new THREE.Clock();renderer.setAnimationLoop(()=>{pose(clk.getElapsedTime());renderer.render(scene,cam);});}
+}
+</script>
+</body>
+</html>

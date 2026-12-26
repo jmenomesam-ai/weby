@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autoopravna – emise, Přerov | opravy vozidel, měření emisí, příprava na STK</title>
+<meta name="description" content="Opravy motorových vozidel, měření emisí a příprava vozů na STK. Autoopravna – emise, 9. května 2452, Přerov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c92a14;--ink:#141414;--grey:#e8e8e6;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+h1,h2,h3{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.025em}
+.pruh{font-size:13px;padding:6px 12px;text-align:center;background:var(--ink);color:#fff}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;max-width:1280px;margin:0 auto;padding:0 32px}
+.plocha{background:var(--red);color:#fff;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 32px;max-width:1280px;margin:0 auto;border-bottom:1px solid rgba(255,255,255,.4)}
+.firma{font:800 19px "Schibsted Grotesk",sans-serif;text-decoration:none}
+header nav{display:flex;gap:28px}
+header nav a{text-decoration:none;font-weight:500;padding:10px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#stage{position:relative;height:460px;max-width:1280px;margin:0 auto}
+#stage canvas{width:100%!important;height:100%!important;display:block}
+#stage svg{width:100%;height:100%}
+#stage.gl svg{display:none}
+.titul{padding-top:36px;padding-bottom:64px;border-bottom:1px solid var(--ink)}
+h1{grid-column:1/8;font-size:clamp(40px,6vw,82px)}
+.vedle{grid-column:9/13;border-top:8px solid var(--red);padding-top:16px}
+.vedle p{margin-bottom:20px}
+.tlac{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--ink);color:#fff;font:700 17px "Public Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.tlac:hover{background:var(--red)}
+section{padding:72px 0}
+h2{font-size:clamp(28px,3.4vw,42px);grid-column:1/4}
+.seznam{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.seznam article{border-top:2px solid var(--ink);padding-top:16px}
+.cislice{display:block;font:800 64px/1 "Schibsted Grotesk",sans-serif;color:var(--red);margin-bottom:28px}
+.seznam h3{font-size:24px;margin-bottom:10px}
+.stk{background:var(--grey)}
+.stk ul{grid-column:4/13;list-style:none;columns:2;column-gap:24px}
+.stk li{break-inside:avoid;padding:14px 0 14px 30px;border-bottom:1px solid #bbb;position:relative}
+.stk li::before{content:"";position:absolute;left:0;top:22px;width:14px;height:14px;background:var(--red)}
+.stk .pozn{grid-column:4/13;margin-top:22px;max-width:60ch}
+.kont .l{grid-column:4/9}
+.kont form{grid-column:9/13;display:grid;gap:12px;align-content:start}
+.tel{display:block;font:800 clamp(36px,4.6vw,60px) "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;margin-bottom:20px}
+.kont .l p{border-top:1px solid var(--ink);padding:12px 0;overflow-wrap:anywhere}
+.kont .l a{display:inline-block;padding:3px 0}
+label{font-weight:700;font-size:14px;display:grid;gap:4px}
+input,textarea{width:100%;min-height:46px;border:2px solid var(--ink);padding:10px;font:400 16px "Public Sans",sans-serif;border-radius:0}
+footer{background:var(--red);color:#fff;padding:28px 32px 100px;font-size:14px}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;display:none;box-shadow:0 0 0 2px #fff}
+@media(max-width:860px){
+ .g{padding-left:18px;padding-right:18px}
+ header{padding:14px 18px}
+ header nav{display:none}
+ #stage{height:360px}
+ h1,h2,.vedle,.seznam,.stk ul,.stk .pozn,.kont .l,.kont form{grid-column:1/-1}
+ .g{column-gap:0}
+ .vedle{margin-top:24px}
+ h2{margin-bottom:28px}
+ .seznam{grid-template-columns:minmax(0,1fr);row-gap:30px}
+ .cislice{font-size:44px;margin-bottom:12px}
+ .stk ul{columns:1}
+ .kont form{margin-top:30px}
+ section{padding:52px 0}
+ .fab.on{display:flex}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Ukázka nového webu: Autoopravna – emise – návrh k nezávaznému posouzení</div>
+<div class="plocha">
+ <header><a class="firma" href="#">Autoopravna – emise</a>
+  <nav><a href="#sluzby">Služby</a><a href="#stk">Před STK</a><a href="#kontakt">Kontakt</a></nav></header>
+ <div id="stage" role="img" aria-label="3D model výfukového potrubí s katalyzátorem a sondou měřicího přístroje">
+  <svg viewBox="0 0 800 400" aria-hidden="true"><g stroke="#fff" fill="none" stroke-width="18" stroke-linecap="round"><path d="M60 140c80 0 60 70 140 70h80M60 280c80 0 60-70 140-70M360 210h80M560 210h150"/></g><rect x="270" y="180" width="100" height="60" rx="26" fill="#fff"/><rect x="430" y="165" width="140" height="90" rx="40" fill="#fff"/></svg>
+ </div>
+</div>
+<main>
+<div class="g titul">
+ <h1>Opravy auta a&nbsp;měření emisí v&nbsp;Přerově</h1>
+ <div class="vedle">
+  <p>Provádíme opravy motorových vozidel včetně měření emisí a&nbsp;přípravy vozů na STK.</p>
+  <a class="tlac" data-tel href="tel:+420608744215">Zavolat 608&nbsp;744&nbsp;215</a>
+ </div>
+</div>
+
+<section id="sluzby">
+ <div class="g">
+  <h2>Co u&nbsp;nás vyřídíte</h2>
+  <div class="seznam">
+   <article><span class="cislice">01</span><h3>Opravy vozidel</h3><p>Opravy motorových vozidel. Popište závadu po telefonu a&nbsp;domluvíme se, kdy auto přivézt.</p></article>
+   <article><span class="cislice">02</span><h3>Měření emisí</h3><p>Emise změříme přímo u&nbsp;nás. Když je potřeba něco opravit, řešíte to na stejném místě.</p></article>
+   <article><span class="cislice">03</span><h3>Příprava na STK</h3><p>Vůz před technickou kontrolou prohlédneme a&nbsp;připravíme.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="stk" id="stk">
+ <div class="g">
+  <h2>Než vyrazíte na STK</h2>
+  <ul>
+   <li>Svítí všechna světla a&nbsp;blinkry?</li>
+   <li>Nesvítí na přístrojové desce kontrolka motoru?</li>
+   <li>Mají pneumatiky dostatečnou hloubku dezénu?</li>
+   <li>Není prasklé čelní sklo v&nbsp;zorném poli řidiče?</li>
+   <li>Netluče a&nbsp;neprofukuje výfuk?</li>
+   <li>Máte v&nbsp;autě povinnou výbavu?</li>
+  </ul>
+  <p class="pozn">Pokud si u&nbsp;některého bodu nejste jistí, zavolejte. Auto zkontrolujeme dřív, než na to přijde technik na STK.</p>
+ </div>
+</section>
+
+<section class="kont" id="kontakt">
+ <div class="g">
+  <h2>Objednejte se</h2>
+  <div class="l">
+   <a class="tel" data-tel href="tel:+420608744215">608 744 215</a>
+   <p><a href="mailto:deltacharlie68@centrum.cz">deltacharlie68@centrum.cz</a></p>
+   <p>9. května 2452, 750 02 Přerov I-Město</p>
+   <p><a href="https://mapy.cz/zakladni?q=9.%20kv%C4%9Btna%202452%2C%20750%2002%20P%C5%99erov" target="_blank" rel="noopener">Ukázat na Mapy.cz →</a></p>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="j" required autocomplete="name"></label>
+   <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+   <label>Vůz<input name="v" placeholder="značka, model, rok"></label>
+   <label>Co potřebujete<textarea name="z" rows="3" required></textarea></label>
+   <button class="tlac" type="submit">Připravit e-mail</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Autoopravna – emise · 9. května 2452, Přerov</footer>
+<a class="tlac fab" id="fab" href="tel:+420608744215">Zavolat 608 744 215</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:deltacharlie68@centrum.cz?subject='+encodeURIComponent('Objednávka do autoopravny')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\nVůz: '+d.get('v')+'\n\n'+d.get('z'));});
+(()=>{const fab=document.getElementById('fab'),vid=new Set();const up=()=>fab.classList.toggle('on',vid.size===0&&scrollY>200);
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vid.add(x.target):vid.delete(x.target));up()});
+document.querySelectorAll('[data-tel]').forEach(a=>io.observe(a));addEventListener('scroll',up,{passive:true});})();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){renderer=null;}
+if(renderer){
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.appendChild(renderer.domElement);stage.classList.add('gl');
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(20,1,.1,200);
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(3,9,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;scene.add(sun);
+const root=new THREE.Group();scene.add(root);
+const phys=o=>new THREE.MeshPhysicalMaterial(o);
+const add=(geo,mat,x=0,y=0,z=0,p=root)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;};
+const steel=phys({color:0xd7dadd,metalness:1,roughness:.26});
+const dull=phys({color:0x8f8e8c,metalness:1,roughness:.46});
+const hot=phys({color:0xa9825f,metalness:1,roughness:.36});
+const black=phys({color:0x161616,roughness:.45,metalness:.3});
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const pipe=(pts,r,m)=>add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V(...p))),90,r,24),m);
+const ringX=(x,r,t,m,y=0,z=0)=>add(new THREE.TorusGeometry(r,t,14,48),m,x,y,z).rotation.y=Math.PI/2;
+/* příruba motoru a čtyři svody */
+add(new RoundedBoxGeometry(.18,.5,2.1,4,.07),dull,-4.05,.55,0);
+[-.75,-.25,.25,.75].forEach((z,i)=>{pipe([[-4,.55,z],[-3.65,.55,z],[-3.25,.38,z*.75],[-2.85,.1,z*.3],[-2.45,0,z*.12]],.135,hot);ringX(-3.9,.15,.045,steel,.55,z);
+ for(const s of[-1,1])add(new THREE.CylinderGeometry(.045,.045,.07,6),steel,-3.93,.55+s*.19,z+.17).rotation.z=Math.PI/2;});
+add(new THREE.CylinderGeometry(.21,.3,.55,32),hot,-2.35,0,0).rotation.z=Math.PI/2;
+/* katalyzátor a tlumič */
+const can=(len,r,sz,x,m)=>{const p=[[0,-len/2],[r*.55,-len/2],[r*.92,-len/2+.1],[r,-len/2+.24],[r,len/2-.24],[r*.92,len/2-.1],[r*.55,len/2],[0,len/2]].map(a=>new THREE.Vector2(a[0],a[1]));
+ const o=add(new THREE.LatheGeometry(p,64),m,x,0,0);o.rotation.z=Math.PI/2;o.scale.z=sz;return o;};
+const ring=(x,r,sz)=>{const t=add(new THREE.TorusGeometry(r,.022,10,64),steel,x,0,0);t.rotation.y=Math.PI/2;t.scale.x=sz;};
+pipe([[-2.15,0,0],[-1.7,0,0],[-1.4,0,0]],.17,dull);
+can(1.3,.42,1.25,-.8,steel);ring(-1.25,.425,1.25);ring(-.35,.425,1.25);
+pipe([[-.2,0,0],[.35,0,0],[.75,0,0]],.16,dull);
+can(1.75,.55,1.35,1.6,dull);ring(1.0,.555,1.35);ring(2.2,.555,1.35);ring(1.6,.555,1.35);
+pipe([[2.4,0,0],[2.9,0,0],[3.25,.12,.08],[3.7,.16,.1],[4.15,.16,.1]],.17,steel);
+add(new THREE.CylinderGeometry(.23,.23,.55,40,1,true),phys({color:0xf1f3f5,metalness:1,roughness:.12,side:THREE.DoubleSide}),4.3,.16,.1).rotation.z=Math.PI/2;
+ringX(4.575,.23,.025,steel,.16,.1);
+for(const [x,y] of[[-1.9,0],[.35,0],[2.75,0]]){ringX(x,.2,.035,steel,y);ringX(x+.09,.2,.035,steel,y);}
+/* lambda sonda */
+add(new THREE.CylinderGeometry(.07,.07,.26,6),steel,-1.72,.27,0);add(new THREE.CylinderGeometry(.05,.05,.24,20),black,-1.72,.5,0);
+pipe([[-1.72,.6,0],[-1.7,.9,-.1],[-2.1,1.05,-.5],[-2.8,.8,-.9]],.022,black);
+/* analyzátor se sondou */
+const dev=new THREE.Group();dev.position.set(3.0,-.28,1.55);dev.rotation.y=-.25;root.add(dev);
+add(new RoundedBoxGeometry(1.35,.82,.6,5,.1),phys({color:0xf4f4f2,roughness:.32,clearcoat:.6}),0,.0,0,dev);
+const c=document.createElement('canvas');c.width=320;c.height=170;const g=c.getContext('2d');g.fillStyle='#101416';g.fillRect(0,0,320,170);g.fillStyle='#fff';g.font='700 28px sans-serif';g.fillText('EMISE',18,38);
+g.strokeStyle='#38464c';g.lineWidth=2;for(let y=60;y<170;y+=28){g.beginPath();g.moveTo(0,y);g.lineTo(320,y);g.stroke();}
+const scr=new THREE.CanvasTexture(c);scr.colorSpace=THREE.SRGBColorSpace;
+const draw=t=>{g.fillStyle='#101416';g.fillRect(0,56,320,114);g.strokeStyle='#ff6a4d';g.lineWidth=5;g.beginPath();for(let x=0;x<=320;x+=8){const y=112+Math.sin(x*.05+t*3)*22*Math.sin(x*.013+t);x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();scr.needsUpdate=true;};
+draw(1);
+add(new THREE.PlaneGeometry(.95,.5),new THREE.MeshBasicMaterial({map:scr,toneMapped:false}),-.12,.07,.302,dev);
+for(const y of[.2,-.02,-.24])add(new THREE.SphereGeometry(.055,20,14),black,.52,y,.3,dev).scale.z=.5;
+pipe([[3.45,-.1,1.25],[4.3,-.3,1.2],[5.2,.0,.65],[5.05,.16,.15],[4.6,.16,.1]],.045,black);
+add(new THREE.CylinderGeometry(.075,.075,.45,20),black,4.82,.16,.11).rotation.z=Math.PI/2;
+add(new THREE.CylinderGeometry(.028,.028,.5,12),steel,4.45,.16,.1).rotation.z=Math.PI/2;
+/* plyn z koncovky */
+const sc=document.createElement('canvas');sc.width=sc.height=64;const s2=sc.getContext('2d');const gr=s2.createRadialGradient(32,32,1,32,32,31);gr.addColorStop(0,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');s2.fillStyle=gr;s2.fillRect(0,0,64,64);
+const st=new THREE.CanvasTexture(sc);const puffs=[...Array(12)].map(()=>{const p=new THREE.Sprite(new THREE.SpriteMaterial({map:st,transparent:true,depthWrite:false}));root.add(p);return p;});
+const smoke=t=>puffs.forEach((p,i)=>{const u=(t*.18+i/12)%1;p.position.set(4.65+u*1.1,.16+u*u*.7+Math.sin(i*5)*.08*u,.1+Math.cos(i*3)*.2*u);p.scale.setScalar(.2+u*.8);p.material.opacity=.35*(1-u);});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-.75;floor.receiveShadow=true;scene.add(floor);
+root.children.forEach(o=>o.position.x-=.35);
+let baseRot=0;const target=V(0,-.1,0);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const narrow=camera.aspect<1.5;baseRot=narrow?-.75:-.12;const halfW=narrow?4.3:5.6,halfH=narrow?2.9:2.25;
+ const t=Math.tan(THREE.MathUtils.degToRad(10));const dist=Math.max(halfH/t,halfW/(t*camera.aspect));
+ camera.position.set(0,target.y+dist*.45,dist*.9);camera.lookAt(target);camera.updateProjectionMatrix();root.rotation.y=baseRot;if(still)renderer.render(scene,camera);}
+let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
+smoke(2);new ResizeObserver(resize).observe(stage);resize();
+const clock=new THREE.Clock();
+if(still)renderer.render(scene,camera);
+else renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();smoke(t+2);draw(t+1);
+ root.rotation.y+=(baseRot+mx*.25+Math.sin(t*.3)*.05-root.rotation.y)*.04;renderer.render(scene,camera);});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vodo, Topo Černý – instalatér Olomouc</title>
+<meta name="description" content="Vodo, Topo Černý, Olomouc: veškeré instalatérské práce, servis a pohotovost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#e5361d;--ink:#141414;--grey:#f1efea;--mid:#6b6a66}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Familjen Grotesk',sans-serif;margin:0;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.strip{background:var(--ink);color:#e9e9e9;font-size:.8rem;padding:.45rem 1rem;text-align:center}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,4vw,3.5rem)}
+header b{font-family:'Familjen Grotesk',sans-serif;font-size:1.15rem;font-weight:700;white-space:nowrap}
+header nav{display:flex;align-items:center;gap:1.4rem}
+header nav a{text-decoration:none;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.6rem;background:var(--red);color:#fff;text-decoration:none;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:1.05rem;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ink)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-height:min(80vh,720px);padding:0 0 0 clamp(1rem,4vw,3.5rem)}
+.hero .txt{grid-column:1/8;align-self:center;padding:2rem 0;position:relative;z-index:2}
+.hero .red{position:absolute;right:0;top:0;bottom:0;width:48%;background:var(--red)}
+.eyebrow{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:1.4rem;display:block}
+.hero h1{font-size:clamp(3rem,8.4vw,7.4rem);letter-spacing:-.035em;margin-bottom:1.6rem}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:38ch;font-size:1.25rem;margin:0 0 2rem}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene.nogl::after{content:"";position:absolute;left:25%;right:12%;top:30%;bottom:30%;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 30px)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3.5rem)}
+.tri div{padding:0 clamp(.8rem,2.5vw,2.5rem) 0 0}
+.tri div + div{padding-left:clamp(.8rem,2.5vw,2.5rem);border-left:1px solid #d6d3cc}
+.tri small{display:block;font-family:'Familjen Grotesk',sans-serif;font-weight:700;color:var(--red);font-size:1rem;margin-bottom:2.2rem}
+.tri h2{font-size:clamp(1.7rem,3.6vw,3rem);letter-spacing:-.02em;margin-bottom:.8rem}
+.tri p{margin:0;color:var(--mid);max-width:30ch}
+.mid{background:var(--grey);padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3.5rem)}
+.mid .in{max-width:1100px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem}
+.mid h2{grid-column:1/8;font-size:clamp(2rem,5vw,4.2rem);letter-spacing:-.03em}
+.mid p{grid-column:8/13;margin:0;align-self:end;font-size:1.15rem}
+.contact{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0}
+.contact .a{background:var(--red);color:#fff;padding:clamp(2.5rem,7vw,5.5rem) clamp(1rem,4vw,3.5rem)}
+.contact .a small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.bigtel{display:block;font-family:'Familjen Grotesk',sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(1.9rem,8.2vw,5.2rem);text-decoration:none;white-space:nowrap;margin:1rem 0 1.5rem;color:#fff;line-height:1.05}
+.bigtel:hover{text-decoration:underline;text-underline-offset:8px}
+.contact .a p{margin:.2rem 0;font-size:1.15rem;overflow-wrap:anywhere}
+.contact .a a{font-weight:700}
+.contact .b{padding:clamp(2rem,5vw,4rem) clamp(1rem,4vw,3.5rem)}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:700;font-size:.85rem}
+input,textarea{font:inherit;border:0;border-bottom:2px solid var(--ink);padding:.7rem .1rem;min-height:46px;background:transparent;width:100%;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--red);box-shadow:0 2px 0 var(--red)}
+textarea{min-height:100px;resize:vertical}
+footer{padding:1.2rem clamp(1rem,4vw,3.5rem);font-size:.85rem;color:var(--mid)}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 1.5rem;align-items:center;background:var(--red);color:#fff;font-family:'Familjen Grotesk',sans-serif;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
+@media(max-width:860px){
+ .hero{display:block;padding:0;min-height:0}
+ .hero .txt{padding:2rem 1rem}
+ .hero .red{position:relative;width:100%;height:340px;top:auto;right:auto;display:block}
+ .tri{grid-template-columns:minmax(0,1fr)}
+ .tri div,.tri div + div{padding:1.5rem 0;border-left:0;border-top:1px solid #d6d3cc}
+ .tri small{margin-bottom:.8rem}
+ .mid .in{display:block}
+ .mid p{margin-top:1rem}
+ .contact{grid-template-columns:minmax(0,1fr)}
+ .fab{display:inline-flex}
+ header nav a.t{display:none}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Vodo, Topo Černý – návrh k nezávaznému posouzení</div>
+<header>
+ <b>Vodo, Topo Černý</b>
+ <nav><a class="t" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420735795000">735 795 000</a></nav>
+</header>
+
+<main>
+<div class="hero">
+ <div class="txt">
+  <span class="eyebrow">Instalatér · Olomouc</span>
+  <h1>Vodo, <span>Topo</span> Černý</h1>
+  <p>Veškeré instalatérské práce, servis a pohotovost.</p>
+  <div class="row"><a class="btn" href="tel:+420735795000">Zavolat 735 795 000</a><a class="btn line" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="red"><div id="scene" aria-hidden="true"></div></div>
+</div>
+
+<section class="tri">
+ <div><small>01</small><h2>Instalatérské práce</h2><p>Veškeré instalatérské práce pro domy i byty.</p></div>
+ <div><small>02</small><h2>Servis</h2><p>Údržba a opravy stávajících rozvodů a zařízení.</p></div>
+ <div><small>03</small><h2>Pohotovost</h2><p>Když to nepočká: stačí zavolat.</p></div>
+</section>
+
+<section class="mid">
+ <div class="in">
+  <h2>Voda a topení, dobře udělané.</h2>
+  <p>Firma sídlí v Olomouci v Nové Ulici. Zavolejte, popište závadu nebo plánovanou práci a domluvte se na dalším postupu.</p>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="a">
+  <small>Kontakt</small>
+  <a class="bigtel" href="tel:+420735795000">+420 735 795 000</a>
+  <p><a href="mailto:ivtpcerny@email.cz">ivtpcerny@email.cz</a></p>
+  <p>Foerstrova 1041/37, 779 00 Olomouc, Nová Ulice</p>
+  <p><a href="https://mapy.cz/zakladni?q=Foerstrova%201041%2F37%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+ <div class="b">
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+   <label>Zpráva<textarea name="zprava" required></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Vodo, Topo Černý · Foerstrova 1041/37, 779 00 Olomouc</footer>
+<a class="fab" href="tel:+420735795000" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = e.target;
+  const body = 'Dobrý den,\n\n' + f.zprava.value + '\n\nJméno: ' + f.jmeno.value + '\nTelefon: ' + f.tel.value;
+  location.href = 'mailto:ivtpcerny@email.cz?subject=' + encodeURIComponent('Poptávka z webu') + '&body=' + encodeURIComponent(body);
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function glowTex(){
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+
+function boot(){
+  const host = document.getElementById('scene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
+  catch(err){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  cam.position.set(0, 0.4, 12);
+
+  const key = new THREE.DirectionalLight(0xffffff, 2.3);
+  key.position.set(-4, 5, 6); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6;
+  Object.assign(key.shadow.camera, { left:-5, right:5, top:5, bottom:-5, near:1, far:20 });
+  scene.add(key);
+
+  const rig = new THREE.Group(); scene.add(rig);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), new THREE.ShadowMaterial({ opacity:0.3 }));
+  wall.position.z = -0.5; wall.receiveShadow = true; rig.add(wall);
+
+  const enamel = new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:0.25, clearcoat:1, clearcoatRoughness:0.1, emissive:0xff6a2a, emissiveIntensity:0 });
+  const chrome = new THREE.MeshPhysicalMaterial({ color:0xf0f0f0, metalness:1, roughness:0.08 });
+  const dark = new THREE.MeshPhysicalMaterial({ color:0x1a1a1a, roughness:0.4 });
+
+  // článkový radiátor
+  const N = 8, W = 0.5, gap = 0.06, H = 2.5;
+  const total = N * W + (N - 1) * gap;
+  for(let i = 0; i < N; i++){
+    const cx = -total/2 + W/2 + i * (W + gap);
+    [-0.12, 0.12].forEach(function(dx){
+      const tube = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, H - 0.2, 10, 24), enamel);
+      tube.position.set(cx + dx, 0.15, 0); tube.castShadow = true; rig.add(tube);
+    });
+    const web = new THREE.Mesh(new THREE.BoxGeometry(0.1, H - 0.5, 0.12), enamel);
+    web.position.set(cx, 0.15, 0); rig.add(web);
+  }
+  [1.45, -1.15].forEach(function(y){
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, total + 0.1, 28), enamel);
+    col.rotation.z = Math.PI/2; col.position.set(0, y, 0); col.castShadow = true; rig.add(col);
+  });
+  // konzoly
+  [-1.5, 1.5].forEach(function(x){
+    const br = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.5, 0.3), chrome);
+    br.position.set(x, 0.1, -0.3); rig.add(br);
+  });
+  // termostatický ventil vpravo dole
+  const vx = total/2 + 0.05, vy = -1.15;
+  const vBody = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.4, 28), chrome);
+  vBody.rotation.z = Math.PI/2; vBody.position.set(vx + 0.2, vy, 0); vBody.castShadow = true; rig.add(vBody);
+  const nutV = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.12, 6), chrome); nutV.rotation.z = Math.PI/2; nutV.position.set(vx + 0.02, vy, 0); rig.add(nutV);
+  const down = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.9, 20), chrome);
+  down.position.set(vx + 0.38, vy - 0.5, 0); down.castShadow = true; rig.add(down);
+  const head = new THREE.Group(); head.position.set(vx + 0.62, vy, 0); rig.add(head);
+  const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.5, 40), new THREE.MeshPhysicalMaterial({ color:0xfafafa, roughness:0.3, clearcoat:0.8 }));
+  hb.rotation.z = Math.PI/2; hb.castShadow = true; head.add(hb);
+  for(let i = 0; i < 24; i++){
+    const r = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.035, 0.05), dark);
+    r.position.set(0, 0, 0);
+    const g = new THREE.Group(); g.add(r); r.position.y = 0.3; g.rotation.x = i * Math.PI*2/24; head.add(g);
+  }
+  const mark = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.03), new THREE.MeshBasicMaterial({ color:0xe5361d }));
+  mark.position.set(0.3, 0, 0.31); head.add(mark);
+  // přívod ze podlahy
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1.6, 20), new THREE.MeshPhysicalMaterial({ color:0xc97a3e, metalness:1, roughness:0.25 }));
+  pipe.position.set(-total/2 - 0.1, -1.95, 0); pipe.castShadow = true; rig.add(pipe);
+
+  // odvzdušňovací ventil nahoře vpravo
+  const bleed = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.22, 20), chrome);
+  bleed.position.set(total/2 - 0.2, 1.45 + 0.2, 0); bleed.castShadow = true; rig.add(bleed);
+  const bleedCap = new THREE.Mesh(new THREE.SphereGeometry(0.085, 20, 14), chrome);
+  bleedCap.position.set(total/2 - 0.2, 1.45 + 0.33, 0); rig.add(bleedCap);
+  // krycí růžice přívodní trubky a zaoblený lem u podlahy
+  const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 32), chrome);
+  rose.position.set(-total/2 - 0.1, -2.62, 0); rose.castShadow = true; rig.add(rose);
+  const rose2 = rose.clone(); rose2.position.set(vx + 0.38, -2.0, 0); rig.add(rose2);
+  const elbowTop = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), new THREE.MeshPhysicalMaterial({ color:0xc97a3e, metalness:1, roughness:0.25 }));
+  elbowTop.position.set(-total/2 - 0.1, -1.15, 0); rig.add(elbowTop);
+
+  // teplo
+  const gt = glowTex(), heat = [];
+  for(let i = 0; i < 16; i++){
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:gt, color:0xffd2a8, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+    s.scale.set(0.55, 0.55, 1); rig.add(s);
+    heat.push({ s:s, x:(Math.random() - 0.5) * total, p:Math.random(), sp:0.12 + Math.random() * 0.1 });
+  }
+
+  function size(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w/h; cam.updateProjectionMatrix();
+    cam.position.z = w/h < 1 ? 14.2 : 11.6;
+    rig.position.set(-0.3, w/h < 1 ? 0.2 : 0, 0);
+    renderer.render(scene, cam);
+  }
+  new ResizeObserver(size).observe(host);
+  size();
+
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+  addEventListener('pointermove', function(e){ tx = e.clientX/innerWidth - 0.5; ty = e.clientY/innerHeight - 0.5; });
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(host);
+  const clock = new THREE.Clock();
+  function tick(){
+    if(!visible) return;
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    rig.rotation.y = mx * 0.6 + Math.sin(t * 0.4) * 0.1 - 0.1;
+    rig.rotation.x = my * 0.12;
+    head.rotation.x = Math.sin(t * 0.6) * 0.7;
+    const warm = 0.12 + (Math.sin(t * 0.6) * 0.5 + 0.5) * 0.18;
+    enamel.emissiveIntensity = warm;
+    heat.forEach(function(h){
+      h.p = (h.p + dt * h.sp) % 1;
+      h.s.position.set(h.x + Math.sin(t + h.x * 3) * 0.12, 1.6 + h.p * 1.5, 0.35);
+      h.s.material.opacity = Math.sin(h.p * Math.PI) * 0.35 * (warm / 0.3 + 0.4);
+    });
+    renderer.render(scene, cam);
+  }
+  if(reduce){ renderer.render(scene, cam); }
+  else { renderer.setAnimationLoop(tick); }
+}
+boot();
+</script>
+</body>
+</html>

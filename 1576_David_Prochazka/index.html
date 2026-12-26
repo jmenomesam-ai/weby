@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Procházka – malíř pokojů, Šumperk</title>
+<meta name="description" content="David Procházka, Šumperk: malování pokojů, fasády, tapety, nátěry a opravy zdiva. Telefon +420 739 743 099.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#faf8f4;--wood:#dcc7a4;--sage:#8fa896;--sage-d:#4d6656;--ink:#26302b;--mute:#5f6b64;--line:#e4ded2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:4px}
+.strip{background:var(--sage-d);color:#f1f5f1;text-align:center;font-size:14px;padding:7px 14px;line-height:1.4}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,5vw,64px)}
+.brand{font:500 22px Fraunces,serif;text-decoration:none;letter-spacing:-.01em}
+.brand b{font-weight:600;color:var(--sage-d)}
+header nav{display:flex;gap:26px;align-items:center}
+header nav a{text-decoration:none;font-weight:500;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:2px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border:0;font:600 17px Figtree,sans-serif;cursor:pointer}
+.btn:hover{background:var(--sage-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(86vh,780px)}
+.hero-t{padding:clamp(28px,6vw,90px) clamp(18px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.eyebrow{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d);font-weight:600}
+h1{font:500 clamp(40px,5.4vw,76px)/1.04 Fraunces,serif;letter-spacing:-.02em;margin:0}
+h1 em{font-style:italic;color:var(--sage-d)}
+.lead{max-width:34em;color:var(--mute);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-block;margin-top:6px;padding:8px 16px;border:1px solid var(--line);background:#fff;font-size:15px;color:var(--mute)}
+.chip b{color:var(--sage-d)}
+.hero-s{position:relative;background:linear-gradient(180deg,#efe9dd,#e6dcc8);border-left:1px solid var(--line)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#scene.nogl .fb{display:flex}
+.sw{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;padding:10px 14px;background:#fffc;backdrop-filter:blur(6px);border-radius:40px;z-index:2}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+section{padding:clamp(56px,9vw,120px) clamp(18px,5vw,64px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font:500 clamp(32px,4vw,52px)/1.1 Fraunces,serif;letter-spacing:-.015em;margin:0 0 14px}
+.sub{color:var(--mute);max-width:36em;margin:0 0 40px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,6vw,90px)}
+.list li{display:flex;gap:18px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);font:500 clamp(22px,2.4vw,30px)/1.2 Fraunces,serif}
+.list li span{font:600 13px Figtree,sans-serif;color:var(--sage-d);letter-spacing:.1em;min-width:26px}
+.band{background:#fff;border-block:1px solid var(--line)}
+.band .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,80px);align-items:center}
+.big{font:500 clamp(70px,10vw,140px)/.9 Fraunces,serif;color:var(--sage-d);letter-spacing:-.03em}
+.big small{font-size:.4em}
+.band p{margin:0;max-width:30em;color:var(--mute)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px)}
+.tel{display:block;font:500 clamp(34px,5vw,64px)/1.05 Fraunces,serif;text-decoration:none;letter-spacing:-.02em;margin:4px 0 22px;word-break:keep-all}
+.tel:hover{color:var(--sage-d)}
+dl{margin:0 0 24px}dt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);font-weight:600;margin-top:16px}dd{margin:2px 0 0}
+dd a{text-underline-offset:4px}
+form{display:grid;gap:14px;background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,36px)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;padding:13px 14px;border:1px solid #cfc8b8;background:var(--bg);border-radius:2px;width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+footer{padding:28px clamp(18px,5vw,64px) 90px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.call{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}.hero-s{min-height:440px;order:-1;border-left:0}
+ .hero-t{padding-top:34px}.contact,.band .wrap{grid-template-columns:1fr}
+ header nav a:not(.btn){display:none}
+ .call{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 24px;align-items:center;background:var(--sage-d);color:#fff;border-radius:40px;text-decoration:none;font-weight:700;box-shadow:0 10px 26px #0004}
+}
+@media(max-width:640px){.list{grid-template-columns:1fr}.btn{width:100%}.sw{bottom:12px}header .btn{width:auto;padding:0 18px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: David Procházka – návrh k nezávaznému posouzení</div>
+<header>
+<a class="brand" href="#" aria-label="David Procházka">David <b>Procházka</b></a>
+<nav><a href="#prace">Práce</a><a href="#hodnoceni">Hodnocení</a><a href="#kontakt">Kontakt</a><a class="btn" href="tel:+420739743099">739 743 099</a></nav>
+</header>
+
+<main>
+<div class="hero">
+ <div class="hero-t">
+  <div class="eyebrow">Malíř pokojů · Šumperk</div>
+  <h1>Čisté stěny,<br><em>klidné</em> pokoje.</h1>
+  <p class="lead">Provádím opravy zdiva, malování pokojů, fasády, tapety, nátěry radiátorů, oken, dveří, zárubní, střešní krytiny a jiné lakýrnické práce.</p>
+  <div class="row"><a class="btn" href="tel:+420739743099">Zavolat 739 743 099</a><a class="btn ghost" href="#kontakt">Napsat zprávu</a></div>
+  <div><span class="chip"><b>100 %</b> spokojenosti · 2 hodnocení na Firmy.cz</span></div>
+ </div>
+ <div class="hero-s">
+  <div id="scene" role="img" aria-label="Malířský váleček natírá stěnu">
+   <div class="fb"><svg viewBox="0 0 300 220" width="70%" aria-hidden="true"><rect x="20" y="20" width="260" height="170" fill="#f3efe6"/><rect x="20" y="20" width="150" height="170" fill="#8fa896"/><rect x="140" y="70" width="110" height="30" rx="15" fill="#4d6656"/><rect x="236" y="76" width="50" height="8" rx="4" fill="#4d6656"/></svg></div>
+  </div>
+  <div class="sw" role="group" aria-label="Barva nátěru">
+   <button type="button" data-c="#7fa58a" aria-label="Šalvěj" aria-pressed="true" style="background:#7fa58a"></button>
+   <button type="button" data-c="#d9b9a2" aria-label="Písková růžová" aria-pressed="false" style="background:#d9b9a2"></button>
+   <button type="button" data-c="#9db7c9" aria-label="Mlhavě modrá" aria-pressed="false" style="background:#9db7c9"></button>
+   <button type="button" data-c="#e5cf8f" aria-label="Světlý len" aria-pressed="false" style="background:#e5cf8f"></button>
+   <button type="button" data-c="#6e7f78" aria-label="Břidlice" aria-pressed="false" style="background:#6e7f78"></button>
+  </div>
+ </div>
+</div>
+
+<section id="prace"><div class="wrap">
+ <h2>Co všechno natřu a spravím</h2>
+ <p class="sub">Od pokoje po střechu. Co přesně potřebujete, probereme po telefonu.</p>
+ <ul class="list">
+  <li><span>01</span>Opravy zdiva</li><li><span>02</span>Malování pokojů</li>
+  <li><span>03</span>Fasády</li><li><span>04</span>Tapety</li>
+  <li><span>05</span>Nátěry radiátorů</li><li><span>06</span>Nátěry oken, dveří a zárubní</li>
+  <li><span>07</span>Nátěry střešní krytiny</li><li><span>08</span>Další lakýrnické práce</li>
+ </ul>
+</div></section>
+
+<div class="band" id="hodnoceni"><section><div class="wrap">
+ <div class="big">100<small> %</small></div>
+ <div><h2>Spokojení zákazníci</h2><p>100 % spokojenosti · 2 hodnocení na Firmy.cz.</p></div>
+</div></section></div>
+
+<section id="kontakt"><div class="wrap contact">
+ <div>
+  <h2>Ozvěte se</h2>
+  <a class="tel" href="tel:+420739743099">+420 739 743 099</a>
+  <dl>
+   <dt>E-mail</dt><dd><a href="mailto:remeslnikprochazka@seznam.cz">remeslnikprochazka@seznam.cz</a></dd>
+   <dt>Adresa</dt><dd>Kmochova 2322/2, 787 01 Šumperk<br><a href="https://mapy.cz/zakladni?q=Kmochova%202322%2F2%2C%20787%2001%20%C5%A0umperk" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></dd>
+  </dl>
+  <a class="btn" href="tel:+420739743099">Zavolat</a>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+  <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+  <label>Co potřebujete natřít nebo opravit?<textarea name="zprava" required></textarea></label>
+  <button class="btn" type="submit">Odeslat poptávku</button>
+ </form>
+</div></section>
+</main>
+<footer>David Procházka · Kmochova 2322/2, 787 01 Šumperk · Návrh webu je nezávazná ukázka.</footer>
+<a class="call" href="tel:+420739743099">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+var body='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');
+location.href='mailto:remeslnikprochazka@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(err){renderer=null;}
+if(!renderer){host.classList.add('nogl');}
+else{
+ renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(max-width:900px)').matches?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.NoToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(32,1,0.1,50);
+ const WW=4,WH=3.2;
+ // stěna s plátnem, na které se maluje
+ const cv=document.createElement('canvas');cv.width=1024;cv.height=820;
+ const cx=cv.getContext('2d');
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ let paint='#7fa58a';
+ const wall=new THREE.Mesh(new THREE.PlaneGeometry(WW,WH),new THREE.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:0xffffff,emissiveIntensity:.12,roughness:.95,envMapIntensity:.35}));
+ wall.receiveShadow=true;scene.add(wall);
+ // lišta a podlaha
+ const base=new THREE.Mesh(new THREE.BoxGeometry(WW+1.2,.16,.07),new THREE.MeshStandardMaterial({color:0xe2ddd0,roughness:.6}));
+ base.position.set(0,-WH/2+.08,.04);base.receiveShadow=true;scene.add(base);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(WW+1.2,3),new THREE.MeshStandardMaterial({color:0xd4b98d,roughness:.7}));
+ floor.rotation.x=-Math.PI/2;floor.position.set(0,-WH/2,1.5);floor.receiveShadow=true;scene.add(floor);
+ const cloth=new THREE.Mesh(new THREE.BoxGeometry(2.4,.012,1.5),new THREE.MeshStandardMaterial({color:0xdcd7ca,roughness:1}));
+ cloth.position.set(0,-WH/2+.008,1.0);cloth.receiveShadow=true;scene.add(cloth);
+ // váleček
+ const R=.15,L=1.0;
+ const roller=new THREE.Group();const spin=new THREE.Group();roller.add(spin);
+ const drum=new THREE.Mesh(new THREE.CylinderGeometry(R,R,L,48,1),new THREE.MeshPhysicalMaterial({color:0xf4f1ea,roughness:1,sheen:1,sheenColor:new THREE.Color(0xffffff)}));
+ drum.rotation.z=Math.PI/2;drum.castShadow=true;spin.add(drum);
+ const paintMat=new THREE.MeshPhysicalMaterial({color:paint,roughness:.5,clearcoat:.3});
+ const ring=new THREE.Mesh(new THREE.CylinderGeometry(R*1.01,R*1.01,L*.9,48,1,true),new THREE.MeshStandardMaterial({color:paint,roughness:.9,transparent:true,opacity:.55}));
+ ring.rotation.z=Math.PI/2;spin.add(ring);
+ const metal=new THREE.MeshStandardMaterial({color:0xb9bec2,metalness:1,roughness:.28});
+ const arm=new THREE.CatmullRomCurve3([new THREE.Vector3(L/2+.02,0,0),new THREE.Vector3(L/2+.14,0,.02),new THREE.Vector3(L/2+.18,0,.26),new THREE.Vector3(L/2+.18,0,.34)]);
+ const armM=new THREE.Mesh(new THREE.TubeGeometry(arm,40,.017,12),metal);armM.castShadow=true;roller.add(armM);
+ const pts=[];for(let i=0;i<=12;i++){const t=i/12;pts.push(new THREE.Vector2(.05+Math.sin(t*Math.PI)*.012+.003,t*1.15));}
+ const handle=new THREE.Mesh(new THREE.LatheGeometry(pts,24),new THREE.MeshStandardMaterial({color:0xd9a35b,roughness:.45}));
+ handle.rotation.z=.2;handle.rotation.x=.7;handle.scale.setScalar(.65);handle.position.set(L/2+.18,0,.34);handle.castShadow=true;roller.add(handle);
+ scene.add(roller);roller.position.z=.1;
+ // světla
+ const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-3,4,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+ sun.shadow.camera.left=-4;sun.shadow.camera.right=4;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-4;scene.add(sun);
+ scene.add(new THREE.AmbientLight(0xffffff,.25));
+ function clear(){cx.fillStyle='#f6f3ec';cx.fillRect(0,0,1024,820);}
+ clear();
+ const NC=4,DUR=2.6,PAUSE=1.6,FADE=1.2;
+ const cycle=NC*DUR+PAUSE+FADE;
+ const colW=(WW-.0)/NC;
+ function toC(x,y){return [(x+WW/2)/WW*1024,(1-(y+WH/2)/WH)*820];}
+ function strip(c,y0,y1,alpha){const x0=c*1024/NC,[,a]=toC(0,y0),[,b]=toC(0,y1);cx.globalAlpha=alpha;cx.fillStyle=paint;cx.fillRect(x0-1,Math.min(a,b),1024/NC+2,Math.abs(b-a));cx.globalAlpha=1;}
+ function update(time){
+  const t=time%cycle;
+  const yTop=WH/2-.2,yBot=-WH/2+.3;
+  let x,y,c=NC;
+  clear();
+  if(t<NC*DUR){
+   c=Math.min(NC-1,Math.floor(t/DUR));const u=(t-c*DUR)/DUR;
+   x=-WW/2+colW*(c+.5);
+   y=yBot+(yTop-yBot)*(.5-.5*Math.cos(u*Math.PI*2));
+   for(let k=0;k<c;k++)strip(k,-WH/2,WH/2,1);
+   strip(c,-WH/2,u<.5?y:yTop+.2,1);
+   spin.rotation.x=-y/R;
+  }else{
+   x=WW/2-colW*.5;y=yBot;
+   const f=Math.max(0,(t-NC*DUR-PAUSE)/FADE);
+   for(let k=0;k<NC;k++)strip(k,-WH/2,WH/2,1-f);
+  }
+  roller.position.set(x,y,.12);
+  tex.needsUpdate=true;
+ }
+ function fit(){
+  const w=host.clientWidth||600,h=host.clientHeight||600;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const a=cam.aspect,k=Math.tan(cam.fov*Math.PI/360);
+  const d=Math.max(WH*.6/k,(WW*.6)/(a*k));
+  cam.position.set(0,.1,d+.5);cam.updateProjectionMatrix();base_d=d;
+ }
+ let base_d=7;new ResizeObserver(fit).observe(host);fit();
+ let mx=0,my=0;
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+ document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.sw button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  paint=b.dataset.c;ring.material.color.set(paint);
+  if(reduce){clear();cx.fillStyle=paint;cx.fillRect(0,0,615,820);tex.needsUpdate=true;renderer.render(scene,cam);}
+ }));
+ const clock=new THREE.Clock();let cmx=0,cmy=0;
+ function frame(){
+  update(clock.getElapsedTime());
+  cmx+=(mx-cmx)*.05;cmy+=(my-cmy)*.05;
+  cam.position.x=cmx*1.2;cam.position.y=.1-cmy*.8;cam.lookAt(0,0,0);
+  renderer.render(scene,cam);
+  requestAnimationFrame(frame);
+ }
+ if(reduce){clear();cx.fillStyle=paint;cx.fillRect(0,0,615,820);tex.needsUpdate=true;roller.position.set(.2,.2,.12);cam.lookAt(0,0,0);renderer.render(scene,cam);}
+ else{requestAnimationFrame(frame);}
+}
+</script>
+</body>
+</html>

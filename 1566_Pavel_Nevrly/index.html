@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavel Nevrlý – instalatér, topenář, plynař · Slatinky</title>
+<meta name="description" content="Pavel Nevrlý ze Slatinek: instalatérské, topenářské i plynárenské práce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400;1,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--paper:#f1e6cf;--paper2:#e8d9b8;--brown:#3b2a1a;--rust:#b4532a;--moss:#55663a;--brass:#c49a3c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Alegreya',Georgia,serif;font-size:1.15rem;color:var(--brown);background:var(--paper);line-height:1.6;overflow-x:hidden;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-weight:800;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:4px}
+.hand{font-family:'Caveat',cursive;font-weight:700;color:var(--rust)}
+.strip{background:var(--brown);color:#efe0c0;font-size:.85rem;text-align:center;padding:.45rem 1rem;font-family:'Alegreya',serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,5vw,4rem)}
+header b{font-size:1.3rem;font-weight:800;white-space:nowrap}
+.call{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.5rem;background:var(--rust);color:#fff6e4;text-decoration:none;font-weight:800;border-radius:6px 14px 8px 12px;box-shadow:3px 4px 0 var(--brown);white-space:nowrap;font-size:1.1rem}
+.call:hover{transform:translate(-1px,-1px);box-shadow:5px 6px 0 var(--brown)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(1rem,4vw,3rem) clamp(1rem,5vw,4rem) clamp(2rem,6vw,5rem);max-width:1250px;margin:0 auto}
+.hero .hand{font-size:1.8rem;display:block;transform:rotate(-2deg);margin-bottom:.4rem}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);letter-spacing:-.01em}
+.hero h1 i{font-weight:400;color:var(--rust)}
+.hero p{max-width:34ch;margin:1.2rem 0 1.6rem;font-size:1.3rem}
+.porthole{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin:0 auto;border-radius:50%;padding:14px;background:conic-gradient(from 30deg,#e4c26a,#9b7424,#f0d78d,#8a6420,#e4c26a);box-shadow:0 30px 50px -25px rgba(59,42,26,.7)}
+.porthole .in{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fbf3de,#d9c493);box-shadow:inset 0 10px 30px rgba(59,42,26,.35)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene.nogl::after{content:"";position:absolute;left:42%;top:18%;width:16%;height:50%;border-radius:40px 40px 10px 10px;background:linear-gradient(90deg,#8a6420,#e4c26a,#8a6420)}
+.stamp{position:absolute;right:-4%;bottom:6%;width:132px;height:132px;border-radius:50%;border:3px solid var(--rust);color:var(--rust);display:grid;place-items:center;text-align:center;font-weight:800;font-size:.95rem;line-height:1.15;transform:rotate(-12deg);background:rgba(241,230,207,.92);outline:2px solid var(--rust);outline-offset:-9px}
+section{padding:clamp(2.5rem,7vw,5rem) clamp(1rem,5vw,4rem)}
+.narrow{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:.4rem}
+.sub{font-size:1.9rem;display:block;transform:rotate(-1.5deg);margin-bottom:1.2rem}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.5rem);margin-top:2rem}
+.note{background:#fbf3de;padding:1.6rem 1.4rem 1.8rem;border-radius:3px;box-shadow:0 14px 22px -14px rgba(59,42,26,.6),0 0 0 1px rgba(59,42,26,.08);position:relative;
+ background-image:repeating-linear-gradient(transparent 0 33px,rgba(85,102,58,.22) 33px 34px)}
+.note:nth-child(1){transform:rotate(-1.4deg)}.note:nth-child(2){transform:rotate(.9deg) translateY(10px)}.note:nth-child(3){transform:rotate(-.6deg)}
+.note::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgba(196,154,60,.55)}
+.note h3{font-size:1.5rem;margin-bottom:.5rem}
+.note p{margin:0}
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.polaroid{background:#fffaf0;padding:14px 14px 56px;box-shadow:0 20px 34px -18px rgba(59,42,26,.7);transform:rotate(2deg);position:relative;max-width:420px;margin:0 auto}
+.polaroid .ph{aspect-ratio:4/5;overflow:hidden;background:#cfc3a4}
+.polaroid img{width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block}
+.polaroid span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:1.7rem}
+.vizitka .vz{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.4rem;padding:1rem;border:2px solid var(--brass);background:linear-gradient(160deg,#fbf3de,#efe0bb)}
+.vizitka .vz b{font-size:clamp(1.6rem,4vw,2.2rem)}
+.vizitka .vz em{font-size:1.1rem;color:var(--moss)}
+.vizitka .vz a{font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:800;color:var(--rust);text-decoration:none;white-space:nowrap}
+.vizitka .vz small{font-size:1rem}
+.contact{background:var(--brown);color:#f1e6cf;text-align:center}
+.contact h2{color:#fbf3de}
+.contact .hand{color:#efb98a;font-size:1.9rem;display:block;margin-bottom:.6rem}
+.bigcall{display:block;width:min(100%,640px);margin:1.5rem auto;padding:1.2rem 1rem;background:var(--rust);color:#fff6e4;text-decoration:none;border-radius:8px 20px 10px 18px;font-weight:800;font-size:clamp(1.7rem,7.4vw,3.2rem);box-shadow:6px 7px 0 #1d130a;white-space:nowrap;min-height:44px}
+.bigcall:hover{background:#c8602f}
+.addr{font-size:1.2rem;margin:.3rem 0}
+.addr a{color:#efb98a;font-weight:700}
+footer{padding:1.2rem;text-align:center;font-size:.9rem;background:#2a1d11;color:#cdb98f}
+.fab{display:none;position:fixed;right:14px;bottom:14px;z-index:30;min-height:54px;padding:0 1.5rem;align-items:center;background:var(--rust);color:#fff6e4;font-weight:800;text-decoration:none;border-radius:8px 16px 10px 14px;box-shadow:3px 4px 0 var(--brown)}
+@media(max-width:860px){
+ .hero,.story{grid-template-columns:minmax(0,1fr)}
+ .list{grid-template-columns:minmax(0,1fr)}
+ .note:nth-child(n){transform:none}
+ .stamp{width:104px;height:104px;font-size:.8rem;right:0}
+ .fab{display:inline-flex}
+ header b{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Pavel Nevrlý – návrh k nezávaznému posouzení</div>
+<header>
+ <b>Pavel Nevrlý</b>
+ <a class="call" href="tel:+420604368922">604 368 922</a>
+</header>
+
+<main>
+<div class="hero">
+ <div>
+  <span class="hand">Slatinky a okolí</span>
+  <h1>Voda, topení a plyn <i>od jednoho řemeslníka</i></h1>
+  <p>Pavel Nevrlý provádí instalatérské, topenářské i plynárenské práce.</p>
+  <a class="call" href="tel:+420604368922">Zavolat 604 368 922</a>
+ </div>
+ <div style="position:relative">
+  <div class="porthole"><div class="in"><div id="scene" aria-hidden="true"></div></div></div>
+  <div class="stamp">voda<br>topení<br>plyn</div>
+ </div>
+</div>
+
+<section>
+ <div class="narrow">
+  <h2>Co Pavel Nevrlý dělá</h2>
+  <span class="hand sub">nemusíte shánět tři různé lidi</span>
+  <div class="list">
+   <div class="note"><h3>Instalatér</h3><p>Instalatérské práce: voda, odpady a zařizovací předměty v domě.</p></div>
+   <div class="note"><h3>Topenář</h3><p>Topenářské práce: rozvody a zařízení, aby bylo v domě teplo.</p></div>
+   <div class="note"><h3>Plynař</h3><p>Plynárenské práce: plynové rozvody a spotřebiče.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="narrow story">
+  <div class="polaroid vizitka">
+   <div class="vz"><b>Pavel Nevrlý</b><em>instalatér · topenář · plynař</em><a href="tel:+420604368922">604 368 922</a><small>Slatinky 230, 783 42</small></div>
+   <span class="hand">vizitka</span>
+  </div>
+  <div>
+   <h2>Najdete mě ve Slatinkách</h2>
+   <span class="hand sub">stačí zavolat</span>
+   <p>Rozsah práce se nejlépe domluví po telefonu. Řekněte, co potřebujete opravit nebo zapojit, a Pavel Nevrlý se ozve s dalším postupem.</p>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="narrow">
+  <span class="hand">zavolejte rovnou</span>
+  <h2>Kontakt</h2>
+  <a class="bigcall" href="tel:+420604368922">Zavolat 604 368 922</a>
+  <p class="addr">Slatinky 230, 783 42</p>
+  <p class="addr"><a href="https://mapy.cz/zakladni?q=Slatinky%20230%2C%20783%2042" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a></p>
+ </div>
+</section>
+</main>
+<footer>Pavel Nevrlý · Slatinky 230, 783 42</footer>
+<a class="fab" href="tel:+420604368922" aria-label="Zavolat">Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function roundPath(pts, r){
+  const path = new THREE.CurvePath();
+  let prev = pts[0].clone();
+  for(let i = 1; i < pts.length - 1; i++){
+    const a = pts[i-1], b = pts[i], c = pts[i+1];
+    const d1 = b.clone().sub(a), d2 = c.clone().sub(b);
+    const r1 = Math.min(r, d1.length()/2), r2 = Math.min(r, d2.length()/2);
+    const p1 = b.clone().sub(d1.normalize().multiplyScalar(r1));
+    const p2 = b.clone().add(d2.normalize().multiplyScalar(r2));
+    path.add(new THREE.LineCurve3(prev, p1));
+    path.add(new THREE.QuadraticBezierCurve3(p1, b.clone(), p2));
+    prev = p2;
+  }
+  path.add(new THREE.LineCurve3(prev, pts[pts.length-1].clone()));
+  return path;
+}
+
+function boot(){
+  const host = document.getElementById('scene');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); }
+  catch(err){ host.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  cam.position.set(0, 0.3, 9.6);
+
+  const key = new THREE.DirectionalLight(0xfff1d6, 2.6);
+  key.position.set(-3, 5, 6); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5;
+  Object.assign(key.shadow.camera, { left:-4, right:4, top:4, bottom:-4, near:1, far:20 });
+  scene.add(key);
+
+  const rig = new THREE.Group(); rig.position.y = 0.3; scene.add(rig);
+
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(12, 9), new THREE.ShadowMaterial({ opacity:0.22 }));
+  wall.position.z = -0.55; wall.receiveShadow = true; rig.add(wall);
+
+  const brass = new THREE.MeshPhysicalMaterial({ color:0xc9a04a, metalness:1, roughness:0.2, clearcoat:0.4 });
+  const china = new THREE.MeshPhysicalMaterial({ color:0xfaf6ee, roughness:0.18, clearcoat:1, clearcoatRoughness:0.1, side:THREE.DoubleSide });
+
+  // rozeta u zdi
+  const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.16, 48), brass);
+  rose.rotation.x = Math.PI/2; rose.position.set(0, 1.25, -0.45); rose.castShadow = true; rig.add(rose);
+  // rameno a výtok
+  const P = (x, y, z) => new THREE.Vector3(x, y, z);
+  const armPath = roundPath([P(0,1.25,-0.45), P(0,1.25,0.7), P(0,0.45,0.7)], 0.5);
+  const armMesh = new THREE.Mesh(new THREE.TubeGeometry(armPath, 80, 0.17, 24, false), brass);
+  armMesh.castShadow = true; rig.add(armMesh);
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.22, 32), brass);
+  tip.position.set(0, 0.42, 0.7); tip.castShadow = true; rig.add(tip);
+  // ventil a křížová rukojeť
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.5, 32), brass);
+  stem.position.set(0, 1.62, 0.05); stem.castShadow = true; rig.add(stem);
+  const handle = new THREE.Group(); handle.position.set(0, 1.98, 0.05); rig.add(handle);
+  const hub = new THREE.Mesh(new THREE.SphereGeometry(0.2, 28, 20), brass); handle.add(hub);
+  for(let i = 0; i < 4; i++){
+    const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.5, 8, 16), brass);
+    a.rotation.z = Math.PI/2; a.position.x = 0; a.castShadow = true;
+    const g = new THREE.Group(); g.add(a); a.position.x = 0.45;
+    g.rotation.y = i * Math.PI/2; handle.add(g);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), brass); bulb.position.x = 0.78; g.add(bulb);
+  }
+  // umyvadlo
+  const prof = [[0,-1.55],[0.8,-1.5],[1.4,-1.15],[1.75,-0.7],[1.9,-0.35],[1.95,-0.25],[1.88,-0.2]].map(p => new THREE.Vector2(p[0], p[1]));
+  const bowl = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), china);
+  bowl.position.set(0, -0.3, 0.7); bowl.castShadow = true; bowl.receiveShadow = true; rig.add(bowl);
+  const water = new THREE.Mesh(new THREE.CircleGeometry(1.05, 48), new THREE.MeshPhysicalMaterial({ color:0x8fc7e8, roughness:0.05, metalness:0, transparent:true, opacity:0.8, clearcoat:1 }));
+  water.rotation.x = -Math.PI/2; water.position.set(0, -1.38, 0.7); rig.add(water);
+
+  // kapky a kruhy
+  const dropMat = new THREE.MeshPhysicalMaterial({ color:0xbfe3ff, roughness:0, metalness:0, transmission:0.9, thickness:0.4, ior:1.33, transparent:true, opacity:0.95 });
+  const drops = [];
+  for(let i = 0; i < 2; i++){
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 16), dropMat);
+    d.scale.set(1, 1.35, 1); rig.add(d); drops.push({ m:d, p:i * 0.5 });
+  }
+  const rings = [];
+  for(let i = 0; i < 2; i++){
+    const r = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 48), new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false }));
+    r.rotation.x = -Math.PI/2; r.position.set(0, -1.37, 0.7); rig.add(r); rings.push(r);
+  }
+  const yTop = 0.28, yBot = -1.35;
+
+  function size(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w/h; cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+  }
+  new ResizeObserver(size).observe(host);
+  size();
+
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true;
+  addEventListener('pointermove', function(e){ tx = e.clientX/innerWidth - 0.5; ty = e.clientY/innerHeight - 0.5; });
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(host);
+  const clock = new THREE.Clock();
+  function tick(){
+    if(!visible) return;
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    rig.rotation.y = -0.35 + mx * 0.6 + Math.sin(t * 0.35) * 0.07;
+    rig.rotation.x = 0.12 + my * 0.12;
+    handle.rotation.y = Math.sin(t * 0.5) * 0.15;
+    drops.forEach(function(d, i){
+      d.p = (d.p + dt * 0.55) % 1;
+      d.m.position.set(0, yTop + (yBot - yTop) * d.p * d.p, 0.7);
+      d.m.visible = d.p > 0.1;
+      const k = rings[i], a = Math.min(d.p / 0.6, 1), s = 0.12 + a * 0.88;
+      k.scale.set(s, s, 1);
+      k.material.opacity = Math.max(0, 0.75 * (1 - a));
+    });
+    renderer.render(scene, cam);
+  }
+  if(reduce){ renderer.render(scene, cam); }
+  else { renderer.setAnimationLoop(tick); }
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROgresfoto – fotograf, Zábřeh</title>
+<meta name="description" content="Focení svateb, soukromých i firemních akcí, katalogové fotografie a fotografie na třídní tabla. Zábřeh.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#e2301b;--ink:#111;--bg:#fff;--grey:#efefec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Work Sans',system-ui,sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;padding:0 clamp(16px,4vw,56px)}
+header.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:2px solid var(--ink)}
+.logo{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.01em}
+.logo b{color:var(--red)}
+header.top nav{display:flex;gap:26px;align-items:center}
+header.top nav a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+header.top nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--red);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;border-radius:0;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--ink)}
+.btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.hero{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;padding:40px 0 0}
+.hero .l{grid-column:1/7;align-self:end;padding-bottom:50px}
+.hero .r{grid-column:7/13;position:relative;min-height:600px}
+.no{font-family:'Familjen Grotesk',sans-serif;font-weight:700;color:var(--red);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(46px,7.4vw,116px);line-height:.92;margin:16px 0 24px;letter-spacing:-.045em}
+h1 span{color:var(--red)}
+.lead{font-size:19px;max-width:26em;margin:0 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.block{position:absolute;right:0;top:0;bottom:0;left:12%;background:var(--red)}
+#scene{position:absolute;inset:0}
+#scene canvas{width:100%;height:100%;display:block}
+#scene .fb{position:absolute;left:18%;top:26%;width:64%;height:48%}
+#scene.gl .fb{display:none}
+.list{grid-column:1/-1;margin-top:90px;border-top:2px solid var(--ink)}
+.list h2{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:14px 0 20px}
+.item{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;padding:26px 0;border-top:1px solid #cfcfca;align-items:baseline}
+.item:hover{background:var(--grey)}
+.item .n{grid-column:1/3;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5vw,64px);line-height:1;color:var(--red)}
+.item h3{grid-column:3/8;margin:0;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,48px);line-height:1;letter-spacing:-.03em}
+.item p{grid-column:8/13;margin:0}
+.contact{grid-column:1/-1;margin-top:90px;display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;background:var(--ink);color:#fff;padding:clamp(28px,5vw,70px) clamp(18px,4vw,56px);margin-left:calc(-1*clamp(16px,4vw,56px));margin-right:calc(-1*clamp(16px,4vw,56px))}
+.contact .a{grid-column:1/8}.contact .b{grid-column:8/13;border-left:6px solid var(--red);padding-left:30px;align-self:end}
+.contact h2{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5vw,70px);line-height:.95;letter-spacing:-.04em;margin:12px 0 22px}
+.tel{display:block;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,8.4vw,92px);line-height:1;text-decoration:none;letter-spacing:-.04em;white-space:nowrap}
+.tel:hover{color:var(--red)}
+address{font-style:normal;font-size:19px;margin:0 0 20px}
+.contact .btn.o{background:transparent;color:#fff;border-color:#fff}.contact .btn.o:hover{background:#fff;color:var(--ink)}
+.bigcall{display:flex;width:100%;min-height:72px;font-size:22px}
+footer{grid-column:1/-1;text-align:center;font-size:13px;padding:34px 0 110px}
+.float{position:fixed;right:14px;bottom:14px;z-index:30;display:none;min-height:56px;font-size:18px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+@media(max-width:860px){
+.hero .l,.hero .r{grid-column:1/-1}.hero .r{order:-1;min-height:420px}.hero .l{padding:20px 0 40px}.hero{padding-top:0}
+header.top nav a:not(.btn){display:none}
+.item .n{grid-column:1/3}.item h3{grid-column:3/13}.item p{grid-column:3/13;margin-top:6px}
+.contact .a,.contact .b{grid-column:1/-1}.contact .b{margin-top:30px;border-left:0;border-top:6px solid var(--red);padding:24px 0 0}.float{display:inline-flex}
+.list{margin-top:50px}.contact{margin-top:60px}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: PROgresfoto – návrh k nezávaznému posouzení</div>
+<div class="g">
+<header class="top"><a class="logo" href="#">PRO<b>gres</b>foto</a><nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="btn" style="min-height:44px;padding:0 22px" href="tel:+420777952893">Zavolat</a></nav></header>
+<main style="display:contents">
+<div class="hero">
+  <div class="l">
+    <div class="no">Fotograf · Zábřeh</div>
+    <h1>Okamžik, který <span>zůstane.</span></h1>
+    <p class="lead">Focení svateb, soukromých i firemních akcí. Tvorba katalogových fotografií i fotografií na třídní tabla.</p>
+    <div class="row"><a class="btn" href="tel:+420777952893">Zavolat +420 777 952 893</a><a class="btn o" href="#nabidka">Co fotíme</a></div>
+  </div>
+  <div class="r"><div class="block"></div><div id="scene"><svg class="fb" viewBox="0 0 200 130" aria-hidden="true"><rect x="10" y="30" width="180" height="90" rx="14" fill="#111"/><circle cx="100" cy="76" r="38" fill="#333"/><circle cx="100" cy="76" r="22" fill="#e2301b"/></svg></div></div>
+</div>
+
+<section class="list" id="nabidka">
+  <h2>Nabídka</h2>
+  <div class="item"><div class="n">01</div><h3>Svatby</h3><p>Focení svatebního dne.</p></div>
+  <div class="item"><div class="n">02</div><h3>Soukromé akce</h3><p>Oslavy a setkání, na které se chcete vracet.</p></div>
+  <div class="item"><div class="n">03</div><h3>Firemní akce</h3><p>Fotografie z firemních akcí.</p></div>
+  <div class="item"><div class="n">04</div><h3>Katalogové fotografie</h3><p>Tvorba katalogových fotografií.</p></div>
+  <div class="item" style="border-bottom:1px solid #cfcfca"><div class="n">05</div><h3>Třídní tabla</h3><p>Fotografie na třídní tabla.</p></div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="a">
+    <div class="no">Kontakt</div>
+    <h2>Domluvte si focení.</h2>
+    <a class="tel" href="tel:+420777952893">+420 777 952 893</a>
+  </div>
+  <div class="b">
+    <address>Na Vyhlídce 1256/13<br>789 01 Zábřeh</address>
+    <a class="btn o" style="margin-bottom:12px" href="https://mapy.cz/zakladni?q=Na%20Vyhl%C3%ADdce%201256/13%2C%20789%2001%20Z%C3%A1b%C5%99eh" target="_blank" rel="noopener">Mapy.cz</a>
+    <a class="btn bigcall" href="tel:+420777952893">Zavolat</a>
+  </div>
+</section>
+</main>
+<footer>PROgresfoto · Na Vyhlídce 1256/13, 789 01 Zábřeh</footer>
+</div>
+<a class="btn float" href="tel:+420777952893" aria-label="Zavolat">Zavolat</a>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,17);
+  const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(4,6,9);sun.castShadow=true;sun.shadow.radius=6;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});scene.add(sun);
+  const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
+  const cm=new THREE.Group();
+  const skin=new THREE.MeshPhysicalMaterial({color:0x1a1a1a,roughness:.55,clearcoat:.2,clearcoatRoughness:.5});
+  const body=new THREE.Mesh(new RoundedBoxGeometry(4.6,3,1.9,8,.28),skin);body.castShadow=true;cm.add(body);
+  const hump=new THREE.Mesh(new RoundedBoxGeometry(1.9,.95,1.5,6,.25),skin);hump.position.set(0,1.85,0);hump.castShadow=true;cm.add(hump);
+  const grip=new THREE.Mesh(new RoundedBoxGeometry(1.1,3,1.2,6,.3),new THREE.MeshPhysicalMaterial({color:0x242424,roughness:.8}));grip.position.set(-2.55,0,.45);cm.add(grip);
+  const sil=new THREE.MeshPhysicalMaterial({color:0xd4d6d8,metalness:1,roughness:.28});
+  const dial=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,40),sil);dial.position.set(1.5,1.55,-.2);cm.add(dial);
+  const shut=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.28,32),new THREE.MeshPhysicalMaterial({color:0xe2301b,roughness:.25,clearcoat:1}));shut.position.set(-1.5,1.62,.3);cm.add(shut);
+  // objektiv podél osy z
+  const lens=new THREE.Group();
+  const barrel=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[1.55,0],[1.6,.1],[1.6,1.2],[1.45,1.3],[1.45,2.1],[1.55,2.15],[1.55,2.7],[1.35,2.8],[1.1,2.8]]),80),new THREE.MeshPhysicalMaterial({color:0x151515,roughness:.4,metalness:.4}));barrel.castShadow=true;lens.add(barrel);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.5,.07,16,80),new THREE.MeshPhysicalMaterial({color:0xe2301b,roughness:.3,clearcoat:1}));ring.rotation.x=Math.PI/2;ring.position.y=1.72;lens.add(ring);
+  const grp=new THREE.Mesh(new THREE.CylinderGeometry(1.58,1.58,.7,80,1,true),new THREE.MeshPhysicalMaterial({color:0x2b2b2b,roughness:.7,bumpScale:1}));grp.position.y=2.35;lens.add(grp);
+  const glass=new THREE.Mesh(new THREE.SphereGeometry(1.1,64,32,0,Math.PI*2,0,Math.PI/2.8),new THREE.MeshPhysicalMaterial({color:0x1d3a6b,metalness:.2,roughness:.02,iridescence:1,iridescenceIOR:1.6,clearcoat:1,envMapIntensity:2.4}));glass.position.y=2.35;glass.scale.set(1,.55,1);lens.add(glass);
+  const inner=new THREE.Mesh(new THREE.TorusGeometry(.62,.05,16,64),sil);inner.rotation.x=Math.PI/2;inner.position.y=2.77;lens.add(inner);
+  lens.rotation.x=Math.PI/2;lens.position.z=.9;cm.add(lens);
+  cm.rotation.set(-.12,-.55,.04);cm.scale.setScalar(.95);scene.add(cm);
+  // fotografie
+  const prints=[];const cols=[[0xe2301b,0xf6d5c9],[0x2d4a7c,0xcfe0f2],[0x111111,0xdddddd],[0xfff3e0,0xe2301b]];
+  cols.forEach(([a,b],i)=>{const g=new THREE.Group();
+    const card=new THREE.Mesh(new RoundedBoxGeometry(1.5,1.9,.06,3,.02),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.5}));card.castShadow=true;g.add(card);
+    const cv=document.createElement('canvas');cv.width=128;cv.height=128;const c=cv.getContext('2d');const gr=c.createLinearGradient(0,0,128,128);gr.addColorStop(0,'#'+a.toString(16).padStart(6,'0'));gr.addColorStop(1,'#'+b.toString(16).padStart(6,'0'));c.fillStyle=gr;c.fillRect(0,0,128,128);c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(64,58,24,0,7);c.fill();c.fillRect(32,86,64,42);
+    const img=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));img.position.set(0,.16,.04);g.add(img);
+    g.userData={a:i/4*Math.PI*2,r:3.1+(i%2)*.3,y:(i%2?1:-1)*1.6};scene.add(g);prints.push(g);});
+  function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.85?21:17;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  function tick(ts){const t=reduce?1:ts/1000;
+    cm.rotation.y=-.55+Math.sin(t*.5)*.4+mx*.6;cm.rotation.x=-.12+my*.25;cm.position.y=Math.sin(t*.9)*.12;
+    for(const p of prints){const u=p.userData,a=u.a+t*.35;p.position.set(Math.cos(a)*u.r,u.y+Math.sin(t+u.a)*.15,Math.sin(a)*1.6-.5);p.rotation.set(0,-a*.3,Math.sin(t*.6+u.a)*.18);}
+    renderer.render(scene,cam);if(!reduce)requestAnimationFrame(tick);}
+  size();host.classList.add('gl');requestAnimationFrame(tick);
+}catch(err){console.warn('3D se nespustilo',err);}
+</script>
+</body>
+</html>

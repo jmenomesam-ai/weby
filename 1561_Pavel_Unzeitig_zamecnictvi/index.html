@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pavel Unzeitig – zámečnictví, autoklempířství a spojky | Jestřebí</title>
+<meta name="description" content="Autoklempířství, kovovýroba, výroba náhradních dílů a pružné i pevné spojky. Jestřebí 3, tel. +420 739 059 604.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--teal:#0e7c7b;--deep:#062f2f;--off:#f1f4f1;--line:#cfd9d6;--org:#ff7a1a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:#0f2321;font-family:'Crimson Pro',Georgia,serif;font-size:1.2rem;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.g{font-family:'Familjen Grotesk',system-ui,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.02;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.strip{background:var(--deep);color:#d9ece9;text-align:center;font:500 .78rem 'Familjen Grotesk',sans-serif;padding:.55rem 1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line)}
+.brand{font:700 1.1rem 'Familjen Grotesk',sans-serif;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.brand i{display:block;width:22px;height:22px;background:var(--teal);border-radius:50% 0 50% 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.6rem;background:var(--teal);color:#fff;font:600 1.02rem 'Familjen Grotesk',sans-serif;text-decoration:none;border:2px solid var(--teal);cursor:pointer;transition:background .2s,color .2s;border-radius:2px}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.o{background:transparent;color:var(--teal)}
+.btn.o:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hero{display:grid;grid-template-columns:7fr 5fr;min-height:calc(100svh - 120px)}
+.stage{position:relative;background:linear-gradient(145deg,#ffffff,#dfe9e6);overflow:hidden;min-height:480px}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{display:none;position:absolute;inset:20%;width:60%;height:60%}
+#scene.nogl .fallback{display:block}
+.cap{position:absolute;left:1.4rem;bottom:1.1rem;font:500 .8rem 'Familjen Grotesk';color:#5a706c;z-index:2}
+.txt{padding:clamp(1.5rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:center;gap:1.4rem;background:var(--off)}
+.kick{font:600 .82rem 'Familjen Grotesk';letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0}
+h1{font-size:clamp(2.3rem,4.4vw,4rem);color:var(--deep)}
+.txt p.lead{margin:0;font-size:1.3rem;max-width:26rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.h{padding:clamp(3rem,7vw,5rem) 0 0}
+.h .head{padding:0 clamp(1rem,4vw,3rem);max-width:1300px;margin:0 auto 1.6rem;display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.h h2{font-size:clamp(1.9rem,3.6vw,3rem);color:var(--deep)}
+.hint{font:500 .85rem 'Familjen Grotesk';color:#5a706c}
+.rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(1rem,4vw,3rem) 1.5rem;scrollbar-width:thin}
+.panel{flex:0 0 min(86vw,420px);scroll-snap-align:start;background:#fff;border-top:6px solid var(--teal);padding:1.8rem 1.6rem 2rem;min-height:290px;display:flex;flex-direction:column;gap:.8rem}
+.panel:nth-child(2){border-top-color:var(--deep)}
+.panel:nth-child(3){border-top-color:var(--org)}
+.panel .n{font:700 3.2rem/1 'Familjen Grotesk';color:var(--teal);letter-spacing:-.05em}
+.panel h3{font-size:1.6rem}
+.panel p{margin:0}
+.panel:nth-child(4){background:var(--deep);color:#e5f2ef;border-top-color:var(--teal)}
+.panel:nth-child(4) .n{color:#6fd1ce}
+.panel:nth-child(4) h3{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+section.c{padding:clamp(3.5rem,8vw,6rem) 0;margin-top:2rem;background:#fff;border-top:1px solid var(--line)}
+.cg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,5rem)}
+h2.big{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:1.2rem;color:var(--deep)}
+.tel{display:block;font:700 clamp(1.9rem,4.8vw,3.4rem)/1.05 'Familjen Grotesk';letter-spacing:-.03em;text-decoration:none;color:var(--teal);margin:.3rem 0 1.1rem;white-space:nowrap}
+.tel:hover{color:var(--deep)}
+address{font-style:normal}
+a.l{color:var(--teal);font-weight:600;word-break:break-word}
+form{display:grid;gap:.9rem}
+label{font:600 .85rem 'Familjen Grotesk';color:var(--deep)}
+input,textarea{display:block;width:100%;margin-top:.3rem;padding:.8rem .9rem;min-height:48px;border:2px solid var(--deep);background:var(--off);border-radius:2px;font:1.1rem 'Crimson Pro',serif;color:#0f2321}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
+footer{padding:1.6rem clamp(1rem,4vw,3rem) 6rem;font:400 .9rem 'Familjen Grotesk';color:#5a706c}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .stage{min-height:0;height:56svh}
+ .cg{grid-template-columns:1fr}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 1.5rem;background:var(--org);color:#1c0f02;font:700 1.05rem 'Familjen Grotesk',sans-serif;text-decoration:none;align-items:center;border-radius:2px;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
+}
+@media(max-width:420px){.tel{font-size:clamp(1.5rem,8.6vw,2rem)}.brand{font-size:.92rem}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Pavel Unzeitig – zámečnictví – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="brand" href="#"><i></i>Pavel Unzeitig · zámečnictví</a>
+ <a class="btn" href="tel:+420739059604">Zavolat</a>
+</header>
+<main>
+<div class="hero">
+ <div class="stage">
+  <div id="scene" role="img" aria-label="Trojrozměrný model pružné čelisťové a pevné objímkové spojky a prohnutého plechu karoserie">
+   <svg class="fallback" viewBox="0 0 200 120" fill="none" stroke="#0e7c7b" stroke-width="4" aria-hidden="true"><rect x="10" y="40" width="50" height="40" rx="6"/><rect x="60" y="40" width="30" height="40" fill="#ff7a1a" stroke="none"/><rect x="90" y="40" width="50" height="40" rx="6"/><path d="M0 60h10M140 60h50"/></svg>
+  </div>
+  <span class="cap">Pružná a pevná spojka, prohnutý plech</span>
+ </div>
+ <div class="txt">
+  <p class="kick">Jestřebí · zámečnictví</p>
+  <h1>Autoklempířství, kovovýroba a spojky</h1>
+  <p class="lead">Autoklempířství s kovovýrobou a výrobou náhradních dílů. K tomu pružné i pevné spojky.</p>
+  <div class="cta"><a class="btn" href="tel:+420739059604">Zavolat +420 739 059 604</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+
+<section class="h">
+ <div class="head"><h2>Co dělám</h2><span class="hint">Posouvejte do strany →</span></div>
+ <div class="rail" tabindex="0" aria-label="Přehled služeb">
+  <div class="panel"><span class="n">01</span><h3>Autoklempířství</h3><p>Autoklempířství s navazující kovovýrobou.</p></div>
+  <div class="panel"><span class="n">02</span><h3>Kovovýroba</h3><p>Zakázková kovovýroba. Rozsah práce domluvíme telefonicky.</p></div>
+  <div class="panel"><span class="n">03</span><h3>Náhradní díly</h3><p>Výroba náhradních dílů podle potřeby zákazníka.</p></div>
+  <div class="panel"><span class="n">04</span><h3>Pružné a pevné spojky</h3><p>Pružné i pevné spojky – zavolejte a popište, co potřebujete.</p></div>
+ </div>
+</section>
+
+<section class="c" id="kontakt">
+ <div class="wrap cg">
+  <div>
+   <h2 class="big">Kontakt</h2>
+   <a class="tel" href="tel:+420739059604">+420 739 059 604</a>
+   <address>
+    <a class="l" href="mailto:m.vaclavka@quick.cz">m.vaclavka@quick.cz</a><br>
+    Jestřebí 3, 789 01<br>
+    <a class="l" href="https://mapy.cz/zakladni?q=Jest%C5%99eb%C3%AD%203%2C%20789%2001" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+   </address>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co potřebujete<textarea name="zprava" required></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Pavel Unzeitig – zámečnictví · Jestřebí 3, 789 01</footer>
+<a class="fab" href="tel:+420739059604" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:m.vaclavka@quick.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ start(); }catch(err){ host.classList.add('nogl'); }
+function start(){
+ const test=document.createElement('canvas');
+ if(!(test.getContext('webgl2')||test.getContext('webgl'))) throw new Error('no webgl');
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=1.2;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(-4,8,6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6;
+ Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6,near:1,far:25}); scene.add(sun);
+ const fill=new THREE.DirectionalLight(0xdff7f3,1.2); fill.position.set(5,2,8); scene.add(fill);
+ const root=new THREE.Group(); scene.add(root);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,24),new THREE.ShadowMaterial({opacity:.18})); floor.rotation.x=-Math.PI/2; floor.position.y=-1.35; floor.receiveShadow=true; root.add(floor);
+ const steel=new THREE.MeshPhysicalMaterial({color:0xdfe5e8,metalness:1,roughness:.28});
+ const teal=new THREE.MeshPhysicalMaterial({color:0x138f8e,metalness:.7,roughness:.3,clearcoat:.5});
+ const dark=new THREE.MeshPhysicalMaterial({color:0x2b3234,metalness:.9,roughness:.4});
+ const org=new THREE.MeshPhysicalMaterial({color:0xff7a1a,roughness:.5,clearcoat:.2});
+ function sh(m){m.castShadow=m.receiveShadow=true;return m}
+ const X=new THREE.Vector3(1,0,0);
+ // pomocník: Lathe podél osy X
+ function lathe(pts,mat){const g=new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[1],p[0])),56); const m=sh(new THREE.Mesh(g,mat)); m.rotation.z=-Math.PI/2; return m;}
+ // pružná čelisťová spojka
+ const jaw=new THREE.Group(); jaw.position.set(-2.1,0,0); root.add(jaw);
+ const hubA=lathe([[-1.5,0],[-1.5,.5],[-1.43,.58],[-.1,.58],[-.1,0]],teal); jaw.add(hubA);
+ const hubB=lathe([[.3,0],[.3,.58],[1.4,.58],[1.47,.5],[1.47,0]],teal); jaw.add(hubB);
+ function sector(r0,r1,a0,a1,len,mat){const s=new THREE.Shape(); s.absarc(0,0,r1,a0,a1,false); s.absarc(0,0,r0,a1,a0,true); s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:len,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:10}); g.rotateY(Math.PI/2); return sh(new THREE.Mesh(g,mat));}
+ const d2r=Math.PI/180;
+ for(let k=0;k<3;k++){
+  const a=k*120*d2r; const jA=sector(.3,.58,a-15*d2r,a+15*d2r,.4,teal); jA.position.x=-.1; jaw.add(jA);
+  const b=a+60*d2r; const jB=sector(.3,.58,b-15*d2r,b+15*d2r,.4,teal); jB.position.x=-.1; jaw.add(jB);
+ }
+ for(let k=0;k<6;k++){const a=(30+60*k)*d2r; const l=sector(.28,.575,a-11*d2r,a+11*d2r,.4,org); l.position.x=-.1; jaw.add(l);}
+ const ring=sh(new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.4,40),org)); ring.rotation.z=Math.PI/2; ring.position.x=.1; jaw.add(ring);
+ const shaftA=sh(new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.9,40),steel)); shaftA.rotation.z=Math.PI/2; shaftA.position.x=-1.95; jaw.add(shaftA);
+ const shaftB=sh(new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.9,40),steel)); shaftB.rotation.z=Math.PI/2; shaftB.position.x=1.95; jaw.add(shaftB);
+ [-.9,.95].forEach(x=>{const s=sh(new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.2,12),dark)); s.position.set(x,.62,0); jaw.add(s);});
+ // pevná objímková spojka
+ const rig=new THREE.Group(); rig.position.set(2.2,0,0); root.add(rig);
+ const half=(sign)=>{const s=new THREE.Shape(); s.absarc(0,0,.72,0,Math.PI,false); s.lineTo(-.32,0); s.absarc(0,0,.32,Math.PI,0,true); s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:2.0,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:32}); g.translate(0,0,-1); g.rotateY(Math.PI/2);
+  const m=sh(new THREE.Mesh(g,steel)); if(sign<0) m.rotation.x=Math.PI; return m;};
+ rig.add(half(1),half(-1));
+ [-.7,-.25,.25,.7].forEach(x=>{[1,-1].forEach(sg=>{const b=sh(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.16,6),dark)); b.position.set(x,sg*.8,0); rig.add(b);});});
+ const sA=sh(new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.9,40),steel)); sA.rotation.z=Math.PI/2; sA.position.x=-1.45; rig.add(sA);
+ const sB=sh(new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.9,40),steel)); sB.rotation.z=Math.PI/2; sB.position.x=1.45; rig.add(sB);
+ // prohnutý plech karoserie
+ const pg=new THREE.PlaneGeometry(4.4,2.2,60,30); const pp=pg.attributes.position;
+ for(let i=0;i<pp.count;i++){const x=pp.getX(i),y=pp.getY(i); pp.setZ(i,.55*Math.cos(x/4.4*Math.PI)*.8+.25*Math.cos(y/2.2*Math.PI)); }
+ pg.computeVertexNormals();
+ const panel=sh(new THREE.Mesh(pg,new THREE.MeshPhysicalMaterial({color:0x138f8e,metalness:.5,roughness:.22,clearcoat:1,clearcoatRoughness:.05,side:THREE.DoubleSide}))); panel.position.set(.2,.9,-2.5); panel.rotation.x=-.05; root.add(panel);
+ root.position.y=.1;
+ let tx=0,ty=0,mx=0,my=0;
+ addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;});
+ function layout(){const w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; const k=w/h<.9?1.9:(w/h<1.2?1.5:1.2); cam.position.set(0,5*k,11.6*k); cam.updateProjectionMatrix();}
+ addEventListener('resize',layout); layout();
+ const clock=new THREE.Clock();
+ function draw(){
+  const t=clock.getElapsedTime();
+  jaw.rotation.x=t*.9; rig.rotation.x=-t*.6;
+  mx+=(tx-mx)*.04; my+=(ty-my)*.04;
+  root.rotation.y=-.6+Math.sin(t*.2)*.15+mx*.3;
+  cam.lookAt(0,.2-my*.3,0);
+  renderer.render(scene,cam);
+ }
+ if(reduce){ jaw.rotation.x=.4; rig.rotation.x=-.2; root.rotation.y=-.6; cam.lookAt(0,.2,0); renderer.render(scene,cam); }
+ else{ renderer.setAnimationLoop(draw); }
+}
+</script>
+</body>
+</html>

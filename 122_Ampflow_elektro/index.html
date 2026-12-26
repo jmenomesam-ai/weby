@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ampflow – elektroinstalace, kamerové systémy, hromosvody | Valašské Meziříčí</title>
+<meta name="description" content="Bytové, domovní a průmyslové elektroinstalace, silnoproud i slaboproud, zabezpečovací a kamerové systémy, hromosvody, přípojky elektřiny a revize. Ampflow, Sokolská 488/81, Valašské Meziříčí.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#100f2b;--night2:#17163a;--violet:#2b2766;--glow:#ffc978;--cyan:#7fe3ff;--lilac:#b7b0ff;--text:#e9e7fb;--soft:#a7a3cc;--line:rgba(183,176,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.7 "Manrope",system-ui,sans-serif;color:var(--text);background:var(--night);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:6px}
+h1,h2,h3{font-family:"Syne",sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.02em}
+.demo{background:#0a0920;color:var(--soft);font-size:.8rem;text-align:center;padding:7px 14px;border-bottom:1px solid var(--line)}
+/* úvod: noční scéna přes celou obrazovku, text uprostřed nahoře */
+.hero{position:relative;height:min(100vh,960px);min-height:680px;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 50% 100%,#2b2766 0%,#17163a 45%,#0c0b24 100%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity 1.4s}
+.has3d #scene canvas{opacity:1}
+.has3d .fallback{display:none}
+.fallback{position:absolute;left:50%;bottom:6%;width:min(560px,86%);transform:translateX(-50%)}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(18px,4vw,56px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.25rem "Syne",sans-serif}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 18px 4px rgba(255,201,120,.6)}
+.top nav{display:flex;gap:4px}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;text-decoration:none;color:var(--soft);border-radius:30px;transition:color .2s,background .2s}
+.top nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.copy{position:absolute;z-index:4;left:50%;top:clamp(110px,15vh,160px);transform:translateX(-50%);width:min(900px,calc(100% - 36px));text-align:center}
+.copy .k{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--lilac)}
+.copy h1{font-size:clamp(2.4rem,5.4vw,4.8rem);margin:16px 0 18px;text-shadow:0 10px 40px rgba(10,9,32,.8)}
+.copy h1 span{color:var(--glow);text-shadow:0 0 30px rgba(255,201,120,.45)}
+.copy p{color:#cfcbef;max-width:36em;margin:0 auto;font-size:1.08rem}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:40px;font:600 1rem "Manrope",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:box-shadow .3s,background .3s,transform .3s}
+.btn-g{background:var(--glow);color:#1c1530;box-shadow:0 0 0 0 rgba(255,201,120,0)}
+.btn-g:hover{box-shadow:0 0 34px 4px rgba(255,201,120,.45);transform:translateY(-1px)}
+.btn-o{border-color:var(--line);color:var(--text);background:rgba(23,22,58,.55);backdrop-filter:blur(8px)}
+.btn-o:hover{border-color:var(--lilac)}
+/* služby */
+.svc{position:relative;padding:clamp(80px,10vw,140px) clamp(18px,5vw,72px);background:linear-gradient(180deg,#0c0b24 0%,var(--night) 100%)}
+.svc .in{max-width:1180px;margin:0 auto}
+.svc .head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:60px}
+.svc h2,.contact h2{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.svc .head p{color:var(--soft);max-width:28em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,5vw,80px)}
+.item{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:28px 0;border-top:1px solid var(--line)}
+.item:nth-child(even){transform:translateY(46px)}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:9px;background:var(--cyan);box-shadow:0 0 16px 3px rgba(127,227,255,.5)}
+.item:nth-child(3n+2) .dot{background:var(--glow);box-shadow:0 0 16px 3px rgba(255,201,120,.5)}
+.item:nth-child(3n) .dot{background:var(--lilac);box-shadow:0 0 16px 3px rgba(183,176,255,.5)}
+.item h3{font-size:1.5rem}
+.item p{color:var(--soft);margin-top:6px}
+/* kontakt */
+.contact{padding:clamp(100px,12vw,160px) clamp(18px,5vw,72px) clamp(80px,10vw,130px)}
+.contact .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.phone{display:block;font:600 clamp(2.2rem,4.8vw,3.8rem)/1.1 "Syne",sans-serif;text-decoration:none;color:var(--glow);margin:22px 0 26px;white-space:nowrap;text-shadow:0 0 30px rgba(255,201,120,.3)}
+.phone:hover{color:#fff}
+.cl{display:grid;gap:14px}
+.cl div{padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(43,39,102,.25)}
+.cl small{display:block;color:var(--soft);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.cl a{text-underline-offset:4px}
+form{display:grid;gap:14px;padding:clamp(24px,3vw,40px);border-radius:24px;background:linear-gradient(160deg,rgba(43,39,102,.55),rgba(23,22,58,.6));border:1px solid var(--line)}
+form h3{font-size:1.8rem}
+label{display:grid;gap:6px;font-size:.9rem;color:var(--soft)}
+input,textarea{font:400 1rem "Manrope",sans-serif;color:var(--text);background:rgba(12,11,36,.7);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:50px}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(127,227,255,.2)}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start}
+form small{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:24px clamp(18px,5vw,72px) 100px;color:var(--soft);font-size:.86rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;z-index:50;right:16px;bottom:16px;display:none;align-items:center;min-height:56px;padding:0 26px;border-radius:40px;background:var(--glow);color:#1c1530;font-weight:700;text-decoration:none;box-shadow:0 0 30px 2px rgba(255,201,120,.4)}
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero{height:auto;min-height:0;padding-bottom:0;display:flex;flex-direction:column}
+  .copy{position:relative;left:auto;top:auto;transform:none;margin:96px auto 0;width:calc(100% - 36px)}
+  #scene{position:relative;height:min(62vh,520px);min-height:360px;inset:auto}
+  .svc .head,.grid,.contact .in{grid-template-columns:1fr}
+  .item:nth-child(even){transform:none}
+  .fab{display:inline-flex}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Ampflow - elektro – návrh k nezávaznému posouzení</div>
+<header class="hero">
+  <div class="top">
+    <a class="logo" href="#"><i aria-hidden="true"></i>Ampflow</a>
+    <nav aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="copy">
+    <div class="k">Elektro · Valašské Meziříčí</div>
+    <h1>Světlo doma, <span>klid v&nbsp;noci</span></h1>
+    <p>Bytové, domovní i průmyslové elektroinstalace. Silnoproud i slaboproud, zabezpečovací a kamerové systémy, hromosvody, přípojky elektřiny a revize.</p>
+    <div class="acts"><a class="btn btn-g" href="tel:+420773300508">Zavolat 773 300 508</a><a class="btn btn-o" href="#sluzby">Co děláme</a></div>
+  </div>
+  <div id="scene" aria-hidden="true">
+    <svg class="fallback" viewBox="0 0 560 260"><ellipse cx="280" cy="245" rx="260" ry="14" fill="#2b2766"/><rect x="150" y="110" width="260" height="130" rx="10" fill="#e4e2f2"/><rect x="140" y="98" width="280" height="16" rx="6" fill="#4b468f"/><rect x="180" y="140" width="60" height="50" rx="4" fill="#ffc978"/><rect x="320" y="140" width="60" height="50" rx="4" fill="#ffc978"/><path d="M410 120l110 120H410z" fill="#7fe3ff" opacity=".18"/><rect x="398" y="112" width="26" height="12" rx="6" fill="#fff"/></svg>
+  </div>
+</header>
+
+<main>
+<section class="svc" id="sluzby">
+  <div class="in">
+    <div class="head"><h2>Elektřina, která funguje a hlídá</h2><p>Zabýváme se bytovými, domovními a průmyslovými elektroinstalacemi – od přípojky až po kamery.</p></div>
+    <div class="grid">
+      <div class="item"><span class="dot"></span><div><h3>Elektroinstalace</h3><p>Bytové, domovní a průmyslové.</p></div></div>
+      <div class="item"><span class="dot"></span><div><h3>Silnoproud i slaboproud</h3><p>Rozvody pro energii i pro signál.</p></div></div>
+      <div class="item"><span class="dot"></span><div><h3>Zabezpečovací systémy</h3><p>Zabezpečení domu, bytu i provozu.</p></div></div>
+      <div class="item"><span class="dot"></span><div><h3>Kamerové systémy</h3><p>Návrh a montáž kamerového systému.</p></div></div>
+      <div class="item"><span class="dot"></span><div><h3>Hromosvody</h3><p>Ochrana budovy před bleskem.</p></div></div>
+      <div class="item"><span class="dot"></span><div><h3>Přípojky elektřiny a revize</h3><p>Přípojky elektřiny a revize elektroinstalací.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="in">
+    <div>
+      <h2>Domluvme se</h2>
+      <a class="phone" href="tel:+420773300508">+420 773 300 508</a>
+      <div class="cl">
+        <div><small>E-mail</small><a href="mailto:ampflowsro@gmail.com">ampflowsro@gmail.com</a></div>
+        <div><small>Adresa</small>Sokolská 488/81, 757 01 Valašské Meziříčí · <a href="https://mapy.cz/zakladni?q=Sokolsk%C3%A1%20488%2F81%2C%20757%2001%20Vala%C5%A1sk%C3%A9%20Mezi%C5%99%C3%AD%C4%8D%C3%AD" target="_blank" rel="noopener">Mapy.cz</a></div>
+      </div>
+    </div>
+    <form id="f">
+      <h3>Poptávka</h3>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Co potřebujete<textarea name="zprava" required placeholder="Např. kamerový systém k rodinnému domu…"></textarea></label>
+      <button class="btn btn-g" type="submit">Odeslat poptávku</button>
+      <small>Po odeslání se otevře váš e-mail s připravenou zprávou.</small>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Ampflow – elektro · Sokolská 488/81, Valašské Meziříčí</span><span>Návrh webu k nezávaznému posouzení</span></footer>
+<a class="fab" href="tel:+420773300508">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);
+location.href='mailto:ampflowsro@gmail.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent('Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava'));});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+if(hasGL()){try{init();}catch(e){console.warn(e);}}
+function init(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.85;r.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(r.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r),0.04).texture;scene.environmentIntensity=0.05;
+  const cam=new THREE.PerspectiveCamera(32,1,0.1,80);
+  const moon=new THREE.DirectionalLight(0x8a8fff,0.55);moon.position.set(-5,8,3);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);moon.shadow.radius=8;Object.assign(moon.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(moon);
+  scene.add(new THREE.HemisphereLight(0x3b3880,0x0a0920,0.35));
+  const W=new THREE.Group();scene.add(W);
+  const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;W.add(o);return o;};
+  const ground=add(new THREE.CylinderGeometry(4.2,4.3,0.2,96),new THREE.MeshStandardMaterial({color:0x1c1a45,roughness:0.9}),0,-0.1,0);
+  const lawn=add(new THREE.CylinderGeometry(4.0,4.0,0.02,96),new THREE.MeshStandardMaterial({color:0x1e2f3b,roughness:1}),0,0.01,0);
+  const wallM=new THREE.MeshPhysicalMaterial({color:0xb4b0d8,roughness:0.6});
+  const darkM=new THREE.MeshPhysicalMaterial({color:0x2f2b66,roughness:0.4,clearcoat:0.6});
+  // moderní dům s plochou střechou
+  add(new RoundedBoxGeometry(3.0,1.5,1.9,5,0.06),wallM,-0.3,0.76,0);
+  add(new RoundedBoxGeometry(1.7,1.2,1.7,5,0.06),wallM,1.45,0.62,0.1);
+  add(new RoundedBoxGeometry(3.2,0.12,2.1,4,0.05),darkM,-0.3,1.56,0);
+  add(new RoundedBoxGeometry(1.86,0.12,1.86,4,0.05),darkM,1.45,1.28,0.1);
+  // okna se světlem
+  const winM=new THREE.MeshStandardMaterial({color:0x3a2410,emissive:0xff9a3c,emissiveIntensity:1.15});
+  const wins=[[-1.25,0.85,0.96,0.6,0.7],[-0.2,0.85,0.96,0.8,0.7],[0.75,0.98,0.96,0.4,0.36],[1.45,0.55,0.96,0.9,0.6]];
+  wins.forEach(([x,y,z,w,h])=>{add(new RoundedBoxGeometry(w,h,0.04,2,0.015),winM,x,y,z);});
+  const glowL=new THREE.PointLight(0xffb05a,6,5,2);glowL.position.set(-0.6,0.9,1.6);scene.add(glowL);
+  const door=add(new RoundedBoxGeometry(0.42,0.85,0.05,2,0.02),darkM,0.55,0.43,0.97);
+  // hromosvod: jímač a svod
+  const rodM=new THREE.MeshPhysicalMaterial({color:0xc8c6d8,metalness:1,roughness:0.3});
+  add(new THREE.CylinderGeometry(0.018,0.018,0.9,10),rodM,-1.5,2.07,-0.5);
+  add(new THREE.SphereGeometry(0.04,16,12),rodM,-1.5,2.53,-0.5);
+  add(new THREE.CylinderGeometry(0.012,0.012,1.56,8),rodM,-1.81,0.8,0.86);
+  // přípojkový pilíř s elektroměrem
+  add(new RoundedBoxGeometry(0.5,0.9,0.36,3,0.05),new THREE.MeshPhysicalMaterial({color:0xb9b6d6,roughness:0.55}),2.8,0.45,1.5);
+  const meterGlow=new THREE.MeshStandardMaterial({color:0x7fe3ff,emissive:0x7fe3ff,emissiveIntensity:0.9});
+  add(new RoundedBoxGeometry(0.28,0.14,0.02,2,0.01),meterGlow,2.8,0.62,1.69);
+  // kamera na rohu domu
+  const camG=new THREE.Group();camG.position.set(1.18,1.05,1.0);W.add(camG);
+  const mount=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.08,0.06,24),new THREE.MeshPhysicalMaterial({color:0xf2f1fa,roughness:0.3,clearcoat:1}));mount.rotation.x=Math.PI/2;camG.add(mount);
+  const head=new THREE.Group();head.position.set(0,-0.02,0.14);camG.add(head);
+  const bodyPts=[[0,-0.2],[0.07,-0.2],[0.085,-0.17],[0.085,0.14],[0.075,0.18],[0,0.18]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const cbody=new THREE.Mesh(new THREE.LatheGeometry(bodyPts,40),new THREE.MeshPhysicalMaterial({color:0xf5f4fb,roughness:0.25,clearcoat:1}));cbody.rotation.x=Math.PI/2;cbody.castShadow=true;head.add(cbody);
+  const lens=new THREE.Mesh(new THREE.CircleGeometry(0.06,32),new THREE.MeshStandardMaterial({color:0x0b0a1e,emissive:0x2a8cff,emissiveIntensity:0.4}));lens.position.z=0.181;head.add(lens);
+  const led=new THREE.Mesh(new THREE.SphereGeometry(0.012,12,8),new THREE.MeshBasicMaterial({color:0xff5577}));led.position.set(0.05,0.05,0.18);head.add(led);
+  const coneG=new THREE.ConeGeometry(1.0,3.2,48,1,true);coneG.translate(0,-1.6,0);coneG.rotateX(-Math.PI/2);
+  const cone=new THREE.Mesh(coneG,new THREE.MeshBasicMaterial({color:0x7fe3ff,transparent:true,opacity:0.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));cone.position.z=0.18;head.add(cone);
+  head.rotation.x=0.42;
+  const spot=new THREE.SpotLight(0x9feeff,3,6,0.32,0.7,1.5);spot.position.set(0,0,0.2);head.add(spot);const st=new THREE.Object3D();st.position.set(0,0,3);head.add(st);spot.target=st;
+  // stromy
+  const treeM=new THREE.MeshStandardMaterial({color:0x1b2c3c,roughness:0.85});
+  for(const [x,z,s] of [[-3.1,-0.9,1],[-2.7,1.3,0.75],[2.9,-1.4,0.9]]){const tr=new THREE.Group();tr.position.set(x,0,z);tr.scale.setScalar(s);W.add(tr);const c=new THREE.Mesh(new THREE.SphereGeometry(0.55,32,24),treeM);c.scale.y=1.4;c.position.y=1.2;c.castShadow=true;tr.add(c);const t=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.08,0.6,12),new THREE.MeshStandardMaterial({color:0x2a2440}));t.position.y=0.3;tr.add(t);}
+  // hvězdy
+  const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<500;i++){const th=Math.random()*Math.PI*2,ph=Math.random()*1.2;const R=30;sp.push(Math.cos(th)*Math.sin(ph)*R,Math.cos(ph)*R*0.8+2,Math.sin(th)*Math.sin(ph)*R-10);}
+  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xd8d4ff,size:0.07,transparent:true,opacity:0.8}));scene.add(stars);
+  // jiskra na jímači
+  const spark=new THREE.PointLight(0xb7b0ff,0,3,2);spark.position.set(-1.5,2.6,-0.5);W.add(spark);
+
+  let tx=0,ty=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  let mobile=false;
+  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;mobile=w<900;
+    if(mobile){cam.position.set(0,3.2,10.5/Math.max(0.75,Math.min(1,w/h)));cam.lookAt(0,0.9,0);}else{cam.position.set(0,2.6,14.5);cam.lookAt(0,2.9,0);}
+    cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=reduce?2:clock.getElapsedTime();mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    W.rotation.y=-0.32+Math.sin(t*0.12)*0.12+mx*0.35;
+    W.position.y=mobile?0:-0.2;
+    head.rotation.y=Math.sin(t*0.5)*0.55;
+    led.visible=reduce||Math.sin(t*4)>0;
+    spark.intensity=Math.max(0,Math.sin(t*0.7)-0.95)*60;
+    stars.rotation.y=t*0.005;
+    r.render(scene,cam);
+  }
+  if(reduce){frame();document.body.classList.add('has3d');return;}
+  r.setAnimationLoop(frame);requestAnimationFrame(()=>document.body.classList.add('has3d'));
+}
+</script>
+</body>
+</html>

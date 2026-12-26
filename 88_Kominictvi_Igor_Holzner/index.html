@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kominictví Igor Holzner – kontroly komínů a měření emisí | Staré Město</title>
+<meta name="description" content="Autorizované měření účinnosti malých spalovacích zdrojů a vypouštěných látek, kontroly spalinových cest, čištění a kolaudace komínů. Staré Město.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#122848;--blue:#2459a8;--blue2:#5b8fd6;--sky:#dce9f8;--paper:#f4f8fc;--mute:#5a6b84;--line:#b9cde6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 "Karla",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.strip{background:var(--ink);color:#c9daf0;font-size:13px;text-align:center;padding:7px 14px}
+header{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 19px/1.1 "Space Grotesk",sans-serif}
+.logo svg{width:38px;height:38px}
+.logo small{display:block;font:500 12px "Karla",sans-serif;color:var(--mute);letter-spacing:.08em}
+header a.t{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border:1.5px solid var(--blue);color:var(--blue);border-radius:30px;text-decoration:none;font-weight:600}
+header a.t:hover{background:var(--blue);color:#fff}
+.hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.15fr 460px .75fr;gap:44px;align-items:center;padding:40px clamp(18px,4vw,40px) 80px}
+.over{font:500 13px "Space Grotesk",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+h1{font:500 clamp(38px,4.2vw,58px)/1.06 "Space Grotesk",sans-serif;letter-spacing:-.025em;margin:16px 0 18px}
+h1 span{color:var(--blue)}
+.hero p{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:30px;font:600 16px "Karla",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.b.p{background:var(--blue);color:#fff}.b.p:hover{background:var(--ink)}
+.b.s{background:var(--sky);color:var(--ink)}.b.s:hover{background:#c8dbf2}
+.port{position:relative;width:460px;height:460px;max-width:100%}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff 0%,#e7f0fa 55%,#cfe0f4 100%);box-shadow:0 0 0 1px var(--line),0 0 0 14px var(--paper),0 0 0 15px var(--line),0 40px 80px rgba(18,40,72,.15);overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#scene.gl .fallback{display:none}
+.ticks{position:absolute;inset:-34px;pointer-events:none}
+.notes{display:grid;gap:26px}
+.note{position:relative;padding-left:22px;border-left:1.5px solid var(--blue)}
+.note b{display:block;font:500 15px "Space Grotesk",sans-serif;color:var(--blue)}
+.note span{font-size:15px;color:var(--mute)}
+.sec{max-width:1240px;margin:0 auto;padding:90px clamp(18px,4vw,40px)}
+h2{font:500 clamp(32px,3.6vw,46px)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+h2 span{color:var(--blue)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:46px}
+.svc article{text-align:center;padding:0 6px}
+.ring{width:150px;height:150px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);position:relative;transition:transform .35s}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;border:1.5px dashed var(--blue2);opacity:.6}
+.svc article:hover .ring{transform:rotate(-8deg) scale(1.04)}
+.ring svg{width:62px;height:62px}
+.svc h3{font:500 20px/1.25 "Space Grotesk",sans-serif}
+.svc p{color:var(--mute);font-size:15.5px;margin-top:8px}
+.wide{background:var(--ink);color:#e3edf9}
+.wide .sec{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.wide h2 span{color:#8fb7ee}
+.wide p{color:#b4c6de;margin-top:18px}
+.gauge{width:100%;max-width:440px;justify-self:center}
+.ctc{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
+.tel{display:inline-block;font:500 clamp(34px,4.2vw,54px)/1.1 "Space Grotesk",sans-serif;color:var(--blue);text-decoration:none;letter-spacing:-.02em;padding:4px 0}
+.tel:hover{color:var(--ink)}
+.cl{margin-top:26px;display:grid;gap:18px}
+.cl div{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}
+.cl svg{width:22px;height:22px;margin-top:4px}
+.cl a{display:inline-block;min-height:44px;padding:4px 0;color:var(--blue)}
+form{background:#fff;border-radius:24px;padding:34px;box-shadow:0 0 0 1px var(--line)}
+label{display:block;font-weight:600;font-size:14px;margin-top:14px}
+input,textarea{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:48px}
+input:focus,textarea:focus{border-color:var(--blue);outline:none}
+textarea{min-height:110px;resize:vertical}
+form .b{width:100%;margin-top:20px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 18px 96px;border-top:1px solid var(--line)}
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:20;min-height:56px;padding:0 24px;border-radius:30px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;align-items:center;box-shadow:0 12px 28px rgba(36,89,168,.4)}
+@media (max-width:1180px){.hero{grid-template-columns:1fr 440px}.port{width:440px;height:440px}.notes{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;justify-items:center}.hero>div:first-child{text-align:left;justify-self:stretch}.svc{grid-template-columns:1fr 1fr}.wide .sec,.ctc{grid-template-columns:1fr;gap:34px}}
+@media (max-width:760px){
+ .fab{display:inline-flex}header a.t{display:none}
+ .port{width:min(84vw,400px);height:min(84vw,400px)}.ticks{inset:-22px}
+ .notes{grid-template-columns:1fr;justify-self:stretch}
+ .svc{grid-template-columns:1fr;gap:40px}
+ form{padding:22px}.sec{padding:70px 18px}
+}
+.logo{min-height:44px}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Kominictví - Igor Holzner – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#2459a8" stroke-width="1.5"/><path d="M14 30V14h12v16" fill="none" stroke="#122848" stroke-width="2"/><path d="M12 14h16" stroke="#122848" stroke-width="2"/><circle cx="23" cy="9" r="2.4" fill="#5b8fd6"/></svg><span>Kominictví Igor Holzner<small>Staré Město</small></span></a>
+ <a class="t" href="tel:+420776170240">+420 776 170 240</a>
+</header>
+
+<section class="hero">
+ <div>
+  <div class="over">Kominictví · měření emisí</div>
+  <h1>Komín v pořádku, <span>změřeno</span> a čisté.</h1>
+  <p>Autorizované měření účinnosti malých spalovacích zdrojů a vypouštěných látek, kontroly spalinových cest, čištění a kolaudace komínů.</p>
+  <div class="btns"><a class="b p" href="tel:+420776170240">Objednat kontrolu</a><a class="b s" href="#sluzby">Co děláme</a></div>
+ </div>
+ <div class="port">
+  <svg class="ticks" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2459a8" stroke-width=".25"><circle cx="50" cy="50" r="49.6" fill="none" stroke="#b9cde6"/></g><g id="tk" stroke="#2459a8" stroke-width=".3"></g></svg>
+  <div class="disc">
+   <div id="scene" aria-label="3D model komína na střeše se sondou měřicího přístroje a stoupajícími prstenci spalin">
+    <div class="fallback"><svg viewBox="0 0 200 200" width="70%" aria-hidden="true"><path d="M20 160l80-50 80 50" fill="#c8d9ef"/><rect x="110" y="60" width="34" height="80" rx="4" fill="#fff" stroke="#2459a8" stroke-width="2"/><rect x="104" y="52" width="46" height="10" rx="3" fill="#122848"/><ellipse cx="127" cy="36" rx="16" ry="5" fill="none" stroke="#5b8fd6" stroke-width="3"/></svg></div>
+   </div>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="note"><b>Měření účinnosti</b><span>malých spalovacích zdrojů</span></div>
+  <div class="note"><b>Vypouštěné látky</b><span>autorizované měření</span></div>
+  <div class="note"><b>Spalinové cesty</b><span>kontrola, čištění, kolaudace</span></div>
+ </div>
+</section>
+
+<section class="sec" id="sluzby">
+ <h2>Co pro vás <span>uděláme</span></h2>
+ <div class="svc">
+  <article><div class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="#2459a8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 44a20 20 0 1 1 40 0"/><path d="M32 44l10-14"/><circle cx="32" cy="44" r="3" fill="#2459a8"/></svg></div><h3>Měření účinnosti</h3><p>Autorizované měření účinnosti malých spalovacích zdrojů.</p></article>
+  <article><div class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="#2459a8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="32" cy="20" rx="12" ry="4"/><ellipse cx="34" cy="34" rx="9" ry="3"/><ellipse cx="32" cy="46" rx="6" ry="2"/></svg></div><h3>Vypouštěné látky</h3><p>Měření látek, které spalovací zdroj vypouští.</p></article>
+  <article><div class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="#2459a8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="24" y="12" width="16" height="42" rx="3"/><circle cx="32" cy="26" r="5"/><path d="M36 30l7 7"/></svg></div><h3>Kontrola spalinových cest</h3><p>Prohlédneme komín i kouřovod, aby byl provoz bezpečný.</p></article>
+  <article><div class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="#2459a8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M32 8v34"/><circle cx="32" cy="46" r="8"/><path d="M24 46h16M32 38v16M26 40l12 12M38 40L26 52"/></svg></div><h3>Čištění a kolaudace</h3><p>Čištění komínů a kolaudace nových spalinových cest.</p></article>
+ </div>
+</section>
+
+<div class="wide">
+ <section class="sec">
+  <svg class="gauge" viewBox="0 0 400 260" aria-hidden="true"><path d="M50 220a150 150 0 0 1 300 0" fill="none" stroke="#2a4670" stroke-width="22" stroke-linecap="round"/><path d="M50 220a150 150 0 0 1 240-120" fill="none" stroke="#5b8fd6" stroke-width="22" stroke-linecap="round"/><g stroke="#8fb7ee" stroke-width="2"><path d="M200 52v18M95 95l12 12M305 95l-12 12M58 160l16 6M342 160l-16 6"/></g><path d="M200 220L268 120" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="220" r="12" fill="#fff"/></svg>
+  <div>
+   <h2>Měření, na které se <span>dá spolehnout</span></h2>
+   <p>Měření účinnosti malých spalovacích zdrojů a vypouštěných látek provádíme autorizovaně. Zavolejte a domluvíme si termín, který vám bude vyhovovat.</p>
+   <div class="btns"><a class="b p" href="tel:+420776170240">Domluvit termín</a></div>
+  </div>
+ </section>
+</div>
+
+<section class="sec" id="kontakt">
+ <h2>Kontakt</h2>
+ <div class="ctc">
+  <div>
+   <a class="tel" href="tel:+420776170240">+420 776 170 240</a>
+   <div class="cl">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#2459a8" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:holzner@email.cz">holzner@email.cz</a></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#2459a8" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Na Vyhlídce 1159, 686 03 Staré Město<br><a href="https://mapy.cz/zakladni?q=Na%20Vyhl%C3%ADdce%201159%2C%20686%2003%20Star%C3%A9%20M%C4%9Bsto" target="_blank" rel="noopener">Otevřít na Mapy.cz →</a></span></div>
+   </div>
+  </div>
+  <form id="poptavka">
+   <h3 style="font:500 24px 'Space Grotesk',sans-serif">Objednávka kontroly nebo měření</h3>
+   <label for="jm">Jméno</label><input id="jm" name="jmeno" autocomplete="name" required>
+   <label for="tl">Telefon</label><input id="tl" name="telefon" type="tel" autocomplete="tel">
+   <label for="zp">Co potřebujete</label><textarea id="zp" name="zprava" required placeholder="Např. kontrola komína u rodinného domu, měření kotle…"></textarea>
+   <button class="b p" type="submit">Odeslat</button>
+  </form>
+ </div>
+</section>
+<footer>Kominictví – Igor Holzner · Na Vyhlídce 1159, 686 03 Staré Město</footer>
+<a class="fab" href="tel:+420776170240">Zavolat</a>
+
+<script>
+(function(){var g=document.getElementById('tk'),s='';for(var i=0;i<72;i++){var a=i/72*Math.PI*2,r1=i%6?48.4:47,r2=49.6;s+='<line x1="'+(50+Math.cos(a)*r1).toFixed(2)+'" y1="'+(50+Math.sin(a)*r1).toFixed(2)+'" x2="'+(50+Math.cos(a)*r2).toFixed(2)+'" y2="'+(50+Math.sin(a)*r2).toFixed(2)+'"/>';}g.innerHTML=s;})();
+document.getElementById('poptavka').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target;
+ var body='Jméno: '+f.jmeno.value+'\nTelefon: '+f.telefon.value+'\n\n'+f.zprava.value;
+ location.href='mailto:holzner@email.cz?subject='+encodeURIComponent('Objednávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){}
+if(renderer){
+ host.classList.add('gl');
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<768?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+ const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(-4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=8;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});scene.add(sun);
+ const V=(x,y)=>new THREE.Vector2(x,y);
+ const world=new THREE.Group();scene.add(world);
+ // roof: two slanted slabs with tiles texture
+ function roofTex(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#2f4f7f';g.fillRect(0,0,256,256);
+  for(let r=0;r<8;r++)for(let k=0;k<9;k++){g.fillStyle=`hsl(214,${36+Math.random()*8}%,${30+Math.random()*6}%)`;g.beginPath();g.roundRect(k*32-(r%2?16:0)+1,r*32+1,30,30,[0,0,12,12]);g.fill();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2);return t;}
+ const roofM=new THREE.MeshStandardMaterial({map:roofTex(),roughness:.6});
+ const slabG=new RoundedBoxGeometry(4.2,.14,2.6,3,.05);
+ const s1=new THREE.Mesh(slabG,roofM);s1.rotation.x=.55;s1.position.set(0,0,1.08);s1.receiveShadow=true;s1.castShadow=true;world.add(s1);
+ const s2=new THREE.Mesh(slabG,roofM);s2.rotation.x=-.55;s2.position.set(0,0,-1.08);s2.receiveShadow=true;world.add(s2);
+ const ridge=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,4.3,24),new THREE.MeshStandardMaterial({color:0x223a60,roughness:.5}));ridge.rotation.z=Math.PI/2;ridge.position.y=.62;world.add(ridge);
+ // chimney
+ const stackM=new THREE.MeshPhysicalMaterial({color:0xf4f7fb,roughness:.7});
+ const stack=new THREE.Mesh(new RoundedBoxGeometry(.8,2.0,.8,4,.06),stackM);stack.position.set(.9,.95,.55);stack.castShadow=true;stack.receiveShadow=true;world.add(stack);
+ const capM=new THREE.MeshStandardMaterial({color:0x122848,roughness:.35,metalness:.3});
+ const cap=new THREE.Mesh(new RoundedBoxGeometry(1.0,.14,1.0,4,.05),capM);cap.position.set(.9,2.0,.55);cap.castShadow=true;world.add(cap);
+ const steel=new THREE.MeshStandardMaterial({color:0xd5dde8,metalness:1,roughness:.2});
+ const liner=new THREE.Mesh(new THREE.LatheGeometry([V(0,0),V(.2,0),V(.2,.5),V(.23,.52),V(.23,.6),V(.19,.6),V(.19,.05),V(0,.05)],48),steel);liner.position.set(.9,2.05,.55);liner.castShadow=true;world.add(liner);
+ // probe and cable to analyzer
+ const probeC=new THREE.CatmullRomCurve3([new THREE.Vector3(.98,2.9,.55),new THREE.Vector3(.98,2.5,.55),new THREE.Vector3(1.05,2.35,.6)]);
+ const probe=new THREE.Mesh(new THREE.TubeGeometry(probeC,20,.025,10,false),steel);world.add(probe);
+ const cableC=new THREE.CatmullRomCurve3([new THREE.Vector3(.98,2.9,.55),new THREE.Vector3(1.1,3.25,.6),new THREE.Vector3(1.7,3.1,.9),new THREE.Vector3(2.1,2.3,1.3)]);
+ const cable=new THREE.Mesh(new THREE.TubeGeometry(cableC,60,.035,12,false),new THREE.MeshPhysicalMaterial({color:0x2459a8,roughness:.4,clearcoat:.5}));cable.castShadow=true;world.add(cable);
+ const dev=new THREE.Group();dev.position.set(2.15,1.9,1.35);world.add(dev);
+ const body=new THREE.Mesh(new RoundedBoxGeometry(.62,1.0,.2,5,.09),new THREE.MeshPhysicalMaterial({color:0xfafcff,roughness:.35,clearcoat:.6}));body.castShadow=true;dev.add(body);
+ const sc=document.createElement('canvas');sc.width=256;sc.height=192;const sg=sc.getContext('2d');
+ const scT=new THREE.CanvasTexture(sc);scT.colorSpace=THREE.SRGBColorSpace;
+ const screen=new THREE.Mesh(new THREE.PlaneGeometry(.46,.34),new THREE.MeshBasicMaterial({map:scT,toneMapped:false}));screen.position.set(0,.2,.101);dev.add(screen);
+ for(let i=0;i<3;i++){const bt=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.03,24),capM);bt.rotation.x=Math.PI/2;bt.position.set(-.15+i*.15,-.22,.1);dev.add(bt);}
+ function drawScreen(t){sg.fillStyle='#0f2340';sg.fillRect(0,0,256,192);sg.strokeStyle='#2d5a96';sg.lineWidth=1;for(let y=40;y<192;y+=36){sg.beginPath();sg.moveTo(12,y);sg.lineTo(244,y);sg.stroke();}
+  sg.strokeStyle='#8fd0ff';sg.lineWidth=4;sg.beginPath();for(let x=12;x<=244;x+=4){const y=110+Math.sin(x*.05+t*2)*22*Math.sin(t*.7+x*.01)+Math.sin(x*.13+t)*6;x===12?sg.moveTo(x,y):sg.lineTo(x,y);}sg.stroke();
+  sg.fillStyle='#8fd0ff';sg.beginPath();sg.arc(232,24,7,0,7);sg.fill();scT.needsUpdate=true;}
+ // smoke rings
+ const rings=[];const rm=()=>new THREE.MeshPhysicalMaterial({color:0xaec4e2,roughness:1,transparent:true,opacity:.4,depthWrite:false});
+ for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.2,.045,16,48),rm());r.rotation.x=Math.PI/2;world.add(r);rings.push(r);}
+ world.rotation.y=-.5;
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ new ResizeObserver(size).observe(host);size();
+ function pose(t){world.rotation.y=-.55+Math.sin(t*.22)*.25+mx*.4;cam.position.set(0,4.4-my,10.5);cam.lookAt(.4,1.55,0);
+  rings.forEach((r,i)=>{const u=((t*.18)+i/4)%1;r.position.set(.9+u*.35,2.7+u*1.5,.55);r.scale.setScalar(.8+u*1.3);r.material.opacity=.45*Math.sin(u*Math.PI);});
+  dev.rotation.y=-.4+Math.sin(t*.5)*.08;dev.position.y=1.9+Math.sin(t*.8)*.05;drawScreen(t);}
+ if(reduce){pose(1);renderer.render(scene,cam);}
+ else{const clk=new THREE.Clock();renderer.setAnimationLoop(()=>{pose(clk.getElapsedTime());renderer.render(scene,cam);});}
+}
+</script>
+</body>
+</html>

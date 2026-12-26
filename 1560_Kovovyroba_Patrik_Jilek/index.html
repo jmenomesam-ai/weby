@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kovovýroba Patrik Jílek – ocelové dveře, brány, schodiště a nábytek | Lipník nad Bečvou</title>
+<meta name="description" content="Zakázková kovovýroba: ocelové dveře, brány, schodiště, konstrukce a industriální nábytek ze dřeva a kovu. Lipník nad Bečvou, tel. +420 608 801 123.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--forest:#1d3b2a;--moss:#5d8a48;--sage:#d4e3c8;--cream:#f4f1e3;--wood:#b07a45;--ink:#1e2a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Mulish',system-ui,sans-serif;font-size:1.06rem;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Gelasio',Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:6px}
+.strip{background:var(--forest);color:#e1efd5;text-align:center;font-size:.78rem;padding:.55rem 1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,5vw,4rem)}
+.brand{font:700 1.2rem 'Gelasio',serif;text-decoration:none;color:var(--forest)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.6rem;border-radius:999px;background:var(--forest);color:#fff;font:800 1rem 'Mulish',sans-serif;text-decoration:none;border:2px solid var(--forest);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--moss);border-color:var(--moss)}
+.btn.o{background:transparent;color:var(--forest)}
+.btn.o:hover{background:var(--sage);color:var(--forest);border-color:var(--forest)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:1400px;margin:0 auto;padding:.5rem clamp(1rem,5vw,4rem) 4rem;min-height:calc(100svh - 120px)}
+.stage{position:relative}
+.blob{position:relative;aspect-ratio:1/.92;border-radius:58% 42% 55% 45% / 48% 58% 42% 52%;background:radial-gradient(circle at 35% 30%,#e8f1dc,#b9d3a5 60%,#8fb47b);overflow:hidden;box-shadow:0 40px 80px -45px rgba(29,59,42,.7)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%}
+.fallback{display:none;position:absolute;inset:22%;width:56%;height:56%}
+#scene.nogl .fallback{display:block}
+.leaf{position:absolute;right:-30px;top:-20px;width:160px;opacity:.25;color:var(--moss)}
+.badge{position:absolute;left:2%;top:4%;z-index:3;background:var(--cream);border-radius:22px;padding:.7rem 1.1rem;font-size:.9rem;font-weight:800;color:var(--forest);box-shadow:0 14px 30px -14px rgba(29,59,42,.6);max-width:15rem;line-height:1.3}
+.badge b{display:block;font:700 1.6rem 'Gelasio',serif}
+.eyebrow{font-weight:800;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--moss);margin:0 0 1rem}
+h1{font-size:clamp(2.2rem,4.6vw,3.8rem);margin-bottom:1.2rem;color:var(--forest)}
+h1 em{color:var(--moss)}
+.lead{font-size:1.15rem;max-width:32rem;margin:0 0 1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:.8rem;color:var(--forest)}
+.sub{max-width:38rem;margin:0 0 2.5rem}
+.mason{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{padding:1.8rem 1.5rem;background:var(--sage);border-radius:34px 18px 34px 18px;position:relative}
+.card:nth-child(2){background:#e9efd9;border-radius:18px 34px 18px 34px;margin-top:2rem}
+.card:nth-child(3){background:#c3d9b2}
+.card:nth-child(4){background:#c3d9b2;margin-top:-1rem;border-radius:18px 34px 18px 34px}
+.card:nth-child(5){background:var(--forest);color:#e7f1da;margin-top:1rem}
+.card:nth-child(5) h3{color:#fff}
+.card:nth-child(6){background:#e9efd9;border-radius:34px 18px 34px 18px;margin-top:-1rem}
+.card h3{font-size:1.4rem;margin-bottom:.5rem;color:var(--forest)}
+.card p{margin:0;font-size:.98rem}
+.card svg{width:44px;height:44px;margin-bottom:.9rem;color:var(--moss)}
+.card:nth-child(5) svg{color:#a8d489}
+.band{background:var(--forest);color:#e7f1da;border-radius:60px 60px 0 0}
+.band h2{color:#fff}
+.band p{max-width:42rem;font-size:1.2rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.tel{display:block;font:700 clamp(1.9rem,4.8vw,3.2rem)/1.1 'Gelasio',serif;text-decoration:none;margin:.4rem 0 1.2rem;white-space:nowrap;color:var(--forest)}
+.tel:hover{color:var(--moss)}
+address{font-style:normal}
+a.l{font-weight:800;color:var(--moss);word-break:break-word}
+form{background:#fff;border-radius:34px 18px 34px 18px;padding:clamp(1.3rem,3vw,2rem);box-shadow:0 30px 60px -40px rgba(29,59,42,.5)}
+label{display:block;font-weight:800;font-size:.85rem;margin-bottom:.9rem;color:var(--forest)}
+input,textarea{display:block;width:100%;margin-top:.3rem;padding:.8rem 1rem;min-height:48px;border:2px solid var(--sage);border-radius:16px;background:#fbfdf6;font:inherit;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+footer{text-align:center;font-size:.88rem;color:#587060;padding:2rem 1rem 6rem}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-bottom:2.5rem;min-height:0}
+ .stage{order:-1}
+ .blob{aspect-ratio:1/.95}
+ .mason,.contact{grid-template-columns:1fr}
+ .card:nth-child(n){margin-top:0}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;min-height:56px;padding:0 1.5rem;border-radius:999px;background:var(--moss);color:#fff;font:800 1rem 'Mulish',sans-serif;text-decoration:none;align-items:center;box-shadow:0 14px 28px -8px rgba(20,40,25,.6)}
+}
+@media(max-width:420px){.tel{font-size:clamp(1.5rem,8.6vw,2rem)}.brand{font-size:1rem}.badge{font-size:.78rem;padding:.5rem .8rem;max-width:11rem}.badge b{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Kovovýroba Patrik Jílek – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="brand" href="#">Kovovýroba Patrik Jílek</a>
+ <a class="btn" href="tel:+420608801123">Zavolat</a>
+</header>
+<main>
+<div class="hero">
+ <div class="stage"><div class="blob">
+  <svg class="leaf" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M10 90C10 40 40 10 90 10c0 50-30 80-80 80zM10 90L60 40" /></svg>
+  <div id="scene" role="img" aria-label="Trojrozměrný model industriálního stolu a lavice ze dřeva a oceli, který se přepíná mezi drátěnou vizualizací a hotovým výrobkem">
+   <svg class="fallback" viewBox="0 0 200 140" fill="none" stroke="#1d3b2a" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M20 50h160M30 50v70M170 50v70M30 85h140"/></svg>
+  </div>
+  </div>
+  <div class="badge"><b>100 %</b>spokojenosti · 3 hodnocení na Firmy.cz</div>
+ </div>
+ <div>
+  <p class="eyebrow">Lipník nad Bečvou · kovovýroba</p>
+  <h1>Kovovýroba na zakázku, od bran po <em>nábytek z dřeva a oceli</em></h1>
+  <p class="lead">Každý projekt vám nejdřív ukážeme ve 3D vizualizaci, než se začne vyrábět.</p>
+  <div class="cta"><a class="btn" href="tel:+420608801123">Zavolat +420 608 801 123</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>Co vyrábíme</h2>
+  <p class="sub">Zabýváme se zejména ocelovými dveřmi, branami, schodišti a konstrukcemi. K tomu vyrábíme luxusní nábytek v industriálním stylu.</p>
+  <div class="mason">
+   <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="38" rx="3"/><circle cx="32" cy="26" r="2"/></svg><h3>Ocelové dveře</h3><p>Zakázková výroba ocelových dveří.</p></div>
+   <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12v30M42 12v30M6 18h36M6 34h36M18 18v16M24 18v16M30 18v16"/></svg><h3>Brány</h3><p>Brány vyrobené podle vašeho místa a potřeby.</p></div>
+   <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 42h10V32h10V22h10V12h6"/></svg><h3>Schodiště</h3><p>Ocelová schodiště na zakázku.</p></div>
+   <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 42V16l18-10 18 10v26M6 24h36"/></svg><h3>Konstrukce</h3><p>Ocelové konstrukce různého určení.</p></div>
+   <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 18h36M10 18v22M38 18v22M10 30h28"/></svg><h3>Industriální nábytek</h3><p>Jedinečná kombinace dřeva a kovu.</p></div>
+   <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/></svg><h3>3D vizualizace</h3><p>Provádíme je u každého projektu.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap"><h2>Dřevo a kov, které drží pohromadě</h2><p>Zakázky začínáme společným nápadem a 3D vizualizací. Až poté se z ní stane skutečný výrobek.</p></div>
+</section>
+
+<section id="kontakt" style="background:var(--sage)">
+ <div class="wrap contact">
+  <div>
+   <h2>Kontakt</h2>
+   <a class="tel" href="tel:+420608801123">+420 608 801 123</a>
+   <address>
+    <a class="l" href="mailto:Jilek.welding@gmail.com">Jilek.welding@gmail.com</a><br>
+    Zahradní 1260, 751 31 Lipník nad Bečvou I-Město<br>
+    <a class="l" href="https://mapy.cz/zakladni?q=Zahradn%C3%AD%201260%2C%20751%2031%20Lipn%C3%ADk%20nad%20Be%C4%8Dvou" target="_blank" rel="noopener">Ukázat na Mapy.cz</a>
+   </address>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+   <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Co byste chtěli vyrobit<textarea name="zprava" required></textarea></label>
+   <button class="btn" type="submit">Odeslat e-mailem</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>Kovovýroba Patrik Jílek · Zahradní 1260, 751 31 Lipník nad Bečvou</footer>
+<a class="fab" href="tel:+420608801123" aria-label="Zavolat">Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);var b='Jméno: '+d.get('jmeno')+'\nTelefon: '+d.get('tel')+'\n\n'+d.get('zprava');location.href='mailto:Jilek.welding@gmail.com?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(b)});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ start(); }catch(err){ host.classList.add('nogl'); }
+function start(){
+ const test=document.createElement('canvas');
+ if(!(test.getContext('webgl2')||test.getContext('webgl'))) throw new Error('no webgl');
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.localClippingEnabled=true;
+ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=1.1;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+ const sun=new THREE.DirectionalLight(0xfff2dc,2.2); sun.position.set(-4,8,5); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=6;
+ Object.assign(sun.shadow.camera,{left:-6,right:6,top:5,bottom:-5,near:1,far:25}); scene.add(sun);
+ const root=new THREE.Group(); scene.add(root);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.22})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; root.add(floor);
+ const solidPlane=new THREE.Plane(new THREE.Vector3(-1,0,0),0), wirePlane=new THREE.Plane(new THREE.Vector3(1,0,0),0);
+ // textura dřeva
+ const cv=document.createElement('canvas'); cv.width=512; cv.height=256; const g=cv.getContext('2d');
+ g.fillStyle='#b27c47'; g.fillRect(0,0,512,256);
+ for(let i=0;i<90;i++){const y=Math.random()*256; g.strokeStyle=`rgba(${70+Math.random()*50},${40+Math.random()*30},${15+Math.random()*15},${.12+Math.random()*.25})`; g.lineWidth=.6+Math.random()*2.4; g.beginPath(); g.moveTo(0,y); g.bezierCurveTo(130,y+Math.random()*12-6,330,y+Math.random()*12-6,512,y+Math.random()*8-4); g.stroke();}
+ const wt=new THREE.CanvasTexture(cv); wt.colorSpace=THREE.SRGBColorSpace; wt.wrapS=THREE.RepeatWrapping;
+ const solids=[],wires=[];
+ const wood=new THREE.MeshPhysicalMaterial({map:wt,roughness:.5,clearcoat:.25,clippingPlanes:[solidPlane]});
+ const steel=new THREE.MeshPhysicalMaterial({color:0x26282b,metalness:.85,roughness:.42,clippingPlanes:[solidPlane]});
+ const wireM=new THREE.LineBasicMaterial({color:0x2f6b3a,clippingPlanes:[wirePlane]});
+ function put(mesh,parent){mesh.castShadow=mesh.receiveShadow=true; parent.add(mesh); const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,6),wireM); e.position.copy(mesh.position); e.rotation.copy(mesh.rotation); e.scale.copy(mesh.scale); parent.add(e); return mesh;}
+ function slab(len,wid,th,seed){
+  const s=new THREE.Shape(); const n=12; const top=[],bot=[];
+  for(let i=0;i<=n;i++){const x=-len/2+len*i/n; top.push(new THREE.Vector2(x,wid/2+Math.sin(i*1.3+seed)*.035)); bot.push(new THREE.Vector2(x,-wid/2+Math.sin(i*1.7+seed*2)*.035));}
+  s.moveTo(top[0].x,top[0].y); s.splineThru(top.slice(1)); s.lineTo(bot[n].x,bot[n].y); s.splineThru(bot.slice(0,n).reverse()); s.closePath();
+  const geo=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:3,curveSegments:24}); geo.rotateX(-Math.PI/2); geo.translate(0,0,0);
+  return new THREE.Mesh(geo,wood);}
+ function legFrame(w,h,d,x){
+  const grp=new THREE.Group(); grp.position.x=x;
+  [-d/2,d/2].forEach(z=>{const l=new THREE.Mesh(new RoundedBoxGeometry(.1,h,.1,3,.02),steel); l.position.set(0,h/2,z); put(l,grp);});
+  const bar=new THREE.Mesh(new RoundedBoxGeometry(.1,.1,d+.1,3,.02),steel); bar.position.set(0,h-.05,0); put(bar,grp);
+  const low=new THREE.Mesh(new RoundedBoxGeometry(.07,.07,d,3,.02),steel); low.position.set(0,.3,0); put(low,grp);
+  return grp;}
+ // stůl
+ const table=new THREE.Group(); table.position.set(0,0,-.3); root.add(table);
+ const tt=slab(4.0,1.3,.12,1.2); tt.position.y=1.1; put(tt,table);
+ table.add(legFrame(1,1.1,.9,-1.6)); table.add(legFrame(1,1.1,.9,1.6));
+ const stretch=new THREE.Mesh(new RoundedBoxGeometry(3.2,.08,.08,3,.02),steel); stretch.position.set(0,.45,0); put(stretch,table);
+ // lavice
+ const bench=new THREE.Group(); bench.position.set(.3,0,1.6); root.add(bench);
+ const bt=slab(2.6,.45,.1,3.4); bt.position.y=.58; put(bt,bench);
+ bench.add(legFrame(1,.58,.3,-1.0)); bench.add(legFrame(1,.58,.3,1.0));
+ // ocelový sloupek s lampou – drobný akcent
+ let tx=0,ty=0,mx=0,my=0;
+ addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;});
+ function layout(){const w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.position.set(.6,4.2,w/h<1?10.2:8.6); cam.updateProjectionMatrix();}
+ addEventListener('resize',layout); layout();
+ const clock=new THREE.Clock();
+ function setClip(c){solidPlane.constant=c; wirePlane.constant=-c;}
+ function draw(){
+  const t=clock.getElapsedTime();
+  mx+=(tx-mx)*.04; my+=(ty-my)*.04;
+  setClip(1.3+Math.sin(t*.55)*3.6);
+  root.rotation.y=-.55+mx*.25+Math.sin(t*.15)*.1;
+  cam.lookAt(0,.8-my*.3,0);
+  renderer.render(scene,cam);
+ }
+ if(reduce){ setClip(0.2); root.rotation.y=-.5; cam.lookAt(0,.8,0); renderer.render(scene,cam); }
+ else{ renderer.setAnimationLoop(draw); }
+}
+</script>
+</body>
+</html>

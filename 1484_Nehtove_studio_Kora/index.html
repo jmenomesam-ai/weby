@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nehtové studio Kora – modeláž nehtů a manikúra, Olomouc</title>
+<meta name="description" content="Nehtové studio Kora v Olomouci: modeláž nehtů a manikúra. Telefon 777 707 018.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0e0a22;--bg2:#1a1240;--card:rgba(24,17,58,.62);--lil:#b9a2ff;--rose:#ff9ed2;--ice:#9fe3ff;--txt:#ece8ff;--mute:#a9a1d0;--line:rgba(185,162,255,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px;border-radius:6px}
+.disp{font-family:'Unbounded',sans-serif;font-weight:500}
+.demo{background:#06041a;color:#cfc6ff;text-align:center;font-size:.8rem;padding:.45rem 1rem;position:relative;z-index:5;border-bottom:1px solid var(--line)}
+.hero{position:relative;min-height:calc(100svh - 34px);min-height:max(640px,calc(100svh - 34px));background:radial-gradient(ellipse at 70% 40%,#3a2490 0,#1a1240 38%,#0e0a22 75%);overflow:hidden;display:flex;flex-direction:column}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 33% 70%,#fff7,transparent),radial-gradient(1.5px 1.5px at 55% 12%,#fff9,transparent),radial-gradient(1px 1px at 78% 82%,#fff7,transparent),radial-gradient(1px 1px at 90% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 22% 88%,#fff6,transparent),radial-gradient(1px 1px at 66% 55%,#fff6,transparent);pointer-events:none}
+#stage{position:absolute;inset:0}
+#stage canvas{width:100%;height:100%;display:block}
+#stage .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#stage.nogl .fb{display:flex}#stage.nogl canvas{display:none}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2rem;gap:1rem}
+.logo{font-family:'Unbounded',sans-serif;font-weight:500;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:.6rem;white-space:nowrap}
+.logo i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lil));box-shadow:0 0 14px var(--rose)}
+nav{display:flex;gap:1.6rem;align-items:center}
+nav a{text-decoration:none;font-size:.95rem;color:var(--mute);font-weight:500}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--lil));color:#1a1240;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;box-shadow:0 0 28px rgba(255,158,210,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(255,158,210,.6)}
+.btn.out{background:transparent;color:#fff;border:1.5px solid var(--line);box-shadow:none}
+.btn.out:hover{border-color:var(--lil);background:rgba(185,162,255,.12)}
+.heroCard{position:relative;z-index:3;margin:auto auto 3.5rem 4vw;max-width:520px;padding:2.2rem 2.4rem;border-radius:28px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+.tag{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ice);font-weight:700}
+h1{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.05;margin:.8rem 0 1rem}
+h1 span{background:linear-gradient(100deg,var(--rose),var(--lil) 60%,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroCard p{color:var(--mute);font-size:1.08rem}
+.row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem;align-items:center}
+.tel{font-family:'Unbounded',sans-serif;font-weight:500;font-size:1.25rem;text-decoration:none;white-space:nowrap}
+.sec{position:relative;max-width:1200px;margin:0 auto;padding:5rem 1.5rem}
+h2{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.15;margin-bottom:1rem}
+.lede{color:var(--mute);max-width:56ch;font-size:1.08rem}
+.rail{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2.4rem 1.5rem 1.6rem;margin:0 -1.5rem;scrollbar-width:thin;scrollbar-color:var(--lil) transparent}
+.pane{flex:0 0 min(360px,82vw);scroll-snap-align:start;border-radius:26px;padding:2rem;background:linear-gradient(160deg,rgba(185,162,255,.16),rgba(255,158,210,.06));border:1px solid var(--line);min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.pane::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-50px;top:-50px;background:radial-gradient(circle,var(--c,var(--lil)) 0,transparent 65%);opacity:.55}
+.pane h3{font-family:'Unbounded',sans-serif;font-weight:500;font-size:1.35rem;margin-bottom:.6rem}
+.pane p{color:var(--mute)}
+.hint{font-size:.85rem;color:var(--mute);margin-top:.4rem}
+.show{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.frame{position:relative;border-radius:30px;padding:10px;background:linear-gradient(135deg,var(--rose),var(--lil),var(--ice));box-shadow:0 0 70px -10px rgba(185,162,255,.55)}
+.frame img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.cap{font-size:.85rem;color:var(--mute);margin-top:1rem}
+.contact{background:linear-gradient(140deg,#2a1a6e,#140e36);border:1px solid var(--line);border-radius:34px;padding:3.5rem;display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-120px;bottom:-160px;background:radial-gradient(circle,rgba(255,158,210,.35),transparent 65%);pointer-events:none}
+.big{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(1.7rem,4.2vw,3.2rem);text-decoration:none;display:block;margin:1rem 0 1.3rem;white-space:nowrap}
+.big:hover{color:var(--rose)}
+address{font-style:normal;color:var(--mute);margin-bottom:1.4rem;font-size:1.05rem}
+.mini{position:relative;z-index:1;color:var(--mute)}
+.mini b{display:block;font-family:'Unbounded',sans-serif;font-weight:500;font-size:1.3rem;color:#fff;margin-bottom:.6rem;line-height:1.3}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:1.5rem 1rem 6rem}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:none;min-height:56px;padding:0 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--lil));color:#1a1240;font-weight:800;text-decoration:none;align-items:center;box-shadow:0 10px 36px rgba(255,158,210,.5)}
+@media(max-width:900px){
+ header{padding:1rem}
+ nav a:not(.btn){display:none}
+ .hero{min-height:0}
+ #stage{position:relative;height:58vw;min-height:330px;max-height:480px;order:2}
+ .hero{display:flex}
+ .heroCard{order:3;margin:-30px 1rem 2rem;max-width:none;padding:1.6rem 1.3rem}
+ header{order:1}
+ .show{grid-template-columns:1fr;gap:2rem}
+ .contact{grid-template-columns:1fr;padding:2rem 1.3rem;gap:1.5rem}
+ .fab{display:inline-flex}
+ .sec{padding:3.5rem 1rem}
+ .rail{padding-left:1rem;padding-right:1rem;margin:0 -1rem}
+}
+@media(max-width:480px){.big{font-size:1.45rem}.tel{font-size:1.05rem}.heroCard .btn{width:100%}header .btn{padding:.5rem 1rem;font-size:.88rem}.logo{font-size:.9rem}}
+@media(max-width:400px){.big{font-size:1.2rem}.logo{font-size:.82rem}header .btn{padding:.5rem .8rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Nehtové studio Kora – návrh k nezávaznému posouzení</div>
+<section class="hero" id="top">
+  <div class="stars"></div>
+  <div id="stage" role="img" aria-label="Třírozměrná scéna: LED lampa a zářící tvary nehtů">
+    <canvas></canvas>
+    <div class="fb" aria-hidden="true"><svg viewBox="0 0 240 200" width="60%"><defs><radialGradient id="r"><stop offset="0" stop-color="#ff9ed2"/><stop offset="1" stop-color="#3a2490"/></radialGradient></defs><path d="M30 150a90 90 0 0 1 180 0z" fill="url(#r)"/><rect x="20" y="150" width="200" height="22" rx="10" fill="#b9a2ff"/></svg></div>
+  </div>
+  <header>
+    <a class="logo" href="#top"><i></i>Studio Kora</a>
+    <nav><a href="#sluzby">Služby</a><a href="#studio">Studio</a><a href="#kontakt">Kontakt</a><a class="btn" href="tel:+420777707018">777 707 018</a></nav>
+  </header>
+  <div class="heroCard">
+    <div class="tag">Nehtové studio · Olomouc</div>
+    <h1>Nehty, které <span>září</span></h1>
+    <p>Modeláž nehtů a manikúra v nehtovém studiu na Horním láně v Olomouci.</p>
+    <div class="row">
+      <a class="btn" href="tel:+420777707018">Objednat se</a>
+      <a class="tel" href="tel:+420777707018" aria-label="Zavolat na číslo 777 707 018">777 707 018</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sluzby">
+  <h2>Co nabízíme</h2>
+  <p class="lede">Nabízíme modeláž nehtů a manikúru. Termín si domluvíte telefonicky.</p>
+  <div class="rail" tabindex="0" aria-label="Nabídka služeb, posouvejte do strany">
+    <article class="pane" style="--c:#ff9ed2"><h3>Modeláž nehtů</h3><p>Nové nehty podle vašich představ.</p></article>
+    <article class="pane" style="--c:#b9a2ff"><h3>Manikúra</h3><p>Péče o ruce a nehty.</p></article>
+    <article class="pane" style="--c:#9fe3ff"><h3>Objednání</h3><p>Zavolejte na 777 707 018 a domluvte si termín.</p></article>
+  </div>
+  <div class="hint">Posuňte do strany →</div>
+</section>
+
+<section class="sec" id="studio">
+  <div class="show">
+    <div class="frame"><img src="https://d48-a.sdn.cz/d_48/c_img_H_D/zhbQGs.jpeg?fl=res,1200,,3" alt="Vchod do nehtového studia Kora s tabulí u dveří" loading="lazy" width="1200" height="800"></div>
+    <div>
+      <h2>Najdete nás na Horním láně</h2>
+      <p class="lede">Studio Kora sídlí na adrese Horní lán 1200/11 v Olomouci. Hledejte modrobílou tabuli u vchodu.</p>
+      <p class="cap">Vchod do studia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kontakt" style="padding-top:1rem">
+  <div class="contact">
+    <div style="position:relative;z-index:1">
+      <div class="tag">Kontakt</div>
+      <a class="big" href="tel:+420777707018" aria-label="Zavolat na číslo 777 707 018">+420 777 707 018</a>
+      <address>Horní lán 1200/11<br>779 00 Olomouc, Nová Ulice</address>
+      <div class="row" style="margin-top:0">
+        <a class="btn" href="tel:+420777707018">Zavolat</a>
+        <a class="btn out" href="https://mapy.cz/zakladni?q=Horn%C3%AD%20l%C3%A1n%201200%2F11%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Mapy.cz</a>
+      </div>
+    </div>
+    <div class="mini"><b>Nejrychleji telefonem.</b>Objednávejte se prosím telefonicky.</div>
+  </div>
+</section>
+<footer>© Nehtové studio Kora · Olomouc</footer>
+<a class="fab" href="tel:+420777707018" aria-label="Zavolat">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host = document.getElementById('stage');
+const canvas = host.querySelector('canvas');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+
+  const key = new THREE.DirectionalLight(0xcdbfff, 1.3); key.position.set(-3, 6, 4); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6;
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff9ed2, 1.2); rim.position.set(4, 3, -4); scene.add(rim);
+
+  const world = new THREE.Group(); scene.add(world);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.ShadowMaterial({ opacity: 0.35 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.add(floor);
+
+  // základna lampy: zaoblený blok
+  const rr = (w, d, r) => { const s = new THREE.Shape(); const x = -w / 2, y = -d / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r);
+    s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+  const lamp = new THREE.Group();
+  const baseGeo = new THREE.ExtrudeGeometry(rr(3.4, 2.7, 0.55), { depth: 0.22, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 8, curveSegments: 20 });
+  baseGeo.rotateX(-Math.PI / 2);
+  const base = new THREE.Mesh(baseGeo, new THREE.MeshPhysicalMaterial({ color: 0xf2eefc, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 }));
+  base.castShadow = base.receiveShadow = true; lamp.add(base);
+  const sh0 = new THREE.Shape();
+  sh0.moveTo(-1.5, 0); sh0.lineTo(1.5, 0); sh0.lineTo(1.5, 0.8); sh0.bezierCurveTo(1.5, 1.55, 0.8, 1.8, 0, 1.8);
+  sh0.bezierCurveTo(-0.8, 1.8, -1.5, 1.55, -1.5, 0.8); sh0.lineTo(-1.5, 0);
+  const hole = new THREE.Path();
+  hole.moveTo(-0.98, 0.22); hole.lineTo(0.98, 0.22); hole.lineTo(0.98, 0.7); hole.bezierCurveTo(0.98, 1.1, 0.5, 1.3, 0, 1.3);
+  hole.bezierCurveTo(-0.5, 1.3, -0.98, 1.1, -0.98, 0.7); hole.lineTo(-0.98, 0.22);
+  sh0.holes.push(hole);
+  const bodyGeo = new THREE.ExtrudeGeometry(sh0, { depth: 2.0, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.14, bevelSegments: 10, curveSegments: 32 });
+  bodyGeo.translate(0, 0, -1.0);
+  const body = new THREE.Mesh(bodyGeo, new THREE.MeshPhysicalMaterial({ color: 0xeae4fa, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06 }));
+  body.position.set(0, 0.42, 0); body.castShadow = true; lamp.add(body);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.6), new THREE.MeshBasicMaterial({ color: 0xd5b8ff }));
+  wall.position.set(0, 1.0, -0.78); lamp.add(wall);
+  const lit = new THREE.Mesh(new THREE.PlaneGeometry(1.96, 1.2), new THREE.MeshBasicMaterial({ color: 0xa77bff, transparent: true, opacity: 0.0 }));
+  const inner = new THREE.PointLight(0xa77bff, 9, 6, 1.4); inner.position.set(0, 1.0, 0.8); lamp.add(inner);
+  for (let i = 0; i < 5; i++) {
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfff2ff }));
+    led.position.set(-0.7 + i * 0.35, 1.3 - Math.abs(-0.7 + i * 0.35) * 0.18, 0.5); lamp.add(led);
+  }
+  const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 32), new THREE.MeshBasicMaterial({ color: 0xff9ed2 }));
+  btn.rotation.x = Math.PI / 2; btn.position.set(1.15, 0.22, 1.15 + 0.02); lamp.add(btn);
+  lamp.position.set(0, 0, 0); world.add(lamp);
+
+  // tvary nehtů
+  const sh = new THREE.Shape();
+  sh.moveTo(-0.2, 0.04); sh.quadraticCurveTo(-0.2, 0, -0.16, 0); sh.lineTo(0.16, 0); sh.quadraticCurveTo(0.2, 0, 0.2, 0.04);
+  sh.lineTo(0.2, 0.3); sh.bezierCurveTo(0.2, 0.52, 0.08, 0.68, 0, 0.68); sh.bezierCurveTo(-0.08, 0.68, -0.2, 0.52, -0.2, 0.3); sh.closePath();
+  const ng = new THREE.ExtrudeGeometry(sh, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 6, curveSegments: 24 }); ng.center();
+  const palette = [[0xff9ed2, 0], [0xb9a2ff, 0], [0x9fe3ff, 0], [0xe8e4f5, 1], [0x7a4cff, 0], [0xffd0e6, 0]];
+  const nails = palette.map(([c, chrome]) => {
+    const m = new THREE.Mesh(ng, new THREE.MeshPhysicalMaterial({ color: c, roughness: chrome ? 0.06 : 0.1, metalness: chrome ? 1 : 0, clearcoat: 1, clearcoatRoughness: 0.03, emissive: c, emissiveIntensity: chrome ? 0 : 0.12 }));
+    m.castShadow = true; m.scale.setScalar(0.95); world.add(m); return m;
+  });
+  const N = 140, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { pos.set([(Math.random() - 0.5) * 9, Math.random() * 4.2, (Math.random() - 0.5) * 6], i * 3); }
+  const sparkGeo = new THREE.BufferGeometry(); sparkGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ color: 0xdcd0ff, size: 0.045, transparent: true, opacity: 0.85, depthWrite: false }));
+  world.add(sparks);
+
+  let mx = 0, my = 0, narrow = false;
+  addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; });
+  function resize() {
+    const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / r.height; narrow = r.width < 900; camera.fov = narrow ? 36 : 32; camera.updateProjectionMatrix();
+    world.position.x = narrow ? 0 : 1.5; world.scale.setScalar(narrow ? 1 : 0.76);
+  }
+  addEventListener('resize', resize); resize();
+  const look = new THREE.Vector3();
+  function pose(t) {
+    lamp.rotation.y = Math.sin(t * 0.3) * 0.4 + mx * 0.25;
+    inner.intensity = 8 + Math.sin(t * 2) * 1.2;
+    nails.forEach((n, i) => {
+      const a = t * 0.28 + i * (Math.PI * 2 / nails.length);
+      const rad = 2.5 + (i % 2) * 0.4;
+      n.position.set(Math.cos(a) * rad, 1.2 + Math.sin(t * 0.7 + i * 1.3) * 0.3 + (i % 3) * 0.25, Math.sin(a) * rad * 0.62);
+      n.rotation.set(Math.sin(t * 0.5 + i) * 0.35, -a + Math.PI / 2, 0.35 * Math.sin(t * 0.6 + i * 2));
+    });
+    sparks.rotation.y = t * 0.03;
+    camera.position.set((narrow ? world.position.x * 0.2 : 0) + mx * 0.8, (narrow ? 2.6 : 2.3) - my * 0.3, narrow ? 10 : 9);
+    look.set(narrow ? world.position.x : 0, 1.1, 0); camera.lookAt(look);
+  }
+  function tick(ms) { pose(ms / 1000); renderer.render(scene, camera); if (!reduce) requestAnimationFrame(tick); }
+  if (reduce) { pose(1.5); renderer.render(scene, camera); } else requestAnimationFrame(tick);
+} catch (e) { host.classList.add('nogl'); }
+</script>
+</body>
+</html>

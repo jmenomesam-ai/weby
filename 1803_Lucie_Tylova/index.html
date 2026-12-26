@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucie Tylová – masáže v Šumperku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0e2a52;--blue:#2f6fb5;--ice:#e6f0f9;--line:#0e2a5233;--paper:#f7fafd}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #d1762c;outline-offset:3px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:300;line-height:1.12}
+.demo{background:var(--ink);color:#e6f0f9;font-size:13px;text-align:center;padding:6px 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(18px,4vw,48px);border-bottom:1px solid var(--line)}
+header b{font:500 22px Spectral,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--ink);border:1px solid var(--ink);color:#fff;text-decoration:none;font:500 16px "IBM Plex Sans",sans-serif;white-space:nowrap;border-radius:3px;cursor:pointer}
+.btn.o{background:none;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1fr .85fr;min-height:760px;border-bottom:1px solid var(--line);background-image:linear-gradient(#2f6fb514 1px,transparent 1px),linear-gradient(90deg,#2f6fb514 1px,transparent 1px);background-size:40px 40px}
+.lead{padding:70px clamp(18px,3vw,48px);align-self:center}
+h1{font-size:clamp(40px,4.6vw,70px);margin-bottom:22px}
+.lead p{margin-bottom:28px;max-width:36ch}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+#spine{position:relative;background:radial-gradient(60% 55% at 50% 50%,#cfe2f6,#e6f0f900)}
+#spine canvas,#spine>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#spine.gl>svg{display:none}
+.index{list-style:none;align-self:center;padding:30px clamp(18px,3vw,40px) 30px 0}
+.index li{border-top:1px solid var(--ink);padding:13px 0;font:500 20px Spectral,serif;display:flex;gap:14px;position:relative}
+.index li::before{content:"";position:absolute;right:100%;top:-1px;width:46px;border-top:1px solid var(--line)}
+.index li::after{content:"";position:absolute;right:-3px;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.detail{max-width:1100px;margin:auto;padding:90px 22px}
+.detail h2,.contact h2{font-size:clamp(30px,4vw,48px);margin-bottom:34px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.cards article{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px;background:#fff}
+.cards h3{font-size:24px;font-weight:500;margin-bottom:8px;color:var(--blue)}
+.contact{background:var(--ice);padding:90px 22px}
+.cg{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.num{display:inline-block;font:300 clamp(30px,4.6vw,54px)/1.3 Spectral,serif;white-space:nowrap;text-decoration:none;min-height:52px}
+.cg p{margin-bottom:8px;overflow-wrap:anywhere}
+form{background:#fff;border:1px solid var(--line);padding:26px;display:grid;gap:12px}
+label{display:grid;gap:5px;font-weight:500;font-size:14px}
+input,textarea,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:3px;padding:11px;background:var(--paper);min-height:46px}
+footer{text-align:center;font-size:14px;padding:24px 16px 100px}
+.float{display:none}
+@media(max-width:920px){
+header .btn{display:none}
+.hero{display:flex;flex-direction:column;min-height:0}
+.lead{padding:34px 20px 16px;align-self:stretch}
+#spine{height:440px}
+.index{padding:10px 26px 40px 20px;align-self:stretch}.index li::before{display:none}
+.cards{grid-template-columns:1fr}
+.cg{grid-template-columns:1fr}
+.float{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9;border-color:#fff;box-shadow:0 8px 22px #0e2a5266}
+}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Lucie Tylová – návrh k nezávaznému posouzení</div>
+<header><b>Lucie Tylová</b><a class="btn o" href="tel:+420739287179">739 287 179</a></header>
+<main>
+<section class="hero">
+<div class="lead"><h1>Masáže a&nbsp;další terapie v&nbsp;Šumperku</h1><p>Rekondiční i meridiánové masáže, biorezonance a další metody v Šumavské ulici.</p><div class="acts"><a class="btn" href="tel:+420739287179">Zavolat a objednat</a><a class="btn o" href="#metody">O metodách</a></div></div>
+<div id="spine" role="img" aria-label="Model páteře se světelnými drahami meridiánů">
+<svg viewBox="0 0 300 600" aria-hidden="true"><g fill="#fff" stroke="#2f6fb5" stroke-width="2"><rect x="128" y="50" width="44" height="28" rx="12"/><rect x="125" y="88" width="50" height="30" rx="13"/><rect x="122" y="128" width="56" height="32" rx="14"/><rect x="120" y="170" width="60" height="34" rx="15"/><rect x="118" y="214" width="64" height="36" rx="16"/><rect x="115" y="260" width="70" height="38" rx="17"/><rect x="112" y="308" width="76" height="40" rx="18"/><rect x="110" y="358" width="80" height="42" rx="19"/><rect x="108" y="410" width="84" height="44" rx="20"/><path d="M110 466h80l-40 80z"/></g></svg>
+</div>
+<ul class="index"><li>Rekondiční masáže</li><li>Meridiánové masáže</li><li>Biorezonance</li><li>Aurikuloterapie</li><li>Spoušťové body</li><li>Tejpování</li><li>Dornova metoda</li></ul>
+</section>
+<section class="detail" id="metody">
+<h2>S čím můžete přijít</h2>
+<div class="cards">
+<article><h3>Rekondiční masáže</h3><p>Masáž pro uvolnění a odpočinek po náročných dnech.</p></article>
+<article><h3>Meridiánové masáže</h3><p>Masáž vedená po drahách, které tradiční čínská medicína nazývá meridiány.</p></article>
+<article><h3>Biorezonance</h3><p>Přístrojová metoda z nabídky. Jak sezení probíhá, se dozvíte po telefonu.</p></article>
+<article><h3>Aurikuloterapie</h3><p>Práce s body na ušním boltci.</p></article>
+<article><h3>Terapie spoušťových bodů</h3><p>Cílená práce se zatuhlými místy ve svalech.</p></article>
+<article><h3>Tejpování</h3><p>Lepení pružných pásek na vybraná místa těla.</p></article>
+<article style="grid-column:1/-1"><h3>Dornova metoda</h3><p>Jemná manuální metoda zaměřená na páteř a klouby, při které se klient sám aktivně pohybuje.</p></article>
+</div>
+</section>
+<section class="contact" id="kontakt"><div class="cg">
+<div><h2>Objednání</h2><a class="num" href="tel:+420739287179">+420&nbsp;739&nbsp;287&nbsp;179</a>
+<p><a href="mailto:harmonia.l@seznam.cz">harmonia.l@seznam.cz</a></p><p>Šumavská 2535/43, 787 01 Šumperk</p><p style="margin-top:18px"><a class="btn o" href="https://mapy.cz/zakladni?q=%C5%A0umavsk%C3%A1%202535%2F43%2C%20787%2001%20%C5%A0umperk" target="_blank" rel="noopener">Otevřít Mapy.cz</a></p></div>
+<form id="f"><label>O co máte zájem<select name="m"><option>Rekondiční masáž</option><option>Meridiánová masáž</option><option>Biorezonance</option><option>Aurikuloterapie</option><option>Terapie spoušťových bodů</option><option>Tejpování</option><option>Dornova metoda</option><option>Poradím se</option></select></label><label>Jméno<input name="j" required autocomplete="name"></label><label>Vzkaz a vhodný termín<textarea name="z" rows="3" required></textarea></label><button class="btn" type="submit">Připravit e-mail</button></form>
+</div></section>
+</main>
+<footer>Lucie Tylová · Šumavská 2535/43, Šumperk</footer>
+<a class="btn float" href="tel:+420739287179">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:harmonia.l@seznam.cz?subject='+encodeURIComponent('Objednání – '+d.get('m'))+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j'))});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const box=document.getElementById('spine'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;box.append(R.domElement);box.classList.add('gl');
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,1,.1,100);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(-4,5,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=4;sun.shadow.bias=-.002;Object.assign(sun.shadow.camera,{left:-3,right:3,top:6,bottom:-6});S.add(sun);
+const back=new THREE.DirectionalLight(0x5aa0ff,2);back.position.set(4,1,-4);S.add(back);
+const V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+const G=new THREE.Group();S.add(G);
+const add=(g,m,p=G)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const bone=new THREE.MeshPhysicalMaterial({color:0xf3eee4,roughness:.38,clearcoat:.5});
+const disc=new THREE.MeshPhysicalMaterial({color:0x5f9fe0,roughness:.12,clearcoat:1,metalness:.15});
+const lat=(pts,m,p)=>add(new THREE.LatheGeometry(pts.map(a=>new THREE.Vector2(...a)),64),m,p);
+// výběžek: oblá zužující se trubka
+const proc=(pts,r0,r1,p)=>{const c=new THREE.CatmullRomCurve3(pts),g=new THREE.TubeGeometry(c,30,1,20),a=g.attributes.position,q=V(0,0,0),v=V(0,0,0);
+for(let i=0;i<=30;i++){c.getPointAt(i/30,q);const r=r0+(r1-r0)*i/30;for(let j=0;j<=20;j++){const n=i*21+j;v.fromBufferAttribute(a,n).sub(q).multiplyScalar(r).add(q);a.setXYZ(n,v.x,v.y,v.z)}}
+add(g,bone,p);add(new THREE.SphereGeometry(r1,20,16),bone,p).position.copy(pts[pts.length-1])};
+const spineC=y=>Math.sin((y+3.6)*.95)*.34-.05;
+const N=17,verts=[];let y=-3.1;
+for(let i=0;i<N;i++){const f=i/(N-1),s=1.05-f*.5,h=.3*s+.05,g=new THREE.Group();g.position.set(0,y+h/2,spineC(y));const slope=Math.cos((y+3.6)*.95)*.32;g.rotation.x=slope;G.add(g);verts.push(g);
+const r=.56*s;lat([[0,-h/2],[r*.82,-h/2],[r,-h*.44],[r*.99,-h*.34],[r*.86,0],[r*.99,h*.34],[r,h*.44],[r*.82,h/2],[0,h/2]],bone,g).scale.z=.82;
+proc([V(0,0,-r*.7),V(0,-h*.06,-r*1.2),V(0,-h*.55,-r*1.65)],.14*s,.085*s,g);
+for(const k of[1,-1]){proc([V(k*r*.6,0,-r*.45),V(k*r*1.15,h*.05,-r*.75),V(k*r*1.55,h*.18,-r*.9)],.11*s,.07*s,g);proc([V(k*r*.3,h*.1,-r*.7),V(k*r*.42,h*.55,-r*.95)],.075*s,.06*s,g)}
+if(i<N-1){const d=lat([[0,-.05],[r*.86,-.05],[r*.94,0],[r*.86,.05],[0,.05]],disc,G);d.position.set(0,y+h+.045,spineC(y+h+.045));d.rotation.x=slope;d.scale.z=.82}
+y+=h+.09}
+// křížová kost
+const ss=new THREE.Shape();ss.moveTo(-.5,.4);ss.quadraticCurveTo(0,.52,.5,.4);ss.bezierCurveTo(.56,.12,.26,-.28,.13,-.52);ss.quadraticCurveTo(0,-.62,-.13,-.52);ss.bezierCurveTo(-.26,-.28,-.56,.12,-.5,.4);
+const sg=new THREE.ExtrudeGeometry(ss,{depth:.14,bevelEnabled:true,bevelSize:.09,bevelThickness:.1,bevelSegments:8,curveSegments:40});sg.translate(0,0,-.07);
+const sac=add(sg,bone);sac.position.set(0,-3.66,spineC(-3.6)-.04);sac.rotation.x=.25;
+const hole=new THREE.MeshStandardMaterial({color:0x9a8f7d,roughness:.9});
+for(const z of[.17,-.17])for(let i=0;i<4;i++)for(const k of[1,-1]){const o=add(new THREE.SphereGeometry(.055-i*.007,16,12),hole,sac);o.position.set(k*(.19-i*.035),.25-i*.2,z);o.scale.z=.3}
+[.12,.09,.065].forEach((r,i)=>{const o=add(new THREE.SphereGeometry(r,24,16),bone);o.position.set(0,-4.4-i*.16,spineC(-3.6)-.2+i*.05);o.scale.y=.75});
+// dráhy meridiánů a putující světla
+const flows=[];const top=y;
+const dc=document.createElement('canvas');dc.width=dc.height=64;const dg=dc.getContext('2d'),rg=dg.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'#fff');rg.addColorStop(.2,'#ffb45e');rg.addColorStop(1,'#ff8a2000');dg.fillStyle=rg;dg.fillRect(0,0,64,64);const glow=new THREE.CanvasTexture(dc);
+for(const[side,off,ph]of[[1,1.05,0],[-1,1.05,2],[1,1.45,4],[-1,1.45,1]]){const pts=[];for(let i=0;i<=24;i++){const yy=-4.2+i/24*(top+4.6);pts.push(V(side*(off+Math.sin(i*.55+ph)*.16),yy,spineC(yy)-.15+Math.cos(i*.4+ph)*.25))}
+const c=new THREE.CatmullRomCurve3(pts);G.add(new THREE.Mesh(new THREE.TubeGeometry(c,160,.011,8),new THREE.MeshBasicMaterial({color:0x2f6fb5,transparent:true,opacity:.65})));
+for(let i=2;i<24;i+=4){const dot=add(new THREE.SphereGeometry(.042,16,12),disc);dot.position.copy(c.getPoint(i/24))}
+const sp1=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,depthWrite:false}));sp1.scale.setScalar(.38);G.add(sp1);flows.push({c,sp1,ph:ph/5})}
+const rings=[0,1,2].map(()=>{const o=new THREE.Mesh(new THREE.TorusGeometry(1,.009,6,128),new THREE.MeshBasicMaterial({color:0x2f6fb5,transparent:true}));o.rotation.x=Math.PI/2;G.add(o);return o});
+let mx=0,my=0,cx=0,cy=0,d=19;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();d=Math.max(21,9.6/C.aspect)};
+const draw=m=>{const t=still?2:m/1000;cx+=(mx-cx)*.04;cy+=(my-cy)*.04;G.rotation.y=-.85+Math.sin(t*.3)*.45+cx*.6;
+flows.forEach(f=>f.sp1.position.copy(f.c.getPoint((t*.11+f.ph)%1)));
+rings.forEach((o,i)=>{const f=(t*.09+i/3)%1;o.position.set(0,-4+f*(top+4.3),spineC(-4+f*(top+4.3)));o.scale.setScalar(.95);o.material.opacity=Math.sin(f*Math.PI)*.75});
+C.position.set(0,-cy*1.5,d);C.lookAt(0,-.5,0);R.render(S,C)};
+new ResizeObserver(()=>{size();draw(0)}).observe(box);size();if(!still)R.setAnimationLoop(draw);
+}
+</script>
+</body>
+</html>

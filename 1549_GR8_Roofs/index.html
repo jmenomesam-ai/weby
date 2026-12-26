@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GR8 Roofs, s.r.o. – tesařské, klempířské a izolatérské práce, střechy</title>
+<meta name="description" content="GR8 Roofs, s.r.o.: tesařské, klempířské a izolatérské práce. Stavba a opravy střech. Turovice 8, 751 14.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --paper:#f2e8d4;--paper2:#e9dcc0;--ink:#33231a;--ink2:#5b4636;--rust:#b04e26;--rust2:#8c3a1a;--moss:#5d6b3c;--line:#cdb98f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Fraunces",Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:4px}
+.demo{background:var(--ink);color:#f2e8d4;font:500 13px/1.3 "Fraunces",serif;text-align:center;padding:8px 14px;letter-spacing:.01em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font-weight:800;font-size:26px;letter-spacing:-.02em}
+.logo b i{font-style:normal;color:var(--rust)}
+.logo span{font-family:"Caveat",cursive;font-size:22px;color:var(--ink2)}
+nav.menu{display:flex;gap:26px;align-items:center}
+nav.menu a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px}
+nav.menu a:hover{color:var(--rust)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font:700 16px/1.1 "Fraunces",serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--rust2);border-color:var(--rust2)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.rust{background:var(--rust);border-color:var(--rust);color:#fff8ea}
+
+/* hero – dělený úvod: text vlevo, oblouk se scénou vpravo */
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center;padding:24px 0 70px}
+.hero .note{font-family:"Caveat",cursive;font-size:30px;color:var(--rust);transform:rotate(-2deg);display:inline-block;margin-bottom:6px}
+.hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--rust)}
+.hero p.lead{font-size:20px;color:var(--ink2);margin:22px 0 30px;max-width:30em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.arch{position:relative;aspect-ratio:4/5;max-height:640px;width:100%;border-radius:999px 999px 18px 18px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#f9efd9 0%,#ead9b4 55%,#d9c08c 100%);border:3px solid var(--ink);box-shadow:12px 14px 0 rgba(51,35,26,.14)}
+.arch canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.arch .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18%}
+.arch.nogl .fallback{display:flex}
+.arch .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:"Caveat",cursive;font-size:22px;color:var(--ink2);pointer-events:none}
+
+.band{background:var(--ink);color:var(--paper);padding:20px 0;overflow:hidden}
+.band .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-family:"Caveat",cursive;font-size:28px}
+.band span::before{content:"✦ ";color:var(--rust)}
+
+section{padding:84px 0}
+.eyebrow{font-family:"Caveat",cursive;font-size:28px;color:var(--rust);display:block;margin-bottom:4px}
+h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;letter-spacing:-.02em;font-weight:800;max-width:15em}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.svc{background:#fbf4e3;border:2px solid var(--ink);border-radius:6px 22px 6px 22px;padding:30px 26px 32px;position:relative;box-shadow:6px 7px 0 rgba(51,35,26,.12)}
+.svc:nth-child(2){transform:rotate(.7deg)}.svc:nth-child(1){transform:rotate(-.6deg)}.svc:nth-child(3){transform:rotate(.4deg)}
+.svc .n{font-family:"Caveat",cursive;font-size:56px;color:var(--rust);line-height:.8}
+.svc h3{font-size:26px;margin:10px 0 8px;line-height:1.15}
+.svc p{color:var(--ink2);font-size:17px}
+.wide{margin-top:30px;border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:26px 4px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.wide p{font-size:clamp(22px,2.6vw,32px);font-weight:600;line-height:1.25;max-width:26em}
+.wide p em{color:var(--rust)}
+
+.story{background:var(--paper2);background-image:linear-gradient(180deg,rgba(0,0,0,.05),transparent 60px)}
+.story .cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.layers{list-style:none;margin-top:30px;position:relative;padding-left:44px}
+.layers::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;border-left:3px dashed var(--rust)}
+.layers li{position:relative;padding:0 0 26px;font-size:20px;font-weight:600}
+.layers li::before{content:"";position:absolute;left:-39px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--rust)}
+.layers li small{display:block;font-weight:400;font-size:16px;color:var(--ink2)}
+.story p.big{font-size:22px;color:var(--ink2);margin-top:20px}
+
+.contact{padding-bottom:110px}
+.cbox{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.card{min-width:0;background:#fbf4e3;border:2px solid var(--ink);border-radius:22px 6px 22px 6px;padding:34px;box-shadow:8px 9px 0 rgba(51,35,26,.13)}
+.tel{display:block;font-size:clamp(25px,4.2vw,52px);font-weight:800;letter-spacing:-.02em;color:var(--rust2);text-decoration:none;white-space:nowrap;line-height:1.1;margin:6px 0 20px}
+.tel:hover{text-decoration:underline}
+.row{margin:12px 0;font-size:18px}
+.row b{display:block;font-family:"Caveat",cursive;font-size:22px;color:var(--rust);font-weight:700;line-height:1}
+.row a{word-break:break-word}
+form label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
+form input,form textarea{width:100%;font:17px "Fraunces",serif;padding:13px 14px;min-height:48px;border:2px solid var(--ink);border-radius:10px;background:#fffaf0;color:var(--ink)}
+form textarea{min-height:130px;resize:vertical}
+form .btn{margin-top:18px;width:100%}
+.hint{font-size:14px;color:var(--ink2);margin-top:10px}
+footer{background:var(--ink);color:#d9c8a6;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.float-call{display:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-bottom:50px}
+  .arch{max-height:520px;aspect-ratio:1/1.05}
+  .services,.story .cols,.cbox{grid-template-columns:1fr}
+  .story .cols{gap:30px}
+  nav.menu a.lnk{display:none}
+  section{padding:60px 0}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .logo span{display:none}
+  header.top .btn{padding:10px 16px;font-size:15px;min-height:44px}
+  .band .wrap{font-size:22px;gap:6px 24px}
+  .card{padding:24px 20px}
+  .float-call{display:flex;position:fixed;right:14px;bottom:14px;z-index:50;min-height:52px;padding:0 22px;align-items:center;gap:8px;border-radius:999px;background:var(--rust);color:#fff8ea;font:700 17px "Fraunces",serif;text-decoration:none;box-shadow:0 8px 22px rgba(51,35,26,.35)}
+  body{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: GR8 Roofs, s.r.o. – návrh k nezávaznému posouzení</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top" aria-label="GR8 Roofs, s.r.o."><b>GR8 <i>Roofs</i></b><span>s.r.o.</span></a>
+    <nav class="menu" aria-label="Hlavní menu">
+      <a class="lnk" href="#sluzby">Co děláme</a>
+      <a class="lnk" href="#kontakt">Kontakt</a>
+      <a class="btn rust" href="tel:+420731026349">Zavolat</a>
+    </nav>
+  </header>
+
+  <main id="top">
+  <div class="hero">
+    <div>
+      <span class="note">tesařství · klempířství · izolace</span>
+      <h1>Střecha, která drží <em>nad hlavou</em> i po letech.</h1>
+      <p class="lead">Tesařské, klempířské a izolatérské práce. Stavba a opravy střech.</p>
+      <div class="cta">
+        <a class="btn rust" href="tel:+420731026349">Zavolat +420 731 026 349</a>
+        <a class="btn alt" href="#kontakt">Napsat zprávu</a>
+      </div>
+    </div>
+    <div class="arch" id="stage" aria-label="Trojrozměrný model dřevěného krovu s pokládanou krytinou">
+      <div class="fallback" aria-hidden="true">
+        <svg viewBox="0 0 400 260" width="100%" role="img" aria-label="Schéma krovu">
+          <g fill="none" stroke="#33231a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 220 L200 50 L370 220 Z"/><path d="M200 50 V220"/><path d="M200 200 L125 135 M200 200 L275 135"/>
+          </g>
+          <path d="M200 50 L372 222 L330 222 L200 92 Z" fill="#b04e26" opacity=".85"/>
+        </svg>
+      </div>
+      <canvas id="gl"></canvas>
+      <div class="cap">krov a krytina – pohněte myší</div>
+    </div>
+  </div>
+  </main>
+</div>
+
+<div class="band"><div class="wrap"><span>Tesařské práce</span><span>Klempířské práce</span><span>Izolatérské práce</span><span>Stavba a opravy střech</span></div></div>
+
+<section id="sluzby">
+  <div class="wrap">
+    <span class="eyebrow">Co děláme</span>
+    <h2>Tři řemesla pod jednou střechou.</h2>
+    <div class="services">
+      <article class="svc"><div class="n">1</div><h3>Tesařské práce</h3><p>Dřevěná nosná část střechy a práce s trámy a latěmi.</p></article>
+      <article class="svc"><div class="n">2</div><h3>Klempířské práce</h3><p>Plechové prvky střechy, které ji chrání a odvádějí vodu.</p></article>
+      <article class="svc"><div class="n">3</div><h3>Izolatérské práce</h3><p>Izolace, která pomáhá střeše dobře sloužit.</p></article>
+    </div>
+    <div class="wide">
+      <p>Stavba a opravy střech: <em>od nosné konstrukce až po klempířské detaily.</em></p>
+      <a class="btn alt" href="#kontakt">Poptat střechu</a>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap cols">
+    <div>
+      <span class="eyebrow">Střecha po vrstvách</span>
+      <h2>Každé řemeslo má svoje místo.</h2>
+      <p class="big">Dobrá střecha není jen krytina. Je to dřevo, plech a izolace, které do sebe přesně zapadnou. Právě to GR8 Roofs nabízí: všechny tři obory.</p>
+    </div>
+    <ul class="layers" aria-label="Vrstvy střechy">
+      <li>Krytina a klempířské prvky<small>Klempířské práce</small></li>
+      <li>Izolace<small>Izolatérské práce</small></li>
+      <li>Dřevěný krov<small>Tesařské práce</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <span class="eyebrow">Kontakt</span>
+    <h2>Ozvěte se, probereme to.</h2>
+    <div class="cbox">
+      <div class="card">
+        <div class="row"><b>Telefon</b></div>
+        <a class="tel" href="tel:+420731026349">+420 731 026 349</a>
+        <div class="row"><b>E-mail</b><a href="mailto:GR8roofs@seznam.cz">GR8roofs@seznam.cz</a></div>
+        <div class="row"><b>Adresa</b>GR8 Roofs, s.r.o.<br>Turovice 8, 751 14</div>
+        <a class="btn alt" style="margin-top:12px" href="https://mapy.cz/zakladni?q=Turovice%208%2C%20751%2014" target="_blank" rel="noopener">Zobrazit na Mapy.cz</a>
+      </div>
+      <form class="card" id="form" novalidate>
+        <div class="row"><b>Napište nám</b></div>
+        <label for="f-name">Jméno</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-tel">Telefon</label>
+        <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+        <label for="f-msg">Zpráva</label>
+        <textarea id="f-msg" name="msg" required></textarea>
+        <button class="btn rust" type="submit">Odeslat e-mailem</button>
+        <p class="hint">Otevře se váš e-mailový program s předvyplněnou zprávou.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© GR8 Roofs, s.r.o. · Turovice 8, 751 14</span><span>Ukázka nového webu – návrh k nezávaznému posouzení</span></div></footer>
+<a class="float-call" href="tel:+420731026349" aria-label="Zavolat +420 731 026 349">☎ Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('f-name').value.trim(),t=document.getElementById('f-tel').value.trim(),m=document.getElementById('f-msg').value.trim();
+  var body='Dobrý den,\n\n'+m+'\n\nJméno: '+n+(t?'\nTelefon: '+t:'');
+  location.href='mailto:GR8roofs@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function boot(){
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch (err) { stage.classList.add('nogl'); return; }
+  const small = innerWidth < 700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.7;
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+  const sun = new THREE.DirectionalLight(0xfff0d8, 2.2);
+  sun.position.set(-6, 10, 7);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
+  sun.shadow.bias = -0.0004;
+  sun.shadow.radius = 5;
+  scene.add(sun);
+
+  /* dřevo – procedurální textura s léty */
+  const wc = document.createElement('canvas'); wc.width = 256; wc.height = 256;
+  const g = wc.getContext('2d');
+  g.fillStyle = '#c0925c'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 90; i++) {
+    g.strokeStyle = 'rgba(' + (90 + Math.random() * 40 | 0) + ',55,25,' + (0.06 + Math.random() * 0.14) + ')';
+    g.lineWidth = 1 + Math.random() * 3;
+    const y = Math.random() * 256;
+    g.beginPath(); g.moveTo(0, y);
+    g.bezierCurveTo(80, y + (Math.random() - .5) * 14, 170, y + (Math.random() - .5) * 14, 256, y + (Math.random() - .5) * 8);
+    g.stroke();
+  }
+  const woodTex = new THREE.CanvasTexture(wc);
+  woodTex.colorSpace = THREE.SRGBColorSpace;
+  woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping;
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72, metalness: 0 });
+  const tileMat = new THREE.MeshPhysicalMaterial({ color: 0xb5502c, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+  const copper = new THREE.MeshStandardMaterial({ color: 0xc27a43, metalness: 0.95, roughness: 0.32 });
+  const ironMat = new THREE.MeshStandardMaterial({ color: 0x6d6a66, metalness: 0.9, roughness: 0.4 });
+
+  /* trám se zaoblenými hranami (Extrude + bevel) */
+  function rrShape(w, h, r) {
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    return s;
+  }
+  function beamGeo(len, w, h) {
+    const geo = new THREE.ExtrudeGeometry(rrShape(w, h, Math.min(w, h) * 0.18), {
+      depth: len - 0.04, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 6
+    });
+    geo.translate(0, 0, -(len - 0.04) / 2);
+    // UV pro podélné léty
+    const uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (len / 2.5), uv.getY(i));
+    return geo;
+  }
+  const root = new THREE.Group();
+  scene.add(root);
+  const frame = new THREE.Group();   /* krov */
+  root.add(frame);
+
+  function addBeam(len, w, h, a, b, z, parent) {
+    // trám od bodu a do bodu b v rovině XY, na pozici z
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const m = new THREE.Mesh(beamGeo(Math.hypot(dx, dy) + 0.0, w, h), wood);
+    m.geometry.rotateY(Math.PI / 2); // podélná osa -> X
+    m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z);
+    m.rotation.z = Math.atan2(dy, dx);
+    m.castShadow = m.receiveShadow = true;
+    (parent || frame).add(m);
+    return m;
+  }
+
+  const SPAN = 3, RISE = 2.3, LEN = 6, N = 5;
+  const slopeLen = Math.hypot(SPAN, RISE), ang = Math.atan2(RISE, SPAN);
+  const zs = [];
+  for (let i = 0; i < N; i++) zs.push(-LEN / 2 + (LEN / (N - 1)) * i);
+  zs.forEach(z => {
+    addBeam(0, 0.18, 0.1, [-SPAN, 0.02], [0, RISE], z);
+    addBeam(0, 0.18, 0.1, [SPAN, 0.02], [0, RISE], z);
+    addBeam(0, 0.16, 0.09, [-SPAN, 0.0], [SPAN, 0.0], z);               // vazní trám
+    addBeam(0, 0.14, 0.09, [0, 0.0], [0, RISE - 0.05], z);              // sloupek
+    addBeam(0, 0.12, 0.08, [0, 0.1], [-SPAN * 0.45, RISE * 0.55], z);   // vzpěry
+    addBeam(0, 0.12, 0.08, [0, 0.1], [SPAN * 0.45, RISE * 0.55], z);
+    // kovové spoje v podpatí
+    [-SPAN, SPAN].forEach(x => {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.3, 0.2), ironMat);
+      p.position.set(x * 0.99, 0.08, z); p.castShadow = true; frame.add(p);
+    });
+  });
+  // pozednice a hřebenová vaznice (podélně po ose Z)
+  function longBeam(x, y, w, h) {
+    const m = new THREE.Mesh(beamGeo(LEN + 0.5, w, h), wood);
+    m.position.set(x, y, 0); m.castShadow = m.receiveShadow = true; frame.add(m);
+  }
+  longBeam(-SPAN, 0.0, 0.2, 0.18); longBeam(SPAN, 0.0, 0.2, 0.18); longBeam(0, RISE + 0.02, 0.2, 0.2);
+
+  /* kleště/vaznice na krokvích: latě */
+  const latGeo = beamGeo(LEN + 0.4, 0.07, 0.045);
+  [-1, 1].forEach(side => {
+    for (let r = 0; r < 13; r++) {
+      const s = 0.32 + r * 0.29;
+      if (s > slopeLen - 0.2) break;
+      const m = new THREE.Mesh(latGeo, wood);
+      const t = s / slopeLen;
+      m.position.set(side * SPAN * t, RISE * (1 - t) + 0.12, 0);
+      m.rotation.z = side * -ang;
+      m.castShadow = true;
+      frame.add(m);
+    }
+  });
+
+  /* tašky – instancované, padají na střechu */
+  const tw = 0.32, tl = 0.44;
+  const tShape = rrShape(tw, tl, 0.07);
+  const tGeo = new THREE.ExtrudeGeometry(tShape, { depth: 0.03, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 5 });
+  // osa mapování: tvar x -> místní z (hřeben), tvar y -> místní x (po sklonu), hloubka -> místní y
+  tGeo.applyMatrix4(new THREE.Matrix4().set(0,1,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,1));
+  const rowsR = 13, rowsL = 5;
+  const cols = Math.floor(LEN / tw);
+  const slopes = [];
+  function makeSlope(rows, flip, firstRow) {
+    const grp = new THREE.Group();
+    grp.position.set(0, RISE + 0.01, 0);
+    grp.rotation.y = flip ? Math.PI : 0;
+    grp.rotation.z = flip ? 0 : 0;
+    // sklon: otočení kolem osy z; po otočení o PI kolem y se sklon zrcadlí
+    const holder = new THREE.Group();
+    holder.rotation.z = -ang;
+    grp.add(holder);
+    const count = rows * cols;
+    const mesh = new THREE.InstancedMesh(tGeo, tileMat, count);
+    mesh.castShadow = mesh.receiveShadow = true;
+    holder.add(mesh);
+    root.add(grp);
+    const items = [];
+    let k = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const rr = r + firstRow;
+        const s = 0.1 + rr * 0.285 + tl / 2 - 0.1;
+        const z = -LEN / 2 + tw / 2 + c * tw + ((rr % 2) ? tw / 2 : 0) - (((rr % 2) && c === cols - 1) ? LEN : 0) + 0.05;
+        items.push({ s, z, y: 0.135 + rr * 0.0045, delay: 0.25 + (r * cols + c) * 0.006 + Math.random() * 0.2, spin: (Math.random() - .5) * 1.4 });
+        k++;
+      }
+    }
+    slopes.push({ mesh, items });
+  }
+  makeSlope(rowsR, false, 0);
+  makeSlope(rowsL, true, 8);
+
+  /* okapový žlab – měděný poloválec */
+  [-1, 1].forEach(side => {
+    const gt = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, LEN + 0.5, 24, 1, true, Math.PI / 2, Math.PI), copper);
+    gt.rotation.x = Math.PI / 2; // osa -> Z
+    gt.rotation.z = 0;
+    gt.position.set(side * (SPAN + 0.38), -0.1, 0);
+    gt.rotation.set(Math.PI / 2, 0, 0);
+    gt.material.side = THREE.DoubleSide;
+    gt.castShadow = true;
+    root.add(gt);
+  });
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.55; ground.receiveShadow = true;
+  scene.add(ground);
+  root.position.y = -0.05;
+
+  /* animace dosazení tašek */
+  const dummy = new THREE.Object3D();
+  const q = new THREE.Quaternion(), e = new THREE.Euler();
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function placeTiles(time) {
+    slopes.forEach(sl => {
+      sl.items.forEach((it, i) => {
+        const p = Math.min(Math.max((time - it.delay) / 0.9, 0), 1);
+        const k = ease(p);
+        const lift = (1 - k) * 3.2;
+        dummy.position.set(it.s, it.y + lift, it.z);
+        e.set(0, 0, 0); e.x = (1 - k) * it.spin; e.y = (1 - k) * it.spin * 0.5;
+        dummy.quaternion.setFromEuler(e);
+        const sc = p <= 0 ? 0.0001 : 1;
+        dummy.scale.setScalar(sc);
+        dummy.updateMatrix();
+        sl.mesh.setMatrixAt(i, dummy.matrix);
+      });
+      sl.mesh.instanceMatrix.needsUpdate = true;
+    });
+  }
+  placeTiles(reduce ? 99 : 0);
+
+  /* kamera, myš, velikost */
+  let mx = 0, my = 0, tx = 0, ty = 0, camDist = 15;
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camDist = camera.aspect < 0.9 ? 21 : 18.5;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  stage.addEventListener('pointermove', ev => {
+    const r = stage.getBoundingClientRect();
+    tx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
+    ty = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+  });
+  stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+
+  const clock = new THREE.Clock();
+  let running = true;
+  new IntersectionObserver(en => { running = en[0].isIntersecting; if (running && !reduce) loop(); }).observe(stage);
+
+  function draw(time) {
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    const a = reduce ? -0.6 : -0.65 + Math.sin(time * 0.22) * 0.38 + mx * 0.35;
+    const el = 0.42 + my * 0.08;
+    camera.position.set(Math.sin(a) * camDist * Math.cos(el) * 0.9, camDist * Math.sin(el) + 1.6, Math.cos(a) * camDist * Math.cos(el) * 0.9);
+    camera.lookAt(0, 1.15, 0);
+    if (!reduce && time < 6) placeTiles(time);
+    renderer.render(scene, camera);
+  }
+  function loop() {
+    if (!running) return;
+    draw(clock.getElapsedTime());
+    requestAnimationFrame(loop);
+  }
+  if (reduce) { draw(0); } else { loop(); }
+  document.documentElement.dataset.glready = '1';
+}
+boot();
+</script>
+</body>
+</html>

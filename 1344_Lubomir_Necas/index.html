@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lubomír Nečas – designový nábytek, kuchyně a interiéry, Šumperk</title>
+<meta name="description" content="Lubomír Nečas, Šumperk: designový nábytek, vestavěné skříně, kuchyně, vybavení kanceláří a prodejen, 3D vizualizace, terasy, altány a pergoly. Tel. +420 603 710 105.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --bg:#0d0f2b; --bg2:#14173d; --bg3:#1d2150; --ink:#eceafc; --mute:#a3a6cf; --glow:#8f86ff; --glow2:#5ee0ff; --warm:#ffcf8a; --line:rgba(143,134,255,.28);
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'Fraunces',Georgia,serif;
+  --pad:clamp(18px,4.5vw,70px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17.5px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow2);outline-offset:3px;border-radius:8px}
+.demo{background:linear-gradient(90deg,#4b3fd6,#2a9ad0);color:#fff;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px;font-weight:400}
+.wrap{padding-inline:var(--pad);max-width:1400px;margin-inline:auto}
+header.top{position:relative;z-index:6}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-weight:500;font-size:22px;min-width:0}
+.brand svg{flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.main{display:flex;gap:28px}
+nav.main a{text-decoration:none;font-size:15px;color:var(--mute);padding:12px 2px}
+nav.main a:hover{color:var(--glow2)}
+.call-sm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--glow);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;flex:none;background:rgba(143,134,255,.12)}
+.call-sm:hover{background:var(--glow);color:#0d0f2b}
+.call-sm svg{width:17px;height:17px}
+
+.hero{position:relative;overflow:hidden;padding-bottom:clamp(30px,5vw,80px)}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:80%;aspect-ratio:1;background:radial-gradient(circle,rgba(110,90,255,.34),transparent 62%);pointer-events:none}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.7}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.3fr;gap:0;align-items:center;min-height:clamp(520px,72vh,720px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--glow2)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--glow2);box-shadow:0 0 10px var(--glow2)}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,4.8vw,4.5rem);line-height:1.05;letter-spacing:-.02em;margin:18px 0 20px}
+h1 em{font-style:italic;font-weight:400;color:var(--warm)}
+.lead{color:var(--mute);max-width:27em;font-size:clamp(1.02rem,1.4vw,1.18rem)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font-family:inherit;font-weight:500;font-size:16.5px;text-decoration:none;border:1px solid var(--glow);background:transparent;color:var(--ink);cursor:pointer}
+.btn.fill{background:linear-gradient(135deg,#7f6bff,#4d9bff);border-color:transparent;color:#fff;box-shadow:0 10px 30px -8px rgba(110,90,255,.7)}
+.btn.fill:hover{filter:brightness(1.12)}
+.btn.line:hover{background:rgba(143,134,255,.18)}
+.btn svg{width:19px;height:19px}
+.stage{position:relative;height:clamp(420px,62vw,720px);margin-right:calc(var(--pad) * -1);isolation:isolate}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+.stage.ready canvas{opacity:1}
+.stage .fallback{position:absolute;inset:0;display:grid;place-items:center}
+.stage.ready .fallback{display:none}
+.stage .fallback svg{width:60%}
+.chip{position:absolute;left:8%;bottom:6%;z-index:3;background:rgba(20,23,61,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;display:flex;gap:10px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--glow2);box-shadow:0 0 10px var(--glow2)}
+.chip b{font-weight:500;display:inline-block;min-width:8em}
+
+section{scroll-margin-top:12px}
+.sec{padding-block:clamp(56px,8vw,112px)}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.08;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--warm);font-weight:400}
+.kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--glow);margin-bottom:12px}
+.stag{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:clamp(28px,4vw,56px)}
+.card{background:linear-gradient(160deg,rgba(143,134,255,.14),rgba(20,23,61,.5));border:1px solid var(--line);border-radius:30px;padding:clamp(24px,3vw,40px);position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;gap:10px}
+.card:nth-child(2n){transform:translateY(34px)}
+.card::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(94,224,255,.3),transparent 65%)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.15}
+.card p{color:var(--mute);max-width:24em}
+.card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.card .tags span{font-size:14px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:rgba(13,15,43,.5)}
+.viz{margin-top:clamp(70px,8vw,110px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(30px,4vw,56px)}
+.viz .big{font-family:var(--serif);font-weight:300;font-size:clamp(5rem,14vw,11rem);line-height:.9;background:linear-gradient(135deg,#8f86ff,#5ee0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.viz p{color:var(--mute);max-width:28em;font-size:1.1rem}
+.rate{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:15.5px;background:rgba(143,134,255,.1)}
+.rate svg{width:20px;height:20px;flex:none}
+
+.contact{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,70px)}
+.tel{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2rem,6.6vw,4.6rem);line-height:1.05;text-decoration:none;margin:10px 0 24px;color:var(--warm)}
+.tel:hover{color:#fff}
+dl.facts div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+dl.facts dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);padding-top:4px}
+dl.facts dd{min-width:0;overflow-wrap:anywhere}
+dl.facts a{text-underline-offset:4px}
+.form{background:rgba(20,23,61,.75);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3vw,40px)}
+.form h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:16px}
+label{display:block;font-size:14px;margin-bottom:6px;color:var(--mute)}
+.field{margin-bottom:14px}
+input,textarea{width:100%;font:inherit;font-weight:300;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(13,15,43,.8);color:var(--ink);min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--glow2);outline-offset:1px}
+.form .hint{font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:26px 100px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.fab{display:none}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .stage{margin-right:calc(var(--pad) * -1);margin-left:calc(var(--pad) * -1);height:clamp(340px,80vw,520px)}
+  .contact,.stag{grid-template-columns:1fr}
+  .card:nth-child(2n){transform:none}
+  .chip{left:var(--pad)}
+}
+@media (max-width:700px){
+  nav.main{display:none}
+  .viz{grid-template-columns:1fr}
+  dl.facts div{grid-template-columns:1fr;gap:2px}
+  .btn{flex:1 1 100%}
+  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:40;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:999px;background:linear-gradient(135deg,#7f6bff,#4d9bff);color:#fff;font-weight:500;font-size:17px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .fab svg{width:21px;height:21px}
+}
+@media (max-width:430px){.brand{font-size:18px}.call-sm span{display:none}.call-sm{padding:0;width:46px;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage canvas{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: Lubomír Nečas – návrh k nezávaznému posouzení</div>
+
+<div class="hero">
+<svg class="stars" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#cfd0ff"><circle cx="90" cy="120" r="1.4"/><circle cx="240" cy="60" r="1"/><circle cx="420" cy="170" r="1.6"/><circle cx="610" cy="80" r="1"/><circle cx="780" cy="140" r="1.3"/><circle cx="960" cy="60" r="1.6"/><circle cx="1110" cy="190" r="1"/><circle cx="150" cy="400" r="1"/><circle cx="330" cy="560" r="1.4"/><circle cx="560" cy="640" r="1"/><circle cx="870" cy="600" r="1.5"/><circle cx="1050" cy="460" r="1"/><circle cx="700" cy="300" r="1"/></g></svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" aria-label="Lubomír Nečas – nahoru"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="10" fill="#1d2150" stroke="#8f86ff"/><path d="M10 24V10l14 14V10" fill="none" stroke="#5ee0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lubomír Nečas</span></a>
+  <nav class="main" aria-label="Hlavní menu"><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="call-sm" href="tel:+420603710105" aria-label="Zavolat +420 603 710 105"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>603 710 105</span></a>
+</div></header>
+<main>
+<div class="wrap">
+  <div>
+    <span class="eyebrow">Šumperk · designový nábytek</span>
+    <h1>Interiér, který nejdřív <em>uvidíte</em>, a pak si ho postavíte.</h1>
+    <p class="lead">Zabýváme se výrobou designového nábytku, vestavěných skříní, kuchyní a vybavení kanceláří i prodejen. Zajišťujeme návrhy a 3D vizualizace.</p>
+    <div class="cta">
+      <a class="btn fill" href="tel:+420603710105"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+      <a class="btn line" href="#nabidka">Co nabízíme</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="fallback" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none" stroke="#8f86ff" stroke-width="3"><rect x="40" y="30" width="220" height="160" rx="6"/><path d="M40 83h220M40 136h220M114 30v160M190 83v107" stroke="#5ee0ff"/></svg></div>
+    <div class="chip"><i></i><b id="phase">Rozložený návrh</b></div>
+  </div>
+</div>
+
+<section class="sec" id="nabidka"><div class="wrap">
+  <div class="kicker">Nabídka</div>
+  <h2>Od <em>návrhu</em> po hotový kus.</h2>
+  <div class="stag">
+    <article class="card"><h3>Designový nábytek</h3><p>Výroba designového nábytku na zakázku.</p><div class="tags"><span>vestavěné skříně</span><span>kuchyně</span></div></article>
+    <article class="card"><h3>Kanceláře a prodejny</h3><p>Vybavení kanceláří i prodejen.</p></article>
+    <article class="card"><h3>Stavebně truhlářské výrobky</h3><p>Nabízíme stavebně truhlářské výrobky.</p></article>
+    <article class="card"><h3>Terasy, altány, pergoly</h3><p>Venkovní dřevěné stavby pro zahradu a dům.</p><div class="tags"><span>terasy</span><span>altány</span><span>pergoly</span></div></article>
+  </div>
+  <div class="viz">
+    <div class="big">3D</div>
+    <div><h2 style="font-size:clamp(1.6rem,3vw,2.4rem)">Návrhy a <em>3D vizualizace</em></h2><p style="margin-top:10px">Zajišťujeme návrhy a 3D vizualizace, takže si výsledek prohlédnete předem.</p>
+    <div class="rate"><svg viewBox="0 0 24 24" fill="#ffcf8a" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>100 % spokojenosti · 1 hodnocení na Firmy.cz</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="kontakt" style="padding-top:0"><div class="wrap">
+  <div class="kicker">Kontakt</div>
+  <h2>Ozvěte se, <em>probereme</em> to.</h2>
+  <div class="contact" style="margin-top:26px">
+    <div>
+      <a class="tel" href="tel:+420603710105">+420&nbsp;603&nbsp;710&nbsp;105</a>
+      <dl class="facts">
+        <div><dt>E-mail</dt><dd><a href="mailto:necas-interiery@email.cz">necas-interiery@email.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Příčná 855/26, 787 01 Šumperk<br><a href="https://mapy.cz/zakladni?q=P%C5%99%C3%AD%C4%8Dn%C3%A1%20855%2F26%2C%20787%2001%20%C5%A0umperk" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" novalidate>
+      <h3>Napište nám</h3>
+      <div class="field"><label for="f-jm">Jméno</label><input id="f-jm" autocomplete="name"></div>
+      <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-msg">Co potřebujete?</label><textarea id="f-msg" placeholder="Například kuchyň, skříň nebo pergolu"></textarea></div>
+      <button class="btn fill" type="submit" style="width:100%">Odeslat e-mailem</button>
+      <p class="hint">Otevře se váš e-mailový program s předvyplněnou zprávou.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+</div>
+<footer><div class="wrap"><span>© Lubomír Nečas · Příčná 855/26, 787 01 Šumperk</span><span>Ukázka nového webu – návrh k nezávaznému posouzení</span></div></footer>
+<a class="fab" href="tel:+420603710105" aria-label="Zavolat +420 603 710 105"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var jm=document.getElementById('f-jm').value.trim(),tel=document.getElementById('f-tel').value.trim(),msg=document.getElementById('f-msg').value.trim();
+  var body='Dobrý den,\n\n'+(msg||'mám zájem o vaše služby.')+'\n\nJméno: '+jm+'\nTelefon: '+tel;
+  location.href='mailto:necas-interiery@email.cz?subject='+encodeURIComponent('Poptávka')+'&body='+encodeURIComponent(body);
+});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('stage');
+const phaseEl = document.getElementById('phase');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function startScene() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.setClearColor(0, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.insertBefore(renderer.domElement, stage.firstChild);
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .5;
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
+  const key = new THREE.DirectionalLight(0xd8d4ff, 2.0); key.position.set(-6, 10, 8); key.castShadow = true;
+  const sm = innerWidth < 700 ? 1024 : 2048; key.shadow.mapSize.set(sm, sm);
+  Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -5, near: 1, far: 40 });
+  key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02; scene.add(key);
+  const rim = new THREE.PointLight(0x5ee0ff, 30, 16); rim.position.set(5, 3.5, 3); scene.add(rim);
+  const warm = new THREE.PointLight(0xffc27a, 22, 14); warm.position.set(-2, 5.5, 2.5); scene.add(warm);
+
+  const M = (c, r, m, ex) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: r, metalness: m || 0 }, ex || {}));
+  const oak = M(0xcfa86e, .5, 0, { clearcoat: .5 }), white = M(0xf3f1ee, .4, 0, { clearcoat: .6 }), char = M(0x2b2d3a, .45, 0, { clearcoat: .5 }), plum = M(0x5a4bc4, .45, 0, { clearcoat: .6 });
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0x9ff0ff });
+  const warmMat = new THREE.MeshStandardMaterial({ color: 0xfff1d2, emissive: 0xffc27a, emissiveIntensity: 1.8 });
+
+  const world = new THREE.Group(); scene.add(world);
+  const parts = [];
+  function part(w, h, d, x, y, z, mat, ex, r) {
+    const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r == null ? .03 : r), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true;
+    world.add(m); parts.push({ m, home: new THREE.Vector3(x, y, z), ex: new THREE.Vector3(ex[0], ex[1], ex[2]), d: ex[3] }); return m;
+  }
+  // podlaha: světelný kruh
+  const fc = document.createElement('canvas'); fc.width = fc.height = 256; const fx = fc.getContext('2d');
+  const gr = fx.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(120,100,255,.55)'); gr.addColorStop(.6, 'rgba(60,60,160,.22)'); gr.addColorStop(1, 'rgba(20,20,60,0)'); fx.fillStyle = gr; fx.fillRect(0, 0, 256, 256);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(5.8, 64), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(fc), transparent: true, depthWrite: false })); fl.rotation.x = -Math.PI / 2; fl.position.y = .01; scene.add(fl);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(5.6, 5.64, 128), new THREE.MeshBasicMaterial({ color: 0x8f86ff, transparent: true, opacity: .6 })); ring.rotation.x = -Math.PI / 2; ring.position.y = .02; scene.add(ring);
+
+  // regál: 3 sloupce × 3 řady, dělené police
+  const W = 5.2, H = 4.4, D = 1.3, T = .12;
+  part(T, H, D, -W / 2, H / 2, 0, oak, [-1.6, .3, 1.2, 0]);
+  part(T, H, D, W / 2, H / 2, 0, oak, [1.6, .3, 1.2, .05]);
+  part(W + T, T, D, 0, H, 0, oak, [0, 2.2, .6, .1]);
+  part(W + T, .3, D, 0, .15, 0, char, [0, -.6, 1.4, .15], .06);
+  [1.45, 2.9].forEach((y, i) => part(W, T, D - .05, 0, y, 0, i ? white : oak, [0, 1 + i, 1.8 + i * .4, .2 + i * .05]));
+  part(T, 1.45 - .1, D - .05, -.9, .3 + .7 + .22, 0, white, [-1, 0, 2.2, .3]);
+  part(T, 1.45 - .1, D - .05, 1.1, 1.45 + .08 + .7, 0, oak, [1, 0, 2.4, .35]);
+  part(T, 1.45 - .1, D - .05, -1.3, 2.9 + .08 + .7, 0, white, [-1, 0, 2.6, .4]);
+  // zadní panel a LED
+  part(W - .1, H - .3, .06, 0, H / 2 + .1, -D / 2 + .05, plum, [0, 0, -1.6, .02], .02);
+  // čela / dvířka
+  part(1.5, 1.3, .06, -1.7, .75 + .36, D / 2 - .02, char, [-.8, 0, 3, .45]);
+  part(1.5, 1.3, .06, -1.7 + 1.55, .75 + .36, D / 2 - .02, white, [.4, 0, 3.2, .5]);
+  part(1.8, 1.3, .06, 1.6, 2.2 + .06, D / 2 - .02, oak, [.8, .4, 3.2, .55]);
+  // předměty
+  [[-1.2, 1.55, .5, .7], [-.5, 1.62, .35, .85], [.1, 1.57, .3, .75]].forEach((o, i) => part(o[2], o[3], .8, o[0] + 1.6, 2.9 + .06 + o[3] / 2, 0, [plum, oak, white][i], [1.4 + i * .3, 1.6, 2, .6 + i * .03], .05));
+  const globe = new THREE.Mesh(new THREE.SphereGeometry(.34, 28, 20), M(0xe6e1ff, .15, .8)); globe.position.set(-1.6, 1.45 + .06 + .34, .1); globe.castShadow = true; world.add(globe);
+  // LED proužky (svítí vždy)
+  const led = new THREE.Mesh(new THREE.BoxGeometry(W - .3, .03, .03), glowMat); led.position.set(0, H - .12, D / 2 - .1); world.add(led);
+  [1.45, 2.9].forEach(y => { const l = new THREE.Mesh(new THREE.BoxGeometry(W - .3, .025, .025), glowMat); l.position.set(0, y - .09, D / 2 - .1); world.add(l); });
+  // závěsná lampa
+  const lampCord = new THREE.Mesh(new THREE.CylinderGeometry(.01, .01, 3, 6), new THREE.MeshBasicMaterial({ color: 0xcfd0ff })); lampCord.position.set(4.2, 5.8, 2); world.add(lampCord);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(.4, 28, 20), warmMat); lamp.position.set(4.2, 4.3, 2); world.add(lamp);
+  // puf
+  const puf = new THREE.Mesh(new THREE.CylinderGeometry(.55, .6, .7, 40), M(0x6a5ad8, .75)); puf.position.set(3.6, .35, 2.6); puf.castShadow = true; world.add(puf);
+
+  let camDist = 20;
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    camDist = Math.max(17, 13.5 / (.536 * camera.aspect));
+  }
+  resize(); new ResizeObserver(() => { resize(); if (reduce) draw(0); }).observe(stage);
+  const mm = { x: 0, y: 0, tx: 0, ty: 0 };
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); mm.tx = ((e.clientX - r.left) / r.width - .5) * 2; mm.ty = ((e.clientY - r.top) / r.height - .5) * 2; });
+  stage.addEventListener('pointerleave', () => { mm.tx = 0; mm.ty = 0; });
+
+  const cl = v => Math.min(1, Math.max(0, v)), sm2 = t => t * t * (3 - 2 * t);
+  const CYC = 13;
+  function applyTime(u) {
+    // 0-.15 rozloženo, .15-.5 skládání, .5-.8 hotovo, .8-.95 rozkládání
+    const k = u < .15 ? 0 : u < .5 ? (u - .15) / .35 : u < .8 ? 1 : 1 - (u - .8) / .15;
+    parts.forEach(p => { p.m.position.lerpVectors(p.home.clone().addScaledVector(p.ex, 1.4), p.home, sm2(cl(k * 1.4 - p.d))); });
+    const label = k < .25 ? 'Rozložený návrh' : (k < .98 ? 'Skládání modelu' : 'Hotový kus');
+    if (phaseEl.textContent !== label) phaseEl.textContent = label;
+  }
+  function draw(t) {
+    mm.x += (mm.tx - mm.x) * .05; mm.y += (mm.ty - mm.y) * .05;
+    const ang = .5 + Math.sin(t * .0002) * .15 + mm.x * .35;
+    camera.position.set(Math.sin(ang) * camDist, 6.5 - mm.y * 1.4, Math.cos(ang) * camDist);
+    camera.lookAt(.3, 2.5, 0);
+    renderer.render(scene, camera);
+  }
+  if (reduce) { applyTime(.65); draw(0); stage.classList.add('ready'); return; }
+  const t0 = performance.now(); let first = true;
+  (function loop(now) { applyTime((((now - t0) / 1000) % CYC) / CYC); draw(now); if (first) { first = false; stage.classList.add('ready'); } requestAnimationFrame(loop); })(t0);
+}
+try { startScene(); } catch (e) { console.warn('3D scéna se nespustila', e); }
+</script>
+</body>
+</html>

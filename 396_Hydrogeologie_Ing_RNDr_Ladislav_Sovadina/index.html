@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrogeologie – Ing. RNDr. Ladislav Sovadina, CSc. | Zlín</title>
+<meta name="description" content="Hydrogeologie a ekologie: hydrogeologické průzkumy, sanace podzemních vod a zemin. Ing. RNDr. Ladislav Sovadina, CSc., Zlín.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10264a; --ink2:#1d3b6e; --blue:#2f6fd0; --sky:#dce9f7; --sky2:#eef4fb; --cyan:#37a6d8; --paper:#fafcfe;
+  --text:#1a2a40; --mute:#53647c; --line:#c5d5e8;
+  --head:'Sora',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+  --pad:clamp(18px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--paper);font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.strip{background:var(--ink);color:#c9d7ec;font-size:13px;text-align:center;padding:8px var(--pad);line-height:1.45}
+.strip b{color:#fff;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--pad);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.brand svg{flex:none}
+.brand b{display:block;font:700 17px/1.2 var(--head);color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.hnav{display:flex;align-items:center;gap:26px}
+.hnav a.n{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0}
+.hnav a.n:hover{color:var(--ink)}
+.htel{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font:600 15.5px var(--head);white-space:nowrap}
+.htel:hover{background:var(--blue)}
+
+/* HERO – scéna v kruhu */
+.hero{display:grid;grid-template-columns:1fr minmax(0,1.05fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(40px,6vw,80px) var(--pad) clamp(56px,7vw,96px);background:linear-gradient(180deg,var(--paper) 0%,var(--sky2) 100%)}
+.kicker{display:flex;align-items:center;gap:12px;font:600 13px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.kicker::before{content:"";width:34px;height:1px;background:var(--blue)}
+h1{font:700 clamp(36px,4.4vw,60px)/1.08 var(--head);letter-spacing:-.03em;color:var(--ink);margin:22px 0 20px}
+h1 span{color:var(--blue)}
+.lead{font-size:19px;color:#34465f;max-width:31em}
+.who{margin-top:28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center}
+.who .av{width:46px;height:46px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font:700 15px var(--head);color:var(--ink);flex:none}
+.who b{display:block;font:600 16px var(--head);color:var(--ink)}
+.who span{font-size:14px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font:600 16px var(--head);text-decoration:none;border:0;cursor:pointer;transition:background .2s, color .2s}
+.btn-ink{background:var(--blue);color:#fff}
+.btn-ink:hover{background:var(--ink)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.orb{position:relative;width:100%;max-width:620px;aspect-ratio:1;justify-self:center}
+.orb .ring{position:absolute;inset:0;width:100%;height:100%}
+.orb .disc{position:absolute;inset:6.5%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#ffffff 0%,#e6eff9 55%,#cfdff1 100%);box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -40px rgba(16,38,74,.45)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;display:grid;place-items:center}
+.fallback svg{width:72%;height:auto}
+.legend{position:absolute;right:-4px;bottom:9%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--mute);display:grid;gap:6px;box-shadow:0 14px 30px -18px rgba(16,38,74,.4)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+
+/* příběh – vertikální */
+.story{padding:clamp(70px,9vw,130px) var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px)}
+.story .sticky{position:sticky;top:30px;align-self:start}
+h2{font:700 clamp(28px,3.2vw,44px)/1.12 var(--head);letter-spacing:-.025em;color:var(--ink);margin:16px 0 18px}
+.story .sticky p{color:var(--mute);font-size:18px}
+.timeline{position:relative;padding-left:46px}
+.timeline::before{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue),var(--cyan) 60%,var(--line))}
+.st{position:relative;padding-bottom:54px}
+.st:last-child{padding-bottom:0}
+.st::before{content:"";position:absolute;left:-41px;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 0 0 6px var(--sky2)}
+.st small{font:600 12.5px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.st h3{font:700 clamp(22px,2.2vw,28px)/1.2 var(--head);color:var(--ink);margin:8px 0 10px;letter-spacing:-.015em}
+.st p{color:var(--mute);max-width:34em}
+.st .depth{margin-top:18px;height:64px;border-radius:12px;overflow:hidden;display:flex}
+.st .depth i{display:block;flex:1}
+
+/* kontakt */
+.contact{background:var(--ink);color:#d3def0;padding:clamp(70px,9vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.contact h2{color:#fff}
+.contact .kicker{color:#8fc3ef}.contact .kicker::before{background:#8fc3ef}
+.bigtel{display:inline-block;font:700 clamp(30px,4vw,52px)/1.05 var(--head);letter-spacing:-.03em;color:#fff;text-decoration:none;white-space:nowrap;margin:6px 0 26px}
+.bigtel:hover{color:#8fc3ef}
+.cl{list-style:none;display:grid;gap:4px;border-top:1px solid rgba(255,255,255,.14)}
+.cl li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.cl small{display:block;font:600 12px var(--head);letter-spacing:.12em;text-transform:uppercase;color:#8aa2c4}
+.cl a{color:#fff;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;word-break:break-word}
+form{background:#fff;color:var(--text);border-radius:22px;padding:clamp(26px,3.4vw,42px)}
+form h3{font:700 24px var(--head);color:var(--ink);margin-bottom:6px}
+form p{color:var(--mute);font-size:15px}
+label{display:block;font:600 14px var(--head);color:var(--ink);margin:16px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;background:var(--sky2)}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:1px;border-color:var(--blue)}
+form .btn{width:100%;margin-top:22px}
+footer{padding:26px var(--pad) 100px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--blue);color:#fff;text-decoration:none;font:600 16px var(--head);min-height:54px;padding:0 22px;border-radius:14px;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(16,38,74,.35)}
+
+@media (max-width:960px){
+  .hnav a.n{display:none}
+  .hero{grid-template-columns:1fr}
+  .orb{max-width:520px}
+  .story{grid-template-columns:1fr}
+  .story .sticky{position:static}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  header{padding:14px var(--pad)}
+  .brand small{display:none}
+  .brand b{font-size:15px}
+  .brand svg{width:32px;height:32px}
+  .htel{padding:0 12px;font-size:14px}
+  .legend{position:static;margin-top:14px;grid-template-columns:1fr 1fr}
+  .orb{aspect-ratio:auto}
+  .orb .ring{display:none}
+  .orb .disc{position:relative;inset:auto;aspect-ratio:1}
+  .timeline{padding-left:38px}
+  .st::before{left:-33px}
+  .timeline::before{left:10px}
+  .fab{display:inline-flex}
+}
+@media (max-width:380px){.brand b{font-size:14px}.htel{font-size:13px;padding:0 10px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: <b>Hydrogeologie – Ing. RNDr. Ladislav Sovadina, CSc.</b> – návrh k nezávaznému posouzení</div>
+
+<header>
+  <a class="brand" href="#top" aria-label="Hydrogeologie – Ing. RNDr. Ladislav Sovadina, CSc., úvod">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="#10264a" stroke-width="1.5"/><path d="M19 7c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z" fill="#2f6fd0"/><path d="M4 24h30" stroke="#10264a" stroke-width="1.5"/></svg>
+    <span><b>Hydrogeologie</b><small>Ing. RNDr. Ladislav Sovadina, CSc.</small></span>
+  </a>
+  <div class="hnav">
+    <a class="n" href="#sluzby">Služby</a>
+    <a class="n" href="#kontakt">Kontakt</a>
+    <a class="htel" href="tel:+420603257416">603 257 416</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <div class="kicker">Hydrogeologie · ekologie · Zlín</div>
+      <h1>Co se děje <span>pod povrchem</span>, zjistí odborník.</h1>
+      <p class="lead">Nabízím služby v oblasti hydrogeologie a ekologie: hydrogeologické průzkumy, sanace podzemních vod a zemin.</p>
+      <div class="who">
+        <div class="av" aria-hidden="true">LS</div>
+        <div><b>Ing. RNDr. Ladislav Sovadina, CSc.</b><span>Družstevní 4508, Zlín</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn btn-ink" href="tel:+420603257416">Zavolat 603 257 416</a>
+        <a class="btn btn-ghost" href="#kontakt">Poslat dotaz</a>
+      </div>
+    </div>
+    <div class="orb">
+      <svg class="ring" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="296" fill="none" stroke="#c5d5e8" stroke-width="1"/>
+        <g stroke="#9fb6d4" stroke-width="1">
+          <line x1="300" y1="4" x2="300" y2="18"/><line x1="300" y1="582" x2="300" y2="596"/><line x1="4" y1="300" x2="18" y2="300"/><line x1="582" y1="300" x2="596" y2="300"/>
+        </g>
+        <circle cx="300" cy="4" r="4" fill="#2f6fd0"/>
+      </svg>
+      <div class="disc" aria-label="Trojrozměrný řez horninovým prostředím s vrtem a proudící podzemní vodou">
+        <div id="scene"></div>
+        <div class="fallback" id="fallback">
+          <svg viewBox="0 0 300 300" role="img" aria-label="Ilustrace řezu vrstvami půdy s vrtem">
+            <rect x="40" y="80" width="220" height="26" rx="8" fill="#7fae63"/>
+            <rect x="40" y="106" width="220" height="44" fill="#d2b88e"/>
+            <rect x="40" y="150" width="220" height="36" fill="#9d8a76"/>
+            <rect x="40" y="186" width="220" height="40" fill="#7fb3e0"/>
+            <rect x="40" y="226" width="220" height="30" rx="8" fill="#56606e"/>
+            <rect x="144" y="60" width="12" height="190" rx="4" fill="#fff" stroke="#10264a"/>
+          </svg>
+        </div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#3d8fe0"></i>podzemní voda</span>
+        <span><i style="background:#f2f6fb;border:1px solid #9fb6d4"></i>vrt</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="sluzby">
+    <div class="sticky">
+      <div class="kicker">Služby</div>
+      <h2>Od průzkumu po nápravu</h2>
+      <p>Hydrogeologie se zabývá podzemní vodou a prostředím, kterým proudí. Ekologie zase tím, jak je toto prostředí čisté. Tady je, s čím se na mě můžete obrátit.</p>
+    </div>
+    <div class="timeline">
+      <div class="st">
+        <small>01 · průzkum</small>
+        <h3>Hydrogeologické průzkumy</h3>
+        <p>Průzkum podzemní vody a horninového prostředí. Konkrétní rozsah se odvíjí od toho, co potřebujete zjistit.</p>
+        <div class="depth" aria-hidden="true"><i style="background:#7fae63"></i><i style="background:#d2b88e"></i><i style="background:#9d8a76"></i><i style="background:#7fb3e0"></i><i style="background:#56606e"></i></div>
+      </div>
+      <div class="st">
+        <small>02 · voda</small>
+        <h3>Sanace podzemních vod</h3>
+        <p>Náprava stavu podzemní vody tam, kde je to potřeba.</p>
+      </div>
+      <div class="st">
+        <small>03 · půda</small>
+        <h3>Sanace zemin</h3>
+        <p>Náprava stavu zemin. Postup se volí podle konkrétního místa.</p>
+      </div>
+      <div class="st">
+        <small>04 · prostředí</small>
+        <h3>Služby v oblasti ekologie</h3>
+        <p>Odborná pomoc v ekologických otázkách, které souvisejí s podzemní vodou a půdou. Co konkrétně řešíte, probereme po telefonu nebo e-mailem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div>
+      <div class="kicker">Kontakt</div>
+      <h2>Popište, co potřebujete zjistit</h2>
+      <a class="bigtel" href="tel:+420603257416">603 257 416</a>
+      <ul class="cl">
+        <li><small>E-mail</small><a href="mailto:sovadina.hgs@post.cz">sovadina.hgs@post.cz</a></li>
+        <li><small>Adresa</small>Družstevní 4508, 760 05 Zlín<br><a href="https://mapy.cz/zakladni?q=Dru%C5%BEstevn%C3%AD%204508%2C%20760%2005%20Zl%C3%ADn" target="_blank" rel="noopener">Zobrazit na Mapy.cz →</a></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <h3>Napište dotaz</h3>
+      <p>Po odeslání se otevře váš e-mail s předvyplněnou zprávou.</p>
+      <label for="f-name">Jméno</label>
+      <input id="f-name" name="name" autocomplete="name">
+      <label for="f-tel">Telefon</label>
+      <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+      <label for="f-typ">Oblast</label>
+      <select id="f-typ" name="typ">
+        <option>Hydrogeologický průzkum</option>
+        <option>Sanace podzemních vod</option>
+        <option>Sanace zemin</option>
+        <option>Ekologie – jiný dotaz</option>
+      </select>
+      <label for="f-msg">Zpráva</label>
+      <textarea id="f-msg" name="msg"></textarea>
+      <button class="btn btn-ink" type="submit">Odeslat dotaz</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>© Hydrogeologie – Ing. RNDr. Ladislav Sovadina, CSc.</span>
+  <span>Družstevní 4508, 760 05 Zlín</span>
+</footer>
+<a class="fab" href="tel:+420603257416" aria-label="Zavolat">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+  Zavolat
+</a>
+
+<script>
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const body = `Dobrý den,\n\n${f.msg.value}\n\nJméno: ${f.name.value}\nTelefon: ${f.tel.value}`;
+  location.href = 'mailto:sovadina.hgs@post.cz?subject=' + encodeURIComponent('Dotaz: ' + f.typ.value) + '&body=' + encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host = document.getElementById('scene');
+const fallback = document.getElementById('fallback');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+
+if (glOK()) {
+  const mobile = matchMedia('(max-width:760px)').matches;
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+  sun.position.set(4, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6}); sun.shadow.radius = 5; sun.shadow.bias = -0.0004;
+  scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x4a5060, 0.45));
+
+  const core = new THREE.Group(); scene.add(core);
+  const R = 2.3;
+  const toXZ = g => { g.rotateX(-Math.PI/2); return g; };
+  // výseč 270° – chybějící čtvrtina odhaluje řez
+  const sector = r => { const s = new THREE.Shape(); s.moveTo(0,0); s.absarc(0,0,r,0,Math.PI*1.5,false); s.lineTo(0,0); return s; };
+  const M = (c,r=0.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  // vrstvy odspodu: [mocnost, barva, název]
+  const strata = [
+    [0.55, 0x56606e, 'skalní podloží'],
+    [0.62, 0x7fb3e0, 'zvodeň'],
+    [0.55, 0x9d8a76, 'jíl'],
+    [0.62, 0xd2b88e, 'spraš'],
+    [0.2,  0x7fae63, 'ornice'],
+  ];
+  let y = -1.3; const ys = [];
+  strata.forEach(([h,c],i) => {
+    const g = toXZ(new THREE.ExtrudeGeometry(sector(R), {depth:h-0.04, bevelEnabled:true, bevelThickness:0.02, bevelSize:0.02, bevelSegments:3, curveSegments:96}));
+    let mat;
+    if (i === 1) mat = new THREE.MeshPhysicalMaterial({color:c, roughness:0.35, metalness:0, clearcoat:0.8, clearcoatRoughness:0.2, sheen:0.4, sheenColor:new THREE.Color(0xbfe0ff)});
+    else mat = M(c, i===4 ? 0.95 : 0.88);
+    const m = new THREE.Mesh(g, mat);
+    m.position.y = y + 0.02; m.castShadow = m.receiveShadow = true; core.add(m);
+    ys.push([y, y+h]); y += h;
+  });
+  const topY = y;
+
+  // valouny ve zvodni (na řezu)
+  const aq = ys[1];
+  const pebG = new THREE.SphereGeometry(0.05, 14, 10), pebM = M(0xe4ecf5, 0.6);
+  for (let i=0;i<70;i++){
+    const p = new THREE.Mesh(pebG, pebM);
+    const along = 0.25 + Math.random()*(R-0.35), yy = aq[0]+0.08+Math.random()*(aq[1]-aq[0]-0.16);
+    if (i%2) p.position.set(along, yy, 0.012); else p.position.set(0.012, yy, along);
+    p.scale.set(1+Math.random()*0.8, 0.6+Math.random()*0.5, 0.35);
+    if (!(i%2)) p.rotation.y = Math.PI/2;
+    core.add(p);
+  }
+
+  // vrt – pažnice s filtrem ve zvodni
+  const well = new THREE.Group(); well.position.set(0.32, 0, 0.32); core.add(well);
+  const pvc = new THREE.MeshPhysicalMaterial({color:0xf4f7fb, roughness:0.3, clearcoat:0.7});
+  const casingLen = topY + 0.5 - (aq[1]);
+  const casing = new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,casingLen,40), pvc);
+  casing.position.y = aq[1] + casingLen/2; casing.castShadow = true; well.add(casing);
+  const screenG = new THREE.CylinderGeometry(0.11,0.11,aq[1]-aq[0]+0.1,40,1);
+  const screen = new THREE.Mesh(screenG, new THREE.MeshPhysicalMaterial({color:0x2f6fd0, roughness:0.4, metalness:0.2, clearcoat:0.5}));
+  screen.position.y = (aq[0]+aq[1])/2 - 0.05; well.add(screen);
+  for (let k=0;k<6;k++){
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.115,0.012,10,40), pvc);
+    ring.rotation.x = Math.PI/2; ring.position.y = aq[0]+0.06 + k*(aq[1]-aq[0])/6; well.add(ring);
+  }
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.22,40), M(0x10264a,0.4,0.4));
+  head.position.y = topY + 0.55; head.castShadow = true; well.add(head);
+  const capPts=[]; for(let i=0;i<=12;i++){const a=i/12*Math.PI/2; capPts.push(new THREE.Vector2(Math.cos(a)*0.18, Math.sin(a)*0.1));}
+  const cap = new THREE.Mesh(new THREE.LatheGeometry(capPts,40), M(0x10264a,0.4,0.4)); cap.position.y = topY + 0.66; well.add(cap);
+
+  // hladina podzemní vody – tenká průsvitná deska v otevřeném řezu
+  const wl = new THREE.Mesh(new THREE.RingGeometry(0.16, R*0.98, 64, 1, -Math.PI/2, Math.PI/2),
+    new THREE.MeshPhysicalMaterial({color:0x5aa9f0, transparent:true, opacity:0.28, roughness:0.1, side:THREE.DoubleSide}));
+  wl.rotation.x = -Math.PI/2; wl.rotation.z = 0; wl.position.y = aq[1] - 0.12;
+  // RingGeometry theta -90..0 v rovině XY → po otočení pokryje čtvrtinu x>0, z>0
+  core.add(wl);
+
+  // proudění vody k vrtu (částice na stěnách řezu)
+  const dropG = new THREE.SphereGeometry(0.035, 12, 10);
+  const dropM = new THREE.MeshStandardMaterial({color:0x1f7fe0, emissive:0x2a8cff, emissiveIntensity:0.9, roughness:0.3});
+  const drops = [];
+  for (let i=0;i<34;i++){
+    const d = new THREE.Mesh(dropG, dropM);
+    d.userData = {face:i%2, u:Math.random(), yy: aq[0]+0.12+Math.random()*(aq[1]-aq[0]-0.3), sp:0.05+Math.random()*0.05};
+    core.add(d); drops.push(d);
+  }
+  const placeDrops = t => drops.forEach(d => {
+    const u = d.userData; const s = ((u.u - t*u.sp) % 1 + 1) % 1; const r = 0.42 + s*(R-0.5);
+    if (u.face) d.position.set(r, u.yy, 0.05); else d.position.set(0.05, u.yy, r);
+  });
+
+  // trávník nahoře – drobné keříky
+  const bushM = M(0x5f9450, 0.9);
+  for (let i=0;i<7;i++){
+    const a = Math.random()*Math.PI*1.5, r = 0.8 + Math.random()*1.2;
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.12+Math.random()*0.08, 20, 14), bushM);
+    b.position.set(Math.cos(a)*r, topY+0.08, -Math.sin(a)*r); b.scale.y = 0.75; b.castShadow = true; core.add(b);
+  }
+
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(4,64), new THREE.ShadowMaterial({opacity:0.14}));
+  shadow.rotation.x = -Math.PI/2; shadow.position.y = -1.32; shadow.receiveShadow = true; scene.add(shadow);
+
+  core.position.y = -0.05;
+  const mouse={x:0,y:0}, sm={x:0,y:0};
+  addEventListener('pointermove', e=>{mouse.x=e.clientX/innerWidth-.5; mouse.y=e.clientY/innerHeight-.5;},{passive:true});
+  function resize(){ const w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+
+  const clock = new THREE.Clock();
+  function frame(){
+    const t = reduce ? 0 : clock.getElapsedTime();
+    sm.x += (mouse.x-sm.x)*0.04; sm.y += (mouse.y-sm.y)*0.04;
+    core.rotation.y = Math.PI*0.0 + Math.sin(t*0.18)*0.22 + sm.x*0.35;
+    placeDrops(reduce ? 0.3 : t);
+    camera.position.set(6.2, 4.6 - sm.y*1.0, 6.2);
+    camera.lookAt(0, 0.05, 0);
+    renderer.render(scene, camera);
+  }
+  frame();
+  fallback.style.display = 'none';
+  if (!reduce) renderer.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

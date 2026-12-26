@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hana Petrová – nehtové studio, Olomouc-Hodolany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--night:#130f2b;--deep:#1c1640;--glow:#b79bff;--rose:#ffb6d9;--mist:#c6bfe6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--night);color:#f4f1ff;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.14}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.ukazka{font-size:13px;text-align:center;padding:6px 12px;border-bottom:1px solid #ffffff1f;color:var(--mist)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header.wrap{padding-top:16px;padding-bottom:10px}
+.logo{font:400 24px Marcellus}
+.logo small{display:block;font:500 12px Manrope;color:var(--glow)}
+.hbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid #b79bff80;border-radius:99px;text-decoration:none;white-space:nowrap;font-weight:700;font-size:15px}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;padding-top:26px;padding-bottom:40px}
+h1{font-size:clamp(40px,4.8vw,66px)}
+h1 span{color:var(--glow)}
+.lead{color:var(--mist);margin:22px 0 30px;max-width:44ch;font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;font:700 16px Manrope;text-decoration:none;border:1px solid #ffffff45;background:none;color:inherit;cursor:pointer}
+.btn.m{background:linear-gradient(100deg,#c9b2ff,#ffb6d9);color:#1c1233;border:0;box-shadow:0 0 34px #b79bff66}
+.arch{position:relative;height:clamp(500px,calc(100svh - 170px),640px);border-radius:999px 999px 28px 28px;background:radial-gradient(ellipse at 50% 62%,#4a3598 0%,#251b55 46%,#19133a 78%);box-shadow:0 0 0 1px #b79bff55,0 0 0 12px #b79bff0d,0 0 90px #6c4fd055;overflow:hidden}
+.arch canvas{position:absolute;inset:0;width:100%;height:100%}
+.arch>svg{position:absolute;inset:25% 15%;width:70%;height:50%}
+.arch.ok>svg{display:none}
+.sw{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;background:#0e0a22cc;border:1px solid #ffffff30;border-radius:99px;padding:4px;gap:4px;z-index:2}
+.sw button{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:none;color:#fff;font:700 14px Manrope;cursor:pointer}
+.sw button[aria-pressed=true]{background:#f4f1ff;color:#1c1233}
+section.s{padding-top:88px}
+h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:16px}
+.sub{color:var(--mist);max-width:60ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.card{border-radius:28px;padding:36px;border:1px solid #ffffff1c}
+.card.a{background:linear-gradient(160deg,#2a2255,#191340)}
+.card.b{background:linear-gradient(160deg,#47205c,#201545)}
+.card svg{width:100%;max-width:330px;height:120px;margin-bottom:20px}
+.card h3{font-size:30px;margin-bottom:8px}.card p{color:var(--mist)}
+.gel{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-block:1px solid #ffffff22}
+.gel div{padding:30px 26px}.gel div+div{border-left:1px solid #ffffff22}
+.gel b{display:block;font:400 24px Marcellus;color:var(--rose);margin-bottom:6px}.gel p{color:var(--mist)}
+.kont{margin-top:96px;background:var(--deep);border-top:1px solid #b79bff44;padding:76px 0}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.num{display:block;font:400 clamp(36px,5vw,60px) Marcellus;white-space:nowrap;text-decoration:none;color:var(--glow);margin:10px 0 20px}
+address{font-style:normal;overflow-wrap:anywhere}
+address a{display:inline-block;min-height:32px}
+form{display:grid;gap:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mist)}
+input,textarea{width:100%;background:#0f0b26;color:#fff;border:1px solid #6a5ca8;border-radius:14px;padding:13px 16px;font:500 16px Manrope}
+textarea{min-height:110px}
+footer{padding:32px 20px 110px;text-align:center;font-size:14px;color:var(--mist)}
+.fab{position:fixed;right:14px;bottom:14px;display:none;z-index:20}
+.fab.off{visibility:hidden}
+@media(max-width:880px){
+ .wrap{padding-inline:18px}
+ .hero,.duo,.kg,.gel{grid-template-columns:1fr}
+ .hero{gap:32px}.arch{height:min(128vw,560px)}
+ .gel div+div{border-left:0;border-top:1px solid #ffffff22}.gel div{padding:22px 0}
+ section.s{padding-top:60px}.kont{margin-top:64px;padding:52px 0}.card{padding:26px}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.hbtn{padding:0 12px;font-size:14px}.logo{font-size:20px}.btns .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="ukazka">Ukázka nového webu: Hana Petrová - Nehtové studio – návrh k nezávaznému posouzení</div>
+<header class="wrap"><div class="logo">Hana Petrová<small>Nehtové studio · Olomouc</small></div><a class="hbtn" data-call href="tel:+420736503709">736 503 709</a></header>
+<main>
+<div class="wrap hero">
+ <div>
+  <h1>Nehty z UV gelu, <span>jemné i výrazné</span></h1>
+  <p class="lead">Modelace a zdobení nehtů v Olomouci-Hodolanech. Vyberete si, jestli chcete přirozený vzhled, nebo nehty, které nepřehlédnete.</p>
+  <div class="btns"><a class="btn m" data-call href="tel:+420736503709">Zavolat a objednat se</a><a class="btn" href="#kontakt">Napsat zprávu</a></div>
+ </div>
+ <div class="arch" id="stage">
+  <svg viewBox="0 0 300 220" aria-hidden="true"><path d="M30 190V120a120 100 0 0 1 240 0v70h-42v-62a78 62 0 0 0-156 0v62z" fill="#f4f1ff"/><path d="M135 190v-45a15 20 0 0 1 30 0v45z" fill="#ffb6d9"/></svg>
+  <canvas id="c" role="img" aria-label="3D scéna: UV lampa na gelové nehty, kelímek s gelem, štětec a zdobené nehtové tipy"></canvas>
+  <div class="sw" role="group" aria-label="Styl nehtů ve scéně"><button type="button" data-s="0" aria-pressed="false">Decentní</button><button type="button" data-s="1" aria-pressed="true">Zdobené</button></div>
+ </div>
+</div>
+<section class="s wrap">
+ <h2>Jaké nehty máte ráda?</h2>
+ <p class="sub">Zaměřuji se na obojí. Řekněte mi, co nosíte nejraději, a spolu najdeme tvar, barvu i zdobení.</p>
+ <div class="duo">
+  <article class="card a">
+   <svg viewBox="0 0 330 120" aria-hidden="true"><g transform="translate(10 6)"><path d="M0 108V44C0 14 12 0 25 0s25 14 25 44v64z" fill="#f2d3cd"/><path d="M66 108V44c0-30 12-44 25-44s25 14 25 44v64z" fill="#eac4bd"/><path d="M132 108V44c0-30 12-44 25-44s25 14 25 44v64z" fill="#f6dfd9"/><path d="M198 108V44c0-30 12-44 25-44s25 14 25 44v64z" fill="#efcfc7"/><path d="M198 30c5-40 45-40 50 0-16-10-34-10-50 0z" fill="#fff"/></g></svg>
+   <h3>Decentní a přirozené</h3><p>Jemné, přirozeně působící tóny. Upravené ruce do práce i na každý den.</p></article>
+  <article class="card b">
+   <svg viewBox="0 0 330 120" aria-hidden="true"><defs><linearGradient id="om" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5fae"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><g transform="translate(10 6)"><path d="M0 108V46L25 0l25 46v62z" fill="url(#om)"/><path d="M66 108V46L91 0l25 46v62z" fill="#27c4b4"/><g fill="#fff"><circle cx="91" cy="50" r="5"/><circle cx="83" cy="58" r="6"/><circle cx="99" cy="58" r="6"/><circle cx="86" cy="68" r="6"/><circle cx="96" cy="68" r="6"/></g><path d="M132 108V46l25-46 25 46v62z" fill="#e3337a"/><path d="M135 90l44-44M140 105l40-40" stroke="#ffd66b" stroke-width="5"/><path d="M198 108V46l25-46 25 46v62z" fill="#5a3fd0"/><g fill="#fff"><circle cx="215" cy="40" r="3"/><circle cx="230" cy="62" r="2"/><circle cx="212" cy="80" r="4"/><circle cx="236" cy="92" r="2.5"/></g></g></svg>
+   <h3>Pestré a zdobené</h3><p>Syté barvy a nápadné zdobení. Nehty, na které se vás budou ptát.</p></article>
+ </div>
+</section>
+<section class="s wrap">
+ <h2>Modelace UV gelem</h2>
+ <div class="gel">
+  <div><b>Modelace</b><p>Nehtová modeláž UV gelem, tvarovaná podle vaší ruky.</p></div>
+  <div><b>Zdobení</b><p>Od drobného detailu na jednom prstu po výraznou kresbu.</p></div>
+  <div><b>Domluva předem</b><p>Zavolejte a vyberte si termín. S sebou klidně vezměte fotku toho, co se vám líbí.</p></div>
+ </div>
+</section>
+<section class="kont" id="kontakt"><div class="wrap kg">
+ <div>
+  <h2>Objednání</h2>
+  <p class="sub">Nejrychleji se domluvíme po telefonu.</p>
+  <a class="num" data-call href="tel:+420736503709">736 503 709</a>
+  <address>Hana Petrová - Nehtové studio<br>Neumannova 926/5<br>779 00 Olomouc, Hodolany<br><a href="mailto:petrova.hanka@seznam.cz">petrova.hanka@seznam.cz</a><br><a href="https://mapy.cz/zakladni?q=Neumannova%20926%2F5%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></address>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" required autocomplete="name"></label>
+  <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+  <label>Jaké nehty si představujete a kdy máte čas?<textarea name="z" required></textarea></label>
+  <button class="btn m" type="submit">Odeslat zprávu</button>
+  <small style="color:var(--mist)">Otevře se váš poštovní program s předvyplněnou zprávou.</small>
+ </form>
+</div></section>
+</main>
+<footer>Hana Petrová - Nehtové studio · Neumannova 926/5, Olomouc-Hodolany</footer>
+<a class="btn m fab off" id="fab" href="tel:+420736503709">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:petrova.hanka@seznam.cz?subject='+encodeURIComponent('Objednání na nehty')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+(()=>{const fab=document.getElementById('fab'),vis=new Set();const upd=()=>fab.classList.toggle('off',scrollY<200||vis.size>0);
+const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});
+document.querySelectorAll('[data-call],form,footer').forEach(n=>o.observe(n));addEventListener('scroll',upd,{passive:true})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage'),cv=document.getElementById('c');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.remove();throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(28,1,.1,100);
+const key=new THREE.DirectionalLight(0xffe6f4,1.5);key.position.set(-3,7,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.02;Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-5});S.add(key);
+const rim=new THREE.DirectionalLight(0x8a6cff,2.2);rim.position.set(5,3,-4);S.add(rim);
+const uv=new THREE.PointLight(0x8f5bff,9,4,1.6);uv.position.set(0,1.05,-.6);S.add(uv);
+const M=o=>new THREE.MeshPhysicalMaterial({roughness:.3,...o});
+function add(g,m,p=S,x=0,y=0,z=0){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e}
+const lathe=pts=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),72);
+const white=M({color:0xf1edf8,roughness:.22,clearcoat:1}),chrome=M({color:0xd9ccf0,metalness:1,roughness:.18}),glowM=new THREE.MeshBasicMaterial({color:0xb794ff});
+// UV lampa
+function arch(ro,hr,ri,hi,depth,bev){const s=new THREE.Shape();s.moveTo(-ro,0);s.absellipse(0,0,ro,hr,Math.PI,0,true);s.lineTo(ri,0);s.absellipse(0,0,ri,hi,0,Math.PI,false);s.closePath();
+ return new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:6,curveSegments:64})}
+const lamp=new THREE.Group();lamp.position.set(0,.12,-1.35);S.add(lamp);
+add(arch(1.8,1.75,1.25,1.15,1.35,.14),white,lamp);
+for(const z of[1.5,-.15]){const c=new THREE.EllipseCurve(0,0,1.16,1.06,0,Math.PI);
+ const path=new THREE.CatmullRomCurve3(c.getPoints(60).map(p=>new THREE.Vector3(p.x,p.y,z>0?1.25:.15)));add(new THREE.TubeGeometry(path,80,.022,10),glowM,lamp).castShadow=false}
+const back=new THREE.Shape();back.absellipse(0,0,1.28,1.18,0,Math.PI,false);add(new THREE.ShapeGeometry(back,64),M({color:0x6b45d8,emissive:0x4a22b8,emissiveIntensity:.7,side:THREE.DoubleSide}),lamp,0,0,.02);
+for(let i=0;i<7;i++){const a=Math.PI*(.14+i*.12);add(new THREE.SphereGeometry(.045,20,16),glowM,lamp,Math.cos(a)*1.2,Math.sin(a)*1.1,.75).castShadow=false}
+add(new THREE.CylinderGeometry(.05,.05,.03,32),chrome,lamp,0,1.9,.7);
+add(new THREE.TorusGeometry(.17,.022,16,48),chrome,lamp,0,1.9,.7).rotation.x=Math.PI/2;
+// tip
+function tipGeo(){const g=new THREE.SphereGeometry(1,64,64),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),u=(y+1)/2,w=u<.4?1:1-Math.pow((u-.4)/.6,2)*.55;
+  p.setXYZ(i,x*.22*w,y*.56,z*.05-Math.pow(x*w,2)*.09)}g.computeVertexNormals();return g}
+function tex(draw){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');draw(x);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const fill=(x,c)=>{x.fillStyle=c;x.fillRect(0,0,256,256)};
+const dot=(x,X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(X,Y,r*.8,r,0,0,7);x.fill()};
+const plain=[tex(x=>fill(x,'#eec6c0')),tex(x=>{fill(x,'#f0cbc4');x.fillStyle='#fffaf7';x.beginPath();x.moveTo(0,0);x.lineTo(256,0);x.lineTo(256,62);x.quadraticCurveTo(64,104,0,62);x.fill()}),tex(x=>fill(x,'#f7e1dc')),tex(x=>fill(x,'#d9a59d')),tex(x=>fill(x,'#f3d6cd'))];
+const fancy=[
+ tex(x=>{const g=x.createLinearGradient(0,40,0,220);g.addColorStop(0,'#ff4fa8');g.addColorStop(1,'#6f4bff');fill(x,g)}),
+ tex(x=>{fill(x,'#14a99b');for(const[X,Y]of[[64,110],[42,180]]){for(let k=0;k<5;k++)dot(x,X+Math.cos(k*1.256)*13,Y+Math.sin(k*1.256)*17,10,'#fff');dot(x,X,Y,7,'#ffd24d')}}),
+ tex(x=>{fill(x,'#d81b68');x.strokeStyle='#ffd98a';x.lineWidth=7;for(const k of[0,26]){x.beginPath();x.moveTo(20,170+k);x.lineTo(118,80+k);x.stroke()}}),
+ tex(x=>{fill(x,'#4b2fc4');for(let i=0;i<500;i++){const Y=Math.pow(Math.random(),2)*256;dot(x,Math.random()*256,Y,Math.random()*2.4,['#fff','#ffc3ea','#9ff0ff'][i%3])}}),
+ tex(x=>{fill(x,'#ffc4dc');x.strokeStyle='#a8327a';x.lineWidth=3;for(let i=0;i<9;i++){x.beginPath();x.moveTo(Math.random()*128,0);x.bezierCurveTo(Math.random()*140,80,Math.random()*140,170,Math.random()*128,256);x.stroke()}})];
+const tg=tipGeo(),tips=[];
+function tip(i,parent){const m=M({map:fancy[i],roughness:.08,clearcoat:1});const t=add(tg,m,parent);t.userData.i=i;tips.push(t);return t}
+// tri tipy pod lampou
+[-.6,0,.6].forEach((x,i)=>{const h=[.52,.68,.52][i];add(lathe([[0,0],[.2,0],[.2,.05],[.04,.09],[.03,h],[0,h]]),chrome,S,x,-.02,-.35);
+ const t=tip(i,S);t.scale.setScalar(.72);t.position.set(x,h+.38,-.35);t.rotation.set(-.12,0,-x*.18)});
+// vejir pred lampou
+for(let i=0;i<5;i++){const a=(i-2)*.3;const t=tip(i,S);t.position.set(Math.sin(a)*2.3,.09,2.95-Math.cos(a)*1.9);t.rotation.set(-Math.PI/2,0,-a)}
+// kelimek s gelem a vicko
+const jar=new THREE.Group();jar.position.set(-1.75,0,.85);S.add(jar);
+add(lathe([[0,0],[.5,0],[.56,.06],[.56,.5],[.52,.56],[.44,.56],[.44,.46],[0,.46]]),white,jar);
+add(lathe([[0,.46],[.44,.46],[.43,.52],[.25,.6],[0,.57]]),M({color:0xe0569f,roughness:.04,clearcoat:1,transmission:.25,thickness:.4}),jar);
+const lid=add(lathe([[0,0],[.56,0],[.58,.04],[.58,.2],[.52,.25],[0,.25]]),M({color:0xc7a4f5,metalness:.75,roughness:.2}),S,-2.25,0,-.15);
+// stetec
+const br=new THREE.Group();br.position.set(1.2,.08,1.45);br.rotation.set(0,.75,-Math.PI/2);S.add(br);
+add(lathe([[0,0],[.04,.02],[.085,.5],[.07,1.2],[0,1.2]]),M({color:0x7c5cff,roughness:.15,clearcoat:1,iridescence:.8}),br);
+add(lathe([[0,1.18],[.07,1.18],[.055,1.48],[0,1.48]]),chrome,br);
+const hair=add(lathe([[0,1.46],[.05,1.48],[.085,1.66],[.06,1.78],[0,1.8]]),M({color:0xf3d9ea,roughness:.6}),br);hair.scale.z=.45;
+// podstavec
+const base=add(lathe([[0,-.3],[2.75,-.3],[2.86,-.22],[2.86,-.08],[2.78,-.02],[0,-.02]]),M({color:0x2b1f63,roughness:.3,clearcoat:.8}),S,0,0,.1);
+add(new THREE.TorusGeometry(2.86,.022,12,160),chrome,S,0,-.15,.1).rotation.x=Math.PI/2;
+const N=180,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*8;pos[i*3+1]=Math.random()*5;pos[i*3+2]=(Math.random()-.5)*4-1}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dc=tex(x=>{const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');fill(x,g)});
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xd9c4ff,size:.09,map:dc,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(dust);
+document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sw button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+ const set=b.dataset.s==='1'?fancy:plain;tips.forEach(t=>{t.material.map=set[t.userData.i];t.material.needsUpdate=true});draw(performance.now())}));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let dist=14;
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const t=Math.tan(cam.fov*Math.PI/360);dist=Math.max(2.8/t,3.25/(t*cam.aspect))}
+function draw(ms){const s=still?1:ms/1000;const az=mx*.35+Math.sin(s*.3)*.07;
+ cam.position.set(Math.sin(az)*dist*.9,dist*(.44-my*.08),Math.cos(az)*dist*.9);cam.lookAt(0,.72,.2);
+ uv.intensity=9+Math.sin(s*2)*1.5;dust.rotation.y=Math.sin(s*.1)*.2;dust.position.y=Math.sin(s*.4)*.1;
+ R.render(S,cam)}
+new ResizeObserver(()=>{fit();draw(performance.now())}).observe(stage);fit();draw(0);stage.classList.add('ok');
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(stage);
+if(!still)R.setAnimationLoop(t=>{if(on)draw(t)});
+</script>
+</body>
+</html>

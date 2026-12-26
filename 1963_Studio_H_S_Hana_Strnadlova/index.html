@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio H.S – kosmetický salon, Šumperk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--sage:#8fa68a;--deep:#3d5340;--white:#fdfdfb;--oat:#efeae0;--wood:#d9bd93;--ink:#232a22}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;font-size:17.5px;line-height:1.65;background:var(--white);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:Gloock,serif;font-weight:400;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:3px solid #b56b2f;outline-offset:3px}
+.ukazka{background:var(--deep);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px}
+.logo{font:400 26px Gloock;white-space:nowrap}
+header nav{display:flex;gap:30px;align-items:center}
+header nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+header .t{font-weight:700;border-bottom:3px solid var(--sage)}
+.hero{position:relative;height:clamp(600px,calc(100svh - 106px),780px);background:linear-gradient(#e6ebe2,#f4f1e9)}
+.stage{position:absolute;inset:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage>svg{position:absolute;right:8%;top:20%;width:40%;height:60%}
+.stage.ok>svg{display:none}
+.card{position:absolute;left:max(28px,calc((100vw - 1140px)/2 + 28px));top:50%;transform:translateY(-50%);width:min(440px,42%);background:#fffffff2;padding:42px 38px;border-radius:6px;box-shadow:0 30px 70px #2a3a2c24}
+.card p.k{color:var(--deep);font-weight:700}
+h1{font-size:clamp(36px,3.7vw,50px);margin:10px 0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.btns .btn{padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:4px;background:var(--deep);color:#fff;font:700 16px Figtree;text-decoration:none;border:1.5px solid var(--deep);cursor:pointer;white-space:nowrap}
+.btn.o{background:none;color:var(--deep)}
+.nab{padding-top:100px;display:grid;grid-template-columns:300px 1fr;gap:64px}
+h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:16px}
+.group{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:34px 0;border-top:1px solid #cdd5c8}
+.group:last-child{border-bottom:1px solid #cdd5c8}
+.group h3{font-size:28px;color:var(--deep)}
+.group ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.group li{padding:9px 0 9px 22px;position:relative}
+.group li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border-radius:50%;background:var(--sage)}
+.wood{margin-top:100px;padding:80px 0;background-color:var(--wood);background-image:repeating-linear-gradient(90deg,#0000 0 179px,#8a653c33 179px 181px),repeating-linear-gradient(92deg,#fff0 0 14px,#ffffff1f 15px 17px,#8a653c14 26px 27px,#fff0 41px)}
+.wood .in{background:var(--white);padding:46px;border-radius:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;box-shadow:0 20px 50px #5a3d1c33}
+.wood h3{font-size:23px;margin-bottom:8px}
+.kont{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:96px;padding-bottom:40px}
+.num{display:block;font:400 clamp(36px,5vw,58px) Gloock;white-space:nowrap;text-decoration:none;color:var(--deep);margin:6px 0 20px}
+address{font-style:normal;overflow-wrap:anywhere}
+address a{display:inline-block;min-height:32px}
+form{background:var(--oat);padding:30px;border-radius:6px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+input,textarea{width:100%;font:400 16px Figtree;padding:12px 14px;border:1px solid #a9b4a3;border-radius:4px;background:#fff}
+textarea{min-height:100px}
+footer{padding:30px 20px 110px;text-align:center;font-size:14px;color:#5c675a}
+.fab{position:fixed;right:14px;bottom:14px;display:none;z-index:20;box-shadow:0 10px 24px #0003}
+.fab.off{visibility:hidden}
+@media(max-width:900px){
+ .wrap{padding-inline:18px}header nav a:not(.t){display:none}
+ .hero{height:auto}
+ .stage{position:relative;height:min(92vw,480px)}
+ .card{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-30px 14px 0;padding:28px 22px}
+ .nab,.kont,.wood .in{grid-template-columns:1fr;gap:28px}
+ .nab{padding-top:72px}.group{grid-template-columns:1fr;gap:8px;padding:24px 0}
+ .wood{margin-top:64px;padding:40px 0}.wood .in{padding:28px 22px}
+ .kont{padding-top:64px}
+ .fab{display:inline-flex}
+}
+@media(max-width:420px){.group ul{grid-template-columns:1fr}.btns .btn{width:100%}.logo{font-size:21px}form{padding:20px}}
+</style>
+</head>
+<body>
+<div class="ukazka">Ukázka nového webu: Studio H.S - Hana Strnadlová – návrh k nezávaznému posouzení</div>
+<header class="wrap"><div class="logo">Studio H.S</div><nav><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a><a class="t" data-call href="tel:+420731186834">731 186 834</a></nav></header>
+<main>
+<section class="hero">
+ <div class="stage" id="stage">
+  <svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="150" cy="200" rx="120" ry="55" fill="#fff"/><ellipse cx="150" cy="192" rx="98" ry="40" fill="#f3e3c0"/><path d="M150 180C120 120 160 60 210 50c0 60-20 100-60 130z" fill="#8fa68a"/></svg>
+  <canvas id="c" role="img" aria-label="3D scéna: parafínová lázeň, srolované ručníky, oblázky, pilník a snítka eukalyptu na dřevěném stole"></canvas>
+ </div>
+ <div class="card">
+  <p class="k">Kosmetický salon v Šumperku</p>
+  <h1>Ruce, nohy a <span style="margin-right:.1em">pleť</span> v&nbsp;dobrých rukou</h1>
+  <p>Pedikúra, manikúra, modeláž nehtů i parafínové zábaly. Objednejte se a nechte se rozmazlovat.</p>
+  <div class="btns"><a class="btn" data-call href="tel:+420731186834">Zavolat a objednat se</a><a class="btn o" href="#nabidka">Naše nabídka</a></div>
+ </div>
+</section>
+<section class="wrap nab" id="nabidka">
+ <div><h2>Co u nás najdete</h2><p>Provozujeme kosmetický salon. Vyberte si, co dnes potřebujete, a zbytek domluvíme po telefonu.</p></div>
+ <div>
+  <div class="group"><h3>Nehty</h3><ul><li>Manikúra</li><li>Modeláž nehtů</li><li>P-shine</li><li>Zdobení nehtů</li><li>Lakování</li><li>Odlakování</li></ul></div>
+  <div class="group"><h3>Nohy a ruce</h3><ul><li>Pedikúra</li><li>Parafínové zábaly</li><li>Peeling</li></ul></div>
+  <div class="group"><h3>Pleť</h3><ul><li>Galvanická žehlička pro lifting pleti</li></ul></div>
+ </div>
+</section>
+<section class="wood"><div class="wrap"><div class="in">
+ <div><h3>Parafínový zábal</h3><p>Teplý parafín obalí ruce nebo nohy. Po sundání bývá pokožka hebká a příjemně prohřátá.</p></div>
+ <div><h3>P-shine</h3><p>Leštění přírodních nehtů, které jim dodá lesk i bez barevného laku.</p></div>
+ <div><h3>Galvanická žehlička</h3><p>Přístrojové ošetření, které používáme pro lifting pleti.</p></div>
+</div></div></section>
+<section class="wrap kont" id="kontakt">
+ <div>
+  <h2>Kde nás najdete</h2>
+  <p>Termín si domluvíme po telefonu.</p>
+  <a class="num" data-call href="tel:+420731186834">731 186 834</a>
+  <address><strong>Studio H.S - Hana Strnadlová</strong><br>Čsl. armády 2091/30<br>787 01 Šumperk<br><a href="mailto:hanice.s@seznam.cz">hanice.s@seznam.cz</a><br><a href="https://mapy.cz/zakladni?q=%C4%8Csl.%20arm%C3%A1dy%202091%2F30%2C%20787%2001%20%C5%A0umperk" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></address>
+ </div>
+ <form id="f">
+  <label>Jméno<input name="j" required autocomplete="name"></label>
+  <label>Telefon<input name="t" type="tel" required autocomplete="tel"></label>
+  <label>O co máte zájem?<textarea name="z" required placeholder="Např. pedikúra, ideálně v pátek odpoledne"></textarea></label>
+  <button class="btn" type="submit">Odeslat zprávu</button>
+  <small>Otevře se váš poštovní program s předvyplněnou zprávou.</small>
+ </form>
+</section>
+</main>
+<footer>Studio H.S - Hana Strnadlová · Čsl. armády 2091/30, Šumperk</footer>
+<a class="btn fab off" id="fab" href="tel:+420731186834">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+location.href='mailto:hanice.s@seznam.cz?subject='+encodeURIComponent('Objednání – Studio H.S')+'&body='+encodeURIComponent('Jméno: '+d.get('j')+'\nTelefon: '+d.get('t')+'\n\n'+d.get('z'))});
+(()=>{const fab=document.getElementById('fab'),vis=new Set();const upd=()=>fab.classList.toggle('off',scrollY<200||vis.size>0);
+const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});
+document.querySelectorAll('[data-call],form,footer').forEach(n=>o.observe(n));addEventListener('scroll',upd,{passive:true})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage'),cv=document.getElementById('c');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){cv.remove();throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const S=new THREE.Scene();S.background=new THREE.Color(0xe9ece4);S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const sun=new THREE.DirectionalLight(0xfff0da,2);sun.position.set(-5,8,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});S.add(sun);
+const M=o=>new THREE.MeshPhysicalMaterial({roughness:.5,...o});
+function add(g,m,p=S,x=0,y=0,z=0){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e}
+const lathe=(pts,seg=80)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),seg);
+function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const wood=tex(1024,1024,x=>{x.fillStyle='#dcc097';x.fillRect(0,0,1024,1024);
+ for(let i=0;i<420;i++){const y=Math.random()*1024;x.strokeStyle=Math.random()<.5?'#b98f5c':'#ecd9b8';x.globalAlpha=Math.random()*.35;x.lineWidth=Math.random()*3+.5;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(300,y+Math.random()*16-8,700,y+Math.random()*16-8,1024,y);x.stroke()}
+ x.globalAlpha=.5;x.fillStyle='#9a7248';for(let y=0;y<1024;y+=256)x.fillRect(0,y,1024,3)});
+wood.repeat.set(2,2);
+const table=add(new THREE.PlaneGeometry(40,30),M({map:wood,roughness:.6}),S,0,0,0);table.rotation.x=-Math.PI/2;
+// parafinova lazen
+const bowl=new THREE.Group();bowl.position.set(0,0,-.1);bowl.scale.set(1.25,1,.95);S.add(bowl);
+const cer=M({color:0xf7f5ef,roughness:.16,clearcoat:1});
+add(lathe([[0,0],[1.05,0],[1.28,.08],[1.48,.45],[1.56,.82],[1.54,.9],[1.46,.93],[1.38,.88],[1.32,.62],[1.15,.3],[0,.26]]),cer,bowl);
+const wg=new THREE.RingGeometry(.001,1.36,96,40);wg.rotateX(-Math.PI/2);
+const wax=add(wg,M({color:0xf2d795,roughness:.06,clearcoat:1,transmission:.0}),bowl,0,.7,0);wax.castShadow=false;
+// rucniky (srolovane)
+function towel(c,x,y,z,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;S.add(g);
+ const t=tex(256,256,q=>{q.fillStyle=c;q.fillRect(0,0,256,256);for(let i=0;i<5000;i++){q.fillStyle=i%2?'#ffffff':'#00000055';q.globalAlpha=.25;q.fillRect(Math.random()*256,Math.random()*256,2,2)}});
+ const m=M({map:t,roughness:1,sheen:.6,sheenColor:0xffffff});
+ const roll=add(lathe([[0,-.85],[.3,-.85],[.39,-.82],[.43,-.72],[.43,.72],[.39,.82],[.3,.85],[0,.85]],48),m,g);roll.rotation.z=Math.PI/2;
+ for(const side of[-1,1]){const pts=[];for(let i=0;i<=140;i++){const a=i/140*Math.PI*6,r=.03+i/140*.3;pts.push(new THREE.Vector3(side*.855,Math.sin(a)*r,Math.cos(a)*r))}
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),260,.018,8),M({color:0x6d7f68,roughness:1}),g)}}
+towel('#a9bda2',-2.55,.43,-1.05,.25);towel('#f4f0e6',-2.75,.43,-.05,.18);towel('#f4f0e6',-2.6,1.19,-.58,.22);
+// oblazky
+const stone=[0x8d8f88,0xc9c5ba,0x676a64].map(c=>M({color:c,roughness:.42}));
+for(const[x,z,r,i,y]of[[2.35,-.9,.55,0,0],[2.3,-.92,.42,1,.34],[2.33,-.9,.29,2,.6],[3,.05,.3,1,0],[2.55,.55,.2,2,0]]){const s=add(new THREE.SphereGeometry(r,48,32),stone[i],S,x,y+r*.36,z);s.scale.y=.4;s.rotation.y=x*3}
+// eukalyptus
+const leaf=(()=>{const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(.3,.05,.34,.42,0,.56);s.bezierCurveTo(-.34,.42,-.3,.05,0,0);const g=new THREE.ShapeGeometry(s,24),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.pow(p.getX(i),2)*.7);g.computeVertexNormals();return g})();
+const lm=[0x7f9a80,0x93ad92,0x6b8770].map(c=>M({color:c,side:THREE.DoubleSide,roughness:.55}));
+const stem=new THREE.CatmullRomCurve3([[.5,.07,1.55],[1.4,.1,1.3],[2.2,.12,1.55],[3.2,.08,1.25]].map(p=>new THREE.Vector3(...p)));
+add(new THREE.TubeGeometry(stem,60,.025,8),M({color:0x7a6a4f}));
+for(let i=0;i<15;i++){const p=stem.getPoint(.06+i*.064);const l=add(leaf,lm[i%3],S,p.x,p.y+.02,p.z);l.rotation.set(-Math.PI/2+(i%2?.22:-.22),0,(i%2?-.55:-2.6)+Math.sin(i)*.3);l.scale.setScalar(.95-i*.025)}
+// pilnik
+const fs=new THREE.Shape();fs.absarc(.85,0,.12,-Math.PI/2,Math.PI/2);fs.absarc(-.85,0,.12,Math.PI/2,Math.PI*1.5);
+const fg=new THREE.ExtrudeGeometry(fs,{depth:.04,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3,curveSegments:32});fg.rotateX(-Math.PI/2);
+add(fg,M({color:0xc7867a,roughness:.85}),S,-1.15,.03,1.5).rotation.y=.32;
+// lahvicky a svicka
+function bottle(c,x,z,s){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);S.add(g);
+ add(lathe([[0,0],[.24,0],[.28,.05],[.28,.55],[.22,.66],[.11,.7],[.11,.76],[0,.76]]),M({color:c,roughness:.08,clearcoat:1}),g);
+ add(lathe([[0,.74],[.13,.74],[.13,1.14],[.1,1.19],[0,1.19]]),M({color:0xf3f0e8,roughness:.3}),g)}
+bottle(0xc98a80,1.25,-1.75,1.05);bottle(0x6f8a6b,1.85,-1.95,1.3);
+add(lathe([[0,0],[.38,0],[.42,.04],[.42,.55],[.38,.58],[.34,.56],[.34,.48],[0,.48]]),cer,S,-.95,0,-1.9);
+add(new THREE.CylinderGeometry(.012,.012,.14,8),M({color:0x222222}),S,-.95,.54,-1.9);
+const flame=add(new THREE.SphereGeometry(.07,24,24),new THREE.MeshBasicMaterial({color:0xffb85c}),S,-.95,.7,-1.9);flame.scale.y=1.9;flame.castShadow=false;
+const petal=M({color:0xfffaf4,side:THREE.DoubleSide,roughness:.7});
+const gold=M({color:0xe8b445,roughness:.4});
+for(const[x,z,k]of[[-.5,.3,1],[.55,-.4,.75],[.3,.6,.6]]){for(let i=0;i<6;i++){const l=add(leaf,petal,bowl,x,.73,z);l.rotation.set(-Math.PI/2,0,i*Math.PI/3+x);l.scale.set(.55*k,.6*k,.6)}add(new THREE.SphereGeometry(.07*k,20,16),gold,bowl,x,.75,z).scale.y=.5}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let dist=14;
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+ const t=Math.tan(cam.fov*Math.PI/360),wide=innerWidth>900,free=wide?(w<1150?.48:.55):1;
+ dist=Math.max((wide?3.1:2.5)/t,(wide?3.7:4.05)/(t*cam.aspect*free));
+ if(wide)cam.setViewOffset(w,h,-w*(w<1150?.24:.21),0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+const base=wg.attributes.position.array.slice();
+function draw(ms){const s=still?.6:ms/1000;const az=mx*.25+Math.sin(s*.22)*.04;
+ cam.position.set(Math.sin(az)*dist*.6,dist*(.8-my*.06),Math.cos(az)*dist*.6);cam.lookAt(0,.2,0);
+ const p=wg.attributes.position;for(let i=0;i<p.count;i++){const r=Math.hypot(base[i*3],base[i*3+2]);p.setY(i,Math.sin(r*11-s*2.2)*.012*(1-r/1.36))}p.needsUpdate=true;wg.computeVertexNormals();
+ flame.scale.set(1+Math.sin(s*9)*.06,1.9+Math.sin(s*7)*.12,1);R.render(S,cam)}
+new ResizeObserver(()=>{fit();draw(performance.now())}).observe(stage);fit();draw(0);stage.classList.add('ok');
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(stage);
+if(!still)R.setAnimationLoop(t=>{if(on)draw(t)});
+</script>
+</body>
+</html>

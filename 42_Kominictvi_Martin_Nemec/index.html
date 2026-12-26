@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kominictví Martin Němec – komíny, vložkování, jádrové vrtání | Kostelany nad Moravou</title>
+<meta name="description" content="Frézování a vložkování komínů, nerezové třísložkové komíny, tvárnicové komíny, obestavby krbových vložek a jádrové vrtání. Kominictví Martin Němec, Kostelany nad Moravou.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#121211;--coal2:#1a1917;--coal3:#24221f;--brass:#c6a26a;--brass2:#e2c592;--ink:#ece6da;--mute:#a59d8f;--line:rgba(198,162,106,.28)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:300 17px/1.7 "Albert Sans",system-ui,sans-serif;color:var(--ink);background:var(--coal);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:4px}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.005em}
+em{font-style:italic;color:var(--brass2)}
+.demo{background:#0a0a09;color:var(--mute);font-size:.8rem;text-align:center;padding:7px 14px;letter-spacing:.02em;border-bottom:1px solid var(--line)}
+.demo b{color:var(--brass2);font-weight:500}
+
+/* hero: scéna přes celou plochu, karta přes ni */
+.hero{position:relative;height:min(100vh,940px);min-height:640px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 66% 60%,#2b2620 0%,#161513 55%,#0f0f0e 100%)}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%!important;height:100%!important;opacity:0;transition:opacity 1.2s ease}
+.has3d #scene canvas{opacity:1}
+.fallback{position:absolute;right:4%;bottom:0;height:88%;width:auto;max-width:60%}
+.has3d .fallback{display:none}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,60px);gap:16px}
+.mark{display:flex;align-items:center;gap:14px;text-decoration:none}
+.mark i{width:42px;height:42px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font:italic 500 1.2rem "Bodoni Moda",serif;color:var(--brass2);font-style:italic}
+.mark span{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.mark span b{display:block;color:var(--ink);font-weight:500;letter-spacing:.16em}
+.top nav{display:flex;gap:4px}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+.top nav a:hover{color:var(--brass2)}
+.card{position:absolute;z-index:4;left:clamp(18px,5vw,80px);bottom:clamp(28px,8vh,90px);width:min(520px,calc(100% - 36px));padding:clamp(26px,3.4vw,44px);background:linear-gradient(160deg,rgba(32,30,27,.86),rgba(18,18,17,.78));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.card .k{font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+.card h1{font-size:clamp(2.5rem,4.6vw,4rem);margin:14px 0 16px}
+.card p{color:#cfc7b8;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:2px;font:500 .95rem "Albert Sans",sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;border:1px solid var(--brass);transition:background .25s,color .25s}
+.btn-gold{background:var(--brass);color:#16130e}
+.btn-gold:hover{background:var(--brass2)}
+.btn-line{background:transparent;color:var(--brass2)}
+.btn-line:hover{background:rgba(198,162,106,.12)}
+.scroll{position:absolute;z-index:4;right:clamp(18px,4vw,60px);bottom:36px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);writing-mode:vertical-rl}
+
+section{padding:clamp(80px,11vw,150px) clamp(18px,5vw,80px)}
+.wrap{max-width:1180px;margin:0 auto}
+.label{font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin:14px 0 0}
+
+/* služby */
+.svc{background:var(--coal2);border-top:1px solid var(--line)}
+.svc .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,90px)}
+.svc .intro p{margin-top:22px;color:#bdb4a5;max-width:26em}
+.svc ul{list-style:none}
+.svc li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:26px 0;border-bottom:1px solid var(--line)}
+.svc li:first-child{border-top:1px solid var(--line)}
+.svc li span{font:italic 400 1.5rem "Bodoni Moda",serif;color:var(--brass)}
+.svc li h3{font-size:1.55rem}
+.svc li p{color:var(--mute);font-size:.97rem;margin-top:6px}
+
+/* galerie */
+.gal{background:var(--coal)}
+.gal header{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.gal header p{color:var(--mute);max-width:24em}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:14px}
+.grid figure{position:relative;overflow:hidden;border-radius:3px;background:var(--coal3)}
+.grid img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.04);transition:transform 1.2s ease,filter .6s}
+.grid figure:hover img{transform:scale(1.04);filter:saturate(1)}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;font-size:.82rem;letter-spacing:.05em;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.g1{grid-column:1/8;grid-row:span 2}.g2{grid-column:8/13;grid-row:span 3}.g3{grid-column:1/4;grid-row:span 2}.g4{grid-column:4/8;grid-row:span 2}.g5{grid-column:1/6;grid-row:span 2}.g6{grid-column:6/13;grid-row:span 2}
+.g5 img{object-position:center 30%}
+
+/* kontakt */
+.contact{background:linear-gradient(180deg,var(--coal2),#0e0e0d);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px)}
+.phone{display:inline-block;font:400 clamp(2.4rem,5vw,4.2rem)/1.1 "Bodoni Moda",serif;color:var(--brass2);text-decoration:none;margin:26px 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.phone:hover{color:#fff}
+.cinfo{display:grid;gap:14px;margin-top:10px}
+.cinfo div{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:1rem}
+.cinfo dt{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);padding-top:4px}
+.cinfo a{text-decoration-color:var(--line);text-underline-offset:4px}
+.cinfo a:hover{color:var(--brass2)}
+form{display:grid;gap:16px;padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.02)}
+form h3{font-size:1.8rem;margin-bottom:4px}
+label{display:grid;gap:6px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+input,textarea{font:400 1rem "Albert Sans",sans-serif;color:var(--ink);background:#0f0f0e;border:1px solid #3a352d;border-radius:2px;padding:13px 14px;min-height:48px;letter-spacing:0;text-transform:none}
+input:focus,textarea:focus{border-color:var(--brass);outline:none;box-shadow:0 0 0 3px rgba(198,162,106,.25)}
+textarea{min-height:130px;resize:vertical}
+form .note{font-size:.84rem;color:var(--mute)}
+footer{padding:34px clamp(18px,5vw,80px) 110px;font-size:.84rem;color:var(--mute);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#0b0b0a}
+.fab{position:fixed;z-index:50;right:16px;bottom:16px;display:none;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:40px;background:var(--brass);color:#16130e;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -8px rgba(0,0,0,.6)}
+.fab svg{width:20px;height:20px}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  #scene{position:relative;height:min(64vh,560px);min-height:380px}
+  .fallback{right:50%;transform:translateX(50%);max-width:90%}
+  .card{position:relative;left:auto;bottom:auto;width:auto;margin:-60px 16px 30px}
+  .scroll{display:none}
+  .svc .wrap,.contact .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .g1,.g2,.g3,.g4,.g5,.g6{grid-column:auto;grid-row:span 1}
+  .g1,.g6{grid-column:1/3;grid-row:span 2}
+  .fab{display:inline-flex}
+}
+@media (max-width:420px){.cinfo div{grid-template-columns:1fr;gap:2px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Ukázka nového webu: <b>Kominictví Martin Němec</b> – návrh k nezávaznému posouzení</div>
+
+<header class="hero" id="top">
+  <div id="scene" aria-hidden="true">
+    <svg class="fallback" viewBox="0 0 400 520" role="img" aria-label="Nerezový komín a kamna">
+      <defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#6d6f72"/><stop offset=".45" stop-color="#e6e7e8"/><stop offset="1" stop-color="#5a5c5f"/></linearGradient>
+      <radialGradient id="fire" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#ffd08a"/><stop offset=".5" stop-color="#ff7a2a"/><stop offset="1" stop-color="#3a1408"/></radialGradient></defs>
+      <rect x="250" y="30" width="56" height="470" rx="6" fill="url(#st)"/>
+      <path d="M236 34 L278 4 L320 34 Z" fill="#c9cbcd"/>
+      <rect x="60" y="300" width="140" height="200" rx="60" fill="#1d1d1f"/>
+      <rect x="88" y="350" width="84" height="80" rx="30" fill="url(#fire)"/>
+      <path d="M130 300 V250 Q130 230 150 230 H250" fill="none" stroke="#2a2a2c" stroke-width="18" stroke-linecap="round"/>
+      <rect x="0" y="498" width="400" height="22" fill="#2a2621"/>
+    </svg>
+  </div>
+  <div class="top">
+    <a class="mark" href="#top"><i>N</i><span><b>Kominictví</b>Martin Němec</span></a>
+    <nav aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#prace">Práce</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="card">
+    <div class="k">Kostelany nad Moravou</div>
+    <h1>Komín, který <em>táhne</em> a vydrží</h1>
+    <p>Frézování a vložkování komínů, nerezové třísložkové komíny, tvárnicové komíny i obestavby krbových vložek. K tomu jádrové vrtání.</p>
+    <div class="acts">
+      <a class="btn btn-gold" href="tel:+420608065353">Zavolat 608 065 353</a>
+      <a class="btn btn-line" href="#kontakt">Poslat poptávku</a>
+    </div>
+  </div>
+  <div class="scroll">Komíny · krby · vrtání</div>
+</header>
+
+<main>
+<section class="svc" id="sluzby">
+  <div class="wrap">
+    <div class="intro">
+      <div class="label">Co děláme</div>
+      <h2>Od frézování <em>po hotový</em> komín</h2>
+      <p>Postaráme se o starý komín, který potřebuje novou vložku, i o úplně nový komín pro kamna nebo krb.</p>
+    </div>
+    <ul>
+      <li><span>i.</span><div><h3>Frézování a vložkování komínů</h3><p>Úprava průduchu stávajícího komína a vložení nové vložky.</p></div></li>
+      <li><span>ii.</span><div><h3>Nerezové třísložkové komíny</h3><p>Montáž nerezového komína.</p></div></li>
+      <li><span>iii.</span><div><h3>Tvárnicové komíny</h3><p>Stavba komína z tvárnic včetně povrchové úpravy.</p></div></li>
+      <li><span>iv.</span><div><h3>Obestavby krbových vložek</h3><p>Krbová vložka zasazená do obestavby.</p></div></li>
+      <li><span>v.</span><div><h3>Jádrové vrtání</h3><p>Otvory do zdiva a betonu.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="gal" id="prace">
+  <div class="wrap">
+    <header>
+      <div><div class="label">Z naší práce</div><h2>Komíny, kamna <em>a krby</em></h2></div>
+      <p>Několik snímků přímo z realizací.</p>
+    </header>
+    <div class="grid">
+      <figure class="g1"><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_m3_A/kPX8laQTIiBS7bAUj3Vnb/552d.jpeg?fl=res,1200,,3" alt="Práce na komíně v podkroví domu"><figcaption>Práce v podkroví</figcaption></figure>
+      <figure class="g2"><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_m3_A/kPX8laQTIiDvHNMVh349P/d93d.jpeg?fl=res,1200,,3" alt="Nerezový komín vyvedený nad plechovou střechu"><figcaption>Nerezový komín nad střechou</figcaption></figure>
+      <figure class="g3"><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_m3_A/nEEmzB06ylFXFeC349V/9f34.jpeg?fl=res,1200,,3" alt="Krbová kamna v obývacím pokoji"><figcaption>Kamna v obývacím pokoji</figcaption></figure>
+      <figure class="g4"><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_m3_A/kcuj4damOBiLh4TuBddMKd/4046.jpeg?fl=res,1200,,3" alt="Obestavba rohové krbové vložky během stavby"><figcaption>Obestavba krbové vložky</figcaption></figure>
+      <figure class="g5"><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_m3_A/nEEmzB06yBZ491iD3489/cc13.jpeg?fl=res,1200,,3" alt="Kamna napojená na komín"><figcaption>Napojení kamen</figcaption></figure>
+      <figure class="g6"><img loading="lazy" src="https://d48-a.sdn.cz/d_48/c_img_m3_A/nEEmzB06yC5GRobF3484/254f.jpeg?fl=res,1200,,3" alt="Nerezový komín na fasádě rodinného domu"><figcaption>Nerezový komín u rodinného domu</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <div class="label">Kontakt</div>
+      <h2>Domluvme se <em>na komíně</em></h2>
+      <a class="phone" href="tel:+420608065353">+420 608 065 353</a>
+      <dl class="cinfo">
+        <div><dt>E-mail</dt><dd><a href="mailto:nemecmartin166@seznam.cz">nemecmartin166@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Kostelany nad Moravou 166, 686 01<br><a href="https://mapy.cz/zakladni?q=Kostelany%20nad%20Moravou%20166%2C%20686%2001" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" novalidate>
+      <h3>Poptávka</h3>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Co potřebujete<textarea name="zprava" required placeholder="Např. vložkování komína u rodinného domu…"></textarea></label>
+      <button class="btn btn-gold" type="submit">Odeslat poptávku</button>
+      <p class="note">Po odeslání se otevře váš e-mail s předvyplněnou zprávou.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Kominictví Martin Němec · Kostelany nad Moravou 166</span><span>Návrh webu k posouzení</span></footer>
+<a class="fab" href="tel:+420608065353"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Zavolat</a>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(this);
+  var body='Jméno: '+(d.get('jmeno')||'')+'\nTelefon: '+(d.get('tel')||'')+'\n\n'+(d.get('zprava')||'');
+  location.href='mailto:nemecmartin166@seznam.cz?subject='+encodeURIComponent('Poptávka z webu')+'&body='+encodeURIComponent(body);
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}}
+if(hasGL()){try{init();}catch(e){console.warn(e);}}
+
+function init(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const mobile=innerWidth<900;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.95;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(renderer),0.04).texture;
+  scene.environmentIntensity=0.55;
+  const cam=new THREE.PerspectiveCamera(34,1,0.1,100);
+
+  const key=new THREE.DirectionalLight(0xffe2b8,1.6);key.position.set(-4,7,5);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=6;key.shadow.camera.bottom=-3;
+  scene.add(key);
+  const rim=new THREE.DirectionalLight(0xc6a26a,1.2);rim.position.set(5,4,-4);scene.add(rim);
+
+  const world=new THREE.Group();scene.add(world);
+  // podlaha (tmavý kámen) – jen stín
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x1b1916,roughness:0.85,metalness:0}));
+  floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;world.add(floor);
+  const plinth=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.7,0.12,96),new THREE.MeshPhysicalMaterial({color:0x1e1c19,roughness:0.6,clearcoat:0.3,clearcoatRoughness:0.5}));
+  plinth.position.y=0.06;plinth.receiveShadow=true;plinth.castShadow=true;world.add(plinth);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.62,0.025,16,160),new THREE.MeshStandardMaterial({color:0xc6a26a,metalness:1,roughness:0.25}));
+  ring.rotation.x=Math.PI/2;ring.position.y=0.12;world.add(ring);
+
+  const steel=new THREE.MeshPhysicalMaterial({color:0xdfe1e3,metalness:1,roughness:0.18,clearcoat:0.4});
+  const steelIn=new THREE.MeshStandardMaterial({color:0xb9bcbf,metalness:1,roughness:0.32,side:THREE.DoubleSide});
+  const wool=new THREE.MeshStandardMaterial({color:0xd8c48f,roughness:1,side:THREE.DoubleSide});
+  const brass=new THREE.MeshPhysicalMaterial({color:0xc9a46a,metalness:1,roughness:0.28});
+
+  // nerezový třísložkový komín s výřezem
+  const chim=new THREE.Group();chim.position.set(0.95,0.12,0);chim.rotation.y=-1.0;world.add(chim);
+  const H=3.3;
+  const tube=(r,h,mat,cut)=>{const g=new THREE.CylinderGeometry(r,r,h,96,1,true,cut?Math.PI*0.5:0,cut?Math.PI*1.5:Math.PI*2);const m=new THREE.Mesh(g,mat);m.position.y=h/2;m.castShadow=true;m.receiveShadow=true;return m;};
+  chim.add(tube(0.36,H,steel,true));
+  chim.add(tube(0.3,H+0.02,wool,true));
+  chim.add(tube(0.22,H+0.18,steelIn,false));
+  // spoje segmentů (zaoblené prstence)
+  for(let i=1;i<5;i++){const t=new THREE.Mesh(new THREE.CylinderGeometry(0.372,0.372,0.035,96,1,true,Math.PI*0.5,Math.PI*1.5),steel);t.position.y=i*H/5;chim.add(t);}
+  // řezové plochy výřezu
+  const capRing=(y)=>{const g=new THREE.RingGeometry(0.22,0.36,64);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xcfc29a,roughness:0.9,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=y;return m;};
+  chim.add(capRing(H+0.001));
+  // stříška (lathe s jemným profilem)
+  const capPts=[[0,0.22],[0.46,0.02],[0.48,0],[0.47,-0.02],[0.05,0.16]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const cap=new THREE.Mesh(new THREE.LatheGeometry(capPts,96),steel);cap.position.y=H+0.42;cap.castShadow=true;chim.add(cap);
+  for(let i=0;i<3;i++){const a=i/3*Math.PI*2;const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.26,8),steel);leg.position.set(Math.cos(a)*0.24,H+0.3,Math.sin(a)*0.24);chim.add(leg);}
+  // patka komínu
+  const footPts=[[0.37,0],[0.46,0],[0.47,0.02],[0.47,0.14],[0.44,0.18],[0.37,0.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const foot=new THREE.Mesh(new THREE.LatheGeometry(footPts,96),brass);foot.castShadow=true;chim.add(foot);
+
+  // litinová kamna (lathe)
+  const stove=new THREE.Group();stove.position.set(-0.95,0.12,0.35);world.add(stove);
+  const iron=new THREE.MeshPhysicalMaterial({color:0x1d1d1f,metalness:0.55,roughness:0.42,clearcoat:0.25});
+  const sPts=[];const sh=1.35;
+  sPts.push(new THREE.Vector2(0,0));sPts.push(new THREE.Vector2(0.42,0));sPts.push(new THREE.Vector2(0.46,0.03));
+  for(let i=0;i<=20;i++){const t=i/20;sPts.push(new THREE.Vector2(0.5+Math.sin(t*Math.PI)*0.04,0.06+t*(sh-0.16)));}
+  sPts.push(new THREE.Vector2(0.48,sh-0.04));sPts.push(new THREE.Vector2(0.42,sh));sPts.push(new THREE.Vector2(0,sh));
+  const body=new THREE.Mesh(new THREE.LatheGeometry(sPts,96),iron);body.castShadow=true;body.receiveShadow=true;stove.add(body);
+  // okno s ohněm
+  const glow=new THREE.MeshStandardMaterial({color:0x3a1206,emissive:0xff6a1f,emissiveIntensity:2.2,roughness:0.3});
+  const win=new THREE.Mesh(new THREE.CylinderGeometry(0.515,0.515,0.62,48,1,true,-0.55,1.1),glow);win.position.y=0.72;win.rotation.y=Math.PI/2;stove.add(win);
+  const frameM=new THREE.Mesh(new THREE.TorusGeometry(0.33,0.018,10,64),brass);frameM.position.set(0,0.72,0.53);frameM.scale.set(0.82,1,1);stove.add(frameM);
+  const fireL=new THREE.PointLight(0xff7a2a,6,3.2,2);fireL.position.set(0,0.72,0.75);stove.add(fireL);
+  // nohy a horní prstenec
+  for(let i=0;i<3;i++){const a=i/3*Math.PI*2+0.5;const f=new THREE.Mesh(new THREE.SphereGeometry(0.05,16,12),brass);f.position.set(Math.cos(a)*0.36,0.02,Math.sin(a)*0.36);stove.add(f);}
+  const top=new THREE.Mesh(new THREE.TorusGeometry(0.44,0.02,12,96),brass);top.rotation.x=Math.PI/2;top.position.y=sh;stove.add(top);
+
+  // kouřovod: z kamen nahoru a do komínu
+  const path=new THREE.CatmullRomCurve3([new THREE.Vector3(-0.95,1.45,0.35),new THREE.Vector3(-0.95,2.05,0.3),new THREE.Vector3(-0.8,2.35,0.18),new THREE.Vector3(-0.3,2.45,0.06),new THREE.Vector3(0.6,2.45,0)]);
+  const pipe=new THREE.Mesh(new THREE.TubeGeometry(path,80,0.12,32,false),new THREE.MeshPhysicalMaterial({color:0x2a2a2c,metalness:0.7,roughness:0.38}));pipe.castShadow=true;world.add(pipe);
+  const coll=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.02,10,48),brass);coll.position.set(0.6,2.45,0);coll.rotation.y=Math.PI/2;world.add(coll);
+
+  // jemný kouř
+  const sc=document.createElement('canvas');sc.width=sc.height=64;const cx=sc.getContext('2d');
+  const gr=cx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(220,210,195,.55)');gr.addColorStop(1,'rgba(220,210,195,0)');cx.fillStyle=gr;cx.fillRect(0,0,64,64);
+  const smokeTex=new THREE.CanvasTexture(sc);
+  const puffs=[];
+  for(let i=0;i<22;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:0}));s.userData.t=i/22;world.add(s);puffs.push(s);}
+
+  // jiskry nad kamny
+  const embers=new THREE.Group();world.add(embers);
+
+  let tx=0,ty=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);},{passive:true});
+
+  function size(){
+    const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+    const wide=w/h>1.15;
+    world.position.x=wide?2.1:0;
+    cam.fov=wide?32:40;
+    cam.position.set(0,2.6,wide?10.8:10*Math.max(1,0.95/(w/h)));cam.lookAt(wide?0.6:0,1.8,0);
+    cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(host);size();
+
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=clock.getElapsedTime();
+    mx+=(tx-mx)*0.04;my+=(ty-my)*0.04;
+    world.rotation.y=-0.35+Math.sin(t*0.15)*0.12+mx*0.35;
+    world.rotation.x=my*0.05;
+    fireL.intensity=5.2+Math.sin(t*7.3)*0.6+Math.sin(t*13.1)*0.4;
+    glow.emissiveIntensity=2.0+Math.sin(t*5.1)*0.25;
+    puffs.forEach((p,i)=>{const u=(p.userData.t+t*0.06)%1;const wx=0.95+Math.sin(u*5+i)*0.18*u;p.position.set(wx,3.9+u*2.4,Math.cos(u*4+i)*0.15*u);const s=0.35+u*1.4;p.scale.set(s,s,1);p.material.opacity=Math.sin(u*Math.PI)*0.22;});
+    renderer.render(scene,cam);
+  }
+  if(reduce){puffs.forEach((p,i)=>{p.userData.t=i/22;});frame();host.parentElement.classList.add('has3d');document.body.classList.add('has3d');return;}
+  renderer.setAnimationLoop(frame);
+  requestAnimationFrame(()=>document.body.classList.add('has3d'));
+}
+</script>
+</body>
+</html>

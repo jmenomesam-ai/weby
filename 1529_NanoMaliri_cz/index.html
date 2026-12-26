@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NanoMalíři.cz – malířské a natěračské služby, nano nátěry | Olomouc</title>
+<meta name="description" content="Malířské a natěračské služby, funkční nano nátěry a doplňkové zednické práce. Olomouc, Řepčín. Volejte +420 732 313 507.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--teal:#0f5d63;--teal2:#2aa79f;--navy:#12315a;--mint:#d8f1ec;--lilac:#e7e1fb;--peach:#ffe5d3;--sky:#dcecfb;--txt:#1d2f3c;--mute:#5d7280}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;font-size:1.08rem;line-height:1.65;color:var(--txt);background:#f7f5ff;overflow-x:hidden;-webkit-text-size-adjust:100%;
+ background-image:radial-gradient(60% 40% at 10% 0%,var(--mint),transparent 70%),radial-gradient(50% 35% at 95% 15%,var(--lilac),transparent 70%),radial-gradient(60% 40% at 50% 100%,var(--peach),transparent 70%);background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:10px}
+.ribbon{background:var(--navy);color:#dbe8ff;font-size:.78rem;text-align:center;padding:.45rem 1rem}
+.ribbon b{color:#fff;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3.5rem)}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.45rem;text-decoration:none;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--teal2)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.5rem 1.3rem;border-radius:99px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(18,49,90,.12);white-space:nowrap;transition:.2s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(18,49,90,.2)}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(1rem,3vw,2.5rem) clamp(1rem,4vw,3.5rem) clamp(3rem,6vw,5rem);max-width:1360px;margin:0 auto}
+.tag{display:inline-flex;gap:.6rem;align-items:center;background:rgba(255,255,255,.75);padding:.4rem 1rem;border-radius:99px;font-size:.9rem;font-weight:500;color:var(--teal);margin-bottom:1.3rem;backdrop-filter:blur(6px)}
+.tag i{width:.6rem;height:.6rem;border-radius:50%;background:var(--teal2);display:block}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.5rem,5.6vw,4.7rem);line-height:1.03;letter-spacing:-.035em;color:var(--navy);margin-bottom:1.3rem}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal2),#6b8cff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.2rem;color:#38505f;max-width:33rem;margin-bottom:1.8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.8rem 1.8rem;border-radius:99px;font-weight:700;text-decoration:none;font-size:1.05rem;transition:.2s}
+.btn.main{background:linear-gradient(135deg,var(--teal),#1b7f86);color:#fff;box-shadow:0 12px 28px rgba(15,93,99,.35)}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(15,93,99,.42)}
+.btn.soft{background:rgba(255,255,255,.8);color:var(--navy)}
+.btn.soft:hover{background:#fff}
+.rate{display:inline-flex;align-items:center;gap:.7rem;background:#fff;border-radius:18px;padding:.6rem 1rem;box-shadow:0 8px 22px rgba(18,49,90,.08);font-size:.95rem}
+.rate b{white-space:nowrap;color:var(--teal);font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem}
+.orb{position:relative;aspect-ratio:1;width:100%;max-width:640px;margin-inline:auto}
+#scene{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 25%,#fff 0%,#e6f4f7 40%,#cfe1f5 100%);box-shadow:0 40px 80px rgba(18,49,90,.2),inset 0 0 0 10px rgba(255,255,255,.7)}
+#scene canvas{display:block;width:100%;height:100%}
+#scene .fb{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s}
+#scene.ok .fb{opacity:0;pointer-events:none}
+.chip{position:absolute;background:#fff;border-radius:16px;padding:.55rem .95rem;font-weight:600;font-size:.88rem;color:var(--navy);box-shadow:0 10px 26px rgba(18,49,90,.16);z-index:2;animation:float 6s ease-in-out infinite}
+.chip.a{left:-2%;top:16%}.chip.b{right:-3%;bottom:20%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-8px)}}
+section{padding:clamp(3.5rem,8vw,6.5rem) clamp(1rem,4vw,3.5rem)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.03em;line-height:1.08;color:var(--navy);margin-bottom:.8rem}
+.sub{color:var(--mute);max-width:36rem;margin-bottom:2.4rem}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+.card{border-radius:30px;padding:clamp(1.4rem,3vw,2.2rem);position:relative;overflow:hidden;transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;letter-spacing:-.02em;line-height:1.15;margin-bottom:.6rem;color:var(--navy)}
+.card p{color:#3b5160}
+.c1{grid-column:span 3;background:linear-gradient(145deg,#fff,var(--mint))}
+.c2{grid-column:span 3;background:linear-gradient(145deg,#fff,var(--lilac))}
+.c3{grid-column:span 4;background:linear-gradient(145deg,#fff,var(--sky))}
+.c4{grid-column:span 2;background:linear-gradient(145deg,#fff,var(--peach))}
+.card .ico{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--navy);color:#fff;margin-bottom:1rem;font-size:1.4rem}
+.gal{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:1.1rem}
+.gal figure{position:relative;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(18,49,90,.13)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(255,255,255,.9);padding:.3rem .8rem;border-radius:99px;font-size:.82rem;font-weight:600;color:var(--navy)}
+.g1{border-radius:42px 42px 120px 42px;min-height:420px}
+.g2{border-radius:120px 42px 42px 42px;aspect-ratio:3/2}
+.g3,.g4{border-radius:120px 42px 42px 42px;aspect-ratio:auto;min-height:420px}
+.gal .sm{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;grid-column:2}
+.contact{background:linear-gradient(135deg,var(--navy),#1d4f7f);color:#fff;border-radius:48px;margin:0 clamp(.6rem,2vw,2rem) 5rem;position:relative;overflow:hidden}
+.contact:before{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(42,167,159,.55),transparent 70%)}
+.contact .wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.contact h2{color:#fff}
+.bigtel{display:inline-flex;align-items:center;justify-content:center;min-height:72px;padding:.6rem 2.2rem;border-radius:99px;background:#fff;color:var(--navy);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.5rem,5.6vw,2.3rem);text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,.3);white-space:nowrap;transition:.2s;margin:.8rem 0 1.5rem}
+.bigtel:hover{transform:scale(1.03)}
+.info{display:grid;gap:1.2rem;background:rgba(255,255,255,.1);border-radius:28px;padding:1.8rem;backdrop-filter:blur(8px)}
+.info small{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a9d3ff}
+.info a{color:#fff;text-underline-offset:4px}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 1rem 6rem}
+.fab{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .orb{max-width:420px}
+ .bento{grid-template-columns:1fr}.c1,.c2,.c3,.c4{grid-column:auto}
+ .gal{grid-template-columns:1fr}.g1{grid-row:auto;min-height:0;aspect-ratio:3/2}.gal .sm{grid-column:auto}.g4{min-height:0;aspect-ratio:3/2}
+ .contact .wrap{grid-template-columns:1fr}
+ .chip.a{left:0}.chip.b{right:0}
+ .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:30;min-height:56px;padding:0 1.5rem;align-items:center;gap:.5rem;border-radius:99px;background:linear-gradient(135deg,var(--teal),#1b7f86);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 28px rgba(15,93,99,.5)}
+}
+@media(max-width:420px){.logo{font-size:1.15rem}.pill{padding:.4rem .9rem;font-size:.9rem}.gal .sm{grid-template-columns:1fr}.bigtel{padding:.6rem 1.1rem;font-size:1.45rem}.contact{border-radius:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Ukázka nového webu: <b>NanoMalíři.cz</b> – návrh k nezávaznému posouzení</div>
+<header>
+ <a class="logo" href="#">Nano<span>malíři</span>.cz</a>
+ <a class="pill" href="tel:+420732313507">☎ 732 313 507</a>
+</header>
+<main>
+<div class="hero">
+ <div>
+  <div class="tag"><i></i> Malíři a natěrači · Olomouc</div>
+  <h1>Barva na stěně, <em>nano</em> na povrchu</h1>
+  <p class="lead">Nabízíme malířské a natěračské služby. Objednat u nás můžete i revoluční funkční nano nátěry.</p>
+  <div class="btns">
+   <a class="btn main" href="tel:+420732313507">Zavolat +420 732 313 507</a>
+   <a class="btn soft" href="#nabidka">Co nabízíme</a>
+  </div>
+  <div class="rate"><b>100 %</b> spokojenosti · 1 hodnocení na Firmy.cz</div>
+ </div>
+ <div class="orb">
+  <div id="scene" role="img" aria-label="Trojrozměrný váleček, který maluje stěnu pastelovými barvami">
+   <div class="fb"><svg viewBox="0 0 300 300" width="70%" aria-hidden="true"><rect x="70" y="50" width="160" height="200" rx="22" fill="#2aa79f" opacity=".85"/><rect x="45" y="90" width="190" height="38" rx="19" fill="#fff" stroke="#12315a" stroke-width="4"/><path d="M235 109h28v52h-110" fill="none" stroke="#12315a" stroke-width="5"/></svg></div>
+  </div>
+  <div class="chip a">Funkční nano nátěry</div>
+  <div class="chip b">Komerční objekty</div>
+ </div>
+</div>
+
+<section id="nabidka">
+ <div class="wrap">
+  <h2>Co u nás objednáte</h2>
+  <p class="sub">Soustředíme se na komerční objekty, ale rádi poradíme i s menší zakázkou. Zavolejte a domluvíme se.</p>
+  <div class="bento">
+   <div class="card c1"><div class="ico">🖌</div><h3>Malířské a natěračské služby</h3><p>Základ naší práce: malování a nátěry vnitřních i vnějších ploch.</p></div>
+   <div class="card c2"><div class="ico">💧</div><h3>Funkční nano nátěry</h3><p>Revoluční funkční nano nátěry si můžete objednat přímo u nás.</p></div>
+   <div class="card c3"><div class="ico">🏨</div><h3>Hotely, restaurace, sklady, byznys parky</h3><p>Soustředíme se na komerční objekty – a také „atd.“, takže se zeptejte i na svůj typ budovy.</p></div>
+   <div class="card c4"><div class="ico">🧱</div><h3>Zednické práce a dekorativní techniky</h3><p>Nabízíme také doplňkově.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Z naší práce</h2>
+  <p class="sub">Fotky z profilu firmy na Firmy.cz.</p>
+  <div class="gal">
+   <figure class="g1"><img src="https://d48-a.sdn.cz/d_48/c_img_F_L/iF9KuK.png?fl=res,1200,,3" alt="Nátěrová hmota se značkou NanoMalíři přelévaná do plechovky" loading="lazy"><figcaption>Nátěrové hmoty</figcaption></figure>
+   <figure class="g4"><img src="https://d48-a.sdn.cz/d_48/c_img_E_I/C2UK7a.jpeg?fl=res,1000,,3" alt="Lakovaná dřevěná podlaha s válečkem a miskou" loading="lazy"><figcaption>Natěračské práce</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="kontakt">
+ <div class="wrap">
+  <div>
+   <h2>Objednejte se telefonem</h2>
+   <p>Zavolejte a řekněte nám, co potřebujete natřít nebo vymalovat.</p>
+   <a class="bigtel" href="tel:+420732313507">Zavolat 732 313 507</a>
+  </div>
+  <div class="info">
+   <div><small>Telefon</small><a href="tel:+420732313507">+420 732 313 507</a></div>
+   <div><small>Adresa</small>Řepčínská 1/41, 779 00 Olomouc, Řepčín<br><a href="https://mapy.cz/zakladni?q=%C5%98ep%C4%8D%C3%ADnsk%C3%A1%201%2F41%2C%20779%2000%20Olomouc" target="_blank" rel="noopener">Otevřít na Mapy.cz</a></div>
+   <div><small>Hodnocení</small>100 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© NanoMalíři.cz · Olomouc, Řepčín · Ukázkový návrh webu</footer>
+<a class="fab" href="tel:+420732313507" aria-label="Zavolat +420 732 313 507">☎ Zavolat</a>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const host=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function glOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+function rrect(w,h,r){const s=new THREE.Shape();const x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function napTex(){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.fillStyle='#888';x.fillRect(0,0,256,256);for(let i=0;i<4000;i++){const v=90+Math.random()*120|0;x.fillStyle='rgb('+v+','+v+','+v+')';x.fillRect(Math.random()*256,Math.random()*256,2,2)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,2);return t}
+function build(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.setClearColor(0,0);
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,60);
+  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-3,5,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=8;key.shadow.bias=-.0005;
+  Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});scene.add(key);
+  const mark=(m,c=true,r=true)=>{m.castShadow=c;m.receiveShadow=r;return m};
+  // zeď – plátno
+  const W=2.3,H=3.0;
+  const cv=document.createElement('canvas');cv.width=512;cv.height=668;const cx=cv.getContext('2d');cx.fillStyle='#f4c95d';cx.fillRect(0,0,512,668);
+  const wallTex=new THREE.CanvasTexture(cv);wallTex.colorSpace=THREE.SRGBColorSpace;
+  const slab=mark(new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(W+.18,H+.18,.14),{depth:.16,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:4,curveSegments:16}),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.7})));
+  slab.position.z=-.18;scene.add(slab);
+  const wall=mark(new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:wallTex,roughness:.8})),false,true);
+  wall.position.z=.012;scene.add(wall);
+  // váleček
+  const roller=new THREE.Group();scene.add(roller);
+  const nap=napTex();
+  const barrel=mark(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,W+.04,48),new THREE.MeshStandardMaterial({color:0xfafaf7,roughness:1,bumpMap:nap,bumpScale:1.6})));barrel.rotation.z=Math.PI/2;roller.add(barrel);
+  [-1,1].forEach(s=>{const cap=mark(new THREE.Mesh(new THREE.SphereGeometry(.2,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xfafaf7,roughness:1,bumpMap:nap,bumpScale:1.6})));cap.rotation.z=-s*Math.PI/2;cap.position.x=s*(W+.04)/2;roller.add(cap)});
+  const metal=new THREE.MeshStandardMaterial({color:0xcfd6dc,metalness:1,roughness:.2});
+  const rod=new THREE.CatmullRomCurve3([new THREE.Vector3(W/2+.2,0,0),new THREE.Vector3(W/2+.34,0,0),new THREE.Vector3(W/2+.34,0,.35),new THREE.Vector3(W/2+.34,.1,.7),new THREE.Vector3(W/2+.3,.4,1.1)]);
+  roller.add(mark(new THREE.Mesh(new THREE.TubeGeometry(rod,40,.028,12),metal)));
+  const grip=mark(new THREE.Mesh(new THREE.CapsuleGeometry(.065,.8,8,20),new THREE.MeshPhysicalMaterial({color:0x2aa79f,roughness:.4,clearcoat:.8})));grip.position.set(W/2+.28,.58,1.5);grip.rotation.set(.9,0,.04);roller.add(grip);
+  // kapky
+  const dropM=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:.5,roughness:0,ior:1.33,transparent:true});
+  const drops=[];const dpos=[[-1.7,1.0,.5,.12],[1.8,-.6,.7,.16],[-1.55,-1.0,.9,.1],[1.55,1.25,.8,.09],[-.2,1.9,.7,.11],[.4,-1.9,.9,.13]];
+  dpos.forEach(p=>{const d=mark(new THREE.Mesh(new THREE.SphereGeometry(p[3],32,24),dropM),false,false);d.userData.p=p;d.position.set(p[0],p[1],p[2]);scene.add(d);drops.push(d)});
+  // korálky na zdi
+  [[-.6,.9,.07],[.5,.3,.05],[-.3,-.5,.06],[.7,-1.0,.08],[-.8,-1.1,.04]].forEach(p=>{const b=new THREE.Mesh(new THREE.SphereGeometry(p[2],24,16),dropM);b.scale.z=.45;b.position.set(p[0],p[1],.03);scene.add(b)});
+  const cols=['#2aa79f','#8aa4ff','#ffb48a','#f4c95d'];
+  let ci=0,pass=0,lastY=H/2,state='paint',pt=0;
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
+  function size(){const w=host.clientWidth||500,h=host.clientHeight||500;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();new ResizeObserver(size).observe(host);
+  let vis=true;new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(tick)}).observe(host);
+  function paintTo(y){ // y ve světě; plátno shora
+    const py=(H/2-y)/H*668;cx.fillStyle=cols[ci];cx.fillRect(0,0,512,Math.max(0,Math.min(668,py)));wallTex.needsUpdate=true}
+  let last=0;
+  function draw(t,still){
+    const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    if(still){ci=0;paintTo(-.3);roller.position.set(0,-.3,.22)}
+    else{
+      pt+=dt;const dur=3.4;
+      if(state==='paint'){const k=Math.min(1,pt/dur),e=k*k*(3-2*k);const y=H/2-.1-e*(H-.1);roller.position.set(0,y,.22);roller.rotation.x=-e*28;paintTo(y);if(k>=1){state='lift';pt=0}}
+      else if(state==='lift'){const k=Math.min(1,pt/1.1);roller.position.set(0,-H/2+k*(H),.22+Math.sin(k*Math.PI)*.9);if(k>=1){state='paint';pt=0;ci=(ci+1)%cols.length;lastY=H/2}}
+    }
+    drops.forEach((d,i)=>{const p=d.userData.p;d.position.y=p[1]+Math.sin(t*.0012+i*1.3)*.08;d.position.x=p[0]+Math.cos(t*.0009+i)*.04});
+    cam.position.set(1.5+mx*1.2,.5-my*.8,10.2);cam.lookAt(.55,-.1,0);
+    renderer.render(scene,cam);
+  }
+  function tick(t){if(!vis)return;draw(t);requestAnimationFrame(tick)}
+  draw(100,reduce);host.classList.add('ok');
+  if(!reduce)requestAnimationFrame(tick);
+}
+if(glOK()){try{build()}catch(e){console.error(e)}}
+</script>
+</body>
+</html>
