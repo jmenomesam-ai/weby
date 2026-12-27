@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCHMAN – VVS, s.r.o. – strojní výroba a svařování, Šternberk</title>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;800&family=Overpass:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0c2340;--blue:#1657a8;--sky:#dce9f6;--line:#9dbde0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 "Overpass",sans-serif;color:var(--ink);background:#f7fafd;overflow-x:hidden}
+h1,h2,h3{font-family:"Chivo",sans-serif;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid #ff8a2a;outline-offset:3px}
+.strip{background:#fff;border-bottom:1px solid var(--line);font-size:13px;text-align:center;padding:6px 14px}
+.hero{position:relative;background:var(--ink);color:#fff;height:720px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 55%,#2a5d9c 0,#0c2340 70%)}
+#stage{position:absolute;top:70px;bottom:0;right:0;width:62%}
+#stage canvas,#stage svg{width:100%;height:100%;display:block}
+.w{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;min-height:80px;gap:14px;position:relative;z-index:2}
+.brand{font:800 20px "Chivo";letter-spacing:.02em}.brand small{display:block;font:400 13px "Overpass";color:var(--line);letter-spacing:0}
+header a.h{border:1px solid var(--line);border-radius:6px;text-decoration:none;min-height:46px;display:inline-flex;align-items:center;padding:0 18px;font-weight:700;white-space:nowrap}
+.lead{position:relative;z-index:2;max-width:520px;padding-top:110px}
+h1{font-size:clamp(38px,4.6vw,62px)}
+.lead p{margin:22px 0 32px;font-size:20px;color:#cfdef0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:6px;border:1px solid var(--line);font:700 17px "Overpass";text-decoration:none;background:none;color:inherit;cursor:pointer}
+.btn.p{background:#fff;border-color:#fff;color:var(--ink)}
+.services{padding:96px 0 30px}
+.services h2,.how h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+.services>.w>p{max-width:36em;color:#415a78;margin-bottom:46px}
+ol{list-style:none;border-top:2px solid var(--ink)}
+ol li{display:grid;grid-template-columns:70px 1fr 1.4fr;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+ol li svg{width:48px;height:48px;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+ol h3{font-size:24px}
+ol p{color:#415a78}
+.how{padding:70px 0 96px}
+.how .g{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+.how .card{background:var(--sky);border-radius:14px;padding:34px}
+.how ul{list-style:none}.how li{padding:13px 0 13px 30px;border-bottom:1px solid var(--line);position:relative}
+.how li::before{content:"";position:absolute;left:4px;top:22px;width:10px;height:10px;border:2px solid var(--blue);border-radius:50%}
+.contact{background:var(--blue);color:#fff;padding:80px 0}
+.contact .g{display:grid;grid-template-columns:1.05fr .95fr;gap:56px}
+.contact h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:22px}
+.tel{font:800 clamp(29px,4vw,50px)/1.3 "Chivo";white-space:nowrap;text-decoration:none;display:inline-block;min-height:48px}
+.contact address{font-style:normal;margin-top:20px}
+.contact address a{display:inline-block;min-height:44px;padding:8px 0;overflow-wrap:anywhere}
+form{background:#fff;color:var(--ink);border-radius:14px;padding:28px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+input,textarea,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:6px;padding:11px 13px;min-height:48px;background:#f7fafd;color:var(--ink)}
+form .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer{background:var(--ink);color:var(--line);font-size:14px;padding:24px 0 90px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:9;display:none;align-items:center;min-height:54px;padding:0 26px;border-radius:8px;background:#ff8a2a;color:#141414;font-weight:700;text-decoration:none;box-shadow:0 8px 22px #0006}
+@media(max-width:860px){
+ .hero{height:auto;display:flex;flex-direction:column}
+ header a.h{display:none}
+ .lead{padding:16px 0 0}
+ h1{font-size:clamp(34px,9.6vw,52px)}
+ .lead p{font-size:17px;margin:16px 0 22px}
+ #stage{position:relative;top:0;width:100%;height:380px;order:3}
+ .how .g,.contact .g{grid-template-columns:1fr}
+ ol li{grid-template-columns:52px 1fr;gap:6px 16px}ol li p{grid-column:2}
+ ol li svg{width:40px;height:40px}
+ .w{padding:0 20px}.services{padding-top:64px}.how{padding:40px 0 64px}.contact{padding:56px 0}.how .card{padding:22px}form{padding:20px}
+ .fab.on{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: LOCHMAN – VVS, s.r.o. – návrh k nezávaznému posouzení</div>
+<section class="hero">
+ <header class="w" style="width:100%">
+  <div class="brand">LOCHMAN – VVS<small>s.r.o., Šternberk</small></div>
+  <a class="h" href="tel:+420587571487">+420 587 571 487</a>
+ </header>
+ <div class="w" style="width:100%">
+  <div class="lead" data-tel>
+   <h1>Obrábíme, svařujeme a&nbsp;montujeme.</h1>
+   <p>Strojní výroba a zámečnické práce ve Šternberku, od třískového obrábění po svařování oceli i hliníku.</p>
+   <div class="btns"><a class="btn p" href="tel:+420587571487">Zavolat</a><a class="btn" href="#kontakt">Poslat poptávku</a></div>
+  </div>
+ </div>
+ <div id="stage" role="img" aria-label="Svařování příruby k trubce na otočném přípravku">
+  <svg viewBox="0 0 400 400"><g fill="none" stroke="#9dbde0" stroke-width="5"><ellipse cx="200" cy="280" rx="130" ry="50"/><path d="M135 275V140a65 24 0 01130 0v135"/><ellipse cx="200" cy="140" rx="65" ry="24"/><path d="M340 100l-60 110-25 50"/></g><circle cx="255" cy="270" r="9" fill="#ffb14a"/></svg>
+ </div>
+</section>
+<main>
+ <section class="services">
+  <div class="w">
+   <h2>Co pro vás zajistíme</h2>
+   <p>Výrobu dílu, jeho svaření i montáž můžete poptat na jednom místě.</p>
+   <ol>
+    <li><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><path d="M21 6h6l1 6 4 1.700 5-3.500 4 4-3.500 5 1.700 4 6 1v6l-6 1-1.700 4 3.500 5-4 4-5-3.500-4 1.700-1 6h-6l-1-6-4-1.700-5 3.500-4-4 3.500-5-1.700-4-6-1v-6l6-1 1.700-4-3.500-5 4-4 5 3.500 4-1.700z" transform="translate(0 -.2)"/></svg><h3>Strojní výroba</h3><p>Výroba strojních dílů podle vašeho zadání.</p></li>
+    <li><svg viewBox="0 0 48 48"><path d="M8 40l18-18M30 8a10 10 0 00-6 14l2 2a10 10 0 0014-8l-7 5-6-6z"/></svg><h3>Zámečnické práce</h3><p>Zámečnické práce na kovových dílech.</p></li>
+    <li><svg viewBox="0 0 48 48"><path d="M6 16h22v16H6zM28 20h8v8h-8zM36 24h8M10 40h28"/></svg><h3>Třískové obrábění kovů</h3><p>Obrábění kovů, když záleží na rozměru a lícování.</p></li>
+    <li><svg viewBox="0 0 48 48"><path d="M40 6L26 24l-4 8M6 40h36M18 34l-5-3M22 38v-4M27 35l5-3"/></svg><h3>Svařování oceli a hliníku</h3><p>Svařujeme ocelové i hliníkové materiály.</p></li>
+    <li><svg viewBox="0 0 48 48"><path d="M16 8h16l8 14-8 14H16L8 22zM24 16a6 6 0 100 12 6 6 0 000-12M14 42h20"/></svg><h3>Montážní práce</h3><p>Sestavení a montáž vyrobených dílů.</p></li>
+   </ol>
+  </div>
+ </section>
+ <section class="how">
+  <div class="w g">
+   <div><h2>Co si připravit k&nbsp;poptávce</h2><p>Čím víc toho o dílu víme, tím rychleji se domluvíme. Když podklady nemáte, stačí zavolat a popsat, o co jde.</p></div>
+   <div class="card"><ul><li>výkres nebo náčrt s rozměry</li><li>materiál, například ocel nebo hliník</li><li>počet kusů</li><li>termín, do kdy díl potřebujete</li><li>fotku původního dílu nebo místa montáže</li></ul></div>
+  </div>
+ </section>
+ <section class="contact" id="kontakt">
+  <div class="w g">
+   <div data-tel>
+    <h2>Spojte se s námi</h2>
+    <a class="tel" href="tel:+420587571487">+420 587 571 487</a>
+    <address>
+     <a href="mailto:info@lochmanvvs.cz">info@lochmanvvs.cz</a><br>
+     LOCHMAN – VVS, s.r.o.<br>Na Bažinách 1806/14, 785 01 Šternberk<br>
+     <a href="https://mapy.cz/zakladni?q=Na%20Ba%C5%BEin%C3%A1ch%201806%2F14%2C%20785%2001%20%C5%A0ternberk" target="_blank" rel="noopener">Ukázat na Mapy.cz</a>
+    </address>
+   </div>
+   <form id="f">
+    <label>O co máte zájem<select name="s"><option>Strojní výroba</option><option>Zámečnické práce</option><option>Třískové obrábění</option><option>Svařování</option><option>Montážní práce</option></select></label>
+    <label>Vaše jméno nebo firma<input name="j" required></label>
+    <label>Telefon<input name="t" type="tel" required></label>
+    <label>Popis zakázky<textarea name="z" rows="4" required></textarea></label>
+    <button class="btn">Připravit e-mail s poptávkou</button>
+   </form>
+  </div>
+ </section>
+</main>
+<footer><div class="w">LOCHMAN – VVS, s.r.o., Na Bažinách 1806/14, Šternberk</div></footer>
+<a class="fab" href="tel:+420587571487">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:info@lochmanvvs.cz?subject='+encodeURIComponent('Poptávka – '+d.get('s'))+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j')+'\n'+d.get('t'))});
+const seen=new Set(),fab=document.querySelector('.fab');
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('on',!seen.size)});
+document.querySelectorAll('[data-tel],form').forEach(x=>io.observe(x));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage');
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xdbe8ff,1.8);sun.position.set(-3,8,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.radius=6;sun.shadow.bias=-.0005;scene.add(sun);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.ShadowMaterial({opacity:.45}));floor.rotation.x=-Math.PI/2;floor.position.y=-.62;floor.receiveShadow=true;scene.add(floor);
+const V=(a)=>a.map(p=>new THREE.Vector2(...p));
+const PM=(c,m,r)=>new THREE.MeshPhysicalMaterial({color:c,metalness:m,roughness:r});
+const steel=PM(0xaab2bc,1,.34),dark=PM(0x3b434d,.9,.45),alu=PM(0xe4e8ee,1,.28),copper=PM(0xc9874f,1,.3),black=PM(0x15181c,.1,.5),bead=PM(0xffffff,1,.42);
+const add=(geo,mat,parent)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;parent.add(m);return m};
+const work=new THREE.Group();scene.add(work);
+/* příruba s otvory */
+const s=new THREE.Shape();s.absarc(0,0,1.85,0,Math.PI*2);const h=new THREE.Path();h.absarc(0,0,.8,0,Math.PI*2,true);s.holes.push(h);
+for(let i=0;i<8;i++){const a=i*Math.PI/4+.2,p=new THREE.Path();p.absarc(Math.cos(a)*1.48,Math.sin(a)*1.48,.15,0,Math.PI*2,true);s.holes.push(p)}
+const fl=add(new THREE.ExtrudeGeometry(s,{depth:.3,bevelEnabled:true,bevelSize:.035,bevelThickness:.035,bevelOffset:-.035,bevelSegments:3,curveSegments:64}),steel,work);fl.rotation.x=-Math.PI/2;fl.position.y=-.3;
+add(new THREE.LatheGeometry(V([[.8,.0],[1.03,.0],[1.03,1.72],[1.0,1.78],[.85,1.78],[.8,1.72],[.8,0]]),96),alu,work);
+/* stůl polohovadla */
+add(new THREE.LatheGeometry(V([[0,-.62],[2.15,-.62],[2.2,-.57],[2.2,-.4],[2.14,-.34],[0,-.34]]),96),dark,work);
+/* svarová housenka */
+const N=110,PHI=-.75,inst=add(new THREE.SphereGeometry(1,16,12),bead,work);work.remove(inst);
+const beads=new THREE.InstancedMesh(inst.geometry,bead,N);beads.castShadow=true;work.add(beads);
+const o=new THREE.Object3D(),col=new THREE.Color();
+for(let i=0;i<N;i++){const a=PHI-i/N*Math.PI*2;o.position.set(Math.cos(a)*1.055,.035,-Math.sin(a)*1.055);o.rotation.set(0,a+Math.PI/2,0);o.scale.set(.062,.075+Math.random()*.008,.085);o.updateMatrix();beads.setMatrixAt(i,o.matrix);beads.setColorAt(i,col.set(0x8d949e))}
+/* hořák */
+const tip=new THREE.Vector3(Math.cos(PHI)*1.12,.13,-Math.sin(PHI)*1.12);
+const dir=new THREE.Vector3(.75,.78,.45).normalize();
+const torch=new THREE.Group();torch.position.copy(tip);torch.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);scene.add(torch);
+add(new THREE.CylinderGeometry(.014,.014,.2,12),copper,torch).position.y=.1;
+add(new THREE.LatheGeometry(V([[.02,.18],[.05,.18],[.06,.28],[.03,.3]]),32),copper,torch);
+add(new THREE.LatheGeometry(V([[.1,.24],[.125,.25],[.16,.62],[.14,.66],[.1,.66],[.1,.24]]),48),copper,torch);
+add(new THREE.LatheGeometry(V([[0,.64],[.19,.64],[.2,.68],[.17,.75],[.2,.8],[.17,.85],[.2,.9],[.17,.95],[.19,1.02],[0,1.04]]),48),dark,torch);
+const neck=new THREE.CatmullRomCurve3([[0,1,0],[0,1.45,0],[-.05,1.8,0],[-.3,2.2,0],[-.55,2.45,0]].map(p=>new THREE.Vector3(...p)));
+add(new THREE.TubeGeometry(neck,40,.11,20),steel,torch);
+const cable=new THREE.CatmullRomCurve3([[-.55,2.45,0],[-1,2.9,0],[-1.2,3.7,.2],[-.9,4.8,.3]].map(p=>new THREE.Vector3(...p)));
+add(new THREE.TubeGeometry(cable,48,.15,20),black,torch);
+add(new THREE.CylinderGeometry(.17,.15,.34,32),black,torch).position.set(-.55,2.45,0);
+/* oblouk a jiskry */
+const glowC=document.createElement('canvas');glowC.width=glowC.height=128;const g=glowC.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.18,'rgba(190,225,255,.9)');gr.addColorStop(.45,'rgba(90,150,255,.25)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(glowC),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));glow.position.copy(tip);scene.add(glow);
+const arc=new THREE.PointLight(0x9cc8ff,6,6,1.6);arc.position.copy(tip).add(new THREE.Vector3(.2,.25,.2));scene.add(arc);
+const S=90,sp=new Float32Array(S*6),sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const sparks=new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xffb04a,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));sparks.frustumCulled=false;scene.add(sparks);
+const seeds=[...Array(S)].map(()=>({a:PHI+(Math.random()-.5)*2.6,v:1+Math.random()*2,u:.3+Math.random()*2,o:Math.random(),l:.45+Math.random()*.4}));
+function spark(t){seeds.forEach((q,i)=>{const k=((t/q.l+q.o)%1)*q.l,vx=Math.cos(q.a)*q.v,vz=-Math.sin(q.a)*q.v;
+ [k,Math.max(0,k-.04)].forEach((u,j)=>{sp[i*6+j*3]=tip.x+vx*u;sp[i*6+j*3+1]=Math.max(-.33,tip.y+q.u*u-4*u*u);sp[i*6+j*3+2]=tip.z+vz*u})});sg.attributes.position.needsUpdate=true}
+let mx=0,my=0,cx=0,cy=0,dist=10;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const v=THREE.MathUtils.degToRad(15),hz=Math.atan(Math.tan(v)*cam.aspect);dist=Math.max(2.45/Math.sin(hz),2.7/Math.sin(v))}
+function draw(t){const p=.58+((t*.035)%.42),n=Math.floor(p*N);
+ work.rotation.y=p*Math.PI*2;beads.count=n;
+ for(let i=Math.max(0,n-30);i<n;i++){const age=(n-i)/22;beads.setColorAt(i,col.setRGB(1+Math.max(0,1-age)*5,Math.max(.28,.3+(1-age)*1.6),Math.max(.32,.34-age*.02)))}
+ for(let i=0;i<n-30;i++)beads.setColorAt(i,col.set(0x9aa1ab));
+ beads.instanceColor.needsUpdate=true;
+ const f=.85+Math.sin(t*47)*.1+Math.sin(t*31)*.08;glow.scale.setScalar(.75*f);arc.intensity=5*f;spark(t+.3);
+ cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const az=-.15+cx*.45,el=.46+cy*.15;
+ cam.position.set(Math.sin(az)*Math.cos(el)*dist,.75+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);cam.lookAt(0,.75,0);R.render(scene,cam)}
+stage.innerHTML='';stage.appendChild(R.domElement);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+new ResizeObserver(()=>{size();draw(still?3:performance.now()/1000)}).observe(stage);size();draw(3);
+if(!still)(function loop(ms){if(vis)draw(3+ms/1000);requestAnimationFrame(loop)})(0);
+}catch(e){console.warn(e)}
+</script>
+</body>
+</html>
