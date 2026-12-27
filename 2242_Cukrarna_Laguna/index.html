@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cukrárna Laguna – italská zmrzlina a domácí zákusky, Plumlov</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;font-size:18px;line-height:1.65;color:#1f4a47;background:#fffdf8;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.15}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1f4a47;outline-offset:3px}
+.bar{background:#1f4a47;color:#fff;font-size:13px;text-align:center;padding:6px 14px}
+.awn{height:54px;background:repeating-linear-gradient(90deg,#d9556b 0 44px,#fff6ef 44px 88px);-webkit-mask:radial-gradient(22px at 50% 32px,#000 98%,#0000) 0 0/44px 100%,linear-gradient(#000 0 0) top/100% 33px no-repeat;mask:radial-gradient(22px at 50% 32px,#000 98%,#0000) 0 0/44px 100%,linear-gradient(#000 0 0) top/100% 33px no-repeat}
+.hero{background:linear-gradient(#cdeee5,#eaf8f1);margin-top:-54px;padding:70px 20px 40px;text-align:center}
+.name{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:14px}
+h1{font-size:clamp(40px,6vw,78px);margin-top:8px}
+h1 em{color:#c23b57}
+.disc{position:relative;width:min(560px,100%);aspect-ratio:1/1;margin:10px auto 6px;max-height:560px}
+.disc::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(#fff 0 55%,#ffe3e6 56% 70%,#fff0 71%)}
+#s{position:absolute;inset:0}
+#s canvas,#s svg{position:absolute;inset:0;width:100%;height:100%}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:40px;background:#c23b57;color:#fff;font:800 17px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.w{background:#fff;color:#1f4a47}
+.rate{display:inline-block;margin-top:20px;background:#fff;border-radius:40px;padding:8px 20px;font-weight:700;font-size:15px}
+section{max-width:1100px;margin:0 auto;padding:80px 24px 0}
+h2{font-size:clamp(30px,3.8vw,48px);text-align:center;margin-bottom:30px}
+.menu{list-style:none;padding:0;max-width:760px;margin:0 auto}
+.menu li{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:2px dotted #b9d9d0;font:400 clamp(23px,3vw,32px) 'DM Serif Display',serif}
+.menu i{flex:0 0 34px;height:34px;border-radius:50%;background:#f4b6c0;box-shadow:inset -6px -6px 0 rgba(0,0,0,.09)}
+.menu li:nth-child(2) i{background:#b7d48e}.menu li:nth-child(3) i{background:#9a6648}.menu li:nth-child(4) i{background:#f6d58c}.menu li:nth-child(5) i{background:#c9a6d8}.menu li:nth-child(6) i{background:#8fd0d0}
+.ph{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:start}
+.ph img{width:100%;display:block;object-fit:cover}
+.ph figure:nth-child(1){grid-column:1/8}.ph figure:nth-child(1) img{aspect-ratio:3/2;border-radius:28px}
+.ph figure:nth-child(2){grid-column:8/13;grid-row:1/3}.ph figure:nth-child(2) img{aspect-ratio:2/3;border-radius:200px 200px 28px 28px}
+.ph figure:nth-child(3){grid-column:1/8}.ph figure:nth-child(3) img{aspect-ratio:4/3;border-radius:28px}
+figcaption{font-size:15px;margin-top:6px}
+.contact{margin-top:90px;background:#1f4a47;color:#eafaf4;padding:70px 24px}
+.cg{max-width:1052px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px}
+.contact h2{text-align:left;margin-bottom:10px}
+.big{display:flex;align-items:center;min-height:62px;font:400 clamp(34px,4.6vw,56px) 'DM Serif Display',serif;white-space:nowrap;text-decoration:none;color:#ffc4cf}
+.ln{display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere}
+address{font-style:normal;margin-top:14px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:12px}
+input,textarea{display:block;width:100%;border:0;border-radius:18px;padding:12px 16px;font:400 17px Nunito,sans-serif;margin-top:4px;min-height:48px;background:#fff;color:#1f4a47}
+footer{background:#183b39;color:#bfe0d6;text-align:center;font-size:14px;padding:22px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;display:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+@media(max-width:760px){.ph{grid-template-columns:1fr}.ph figure:nth-child(n){grid-column:1;grid-row:auto}.ph figure:nth-child(2) img{aspect-ratio:3/4}.cg{grid-template-columns:minmax(0,1fr)}section{padding-top:56px}.contact{margin-top:60px}.fab.on{display:inline-flex}}
+</style>
+</head>
+<body>
+<div class="bar">Ukázka nového webu: Cukrárna Laguna – návrh k nezávaznému posouzení</div>
+<div class="awn" style="position:relative;z-index:2"></div>
+<header class="hero">
+<p class="name">Cukrárna Laguna · Plumlov</p>
+<h1>Italská zmrzlina <em>a&nbsp;domácí zákusky</em></h1>
+<div class="disc"><div id="s" role="img" aria-label="Model zmrzlinového poháru, dortu a šálku kávy na kavárenském stolku">
+<svg viewBox="0 0 400 400"><path d="M140 210h120q-5 70-50 80v50h40v14h-100v-14h40v-50q-45-10-50-80z" fill="#fff" stroke="#1f4a47" stroke-width="4"/><circle cx="170" cy="190" r="40" fill="#f4b6c0"/><circle cx="232" cy="190" r="40" fill="#b7d48e"/><circle cx="200" cy="150" r="40" fill="#f6d58c"/></svg>
+</div></div>
+<div id="hb">
+<div class="btns"><a class="btn" href="tel:+420732690128">Zavolat 732 690 128</a><a class="btn w" href="#nabidka">Co u nás najdete</a></div>
+<span class="rate">92,8 % spokojenosti · 7 hodnocení na Firmy.cz</span>
+</div>
+</header>
+<main>
+<section id="nabidka">
+<h2>Na co se můžete těšit</h2>
+<ul class="menu"><li><i></i>Italská zmrzlina</li><li><i></i>Domácí zákusky</li><li><i></i>Různé druhy kávy</li><li><i></i>Zmrzlinové poháry</li><li><i></i>Cukrovinky</li><li><i></i>Nápoje</li></ul>
+</section>
+<section>
+<h2>Zastavte se na náměstí</h2>
+<div class="ph">
+<figure><img src="https://d48-a.sdn.cz/d_48/c_img_oY_A/nPw2pRkMOeC4jvZuyCznvIG/e476.jpeg?fl=res,1200,,3" alt="Vchod do cukrárny s bílým stolkem a židlemi" loading="lazy"><figcaption>Posezení před cukrárnou</figcaption></figure>
+<figure><img src="https://d48-a.sdn.cz/d_48/c_img_oY_A/kb9Yg2GWetzV8ziCzn1Hb/4b2f.jpeg?fl=res,1200,,3" alt="Vstupní dveře cukrárny se schody a květináči" loading="lazy"><figcaption>Vchod z Tyršova náměstí</figcaption></figure>
+<figure><img src="https://d48-a.sdn.cz/d_48/c_img_oY_A/kb9Yg2GWeC36sV2sCzn0zc/1990.jpeg?fl=res,1200,,3" alt="Interiér cukrárny se stolky a malovanou stěnou" loading="lazy"><figcaption>Uvnitř u malované stěny</figcaption></figure>
+</div>
+</section>
+<div class="contact" id="kb">
+<div class="cg">
+<div>
+<h2>Ozvěte se nám</h2>
+<a class="big" href="tel:+420732690128">732 690 128</a>
+<a class="ln" href="mailto:ivetka.kor@centrum.cz">ivetka.kor@centrum.cz</a>
+<address>Tyršovo náměstí 186, 798 03 Plumlov</address>
+<a class="ln" href="https://mapy.cz/zakladni?q=Tyr%C5%A1ovo%20n%C3%A1m%C4%9Bst%C3%AD%20186%2C%20798%2003%20Plumlov" target="_blank" rel="noopener">Ukázat cestu na Mapy.cz</a>
+</div>
+<form id="f">
+<label>Jméno<input name="j" autocomplete="name" required></label>
+<label>Telefon<input name="t" type="tel" autocomplete="tel" required></label>
+<label>Zpráva<textarea name="z" rows="3" required></textarea></label>
+<button class="btn" type="submit">Napsat e-mail</button>
+</form>
+</div>
+</div>
+</main>
+<footer>Cukrárna Laguna · Tyršovo náměstí 186, Plumlov</footer>
+<a class="btn fab" id="fab" href="tel:+420732690128">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this);location.href='mailto:ivetka.kor@centrum.cz?subject='+encodeURIComponent('Zpráva z webu')+'&body='+encodeURIComponent(d.get('z')+'\n\nJméno: '+d.get('j')+'\nTelefon: '+d.get('t'))});
+(function(){var v={},f=document.getElementById('fab');var o=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.id]=e.isIntersecting});f.classList.toggle('on',!v.hb&&!v.kb&&scrollY>200)});['hb','kb'].forEach(function(i){o.observe(document.getElementById(i))})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const box=document.getElementById('s'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,100),g=new THREE.Group();sc.add(g);
+sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xfff3e8,1.6);sun.position.set(3,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:5,bottom:-4});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sc.add(sun);
+const P=(o)=>new THREE.MeshPhysicalMaterial({envMapIntensity:.65,...o});
+const add=(geo,m,x=0,y=0,z=0,p=g)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const V=a=>a.map(p=>new THREE.Vector2(...p)),V3=a=>new THREE.Vector3(...a);
+const lathe=(p,n=72)=>new THREE.LatheGeometry(V(p),n);
+const china=P({color:0xfdfbf7,roughness:.15,clearcoat:1,side:2}),iron=P({color:0xf4f1ea,roughness:.35,metalness:.3});
+// stolek
+add(lathe([[0,-.16],[2.3,-.16],[2.38,-.09],[2.36,0],[0,0]]),P({color:0xf7efe6,roughness:.3,clearcoat:.5}));
+add(new THREE.TorusGeometry(2.37,.045,16,120),iron,0,-.08,0).rotation.x=Math.PI/2;
+// pohar
+const cup=new THREE.Group();cup.position.set(-.1,0,-.25);g.add(cup);
+const glass=P({color:0xdff6f4,roughness:.04,transparent:true,opacity:.32,clearcoat:1,side:2,depthWrite:false,envMapIntensity:1.6});
+const gl=add(lathe([[0,0],[.52,0],[.54,.04],[.12,.1],[.07,.2],[.07,.62],[.2,.74],[.62,.92],[.86,1.35],[.93,1.8],[.96,1.82]]),glass,0,0,0,cup);gl.castShadow=false;gl.renderOrder=2;
+add(new THREE.TorusGeometry(.945,.022,10,80),P({color:0xffffff,roughness:.05,metalness:.4}),0,1.81,0,cup).rotation.x=Math.PI/2;
+add(lathe([[0,.8],[.22,.8],[.58,.98],[.79,1.35],[.83,1.55],[0,1.55]]),P({color:0xc23b57,roughness:.25,clearcoat:1}),0,0,0,cup);
+function scoop(x,y,z,c,r){const geo=new THREE.SphereGeometry(r,96,64),p=geo.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=Math.sin(v.x*11+v.y*7)*Math.sin(v.y*13+v.z*9)*.025+Math.sin(v.z*23+v.x*17)*.008;const rim=v.y<-.35*r?1.09:1;v.multiplyScalar((1+n/r*.9)*1);v.x*=rim;v.z*=rim;p.setXYZ(i,v.x,v.y,v.z)}
+ geo.computeVertexNormals();return add(geo,P({color:c,roughness:.6,sheen:.5,sheenColor:0xffffff}),x,y,z,cup)}
+scoop(-.38,1.8,.12,0xf29bab,.48);scoop(.4,1.8,.08,0xaecb7c,.47);scoop(0,1.82,-.38,0x8a5238,.46);scoop(0,2.28,0,0xf7dc96,.45);
+// slehacka
+for(let i=0;i<5;i++){const t=add(new THREE.TorusGeometry(.25-i*.047,.085-i*.009,16,48),P({color:0xfffaf0,roughness:.55}),0,2.66+i*.09,0,cup);t.rotation.x=Math.PI/2+.08;t.rotation.y=i*.05}
+const cherry=add(new THREE.SphereGeometry(.14,40,32),P({color:0xb0102c,roughness:.1,clearcoat:1}),.02,3.17,0,cup);
+add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3([.02,3.29,0]),V3([.1,3.46,0]),V3([.26,3.54,.02])]),24,.012,8),P({color:0x5c7a34,roughness:.6}),0,0,0,cup);
+// trubicky
+const waf=P({color:0xd59a50,roughness:.65});
+for(const [a,x,z] of [[-.55,.45,-.2],[-.85,.55,.12]]){const w=new THREE.Group();w.position.set(x,2.05,z);w.rotation.z=a;cup.add(w);add(new THREE.CylinderGeometry(.075,.075,1.25,24),waf,0,.4,0,w);for(let i=0;i<9;i++)add(new THREE.TorusGeometry(.078,.012,8,24),P({color:0x6d3f22,roughness:.5}),0,-.1+i*.13,0,w).rotation.x=Math.PI/2+.3}
+// dortik na talirku
+const cake=new THREE.Group();cake.position.set(1.35,0,.7);cake.rotation.y=-.55;g.add(cake);
+add(lathe([[0,0],[.45,0],[.72,.08],[.7,.11],[.44,.05],[0,.05]]),china,0,0,0,cake);
+const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(.84,-.34);sh.quadraticCurveTo(.98,0,.84,.34);sh.lineTo(0,0);
+const layer=(y,h,c)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:true,bevelSize:.014,bevelThickness:.012,curveSegments:24});geo.rotateX(-Math.PI/2);const o=add(geo,P({color:c,roughness:.55}),0,0,0,cake);o.geometry.translate(-.48,y,0)};
+layer(.065,.14,0xdfa55e);layer(.225,.07,0xfff1de);layer(.315,.13,0xdfa55e);layer(.465,.06,0xd9556b);
+add(new THREE.SphereGeometry(.1,32,24),P({color:0xc3203c,roughness:.2,clearcoat:1}),.18,.62,0,cake).scale.y=1.2;
+// salek kavy
+const kava=new THREE.Group();kava.position.set(-1.45,0,.65);g.add(kava);
+add(lathe([[0,0],[.4,0],[.7,.09],[.68,.12],[.38,.05],[0,.05]]),china,0,0,0,kava);
+add(lathe([[0,.05],[.22,.05],[.36,.2],[.43,.55],[.4,.56],[.33,.24],[.2,.12],[0,.12]]),china,0,0,0,kava);
+add(new THREE.TorusGeometry(.15,.04,16,32,Math.PI*1.3),china,-.43,.34,0,kava).rotation.z=Math.PI*.35;
+add(new THREE.CircleGeometry(.385,64),P({color:0xb98256,roughness:.35}),0,.49,0,kava).rotation.x=-Math.PI/2;
+const hs=new THREE.Shape();hs.moveTo(0,-.14);hs.bezierCurveTo(-.3,.06,-.12,.24,0,.09);hs.bezierCurveTo(.12,.24,.3,.06,0,-.14);
+add(new THREE.ShapeGeometry(hs),P({color:0xf8ead6,roughness:.4}),0,.493,0,kava).rotation.x=-Math.PI/2;
+// bonbony
+[[0xc9a6d8,.3,1.55],[0x8fd0d0,-.25,1.75],[0xf6b24e,.75,1.6]].forEach(([c,x,z])=>add(new THREE.SphereGeometry(.14,32,24),P({color:c,roughness:.15,clearcoat:1}),x,.11,z).scale.y=.8);
+const bb=new THREE.Box3().setFromObject(g),ctr=bb.getCenter(new THREE.Vector3());
+const dir=new THREE.Vector3(0,.46,1).normalize(),right=new THREE.Vector3(1,0,0),up=dir.clone().cross(right);
+function fit(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const t=Math.tan(cam.fov*Math.PI/360);let d=0;
+ // stul je kulaty: staci body na kruhu a vrchol poharu
+ const pts=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;pts.push(V3([Math.cos(a)*2.42,-.16,Math.sin(a)*2.42]))}pts.push(V3([.3,3.6,-.25]),V3([-.6,3.2,-.25]));
+ for(const q of pts){const v=q.sub(ctr),z=v.dot(dir);d=Math.max(d,z+Math.abs(v.dot(up))/t,z+Math.abs(v.dot(right))/(t*cam.aspect))}
+ cam.position.copy(ctr).addScaledVector(dir,d*1.02);cam.lookAt(ctr);R.render(sc,cam)}
+box.innerHTML='';box.appendChild(R.domElement);fit();new ResizeObserver(fit).observe(box);
+let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+if(!still){R.setAnimationLoop(t=>{g.rotation.y+=(mx*.5+Math.sin(t/4600)*.22-g.rotation.y)*.035;R.render(sc,cam)})}
+}catch(e){console.warn(e)}
+</script>
+</body>
+</html>
