@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRAFF – opravy plochých střech a hydroizolace, Olomouc</title>
+<meta name="description" content="Opravy plochých střech, betonových a plechových ploch, komunikací a hydroizolací. Olomouc, Nové Sady.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c3550;--sea:#0a7c93;--mist:#e4f1f4;--paper:#f6fbfc;--line:#0c355026}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid #e07a1f;outline-offset:3px}
+h1,h2,h3{font-family:Lexend,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.018em}
+.strip{background:var(--ink);color:#d9edf2;font-size:.8rem;text-align:center;padding:7px 14px}
+.sheet{margin:14px;border:1.5px solid var(--ink)}
+.tb{display:grid;grid-template-columns:auto 1fr auto;border-bottom:1.5px solid var(--ink)}
+.tb>*{padding:12px 20px;display:flex;align-items:center;min-height:62px}
+.tb b{font:700 1.7rem Lexend,sans-serif;border-right:1.5px solid var(--ink)}
+.tb span{font-size:.92rem}
+.tb a{border-left:1.5px solid var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.draw{position:relative;height:clamp(520px,calc(100svh - 160px),740px);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 100%,linear-gradient(180deg,#fff,var(--mist))}
+.stage{position:absolute;inset:0 0 0 39%}
+.stage canvas{display:block;width:100%;height:100%}
+.fb{display:none;position:absolute;inset:14%;width:72%;height:72%}.nogl .fb{display:block}
+.note{position:absolute;left:clamp(16px,3vw,44px);top:50%;transform:translateY(-50%);width:min(440px,36%)}
+h1{font-size:clamp(2.2rem,4.2vw,3.7rem)}
+.note p{margin:16px 0 24px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:4px;background:var(--sea);color:#fff;border:0;font:700 1rem Lexend,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.w{max-width:1140px;margin:0 auto;padding-left:20px;padding-right:20px}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:26px}
+.sec{padding-top:80px}
+.surf{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink)}
+.surf article{padding:24px 20px 28px}
+.surf article+article{border-left:1.5px solid var(--ink)}
+.surf svg{width:100%;height:84px;fill:none;stroke:var(--sea);stroke-width:2;margin-bottom:14px}
+.surf h3{font-size:1.15rem;margin-bottom:6px}
+.weather{margin-top:80px;background:var(--ink);color:#e6f4f7;padding:60px 0}
+.weather .w{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.weather h2{margin:0 0 12px}
+.mats{list-style:none}
+.mats li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff33;font:500 1.15rem Lexend,sans-serif}
+.mats li:before{content:"";width:22px;height:10px;background:#4cc3da;flex:none}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding-top:80px;padding-bottom:88px}
+.tel{display:inline-flex;align-items:center;min-height:60px;font:700 clamp(1.8rem,7.8vw,3.1rem) Lexend,sans-serif;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;color:var(--sea)}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+address{font-style:normal;margin:14px 0 4px}
+form{display:grid;gap:14px;border:1.5px solid var(--ink);padding:26px;background:#fff}
+label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+input,textarea{font:inherit;width:100%;min-height:48px;padding:11px 12px;border:1px solid #0c355066;border-radius:4px}
+footer{border-top:1.5px solid var(--ink);text-align:center;font-size:.85rem;padding:20px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:9;display:none;box-shadow:0 8px 24px #0005}
+@media(max-width:900px){
+.sheet{margin:8px}
+.tb span,.tb a{display:none}.tb{grid-template-columns:1fr}.tb b{border:0}
+.draw{height:auto;display:flex;flex-direction:column}
+.note{position:static;transform:none;width:auto;order:1;padding:26px 18px 8px}
+.stage{position:relative;inset:auto;order:2;height:clamp(320px,96vw,520px)}
+.surf{grid-template-columns:1fr}.surf article+article{border-left:0;border-top:1.5px solid var(--ink)}
+.weather .w,.contact{grid-template-columns:1fr;gap:28px}
+.sec{padding-top:56px}.weather{margin-top:56px}.contact{padding-top:56px}
+.fab.on{display:inline-flex}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: KRAFF – návrh k nezávaznému posouzení</div>
+<div class="sheet">
+  <header class="tb"><b>KRAFF</b><span>Izolace a opravy střech · Olomouc, Nové Sady</span><a href="tel:+420777301600">+420 777 301 600</a></header>
+  <div class="draw">
+    <div class="note"><h1>Plochá střecha, která už nepustí vodu</h1><p>Opravujeme ploché střechy, betonové a plechové plochy, komunikace a hydroizolace.</p><a class="btn" href="tel:+420777301600">Zavolat do KRAFF</a></div>
+    <div class="stage" id="stage" role="img" aria-label="Plochá střecha, na kterou váleček nanáší hydroizolační nátěr; po hotové části stékají a perlí kapky">
+      <svg class="fb" viewBox="0 0 300 200" fill="none" stroke="#0c3550" stroke-width="3"><path d="M20 120l130-60 130 60-130 60zM20 120v20l130 60 130-60v-20M150 180v20"/><path d="M150 60l130 60-130 60z" fill="#0a7c93"/></svg>
+    </div>
+  </div>
+</div>
+<main>
+<section class="w sec">
+  <h2>Na jakých plochách pracujeme</h2>
+  <div class="surf">
+    <article><svg viewBox="0 0 160 80"><path d="M10 50l70-30 70 30-70 24zM10 50v8l70 24 70-24v-8"/></svg><h3>Ploché střechy</h3><p>Opravy plochých střech, kde se drží voda nebo zatéká.</p></article>
+    <article><svg viewBox="0 0 160 80"><path d="M14 24h132v36H14zM14 60l12 12h132V36l-12-12M50 24l8 14-6 8 10 14"/></svg><h3>Betonové plochy</h3><p>Opravy betonových ploch a jejich utěsnění.</p></article>
+    <article><svg viewBox="0 0 160 80"><path d="M10 62l18-30 10 0 6 8 16 0 6-8h10l6 8h16l6-8h10l6 8h16l6-8h10l-6 30"/></svg><h3>Plechové plochy</h3><p>Opravy plechových střech a ploch.</p></article>
+    <article><svg viewBox="0 0 160 80"><path d="M56 10L20 74M104 10l36 64M80 16v10M80 36v12M80 58v14"/></svg><h3>Komunikace</h3><p>Opravy komunikací.</p></article>
+  </div>
+</section>
+<section class="weather"><div class="w">
+  <div><h2>Za každého počasí a teplot</h2><p>Náš systém oprav střech je možné aplikovat za každého počasí a teplot. Nemusíte proto s opravou čekat na teplé a suché období.</p><p style="margin-top:22px"><a class="btn" href="tel:+420777301600">Domluvit opravu</a></p></div>
+  <div><h3 style="margin-bottom:8px">Materiály, se kterými pracujeme</h3><ul class="mats"><li>AMTEX</li><li>BITUAL PRIMER</li><li>RUBBERLAC</li><li>BLACK KNIGHT</li><li>BITUAL</li></ul></div>
+</div></section>
+</main>
+<section class="w contact" id="kontakt">
+  <div>
+    <h2>Napište nebo zavolejte</h2>
+    <a class="tel" href="tel:+420777301600">+420 777 301 600</a><br>
+    <a class="lk" href="mailto:kraff@seznam.cz">kraff@seznam.cz</a>
+    <address>KRAFF<br>Werichova 637/8<br>779 00 Olomouc, Nové Sady</address>
+    <a class="lk" href="https://mapy.cz/zakladni?q=Werichova%20637%2F8%2C%20779%2000%20Olomouc%2C%20Nov%C3%A9%20Sady" target="_blank" rel="noopener"><u>Ukázat na Mapy.cz</u></a>
+  </div>
+  <form id="f">
+    <label>Jméno nebo firma<input name="j" autocomplete="name" required></label>
+    <label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+    <label>Jaká plocha a co se s ní děje?<textarea name="z" rows="4" required></textarea></label>
+    <button class="btn" type="submit">Připravit e-mail</button>
+    <small>Otevře se váš poštovní program s vyplněnou zprávou.</small>
+  </form>
+</section>
+<footer>KRAFF · Olomouc</footer>
+<a class="btn fab" href="tel:+420777301600">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:kraff@seznam.cz?subject='+encodeURIComponent('Poptávka opravy')+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j')+'\n'+d.get('t'))});
+(()=>{const f=document.querySelector('.fab'),v=new Set;const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('on',!v.size&&scrollY>200)});document.querySelectorAll('a[href^="tel:"]:not(.fab),.contact,footer').forEach(a=>o.observe(a))})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;
+stage.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,1,.1,100);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const L=new THREE.DirectionalLight(0xffffff,1.7);L.position.set(-6,9,4);L.castShadow=true;L.shadow.mapSize.set(1024,1024);Object.assign(L.shadow.camera,{left:-6,right:6,top:6,bottom:-6});L.shadow.bias=-.0005;L.shadow.normalBias=.03;S.add(L);
+let s=9;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+function tex(base,dots,n,cracks){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);
+ for(let i=0;i<n;i++){x.fillStyle=dots[i%dots.length];x.globalAlpha=.15+rnd()*.35;x.beginPath();x.arc(rnd()*512,rnd()*512,.6+rnd()*2.4,0,7);x.fill()}
+ x.globalAlpha=.75;x.strokeStyle='#3e4447';for(let k=0;k<cracks;k++){let a=40+rnd()*430,b=40+rnd()*430,d=rnd()*6;x.lineWidth=2.4;x.beginPath();x.moveTo(a,b);for(let i=0;i<9;i++){d+=rnd()-.5;a+=Math.cos(d)*18;b+=Math.sin(d)*18;x.lineTo(a,b)}x.stroke()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const M=o=>new THREE.MeshPhysicalMaterial({roughness:.7,envMapIntensity:.7,...o});
+const concrete=M({map:tex('#a9adad',['#6f7475','#d6d9d8'],2600,7),roughness:.95}),side=M({color:0x8e9495,roughness:.95}),brickM=M({color:0xb26047}),insul=M({color:0xd9c58f}),zinc=M({color:0xc3ccd1,metalness:.95,roughness:.3}),coat=M({color:0x17232c,roughness:.16,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.1}),primer=M({color:0x4a3d2e,roughness:.45}),frame=M({color:0x0a7c93,roughness:.3,clearcoat:.8}),wood=M({color:0xc99560}),sleeve=M({color:0x1d2b35,roughness:.6}),drop=new THREE.MeshPhysicalMaterial({color:0xbfe9ff,roughness:0,metalness:.25,envMapIntensity:2.4,transparent:true,opacity:.85,clearcoat:1});
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const rb=(p,w,h,d,m,x,y,z,r=.04)=>add(p,new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2.2,h/2.2,d/2.2)),m,x,y,z);
+const W=new THREE.Group();S.add(W);
+// vrstvy řezu střechou
+rb(W,5.4,.7,3.9,side,0,-.35,0,.06);rb(W,5.42,.2,3.92,brickM,0,-.55,0,.04);rb(W,5.44,.18,3.94,insul,0,-.14,0,.04);
+const top=add(W,new THREE.PlaneGeometry(5.28,3.78),concrete,0,.012,0);top.rotation.x=-Math.PI/2;top.castShadow=false;
+// atika s oplechováním (vzadu a vlevo)
+rb(W,5.4,.42,.26,side,0,.2,-1.82,.04);rb(W,5.5,.09,.38,zinc,0,.45,-1.82,.035);rb(W,.26,.42,3.9,side,-2.57,.2,0,.04);rb(W,.38,.09,3.92,zinc,-2.57,.45,.02,.035);
+// penetrace a nátěr, postupně přibývá
+const X0=-2.44,FULL=5.08;
+const pr=add(W,new THREE.BoxGeometry(1,.012,3.5),primer,0,.022,.06),co=add(W,new THREE.BoxGeometry(1,.03,3.5),coat,0,.036,.06);
+// váleček
+const roller=new THREE.Group();W.add(roller);
+const drum=new THREE.Group();drum.position.y=.19;roller.add(drum);const cy=add(drum,new THREE.CylinderGeometry(.19,.19,1.15,48),M({color:0xf2ead6,roughness:.9}));cy.rotation.x=Math.PI/2;
+[-.6,.6].forEach(z=>{const e=add(drum,new THREE.CylinderGeometry(.12,.12,.05,32),frame,0,0,z);e.rotation.x=Math.PI/2});
+add(roller,new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,.19,.66],[0,.22,.8],[.25,.4,.78],[.45,.56,.3],[.62,.72,0]].map(a=>new THREE.Vector3(...a))),40,.032,12,false),zinc);
+const pole=add(roller,new THREE.CylinderGeometry(.045,.045,1.9,16),wood,1.38,1.33,0);pole.rotation.z=-Math.atan2(.76,.61);
+const gp=add(roller,new THREE.CapsuleGeometry(.07,.4,8,16),frame,1.95,1.78,0);gp.rotation.z=pole.rotation.z;
+// světlík, komínek, vpusť
+rb(W,.9,.3,.9,zinc,1.35,.16,-.9,.08);add(W,new THREE.SphereGeometry(.47,48,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xcfefff,roughness:.04,transparent:true,opacity:.55,envMapIntensity:2,clearcoat:1}),1.35,.3,-.9).scale.y=.6;
+add(W,new THREE.CylinderGeometry(.11,.11,.7,32),zinc,-1.5,.38,-1.05);add(W,new THREE.CylinderGeometry(.22,.11,.1,32),zinc,-1.5,.8,-1.05);add(W,new THREE.CylinderGeometry(.19,.22,.08,32),coat,-1.5,.08,-1.05);
+// plechovky
+function can(x,z,m){add(W,new THREE.CylinderGeometry(.3,.28,.55,40),m,x,.3,z);[.06,.56].forEach(y=>{const t=add(W,new THREE.TorusGeometry(.3,.018,8,48),zinc,x,y,z);t.rotation.x=Math.PI/2});const h=add(W,new THREE.TorusGeometry(.29,.012,8,40,Math.PI),zinc,x,.56,z);h.rotation.y=.5}
+can(2.1,.85,frame);can(2.2,.05,sleeve);
+// perličky vody na hotové ploše
+const beads=[];const bg=new THREE.SphereGeometry(1,20,14);
+for(let i=0;i<70;i++){const r=.022+rnd()*rnd()*.075;const b=add(W,bg,drop,X0+.1+rnd()*4.3,.052+r*.45,-1.45+rnd()*3);b.scale.set(r,r*.6,r);b.castShadow=false;beads.push(b)}
+// déšť
+const N=110,rain=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.008,.13,2,6),new THREE.MeshBasicMaterial({color:0x3f9fc4,transparent:true,opacity:.55}),N);rain.frustumCulled=false;W.add(rain);
+const o=new THREE.Object3D(),rp=Array.from({length:N},()=>[-2.6+rnd()*5.2,rnd(),-1.8+rnd()*3.6]);
+const fl=add(S,new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.13}),0,-.72,0);fl.rotation.x=-Math.PI/2;fl.castShadow=false;
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let dist=18;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const t=Math.tan(C.fov*Math.PI/360);dist=Math.max(5.4/2/t,(C.aspect<1.3?6.9:7.6)/2/(t*C.aspect))+1.6}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(ms){const t=ms*.001,k=.5-.5*Math.cos(t*.3),x=X0+.9+k*(FULL-2.7);
+ const len=x-X0;co.scale.x=len;co.position.x=X0+len/2;pr.scale.x=len+.55;pr.position.x=X0+(len+.55)/2;
+ roller.position.set(x,0,.06+Math.sin(t*1.3)*.5);drum.rotation.z=-x/.16;
+ beads.forEach(b=>b.visible=b.position.x<x-.25);
+ rp.forEach((p,i)=>{const f=(t*.9+p[1])%1;o.position.set(p[0],2.9*(1-f)+.12,p[2]);o.updateMatrix();rain.setMatrixAt(i,o.matrix)});rain.instanceMatrix.needsUpdate=true;
+ const a=.5+mx*.3+Math.sin(t*.13)*.08;C.position.set(Math.sin(a)*dist*.83,dist*.53-my,Math.cos(a)*dist*.83);C.lookAt(0,.25,0);R.render(S,C)}
+size();draw(6200);new ResizeObserver(()=>{size();draw(performance.now()+6200)}).observe(stage);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+if(!reduce)R.setAnimationLoop(t=>{if(vis)draw(t+6200)});
+}catch(e){console.warn(e);stage.classList.add('nogl')}
+</script>
+</body>
+</html>

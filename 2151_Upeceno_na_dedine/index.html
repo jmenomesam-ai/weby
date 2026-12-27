@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upečeno na dědině – pekárna a cukrárna, Potštát</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,800;1,400&family=Figtree:wght@400;600;700&family=Kalam:wght@400;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--mouka:#f7f0e2;--kura:#b8712e;--povidla:#5a1f2c;--tabule:#1f4a45;--text:#3a2618}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.65 Figtree,sans-serif;background:var(--mouka);color:var(--text);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tabule);outline-offset:3px}
+h1,h2,h3{font-family:Bitter,serif;font-weight:800;line-height:1.15}
+.krida{font-family:Kalam,cursive}
+.nahore{font-size:13px;text-align:center;padding:7px 12px;background:var(--povidla);color:var(--mouka)}
+.pec{position:relative;text-align:center;background:radial-gradient(ellipse at 50% 60%,#fff8e8,#ecd9b4)}
+.titul{position:relative;z-index:2;padding:28px 18px 0}
+.titul .krida{font-size:24px;color:var(--povidla)}
+h1{font-size:clamp(40px,6.6vw,88px);color:var(--povidla)}
+.scena{height:clamp(330px,calc(100vh - 350px),500px)}
+.scena canvas,.scena svg{display:block;width:100%;height:100%}
+.akce{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 16px 34px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--povidla);color:#fff8ea;text-decoration:none;font:700 16px Figtree,sans-serif;border:2px solid var(--povidla);cursor:pointer;white-space:nowrap;box-shadow:0 4px 0 #2e0d15;transition:transform .15s,box-shadow .15s}
+.b:hover{transform:translateY(2px);box-shadow:0 2px 0 #2e0d15}
+.b.s{background:var(--mouka);color:var(--povidla)}
+.pribeh{max-width:760px;margin:0 auto;padding:80px 22px;text-align:center;font:italic 400 clamp(21px,2.8vw,29px)/1.6 Bitter,serif}
+.pribeh .krida{display:block;font-size:22px;font-style:normal;margin-top:16px;color:var(--kura)}
+.tabule{background:var(--tabule);color:#f1f6ee;padding:70px 20px;border-block:14px solid #8a5a32}
+.tabule h2{text-align:center;font:700 clamp(34px,5vw,56px) Kalam,cursive}
+.tabule ul{list-style:none;max-width:640px;margin:30px auto 0}
+.tabule li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:2px dashed #ffffff40;font:700 clamp(22px,3vw,29px) Kalam,cursive}
+.tabule li span{font:400 16px Figtree,sans-serif;opacity:.85;text-align:right}
+.stul{max-width:1060px;margin:0 auto;padding:80px 20px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.stul h2{grid-column:1/-1;font-size:clamp(30px,4vw,44px);color:var(--povidla)}
+.stul figure{position:relative;min-height:0}
+.stul img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.stul figure:nth-of-type(1){grid-column:1;aspect-ratio:3/2}
+.stul figure:nth-of-type(2){grid-column:2}
+.stul figure:nth-of-type(2) img{position:absolute;inset:0;object-position:center 70%}
+.hod{text-align:center;padding:10px 18px 70px}
+.hod b{display:block;font:800 clamp(48px,9vw,88px)/1.1 Bitter,serif;color:var(--kura)}
+.psani{background:#ead6ae;padding:76px 20px}
+.psani>div{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.psani h2{font-size:clamp(30px,4vw,42px);color:var(--povidla);margin-bottom:12px}
+.tel{display:inline-block;font:800 clamp(44px,6.2vw,72px)/1.25 Bitter,serif;color:var(--povidla);text-decoration:none;white-space:nowrap}
+address{font-style:normal;margin:8px 0}
+.psani .mail{display:inline-block;padding:10px 0;overflow-wrap:anywhere}
+form{display:grid;gap:14px;background:var(--mouka);padding:28px;border-radius:18px}
+label{font-weight:700;font-size:14px}
+input,textarea{display:block;width:100%;margin-top:5px;padding:13px;border:2px solid #d5bd8d;border-radius:10px;background:#fff;font:400 16px Figtree,sans-serif}
+footer{background:var(--povidla);color:#f4e4cf;text-align:center;font-size:13px;padding:22px 14px 94px}
+.vz{position:fixed;right:14px;bottom:16px;z-index:9;display:none}
+.vz.sch{visibility:hidden}
+@media(max-width:760px){
+.scena{height:clamp(320px,100vw,460px)}
+.stul{grid-template-columns:1fr}
+.stul figure:nth-of-type(n){grid-column:1;grid-row:auto}
+.stul figure:nth-of-type(2){aspect-ratio:3/4}
+.psani>div{grid-template-columns:minmax(0,1fr)}
+form{padding:20px}
+.tabule li{flex-direction:column;gap:0}.tabule li span{text-align:left}
+.vz{display:inline-flex}
+}
+</style></head><body>
+<div class="nahore">Ukázka nového webu: Upečeno na dědině – návrh k nezávaznému posouzení</div>
+<main>
+<section class="pec">
+<div class="titul"><div class="krida">rodinná pekárna a cukrárna · Potštát</div><h1>Upečeno na dědině</h1></div>
+<div class="scena" id="scena" role="img" aria-label="Prkénko s koláči, točená zmrzlina a hrnek kávy"></div>
+<div class="akce" id="akce"><a class="b" href="tel:+420720303083">Zavolat 720 303 083</a><a class="b s" href="#tabule">Co pečeme</a></div>
+</section>
+
+<p class="pribeh">Josef Maršálek a jeho sestra Zuzka pečou ve městě, kde vyrostli. Všechno ručně, z poctivých surovin a s láskou.</p>
+
+<section class="tabule" id="tabule">
+<h2>Z naší tabule</h2>
+<ul>
+<li>Koláče <span>ručně plněné a sypané</span></li>
+<li>Koblihy <span>nadýchané, ke svačině i jen tak</span></li>
+<li>Zákusky <span>k nedělní kávě</span></li>
+<li>Točená zmrzlina <span>do ruky na cestu</span></li>
+<li>Káva <span>posaďte se s ní venku</span></li>
+</ul>
+</section>
+
+<section class="stul">
+<h2>Ochutnejte aspoň očima</h2>
+<figure><img src="foto1.jpg" alt="Koláče s ovocem a sušenkami Upečeno na dědině v dřevěné bedýnce" loading="lazy" width="1200" height="800"></figure>
+<figure><img src="foto3.jpg" alt="Tabule s ručně psanou nabídkou a kytice květů" loading="lazy" width="1200" height="2132"></figure>
+</section>
+
+<div class="hod"><b>90,8 %</b>spokojenosti · 162 hodnocení na Firmy.cz</div>
+
+<section class="psani" id="kontakt">
+<div>
+<div><h2>Ozvěte se nám</h2><a class="tel" href="tel:+420720303083">720 303 083</a><address>Upečeno na dědině<br>Kyžlířov 35, 753 62 Potštát</address>
+<a class="mail" href="mailto:Upecenonadedine@gmail.com">Upecenonadedine@gmail.com</a><br>
+<p style="margin-top:14px"><a class="b s" href="https://mapy.cz/zakladni?q=Ky%C5%BEl%C3%AD%C5%99ov%2035%2C%20753%2062%20Pot%C5%A1t%C3%A1t" target="_blank" rel="noopener">Cesta na Mapy.cz</a></p></div>
+<form id="obj">
+<label>Jméno<input name="jmeno" required autocomplete="name"></label>
+<label>Telefon<input name="fon" type="tel" autocomplete="tel"></label>
+<label>Vzkaz pro nás<textarea name="zprava" rows="5" required></textarea></label>
+<button class="b" type="submit">Připravit e-mail</button>
+</form>
+</div>
+</section>
+</main>
+<footer>Upečeno na dědině · venkovní posezení · Potštát</footer>
+<a class="b vz" id="vz" href="tel:+420720303083">Zavolat</a>
+<script>
+document.getElementById('obj').addEventListener('submit',function(u){u.preventDefault();const d=Object.fromEntries(new FormData(this));
+location.href='mailto:Upecenonadedine@gmail.com?subject='+encodeURIComponent('Vzkaz z webu – '+d.jmeno)+'&body='+encodeURIComponent(d.zprava+'\n\n'+d.jmeno+'\n'+d.fon)});
+(function(){const tl=document.getElementById('vz'),vid={};const o=new IntersectionObserver(z=>{for(const e of z)vid[e.target.dataset.h]=e.isIntersecting;tl.classList.toggle('sch',Object.values(vid).some(Boolean))});
+document.querySelectorAll('.nahore,#akce,#kontakt').forEach((e,i)=>{e.dataset.h=i;o.observe(e)})})();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const uzel=document.getElementById('scena');
+function kresba(){uzel.innerHTML='<svg viewBox="0 0 400 260"><rect x="40" y="170" width="320" height="40" rx="16" fill="#b8804a"/><g fill="#d99a4e"><ellipse cx="120" cy="165" rx="58" ry="26"/><ellipse cx="240" cy="165" rx="58" ry="26"/></g><g fill="#5a1f2c"><ellipse cx="120" cy="158" rx="30" ry="12"/><ellipse cx="240" cy="158" rx="30" ry="12"/></g></svg>'}
+function pekarna(){
+const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.88;
+uzel.appendChild(r.domElement);
+const s=new THREE.Scene(),k=new THREE.PerspectiveCamera(26,1,.1,80);
+s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.05).texture;
+const sl=new THREE.DirectionalLight(0xffe6c0,2.2);sl.position.set(-5,8,5);sl.castShadow=true;sl.shadow.mapSize.set(2048,2048);sl.shadow.radius=7;sl.shadow.normalBias=.03;Object.assign(sl.shadow.camera,{left:-7,right:7,top:7,bottom:-7});s.add(sl);
+const zem=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.2}));zem.rotation.x=-Math.PI/2;zem.position.y=-.31;zem.receiveShadow=true;s.add(zem);
+const M=o=>new THREE.MeshPhysicalMaterial(o),v=a=>new THREE.Vector2(a[0],a[1]);
+let sem=29;const n=()=>(sem=(sem*16807)%2147483647)/2147483647;
+const vse=new THREE.Group();s.add(vse);
+const dej=(g,m,p=vse)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const toc=(b,m,p,seg=72)=>dej(new THREE.LatheGeometry(b.map(v),seg),m,p);
+const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const x=cv.getContext('2d');x.fillStyle='#b98250';x.fillRect(0,0,1024,512);
+for(let i=0;i<200;i++){const y=n()*512;x.strokeStyle=`rgba(90,45,15,${.08+n()*.25})`;x.lineWidth=1+n()*4;x.beginPath();for(let px=0;px<=1024;px+=20)x.lineTo(px,y+Math.sin(px*.008+i)*6);x.stroke()}
+const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+const drevo=M({map:tx,roughness:.55,clearcoat:.2});
+dej(new RoundedBoxGeometry(5.6,.3,3.1,5,.14),drevo).position.y=-.15;
+/* kolac: testo s barvenim od propeceni */
+function kolac(px,pz,m,napln,py=0){const g=new THREE.Group();
+ const geo=new THREE.LatheGeometry([[0,0],[.66,0],[.75,.05],[.78,.14],[.73,.24],[.63,.27],[.54,.22],[.47,.16],[0,.16]].map(v),96),p=geo.attributes.position,c=new Float32Array(p.count*3),a=new THREE.Color(0xf0c377),b=new THREE.Color(0xa85a1c),t=new THREE.Color();
+ for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i),u=Math.atan2(Z,X),R=Math.hypot(X,Z),vl=1+.018*Math.sin(u*5+px)+.012*Math.sin(u*11);p.setXYZ(i,X*vl,Y*(1+.05*Math.sin(u*7)*Math.min(1,R)),Z*vl);
+  const f=THREE.MathUtils.clamp((Y-.05)*3.4+(R>.5?.1:-.3)+.12*Math.sin(u*9+R*20),0,1);t.copy(a).lerp(b,f);c.set([t.r,t.g,t.b],i*3)}
+ geo.setAttribute('color',new THREE.BufferAttribute(c,3));geo.computeVertexNormals();
+ dej(geo,M({vertexColors:true,roughness:.42,clearcoat:.45,clearcoatRoughness:.3}),g);
+ toc([[0,.15],[.53,.15],[.5,.21],[.34,.26],[0,.28]],M({color:napln,roughness:.18,clearcoat:.8}),g);
+ const drob=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.042,1),M({color:0xf3d9a0,roughness:.7}),70),h=new THREE.Object3D();
+ for(let i=0;i<70;i++){const R=Math.sqrt(n())*.44,u=n()*6.28;h.position.set(Math.cos(u)*R,.285-R*R*.3,Math.sin(u)*R);h.scale.set(.5+n(),.4+n()*.6,.5+n());h.rotation.set(n()*3,n()*3,n()*3);h.updateMatrix();drob.setMatrixAt(i,h.matrix)}
+ drob.castShadow=true;g.add(drob);g.position.set(px,py,pz);g.scale.setScalar(m);vse.add(g)}
+kolac(-1.55,-.55,1,0x6b0f22);kolac(-.2,-.7,.95,0x2c1220);kolac(-1.05,.65,1.05,0x9c1a2b);kolac(.35,.55,.98,0x4a1530);
+/* tocena zmrzlina v kornoutu */
+const zm=new THREE.Group();
+const stojan=toc([[0,0],[.52,0],[.54,.06],[.2,.14],[.17,.3],[.24,.34],[0,.34]],M({color:0x1f4a45,roughness:.25,clearcoat:1}),zm);
+const kc=document.createElement('canvas');kc.width=kc.height=256;const q=kc.getContext('2d');q.fillStyle='#cf9347';q.fillRect(0,0,256,256);q.strokeStyle='#96591f';q.lineWidth=5;
+for(let i=-256;i<512;i+=32){q.beginPath();q.moveTo(i,0);q.lineTo(i+256,256);q.moveTo(i,256);q.lineTo(i+256,0);q.stroke()}
+const kt=new THREE.CanvasTexture(kc);kt.colorSpace=THREE.SRGBColorSpace;kt.wrapS=kt.wrapT=THREE.RepeatWrapping;kt.repeat.set(3,2);
+toc([[0,.2],[.07,.24],[.43,1.36],[.47,1.38],[.47,1.45],[.42,1.46]],M({map:kt,roughness:.55}),zm);
+const U=420,W=48,poz=[],idx=[];
+for(let i=0;i<=U;i++){const u=i/U,a=u*Math.PI*2*4.3,R=.34*Math.pow(1-u,.85),tl=.19*(1-u*.8)*Math.min(1,.25+(1-u)*3),cy=1.5+u*1.02;
+ for(let j=0;j<=W;j++){const b=j/W*Math.PI*2,hv=1+.11*Math.cos(b*8),rr=R+Math.cos(b)*tl*hv;poz.push(Math.cos(a)*rr,cy+Math.sin(b)*tl*hv,Math.sin(a)*rr)}}
+for(let i=0;i<U;i++)for(let j=0;j<W;j++){const A=i*(W+1)+j,B=A+W+1;idx.push(A,A+1,B,B,A+1,B+1)}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(poz,3));sg.setIndex(idx);sg.computeVertexNormals();
+const smet=M({color:0xfff0d4,roughness:.35,clearcoat:.4,sheen:.6,sheenColor:0xffffff,side:THREE.DoubleSide});
+dej(sg,smet,zm);dej(new THREE.SphereGeometry(.4,32,20),smet,zm).position.y=1.4;
+const spic=dej(new THREE.ConeGeometry(.045,.26,24),smet,zm);spic.position.set(0,2.55,0);spic.scale.set(1.5,.8,1.5);
+zm.position.set(1.55,0,-.5);vse.add(zm);
+const hr=new THREE.Group(),bil=M({color:0xfbf5ea,roughness:.15,clearcoat:1});
+toc([[0,0],[.36,0],[.42,.06],[.46,.68],[.43,.72],[.4,.68],[.37,.12],[0,.1]],bil,hr);
+toc([[.44,.38],[.465,.39],[.47,.48],[.45,.49]],M({color:0x5a1f2c,roughness:.3}),hr);
+const u1=dej(new THREE.TorusGeometry(.2,.055,16,40,Math.PI*1.2),bil,hr);u1.position.set(.48,.37,0);u1.rotation.z=-Math.PI*.6;
+const kv=dej(new THREE.CircleGeometry(.395,48),M({color:0x5c3014,roughness:.2,clearcoat:1}),hr);kv.rotation.x=-Math.PI/2;kv.position.y=.62;
+hr.position.set(1.8,0,.75);hr.rotation.y=-.5;vse.add(hr);
+for(let i=0;i<90;i++){const d=dej(new THREE.IcosahedronGeometry(.012+n()*.028,1),M({color:0xe7bd74,roughness:.8}));d.position.set((n()-.5)*5,.02,(n()-.5)*2.7)}
+let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+function vel(){const w=uzel.clientWidth,h=uzel.clientHeight;r.setSize(w,h,false);k.aspect=w/h;const t=Math.tan(13*Math.PI/180),d=Math.max(3.4/(t*k.aspect),2.2/t);k.position.set(0,.55+d*.5,d*.866);k.lookAt(0,.75,0);k.updateProjectionMatrix()}
+function ram(ms){const t=klid?0:ms/1000;vse.rotation.y=Math.sin(t*.23)*.22+mx*.35;r.render(s,k)}
+vel();new ResizeObserver(()=>{vel();ram(performance.now())}).observe(uzel);
+klid?ram(0):r.setAnimationLoop(ram);
+}
+try{pekarna()}catch(e){console.warn(e);kresba()}
+</script>
+</body></html>
