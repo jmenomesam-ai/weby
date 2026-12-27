@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stavební práce Michal Navrátil – obklady a panelová jádra, Zábřeh</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--terra:#a8492a;--olive:#5d6b3a;--cream:#f6eedd;--sand:#eadbbd;--ink:#33261d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:18px/1.65 "Karla",sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.strip{background:var(--olive);color:#fff;font-size:13px;text-align:center;padding:7px 14px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;max-width:1220px;margin:0 auto;padding:26px 24px 70px;align-items:center}
+#stage{height:660px;background:var(--sand);border-radius:240px 18px 18px 18px;overflow:hidden}
+#stage canvas,#stage svg{width:100%;height:100%;display:block}
+.name{font:400 22px "DM Serif Display";color:var(--terra);border-bottom:2px solid var(--terra);display:inline-block;padding-bottom:4px;margin-bottom:28px}
+h1{font-size:clamp(42px,4.9vw,66px)}
+.lead p{margin:20px 0 30px;font-size:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:8px;border:2px solid var(--terra);font:700 17px "Karla";text-decoration:none;background:none;color:var(--terra);cursor:pointer;white-space:nowrap}
+.b.p{background:var(--terra);color:#fff}
+.jadro{background:var(--terra);color:#fff5e9;padding:80px 24px}
+.jadro div.g{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:5fr 6fr;gap:56px}
+.jadro h2{font-size:clamp(34px,4vw,52px)}
+.jadro p{margin-top:16px}
+.jadro ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:n}
+.jadro li{counter-increment:n;background:#00000022;border-radius:4px;padding:20px;line-height:1.4}
+.jadro li::before{content:counter(n);display:block;font:400 34px "DM Serif Display";color:#f4cf9e}
+.craft{max-width:1100px;margin:0 auto;padding:90px 24px}
+.craft article{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center;padding:28px 0;border-bottom:1px solid #c9b48f}
+.craft article:first-child{border-top:1px solid #c9b48f}
+.sw{height:120px;border-radius:8px}
+.s1{background:linear-gradient(#f6eedd 0 3px,transparent 3px) 0 0/100% 30px,repeating-linear-gradient(90deg,transparent 0 57px,#f6eedd 57px 60px),#b9704a}
+.s2{background:linear-gradient(#f6eedd 0 4px,transparent 4px) 0 0/40px 40px,linear-gradient(90deg,#f6eedd 0 4px,transparent 4px) 0 0/40px 40px,var(--olive)}
+.s3{background:repeating-linear-gradient(90deg,#d8cdb6 0 4px,transparent 4px 60px),radial-gradient(circle,#8f826a 2.5px,transparent 3px) 0 0/30px 30px,#e3d9c3}
+.craft h3{font-size:30px}
+.contact{background:var(--olive);color:#fbf5e6;padding:80px 24px}
+.contact .g{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:18px}
+.tel{font:400 clamp(32px,4.2vw,54px)/1.35 "DM Serif Display";text-decoration:none;white-space:nowrap;display:inline-block}
+.contact .i a:not(.tel){display:inline-block;min-height:44px;padding:8px 0;overflow-wrap:anywhere}
+.contact address{font-style:normal;margin-top:14px}
+form{background:var(--cream);color:var(--ink);border-radius:18px 18px 18px 80px;padding:32px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+input,textarea{width:100%;font:inherit;border:1px solid #bfa97f;border-radius:6px;background:#fffaf0;padding:11px 13px;min-height:48px;color:var(--ink)}
+footer{text-align:center;font-size:14px;padding:24px 16px 94px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9;display:none;box-shadow:0 10px 24px #0005;border-radius:40px;padding:0 44px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:22px 20px 50px}
+ .lead{order:-1}
+ h1{font-size:clamp(36px,10vw,56px)}
+ #stage{height:420px;border-radius:130px 14px 14px 14px}
+ .jadro div.g,.contact .g{grid-template-columns:1fr;gap:30px}
+ .jadro,.contact{padding:56px 20px}.craft{padding:56px 20px}
+ .craft article{grid-template-columns:1fr;gap:14px}.sw{height:80px}
+ form{padding:22px;border-radius:14px}
+ .fab.on{display:inline-flex}
+}
+@media(max-width:420px){.jadro ol{grid-template-columns:1fr}}
+.tel{display:inline-block;min-height:48px;white-space:nowrap}
+h1,h2,.quote p{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Stavební práce Michal Navrátil – návrh k nezávaznému posouzení</div>
+<section class="hero">
+ <div id="stage" role="img" aria-label="Obkládání koupelny dlaždici po dlaždici">
+  <svg viewBox="0 0 500 500"><g fill="#a8492a"><path d="M80 120h80v60H80zM170 120h80v60h-80zM260 120h80v60h-80zM80 190h80v60H80zM170 190h80v60h-80zM80 260h80v60H80z"/></g><ellipse cx="320" cy="340" rx="90" ry="30" fill="#fff"/></svg>
+ </div>
+ <div class="lead" data-tel>
+  <span class="name">Stavební práce Michal Navrátil</span>
+  <h1>Obklad po obkladu, nová koupelna</h1>
+  <p>Zednické, obkladačské a sádrokartonářské práce a rekonstrukce panelových jader. Zábřeh.</p>
+  <div class="btns"><a class="b p" href="tel:+420777021393">Zavolat 777&nbsp;021&nbsp;393</a><a class="b" href="#kontakt">Poptat práci</a></div>
+ </div>
+</section>
+<main>
+ <section class="jadro">
+  <div class="g">
+   <div><h2>Rekonstrukce panelových jader</h2><p>Staré umakartové jádro umí z koupelny a záchodu udělat nejslabší místo bytu. Nabízím jeho rekonstrukci, kde se potká zedničina, sádrokarton i obklad.</p></div>
+   <div><p style="margin:0 0 14px">Taková rekonstrukce obvykle probíhá takto:</p><ol aria-label="Obvyklý postup rekonstrukce jádra"><li>Domluva, jak má koupelna vypadat</li><li>Vybourání starého jádra</li><li>Nové stěny, vyrovnání podkladu</li><li>Obklady, dlažba a dokončení</li></ol></div>
+  </div>
+ </section>
+ <section class="craft">
+  <article><div class="sw s1"></div><div><h3>Zednické práce</h3><p>Zdění, omítky a opravy, které se při rekonstrukci vždycky najdou.</p></div></article>
+  <article><div class="sw s2"></div><div><h3>Obkladačské práce</h3><p>Obklady a dlažby v koupelně, na záchodě, v kuchyni i na chodbě.</p></div></article>
+  <article><div class="sw s3"></div><div><h3>Sádrokartonářské práce</h3><p>Příčky, předstěny a podhledy ze sádrokartonu.</p></div></article>
+ </section>
+ <section class="contact" id="kontakt">
+  <div class="g">
+   <div class="i" data-tel>
+    <h2>Zavolejte a domluvíme se</h2>
+    <a class="tel" href="tel:+420777021393">+420 777 021 393</a><br>
+    <a href="mailto:navratilobklad@seznam.cz">navratilobklad@seznam.cz</a>
+    <address>Stavební práce Michal Navrátil<br>Dlouhá 796/25, 789 01 Zábřeh<br><a href="https://mapy.cz/zakladni?q=Dlouh%C3%A1%20796%2F25%2C%20789%2001%20Z%C3%A1b%C5%99eh" target="_blank" rel="noopener">Otevřít Mapy.cz</a></address>
+   </div>
+   <form id="f">
+    <label>Jméno<input name="j" required autocomplete="name"></label>
+    <label>Telefon<input name="t" type="tel" required></label>
+    <label>Co chcete předělat<textarea name="z" rows="4" required></textarea></label>
+    <button class="b p">Připravit e-mail</button>
+   </form>
+  </div>
+ </section>
+</main>
+<footer>Stavební práce Michal Navrátil · Dlouhá 796/25, Zábřeh</footer>
+<a class="b p fab" href="tel:+420777021393">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:navratilobklad@seznam.cz?subject='+encodeURIComponent('Poptávka stavebních prací')+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j')+'\n'+d.get('t'))});
+const seen=new Set(),fab=document.querySelector('.fab');
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('on',!seen.size)});
+document.querySelectorAll('[data-tel],form').forEach(x=>io.observe(x));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NeutralToneMapping??THREE.LinearToneMapping;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,.1,100);
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xfff1dc,1.5);sun.position.set(4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:7,bottom:-5});sun.shadow.radius=6;sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;scene.add(sun);
+const PM=(c,r=.5,m=0,x={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,envMapIntensity:.6,...x});
+const root=new THREE.Group();scene.add(root);
+const add=(g,m,p=root)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(w,h,d,r,m,x,y,z,p)=>{const o=add(new RoundedBoxGeometry(w,h,d,4,r),m,p);o.position.set(x,y,z);return o};
+const grout=PM(0xe9e0cd,.95),chrome=PM(0xdfe3e8,.12,1),white=PM(0xfbfaf6,.15,0,{clearcoat:1,side:THREE.DoubleSide}),oak=PM(0xb98a58,.45);
+/* podklad: roh místnosti, stěny x=0 a z=0 */
+box(4.4,.3,4.4,.06,grout,2,-.17,2);
+box(4.4,4.3,.24,.06,grout,2,2.15,-.14);
+box(.24,4.3,4.4,.06,grout,-.14,2.15,2);
+const tiles=[];
+function tile(geo,mat,x,y,z,off,order){const m=add(geo,mat);m.position.set(x,y,z);m.userData={p:m.position.clone(),off:new THREE.Vector3(...off),order};tiles.push(m)}
+/* dlažba */
+const terr=[0xb5603c,0xbf6d47,0xa95737].map(c=>PM(c,.6)),fg=new RoundedBoxGeometry(.82,.08,.82,3,.025);
+for(let i=0;i<5;i++)for(let j=0;j<5;j++)tile(fg,terr[(i*2+j*3)%3],.44+i*.85,0,.44+j*.85,[0,1.2,0],(i+j)*.5);
+/* obklad */
+const cream=[0xf4ead6,0xefe4cc,0xf7f0e0].map(c=>PM(c,.14,0,{clearcoat:1})),olive=[0x67764a,0x5a6940,0x728152].map(c=>PM(c,.14,0,{clearcoat:1}));
+const tg=new RoundedBoxGeometry(.82,.405,.07,3,.025),sg=new RoundedBoxGeometry(.07,.405,.82,3,.025);
+for(let r=0;r<10;r++){const y=.27+r*.425,pal=r<5?olive:cream;
+ for(let i=0;i<5;i++){const x=.44+i*.85;tile(tg,pal[(i*7+r*3)%3],x,y,.015,[0,0,1.3],8+r+i*.25);tile(sg,pal[(i*5+r*2)%3],.015,y,x,[1.3,0,0],8+r+(4-i)*.25+.1)}}
+/* skříňka s umyvadlem u zadní stěny */
+box(1.9,.62,.9,.05,oak,2.55,1.02,.52);box(.02,.5,.02,.008,PM(0x6f4f30,.6),2.55,1.02,.975);
+for(const x of[2.35,2.75]){box(.04,.22,.04,.018,chrome,x,1.04,.99)}
+box(2.02,.09,1,.035,PM(0xede6da,.25),2.55,1.38,.55);
+const basin=add(new THREE.LatheGeometry([[0,0],[.28,0],[.44,.08],[.52,.25],[.53,.29],[.5,.3],[.46,.27],[.38,.12],[.22,.07],[0,.06]].map(p=>new THREE.Vector2(...p)),72),white);basin.position.set(2.55,1.42,.62);
+const tap=new THREE.CatmullRomCurve3([[2.55,1.43,.14],[2.55,1.95,.14],[2.55,2.1,.26],[2.55,2.06,.46],[2.55,1.98,.5]].map(p=>new THREE.Vector3(...p)));add(new THREE.TubeGeometry(tap,48,.04,16),chrome);
+box(.2,.035,.05,.015,chrome,2.66,1.76,.14);
+/* zrcadlo */
+const mir=add(new THREE.CircleGeometry(.72,72),PM(0xdbe8ea,.08,.55,{envMapIntensity:1.3,emissive:0x33454a}));mir.position.set(2.55,2.95,.09);mir.castShadow=false;
+add(new THREE.TorusGeometry(.73,.045,20,96),PM(0xb8894a,.3,1)).position.set(2.55,2.95,.1);
+/* ručník a polička na boční stěně */
+const rail=add(new THREE.CylinderGeometry(.025,.025,.9,16),chrome);rail.rotation.x=Math.PI/2;rail.position.set(.17,2.05,2.3);
+for(const z of[1.87,2.73]){const s=add(new THREE.CylinderGeometry(.022,.022,.14,12),chrome);s.rotation.z=Math.PI/2;s.position.set(.11,2.05,z)}
+box(.09,1.05,.62,.04,PM(0xc8714a,.95),.23,1.54,2.3);box(.09,.5,.62,.04,PM(0xc8714a,.95),.14,1.82,2.3);
+box(.3,.06,.9,.02,oak,.21,2.95,1.05);
+[[.8,.26,0x5d6b3a],[1.05,.36,0xf2ead8],[1.3,.2,0xa8492a]].forEach(([z,h,c])=>{add(new THREE.LatheGeometry([[0,0],[.09,0],[.1,.02],[.1,h*.75],[.04,h*.9],[.04,h],[0,h]].map(p=>new THREE.Vector2(...p)),32),PM(c,.25)).position.set(.21,2.98,z)});
+/* kbelík a zednická lžíce */
+const pail=add(new THREE.LatheGeometry([[0,0],[.3,0],[.37,.45],[.39,.46],[.37,.48],[.34,.45],[.28,.04],[0,.04]].map(p=>new THREE.Vector2(...p)),48),PM(0x3f3a35,.5,0,{side:THREE.DoubleSide}));pail.position.set(3.55,.04,2.6);
+const mortar=add(new THREE.CircleGeometry(.335,40),PM(0xa8a296,.95));mortar.rotation.x=-Math.PI/2;mortar.position.set(3.55,.4,2.6);
+const tr=new THREE.Shape();tr.moveTo(-.22,0);tr.lineTo(.22,0);tr.lineTo(.04,.62);tr.quadraticCurveTo(0,.66,-.04,.62);tr.closePath();
+const blade=add(new THREE.ExtrudeGeometry(tr,{depth:.015,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:2}),chrome);blade.rotation.set(-Math.PI/2,0,.7);blade.position.set(2.5,.07,3.4);
+const hn=add(new THREE.CapsuleGeometry(.055,.28,6,16),oak);hn.rotation.set(Math.PI/2,0,.7);hn.position.set(2.68,.14,3.62);
+const neck=add(new THREE.CylinderGeometry(.018,.018,.18,10),chrome);neck.rotation.set(1.1,0,.7);neck.position.set(2.57,.1,3.49);
+let mx=0,my=0,cx=0,cy=0,dist=10;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const v=Math.tan(THREE.MathUtils.degToRad(12));dist=Math.max(3.55/(v*cam.aspect),3.3/v)+1.5}
+const ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+function draw(t){const k=(t*2.2+44)%110;
+ tiles.forEach(m=>{const u=m.userData,p=ez((k-u.order)/1.6);m.visible=p>0;m.position.copy(u.p).addScaledVector(u.off,(1-p))});
+ cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const az=.74+cx*.35,el=.34+cy*.14;
+ cam.position.set(1.6+Math.sin(az)*Math.cos(el)*dist,1.85+Math.sin(el)*dist,1.6+Math.cos(az)*Math.cos(el)*dist);cam.lookAt(1.6,1.85,1.6);R.render(scene,cam)}
+stage.innerHTML='';stage.appendChild(R.domElement);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+new ResizeObserver(()=>{size();draw(still?0:performance.now()/1000)}).observe(stage);size();draw(0);
+if(!still)(function loop(ms){if(vis)draw(ms/1000);requestAnimationFrame(loop)})(0);
+}catch(e){console.warn(e)}
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roman Horníček – malby a nátěry, Postřelmov</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#2a2745;--coral:#e4625a;--peach:#ffd9c7;--mint:#cdeee2;--lilac:#e2dbff;--bg:#fff8f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:"Outfit",sans-serif;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit}
+:focus-visible{outline:3px solid #5b45d6;outline-offset:3px}
+.strip{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 14px}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.brand{font:800 21px "Outfit"}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:30px;border:0;font:700 17px "Nunito Sans";text-decoration:none;cursor:pointer;white-space:nowrap;background:#fff;color:var(--ink);box-shadow:0 6px 18px #2a27451a}
+.b.p{background:var(--ink);color:#fff}
+.head{text-align:center;padding-top:4px}
+h1{font-size:clamp(38px,4.6vw,58px);font-weight:800;max-width:17em;margin:0 auto}
+.head p{font-size:20px;max-width:46em;margin:10px auto 18px;color:#56526f}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.canvas{margin:22px auto 0;max-width:1240px;padding:0 14px}
+#stage{height:440px;border-radius:44px;overflow:hidden;background:linear-gradient(135deg,var(--lilac),var(--peach) 55%,var(--mint))}
+#stage canvas,#stage svg{width:100%;height:100%;display:block}
+.badge{display:flex;width:max-content;max-width:100%;margin:-16px auto 0;position:relative;background:#fff;border-radius:40px;padding:14px 26px;font-weight:700;box-shadow:0 10px 30px #2a274522;text-align:center}
+.work{padding:90px 24px}
+.work h2,.air h2,.contact h2{font-size:clamp(30px,3.8vw,46px)}
+.work h2{text-align:center;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.c{border-radius:28px;padding:28px;grid-column:span 2;background:#fff;box-shadow:0 8px 24px #2a27450d}
+.c h3{font-size:23px;margin-bottom:8px}
+.c.big{grid-column:span 3;padding:36px}
+.p1{background:var(--peach)}.p2{background:var(--mint)}.p3{background:var(--lilac)}
+.air{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:var(--ink);color:#fff;border-radius:44px;padding:56px}
+.air p{color:#cfcbe6;margin-top:14px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:center;background:#ffffff12;border-radius:20px;padding:16px 20px;margin-bottom:12px}
+.steps li::before{content:counter(s);font:800 22px "Outfit";color:var(--ink);background:var(--peach);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding-top:90px;padding-bottom:90px}
+.tel{font:800 clamp(30px,4vw,50px)/1.4 "Outfit";color:var(--coral);text-decoration:none;white-space:nowrap;display:inline-block}
+.contact .i a:not(.tel){display:inline-block;min-height:44px;padding:8px 0;overflow-wrap:anywhere}
+.contact address{font-style:normal;margin-top:12px}
+form{background:#fff;border-radius:32px;padding:30px;display:grid;gap:14px;box-shadow:0 14px 40px #2a274514}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,textarea{width:100%;font:inherit;border:2px solid #ece8f7;border-radius:16px;padding:12px 16px;min-height:50px;color:var(--ink);background:#fdfcff}
+footer{text-align:center;font-size:14px;color:#56526f;padding:24px 16px 94px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:9;display:none;box-shadow:0 10px 26px #2a274566}
+@media(max-width:860px){
+ header .b{display:none}header{justify-content:center;min-height:62px}
+ h1{font-size:clamp(34px,9.6vw,54px)}.head p{font-size:17px}
+ #stage{height:400px;border-radius:30px}
+ .badge{margin-top:-24px;font-size:14px;padding:10px 18px;max-width:calc(100% - 36px)}
+ .work{padding:60px 20px}
+ .c,.c.big{grid-column:span 6;padding:26px}
+ .air{grid-template-columns:1fr;padding:32px 22px;border-radius:30px}
+ .contact{grid-template-columns:1fr;padding:60px 20px}form{padding:22px}
+ .w{padding-left:20px;padding-right:20px}
+ .fab.on{display:inline-flex}
+}
+.tel{display:inline-block;min-height:48px;white-space:nowrap}
+h1,h2,.quote p{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Roman Horníček – návrh k nezávaznému posouzení</div>
+<header class="w"><span class="brand">Roman Horníček</span><a class="b" href="tel:+420737309634">737 309 634</a></header>
+<section class="head w" data-tel>
+ <h1>Barva na stěně, pořádek po práci</h1>
+ <p>Malby omítek a sádrokartonů, nátěry fasád a podlah, drobné zednické práce. Z Postřelmova.</p>
+ <div class="btns"><a class="b p" href="tel:+420737309634">Zavolat 737&nbsp;309&nbsp;634</a><a class="b" href="#kontakt">Poslat poptávku</a></div>
+</section>
+<div class="canvas">
+ <div id="stage" role="img" aria-label="Stříkací pistole airless nanáší barvu na stěnu">
+  <svg viewBox="0 0 800 450"><rect x="150" y="60" width="400" height="320" rx="10" fill="#fff"/><rect x="150" y="60" width="400" height="150" fill="#e4625a"/><path d="M520 170h120v40h-40l-20 70h-35l15-70h-40z" fill="#2a2745"/></svg>
+ </div>
+ <div class="badge">90 % spokojenosti · 1 hodnocení na Firmy.cz</div>
+</div>
+<main>
+ <section class="work w">
+  <h2>S čím pomůžu</h2>
+  <div class="grid">
+   <div class="c big p1"><h3>Malby omítek a sádrokartonů</h3><p>Výmalba stěn a stropů v bytě, domě i v nových sádrokartonových konstrukcích.</p></div>
+   <div class="c big p2"><h3>Nátěry fasád a podlah</h3><p>Nový nátěr pro dům zvenku nebo pro podlahu, která potřebuje ochranu.</p></div>
+   <div class="c"><h3>Drobné zednické práce</h3><p>Menší opravy, které je dobré udělat před malováním.</p></div>
+   <div class="c p3"><h3>Grafické návrhy</h3><p>Návrh interiéru nebo fasády, ať barvy vidíte dřív, než se natře.</p></div>
+   <div class="c"><h3>Úklidové služby</h3><p>Zajistím i úklidové služby.</p></div>
+  </div>
+ </section>
+ <section class="w"><div class="air">
+  <div><h2>Nástřik technikou STORCH airless</h2><p>Barva se nanáší stříkáním bez přídavku vzduchu. Hodí se na velké plochy. Do výšek zajistím lešenářské prvky i jejich montáž a pracuji také se zdvižnou plošinou.</p></div>
+  <ol class="steps"><li>Zavoláte a popíšete, co se má malovat.</li><li>Domluvíme se na rozsahu a odstínech.</li><li>Pustím se do malování nebo nátěru.</li></ol>
+ </div></section>
+ <section class="contact w" id="kontakt">
+  <div class="i" data-tel>
+   <h2>Kontakt</h2>
+   <a class="tel" href="tel:+420737309634">+420 737 309 634</a><br>
+   <a href="mailto:r.hornicek@email.cz">r.hornicek@email.cz</a>
+   <address>Roman Horníček<br>Závořická 554, 789 69 Postřelmov<br><a href="https://mapy.cz/zakladni?q=Z%C3%A1vo%C5%99ick%C3%A1%20554%2C%20789%2069%20Post%C5%99elmov" target="_blank" rel="noopener">Ukázat na Mapy.cz</a></address>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="j" required autocomplete="name"></label>
+   <label>Telefon<input name="t" type="tel" required></label>
+   <label>Co chcete vymalovat nebo natřít<textarea name="z" rows="4" required></textarea></label>
+   <button class="b p">Připravit e-mail</button>
+  </form>
+ </section>
+</main>
+<footer>Roman Horníček · Závořická 554, Postřelmov</footer>
+<a class="b p fab" href="tel:+420737309634">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:r.hornicek@email.cz?subject='+encodeURIComponent('Poptávka – malování')+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j')+'\n'+d.get('t'))});
+const seen=new Set(),fab=document.querySelector('.fab');
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('on',!seen.size)});
+document.querySelectorAll('[data-tel],form,header').forEach(x=>io.observe(x));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const stage=document.getElementById('stage');
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NeutralToneMapping??THREE.LinearToneMapping;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,100);
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.05).texture;
+const sun=new THREE.DirectionalLight(0xffffff,1.2);sun.position.set(-3,7,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6});sun.shadow.radius=8;sun.shadow.bias=-.0004;scene.add(sun);
+const PM=(c,r=.4,m=0,x={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,envMapIntensity:.8,...x});
+const add=(g,m,p=scene)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(w,h,d,r,m,x,y,z,p)=>{const o=add(new RoundedBoxGeometry(w,h,d,4,r),m,p);o.position.set(x,y,z);return o};
+const white=PM(0xf7f5f2,.35,0,{clearcoat:.6}),dark=PM(0x2a2745,.35),coral=PM(0xe4625a,.3,0,{clearcoat:.8}),steel=PM(0xc9ced8,.25,1),black=PM(0x1c1b24,.5);
+const floor=add(new THREE.CircleGeometry(14,72),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.35;
+/* stěna, na kterou se stříká */
+const CW=640,CH=480,cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const g=cv.getContext('2d');
+g.fillStyle='#f4efe8';g.fillRect(0,0,CW,CH);for(let i=0;i<2600;i++){g.fillStyle=`rgba(120,100,90,${Math.random()*.07})`;g.fillRect(Math.random()*CW,Math.random()*CH,2,2)}
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+const wall=box(4.3,3.3,.22,.07,PM(0xf4efe8,.9),-.9,0,-.45);
+const face=add(new THREE.PlaneGeometry(4.16,3.16),PM(0xffffff,.85,0,{map:tex}));face.position.set(-.9,0,-.335);face.castShadow=false;
+box(4.6,.12,.5,.04,PM(0xd8b38c,.55),-.9,-1.66,-.4);for(const x of[-2.7,.9]){box(.14,.66,.14,.04,PM(0xd8b38c,.55),x,-2.02,-.45);box(.2,.08,1,.03,PM(0xd8b38c,.55),x,-2.31,-.4)}
+const cols=['#e4625a','#6fbfa3','#8d7ee0'];
+function dab(u,v,c){const x=u*CW,y=v*CH;g.fillStyle=c;g.fillRect(x-22,y-61,44,122);
+ for(let i=0;i<6;i++){g.globalAlpha=.45;g.beginPath();g.arc(x+(Math.random()-.5)*60,y+(Math.random()<.5?-1:1)*(60+Math.random()*9),Math.random()*1.8,0,7);g.fill()}g.globalAlpha=1}
+const ROWS=4,DUR=4;
+const path=s=>{const row=Math.floor(s/DUR)%ROWS,f=(s/DUR)%1,u=row%2?.95-f*.9:.05+f*.9;return[u,(row+.5)/ROWS]};
+let painted=0;
+function paintTo(s){for(;painted<s;painted+=.035){const n=Math.floor(painted/(DUR*ROWS)),p=path(painted);dab(p[0],p[1],cols[n%3])}tex.needsUpdate=true}
+/* pistole */
+const gun=new THREE.Group();gun.scale.setScalar(.82);scene.add(gun);
+const gs=new THREE.Shape();gs.moveTo(-.55,.1);gs.lineTo(.5,.1);gs.quadraticCurveTo(.66,.08,.66,-.08);gs.lineTo(.6,-.18);gs.lineTo(.42,-.2);gs.lineTo(.62,-.95);gs.quadraticCurveTo(.62,-1.06,.5,-1.06);gs.lineTo(.3,-1.06);gs.quadraticCurveTo(.21,-1.05,.19,-.96);gs.lineTo(.05,-.2);gs.lineTo(-.55,-.16);gs.closePath();
+const gg=new THREE.ExtrudeGeometry(gs,{depth:.16,bevelEnabled:true,bevelSize:.05,bevelThickness:.06,bevelSegments:5,curveSegments:24});gg.translate(0,0,-.08);gg.rotateY(-Math.PI/2);add(gg,dark,gun);
+const guard=new THREE.CatmullRomCurve3([[0,-.17,-.28],[0,-.38,-.34],[0,-.7,-.2],[0,-.78,.16]].map(p=>new THREE.Vector3(...p)));
+add(new THREE.TubeGeometry(guard,32,.03,10),steel,gun);
+const trig=box(.07,.34,.07,.03,coral,0,-.36,-.06,gun);trig.rotation.x=-.25;
+const barrel=add(new THREE.CylinderGeometry(.1,.1,.34,32),steel,gun);barrel.rotation.x=Math.PI/2;barrel.position.set(0,-.03,-.68);
+const cap=add(new THREE.CylinderGeometry(.13,.13,.12,6),coral,gun);cap.rotation.x=Math.PI/2;cap.position.set(0,-.03,-.88);
+box(.1,.4,.08,.03,coral,0,.02,-.9,gun);
+add(new THREE.CylinderGeometry(.075,.075,.18,24),steel,gun).position.set(0,-1.15,.47);
+/* čerpadlo na vozíku */
+const pump=new THREE.Group();pump.position.set(2.35,-2.35,.35);scene.add(pump);
+add(new THREE.LatheGeometry([[0,.02],[.46,.02],[.5,.07],[.56,.9],[.6,.93],[.6,.99],[.55,1],[.53,.93],[0,.9]].map(p=>new THREE.Vector2(...p)),56),white,pump);
+add(new THREE.CircleGeometry(.52,48),PM(0xe4625a,.15),pump).position.y=.94;pump.children.at(-1).rotation.x=-Math.PI/2;
+add(new THREE.TorusGeometry(.535,.035,12,64),steel,pump).position.y=.3;pump.children.at(-1).rotation.x=Math.PI/2;
+box(.6,.5,.55,.14,coral,.55,1.35,-.3,pump);
+const mot=add(new THREE.CylinderGeometry(.2,.2,.5,32),dark,pump);mot.rotation.z=Math.PI/2;mot.position.set(1,1.35,-.3);
+for(const z of[-.55,-.05]){const tb=new THREE.CatmullRomCurve3([[.82,.08,z],[.8,1.3,z],[.82,2.05,z],[.82,2.2,(z-.3)/2]].map(p=>new THREE.Vector3(...p)));add(new THREE.TubeGeometry(tb,30,.04,10),steel,pump)}
+const grip=add(new THREE.CylinderGeometry(.06,.06,.36,20),black,pump);grip.rotation.x=Math.PI/2;grip.position.set(.82,2.2,-.3);
+for(const z of[-.68,.08]){const wh=add(new THREE.TorusGeometry(.2,.09,16,40),black,pump);wh.rotation.y=Math.PI/2;wh.position.set(.92,.29,z)}
+const intake=new THREE.CatmullRomCurve3([[.45,1.3,-.2],[.2,1.5,0],[0,1.3,0],[0,.6,0]].map(p=>new THREE.Vector3(...p)));add(new THREE.TubeGeometry(intake,30,.065,12),steel,pump);
+/* hadice */
+const hose=add(new THREE.BufferGeometry(),PM(0x3b3760,.45));
+/* mlha barvy */
+const N=900,pos=new Float32Array(N*3),seed=[...Array(N)].map(()=>[Math.random(),Math.random()*2-1,Math.random()*2-1]),mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const mm=new THREE.PointsMaterial({color:0xe4625a,size:.05,transparent:true,opacity:.85,depthWrite:false});
+/* vějíř barvy od trysky ke stěně */
+const SEG=36,fg=new THREE.BufferGeometry(),fp=new Float32Array((SEG+2)*3),fc=new Float32Array((SEG+2)*4),fi=[];
+for(let i=0;i<SEG;i++)fi.push(0,i+1,i+2);fg.setIndex(fi);fg.setAttribute('position',new THREE.BufferAttribute(fp,3));fg.setAttribute('color',new THREE.BufferAttribute(fc,4));
+const fan=new THREE.Mesh(fg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide}));fan.frustumCulled=false;scene.add(fan);const mist=new THREE.Points(mg,mm);mist.frustumCulled=false;scene.add(mist);
+let mx=0,my=0,cx=0,cy=0,dist=10,hp=new THREE.Vector3(1e9);addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const v=Math.tan(THREE.MathUtils.degToRad(14));dist=Math.max(3.5/(v*cam.aspect),2.25/v)+1}
+const nz=new THREE.Vector3();
+function draw(t){const s=t*.9+9.6;paintTo(s);const[u,v]=path(s),n=Math.floor(s/(DUR*ROWS));
+ mm.color.set(cols[n%3]);
+ const tx=-.9-2.08+u*4.16,ty=1.58-v*3.16;
+ gun.position.set(tx+.98,ty+.03,.55);gun.rotation.y=.95;gun.updateMatrixWorld();
+ nz.set(0,-.03,-.96);gun.localToWorld(nz);
+ seed.forEach(([o,a,b],i)=>{const k=(o+t*2.4)%1;pos[i*3]=nz.x+(tx-nz.x)*k+a*.09*k;pos[i*3+1]=nz.y+(ty-nz.y)*k+b*.42*k;pos[i*3+2]=nz.z+(-.33-nz.z)*k});mg.attributes.position.needsUpdate=true;
+ fp.set([nz.x,nz.y,nz.z]);fc.set([mm.color.r,mm.color.g,mm.color.b,.95]);
+ for(let i=0;i<=SEG;i++){const a=i/SEG*Math.PI*2;fp.set([tx+Math.cos(a)*.17,ty+Math.sin(a)*.4,-.325],(i+1)*3);fc.set([mm.color.r,mm.color.g,mm.color.b,.3],(i+1)*4)}
+ fg.attributes.position.needsUpdate=fg.attributes.color.needsUpdate=true;
+ const h=new THREE.Vector3(0,-1.24,.47);gun.localToWorld(h);
+ if(h.distanceTo(hp)>.03){hp.copy(h);const c=new THREE.CatmullRomCurve3([h,new THREE.Vector3(h.x+.1,h.y-.4,h.z+.15),new THREE.Vector3((h.x+2.4)/2,-2.25,1.25),new THREE.Vector3(2.5,-2.2,.95),new THREE.Vector3(2.75,-1.3,.45),new THREE.Vector3(2.9,-1.02,.1)]);
+  hose.geometry.dispose();hose.geometry=new THREE.TubeGeometry(c,80,.045,10)}
+ cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const az=.26+cx*.35,el=.14+cy*.14;
+ cam.position.set(Math.sin(az)*Math.cos(el)*dist,-.65+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);cam.lookAt(.05,-.65,0);R.render(scene,cam)}
+stage.innerHTML='';stage.appendChild(R.domElement);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+new ResizeObserver(()=>{size();draw(still?0:performance.now()/1000)}).observe(stage);size();draw(0);
+if(!still)(function loop(ms){if(vis)draw(ms/1000);requestAnimationFrame(loop)})(0);
+}catch(e){console.warn(e)}
+</script>
+</body>
+</html>

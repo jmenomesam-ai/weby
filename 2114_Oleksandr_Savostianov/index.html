@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oleksandr Savostianov – PDR opravy důlků bez lakování, Zábřeh</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--black:#08090b;--panel:#12141a;--amber:#ffb45c;--ice:#eaf2ff;--mute:#98a1b0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 "Mulish",sans-serif;background:var(--black);color:var(--ice);overflow-x:hidden}
+h1,h2,h3{font-family:"Saira",sans-serif;font-weight:500;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.strip{background:var(--panel);color:var(--mute);font-size:13px;text-align:center;padding:7px 14px}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:66px}
+.brand{font:700 18px "Saira";letter-spacing:.03em}
+header a{min-height:44px;display:inline-flex;align-items:center;color:var(--amber);font-weight:700;text-decoration:none;white-space:nowrap}
+#stage{height:470px}
+#stage canvas,#stage svg{width:100%;height:100%;display:block}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center;padding-bottom:80px}
+h1{font-size:clamp(34px,4.6vw,58px)}
+h1 em{font-style:normal;color:var(--amber)}
+.hero p{color:var(--mute);margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:40px;border:1px solid #ffffff44;background:none;color:var(--ice);font:700 16px "Mulish";text-decoration:none;cursor:pointer;white-space:nowrap}
+.b.p{background:var(--amber);border-color:var(--amber);color:#1a1004}
+.score{display:inline-block;margin-top:22px;font-size:15px;border-left:3px solid var(--amber);padding-left:12px}
+.line{height:3px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 22px 4px #cfe0ff66}
+.no{padding:90px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.no div{background:linear-gradient(180deg,#171a22,#0e1014);border-radius:20px;padding:30px 22px}
+.no b{display:block;font:700 26px "Saira";margin-bottom:8px}
+.no span{color:var(--mute);font-size:15px}
+.gal{padding-bottom:90px}
+.gal h2,.what h2,.contact h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:12px}
+.gal>p{color:var(--mute);margin-bottom:30px;max-width:36em}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ph img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:var(--panel)}
+.shop{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center;margin-top:46px}
+.shop img{width:100%;height:auto;border-radius:20px;display:block}
+.shop blockquote{font:500 clamp(26px,3.2vw,42px)/1.25 "Saira"}
+.shop cite{display:block;margin-top:14px;color:var(--mute);font:400 15px "Mulish"}
+.what{background:var(--panel);padding:90px 0}
+.what ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.what li{border:1px solid #ffffff2e;border-radius:40px;padding:12px 24px;font-weight:600}
+.what p{color:var(--mute);max-width:40em}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:90px;padding-bottom:90px}
+.tel{font:700 clamp(30px,4vw,50px)/1.4 "Saira";color:var(--amber);text-decoration:none;white-space:nowrap;display:inline-block}
+.contact .i a:not(.tel){display:inline-block;min-height:44px;padding:8px 0;overflow-wrap:anywhere}
+.contact address{font-style:normal;margin-top:12px;color:var(--mute)}
+form{display:grid;gap:14px;background:var(--panel);border-radius:24px;padding:28px}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+input,textarea{width:100%;font:inherit;color:var(--ice);background:#08090b;border:1px solid #ffffff2a;border-radius:12px;padding:12px 14px;min-height:50px}
+footer{border-top:1px solid #ffffff18;text-align:center;font-size:14px;color:var(--mute);padding:24px 16px 94px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:9;display:none;box-shadow:0 8px 24px #000c}
+@media(max-width:860px){
+ #stage{height:350px}
+ .hero,.shop,.contact{grid-template-columns:1fr;gap:28px}
+ .hero{padding-bottom:56px}
+ h1{font-size:clamp(31px,8.8vw,48px)}
+ .no{grid-template-columns:1fr 1fr;padding:56px 18px;gap:12px}.no div{padding:22px 16px}.no b{font-size:21px}
+ .ph{grid-template-columns:1fr 1fr}
+ .w{padding-left:20px;padding-right:20px}
+ .what{padding:56px 0}.contact{padding-top:56px;padding-bottom:56px}form{padding:20px}
+ .fab.on{display:inline-flex}
+}
+.tel{display:inline-block;min-height:48px;white-space:nowrap}
+h1,h2,.quote p{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="strip">Ukázka nového webu: Oleksandr Savostianov – návrh k nezávaznému posouzení</div>
+<header class="w"><span class="brand">Oleksandr Savostianov</span><a href="tel:+420723980807">723 980 807</a></header>
+<div id="stage" role="img" aria-label="Lakovaný díl karoserie pod kontrolním světlem, důlky postupně mizí">
+ <svg viewBox="0 0 600 300"><g stroke-linecap="round" fill="none"><path d="M80 70h440" stroke="#fff" stroke-width="10"/><path d="M80 110h440" stroke="#ffb45c" stroke-width="10"/><path d="M80 180q220-30 440 0M80 220h160q60 50 120 0h160" stroke="#eaf2ff" stroke-width="6"/></g></svg>
+</div>
+<section class="w hero" data-tel>
+ <h1>Důlky pryč, <em>původní lak zůstává</em></h1>
+ <div>
+  <p>PDR opravy důlků a promáčklin na karoserii bez poškození laku. Zábřeh.</p>
+  <div class="btns"><a class="b p" href="tel:+420723980807">Zavolat 723&nbsp;980&nbsp;807</a><a class="b" href="#kontakt">Popsat škodu</a></div>
+  <span class="score">100 % spokojenosti · 2 hodnocení na Firmy.cz</span>
+ </div>
+</section>
+<div class="line"></div>
+<main>
+ <section class="w no">
+  <div><b>Bez tmelení</b><span>Plech se vrací do tvaru, nic se nedoplňuje.</span></div>
+  <div><b>Bez broušení</b><span>Vrstvy laku se neodstraňují.</span></div>
+  <div><b>Bez lakování</b><span>Žádný rozdíl v odstínu mezi díly.</span></div>
+  <div><b>Bez zbytečných nákladů</b><span>Opravuje se jen to, co je poškozené.</span></div>
+ </section>
+ <section class="w gal">
+  <h2>Z mojí práce</h2>
+  <p>Kontrolní světlo ukáže i nerovnost, kterou na denním světle přehlédnete. Podle odrazu pruhů se plech rovná.</p>
+  <div class="ph">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/nCXhmtHPUB6IMDBedlIKmmzX/8014.jpeg?fl=res,1200,,3" alt="Blatník a dveře černého vozu pod kontrolním světlem, dva snímky" loading="lazy" width="800" height="800">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/kPyfG4fPEeCdpo1lp5IKmmwc/3f72.jpeg?fl=res,1200,,3" alt="Šedé dveře s klikou a odraz světelných pruhů, dva snímky" loading="lazy" width="800" height="800">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/nCXhmtHPUB854tgOHIKmmvy/5e5a.jpeg?fl=res,1200,,3" alt="Černý díl karoserie s odrazem pruhovaného světla, dva snímky" loading="lazy" width="800" height="800">
+   <img src="https://d48-a.sdn.cz/d_48/c_img_qG_A/kPyfG4fPEe0kCSj2lIKmm0Y/e649.jpeg?fl=res,1200,,3" alt="Bílý plech s promáčklinou pod světlem, dva snímky" loading="lazy" width="800" height="800">
+  </div>
+  <div class="shop">
+   <img src="foto1.jpg" alt="Drobné kladívko nad kapotou před kontrolní lampou" loading="lazy" width="500" height="532">
+   <div><blockquote>„Dělám auta rovně a s láskou.“</blockquote><cite>Oleksandr Savostianov</cite></div>
+  </div>
+ </section>
+ <section class="what">
+  <div class="w">
+   <h2>S čím přijet</h2>
+   <p>Metodou PDR zachovám originální lak a hodnotu vozidla. Ozvěte se, když má vaše auto:</p>
+   <ul><li>důlky od krup</li><li>škody z parkoviště</li><li>různé deformace karoserie</li><li>následky menší nehody</li></ul>
+  </div>
+ </section>
+ <section class="w contact" id="kontakt">
+  <div class="i" data-tel>
+   <h2>Kontakt</h2>
+   <a class="tel" href="tel:+420723980807">+420 723 980 807</a><br>
+   <a href="mailto:dulkarpdr@gmail.com">dulkarpdr@gmail.com</a>
+   <address>Oleksandr Savostianov<br>Severovýchod 641/49, 789 01 Zábřeh</address>
+   <a href="https://mapy.cz/zakladni?q=Severov%C3%BDchod%20641%2F49%2C%20789%2001%20Z%C3%A1b%C5%99eh" target="_blank" rel="noopener">Ukázat na Mapy.cz</a>
+  </div>
+  <form id="f">
+   <label>Jméno<input name="j" required autocomplete="name"></label>
+   <label>Telefon<input name="t" type="tel" required></label>
+   <label>Vůz a místo poškození<textarea name="z" rows="4" required></textarea></label>
+   <button class="b p">Připravit e-mail</button>
+  </form>
+ </section>
+</main>
+<footer>Oleksandr Savostianov · PDR opravy · Zábřeh</footer>
+<a class="b p fab" href="tel:+420723980807">Zavolat</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:dulkarpdr@gmail.com?subject='+encodeURIComponent('Poptávka – oprava důlků')+'&body='+encodeURIComponent(d.get('z')+'\n\n'+d.get('j')+'\n'+d.get('t'))});
+const seen=new Set(),fab=document.querySelector('.fab');
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('on',!seen.size)});
+document.querySelectorAll('[data-tel],form,header').forEach(x=>io.observe(x));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage');
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,100);
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-2,4,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sun.shadow.radius=6;scene.add(sun);
+/* lakovaný díl s důlky – výška i normála počítané v shaderu */
+const dents=[[-1.7,.25,.34,.2],[.45,-.35,.46,.24],[1.9,.35,.27,.15],[-.55,.55,.2,.11],[-2.35,-.75,.24,.13],[2.55,-.6,.2,.11]];
+const u={d:{value:dents.map(([x,y,r,h])=>new THREE.Vector4(x,y,r,h*.7))}};
+const common=`uniform vec4 d[6];
+float H(vec2 p){
+ float z=.62*cos(p.y*.72)-.02*p.x*p.x+.13*exp(-pow((p.y+1.05+.025*p.x*p.x)/.13,2.));
+ for(int i=0;i<6;i++){vec2 q=p-d[i].xy;q.y*=1.25;float a=atan(q.y,q.x);float r=d[i].z*(1.+.14*sin(a*3.+float(i)));z-=d[i].w*exp(-dot(q,q)/(r*r));}
+ return z;}`;
+const paint=new THREE.ShaderMaterial({uniforms:u,
+ vertexShader:common+`varying vec3 w;varying vec2 p;void main(){p=position.xy;vec3 q=vec3(p,H(p));w=(modelMatrix*vec4(q,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
+ fragmentShader:common+`varying vec3 w;varying vec2 p;
+ void main(){vec2 c=abs(p)-vec2(3.1,1.5);float edge=length(max(c,0.))-.35;if(edge>0.)discard;
+  float e=.008;vec3 n=normalize(vec3(-(H(p+vec2(e,0.))-H(p-vec2(e,0.)))/(2.*e),-(H(p+vec2(0.,e))-H(p-vec2(0.,e)))/(2.*e),1.));
+  vec3 v=normalize(cameraPosition-w);vec3 r=reflect(-v,n);
+  float el=atan(r.y,r.z);
+  float f=fract(el*5.2+.18);float aa=fwidth(el*5.2)+.012;
+  float s=smoothstep(.26-aa,.26+aa,f)*(1.-smoothstep(.6-aa,.6+aa,f));
+  float inside=smoothstep(-.62,-.5,el)*(1.-smoothstep(.8,.95,el))*(1.-smoothstep(.55,.8,abs(r.x)));
+  float band=floor(el*5.2+.18);
+  vec3 lamp=abs(band-1.)<.5?vec3(1.,.66,.3):vec3(.9,.95,1.);
+  vec3 base=mix(vec3(.012,.016,.028),vec3(.05,.07,.12),smoothstep(-.6,.8,r.y));
+  vec3 col=base+lamp*s*inside*.93+pow(1.-max(dot(n,v),0.),3.)*vec3(.25,.3,.4);
+  col=mix(col,vec3(.55,.6,.7),smoothstep(-.035,0.,edge));
+  gl_FragColor=vec4(col,1.);}`});
+const plate=new THREE.Mesh(new THREE.PlaneGeometry(7,3.8,260,150),paint);plate.position.y=-.55;plate.frustumCulled=false;scene.add(plate);
+const PM=(c,r=.4,m=0,x={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,...x});
+const add=(g,m,p=scene)=>{const o=new THREE.Mesh(g,m);p.add(o);return o};
+/* kontrolní lampa */
+const lamp=new THREE.Group();lamp.position.set(0,1.95,.5);lamp.rotation.x=.45;scene.add(lamp);
+const rr=new THREE.Shape(),W=2.75,Hh=.48,k=.16;rr.moveTo(-W+k,-Hh);rr.lineTo(W-k,-Hh);rr.quadraticCurveTo(W,-Hh,W,-Hh+k);rr.lineTo(W,Hh-k);rr.quadraticCurveTo(W,Hh,W-k,Hh);rr.lineTo(-W+k,Hh);rr.quadraticCurveTo(-W,Hh,-W,Hh-k);rr.lineTo(-W,-Hh+k);rr.quadraticCurveTo(-W,-Hh,-W+k,-Hh);
+add(new THREE.ExtrudeGeometry(rr,{depth:.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4}),PM(0x1c1f26,.3,.7),lamp);
+[[.27,0xf2f7ff],[.02,0xffb45c],[-.23,0xf2f7ff]].forEach(([y,c])=>{const t=add(new THREE.CapsuleGeometry(.055,4.9,6,16),new THREE.MeshBasicMaterial({color:c}),lamp);t.rotation.z=Math.PI/2;t.position.set(0,y,.17)});
+for(const x of[-2.2,2.2]){const s=add(new THREE.CylinderGeometry(.035,.035,1.5,16),PM(0x8a909b,.25,1),lamp);s.position.set(x,.05,-.1);s.rotation.x=-.45}
+/* klika */
+const chrome=PM(0xcfd6e0,.15,1);
+const hy=.2,hz=.62*Math.cos(hy*.72)-.02*5.8;
+const han=add(new THREE.CapsuleGeometry(.075,.55,8,20),chrome);han.rotation.z=Math.PI/2;han.position.set(-2.75,hy-.55,hz+.13);
+for(const x of[-3.0,-2.5]){const s=add(new THREE.CylinderGeometry(.05,.05,.16,16),chrome);s.rotation.x=Math.PI/2;s.position.set(x,hy-.55,hz+.03)}
+/* důlkovací hrot a kladívko */
+const tool=new THREE.Group();scene.add(tool);
+const tip=add(new THREE.LatheGeometry([[0,0],[.025,.01],[.055,.1],[.06,.55],[.075,.57],[.075,.66],[0,.68]].map(q=>new THREE.Vector2(...q)),32),PM(0xffb45c,.3,0,{clearcoat:1}),tool);
+const ham=new THREE.Group();tool.add(ham);
+const hh=add(new THREE.CylinderGeometry(.085,.085,.34,32),chrome,ham);
+const hd=add(new THREE.CapsuleGeometry(.04,1.1,6,16),PM(0xa9713c,.45,0,{clearcoat:.5}),ham);hd.rotation.z=Math.PI/2;hd.position.x=.68;
+const grip=add(new THREE.CapsuleGeometry(.065,.35,6,16),PM(0x17181c,.7),ham);grip.rotation.z=Math.PI/2;grip.position.x=1.15;
+let mx=0,my=0,cx=0,cy=0,dist=10;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const v=Math.tan(THREE.MathUtils.degToRad(14));dist=Math.max(4.05/(v*cam.aspect),2.6/v)+.8}
+const order=[1,0,2,3,4,5],STEP=3.2;
+const zAt=(x,y)=>.62*Math.cos(y*.72)-.02*x*x;
+function draw(t){const c=t%(STEP*order.length+4);let cur=null,prog=0;
+ order.forEach((i,n)=>{const q=Math.min(1,Math.max(0,(c-n*STEP)/STEP)),back=Math.max(0,(c-STEP*order.length-2)/2);
+  u.d.value[i].w=dents[i][3]*.7*(1-q*q*(3-2*q)*(1-back));if(q<1&&cur===null){cur=i;prog=q}});
+ const i=cur??order[0],[dx,dy,rad]=dents[i];
+ const tx=dx+rad*.85,ty=dy+rad*.45;tool.position.set(tx,ty-.55,zAt(tx,ty)+.06);tool.visible=cur!==null;
+ const tap=Math.abs(Math.sin(t*6));
+ tip.rotation.set(.75,0,-.55);
+ const top=new THREE.Vector3(0,.68,0).applyEuler(tip.rotation);ham.position.copy(top).add(new THREE.Vector3(.02,.12+tap*.16,0));ham.rotation.z=-.2+tap*.14;hh.position.y=.02;
+ cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const az=cx*.35,el=.02+cy*.14;
+ cam.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);cam.lookAt(0,0,0);R.render(scene,cam)}
+stage.innerHTML='';stage.appendChild(R.domElement);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+new ResizeObserver(()=>{size();draw(still?.8:performance.now()/1000)}).observe(stage);size();draw(.8);
+if(!still)(function loop(ms){if(vis)draw(.8+ms/1000);requestAnimationFrame(loop)})(0);
+}catch(e){console.warn(e)}
+</script>
+</body>
+</html>
